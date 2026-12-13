@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build a 3-Statement Financial Model in Excel (P&amp;L, Balance Sheet, Cash Flow That Balance) | JH Labs</title>
+<meta name="description" content="Build a monthly 3-statement startup model in Excel: link the P&amp;L, balance sheet and cash flow, avoid circular interest and find your cash runway.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/three-statement-financial-model-excel-startup-projections.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Build a 3-Statement Financial Model in Excel (P&amp;L, Balance Sheet, Cash Flow That Balance) | JH Labs">
+<meta property="og:description" content="Build a monthly 3-statement startup model in Excel: link the P&amp;L, balance sheet and cash flow, avoid circular interest and find your cash runway.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/three-statement-financial-model-excel-startup-projections.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Build a 3-Statement Financial Model in Excel (P&L, Balance Sheet, Cash Flow That Balance)",
+ "description": "Build a monthly 3-statement startup model in Excel: link the P&L, balance sheet and cash flow, avoid circular interest and find your cash runway.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/three-statement-financial-model-excel-startup-projections.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Build a 3-Statement Financial Model in Excel (P&amp;L, Balance Sheet, Cash Flow That Balance)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>A start-up plan needs three linked reports: a profit and loss statement (P&amp;L), a balance sheet and a cash flow statement. Built separately, they drift apart and the balance sheet stops balancing. Built as one chain, the balance sheet balances every month by construction, and a check row proves it. This tutorial shows the links, the formulas and two traps (circular interest and tax on losses). I checked every number below with a separate calculation. The functions used (<code>SUM</code>, <code>MAX</code>, <code>MIN</code>, <code>IF</code>, <code>EDATE</code>) work in any version of Excel.</p>
+<p>This is a planning method, not financial, tax or investment advice. Real tax and accounting rules vary by country.</p>
+
+<h2>Step 1: one row of months</h2>
+<p>Put every statement on the same column layout so that column D is always the same month everywhere. In row 1 of each sheet, put the start month in <code>D1</code> (for example 1 January 2027) and in <code>E1</code>:</p>
+<pre><code>=EDATE(D1,1)</code></pre>
+<p>Fill right for 36 or 60 months. Keep inputs (prices, salaries, rates) on a separate <code>Inputs</code> sheet and never type a number into a statement. If every sheet shares the columns, a formula such as <code>=PL!D20</code> on the cash flow always points at the right month.</p>
+
+<h2>Step 2: the P&amp;L</h2>
+<p>The P&amp;L runs from revenue down to net income. Our worked example has revenue of 10,000, 12,000 and 15,000 in months 1 to 3, staff costs of 17,000 a month, other costs of 8,000 a month, a 3,600 laptop depreciated over 36 months (100 a month) and a 30,000 loan at 12% a year drawn in month 1.</p>
+<pre><code>EBITDA            = Revenue - cost of sales - operating expenses
+Operating profit  = EBITDA - depreciation
+Profit before tax = Operating profit - interest expense
+Net income        = Profit before tax - tax</code></pre>
+<p>Month 1: EBITDA = 10,000 &minus; 17,000 &minus; 8,000 = &minus;15,000. Net income = &minus;15,000 &minus; 100 &minus; 0 interest = &minus;15,100. Month 2 has an EBITDA of &minus;13,000 and 300 of interest, so net income is &minus;13,400.</p>
+
+<h2>Step 3: interest without a circular reference</h2>
+<p>The usual mistake is to charge interest on the average or closing loan or cash balance. Closing cash depends on net income, net income depends on interest, and interest depends on closing cash: Excel reports a circular reference. The fix is to charge interest on the <em>opening</em> balance, which is last month's closing balance:</p>
+<pre><code>Opening loan (E30):  =D33
+Interest (E34):      =E30*Inputs!$C$12/12</code></pre>
+<p>Here row 33 is the closing loan balance and <code>Inputs!C12</code> holds the 12% rate. In month 1 the opening balance is 0, so the interest is 0. In month 2 it is 30,000 &times; 12% / 12 = 300. The same rule works for interest earned on cash: <code>=MAX(0, last month's cash) * rate / 12</code>. The result differs only slightly from an average-balance method, and the model stays stable and easy to audit.</p>
+
+<h2>Step 4: tax with losses carried forward</h2>
+<p>A start-up usually makes losses before profits. A flat <code>=PBT*25%</code> would show negative tax (a refund) in loss months, which most young companies never receive. Instead, keep a pool of unused losses:</p>
+<pre><code>Losses brought forward (E40):  =D43
+Taxable profit (E41):          =MAX(0, E39 - E40)
+Tax (E42):                     =E41*Inputs!$C$9
+Losses carried forward (E43):  =MAX(0, E40 - E39)</code></pre>
+<p>Row 39 is profit before tax. With profits of &minus;5,000, &minus;3,000, 6,000 and 4,000 at a 25% rate: the pool grows to 5,000 and then 8,000; month 3 uses 6,000 of it (no tax, 2,000 left); month 4 has 4,000 &minus; 2,000 = 2,000 taxable, so tax is 500 and the pool is empty. This is a simplified rule; check the limits that apply in your country.</p>
+
+<h2>Step 5: the balance sheet</h2>
+<p>Each balance-sheet line is a closing balance. Most come from a small schedule:</p>
+<pre><code>Receivables       = monthly revenue * debtor days / 30
+Payables          = monthly non-staff costs * creditor days / 30
+Net fixed assets  = total capex to date - total depreciation to date
+Loans             = opening + draw-downs - repayments
+Share capital     = opening capital + equity raised to date
+Retained earnings = previous retained earnings + net income
+Cash              = closing cash from the cash flow (Step 6)</code></pre>
+<p>In the example, customers pay after 30 days, so receivables equal one month of revenue (10,000 in month 1). Suppliers are paid after 15 days, so payables are 8,000 &times; 15 / 30 = 4,000. Staff are paid in the month and do not create payables.</p>
+
+<h2>Step 6: the cash flow (indirect method)</h2>
+<p>The indirect method starts from net income and corrects it for items that are not cash:</p>
+<pre><code>Net income
++ Depreciation
+- Increase in receivables     =-(E12-D12)
++ Increase in payables        =E18-D18
+= Cash from operations
+- Capex                       = cash from investing
++ Equity raised + loan draws - loan repayments = cash from financing
+Closing cash = opening cash + all three</code></pre>
+<p>Month 1: &minus;15,100 + 100 &minus; 10,000 + 4,000 = &minus;21,000 from operations. Investing is &minus;3,600 and financing is +30,000. Starting from 100,000 of founder capital, closing cash is 100,000 &minus; 21,000 &minus; 3,600 + 30,000 = 105,400. Month 2 operations are &minus;13,400 + 100 &minus; 2,000 + 0 = &minus;15,300, so cash falls to 90,100; month 3 ends at 76,800.</p>
+
+<h2>Step 7: the check row</h2>
+<p>At the bottom of the balance sheet add:</p>
+<pre><code>=ROUND(TotalAssets - (TotalLiabilities + TotalEquity), 2)</code></pre>
+<p>Month 1 assets are cash 105,400 + receivables 10,000 + net fixed assets 3,500 = 118,900. Liabilities and equity are payables 4,000 + loan 30,000 + share capital 100,000 + retained earnings &minus;15,100 = 118,900. The check is 0. Months 2 and 3 balance at 105,500 and 95,100. Add conditional formatting that turns the cell red when it is not 0. If it ever fails, a balance-sheet line moved without the matching cash-flow line: every change in a balance-sheet item (other than cash) must appear once in the cash flow.</p>
+
+<h2>Step 8: runway and break-even</h2>
+<p>Add a helper row under closing cash: <code>=IF(E50&lt;0, E$2, 999)</code>, where row 2 holds the month number. Then <code>=MIN(D51:BK51)</code> gives the first month cash goes below zero (999 means never). The same pattern on EBITDA (<code>=IF(E20&gt;0, E$2, 999)</code>) gives the break-even month. <code>=MIN(D50:BK50)</code> shows the lowest cash balance, which is the minimum funding the plan needs if it is negative.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Hard-coded numbers inside statements.</strong> Keep every assumption on the inputs sheet.</li>
+<li><strong>Cash typed into the balance sheet.</strong> Cash must come from the cash flow, or the check row means nothing.</li>
+<li><strong>Repayments in the P&amp;L.</strong> Loan principal is financing cash flow; only interest is an expense.</li>
+<li><strong>Capex in operating costs.</strong> Purchases of equipment go to fixed assets and reach the P&amp;L through depreciation.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with 60 months, revenue streams with churn, a 30-role hiring plan, loans, scenarios and a dashboard, the <a href="https://jhlabs.gumroad.com/" data-product="model">3-Statement Financial Model &amp; Startup Projections</a> (an Excel template, US$39) is available in the JH Labs store. The method above works with no purchase. For a shorter horizon, see the <a href="cash-flow-forecast-13-week-excel.html">13-week cash flow forecast</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
