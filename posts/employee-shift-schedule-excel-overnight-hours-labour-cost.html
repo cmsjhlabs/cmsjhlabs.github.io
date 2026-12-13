@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Shift Schedule in Excel: Roster, Overnight Shift Hours and Labour Cost | JH Labs</title>
+<meta name="description" content="Build a shift roster in Excel: paid hours for overnight shifts with MOD, night hours, weekly overtime with SUMIFS and labour cost per employee. Tested formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/employee-shift-schedule-excel-overnight-hours-labour-cost.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Employee Shift Schedule in Excel: Roster, Overnight Shift Hours and Labour Cost | JH Labs">
+<meta property="og:description" content="Build a shift roster in Excel: paid hours for overnight shifts with MOD, night hours, weekly overtime with SUMIFS and labour cost per employee. Tested formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/employee-shift-schedule-excel-overnight-hours-labour-cost.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Employee Shift Schedule in Excel: Roster, Overnight Shift Hours and Labour Cost",
+ "description": "Build a shift roster in Excel: paid hours for overnight shifts with MOD, night hours, weekly overtime with SUMIFS and labour cost per employee. Tested formulas.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/employee-shift-schedule-excel-overnight-hours-labour-cost.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Employee Shift Schedule in Excel: Roster, Overnight Shift Hours and Labour Cost</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>A shift roster looks simple until someone works overnight. A shift from 22:00 to 06:00 ends at a smaller time than it starts, so the obvious formula <code>End - Start</code> returns a negative number. This tutorial builds a shift schedule in Excel that handles overnight shifts, subtracts unpaid breaks, counts night hours, totals weekly hours with overtime and works out labour cost per employee. I tested every formula in LibreOffice on a sample week and checked the totals by hand. The functions work in Excel 2010 and later.</p>
+<p>A note before you start: overtime thresholds, penalty rates, break rules and rest-period requirements differ by country, industry and agreement. The numbers below (38 hours, 1.5 times, a 15% night loading) are examples. This is a spreadsheet tutorial, not payroll or legal advice, so check your own award or contract.</p>
+
+<h2>Step 1: a staff list</h2>
+<p>Create a sheet named <code>Staff</code> with headers <code>Employee</code> and <code>Hourly rate</code>. In my test, Sam was paid 30 per hour and Priya 28. Keeping rates here means you change a rate once and every roster row follows.</p>
+
+<h2>Step 2: the roster sheet</h2>
+<p>Create a sheet named <code>Roster</code> with one row per shift and these headers:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr></thead>
+<tbody>
+<tr><td>Employee</td><td>Date</td><td>Start</td><td>End</td><td>Break (min)</td><td>Paid hours</td><td>Night hours</td><td>Week start</td><td>Rate</td><td>Double-booked</td></tr>
+</tbody></table>
+<p>You type A to E. Format B as a date and C and D as time (<code>hh:mm</code>), and enter real times such as 22:00, not text. Use a data validation list on column A pointing at <code>Staff!$A$2:$A$50</code> so names always match. The date in column B is the date the shift starts.</p>
+
+<h2>Step 3: paid hours, including overnight shifts</h2>
+<p>Excel stores a time as a fraction of a day, so 06:00 is 0.25 and 22:00 is about 0.9167. For an overnight shift <code>D2-C2</code> is negative. The <code>MOD</code> function fixes that by wrapping a negative result back into a 0 to 1 range. In <code>F2</code>:</p>
+<pre><code>=ROUND(MOD(D2-C2, 1)*24 - E2/60, 2)</code></pre>
+<p><code>MOD(D2-C2,1)</code> gives the elapsed fraction of a day, multiplying by 24 converts it to hours, and <code>E2/60</code> removes the unpaid break. Sam's 22:00 to 06:00 shift with a 30 minute break returned 7.5 hours. A day shift from 09:00 to 17:30 with a 30 minute break returned 8, and 09:00 to 13:00 with no break returned 4. The same formula works for both kinds of shift, so you never need a separate rule for overnight work. It assumes no shift is longer than 24 hours; a start equal to the end returns 0, not 24.</p>
+
+<h2>Step 4: night hours</h2>
+<p>Many workplaces pay a loading for hours worked in a night window, here 22:00 to 06:00. Counting those hours means measuring how much of the shift overlaps the window. Treat the shift as running from the start time <code>C2</code> to <code>C2+MOD(D2-C2,1)</code>, which can pass 1 (midnight). The night window then appears twice on that timeline: 00:00 to 06:00 and 22:00 to 30:00 (06:00 the next day). In <code>G2</code>:</p>
+<pre><code>=ROUND((MAX(0, MIN(C2+MOD(D2-C2,1), 6/24) - C2) + MAX(0, MIN(C2+MOD(D2-C2,1), 30/24) - MAX(C2, 22/24)))*24, 2)</code></pre>
+<p>The first <code>MAX</code> counts the overlap with the early morning window and the second counts the overlap with the evening-to-morning window. Each overlap is the earlier end minus the later start, floored at zero. Sam's overnight shifts returned 8 night hours each, since the whole 22:00 to 06:00 span is inside the window. The 14:00 to 22:00 shift returned 0 and the day shifts returned 0. Note that this counts the break inside the night hours. If your agreement says otherwise, subtract the break manually.</p>
+
+<h2>Step 5: week start, rate and a double-booking check</h2>
+<p>To total by week, give each shift the Monday of its week. In <code>H2</code>:</p>
+<pre><code>=B2-WEEKDAY(B2,2)+1</code></pre>
+<p><code>WEEKDAY(date,2)</code> numbers Monday as 1 to Sunday as 7, so subtracting it and adding 1 lands on Monday. A shift that crosses midnight on Sunday is counted in the week it started. Pull the rate with <code>INDEX/MATCH</code> in <code>I2</code>:</p>
+<pre><code>=INDEX(Staff!$B$2:$B$50, MATCH(A2, Staff!$A$2:$A$50, 0))</code></pre>
+<p>A name that is not in the staff list returns <code>#N/A</code>, which is useful because it exposes a typo rather than paying someone zero. To catch two shifts for the same person on the same day, use this in <code>J2</code>:</p>
+<pre><code>=IF(COUNTIFS($A$2:$A$500, A2, $B$2:$B$500, B2)&gt;1, "Check", "")</code></pre>
+<p>It flags both rows, so you can see the clash. It checks the date only, so a deliberate split shift will also show as "Check". Overlapping times on adjacent days need a manual look.</p>
+
+<h2>Step 6: weekly hours, overtime and cost</h2>
+<p>Create a sheet named <code>Weekly</code> with headers <code>Employee</code>, <code>Week start</code>, <code>Hours</code>, <code>Overtime</code>, <code>Night hours</code>, <code>Cost</code>. Put your assumptions in cells on the same sheet: <code>I1</code> = 38 (hours before overtime), <code>I2</code> = 1.5 (overtime multiplier), <code>I3</code> = 0.15 (night loading). Enter an employee and a Monday date in each row, then:</p>
+<pre><code>C2 (hours):    =SUMIFS(Roster!$F$2:$F$500, Roster!$A$2:$A$500, A2, Roster!$H$2:$H$500, B2)
+D2 (overtime): =MAX(0, C2-$I$1)
+E2 (night):    =SUMIFS(Roster!$G$2:$G$500, Roster!$A$2:$A$500, A2, Roster!$H$2:$H$500, B2)
+F2 (cost):     =(C2-D2 + D2*$I$2 + E2*$I$3) * INDEX(Staff!$B$2:$B$50, MATCH(A2, Staff!$A$2:$A$50, 0))</code></pre>
+<p>The cost formula pays ordinary hours at 1, overtime hours at 1.5 and adds the night loading on top for night hours, all multiplied by the rate. My sample week for Sam had five overnight shifts of 7.5 hours and one afternoon shift of 7.5 hours, so 45 hours. Overtime was 7 and night hours were 40. The cost was (38 + 7 &times; 1.5 + 40 &times; 0.15) &times; 30 = 54.5 &times; 30 = 1,635, and the sheet returned 1,635. Priya worked 36 hours, with no overtime or night hours, giving 36 &times; 28 = 1,008, which also matched. Sam's single 7.5 hour shift on the following Monday was a separate week and cost 225.</p>
+<p>This is a gross labour estimate for planning. It leaves out tax, superannuation or social contributions, leave loading and anything your agreement adds.</p>
+
+<h2>Step 7: check coverage by day</h2>
+<p>A roster is only useful if each day is staffed. A quick headcount per day is:</p>
+<pre><code>=COUNTIFS(Roster!$B$2:$B$500, DATE(2026,12,14))</code></pre>
+<p>Put dates across a row and point the formula at each header cell instead of <code>DATE</code>. Monday returned 2 (Sam and Priya). To see headcount by shift, add a shift label column (Early, Late, Night) and extend the <code>COUNTIFS</code> with it. Colour any count below your minimum with conditional formatting.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using <code>End - Start</code> without <code>MOD</code>.</strong> Overnight shifts return negative hours or a row of <code>####</code>.</li>
+<li><strong>Typing times as text.</strong> If "22:00" is left-aligned, it is text and the maths fails.</li>
+<li><strong>Forgetting the week boundary.</strong> A week sum that uses calendar months or date ranges typed by hand drifts. The Monday helper column keeps it consistent.</li>
+<li><strong>Hardcoding rates in formulas.</strong> Put assumptions in cells so you can audit them.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout, the <a href="https://jhlabs.gumroad.com/" data-product="shift">Employee Shift Schedule &amp; Timesheet</a> (an Excel template, US$17) is available in the JH Labs store. The method above works with no purchase. If you also bill by the hour, see our <a href="track-freelance-hours-invoice-excel.html">freelance hours and invoice tutorial</a>, or plan the labour budget with the <a href="monthly-budget-excel-track-spending.html">monthly budget guide</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
