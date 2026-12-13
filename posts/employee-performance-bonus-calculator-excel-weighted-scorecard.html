@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Employee Performance Bonuses in Excel (Weighted Scorecard, Payout Curve, Pool Cap) | JH Labs</title>
+<meta name="description" content="Calculate performance bonuses in Excel: weighted metrics, attainment for higher- and lower-is-better goals, a payout curve and a bonus pool cap.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/employee-performance-bonus-calculator-excel-weighted-scorecard.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Employee Performance Bonuses in Excel (Weighted Scorecard, Payout Curve, Pool Cap) | JH Labs">
+<meta property="og:description" content="Calculate performance bonuses in Excel: weighted metrics, attainment for higher- and lower-is-better goals, a payout curve and a bonus pool cap.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/employee-performance-bonus-calculator-excel-weighted-scorecard.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Employee Performance Bonuses in Excel (Weighted Scorecard, Payout Curve, Pool Cap)",
+ "description": "Calculate performance bonuses in Excel: weighted metrics, attainment for higher- and lower-is-better goals, a payout curve and a bonus pool cap.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/employee-performance-bonus-calculator-excel-weighted-scorecard.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Employee Performance Bonuses in Excel (Weighted Scorecard, Payout Curve, Pool Cap)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>A performance bonus plan sounds simple until you try to pay it. Someone beat one target and missed another. One metric is "higher is better" and another is an error rate where lower wins. The company had an average year, and finance has a fixed pool. This tutorial builds the calculation in Excel step by step: a metrics table, attainment, a payout curve with a threshold and a stretch level, a weighted score, the bonus itself and a pool cap that scales everyone fairly. I built the sample workbook in LibreOffice and checked every result against an independent calculation. Only classic functions are used (<code>IF</code>, <code>MIN</code>, <code>SUM</code>, <code>IFERROR</code>), so it works in any recent version of Excel.</p>
+
+<h2>Step 1: a metrics table</h2>
+<p>Create a sheet named <code>Metrics</code> with headers in row 1 and one metric per row from row 2:</p>
+<table>
+<thead><tr><th>A Metric</th><th>B Direction</th><th>C Weight</th><th>D Target</th><th>E Threshold</th><th>F Payout at threshold</th><th>G Stretch</th><th>H Max payout</th></tr></thead>
+<tbody>
+<tr><td>Projects completed</td><td>Higher</td><td>30%</td><td>12</td><td>80%</td><td>50%</td><td>125%</td><td>150%</td></tr>
+<tr><td>Customer satisfaction</td><td>Higher</td><td>25%</td><td>4.5</td><td>90%</td><td>50%</td><td>110%</td><td>150%</td></tr>
+<tr><td>Quality score</td><td>Higher</td><td>20%</td><td>95</td><td>90%</td><td>50%</td><td>105%</td><td>150%</td></tr>
+<tr><td>Error rate</td><td>Lower</td><td>15%</td><td>2.0</td><td>80%</td><td>50%</td><td>150%</td><td>150%</td></tr>
+<tr><td>Manager review</td><td>Higher</td><td>10%</td><td>4</td><td>75%</td><td>50%</td><td>125%</td><td>150%</td></tr>
+</tbody></table>
+<p>Threshold and stretch are percentages of target. Read the first row as: below 80% of target (9.6 projects) the metric pays nothing; at 80% it pays 50%; at target it pays 100%; at 125% of target (15 projects) it reaches the 150% maximum and stops. Add a check cell under the table, <code>=SUM(C2:C6)</code>, and do not go further until it shows 100%. Weights that add to 95% quietly cut every bonus by 5%.</p>
+
+<h2>Step 2: the employee sheet</h2>
+<p>Create a sheet named <code>Scores</code>. Put the name in A, annual salary in B, bonus target % in C, and the five actual results in D to H, in the same order as the metrics. The worked example below follows one person: salary 58,000, bonus target 20%, actuals 15, 4.4, 93, 2.4 and 4.</p>
+
+<h2>Step 3: attainment</h2>
+<p>Attainment is how close the actual is to the target. For a "higher is better" metric it is actual &divide; target. For "lower is better" it is target &divide; actual, so an error rate of 1.5 against a target of 2.0 scores 133%, not 75%. In <code>I2</code> (attainment for metric 1):</p>
+<pre><code>=IF(Metrics!$B$2="Lower", IF(D2&lt;=0, Metrics!$G$2, Metrics!$D$2/D2), D2/Metrics!$D$2)</code></pre>
+<p>The inner <code>IF</code> handles an actual of zero on a lower-is-better metric (zero errors). Instead of dividing by zero, it awards the stretch level. Repeat in J2 to M2 for metrics 2 to 5, pointing at rows 3 to 6 of <code>Metrics</code> and columns E to H of <code>Scores</code>. Our example returned 125%, 97.8%, 97.9%, 83.3% (2.0 &divide; 2.4) and 100%.</p>
+
+<h2>Step 4: the payout curve</h2>
+<p>Now turn attainment into a payout percentage. There are three zones: below threshold pays 0; between threshold and target the payout rises in a straight line from "payout at threshold" to 100%; above target it rises from 100% to the maximum at the stretch level, then stays flat. In <code>N2</code>:</p>
+<pre><code>=IF(I2&lt;Metrics!$E$2, 0,
+ IF(I2&lt;=1, Metrics!$F$2+(I2-Metrics!$E$2)/(1-Metrics!$E$2)*(1-Metrics!$F$2),
+ MIN(Metrics!$H$2, 1+(I2-1)/(Metrics!$G$2-1)*(Metrics!$H$2-1))))</code></pre>
+<p>Check it with the example. Customer satisfaction attainment was 97.8% against a 90% threshold, so the payout is 50% + (97.8% &minus; 90%) &divide; 10% &times; 50% = 88.9%. Projects hit exactly 125%, the stretch level, so they paid the 150% maximum. The error rate, at 83.3% against an 80% threshold, paid 58.3%. Copy the formula to O2:R2 with the matching metric rows.</p>
+<p>A threshold of 0% and a payout at threshold of 0% gives a plain linear plan (90% of target pays 90%). Setting max payout to 100% turns off upside.</p>
+
+<h2>Step 5: weighted score and bonus</h2>
+<p>The weighted score is each payout times its weight. In <code>S2</code>:</p>
+<pre><code>=N2*Metrics!$C$2+O2*Metrics!$C$3+P2*Metrics!$C$4+Q2*Metrics!$C$5+R2*Metrics!$C$6</code></pre>
+<p>For our example: 150% &times; 30% + 88.9% &times; 25% + 89.5% &times; 20% + 58.3% &times; 15% + 100% &times; 10% = 103.9%. A score of 100% means every target was met exactly. Then the bonus before any cap, in <code>T2</code>, with a company multiplier in a cell such as <code>Metrics!$K$1</code> (100% if the company hit its plan, 105% in our example):</p>
+<pre><code>=B2*C2*S2*Metrics!$K$1</code></pre>
+<p>58,000 &times; 20% = 11,600 target bonus, &times; 103.9% &times; 105% = 12,651.</p>
+
+<h2>Step 6: a bonus pool cap</h2>
+<p>If finance gives you a fixed pool, add up every bonus before cap, for example in <code>Metrics!K2</code>: <code>=SUM(Scores!T2:T101)</code>. Put the cap in <code>Metrics!K3</code> and the scale-down factor in <code>Metrics!K4</code>:</p>
+<pre><code>=IF(OR(Metrics!K3="", Metrics!K2&lt;=Metrics!K3), 1, Metrics!K3/Metrics!K2)</code></pre>
+<p>The final bonus in <code>U2</code> is then <code>=T2*Metrics!$K$4</code>. In the sample, 20 employees earned 156,215 before the cap and the pool was 150,000, so the factor was 96.0% and our example's bonus became 12,148. The final bonuses added up to exactly 150,000. Everyone is scaled by the same factor, so the ranking does not change. Trimming only the largest bonuses would change it.</p>
+
+<h2>Step 7: checks before anyone is paid</h2>
+<ul>
+<li><strong>Weights total 100%.</strong> <code>=ROUND(SUM(Metrics!C2:C6),4)=1</code> should be TRUE.</li>
+<li><strong>No missing results.</strong> A blank actual reads as 0 and can wipe out a metric. <code>=COUNTBLANK(Scores!D2:H21)</code> should be 0 for your filled rows.</li>
+<li><strong>Total matches the pool.</strong> <code>=SUM(Scores!U2:U101)</code> should equal the cap when the cap applies.</li>
+<li><strong>Hand-check three people.</strong> One above target, one near threshold, one below. If those agree with a calculator, the formulas are right.</li>
+</ul>
+<p>These steps give a bonus <em>calculation</em>. The amounts are before tax and deductions. Check your plan rules, contracts and local payroll requirements before paying, because this is not payroll, tax or legal advice.</p>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout, the <a href="https://jhlabs.gumroad.com/" data-product="bonus">Employee Performance Bonus Calculator &ndash; Excel Template</a> (US$15) is available in the JH Labs store. It adds a summary by role and a printable bonus statement for each employee. The method above works with no purchase. For variable pay tied to sales, see our <a href="sales-commission-calculator-excel-tiered-marginal-retroactive.html">tiered sales commission tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
