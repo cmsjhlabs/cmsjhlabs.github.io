@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build a Job Estimate and Quote in Excel (Markup, Margin, Tax, Deposit) | JH Labs</title>
+<meta name="description" content="Build a job estimate and customer quote in Excel: a price list with VLOOKUP, markup by item type, a margin check, tax, deposit and a quote log.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/job-estimate-quote-excel-markup-margin-tax-deposit.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Build a Job Estimate and Quote in Excel (Markup, Margin, Tax, Deposit) | JH Labs">
+<meta property="og:description" content="Build a job estimate and customer quote in Excel: a price list with VLOOKUP, markup by item type, a margin check, tax, deposit and a quote log.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/job-estimate-quote-excel-markup-margin-tax-deposit.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Build a Job Estimate and Quote in Excel (Markup, Margin, Tax, Deposit)",
+ "description": "Build a job estimate and customer quote in Excel: a price list with VLOOKUP, markup by item type, a margin check, tax, deposit and a quote log.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/job-estimate-quote-excel-markup-margin-tax-deposit.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Build a Job Estimate and Quote in Excel (Markup, Margin, Tax, Deposit)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Trades and service businesses lose money on quotes in two quiet ways: a cost that was never added, and a markup that looked healthy but left a thin margin once a discount went on. A spreadsheet fixes both if it is built in the right order: a price list, an estimate that looks items up, a margin check, then the customer totals. This tutorial builds that in Excel with a small landscaping job as the example. I built the test workbook in LibreOffice and checked every figure below against a hand calculation. The functions used (<code>VLOOKUP</code>, <code>ROUND</code>, <code>SUMIFS</code>, <code>COUNTIF</code>) work in any Excel from 2010 on.</p>
+
+<h2>Step 1: default markups by type</h2>
+<p>Different kinds of cost usually carry different markups. Labour often carries the most, materials less, subcontractors least. Create a sheet named <code>Markups</code> with the type in column A and its markup in column B, from row 2:</p>
+<table>
+<thead><tr><th>Type</th><th>Markup</th></tr></thead>
+<tbody>
+<tr><td>Labour</td><td>80%</td></tr>
+<tr><td>Material</td><td>35%</td></tr>
+<tr><td>Equipment</td><td>35%</td></tr>
+<tr><td>Subcontract</td><td>15%</td></tr>
+</tbody></table>
+<p>These are example figures, not advice. Use rates that cover your overheads and the profit you need.</p>
+
+<h2>Step 2: a price list</h2>
+<p>Create a sheet named <code>Prices</code> with these headers in row 1: Code, Description, Type, Unit, Cost, Own markup, Markup used. Cost is what the item costs <em>you</em>, excluding any tax you can claim back. Own markup is optional: fill it only for items that need a different markup from their type. My four test items were:</p>
+<table>
+<thead><tr><th>Code</th><th>Description</th><th>Type</th><th>Unit</th><th>Cost</th><th>Own markup</th></tr></thead>
+<tbody>
+<tr><td>LAB-01</td><td>Landscaper</td><td>Labour</td><td>hr</td><td>38.00</td><td></td></tr>
+<tr><td>MAT-01</td><td>Buffalo turf</td><td>Material</td><td>m&sup2;</td><td>7.40</td><td></td></tr>
+<tr><td>MAT-05</td><td>Pavers 400x400</td><td>Material</td><td>m&sup2;</td><td>42.00</td><td></td></tr>
+<tr><td>EQP-03</td><td>Skip bin 6 m&sup3;</td><td>Equipment</td><td>each</td><td>390.00</td><td>10%</td></tr>
+</tbody></table>
+<p>In <code>G2</code>, work out the markup that applies, then fill down to row 300:</p>
+<pre><code>=IF(ISNUMBER(F2), F2, IFERROR(VLOOKUP(C2, Markups!$A$2:$B$5, 2, FALSE), 0))</code></pre>
+<p><code>ISNUMBER(F2)</code> is false for an empty cell, so a blank Own markup falls back to the type's default. Note that this test must point at the cell itself. If you test the result of a <code>VLOOKUP</code> that lands on an empty cell instead, Excel returns 0, which <em>is</em> a number, and the item would silently get a 0% markup. The skip bin returned 10%; the other three took their type defaults.</p>
+
+<h2>Step 3: the estimate lines</h2>
+<p>Create a sheet named <code>Estimate</code> with headers in row 1: Code, Qty, Description, Unit, Cost, Markup, Sell each, Line total, Line cost. You type only the code and quantity. Add a drop-down to column A with Data, Data Validation, List, source <code>=Prices!$A$2:$A$300</code>. Then in row 2:</p>
+<pre><code>C2: =IFERROR(VLOOKUP(A2, Prices!$A$2:$G$300, 2, FALSE), "")
+D2: =IFERROR(VLOOKUP(A2, Prices!$A$2:$G$300, 4, FALSE), "")
+E2: =IFERROR(VLOOKUP(A2, Prices!$A$2:$G$300, 5, FALSE), 0)
+F2: =IFERROR(VLOOKUP(A2, Prices!$A$2:$G$300, 7, FALSE), 0)
+G2: =ROUND(E2*(1+F2), 2)
+H2: =ROUND(B2*G2, 2)
+I2: =B2*E2</code></pre>
+<p>Fill down to row 41 for 40 lines. Rounding the sell price to cents before multiplying by the quantity matters: it is the unit price the customer will see, so quantity &times; unit price must equal the line total on the printed quote. Turf at 7.40 + 35% is 9.99 per m&sup2;, and 40 m&sup2; is 399.60.</p>
+<p>My test job used 16 hours of labour, 40 m&sup2; of turf, 12 m&sup2; of pavers and one skip bin. The line totals were 1,094.40, 399.60, 680.40 and 429.00.</p>
+
+<h2>Step 4: markup is not margin</h2>
+<p>This is the step that protects your profit. Markup is profit as a share of <em>cost</em>; margin is profit as a share of the <em>sell price</em>. An item that costs 100 and sells for 125 has a 25% markup but only a 20% margin (25 / 125). If your business needs a 30% margin, a 30% markup will not get you there. To convert, margin = markup / (1 + markup), and markup = margin / (1 &minus; margin).</p>
+
+<h2>Step 5: totals, discount, tax and deposit</h2>
+<p>Put labels in column K and these formulas in column L of the Estimate sheet. Type the discount %, tax rate, deposit % and target margin as plain values in L2, L5, L8 and L13:</p>
+<pre><code>L1  Subtotal:        =SUM(H2:H41)
+L2  Discount %:      3%
+L3  Discount:        =ROUND(L1*L2, 2)
+L4  Net (ex tax):    =L1-L3
+L5  Tax rate:        10%
+L6  Tax:             =ROUND(L4*L5, 2)
+L7  Total:           =L4+L6
+L8  Deposit %:       25%
+L9  Deposit:         =ROUND(L7*L8, 2)
+L10 Balance:         =L7-L9
+L11 Total cost:      =SUM(I2:I41)
+L12 Margin:          =IF(L4=0, 0, (L4-L11)/L4)
+L13 Target margin:   30%
+L14 Check:           =IF(L12&lt;L13, "Below target", "OK")</code></pre>
+<p>On the test job the subtotal was 2,603.40 and the cost 1,798.00. The 3% discount was 78.10, leaving 2,525.30 before tax. Tax at 10% was 252.53, so the total was 2,777.83. The 25% deposit was 694.46 and the balance 2,083.37.</p>
+<p>Look at the margin. Before the discount it was 30.9%, above the 30% target. After a 3% discount it fell to 28.8% (727.30 profit on 2,525.30), and the check showed "Below target". The discount came straight out of profit, which is why the margin must be measured on the price after discount, not on the line prices. Add a conditional formatting rule that turns L14 red when it says "Below target" and you will see the problem before the quote goes out.</p>
+<p>If you show prices to customers including tax, the tax part of a tax-inclusive total is <code>=ROUND(L7-L7/(1+L5), 2)</code>. On 2,777.83 at 10% it returned 252.53, the same as the tax added above. Tax rules differ by country and business; check with your adviser which rate applies to you.</p>
+
+<h2>Step 6: a quote log and win rate</h2>
+<p>Quoting is only half the job; following up is the other half. Create a sheet named <code>Log</code> with headers: Quote no., Date, Customer, Value, Status, Follow-up date, Flag. Use a drop-down for Status with the values Sent, Accepted, Declined and Expired. In <code>G2</code>, fill down:</p>
+<pre><code>=IF(AND(E2="Sent", ISNUMBER(F2), F2&lt;TODAY()), "Follow up", "")</code></pre>
+<p>The <code>ISNUMBER</code> test stops a blank follow-up date from counting as overdue. Then three summary figures:</p>
+<pre><code>Win rate:      =IFERROR(COUNTIF(E2:E500,"Accepted")/(COUNTIF(E2:E500,"Accepted")+COUNTIF(E2:E500,"Declined")+COUNTIF(E2:E500,"Expired")), 0)
+Open pipeline: =SUMIFS(D2:D500, E2:E500, "Sent")
+Follow-ups:    =COUNTIF(G2:G500, "Follow up")</code></pre>
+<p>My test log had ten quotes: four accepted, three declined, one expired and two still sent. The win rate returned 50% (4 of 8 decided quotes); quotes still out are left out because they have no answer yet. The open pipeline was 6,927.83, the two sent quotes of 2,777.83 and 4,150.00 added together. One of them was past its follow-up date and was flagged.</p>
+
+<h2>Keeping it accurate</h2>
+<ul>
+<li><strong>Update costs when suppliers change prices.</strong> Every estimate after that picks up the new figure.</li>
+<li><strong>Price one-off items honestly.</strong> Add them to the price list, even for a single job, so they carry a markup.</li>
+<li><strong>Record every quote, including the ones you lose.</strong> The win rate is only useful with the declines in it.</li>
+<li><strong>Review your markups against your margin target</strong> a few times a year, using real jobs.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with a printable one-page quote, a dashboard and override columns, the <a href="https://jhlabs.gumroad.com/" data-product="quote">Job Estimate &amp; Quote Builder</a> (an Excel template, US$15) is available in the JH Labs store. The method above works with no purchase. For related trackers, see our <a href="track-freelance-hours-invoice-excel.html">freelance hours and invoice tutorial</a> and the <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">simple CRM and sales pipeline guide</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
