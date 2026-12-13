@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Freelance Hourly Rate Calculator: Hourly, Day Rate and Project Price | JH Labs</title>
+<meta name="description" content="Free freelance hourly rate calculator: enter desired income, expenses, tax set-aside, weeks off and billable hours to get your minimum hourly rate, day rate and project price. Runs in your browser.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/freelance-hourly-rate-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Free Freelance Hourly Rate Calculator: Hourly, Day Rate and Project Price | JH Labs">
+<meta property="og:description" content="Free freelance hourly rate calculator: enter desired income, expenses, tax set-aside, weeks off and billable hours to get your minimum hourly rate, day rate and project price. Runs in your browser.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/freelance-hourly-rate-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Free Freelance Hourly Rate Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/freelance-hourly-rate-calculator.html",
+ "description": "Free freelance hourly rate calculator: enter desired income, expenses, tax set-aside, weeks off and billable hours to get your minimum hourly rate, day rate and project price. Runs in your browser.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a good tax and savings set-aside percentage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on your country, income level and whether you contribute to retirement savings. This calculator does not guess: you enter the percentage. A local accountant or your tax authority can tell you what applies to you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why are my billable hours lower than my working hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Selling, invoicing, email, learning and admin are real work that nobody pays for directly. The non-billable percentage spreads that cost across the hours you can charge for."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the day rate worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hourly rate multiplied by billable hours in an average day, which is billable hours per week divided by five. It is not hourly rate times eight, because not every hour of a day is billable."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I charge exactly the minimum rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is the minimum that meets your income goal under your assumptions. Quote above it where the market allows, to cover profit, slow months and unexpected costs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this send my numbers anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. All calculations run in your browser and nothing is stored or transmitted."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Free Freelance Hourly Rate Calculator</h1>
+<p>Work out the minimum hourly and day rate you need to hit your income goal after expenses, tax set-aside, time off and non-billable hours, then price a project with a buffer.</p>
+<section class="tool" aria-label="Freelance hourly rate calculator">
+<div class="grid2">
+<div><label for="income">Desired annual take-home income</label><input id="income" type="number" min="0" step="any" value="60000"></div>
+<div><label for="expenses">Annual business expenses</label><input id="expenses" type="number" min="0" step="any" value="10000"></div>
+<div><label for="setaside">Tax and savings set-aside (%)</label><input id="setaside" type="number" min="0" max="99" step="any" value="25"></div>
+<div><label for="weeksoff">Weeks off per year (holiday, sick, public holidays)</label><input id="weeksoff" type="number" min="0" max="51" step="any" value="6"></div>
+<div><label for="hours">Working hours per week</label><input id="hours" type="number" min="0" step="any" value="40"></div>
+<div><label for="nonbill">Non-billable share of those hours (%)</label><input id="nonbill" type="number" min="0" max="99" step="any" value="25"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oHourly">-</b><span>Minimum hourly rate</span></div>
+<div><b id="oDay">-</b><span>Day rate</span></div>
+<div><b id="oRev">-</b><span>Revenue needed per year</span></div>
+<div><b id="oBill">-</b><span>Billable hours per year</span></div>
+</div>
+<h2>Project price helper</h2>
+<div class="grid2">
+<div><label for="phours">Estimated project hours</label><input id="phours" type="number" min="0" step="any" value="50"></div>
+<div><label for="pbuffer">Buffer for overruns and scope creep (%)</label><input id="pbuffer" type="number" min="0" step="any" value="20"></div>
+</div>
+<div class="out" aria-live="polite">
+<div><b id="pBase">-</b><span>Hours x rate</span></div>
+<div><b id="pPrice">-</b><span>Suggested project price</span></div>
+</div>
+</section>
+<aside class="cta"><h2>Charge it, track it, get paid</h2>
+<p>A rate only works if you log the hours and send invoices on time. The <a href="https://jhlabs.gumroad.com/l/cncor">Freelancer Invoice &amp; Time Tracker</a> (Excel) logs billable hours, generates invoices with tax and flags overdue payments.</p>
+<a class="btn" href="https://jhlabs.gumroad.com/l/cncor">Freelancer Invoice &amp; Time Tracker</a></aside>
+<h2>How the minimum hourly rate is calculated</h2>
+<p>Most freelancers set their rate by guessing what a salary would be per hour, then forgetting that they pay their own costs, tax, holidays and admin time. This calculator works backwards from the money you need, so the rate covers everything. It uses a few steps.</p>
+<p>First, revenue needed = desired take-home / (1 - set-aside %) + business expenses. Your expenses come out of revenue first, and the set-aside (tax, super or retirement, a safety buffer: you choose the percentage, because it depends on your country and situation) comes out of what remains. Second, billable hours per year = (52 - weeks off) x working hours per week x (1 - non-billable %). Finally, hourly rate = revenue needed / billable hours. The day rate is that rate times a day's share of billable hours (billable hours per week / 5).</p>
+<p><strong>Worked example.</strong> You want 60,000 take-home, expect 10,000 of expenses and set aside 25%. Revenue needed = 60,000 / 0.75 + 10,000 = 90,000. You take 6 weeks off, leaving 46 working weeks, and work 40 hours a week, of which 25% is non-billable (admin, sales, email), so 30 billable hours a week. Billable hours per year = 46 x 30 = 1,380. Hourly rate = 90,000 / 1,380 = 65.22. Day rate = 65.22 x 6 billable hours = 391.30.</p>
+<h2>Pricing projects with a buffer</h2>
+<p>For fixed-price work, multiply your estimated hours by the hourly rate, then add a buffer. Estimates are nearly always too low, and revisions and extra meetings are unpaid at a fixed price. A buffer of 15 to 30 percent is common, higher for unfamiliar work or difficult clients. With 50 hours at 65.22 the base is 3,260.87, and a 20% buffer gives 3,913.04.</p>
+<p>Treat the result as a floor, not a target. Your market, experience and the value you deliver may justify more, and a rate that only just covers your costs leaves no room for profit, training or a slow month. If the answer looks too high for your market, adjust the levers: cut expenses, raise billable hours by reducing admin, or accept a lower take-home for now.</p>
+<p class="meta">Not financial advice. This calculator is for general planning and education only. Check your numbers with a qualified accountant before making business decisions.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is a good tax and savings set-aside percentage?</summary><p>It depends on your country, income level and whether you contribute to retirement savings. This calculator does not guess: you enter the percentage. A local accountant or your tax authority can tell you what applies to you.</p></details><details><summary>Why are my billable hours lower than my working hours?</summary><p>Selling, invoicing, email, learning and admin are real work that nobody pays for directly. The non-billable percentage spreads that cost across the hours you can charge for.</p></details><details><summary>How is the day rate worked out?</summary><p>Hourly rate multiplied by billable hours in an average day, which is billable hours per week divided by five. It is not hourly rate times eight, because not every hour of a day is billable.</p></details><details><summary>Should I charge exactly the minimum rate?</summary><p>No. It is the minimum that meets your income goal under your assumptions. Quote above it where the market allows, to cover profit, slow months and unexpected costs.</p></details><details><summary>Does this send my numbers anywhere?</summary><p>No. All calculations run in your browser and nothing is stored or transmitted.</p></details>
+<aside class="note"><p>Related: <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="freelance-rate-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f(n,d){return isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d}):'-'}
+function update(){
+var r=FreelanceRateCalc.hourlyRate({income:$('income').value,expenses:$('expenses').value,setAsidePct:$('setaside').value,weeksOff:$('weeksoff').value,hoursPerWeek:$('hours').value,nonBillablePct:$('nonbill').value});
+$('msg').textContent=r.valid?'':'Check your inputs: set-aside and non-billable must be under 100%, weeks off under 52, and billable hours above zero.';
+if(r.valid){$('oHourly').textContent=f(r.hourly);$('oDay').textContent=f(r.day);$('oRev').textContent=f(r.revenueNeeded,0);$('oBill').textContent=f(r.billableHoursPerYear,0);
+var p=FreelanceRateCalc.projectPrice({hours:$('phours').value,rate:r.hourly,bufferPct:$('pbuffer').value});$('pBase').textContent=f(p.base);$('pPrice').textContent=f(p.price)}
+else{['oHourly','oDay','oRev','oBill','pBase','pPrice'].forEach(function(i){$(i).textContent='-'})}}
+document.querySelector('.tool').addEventListener('input',update);update();
+})();
+</script>
+</body>
+</html>
