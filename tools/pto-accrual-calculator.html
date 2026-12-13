@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTO Accrual Calculator: Leave Balance &amp; Year-End Projection (Free) | JH Labs</title>
+<meta name="description" content="Free PTO and annual leave accrual calculator. Enter your yearly entitlement in days or hours, accrual frequency, start date, leave taken, carry-over and any cap to see accrued leave, balance and year-end projection.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/pto-accrual-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="PTO Accrual Calculator: Leave Balance &amp; Year-End Projection (Free) | JH Labs">
+<meta property="og:description" content="Free PTO and annual leave accrual calculator. Enter your yearly entitlement in days or hours, accrual frequency, start date, leave taken, carry-over and any cap to see accrued leave, balance and year-end projection.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/pto-accrual-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "PTO Accrual Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/pto-accrual-calculator.html",
+ "description": "Free PTO and annual leave accrual calculator. Enter your yearly entitlement in days or hours, accrual frequency, start date, leave taken, carry-over and any cap to see accrued leave, balance and year-end projection.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is PTO accrual per pay period calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the annual entitlement by the number of accrual periods in a year: 52 for weekly, 26 for fortnightly, 24 for semi-monthly and 12 for monthly. For example, 80 hours a year accrued fortnightly is 80 / 26 = 3.08 hours per period."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my accrued figure lower than I expected?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator only counts complete periods. If you are part way through a period, that partial period is not included until it ends. Some employers accrue daily or round differently, so your payslip may differ slightly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the cap work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many policies stop accrual once your balance reaches a maximum. If you enter a cap, the current balance and the year-end projection are limited to it and the calculator tells you when the cap is reached."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where does my entitlement come from?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From your own contract, company policy or employment law where you work. This tool does not know those rules, so it uses the figures you enter. It is not legal or HR advice."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>PTO Accrual Calculator</h1>
+<p>Work out how much paid time off or annual leave you have accrued so far this year, your current balance and what it should be at year end. It works in days or hours and for weekly, fortnightly, semi-monthly or monthly accrual.</p>
+<section class="tool" aria-label="PTO accrual calculator">
+<div class="grid2">
+<div><label for="ent">Annual entitlement</label><input id="ent" type="number" min="0" step="any" value="20"></div>
+<div><label for="unit">Unit</label><select id="unit"><option value="days">Days</option><option value="hours">Hours</option></select></div>
+<div><label for="freq">Accrual frequency</label><select id="freq"><option value="weekly">Weekly (52 per year)</option><option value="fortnightly">Fortnightly / bi-weekly (26 per year)</option><option value="semimonthly">Semi-monthly (24 per year)</option><option value="monthly" selected>Monthly (12 per year)</option></select></div>
+<div><label for="ys">Leave year starts</label><input id="ys" type="date"></div>
+<div><label for="sd">Your start date (if you joined mid-year, optional)</label><input id="sd" type="date"></div>
+<div><label for="asof">Calculate as of</label><input id="asof" type="date"></div>
+<div><label for="taken">Already taken this year</label><input id="taken" type="number" min="0" step="any" value="3"></div>
+<div><label for="carry">Carried over from last year</label><input id="carry" type="number" min="0" step="any" value="0"></div>
+<div><label for="cap">Maximum balance cap (optional)</label><input id="cap" type="number" min="0" step="any" placeholder="No cap"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oPer">-</b><span>Accrued per period</span></div>
+<div><b id="oAcc">-</b><span id="lAcc">Accrued so far this year</span></div>
+<div><b id="oBal">-</b><span>Current balance (carry-over + accrued - taken)</span></div>
+<div><b id="oProj">-</b><span id="lProj">Projected year-end balance</span></div>
+</div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How to use the PTO accrual calculator</h2>
+<p>Enter the yearly entitlement from your contract, employee handbook or local law, choose whether it is counted in days or hours, and pick how often it accrues. Set the date your leave year starts (often 1 January, or your work anniversary) and, if you joined part way through the year, your start date. Add the leave you have already taken, anything carried over from last year and the maximum balance if your policy has one.</p>
+<p>The calculator divides the entitlement evenly across the periods in a year (52, 26, 24 or 12) and counts only <strong>complete</strong> periods since your accrual start. Weekly and fortnightly periods run every 7 or 14 days from that date, monthly periods run month to month from it, and semi-monthly periods are two per month (the second one after 15 days). Your balance is carry-over + accrued - taken. The year-end projection assumes you take no more leave before the year ends. If a cap is set, both figures are limited to it.</p>
+<p><strong>Worked example.</strong> 20 days a year, accrued monthly, leave year from 1 January 2027, joined on 1 April 2027, 3 days taken, checked on 31 August 2027. Each month accrues 20 / 12 = 1.67 days. Five full months have passed (April to August), so 8.33 days have accrued and the balance is 5.33 days. By 31 December nine months will have accrued, 15 days, so the projected balance is 12 days if no more leave is taken.</p>
+<p class="meta">This is a generic calculator, not legal, HR or payroll advice. Your actual entitlement, accrual method, rounding, carry-over and cap rules come from your own employment contract, company policy or the law where you work, and they can differ from the simple even-accrual model used here. Check with your employer or payroll team. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How is PTO accrual per pay period calculated?</summary><p>Divide the annual entitlement by the number of accrual periods in a year: 52 for weekly, 26 for fortnightly, 24 for semi-monthly and 12 for monthly. For example, 80 hours a year accrued fortnightly is 80 / 26 = 3.08 hours per period.</p></details><details><summary>Why is my accrued figure lower than I expected?</summary><p>The calculator only counts complete periods. If you are part way through a period, that partial period is not included until it ends. Some employers accrue daily or round differently, so your payslip may differ slightly.</p></details><details><summary>How does the cap work?</summary><p>Many policies stop accrual once your balance reaches a maximum. If you enter a cap, the current balance and the year-end projection are limited to it and the calculator tells you when the cap is reached.</p></details><details><summary>Where does my entitlement come from?</summary><p>From your own contract, company policy or employment law where you work. This tool does not know those rules, so it uses the figures you enter. It is not legal or HR advice.</p></details>
+<p>If you manage leave for a team, the <a href="https://jhlabs.gumroad.com/" data-product="leave">Employee Leave &amp; PTO Tracker 2027</a> (an Excel template, US$15) tracks balances for several leave types with a year planner. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="pto-accrual-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f(n){return isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'-'}
+function d(s){return s?new Date(s+'T00:00:00Z').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'-'}
+function iso(dt){return dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2)}
+function update(){var u=' '+$('unit').value,r=PtoAccrualCalc.accrual({entitlement:$('ent').value,frequency:$('freq').value,yearStart:$('ys').value,startDate:$('sd').value,asOf:$('asof').value,taken:$('taken').value,carryOver:$('carry').value,cap:$('cap').value}),msg=[];
+if(!r.valid){$('msg').textContent='Enter an entitlement above zero and valid dates.';['oPer','oAcc','oBal','oProj'].forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+if(r.beforeStart)msg.push('The "as of" date is before accrual starts, so nothing has accrued yet.');
+if(r.afterYearEnd)msg.push('The "as of" date is after this leave year ends ('+d(r.yearEnd)+'), so the full year is shown.');
+if(r.negative)msg.push('You have taken more than you have accrued: the balance is negative.');
+if(r.capped)msg.push('Your balance has reached the cap, so accrual would stop.');
+$('msg').textContent=msg.join(' ');
+$('oPer').textContent=f(r.perPeriod)+u;$('oAcc').textContent=f(r.accrued)+u;$('lAcc').textContent='Accrued so far ('+r.periodsSoFar+' of '+r.periodsPerYear+' periods)';
+$('oBal').textContent=f(r.balance)+u;$('oProj').textContent=f(r.projected)+u;$('lProj').textContent='Projected balance on '+d(r.yearEnd)+(r.projectedCapped?' (capped)':'')+', if no more leave is taken';
+$('note').textContent='Accrual counted from '+d(r.accrualStart)+'. Full-year accrual for this leave year: '+f(r.yearAccrued)+u+' ('+r.periodsByYearEnd+' periods).'}
+var now=new Date();$('ys').value=now.getFullYear()+'-01-01';$('asof').value=iso(now);
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>
