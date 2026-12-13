@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Inventory Tracking in Excel: Stock Levels, Reorder Points and Low-Stock Alerts | JH Labs</title>
+<meta name="description" content="Build an inventory tracker in Excel: a movements log, on-hand stock with SUMIFS, reorder points from lead time and daily use, low-stock alerts, suggested order quantities and stock value. Works in Excel 2019.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/simple-inventory-tracking-excel-reorder-points.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Simple Inventory Tracking in Excel: Stock Levels, Reorder Points and Low-Stock Alerts | JH Labs">
+<meta property="og:description" content="Build an inventory tracker in Excel: a movements log, on-hand stock with SUMIFS, reorder points from lead time and daily use, low-stock alerts, suggested order quantities and stock value. Works in Excel 2019.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/simple-inventory-tracking-excel-reorder-points.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Simple Inventory Tracking in Excel: Stock Levels, Reorder Points and Low-Stock Alerts",
+ "description": "Build an inventory tracker in Excel: a movements log, on-hand stock with SUMIFS, reorder points from lead time and daily use, low-stock alerts, suggested order quantities and stock value. Works in Excel 2019.",
+ "datePublished": "2026-12-13",
+ "dateModified": "2026-12-13",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/simple-inventory-tracking-excel-reorder-points.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Simple Inventory Tracking in Excel: Stock Levels, Reorder Points and Low-Stock Alerts</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-13">13 December 2026</time></p>
+<p>Running out of a best seller costs sales, and over-ordering slow movers ties up cash. You do not need inventory software to avoid both. Two sheets, a handful of <code>SUMIFS</code> formulas and one status column will show what you hold, when to reorder and how much to order. This tutorial uses classic functions that work in Excel 2019 and earlier. I built the workbook and recalculated it in LibreOffice against sample data, then checked every number below by hand.</p>
+
+<h2>Step 1: the Items sheet</h2>
+<p>Create a sheet named <code>Items</code>, one row per product, with these headers in row 1:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+<tbody>
+<tr><td>SKU</td><td>Item</td><td>Opening</td><td>Unit cost</td><td>Lead time (days)</td><td>Safety stock</td></tr>
+<tr><td>A100</td><td>Widget</td><td>50</td><td>4</td><td>7</td><td>10</td></tr>
+<tr><td>B200</td><td>Gadget</td><td>20</td><td>9.5</td><td>14</td><td>5</td></tr>
+<tr><td>C300</td><td>Gizmo</td><td>100</td><td>2</td><td>5</td><td>20</td></tr>
+</tbody></table>
+<p>Opening is the count on the day you start tracking. Lead time is how many days your supplier takes to deliver. Safety stock is a buffer for late deliveries or a sales spike. Put an as-of date in <code>N1</code>, for example 1 December 2026, or use <code>=TODAY()</code> for a live sheet.</p>
+
+<h2>Step 2: the Moves sheet</h2>
+<p>Create a sheet named <code>Moves</code>. Every delivery and every sale is one row, and you never overwrite a stock count:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+<tbody>
+<tr><td>Date</td><td>SKU</td><td>Type</td><td>Qty</td></tr>
+<tr><td>2026-11-05</td><td>A100</td><td>IN</td><td>40</td></tr>
+<tr><td>2026-11-10</td><td>A100</td><td>OUT</td><td>30</td></tr>
+<tr><td>2026-11-20</td><td>A100</td><td>OUT</td><td>45</td></tr>
+</tbody></table>
+<p>Type is either <code>IN</code> (stock received) or <code>OUT</code> (sold or used). Qty is always positive. Add a data validation list on column C so a typo like "Out " cannot slip in. A log like this is easy to export from a till or shop system, and our guide to <a href="merge-csv-files-different-columns.html">merging CSV files</a> helps if the data comes from several places.</p>
+
+<h2>Step 3: on-hand stock</h2>
+<p>On hand is opening stock plus everything received minus everything sold. In <code>G2</code> of the Items sheet:</p>
+<pre><code>=C2+SUMIFS(Moves!$D$2:$D$500, Moves!$B$2:$B$500, A2, Moves!$C$2:$C$500, "IN")
+  -SUMIFS(Moves!$D$2:$D$500, Moves!$B$2:$B$500, A2, Moves!$C$2:$C$500, "OUT")</code></pre>
+<p>Fill it down. The formulas reference rows 2 to 500; extend them if your log grows. In my test the Widget showed 50 + 40 - 75 = 15, the Gadget 20 - 10 = 10, and the Gizmo 100 - 40 + 60 = 120.</p>
+
+<h2>Step 4: daily use and the reorder point</h2>
+<p>A reorder point is the stock level at which you should place an order, so the new stock arrives before you run out. The standard formula is: daily use times lead time, plus safety stock. First, average daily use over the last 30 days, in <code>H2</code>:</p>
+<pre><code>=SUMIFS(Moves!$D$2:$D$500, Moves!$B$2:$B$500, A2, Moves!$C$2:$C$500, "OUT",
+        Moves!$A$2:$A$500, "&gt;"&amp;($N$1-30), Moves!$A$2:$A$500, "&lt;="&amp;$N$1)/30</code></pre>
+<p>The two date conditions form a half-open window: after 30 days ago, up to and including the as-of date. The <a href="excel-kpi-dashboard-this-year-vs-last-year.html">KPI dashboard tutorial</a> uses the same pattern. Sales older than the window, such as a Gizmo sale on 1 October, are correctly ignored. Then the reorder point in <code>I2</code>:</p>
+<pre><code>=ROUNDUP(H2*E2, 0) + F2</code></pre>
+<p>Rounding up matters, because you cannot stock 17.5 units. For the Widget, daily use is 75 / 30 = 2.5 units, lead time is 7 days, so 17.5 rounds up to 18, plus 10 safety stock gives a reorder point of 28. The Gadget came out at 10 and the Gizmo at 25.</p>
+
+<h2>Step 5: the low-stock alert</h2>
+<p>In <code>J2</code>, compare on hand with the reorder point:</p>
+<pre><code>=IF(G2&lt;=I2, "REORDER", IF(G2&lt;=I2*1.25, "Low", "OK"))</code></pre>
+<p>"REORDER" means order now. "Low" is an early warning when stock is within 25 percent of the trigger. Use <code>&lt;=</code>, not <code>&lt;</code>, so a product sitting exactly at its reorder point is flagged. In my test the Gadget has 10 on hand and a reorder point of 10, and it correctly shows REORDER. The Widget (15 on hand, point 28) also shows REORDER, and the Gizmo (120 against 25) shows OK.</p>
+<p>To make alerts hard to miss, select <code>J2:J500</code>, choose Conditional Formatting, then Highlight Cells Rules, then Text that Contains, and colour "REORDER" red and "Low" amber. Count how many products need action with a cell like <code>N3</code>:</p>
+<pre><code>=COUNTIF(J2:J500, "REORDER")</code></pre>
+<p>That returned 2 in the test. Put it at the top of the sheet so you see it as soon as you open the file.</p>
+
+<h2>Step 6: how much to order</h2>
+<p>The last question is quantity. A simple rule is to order enough to cover the lead time plus a further 14 days of sales, and top up the safety stock. In <code>K2</code>:</p>
+<pre><code>=IF(G2&lt;=I2, ROUNDUP(H2*(E2+14), 0) + F2 - G2, 0)</code></pre>
+<p>Change the 14 to suit how often you can order. For the Widget this is ROUNDUP(2.5 &times; 21) = 53, plus 10, minus 15 on hand, so order 48. For the Gadget it is 5. Products that are not due show 0, so you can read down the column as an order list. Treat it as a starting suggestion: allow for minimum order quantities and pack sizes from your supplier.</p>
+
+<h2>Step 7: stock value</h2>
+<p>Cash tied up in stock is on hand times unit cost. In <code>L2</code> use <code>=G2*D2</code>, and the total in <code>N4</code> is <code>=SUM(L2:L500)</code>. The test total was 60 + 95 + 240 = 395. Watch this number over time. If it climbs while sales stay flat, you are over-buying.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Typing a new stock count over the formula.</strong> Log a movement instead. If a physical count differs, add an IN or OUT row labelled as an adjustment.</li>
+<li><strong>Mismatched SKUs.</strong> "A100 " with a trailing space does not match "A100" in <code>SUMIFS</code>. Use <code>TRIM</code> or data validation. See also <a href="remove-duplicate-rows-csv.html">removing duplicate rows</a>, since a double-pasted export doubles your sales.</li>
+<li><strong>Dates stored as text</strong> are skipped by the date conditions. Our guide to <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a> shows how to convert them.</li>
+<li><strong>Using a lifetime average.</strong> Seasonal products need the 30-day window (or a shorter one) so the reorder point follows current demand.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/fxsxjc">Small Business Inventory &amp; Stock Tracker</a> from JH Labs (an Excel template, US$17) packages this approach into a ready layout with alerts built in. Everything on this page also works without it, so build your own if you prefer. If you track the money side too, you may like our <a href="track-freelance-hours-invoice-excel.html">freelance time and invoice tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
