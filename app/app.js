@@ -43,7 +43,7 @@
       var ok = !!j.success && !p.refunded && !p.chargebacked && !p.subscription_cancelled_at && !p.subscription_failed_at && !p.subscription_ended_at;
       if (ok) { localStorage.setItem(LS_KEY, JSON.stringify({ key: key, ok: true, t: Date.now() })); pro = true; }
       else if (silent) { localStorage.removeItem(LS_KEY); pro = false; }
-      if (!silent) { renderLicense(); renderTabs(); renderPanel(); }
+      if (!silent && ok) { renderLicense(); renderTabs(); renderPanel(); }
       return ok;
     }).catch(function () {
       if (!silent) throw new Error("Could not reach the licence server. Check your connection and try again.");
