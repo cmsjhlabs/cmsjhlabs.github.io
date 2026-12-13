@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Recipes in Excel (Food Cost %, Menu Pricing and Menu Engineering) | JH Labs</title>
+<meta name="description" content="Cost recipes in Excel from supplier pack prices: cost per gram with yield, cost per portion, food cost %, suggested prices and a menu-engineering matrix.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/recipe-costing-excel-food-cost-menu-pricing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Recipes in Excel (Food Cost %, Menu Pricing and Menu Engineering) | JH Labs">
+<meta property="og:description" content="Cost recipes in Excel from supplier pack prices: cost per gram with yield, cost per portion, food cost %, suggested prices and a menu-engineering matrix.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/recipe-costing-excel-food-cost-menu-pricing.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Recipes in Excel (Food Cost %, Menu Pricing and Menu Engineering)",
+ "description": "Cost recipes in Excel from supplier pack prices: cost per gram with yield, cost per portion, food cost %, suggested prices and a menu-engineering matrix.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/recipe-costing-excel-food-cost-menu-pricing.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Recipes in Excel (Food Cost %, Menu Pricing and Menu Engineering)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Most cafés and small restaurants price a dish by feel, then find out months later that it barely pays for itself. Recipe costing fixes that: work out what one portion costs from what you actually pay suppliers, compare it with the menu price, and check which dishes earn their place on the menu. This tutorial builds the whole method in a plain Excel workbook. I built the example in LibreOffice and checked every figure against a separate Python calculation. The functions (<code>VLOOKUP</code>, <code>SUMIFS</code>, <code>SUMPRODUCT</code>, <code>CEILING</code>) work in Excel 2010 and later.</p>
+
+<h2>Step 1: a units table</h2>
+<p>Suppliers sell in kilograms, litres, pounds and boxes; recipes use grams, millilitres and tablespoons. A small table converts everything to one base unit per type. Create a sheet named <code>Units</code> with the unit in column A and the number of base units (grams, millilitres or pieces) in column B:</p>
+<table>
+<thead><tr><th>Unit</th><th>Factor</th><th>Unit</th><th>Factor</th></tr></thead>
+<tbody>
+<tr><td>g</td><td>1</td><td>ml</td><td>1</td></tr>
+<tr><td>kg</td><td>1000</td><td>l</td><td>1000</td></tr>
+<tr><td>oz</td><td>28.3495</td><td>tbsp</td><td>15</td></tr>
+<tr><td>lb</td><td>453.592</td><td>each</td><td>1</td></tr>
+</tbody></table>
+<p>Type these as one list from <code>A2</code> down (g, kg, oz, lb, ml, l, tbsp, each), not side by side. A tablespoon is 15 ml in the US and UK but 20 ml in Australia, so set it to the spoon you use. Only convert within a type: grams to kilograms is fine, grams to millilitres is not.</p>
+
+<h2>Step 2: cost per usable unit for each ingredient</h2>
+<p>Create a sheet named <code>Ingredients</code> with these headers in row 1: Ingredient (A), Pack size (B), Pack unit (C), Pack price (D), Yield % (E), Recipe unit (F), Cost per recipe unit (G). Yield is the share you can actually use after trimming, peeling or cooking loss. Leave it blank for 100%. In <code>G2</code>:</p>
+<pre><code>=D2/(B2*VLOOKUP(C2,Units!$A$2:$B$13,2,FALSE)/VLOOKUP(F2,Units!$A$2:$B$13,2,FALSE))/IF(E2="",1,E2)</code></pre>
+<p>The part in brackets turns the pack into recipe units, so dividing the pack price by it gives the price per recipe unit. Dividing by the yield then charges the waste to the part you serve. Some results from my test sheet:</p>
+<table>
+<thead><tr><th>Ingredient</th><th>Pack</th><th>Price</th><th>Yield</th><th>Cost per recipe unit</th></tr></thead>
+<tbody>
+<tr><td>Sourdough loaf</td><td>800 g</td><td>8.50</td><td>95%</td><td>0.0112 per g</td></tr>
+<tr><td>Tomatoes</td><td>5 kg</td><td>15.00</td><td>90%</td><td>0.0033 per g</td></tr>
+<tr><td>Bacon rashers</td><td>5 lb</td><td>52.00</td><td>100%</td><td>0.0229 per g</td></tr>
+<tr><td>Avocados</td><td>20 each</td><td>38.00</td><td>100%</td><td>1.90 each</td></tr>
+<tr><td>Olive oil</td><td>4 l</td><td>34.00</td><td>100%</td><td>0.0085 per ml</td></tr>
+</tbody></table>
+<p>The bacon line shows the conversion at work: 5 lb is 2,267.96 g, and 52.00 / 2,267.96 = 0.0229. Skipping yield is the most common costing mistake. At 90% yield, tomatoes cost 11% more per usable gram than the invoice suggests.</p>
+
+<h2>Step 3: recipe lines and cost per portion</h2>
+<p>Use one long table for every recipe instead of a separate sheet per dish. It is easier to filter, and one formula covers every recipe. Create a sheet named <code>Lines</code> with Recipe (A), Ingredient (B), Quantity in the recipe unit (C) and Line cost (D). In <code>D2</code>:</p>
+<pre><code>=C2*VLOOKUP(B2,Ingredients!$A$2:$G$300,7,FALSE)</code></pre>
+<p>My smashed avocado toast had five main lines: 90 g sourdough (1.01), one avocado (1.90), 40 g feta (0.88), 60 g tomatoes (0.20) and a tablespoon of olive oil entered as 15 ml (0.13). Lemon juice, salt and pepper added 0.03, giving a batch cost of 4.15.</p>
+<p>Then create a sheet named <code>Recipes</code> with Recipe (A), Portions per batch (B), Batch cost (C) and Cost per portion (D):</p>
+<pre><code>C2: =SUMIFS(Lines!$D$2:$D$1000,Lines!$A$2:$A$1000,A2)
+D2: =C2/B2</code></pre>
+<p>A plated dish has 1 portion, so the toast costs 4.15 per portion. A tray of muffins is different: my blueberry muffin batch cost 7.82 and makes 10, so each muffin costs 0.78. Recipe names must match exactly between the two sheets, so a drop-down list (Data, Data Validation, List) on <code>Lines!A:A</code> is worth adding.</p>
+
+<h2>Step 4: food cost % on the price without tax</h2>
+<p>Food cost % is the portion cost divided by what you keep from the sale. If your menu prices include sales tax, VAT or GST, take the tax out first, or every percentage will look better than it is. Put the tax rate in <code>Settings!B1</code> (for example 10%) and the target food cost % in <code>Settings!B2</code> (for example 30%). On a <code>Menu</code> sheet with Item (A), Recipe (B), Menu price (C) and Units sold (D):</p>
+<pre><code>E2 (portion cost):  =VLOOKUP(B2,Recipes!$A$2:$D$100,4,FALSE)
+F2 (net price):     =C2/(1+Settings!$B$1)
+G2 (food cost %):   =E2/F2
+H2 (gross profit):  =F2-E2</code></pre>
+<p>The toast sells for 18.50 including 10% tax. The net price is 16.82, food cost is 4.15 / 16.82 = 24.7%, and gross profit is 12.67 per plate. If your prices do not include tax (common in the US), use <code>=C2</code> for the net price.</p>
+
+<h2>Step 5: a suggested price for your target</h2>
+<p>Reverse the calculation to see what a dish should cost on the menu. Divide the portion cost by the target %, add the tax back, and round up to a sensible step:</p>
+<pre><code>I2: =CEILING(E2/Settings!$B$2*(1+Settings!$B$1),0.1)</code></pre>
+<p>For the toast that is 4.15 / 30% &times; 1.10 = 15.21, rounded up to 15.30. The actual price of 18.50 is well above it, so the dish is safe. My smoked salmon bagel told the opposite story: a 5.58 portion cost against a 16.50 price is 37.2% food cost, and the suggested price came out at 20.50. A target is a guide, not a rule. Coffee often runs at 20 to 25% and hot breakfasts nearer 30%, so a target per item (with a default for the rest) works better than one number for the whole menu.</p>
+
+<h2>Step 6: menu engineering (Stars, Plowhorses, Puzzles, Dogs)</h2>
+<p>Food cost % alone can mislead. A dish with a high percentage can still bring in plenty of cash per plate. The classic menu-engineering matrix looks at two things for each item: how popular it is, and how much gross profit it makes. Using units sold for one period:</p>
+<pre><code>J2 (menu mix %):  =D2/SUM($D$2:$D$29)
+Settings!B3 (popularity line):  =0.7/COUNTA(Menu!$A$2:$A$29)
+Settings!B4 (average profit):   =SUMPRODUCT(Menu!$H$2:$H$29,Menu!$D$2:$D$29)/SUM(Menu!$D$2:$D$29)
+K2 (class):
+=IF(J2&gt;=Settings!$B$3,IF(H2&gt;=Settings!$B$4,"Star","Plowhorse"),IF(H2&gt;=Settings!$B$4,"Puzzle","Dog"))</code></pre>
+<p>An item counts as popular when it sells at least 70% of an equal share. With 28 items an equal share is 1/28, so the line is 2.5% of units. The profit line is the average gross profit per item sold, weighted by units: 5.83 in my test. The toast sold 420 of 8,720 units (4.8%) and makes 12.67, so it is a <strong>Star</strong>: keep it and feature it. The flat white sold 13.2% of units but makes 3.77, so it is a <strong>Plowhorse</strong>, a candidate for a small price rise. The salmon bagel makes 9.42 but sold only 1.7%, so it is a <strong>Puzzle</strong> that needs promoting or rethinking. Items low on both counts are <strong>Dogs</strong>.</p>
+<p>A scatter chart with menu mix % on the X axis and gross profit on the Y axis, plus the two lines, shows the four quadrants at a glance. One caution: the matrix only compares items with each other. If drinks make up most of your units, consider analysing drinks and food separately.</p>
+
+<h2>Keeping it accurate</h2>
+<ul>
+<li><strong>Update pack prices from invoices.</strong> Every recipe and menu item recalculates, which is the point of linking them.</li>
+<li><strong>Weigh, do not guess.</strong> Portion quantities from a recipe card drift in a busy kitchen. Check a few plates now and then.</li>
+<li><strong>Include the small things.</strong> Oil, butter, garnish and takeaway packaging add up across hundreds of plates.</li>
+<li><strong>Use the same period for units sold.</strong> Four weeks from your till report is enough to start.</li>
+</ul>
+<p>This method gives you costs and margins, not a pricing decision. Your rent, labour and local market still matter, and none of this is financial or tax advice.</p>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout, the <a href="https://jhlabs.gumroad.com/" data-product="recipe">Recipe Costing &amp; Menu Pricing Calculator</a> (an Excel template, US$19) is available in the JH Labs store. It has unit conversion, recipe cards, a menu-engineering dashboard and a fictional café sample. The method above works with no purchase. For other small-business sheets, see our <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking tutorial</a> and the <a href="cash-flow-forecast-13-week-excel.html">13-week cash flow forecast</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
