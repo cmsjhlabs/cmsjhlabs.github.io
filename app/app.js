@@ -1,10 +1,10 @@
 /* CSV Cleaner Online by JH Labs. All processing is local; the only network call is the licence check. */
 (function () {
   "use strict";
-  var GUMROAD_PRODUCT_ID = "";       // set when the Gumroad membership product exists
-  var LICENSE_API_URL = "";          // Cloudflare Worker URL (see WORKER.md). Empty = try Gumroad directly (blocked by CORS in browsers)
+  var GUMROAD_PRODUCT_ID = "Xe17-vpki7yXiCQtBKj-_A==";     // set when the Gumroad membership product exists
+  var LICENSE_API_URL = "";          // optional proxy (see WORKER.md). Empty = call Gumroad directly (CORS allowed, verified 2026-12-13)
   var GUMROAD_VERIFY = "https://api.gumroad.com/v2/licenses/verify";
-  var BUY_URL = "https://jhlabs.gumroad.com/l/smfbey";
+  var BUY_URL = "https://jhlabs.gumroad.com/l/sciows";
   var LS_KEY = "jhlabs_csv_license";
   var PREVIEW_ROWS = 100;
 
