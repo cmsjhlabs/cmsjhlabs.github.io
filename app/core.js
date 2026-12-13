@@ -96,6 +96,23 @@
     return t;
   }
 
+  function sheetToTable(XLSX, ws) {
+    var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "", blankrows: false });
+    var t = normalise(rows.map(function (r) { return r.map(function (v) { return v == null ? "" : String(v); }); }));
+    t.delimiter = ","; t.encoding = "Excel";
+    return t;
+  }
+  function readWorkbook(XLSX, bytes) {
+    var wb = XLSX.read(bytes, { type: "array", cellDates: false });
+    return { workbook: wb, sheets: wb.SheetNames.slice() };
+  }
+  function toXLSX(XLSX, headers, rows, sheetName) {
+    var ws = XLSX.utils.aoa_to_sheet([headers].concat(rows).map(function (r) { return r.map(function (v) { return v == null ? "" : String(v); }); }));
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, (sheetName || "Sheet1").replace(/[\\\/?*\[\]:]/g, "_").slice(0, 31) || "Sheet1");
+    return new Uint8Array(XLSX.write(wb, { bookType: "xlsx", type: "array" }));
+  }
+
   function csvField(v, d) {
     v = v == null ? "" : String(v);
     // guard against spreadsheet formula injection is NOT applied: data is returned unchanged
@@ -388,7 +405,7 @@
     return out;
   }
 
-  return { decodeBytes: decodeBytes, detectDelimiter: detectDelimiter, parseCSV: parseCSV, readTable: readTable, toCSV: toCSV,
+  return { sheetToTable: sheetToTable, readWorkbook: readWorkbook, toXLSX: toXLSX, decodeBytes: decodeBytes, detectDelimiter: detectDelimiter, parseCSV: parseCSV, readTable: readTable, toCSV: toCSV,
     profile: profile, dedupe: dedupe, merge: merge, join: join, parseDate: parseDate, formatDate: formatDate, fixDates: fixDates,
     clean: clean, snake: snake, split: split, zip: zip, crc32: crc32 };
 });

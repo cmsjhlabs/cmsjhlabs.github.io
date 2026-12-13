@@ -76,9 +76,41 @@
   }
 
   /* ---------- files ---------- */
+  var xlsxLoading = null;
+  function loadXLSX() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    if (!xlsxLoading) xlsxLoading = new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = "vendor/xlsx.full.min.js";
+      s.onload = function () { res(window.XLSX); };
+      s.onerror = function () { xlsxLoading = null; rej(new Error("Could not load the Excel reader.")); };
+      document.head.appendChild(s);
+    });
+    return xlsxLoading;
+  }
+  function pickSheet(name, wb, sheets, XLSX) {
+    return new Promise(function (resolve) {
+      var box = $("sheetpick"); box.textContent = ""; box.hidden = false;
+      var sel = el("select", { id: "sheet-sel", "aria-label": "Sheet in " + name });
+      sheets.forEach(function (n) { sel.appendChild(el("option", { value: n, text: n })); });
+      box.appendChild(el("div", { class: "row" }, [el("label", {}, [name + " has " + sheets.length + " sheets. Open sheet: ", sel]),
+        el("button", { type: "button", class: "primary", text: "Open sheet", onclick: function () {
+          box.hidden = true; box.textContent = "";
+          resolve({ name: name + " [" + sel.value + "]", table: Core.sheetToTable(XLSX, wb.Sheets[sel.value]) });
+        } })]));
+      sel.focus();
+    });
+  }
+  function addExcel(file, buf) {
+    return loadXLSX().then(function (XLSX) {
+      var w = Core.readWorkbook(XLSX, new Uint8Array(buf));
+      if (!w.sheets.length) throw new Error(file.name + ": no sheets found.");
+      if (w.sheets.length === 1) return { name: file.name, table: Core.sheetToTable(XLSX, w.workbook.Sheets[w.sheets[0]]) };
+      return pickSheet(file.name, w.workbook, w.sheets, XLSX);
+    }).then(function (f) { files.push(f); }, function (e) { throw new Error(file.name + ": could not read this Excel file (" + (e && e.message || e) + ")."); });
+  }
   function addFile(file) {
     return file.arrayBuffer().then(function (buf) {
-      if (/\.xlsx?$/i.test(file.name)) throw new Error(file.name + ": Excel files are not supported yet. Save as CSV and try again.");
+      if (/\.xlsx?$/i.test(file.name)) return addExcel(file, buf);
       var t = Core.readTable(new Uint8Array(buf));
       files.push({ name: file.name, table: t });
     });
@@ -262,6 +294,10 @@
     var box = $("result");
     box.appendChild(el("div", { class: "row" }, [
       el("button", { type: "button", class: "primary", text: "Download CSV", onclick: function () { download(base + "_" + tag + ".csv", "﻿" + Core.toCSV(r.headers, r.rows), "text/csv;charset=utf-8"); } }),
+      el("button", { type: "button", text: "Download .xlsx", onclick: function () {
+        loadXLSX().then(function (X) { download(base + "_" + tag + ".xlsx", Core.toXLSX(X, r.headers, r.rows, tag), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); })
+          .catch(function (e) { status(e.message, true); });
+      } }),
       el("button", { type: "button", text: "Use result as current file", onclick: function () {
         files[active].table = { headers: r.headers, rows: r.rows, delimiter: ",", encoding: "utf-8" }; result = null; box.textContent = ""; status("Result is now the current file."); renderFiles(); renderPanel(); renderPreview(cur());
       } })]));
