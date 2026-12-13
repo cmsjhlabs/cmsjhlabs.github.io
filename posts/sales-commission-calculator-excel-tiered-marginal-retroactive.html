@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Sales Commission in Excel (Tiered, Marginal vs Retroactive, Caps and Draws) | JH Labs</title>
+<meta name="description" content="Calculate sales commission in Excel: sales per rep with SUMIFS, flat rates, marginal and retroactive tiers, accelerators, caps and draws, with worked formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/sales-commission-calculator-excel-tiered-marginal-retroactive.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Sales Commission in Excel (Tiered, Marginal vs Retroactive, Caps and Draws) | JH Labs">
+<meta property="og:description" content="Calculate sales commission in Excel: sales per rep with SUMIFS, flat rates, marginal and retroactive tiers, accelerators, caps and draws, with worked formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/sales-commission-calculator-excel-tiered-marginal-retroactive.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Sales Commission in Excel (Tiered, Marginal vs Retroactive, Caps and Draws)",
+ "description": "Calculate sales commission in Excel: sales per rep with SUMIFS, flat rates, marginal and retroactive tiers, accelerators, caps and draws, with worked formulas.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/sales-commission-calculator-excel-tiered-marginal-retroactive.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Sales Commission in Excel (Tiered, Marginal vs Retroactive, Caps and Draws)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>A flat commission is one multiplication. Real plans are rarely that simple: rates step up as a rep gets closer to quota, there is an accelerator above 100%, a cap, and sometimes a draw. Most disputes over commission come from one question the plan document answers badly: does a higher tier pay on <em>all</em> sales, or only on the sales above the tier start? This tutorial builds both versions in Excel with classic formulas (<code>SUMIFS</code>, <code>SUMPRODUCT</code>, <code>VLOOKUP</code>, <code>MIN</code>, <code>MAX</code>, <code>EDATE</code>) that work in Excel 2010 and later. I checked every result below by hand and in a test workbook.</p>
+<p>A note before we start: a spreadsheet is a calculator, not payroll, tax or legal advice. Your signed commission plan decides what is owed.</p>
+
+<h2>Step 1: a sales table</h2>
+<p>Create a sheet named <code>Sales</code> with one row per sale and these headers in row 1: <code>Date</code> (A), <code>Rep</code> (B), <code>Customer</code> (C), <code>Value</code> (D), <code>Paid?</code> (E). Use real dates, not text, and add a drop-down to column B (Data, Data Validation, List) pointing at your list of rep names. A misspelled rep name is the most common reason a sale silently drops out of someone's commission.</p>
+
+<h2>Step 2: credited sales per rep per month</h2>
+<p>Commission is usually measured per period, so first add up each rep's sales for the month. On a sheet named <code>Calc</code>, put a rep name in <code>A2</code>, the first day of the month in <code>B1</code> (for example 1 March 2027), and the monthly quota in <code>C2</code>. Then in <code>B2</code>:</p>
+<pre><code>=SUMIFS(Sales!$D:$D, Sales!$B:$B, $A2, Sales!$A:$A, "&gt;="&amp;B$1, Sales!$A:$A, "&lt;"&amp;EDATE(B$1,1))</code></pre>
+<p>That sums sales on or after the first of the month and before the first of the next month. If your plan only pays once the customer has paid, add one more pair of arguments: <code>Sales!$E:$E, "Yes"</code>. Attainment is then simply <code>=B2/C2</code>, formatted as a percentage.</p>
+<p>For the rest of this tutorial we use one example: quota 40,000 and credited sales of 50,000, so attainment is 125%.</p>
+
+<h2>Step 3: a tier table</h2>
+<p>Create a sheet named <code>Tiers</code>. Column A holds the attainment where each tier starts, column B the rate for that tier, and column C a helper we will need for the marginal method:</p>
+<table>
+<thead><tr><th>Row</th><th>A: Starts at</th><th>B: Rate</th><th>C: Rate step</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>0%</td><td>4%</td><td><code>=B2</code> (4%)</td></tr>
+<tr><td>3</td><td>60%</td><td>6%</td><td><code>=B3-B2</code> (2%)</td></tr>
+<tr><td>4</td><td>100%</td><td>9%</td><td><code>=B4-B3</code> (3%)</td></tr>
+<tr><td>5</td><td>130%</td><td>12%</td><td><code>=B5-B4</code> (3%)</td></tr>
+</tbody></table>
+<p>The first tier must start at 0%, and the starts must go up. Both formulas below rely on that order.</p>
+
+<h2>Step 4: retroactive tiers with VLOOKUP</h2>
+<p>In a <strong>retroactive</strong> plan, once attainment reaches a tier, that tier's rate applies to every sale in the period. The rate is a lookup on attainment, using an approximate match:</p>
+<pre><code>=B2 * VLOOKUP(B2/C2, Tiers!$A$2:$B$5, 2, TRUE)</code></pre>
+<p>With <code>TRUE</code>, <code>VLOOKUP</code> finds the last start that is less than or equal to 125%, which is the 100% row, so the rate is 9%. Commission is 50,000 &times; 9% = <strong>4,500</strong>. Reaching exactly 100% counts as reaching the tier.</p>
+<p>Retroactive plans have a cliff. At 99% attainment our rep earns 39,600 &times; 6% = 2,376; one more 400 sale lifts it to 40,000 &times; 9% = 3,600. That is a strong incentive, and also why reps sometimes time deals around a tier start.</p>
+
+<h2>Step 5: marginal tiers with SUMPRODUCT</h2>
+<p>In a <strong>marginal</strong> (bracket) plan, each slice of sales is paid at the rate of the tier it falls in, like income-tax brackets. By hand, our example is:</p>
+<ul>
+<li>0 to 24,000 (0% to 60% of quota) at 4% = 960</li>
+<li>24,000 to 40,000 (60% to 100%) at 6% = 960</li>
+<li>40,000 to 50,000 (100% to 125%) at 9% = 900</li>
+</ul>
+<p>Total <strong>2,820</strong>. One formula does the same, using the rate steps in column C:</p>
+<pre><code>=SUMPRODUCT((B2&gt;C2*Tiers!$A$2:$A$5) * (B2-C2*Tiers!$A$2:$A$5) * Tiers!$C$2:$C$5)</code></pre>
+<p>For each tier, it takes the sales above that tier's start (<code>B2-C2*start</code>), keeps only tiers that have been reached, and multiplies by the <em>increase</em> in rate at that tier. Here: 50,000 &times; 4% + 26,000 &times; 2% + 10,000 &times; 3% = 2,000 + 520 + 300 = 2,820, the same as the hand calculation. The 130% tier adds nothing because 50,000 is below 52,000.</p>
+<p>The gap between the two methods is large: 2,820 versus 4,500 on identical sales. If the plan wording is unclear, ask before you build the sheet, and test both formulas at 50%, 100% and 150% of quota to see the difference.</p>
+
+<h2>Step 6: accelerator and cap</h2>
+<p>An accelerator pays an extra rate on sales above quota. With an extra 2% in <code>F1</code>:</p>
+<pre><code>=F$1 * MAX(0, B2-C2)</code></pre>
+<p>That is 2% &times; 10,000 = 200. A monthly cap limits the total. With the base commission in <code>D2</code>, the accelerator in <code>E2</code> and a cap of 3,000 in <code>G1</code>:</p>
+<pre><code>=IF(G$1&gt;0, MIN(G$1, D2+E2), D2+E2)</code></pre>
+<p>For the retroactive example, 4,500 + 200 = 4,700 becomes 3,000. The <code>IF</code> lets you leave the cap at 0 to mean "no cap". Decide whether bonuses and clawbacks are added before or after the cap, and write it down; the usual choice is after.</p>
+
+<h2>Step 7: draws</h2>
+<p>A draw guarantees a minimum payment. If commission is below the draw, the rep receives the draw. With a <strong>recoverable</strong> draw, the shortfall is an advance, recovered later from commission above the draw. For each month (commission in <code>H2</code>, draw in <code>I2</code>, balance brought forward in <code>J2</code>):</p>
+<pre><code>Recovered:        =MIN(J2, MAX(0, H2-I2))
+Payable:          =MAX(H2, I2) - K2
+Balance carried:  =J2 - K2 + MAX(0, I2-H2)</code></pre>
+<p>Here <code>K2</code> holds the recovered amount. Example with a 2,000 draw: in month one commission is 1,200, so the rep is paid 2,000 and carries a balance of 800. In month two commission is 3,500; 800 is recovered from the 1,500 above the draw, so the payable is 2,700 and the balance returns to 0. The rep never receives less than the draw. For a non-recoverable draw, set the recovered amount and the balance to 0.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Mixing up the two tier methods.</strong> Write "marginal" or "retroactive" next to the tier table so nobody has to guess.</li>
+<li><strong>Tier starts out of order.</strong> Both <code>VLOOKUP</code> with <code>TRUE</code> and the rate-step trick assume the table is sorted from 0% upwards.</li>
+<li><strong>A quota of zero.</strong> Attainment becomes a divide-by-zero error. Wrap it in <code>IFERROR</code> or decide on a rule, such as paying the first tier rate.</li>
+<li><strong>Text dates.</strong> A date typed as text is skipped by the <code>SUMIFS</code> month filter. Our guide to <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a> shows how to spot them.</li>
+<li><strong>Editing past months.</strong> If commission is paid on paid invoices, marking an old sale as paid changes that month's total. Keep a record of what was actually paid.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout, the <a href="https://jhlabs.gumroad.com/" data-product="commission">Sales Commission Tracker &amp; Calculator</a> (an Excel template, US$15) is available in the JH Labs store. It supports both tier methods, accelerators, caps, draws and a payout sheet per rep per month. The method above works with no purchase. For tracking deals before they close, see our <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">simple CRM and sales pipeline tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
