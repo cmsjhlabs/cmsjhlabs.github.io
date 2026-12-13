@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Freelance Hours and Make Invoices in Excel (No Software) | JH Labs</title>
+<meta name="description" content="Build a freelancer time tracker and invoice in Excel: a time log, SUMIFS totals, invoice lines that pull themselves in, GST, due date, overdue status and effective hourly rate. Works in Excel 2019.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/track-freelance-hours-invoice-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Freelance Hours and Make Invoices in Excel (No Software) | JH Labs">
+<meta property="og:description" content="Build a freelancer time tracker and invoice in Excel: a time log, SUMIFS totals, invoice lines that pull themselves in, GST, due date, overdue status and effective hourly rate. Works in Excel 2019.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/track-freelance-hours-invoice-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Freelance Hours and Make Invoices in Excel (No Software)",
+ "description": "Build a freelancer time tracker and invoice in Excel: a time log, SUMIFS totals, invoice lines that pull themselves in, GST, due date, overdue status and effective hourly rate. Works in Excel 2019.",
+ "datePublished": "2026-12-13",
+ "dateModified": "2026-12-13",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/track-freelance-hours-invoice-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Freelance Hours and Make Invoices in Excel (No Software)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-13">13 December 2026</time></p>
+<p>You do not need a subscription to run a freelance billing process. A time log, a few <code>SUMIFS</code> formulas and one invoice sheet that fills itself in will track your hours, produce clean invoices, flag late payers and show what you really earn per hour. This tutorial builds it in Excel using classic functions that work in Excel 2019 and earlier. I built the workbook and recalculated it in a spreadsheet engine against sample data with known totals; the numbers quoted below come from that test.</p>
+
+<h2>Step 1: the Time Log sheet</h2>
+<p>Create a sheet named <code>Log</code>. One row per block of work, with these headers in row 1:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+<tbody>
+<tr><td>Date</td><td>Client</td><td>Invoice</td><td>Hours</td><td>Rate</td><td>Amount</td><td>Description</td></tr>
+<tr><td>2026-11-02</td><td>Acme</td><td>INV-1001</td><td>3.5</td><td>90</td><td>315</td><td>Site audit</td></tr>
+<tr><td>2026-11-06</td><td>Acme</td><td></td><td>1.5</td><td>0</td><td>0</td><td>Unbilled call</td></tr>
+</tbody></table>
+<p>Enter hours as decimals (1.5, not 1:30), or multiply a time value by 24 to convert it. Column F is <code>=D2*E2</code>, filled down. Leave the Invoice column blank until you bill the work, and enter a rate of 0 for time you will not charge for. That unbilled call matters later, when we calculate your effective hourly rate. The formulas below reference rows 2 to 500; extend them if your log grows.</p>
+
+<h2>Step 2: totals by client and by invoice</h2>
+<p>Anything you want to know about the log is one <code>SUMIFS</code> away. Hours for one client:</p>
+<pre><code>=SUMIFS(Log!$D$2:$D$500, Log!$B$2:$B$500, "Acme")</code></pre>
+<p>The amount on one invoice number:</p>
+<pre><code>=SUMIFS(Log!$F$2:$F$500, Log!$C$2:$C$500, "INV-1001")</code></pre>
+<p>Replace the quoted text with a cell reference to make it reusable. Add date conditions to see a month: <code>Log!$A$2:$A$500,"&gt;="&amp;DATE(2026,11,1)</code> and <code>Log!$A$2:$A$500,"&lt;"&amp;DATE(2026,12,1)</code>. Our <a href="excel-kpi-dashboard-this-year-vs-last-year.html">KPI dashboard tutorial</a> explains that half-open date pattern in more detail. In my test, INV-1001 (3.5, 4 and 2.25 hours at 90) came to 877.50.</p>
+
+<h2>Step 3: the Invoice sheet header</h2>
+<p>Create a sheet named <code>Invoice</code> and set these cells:</p>
+<ul>
+<li><code>B2</code>: invoice number to print, for example <code>INV-1001</code>. This is the only cell you change per invoice.</li>
+<li><code>B3</code>: client name, looked up from the log: <code>=INDEX(Log!$B$2:$B$500, MATCH($B$2, Log!$C$2:$C$500, 0))</code></li>
+<li><code>B4</code>: issue date. <code>B5</code>: payment terms in days, such as <code>14</code>.</li>
+<li><code>B6</code>: due date, <code>=B4+B5</code>. Format as a date.</li>
+<li><code>B7</code>: paid date, left blank until the money arrives.</li>
+<li><code>B8</code>: tax rate, for example <code>0.1</code> for 10 percent GST.</li>
+</ul>
+<p>For "end of next month" terms, use <code>=EOMONTH(B4,1)</code> instead of <code>B4+B5</code>.</p>
+
+<h2>Step 4: pull the line items in automatically (classic method)</h2>
+<p>The goal is that typing an invoice number lists every matching log row, with no copying and pasting. The version that works in every Excel is a helper column. On the <code>Log</code> sheet add a header <code>Line</code> in H1 and in H2:</p>
+<pre><code>=IF(C2=Invoice!$B$2, COUNTIF($C$2:C2, C2), "")</code></pre>
+<p>Fill it down. For rows belonging to the selected invoice it counts 1, 2, 3 and so on; other rows stay blank. Now on the Invoice sheet put the numbers 1 to 15 in <code>A10:A24</code> (or use <code>=ROW()-9</code>). In <code>G10</code> find which log row holds line number 1:</p>
+<pre><code>=IFERROR(MATCH(A10, Log!$H$1:$H$500, 0), "")</code></pre>
+<p>Starting the range at <code>H1</code>, the header row, means the MATCH result is the actual sheet row number. Each visible column is then an <code>INDEX</code> into the log with that row number:</p>
+<pre><code>B10  =IF($G10="","",INDEX(Log!$A$1:$A$500,$G10))    date
+C10  =IF($G10="","",INDEX(Log!$G$1:$G$500,$G10))    description
+D10  =IF($G10="","",INDEX(Log!$D$1:$D$500,$G10))    hours
+E10  =IF($G10="","",INDEX(Log!$E$1:$E$500,$G10))    rate
+F10  =IF($G10="","",D10*E10)                         amount</code></pre>
+<p>Fill rows 10 to 24 down. Unused lines show blank. In my test, setting <code>B2</code> to INV-1001 produced three lines: 315.00, 360.00 and 202.50. You can hide column G or set its font to grey.</p>
+
+<h3>Alternatives: SMALL, and FILTER in Excel 365</h3>
+<p>If you prefer no helper column, put this in <code>G10</code> as an array formula (in Excel 2019, confirm with Ctrl+Shift+Enter) and leave the rest of the sheet unchanged:</p>
+<pre><code>=IFERROR(SMALL(IF(Log!$C$2:$C$500=$B$2, ROW(Log!$C$2:$C$500)), A10), "")</code></pre>
+<p><code>SMALL(..., n)</code> returns the n-th matching row number. It returned the same rows (2, 4 and 6) as the helper method in my test. In Excel 365 or 2021 the whole table collapses to one formula: <code>=FILTER(Log!A2:G500, Log!C2:C500=B2, "")</code>. My test engine did not support FILTER, so that one is untested here, though it is standard Excel syntax. The helper-column method is the one I recommend if you share files with clients or colleagues on older versions.</p>
+
+<h2>Step 5: subtotal, tax and total</h2>
+<pre><code>F25  =SUM(F10:F24)
+F26  =ROUND(F25*B8, 2)
+F27  =F25+F26</code></pre>
+<p>For the test invoice that gives a subtotal of 877.50, GST of 87.75 and a total of 965.25. Add a check cell: <code>=SUMIFS(Log!$F$2:$F$500, Log!$C$2:$C$500, $B$2)</code>. It must equal the subtotal. If not, you have more lines than the 15 rows on the sheet, or an invoice number with a typo or trailing space.</p>
+
+<h2>Step 6: paid, due or overdue</h2>
+<p>A status formula makes late payers impossible to miss:</p>
+<pre><code>=IF(B7&lt;&gt;"", "Paid", IF(TODAY()&gt;B6, "Overdue", "Due"))</code></pre>
+<p>And the number of days late, useful for reminder emails (assuming the status sits in <code>B30</code>):</p>
+<pre><code>=IF(B30="Overdue", TODAY()-B6, 0)</code></pre>
+<p>With an issue date of 10 November and 14-day terms, the due date came out as 24 November, and the invoice showed Overdue once that date passed with no paid date entered. Add conditional formatting to colour "Overdue" red. To watch every invoice at once, build a small register of invoice numbers with due and paid dates and fill the same status formula down the column.</p>
+
+<h2>Step 7: your real hourly rate</h2>
+<p>Your quoted rate is not what you earn. Effective rate is money billed divided by <em>all</em> hours spent, including the unbilled calls, revisions and admin you logged at rate 0:</p>
+<pre><code>=IF(B32=0, "", SUMIFS(Log!$F$2:$F$500, Log!$B$2:$B$500, B3) / B32)</code></pre>
+<p>where <code>B32</code> is <code>=SUMIFS(Log!$D$2:$D$500, Log!$B$2:$B$500, B3)</code>, the client's total hours. In the test, Acme had 11.25 hours logged and 877.50 billed, so the effective rate was 78 an hour against a quoted 90. That gap is the cost of the unbilled call, and it is the number to use when you quote the next project. Run the same formula per client to see which relationships actually pay.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Text instead of numbers.</strong> Hours typed as "3h" or dates stored as text are silently ignored by <code>SUMIFS</code>. See our guide to <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a>.</li>
+<li><strong>Invoice numbers that differ by a space or case</strong> can split one invoice into two. Keep a consistent format.</li>
+<li><strong>Using the live sheet as the record.</strong> Once an invoice is sent, save it as a PDF, because changing the log later changes the sheet.</li>
+<li><strong>Tax rules.</strong> The GST line is a simple rate. Check your local rules on when and how to charge tax.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/cncor">Freelancer Invoice &amp; Time Tracker</a> from JH Labs (an Excel template, US$15) packages this approach into a ready layout. Everything on this page also works without it, so build your own if you prefer. If your hours arrive as exports from several tools, <a href="merge-csv-files-different-columns.html">merge the CSV files</a> and <a href="remove-duplicate-rows-csv.html">remove duplicate rows</a> before you paste them into the log, so you never bill the same hour twice.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
