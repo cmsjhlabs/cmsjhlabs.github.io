@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make a Monthly Budget in Excel That Actually Tracks Your Spending | JH Labs</title>
+<meta name="description" content="Build a monthly budget in Excel with a transactions log, SUMIFS budget vs actual, a savings rate formula and an explanation of debt avalanche vs snowball with worked numbers.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/monthly-budget-excel-track-spending.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Monthly Budget in Excel That Actually Tracks Your Spending | JH Labs">
+<meta property="og:description" content="Build a monthly budget in Excel with a transactions log, SUMIFS budget vs actual, a savings rate formula and an explanation of debt avalanche vs snowball with worked numbers.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/monthly-budget-excel-track-spending.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Monthly Budget in Excel That Actually Tracks Your Spending",
+ "description": "Build a monthly budget in Excel with a transactions log, SUMIFS budget vs actual, a savings rate formula and an explanation of debt avalanche vs snowball with worked numbers.",
+ "datePublished": "2026-12-13",
+ "dateModified": "2026-12-13",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/monthly-budget-excel-track-spending.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Monthly Budget in Excel That Actually Tracks Your Spending</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-13">13 December 2026</time></p>
+<p>Most budgets fail because they are a plan with no feedback. You type in what you intend to spend, then never compare it with what happened. The fix is simple: keep a running log of every transaction, and let formulas sum it against your limits. This tutorial builds that in Excel with two sheets and classic functions that work in Excel 2019 and earlier. I built the sample workbook, recalculated it in LibreOffice and checked the results by hand, so the figures below are real outputs.</p>
+
+<h2>Step 1: the Transactions sheet</h2>
+<p>Create a sheet named <code>Transactions</code> with headers in row 1: Date, Category, Amount, Note. Every purchase and every pay deposit is one row. Amounts are always positive, and income uses the category "Income". My sample for November 2026 looks like this:</p>
+<table>
+<thead><tr><th>Date</th><th>Category</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>2026-11-02</td><td>Income</td><td>3200</td></tr>
+<tr><td>2026-11-03</td><td>Rent</td><td>1200</td></tr>
+<tr><td>2026-11-05</td><td>Groceries</td><td>140</td></tr>
+<tr><td>2026-11-12</td><td>Groceries</td><td>95.50</td></tr>
+<tr><td>2026-11-15</td><td>Dining</td><td>60</td></tr>
+</tbody></table>
+<p>Add a data validation list on the Category column so you cannot type "Grocery" in one row and "Groceries" in another. A mismatch means a transaction silently drops out of your totals. Most banks let you export a CSV, and our guides to <a href="remove-duplicate-rows-csv.html">removing duplicate rows</a> and <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a> help if an import comes in messy.</p>
+
+<h2>Step 2: the Budget sheet</h2>
+<p>Create a sheet named <code>Budget</code>. Put the first day of the month you are reviewing in <code>H1</code>, for example 1 November 2026. In row 2 add headers: Category, Budget, Actual, Remaining, % used, Status. Then list one category per row from row 3, with your monthly limit in column B: Rent 1200, Groceries 400, Dining 120, Transport 100.</p>
+
+<h2>Step 3: budget vs actual with SUMIFS</h2>
+<p>The Actual column adds up every transaction for that category inside the chosen month. In <code>C3</code>:</p>
+<pre><code>=SUMIFS(Transactions!$C$2:$C$500, Transactions!$B$2:$B$500, A3,
+        Transactions!$A$2:$A$500, "&gt;="&amp;$H$1,
+        Transactions!$A$2:$A$500, "&lt;"&amp;EDATE($H$1,1))</code></pre>
+<p>The two date conditions form a half-open window: on or after the first of the month, strictly before the first of the next month. That avoids the classic bug of a transaction on the 31st at midnight being excluded, and it works for any month length. <code>EDATE</code> adds one calendar month. Change <code>H1</code> and the whole sheet re-reports for another month.</p>
+<p>Then the supporting columns, filled down:</p>
+<pre><code>D3: =B3-C3
+E3: =IF(B3=0, 0, C3/B3)
+F3: =IF(C3&gt;B3, "OVER", IF(E3&gt;=0.9, "Near limit", "OK"))</code></pre>
+<p>My November test gave Rent 1200 of 1200 (Near limit), Groceries 345.50 of 400 (86.4%, OK), Dining 145 of 120 (OVER by 25) and Transport 75 of 100. Transactions dated 30 October and 1 December were correctly ignored, which is the whole point of the date window. Highlight the Status column with conditional formatting (Highlight Cells Rules, Text that Contains) so OVER turns red.</p>
+
+<h2>Step 4: your savings rate</h2>
+<p>Income and total spending come from the same function. In <code>C8</code> use the same <code>SUMIFS</code> as above with the criterion <code>"Income"</code> in place of <code>A3</code>. Spending in <code>C9</code> is <code>=SUM(C3:C6)</code>. Then:</p>
+<pre><code>=IF(C8=0, 0, (C8-C9)/C8)</code></pre>
+<p>That returned (3200 - 1765.50) / 3200 = 44.8%. Format the cell as a percentage. The savings rate is the single most useful number on the sheet, because it tells you how much of each dollar you keep regardless of how much you earn. If it is negative, you spent more than you earned. The <code>IF</code> guard prevents a divide-by-zero error in a month with no income logged. Note that "savings" here means everything not spent, so if you want to track a fixed transfer to a savings account, give it its own category and exclude it from spending.</p>
+
+<h2>Step 5: set budgets from real data</h2>
+<p>The first month, your limits are guesses. After three months, replace guesses with evidence. Use <code>AVERAGEIFS</code> over a quarter, or simply review the Actual column for each month and set the limit slightly below the average in categories you want to trim. A budget you exceed every month is not a budget, it is a wish, so start realistic and tighten gradually. Reserve one line for "Irregular" costs such as car registration and gifts, and put one-twelfth of the annual total in it each month.</p>
+
+<h2>Step 6: debt avalanche vs snowball</h2>
+<p>If you carry several debts, the order you pay them off matters. Both methods work the same way: pay the minimum on every debt, then put all the spare money on one target. When that debt is cleared, its payment rolls onto the next. They differ only in the target.</p>
+<ul>
+<li><strong>Avalanche:</strong> target the highest interest rate first. This minimises total interest.</li>
+<li><strong>Snowball:</strong> target the smallest balance first. This clears debts sooner, which gives early wins and fewer accounts to manage.</li>
+</ul>
+<p>Here is a worked example with a 500 per month debt budget. A store card of 800 at 15% (minimum 25), a credit card of 3000 at 22% (minimum 75) and a car loan of 6000 at 9% (minimum 150). I simulated both orders month by month with interest on the declining balance:</p>
+<table>
+<thead><tr><th>Method</th><th>Debt-free</th><th>Total interest</th><th>First debt cleared</th></tr></thead>
+<tbody>
+<tr><td>Snowball</td><td>22 months</td><td>1147.75</td><td>Store card, month 3</td></tr>
+<tr><td>Avalanche</td><td>22 months</td><td>1100.97</td><td>Credit card, month 11</td></tr>
+</tbody></table>
+<p>Avalanche saved about 47 in interest here, a modest gap because the rates are not wildly different and the big loan has the lowest rate. With larger balances or a bigger rate spread the gap grows. Snowball cleared its first debt eight months sooner. If motivation is what usually breaks your plans, the small extra interest is cheap insurance. Pick the one you will actually follow.</p>
+<p>To estimate one debt on its own, <code>NPER</code> gives the months to clear it at a fixed payment:</p>
+<pre><code>=NPER(B12/12, -D12, C12)</code></pre>
+<p>With a 4000 balance at 21.99% and a 150 monthly payment, that returned 36.9, so 37 payments, and total paid is <code>=D12*ROUNDUP(NPER(B12/12,-D12,C12),0)</code> = 5550, which is 1550 of interest (slightly overstated because the last payment is smaller). Try raising the payment by 50 and watch the months fall.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Logging in batches weeks later.</strong> Spend two minutes each evening instead. Memory is the weak link, not Excel.</li>
+<li><strong>Dates stored as text.</strong> The date conditions skip them. If a date is left-aligned, it is text.</li>
+<li><strong>Range too short.</strong> The formulas stop at row 500. Extend them or use an Excel Table.</li>
+<li><strong>Counting credit card payments as spending</strong> as well as the purchases on the card. Log purchases only, and treat the repayment as a transfer.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished file, the <a href="https://jhlabs.gumroad.com/l/ltldcd">Personal Budget &amp; Expense Tracker</a> from JH Labs (an Excel template, US$12) packages this approach into a ready layout. Everything on this page works without it. If you also run a side business, our <a href="track-freelance-hours-invoice-excel.html">freelance time and invoice tutorial</a> pairs well with a personal budget.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

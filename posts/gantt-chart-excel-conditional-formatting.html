@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a Gantt Chart in Excel with Conditional Formatting (No Add-ins) | JH Labs</title>
+<meta name="description" content="Build a Gantt chart in Excel using only formulas and conditional formatting: WORKDAY with holidays, dependency start dates, a bar rule and a today line. Works in Excel 2019.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/gantt-chart-excel-conditional-formatting.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Make a Gantt Chart in Excel with Conditional Formatting (No Add-ins) | JH Labs">
+<meta property="og:description" content="Build a Gantt chart in Excel using only formulas and conditional formatting: WORKDAY with holidays, dependency start dates, a bar rule and a today line. Works in Excel 2019.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/gantt-chart-excel-conditional-formatting.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Make a Gantt Chart in Excel with Conditional Formatting (No Add-ins)",
+ "description": "Build a Gantt chart in Excel using only formulas and conditional formatting: WORKDAY with holidays, dependency start dates, a bar rule and a today line. Works in Excel 2019.",
+ "datePublished": "2026-12-13",
+ "dateModified": "2026-12-13",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/gantt-chart-excel-conditional-formatting.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Make a Gantt Chart in Excel with Conditional Formatting (No Add-ins)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-13">13 December 2026</time></p>
+<p>You do not need an add-in or a chart object to draw a Gantt chart in Excel. A grid of date columns, one formula-driven rule and some cell colours will do it, and the bars update when you change a duration. This tutorial builds a plan where tasks skip weekends and holidays, can depend on each other, and show a marker for today. I tested the formulas in LibreOffice against a sample plan and checked the dates by hand. Everything uses functions available in Excel 2010 or later.</p>
+
+<h2>Step 1: the task table</h2>
+<p>Create a sheet named <code>Plan</code> with these headers in row 1, and your tasks from row 2:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+<tbody>
+<tr><td>ID</td><td>Task</td><td>Start</td><td>Working days</td><td>End</td><td>Depends on (ID)</td></tr>
+<tr><td>1</td><td>Design</td><td>2026-12-21</td><td>4</td><td>(formula)</td><td></td></tr>
+<tr><td>2</td><td>Build</td><td>(formula)</td><td>5</td><td>(formula)</td><td>1</td></tr>
+<tr><td>3</td><td>Test</td><td>(formula)</td><td>3</td><td>(formula)</td><td>2</td></tr>
+</tbody></table>
+<p>Only the first task has a typed start date. The rest follow their predecessor. Give every task a unique ID, so a dependency stays correct even if you sort or insert rows.</p>
+
+<h2>Step 2: a holidays list</h2>
+<p>Create a sheet named <code>Holidays</code> with a header in <code>A1</code> and one date per row from <code>A2</code>. In my test I entered 25 December and 28 December 2026. Leave spare empty rows below; <code>WORKDAY</code> ignores blanks. Name this range <code>Holidays!$A$2:$A$20</code> in the formulas below, or define a named range called <code>Hols</code> and use that instead.</p>
+
+<h2>Step 3: end date with WORKDAY</h2>
+<p><code>WORKDAY(start, days, holidays)</code> returns the date that many working days after the start, skipping Saturdays, Sundays and any date in the holiday list. A task of 4 working days that starts on a working day ends 3 working days later, because the start day counts as day one. In <code>E2</code>:</p>
+<pre><code>=WORKDAY(C2, D2-1, Holidays!$A$2:$A$20)</code></pre>
+<p>Design starts on Monday 21 December 2026 and takes 4 days: the 21st, 22nd, 23rd and 24th. The 25th is a holiday, so it ends on 24 December. The formula returned exactly that. If your start date might fall on a weekend, wrap it: <code>=WORKDAY(C2-1, 1, Holidays!$A$2:$A$20)</code> moves a non-working start to the next working day, while leaving a working day unchanged.</p>
+<p>If your weekend is not Saturday and Sunday, use <code>WORKDAY.INTL(C2, D2-1, 7, Holidays!$A$2:$A$20)</code>. The code 7 means Friday and Saturday off.</p>
+
+<h2>Step 4: the dependency start formula</h2>
+<p>A dependent task should begin on the first working day after its predecessor ends. Look up the predecessor's end date by ID, then add one working day. In <code>C3</code>:</p>
+<pre><code>=IF(F3="", "", WORKDAY(INDEX($E$2:$E$50, MATCH(F3, $A$2:$A$50, 0)), 1, Holidays!$A$2:$A$20))</code></pre>
+<p><code>MATCH</code> finds the row of the predecessor ID, <code>INDEX</code> returns its end date, and <code>WORKDAY(..., 1, holidays)</code> steps forward one working day. Fill down for every task that has a dependency. For a task with no predecessor, type a start date instead of the formula.</p>
+<p>Checking my sample: Design ends Thursday 24 December. The next working day skips the 25th (holiday), the 26th and 27th (weekend) and the 28th (holiday), so Build starts Tuesday 29 December. Build takes 5 days: 29, 30, 31 December, 1 January and 4 January, ending Monday 4 January. Test starts Tuesday 5 January and, at 3 days, ends 7 January. The sheet produced all of those dates. Push the Design duration to 6 and the whole chain shifts without you touching another cell.</p>
+<p>Watch for a circular dependency, where task A depends on B and B on A. Excel reports a circular reference. Keep dependencies pointing only at earlier rows to be safe.</p>
+
+<h2>Step 5: the date grid</h2>
+<p>Pick a starting column, for example <code>H</code>. In <code>H1</code> put the first date you want to see, such as the project start, and in <code>I1</code>:</p>
+<pre><code>=H1+1</code></pre>
+<p>Fill right for 60 to 90 columns. Format row 1 as <code>d</code> or <code>dd mmm</code> with a narrow column width (about 3 characters) and rotate the text 90 degrees. Leave the cells beneath the headers empty, since the colour comes from the rule rather than from content. To show weekends in grey, use a second rule with <code>=WEEKDAY(H$1,2)&gt;5</code>.</p>
+
+<h2>Step 6: the bar rule</h2>
+<p>Select <code>H2:CO50</code> (or as wide as your grid). Choose Home, Conditional Formatting, New Rule, then "Use a formula to determine which cells to format", and enter:</p>
+<pre><code>=AND(H$1&gt;=$C2, H$1&lt;=$E2)</code></pre>
+<p>Pick a fill colour. The mixed references matter. <code>H$1</code> locks the row so each column reads its own date header, and <code>$C2</code> and <code>$E2</code> lock the columns so each row reads its own task. The formula is written from the point of view of the top-left cell of the selection (<code>H2</code>); Excel adjusts it for every other cell. A cell is filled when its column's date falls between the task's start and end. Because dependent starts may be blank for a task with an empty predecessor, add <code>$C2&lt;&gt;""</code> inside the <code>AND</code> to avoid stray colouring.</p>
+<p>The rule compares calendar dates, so a bar that spans a weekend or holiday stays continuous. That is deliberate: it shows the task's elapsed window. If you would rather leave gaps on non-working days, add <code>NETWORKDAYS(H$1,H$1,Holidays!$A$2:$A$20)=1</code> as a third condition inside the <code>AND</code>.</p>
+
+<h2>Step 7: the today line</h2>
+<p>Add a second rule on the same range, placed above the bar rule so it takes priority:</p>
+<pre><code>=H$1=TODAY()</code></pre>
+<p>Give it a red fill or a thick red left border. Every row in today's column lights up, which draws a vertical line down the chart. I replaced <code>TODAY()</code> with a fixed date in a cell for testing, and the rule matched the correct column; with <code>TODAY()</code> it moves forward each day when you open the file. If you want a progress bar, add a "% complete" column and a rule such as <code>=AND(H$1&gt;=$C2, H$1&lt;=$C2+($E2-$C2)*$G2)</code> with a darker fill, placed above the plain bar rule.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Start dates typed as text.</strong> <code>WORKDAY</code> returns an error or a wrong date. Use real dates, or see our guide to <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a>.</li>
+<li><strong>Forgetting the holiday argument.</strong> Without it, tasks quietly run through public holidays.</li>
+<li><strong>Using D instead of D-1.</strong> A 1-day task should start and end on the same day, so use <code>D2-1</code>.</li>
+<li><strong>Relative references wrong in the rule.</strong> If the whole sheet turns one colour or nothing colours, check the dollar signs.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you want a finished layout instead, the <a href="https://jhlabs.gumroad.com/l/uviysk">Project Planner with Gantt Chart</a> from JH Labs (an Excel template, US$17) includes dependencies, holidays and the today marker ready to use. The method above works with no purchase. If your planning feeds a cash view, see our <a href="cash-flow-forecast-13-week-excel.html">13-week cash flow forecast tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

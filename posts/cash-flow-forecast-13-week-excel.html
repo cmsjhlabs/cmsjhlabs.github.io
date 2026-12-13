@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13-Week Cash Flow Forecast: What It Is and How to Build One in Excel | JH Labs</title>
+<meta name="description" content="What a 13-week cash flow forecast is and how to build one in Excel: turn weekly, fortnightly, monthly and one-off items into weekly columns, then run a minimum cash buffer check.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/cash-flow-forecast-13-week-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="13-Week Cash Flow Forecast: What It Is and How to Build One in Excel | JH Labs">
+<meta property="og:description" content="What a 13-week cash flow forecast is and how to build one in Excel: turn weekly, fortnightly, monthly and one-off items into weekly columns, then run a minimum cash buffer check.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/cash-flow-forecast-13-week-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "13-Week Cash Flow Forecast: What It Is and How to Build One in Excel",
+ "description": "What a 13-week cash flow forecast is and how to build one in Excel: turn weekly, fortnightly, monthly and one-off items into weekly columns, then run a minimum cash buffer check.",
+ "datePublished": "2026-12-13",
+ "dateModified": "2026-12-13",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/cash-flow-forecast-13-week-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>13-Week Cash Flow Forecast: What It Is and How to Build One in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-13">13 December 2026</time></p>
+<p>A 13-week cash flow forecast is a week-by-week projection of the cash coming into and going out of a business over the next quarter. It answers one question that profit statements cannot: will there be enough money in the bank on each Friday? Profitable businesses run out of cash all the time, because customers pay late while rent, wages and tax fall due on fixed dates. Thirteen weeks is long enough to see trouble coming and short enough to forecast with some honesty. This tutorial builds one in Excel. I recalculated the sample workbook in LibreOffice and checked each week by hand.</p>
+
+<h2>What goes in the forecast</h2>
+<p>Only cash, on the date it moves. An invoice you send in week 2 is not income in week 2; the payment is, in week 6 if the customer pays in 30 days. Depreciation and accruals do not appear. Each row is a cash item with an amount, a recurrence and a first date. Weekly rows repeat every week, fortnightly rows every second week, monthly rows once per month on a set day, and one-off rows (a tax bill, an equipment purchase) once.</p>
+
+<h2>Step 1: the layout</h2>
+<p>Create a sheet named <code>CF</code>. In <code>B1</code> put the Monday that starts week 1 (14 December 2026 in my test) and in <code>C2</code> your opening bank balance (5000). In row 4, list your items from row 5:</p>
+<table>
+<thead><tr><th>Item</th><th>Amount</th><th>Frequency</th><th>First date</th></tr></thead>
+<tbody>
+<tr><td>Sales receipts</td><td>800</td><td>Weekly</td><td>2026-12-01</td></tr>
+<tr><td>Payroll</td><td>-1500</td><td>Fortnightly</td><td>2026-12-18</td></tr>
+<tr><td>Rent</td><td>-2000</td><td>Monthly</td><td>2026-12-31</td></tr>
+<tr><td>Tax payment</td><td>-900</td><td>Once</td><td>2027-01-15</td></tr>
+<tr><td>Supplier</td><td>-300</td><td>Monthly</td><td>2026-12-20</td></tr>
+</tbody></table>
+<p>Money in is positive and money out is negative, so totals are simple sums. In row 3, from column F, put the week-start dates: <code>F3</code> is <code>=B1</code>, and <code>G3</code> is <code>=F3+7</code>, filled right through column R for 13 weeks. Format them as dates.</p>
+
+<h2>Step 2: one formula for every recurrence</h2>
+<p>The same formula goes in every cell of the grid, which keeps the model easy to audit. In <code>F5</code>:</p>
+<pre><code>=IF(F$3+6&lt;$D5, 0,
+ IF($C5="Weekly", $B5,
+ IF($C5="Fortnightly",
+    IF(MOD((F$3-($D5-WEEKDAY($D5,3)))/7, 2)=0, $B5, 0),
+ IF($C5="Monthly",
+    $B5*SUMPRODUCT(--(DAY(F$3+{0,1,2,3,4,5,6})=DAY($D5))),
+ IF(AND($D5&gt;=F$3, $D5&lt;=F$3+6), $B5, 0)))))</code></pre>
+<p>Fill it right and down. Here is how each branch works.</p>
+<ul>
+<li><strong>Before the first date:</strong> if the week ends before the item starts (<code>F$3+6&lt;$D5</code>), the cell is 0.</li>
+<li><strong>Weekly:</strong> the amount, every week from the start.</li>
+<li><strong>Fortnightly:</strong> <code>WEEKDAY($D5,3)</code> returns 0 for Monday through 6 for Sunday, so <code>$D5-WEEKDAY($D5,3)</code> is the Monday of the first payment week. Dividing the gap between that Monday and the current week start by 7 gives the week number, and <code>MOD(...,2)=0</code> picks every second week.</li>
+<li><strong>Monthly:</strong> the array constant <code>{0,1,2,3,4,5,6}</code> builds the seven dates in the week. <code>DAY(...)=DAY($D5)</code> checks whether any of them falls on the due day of the month, and <code>SUMPRODUCT</code> counts the matches (0 or 1). Multiply by the amount.</li>
+<li><strong>Once:</strong> the amount if the date falls inside the week, else 0.</li>
+</ul>
+<p>Results from my test: payroll hit weeks 1, 3, 5, 7, 9, 11 and 13; sales were 800 every week; rent landed in the week of 28 December (31 December) and the week of 25 January (31 January); the 900 tax bill landed in the week of 11 January; the 300 supplier payment fell in the weeks of 14 December, 18 January and 15 February (the 20th of each month). Every one matched a manual count.</p>
+<p>One limitation: a monthly item due on the 31st is skipped in months with 30 or fewer days. In my test, no rent fell in February. For month-end items, set the due day to 28 or add a separate row for those months.</p>
+
+<h2>Step 3: net cash and closing balance</h2>
+<p>Below the items, row 11 holds the net movement for each week:</p>
+<pre><code>F11: =SUM(F5:F9)</code></pre>
+<p>Row 12 is the closing balance. The first week starts from the opening balance, and every later week starts from the previous week's close:</p>
+<pre><code>F12: =$C$2+F11
+G12: =F12+G11</code></pre>
+<p>My week 1 net was 800 - 1500 - 300 = -1000, so the close was 4000. By week 3 rent had landed, bringing the balance to 2100.</p>
+
+<h2>Step 4: the buffer check</h2>
+<p>A balance above zero is not necessarily safe. A buffer is the minimum cash you want to hold, commonly two to four weeks of fixed costs. Enter it in <code>C14</code> (I used 1500). Then in row 13:</p>
+<pre><code>F13: =IF(F12&lt;$C$14, "BELOW", "OK")</code></pre>
+<p>Fill right and add conditional formatting so BELOW turns red. Summary cells make it quick to read:</p>
+<pre><code>C15: =MIN(F12:R12)             lowest closing balance
+C16: =COUNTIF(F13:R13, "BELOW")  weeks under the buffer</code></pre>
+<p>In the sample, the lowest balance was -1000 in week 11 and 8 of 13 weeks fell below the 1500 buffer, with the first breach in week 5, after the tax bill. That is exactly the early warning the exercise is meant to give: four weeks of notice to arrange a larger overdraft, chase an invoice or delay a purchase.</p>
+
+<h2>Step 5: keep it alive</h2>
+<p>A forecast is only useful if you update it. Each Monday, roll the model forward: change <code>B1</code> to the new Monday, set the opening balance to the actual bank balance, and review any item whose timing changed. Keep a note of forecast vs actual closing balance per week; after a month you will see which assumptions are optimistic, typically customer payment timing. Be conservative on receipts and realistic on costs. Run a second scenario where your biggest customer pays two weeks late, which you can do by changing the first date of that row.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Forecasting sales, not receipts.</strong> Use the date cash arrives.</li>
+<li><strong>Forgetting GST/VAT and tax instalments</strong>, which are large and lumpy.</li>
+<li><strong>Dates typed as text</strong>, which makes every comparison fail. See <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a>.</li>
+<li><strong>Not updating the opening balance.</strong> A forecast that drifts from the bank is worse than none.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you want a ready-made file, the <a href="https://jhlabs.gumroad.com/l/odgoaa">13-Week Cash Flow Forecast</a> from JH Labs (an Excel template, US$19) includes recurrence handling and a buffer check. The steps above work without it. For the revenue side, see our <a href="excel-kpi-dashboard-this-year-vs-last-year.html">KPI dashboard tutorial</a>, and for invoice timing, the <a href="track-freelance-hours-invoice-excel.html">freelance invoice tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
