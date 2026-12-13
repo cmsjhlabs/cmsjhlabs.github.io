@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan a Month of Social Media Posts in Excel: A Content Calendar That Fills Itself | JH Labs</title>
+<meta name="description" content="Build a social media content calendar in Excel: a post list, a monthly calendar grid that fills itself with INDEX and AGGREGATE, posts-per-week counts and gap checks.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/social-media-content-calendar-excel-index-aggregate.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Plan a Month of Social Media Posts in Excel: A Content Calendar That Fills Itself | JH Labs">
+<meta property="og:description" content="Build a social media content calendar in Excel: a post list, a monthly calendar grid that fills itself with INDEX and AGGREGATE, posts-per-week counts and gap checks.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/social-media-content-calendar-excel-index-aggregate.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Plan a Month of Social Media Posts in Excel: A Content Calendar That Fills Itself",
+ "description": "Build a social media content calendar in Excel: a post list, a monthly calendar grid that fills itself with INDEX and AGGREGATE, posts-per-week counts and gap checks.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/social-media-content-calendar-excel-index-aggregate.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Plan a Month of Social Media Posts in Excel: A Content Calendar That Fills Itself</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Posting consistently is mostly a planning problem. If you decide what to post on the morning you post, you skip days, repeat yourself and drift between platforms. A content calendar fixes that, and you can build a good one in Excel without any add-ins. The trick is to separate the data from the view: you keep one simple list of posts, and a calendar grid pulls the posts for each date on its own. This tutorial builds that grid with <code>INDEX</code> and <code>AGGREGATE</code>, then adds counts so you can see gaps and platform balance. I tested the formulas in LibreOffice with sample data and checked the output by hand. <code>AGGREGATE</code> needs Excel 2010 or later.</p>
+
+<h2>Step 1: one list of posts</h2>
+<p>Create a sheet named <code>Posts</code> with these headers in row 1:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+<tbody><tr><td>Date</td><td>Platform</td><td>Topic</td><td>Status</td></tr></tbody></table>
+<p>One row per post. Dates must be real dates, not text, so that Excel can compare them. Add drop-down lists for Platform (LinkedIn, Instagram, X, TikTok, Newsletter) and Status (Idea, Draft, Scheduled, Posted) with Data, Data Validation, List. My test data had five rows for January 2027: 4 Jan LinkedIn "Tip A", 4 Jan Instagram "Reel B", 6 Jan LinkedIn "Case study", 12 Jan X "Poll" and 20 Jan LinkedIn "Q&amp;A". Two posts share 4 January on purpose, because real calendars have days with more than one post.</p>
+
+<h2>Step 2: the date grid</h2>
+<p>Create a sheet named <code>Cal</code>. Put the first day of the month you are planning in <code>B1</code> (for example 1 January 2027). A calendar that starts on Monday needs the Monday on or before the 1st. <code>WEEKDAY(date, 2)</code> returns 1 for Monday through 7 for Sunday, so in <code>A3</code>:</p>
+<pre><code>=$B$1 - WEEKDAY($B$1, 2) + 1</code></pre>
+<p>For 1 January 2027, a Friday, WEEKDAY returns 5, so A3 is 1 &minus; 5 + 1 = 28 December 2026, a Monday. In <code>B3</code> to <code>G3</code> each cell is the one on its left plus one (<code>=A3+1</code>, and so on), which gives Monday to Sunday of the first week. Start the second week in <code>A5</code> with <code>=A3+7</code> and fill across the same way. Leave the row between each date row empty: that row, directly under the dates, is where the post text will go. Repeat for six weeks (rows 3, 5, 7, 9, 11, 13), which covers any month. Format the date rows as <code>d mmm</code> or just <code>d</code>.</p>
+<p>My grid showed 28 December to 3 January in the first row, 4 to 10 January in the second, and 11 to 17 January in the third, matching a paper calendar. Because the grid is built from one input, changing <code>B1</code> to 1 February rebuilds the whole calendar.</p>
+
+<h2>Step 3: the INDEX and AGGREGATE lookup</h2>
+<p>Now the part that makes the calendar fill itself. For a date in <code>A3</code>, we want the post from <code>Posts</code> with that date. <code>VLOOKUP</code> would work for one post per day, but it only returns the first match and needs the date in the leftmost column. <code>INDEX</code> with <code>AGGREGATE</code> returns the first, second or third match, and does not care which column the date is in. In <code>A4</code>, the cell under the first date:</p>
+<pre><code>=IFERROR(INDEX(Posts!$B$2:$B$200, AGGREGATE(15, 6, (ROW(Posts!$A$2:$A$200)-ROW(Posts!$A$2)+1) / (Posts!$A$2:$A$200=A3), 1)) &amp; ": " &amp; INDEX(Posts!$C$2:$C$200, AGGREGATE(15, 6, (ROW(Posts!$A$2:$A$200)-ROW(Posts!$A$2)+1) / (Posts!$A$2:$A$200=A3), 1)), "")</code></pre>
+<p>It looks long, but the same small piece appears twice. Read it from the inside out:</p>
+<ul>
+<li><code>Posts!$A$2:$A$200=A3</code> compares every date in the list with the calendar date and returns TRUE or FALSE for each row.</li>
+<li><code>ROW(...)-ROW(Posts!$A$2)+1</code> gives each row its position in the list: 1, 2, 3 and so on.</li>
+<li>Dividing the position by TRUE (which is 1) leaves the position unchanged. Dividing by FALSE (0) produces a <code>#DIV/0!</code> error. So rows that do not match become errors, and rows that match stay as numbers.</li>
+<li><code>AGGREGATE(15, 6, array, k)</code> is <code>SMALL</code> with the option "ignore errors". Function 15 means SMALL, option 6 means ignore error values, and <code>k</code> picks the first, second or third smallest. So the last argument, 1, returns the position of the first matching post.</li>
+<li><code>INDEX(Posts!$B$2:$B$200, position)</code> fetches the platform, and the second <code>INDEX</code> fetches the topic. They are joined with <code>": "</code>.</li>
+<li><code>IFERROR(..., "")</code> shows a blank cell when no post exists for that date, because <code>AGGREGATE</code> returns an error when there is nothing to find.</li>
+</ul>
+<p>In my test, the cell under 4 January returned "LinkedIn: Tip A", the cell under 6 January returned "LinkedIn: Case study" and the cell under 12 January returned "X: Poll". Dates with no posts stayed blank. The array division works inside <code>AGGREGATE</code> (function numbers 14 to 19) without pressing Ctrl+Shift+Enter, which is why <code>AGGREGATE</code> is a better choice here than the older <code>SMALL(IF(...))</code> pattern, which needs array entry in older Excel.</p>
+
+<h2>Step 4: a second post on the same day</h2>
+<p>To show the second post on a day, use the same formula in the next row down (a spare row under each date works well) and change the last argument from 1 to 2. In my test, a formula referencing 4 January with k = 2 returned "Reel B", which is the Instagram post. You can check how many posts a date has with <code>=COUNTIF(Posts!$A$2:$A$200, A5)</code>, which returned 2 for 4 January. If you rarely post more than twice a day, two text rows per date is plenty. If you do, combine them into one cell by joining the two lookups with <code>CHAR(10)</code> (a line break) and turn on Wrap Text.</p>
+<p>Fill the formula across the seven columns and down the six weeks. It uses mixed references (<code>$B$2:$B$200</code> fixed, <code>A3</code> relative), so copying it across moves to B3, C3 and so on automatically. If you have more than 199 posts, extend 200 to a larger number or convert the list to a Table.</p>
+
+<h2>Step 5: colour the calendar</h2>
+<p>Select the grid text cells and add conditional formatting with a formula rule so a cell is tinted by platform. For the cell <code>A4</code> use <code>=LEFT(A4,8)="LinkedIn"</code> with a blue fill, then add similar rules for <code>"Instagram"</code> and <code>"X:"</code>. Another useful rule dims days outside the month: apply it to the date rows with <code>=MONTH(A3)&lt;&gt;MONTH($B$1)</code> and a grey font, so the trailing days from December and February fade out.</p>
+
+<h2>Step 6: check your posting rhythm</h2>
+<p>A calendar is most useful when it shows what is missing. Add these cells to the right of the grid:</p>
+<pre><code>Posts this week:     =COUNTIFS(Posts!A:A, "&gt;="&amp;A3, Posts!A:A, "&lt;="&amp;A3+6)
+LinkedIn this month: =COUNTIFS(Posts!A:A, "&gt;="&amp;$B$1, Posts!A:A, "&lt;"&amp;EDATE($B$1,1), Posts!B:B, "LinkedIn")</code></pre>
+<p>The week count for the week starting 28 December returned 0, which is exactly the signal you want: nothing is planned. LinkedIn for January 2027 returned 3. Put the week count at the end of each calendar row and add a conditional formatting rule that turns it red when it is below your target, for instance 3 posts a week. You can also count by Status to see how many posts are still ideas rather than drafts: <code>=COUNTIF(Posts!D:D, "Idea")</code>.</p>
+
+<h2>Planning tips that make the grid worth having</h2>
+<ul>
+<li><strong>Batch by theme.</strong> Plan the month's topics in one sitting, then write in batches. The calendar shows whether one theme dominates.</li>
+<li><strong>Plan about 70% and leave room for the rest.</strong> Leave unplanned days for news and replies.</li>
+<li><strong>Record results next to each post.</strong> Add columns for reach or clicks and review which topics work after a month.</li>
+<li><strong>Keep Status honest.</strong> Move a post to Posted the day it goes out, or the Idea count is meaningless.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you want a finished layout with the calendar, status tracking and platform counts already wired up, the <a href="https://jhlabs.gumroad.com/" data-product="content">Social Media Content Calendar &amp; Planner</a> (an Excel template, US$15) is available in the JH Labs store. The method above works with no purchase. Related reading: the <a href="gantt-chart-excel-conditional-formatting.html">Gantt chart tutorial</a> uses the same conditional formatting approach for project dates.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

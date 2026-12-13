@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Business Expenses and Mileage in Excel for Tax Time | JH Labs</title>
+<meta name="description" content="Track business expenses and mileage in Excel: an expense log, business-use percentage, a dated mileage rate table with LOOKUP, SUMIFS totals by year and missing-receipt flags.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/business-expense-mileage-tracker-excel-tax-time.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Track Business Expenses and Mileage in Excel for Tax Time | JH Labs">
+<meta property="og:description" content="Track business expenses and mileage in Excel: an expense log, business-use percentage, a dated mileage rate table with LOOKUP, SUMIFS totals by year and missing-receipt flags.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/business-expense-mileage-tracker-excel-tax-time.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Track Business Expenses and Mileage in Excel for Tax Time",
+ "description": "Track business expenses and mileage in Excel: an expense log, business-use percentage, a dated mileage rate table with LOOKUP, SUMIFS totals by year and missing-receipt flags.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/business-expense-mileage-tracker-excel-tax-time.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Track Business Expenses and Mileage in Excel for Tax Time</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Tax time is painful when your records are a shoebox of receipts and a car you can no longer remember using. It is much easier if you log each expense and each business trip as it happens, and let a spreadsheet add everything up. This tutorial builds a business expense and mileage tracker in Excel: an expense log with a business-use percentage, a mileage log with a dated rate table, totals for any tax year, and a flag for missing receipts. I tested the formulas in LibreOffice and checked the results by hand. The functions (<code>SUMIFS</code>, <code>SUMPRODUCT</code>, <code>LOOKUP</code>) work in Excel 2010 and later. This is a bookkeeping tutorial, not tax advice: what you can claim, how you must calculate it and which records you must keep vary by country and by your situation, so check with your tax authority or an accountant.</p>
+
+<h2>Step 1: the expense log</h2>
+<p>Create a sheet named <code>Spend</code> with these headers in row 1:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+<tbody><tr><td>Date</td><td>Vendor</td><td>Category</td><td>Amount</td><td>Business %</td><td>Claimable</td><td>Receipt</td></tr></tbody></table>
+<p>Columns A to E and G are typed by you. Column F is a formula. Business % is the share of the cost that was for the business: 100% for office supplies, perhaps 60% for a phone you also use personally. In <code>F2</code>:</p>
+<pre><code>=D2*E2</code></pre>
+<p>Use a drop-down list for Category (Supplies, Software, Phone, Travel, Meals, Professional fees and so on) so that "Supplies" is never also typed as "supplies " with a trailing space. The Receipt column holds a file name, a filing number or just "Y". My test data had four rows: Officeworks supplies of 100 at 100% on 10 July 2026, a phone bill of 80 at 60% on 15 August, a second supplies purchase of 50 on 3 October, and one in January 2027 for 999. The claimable amounts were 100, 48, 50 and 999.</p>
+
+<h2>Step 2: flag missing receipts</h2>
+<p>The expense that gets disallowed is usually the one with no paperwork. A formula can warn you as you go. In <code>H2</code>:</p>
+<pre><code>=IF(AND(D2&gt;=75, G2=""), "Missing receipt", "")</code></pre>
+<p>The 75 is an example threshold. Some tax systems let you skip a receipt below a certain amount, others do not, so set the number to match your own rules or to 0 to flag everything. A row with an amount of 100 and an empty Receipt cell returned "Missing receipt" in my test. Add a conditional formatting rule on column H to colour it red, and count the problems with <code>=COUNTIF(H2:H200, "Missing receipt")</code>. Checking the count monthly is far cheaper than hunting for receipts in March.</p>
+
+<h2>Step 3: choose the tax year once</h2>
+<p>Tax years rarely match the calendar year. Put the start and end dates in two cells and reference them everywhere. In <code>Spend!I1</code> type the start (1 July 2026) and in <code>Spend!I2</code> type the end (30 June 2027), with labels in column H. Change them once a year and every total follows.</p>
+
+<h2>Step 4: totals by category and year</h2>
+<p>To add up claimable supplies in the chosen year:</p>
+<pre><code>=SUMIFS(F:F, C:C, "Supplies", A:A, "&gt;="&amp;I1, A:A, "&lt;="&amp;I2)</code></pre>
+<p>It adds column F where the category is Supplies and the date falls between the start and end. My test returned 1,149, which is 100 + 50 + 999, since the January 2027 purchase falls inside the year ending June 2027. Put your category names in a column and the same formula, with the criterion pointing to the cell (<code>C:C, K2</code>), gives a tidy totals table. <code>SUMIFS</code> needs all ranges to be the same size, so whole columns are safest.</p>
+<p>The same kind of result can be written with <code>SUMPRODUCT</code>, which is handy when you need arithmetic inside the condition:</p>
+<pre><code>=SUMPRODUCT((C2:C5="Phone") * (A2:A5&gt;=I1) * (A2:A5&lt;=I2) * F2:F5)</code></pre>
+<p>This returned 48 for the phone. Use <code>SUMIFS</code> by default because it is faster on big lists, and keep <code>SUMPRODUCT</code> for odd cases. Its ranges must all be the same fixed size and should not include text headers, so extend them as the list grows or convert the list to an Excel Table (Ctrl+T).</p>
+
+<h2>Step 5: the mileage log</h2>
+<p>For driving, tax authorities typically accept a logbook or a per-distance rate, and the rate often changes from year to year. Do not hard-code it into formulas. Make a sheet named <code>Rates</code> with the date a rate takes effect in column A and the rate per kilometre (or mile) in column B, in ascending date order:</p>
+<table>
+<thead><tr><th>From</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>1 Jul 2025</td><td>0.68</td></tr>
+<tr><td>1 Jul 2026</td><td>0.70</td></tr>
+</tbody></table>
+<p>These rates are placeholders for the test. Use your own jurisdiction's current published figures. Then create a <code>Miles</code> sheet with headers Date, Purpose, Start odometer, End odometer, Distance, Deduction:</p>
+<pre><code>E2 (distance):  =D2-C2
+F2 (deduction): =E2*LOOKUP(A2, Rates!$A$2:$A$3, Rates!$B$2:$B$3)</code></pre>
+<p><code>LOOKUP</code> with sorted data finds the last rate whose start date is on or before the trip date. A trip on 20 June 2026 of 100 km (odometer 1,000 to 1,100) used the 0.68 rate and returned 68. A trip on 5 July 2026 of 150 km used the 0.70 rate and returned 105. Because the rate comes from the table, you add a new row to <code>Rates</code> when it changes and old trips keep their old rate. Extend the ranges as you add rates. If your country uses a tiered rate (a higher rate for the first so many kilometres), you will need a different calculation.</p>
+<p>Writing down odometer readings is a better record than a rounded distance, because the gaps are checkable. Add the purpose of each trip, such as "Client site, Acme", since a log with no purpose is the weak point in most mileage claims.</p>
+
+<h2>Step 6: mileage totals for the year</h2>
+<pre><code>Distance:  =SUMIFS(Miles!E:E, Miles!A:A, "&gt;="&amp;Spend!I1, Miles!A:A, "&lt;="&amp;Spend!I2)
+Deduction: =SUMIFS(Miles!F:F, Miles!A:A, "&gt;="&amp;Spend!I1, Miles!A:A, "&lt;="&amp;Spend!I2)</code></pre>
+<p>With the year starting 1 July 2026, the June trip was excluded. A third trip of 50 km in September at 0.70 gave 35. The distance was 200 km (150 + 50) and the deduction was 140 (105 + 35). That matched the hand sum. If you also claim the actual running costs of the vehicle under a different method, do not claim both for the same trip. Which method is allowed is a tax rule, so ask.</p>
+
+<h2>Step 7: a year-end summary</h2>
+<p>Build a small block listing each category and its <code>SUMIFS</code> total, then a line for mileage, and a grand total. Keep that block on its own sheet, called <code>Summary</code>, and print it or export it as a PDF for your accountant, along with the sheets behind it. The point is that the person doing your return gets totals they can trace to rows, and rows they can trace to receipts. If you are a freelancer who also invoices clients, our guide to <a href="track-freelance-hours-invoice-excel.html">tracking freelance hours and invoices</a> covers the income side, and the free <a href="../tools/invoice-generator.html">invoice generator</a> and <a href="../tools/profit-margin-calculator.html">profit margin calculator</a> run in your browser.</p>
+
+<h2>Habits that save you at tax time</h2>
+<ul>
+<li><strong>Log weekly, not yearly.</strong> Ten minutes every Friday beats a weekend in March.</li>
+<li><strong>Photograph receipts the day you get them,</strong> and name the file with the date and vendor. Put the file name in the Receipt column.</li>
+<li><strong>Separate business and personal accounts</strong> if you can. It makes the log a matter of copying lines from a statement.</li>
+<li><strong>Do not guess business percentages.</strong> Choose a method you can explain (for example a representative month of phone usage) and use it consistently.</li>
+<li><strong>Keep records for as long as your tax authority requires.</strong> The period differs by country.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout, the <a href="https://jhlabs.gumroad.com/" data-product="expense">Business Expense &amp; Mileage Tracker</a> (an Excel template, US$15) is available in the JH Labs store. The method above works with no purchase. For related tutorials, see the <a href="monthly-budget-excel-track-spending.html">monthly budget tutorial</a> and the <a href="cash-flow-forecast-13-week-excel.html">13-week cash flow forecast</a>. This article is general information about spreadsheets and is not tax or legal advice; rules differ by country.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

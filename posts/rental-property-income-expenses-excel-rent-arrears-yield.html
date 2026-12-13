@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Rental Property Income and Expenses in Excel (Rent Arrears, Yields, Lease Expiry) | JH Labs</title>
+<meta name="description" content="Track rental income and expenses in Excel: a rent ledger, SUMIFS arrears per property, gross and net yield, trailing 12-month costs and lease expiry alerts. Tested formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/rental-property-income-expenses-excel-rent-arrears-yield.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Track Rental Property Income and Expenses in Excel (Rent Arrears, Yields, Lease Expiry) | JH Labs">
+<meta property="og:description" content="Track rental income and expenses in Excel: a rent ledger, SUMIFS arrears per property, gross and net yield, trailing 12-month costs and lease expiry alerts. Tested formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/rental-property-income-expenses-excel-rent-arrears-yield.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Track Rental Property Income and Expenses in Excel (Rent Arrears, Yields, Lease Expiry)",
+ "description": "Track rental income and expenses in Excel: a rent ledger, SUMIFS arrears per property, gross and net yield, trailing 12-month costs and lease expiry alerts. Tested formulas.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/rental-property-income-expenses-excel-rent-arrears-yield.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Track Rental Property Income and Expenses in Excel (Rent Arrears, Yields, Lease Expiry)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>If you own one or two rental properties, you do not need property management software. You need to answer five questions: who has paid, who owes me, what did each property cost me this year, what is it earning as a percentage of its value, and when does each lease end. A spreadsheet answers all five. This tutorial builds a rental tracker in Excel from three plain tables. I tested every formula in LibreOffice against hand calculations. The functions (<code>SUMIFS</code>, <code>EDATE</code>, <code>IF</code>) work in Excel 2010 and later. This is a bookkeeping tutorial, not tax advice: what is deductible depends on your country and your situation, so confirm with an accountant.</p>
+
+<h2>Step 1: three tables, one job each</h2>
+<p>Keep the data in three sheets and let formulas do the summing. Do not type totals into the data.</p>
+<table>
+<thead><tr><th>Sheet</th><th>Columns</th></tr></thead>
+<tbody>
+<tr><td><code>Props</code></td><td>A Property, B Monthly rent, C Purchase price (or current value), D Lease end</td></tr>
+<tr><td><code>Rent</code></td><td>A Property, B Month (first of the month), C Rent due, D Rent paid</td></tr>
+<tr><td><code>Exp</code></td><td>A Date, B Property, C Category, D Amount</td></tr>
+</tbody></table>
+<p>One row per property in <code>Props</code>. One row per property per month in <code>Rent</code>: on the first of each month add a row with the rent due, and fill in the paid amount when money arrives. One row per bill in <code>Exp</code>, with a category such as Repairs, Insurance, Rates, Agent fees or Interest. Use a drop-down list for Property and Category (Data, Data Validation, List) so that "12 Oak St" is never also typed as "12 Oak Street". Spelling differences are the most common reason a SUMIFS total comes up short.</p>
+<p>My test data had two properties. 12 Oak St rents for 2,000 a month, cost 400,000 and has a lease ending 31 January 2027. 3/45 Pine Ave rents for 1,500, cost 300,000 and has a lease ending 30 June 2027. I entered October to December 2026 rent for both. Oak was paid in full each month. For Pine, October was paid (1,500), November was part paid (1,000) and December was unpaid (0).</p>
+
+<h2>Step 2: rent arrears per property</h2>
+<p>Arrears are simply everything you were owed minus everything you received. Put an "As of" date in <code>Props!G1</code> (type a date, or use <code>=TODAY()</code> in a live file), then in <code>Props!E2</code>:</p>
+<pre><code>=SUMIFS(Rent!C:C, Rent!A:A, A2) - SUMIFS(Rent!D:D, Rent!A:A, A2)</code></pre>
+<p>Oak returned 0. Pine returned 2,000, which is 500 left over from November plus the whole 1,500 for December. Fill the formula down. Format the cell with conditional formatting (Home, Conditional Formatting, Highlight Cells Rules, Greater Than, 0) so any property that owes you money turns red. If you add a row to <code>Rent</code> for a month that has not happened yet, it will count as arrears, so only add rows once the rent is due. The first day of the month works well as the "due date".</p>
+<p>It also helps to keep a late-payment note. Add a column E to <code>Rent</code> with <code>=C2-D2</code> for the unpaid amount of each row. Filter that column for anything above zero and you have a list of which months were missed, which is what you will want to hand to an agent or tenant.</p>
+
+<h2>Step 3: gross yield</h2>
+<p>Gross yield is a quick way to compare properties: annual rent divided by what the property cost or is worth. In <code>Props!F2</code>:</p>
+<pre><code>=B2*12/C2</code></pre>
+<p>Oak gave 2,000 &times; 12 / 400,000 = 6.0%. Pine gave 1,500 &times; 12 / 300,000 = 6.0%. Format as a percentage. Gross yield ignores every cost, so it flatters a property with high rates, repairs or interest. That is why the next step matters.</p>
+
+<h2>Step 4: net yield using the last 12 months of expenses</h2>
+<p>Net yield subtracts running costs first. To avoid hand-picking a financial year, use a rolling 12 months ending on your as-of date. In <code>Props!H2</code>:</p>
+<pre><code>=SUMIFS(Exp!$D:$D, Exp!$B:$B, A2, Exp!$A:$A, "&gt;"&amp;EDATE($G$1,-12), Exp!$A:$A, "&lt;="&amp;$G$1)</code></pre>
+<p>The two date conditions keep only expenses after the same date a year ago and up to the as-of date. <code>EDATE($G$1,-12)</code> steps back exactly twelve months. In <code>Props!I2</code>:</p>
+<pre><code>=(B2*12 - H2) / C2</code></pre>
+<p>With an as-of date of 14 December 2026, Oak had 600 of repairs (March) and 1,200 of insurance (June), so H2 was 1,800 and the net yield was (24,000 &minus; 1,800) / 400,000 = 5.55%. A 999 repair from October 2025 sat outside the window and was correctly ignored. Pine had 450 of repairs and 900 of insurance, so H3 was 1,350 and the net yield was (18,000 &minus; 1,350) / 300,000 = 5.55%. The two properties looked identical on gross yield and matched again on net yield here, but with your real expenses they will not.</p>
+<p>Two honest limits. First, <code>B2*12</code> assumes full occupancy. If a property sat empty for two months, use actual rent received instead: <code>=SUMIFS(Rent!D:D, Rent!A:A, A2, Rent!B:B, "&gt;"&amp;EDATE($G$1,-12))</code>. Second, mortgage interest and depreciation are treated differently from country to country. Decide with your accountant whether they belong in the Exp sheet before you rely on a net yield figure. If you want to see how a loan payment splits into interest and principal, our <a href="../tools/loan-payoff-calculator.html">free loan payoff calculator</a> runs in your browser.</p>
+
+<h2>Step 5: lease expiry alerts</h2>
+<p>A lease that quietly rolls into a month-to-month tenancy, or an expiry you forget about, is expensive. Two formulas make it hard to miss. Days until expiry in <code>Props!K2</code>:</p>
+<pre><code>=D2 - $G$1</code></pre>
+<p>And a status label in <code>Props!J2</code>:</p>
+<pre><code>=IF(D2&lt;$G$1, "Expired", IF(D2-$G$1&lt;=60, "Renew soon", "OK"))</code></pre>
+<p>On 14 December 2026 Oak's lease (31 January 2027) was 48 days away and returned "Renew soon". Pine's lease (30 June 2027) was 198 days away and returned "OK". Change the 60 to match how much notice you need to give or ask for. A conditional formatting rule on column J, with a custom formula such as <code>=$J2="Renew soon"</code> and an amber fill, turns the whole row amber so you see it when you open the file.</p>
+
+<h2>Step 6: a one-line dashboard</h2>
+<p>Add a small block above or beside the table with totals:</p>
+<pre><code>Rent received (12 months): =SUMIFS(Rent!D:D, Rent!B:B, "&gt;"&amp;EDATE(Props!G1,-12), Rent!B:B, "&lt;="&amp;Props!G1)
+Expenses (12 months):       =SUM(Props!H2:H3)
+Total arrears:              =SUM(Props!E2:E3)
+Leases due in 60 days:      =COUNTIF(Props!J2:J3, "Renew soon")</code></pre>
+<p>Use ranges that cover all your property rows, or convert the table to an Excel Table (Ctrl+T) so the ranges grow with it. For a monthly view of expenses by category, a pivot table on the <code>Exp</code> sheet gets you there in about ten seconds. Our <a href="monthly-budget-excel-track-spending.html">monthly budget tutorial</a> shows the same SUMIFS pattern for category totals.</p>
+
+<h2>Habits that keep the numbers right</h2>
+<ul>
+<li><strong>Record the date the money lands, not the date the tenant says they paid.</strong> Your bank statement is the source of truth.</li>
+<li><strong>Keep receipts and invoices alongside the spreadsheet.</strong> A row in Excel is a summary, not evidence. Many tax authorities expect the source document, so ask yours how long to keep it.</li>
+<li><strong>Reconcile monthly.</strong> Once a month, check that the sum of rent paid in the sheet matches the deposits in your account. A mismatch usually means a missing row.</li>
+<li><strong>Do not delete old years.</strong> Rolling-12-month formulas ignore old rows on their own, and you will want the history for rent reviews.</li>
+<li><strong>Use the same category names every time.</strong> It makes the end-of-year summary a matter of reading off totals.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout, the <a href="https://jhlabs.gumroad.com/" data-product="rental">Rental Property Income &amp; Expense Tracker</a> (an Excel template, US$19) is available in the JH Labs store. The method above works with no purchase. For related trackers, see the <a href="cash-flow-forecast-13-week-excel.html">13-week cash flow forecast</a> and the <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking tutorial</a>. This article is general information about spreadsheets and is not tax, legal or investment advice.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
