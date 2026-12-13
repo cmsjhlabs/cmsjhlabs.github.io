@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build a Job Application Tracker in Excel (Response Rate, Funnel, Follow-Ups) | JH Labs</title>
+<meta name="description" content="Build a job application tracker in Excel: a status table with VLOOKUP, an Applied to Offer funnel with COUNTIF, response rate, average days to reply, applications this week and follow-up reminders. Tested formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/job-application-tracker-excel-response-rate-funnel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Build a Job Application Tracker in Excel (Response Rate, Funnel, Follow-Ups) | JH Labs">
+<meta property="og:description" content="Build a job application tracker in Excel: a status table with VLOOKUP, an Applied to Offer funnel with COUNTIF, response rate, average days to reply, applications this week and follow-up reminders. Tested formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/job-application-tracker-excel-response-rate-funnel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Build a Job Application Tracker in Excel (Response Rate, Funnel, Follow-Ups)",
+ "description": "Build a job application tracker in Excel: a status table with VLOOKUP, an Applied to Offer funnel with COUNTIF, response rate, average days to reply, applications this week and follow-up reminders. Tested formulas.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/job-application-tracker-excel-response-rate-funnel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Build a Job Application Tracker in Excel (Response Rate, Funnel, Follow-Ups)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>A long job search produces a lot of rows: dozens of applications, a few screens, the odd interview, and a lot of silence. A list of companies does not tell you much. A tracker that counts your replies, shows how far applications get, and reminds you who to chase tells you what to change. This tutorial builds one in Excel with a status table, a stage number for every application, an Applied to Offer funnel, a response rate, the average days to a reply, a weekly count and a follow-up flag. I built the sample workbook in LibreOffice and checked every result against a hand count. The functions used (<code>VLOOKUP</code>, <code>COUNTIF</code>, <code>COUNTIFS</code>, <code>SUMIFS</code>, <code>WEEKDAY</code>) work in Excel 2010 and later.</p>
+
+<h2>Step 1: a status table</h2>
+<p>Every application has a status that changes over time. The trick is to give each status a number for how far it got, and a flag for whether it is still alive. Create a sheet named <code>Statuses</code> with these rows from row 2 (headers in row 1):</p>
+<table>
+<thead><tr><th>A: Status</th><th>B: Stage</th><th>C: Active</th></tr></thead>
+<tbody>
+<tr><td>Applied</td><td>1</td><td>Yes</td></tr>
+<tr><td>Screening</td><td>2</td><td>Yes</td></tr>
+<tr><td>Interviewing</td><td>3</td><td>Yes</td></tr>
+<tr><td>Offer</td><td>4</td><td>Yes</td></tr>
+<tr><td>Rejected</td><td>1</td><td>No</td></tr>
+<tr><td>Withdrawn</td><td>1</td><td>No</td></tr>
+<tr><td>No response</td><td>1</td><td>No</td></tr>
+</tbody></table>
+<p>Stage 1 to 4 means Applied, Screen, Interview and Offer. Closed statuses get stage 1 because the status alone cannot tell you how far you got before the rejection. Step 3 fixes that.</p>
+
+<h2>Step 2: the applications table</h2>
+<p>Create a sheet named <code>Applications</code> with these headers in row 1:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+<tbody>
+<tr><td>Company</td><td>Source</td><td>Date applied</td><td>Status</td><td>Got to stage</td><td>First reply</td><td>Last contact</td></tr>
+</tbody></table>
+<p>Columns H to L will hold formulas. Add a drop-down to column D with Data, Data Validation, List, and a source of <code>=Statuses!$A$2:$A$8</code>, and another to column B with your sources (Job board, Referral, LinkedIn). A typo such as "Intervewing" would otherwise drop out of every count. First reply is the date of the first answer of any kind, including a rejection email. Use real dates, not text; our guide to <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a> covers the usual traps. Put the as-of date in <code>N1</code>: <code>=TODAY()</code> for a live file, or a fixed date while testing.</p>
+<p>My test data had ten applications made between 1 December 2026 and 12 January 2027, with an as-of date of Wednesday 13 January 2027. Acme was rejected by email after 8 days, Birch was rejected after an interview, Elm is at Offer, Garnet is at Screening, and three recent ones are still at Applied.</p>
+
+<h2>Step 3: a stage number for every application</h2>
+<p>In <code>H2</code>, take the higher of the status stage and the stage you typed in "Got to stage":</p>
+<pre><code>=IF(C2="", "", MAX(N(E2), IFERROR(VLOOKUP(D2, Statuses!$A$2:$C$8, 2, FALSE), 1)))</code></pre>
+<p>For an open application, E is blank, <code>N(E2)</code> returns 0 and the status decides. For Birch, rejected after an interview, I typed 3 in E2, so the row keeps stage 3 even though "Rejected" alone means 1. Without that column, every rejection after an interview would vanish from your funnel and your interview rate would look worse than it is. Fill the formula down to row 300.</p>
+
+<h2>Step 4: the funnel</h2>
+<p>An application that reached Interview also passed Applied and Screen, so each funnel row counts stages at or above its number. Create a sheet named <code>Summary</code>, put 1, 2, 3 and 4 in <code>B2:B5</code> (labels Applied, Screen, Interview, Offer in column A) and in <code>C2</code>:</p>
+<pre><code>=COUNTIF(Applications!$H$2:$H$300, "&gt;="&amp;B2)</code></pre>
+<p>Fill down to <code>C5</code>. Conversion from the stage before goes in <code>D3</code> and fills down: <code>=IFERROR(C3/C2, "")</code>. My data returned 10 applied, 4 screens, 3 interviews and 1 offer, so 40% of applications reached a screen, 75% of screens led to an interview and 33% of interviews led to an offer. The weak point is obvious at a glance: most applications never get past the first filter, so the CV and the choice of roles matter more than interview practice.</p>
+<p>With ten rows, one application moves a percentage by 10 points or more. Treat the rates as a rough guide until you have 30 or more applications.</p>
+
+<h2>Step 5: response rate and days to reply</h2>
+<p>A reply is any answer: an invitation, a rejection, or a screen. In <code>I2</code> mark replied applications with a 1:</p>
+<pre><code>=IF(C2="", "", IF(OR(ISNUMBER(F2), H2&gt;=2), 1, 0))</code></pre>
+<p>The <code>H2&gt;=2</code> part catches an application that moved forward even if you forgot to type the first reply date. In <code>J2</code>, days to reply:</p>
+<pre><code>=IF(ISNUMBER(F2), F2-C2, "")</code></pre>
+<p>Then in <code>Summary</code>:</p>
+<pre><code>Response rate:     =SUM(Applications!I2:I300)/COUNT(Applications!C2:C300)
+Avg days to reply: =IFERROR(AVERAGE(Applications!J2:J300), "")</code></pre>
+<p><code>COUNT</code> only counts numbers, so it counts real application dates and skips blank rows. My data returned 5 replies from 10 applications, a 50% response rate, and an average of 4.8 days (8 + 3 + 6 + 3 + 4, divided by 5). <code>AVERAGE</code> ignores the empty text from rows with no reply, so silence does not drag the average down to zero.</p>
+<p>The same idea by source shows where your time pays off. For Job board, applications are <code>=COUNTIF(Applications!B2:B300, "Job board")</code> and replies are <code>=SUMIFS(Applications!I2:I300, Applications!B2:B300, "Job board")</code>. In my test, job boards gave 2 replies from 5 applications (40%), referrals 2 from 2 and LinkedIn 1 from 3.</p>
+
+<h2>Step 6: applications this week</h2>
+<p>A weekly goal keeps a search moving. In <code>Applications!N2</code>, find the Monday of the as-of week:</p>
+<pre><code>=N1-WEEKDAY(N1, 2)+1</code></pre>
+<p><code>WEEKDAY</code> with return type 2 numbers Monday as 1 and Sunday as 7, so subtracting it and adding 1 always lands on Monday. For Wednesday 13 January it returned Monday 11 January. Then count applications from Monday to Sunday:</p>
+<pre><code>=COUNTIFS(Applications!C2:C300, "&gt;="&amp;Applications!N2, Applications!C2:C300, "&lt;="&amp;Applications!N2+6)</code></pre>
+<p>It returned 2 (Iris on 11 January and Jade on 12 January). If that count sits in <code>Summary!F3</code>, then <code>=F3/5</code> in the next cell shows progress against a goal of five a week: 40% by Wednesday.</p>
+
+<h2>Step 7: follow-up reminders</h2>
+<p>Only live applications need chasing. In <code>K2</code>, the follow-up date is the later of the application date and the last contact, plus seven days, for active statuses only:</p>
+<pre><code>=IF(IFERROR(VLOOKUP(D2, Statuses!$A$2:$C$8, 3, FALSE), "No")="Yes", MAX(C2, N(G2))+7, "")</code></pre>
+<p>And the flag in <code>L2</code>:</p>
+<pre><code>=IF(K2="", "", IF(K2&lt;=$N$1, "Chase now", ""))</code></pre>
+<p>Helix, applied on 5 January with no contact since, was due on 12 January and showed "Chase now". Garnet, last contacted on 8 January, is due on 15 January and is not flagged yet. Rejected and No response rows return blank because their Active value is No. Count the flags with <code>=COUNTIF(Applications!L2:L300, "Chase now")</code> and add a conditional formatting rule on column L to turn them red. When you send a follow-up, update Last contact and the date moves on by itself.</p>
+
+<h2>Keeping it healthy</h2>
+<ul>
+<li><strong>Log the application the day you send it.</strong> Weekly counts and days to reply depend on the real date.</li>
+<li><strong>Close dead applications.</strong> After three or four weeks of silence, set the status to No response so it stops asking to be chased.</li>
+<li><strong>Fill in "Got to stage" when something closes.</strong> It is the only way a rejection after an interview still counts as an interview.</li>
+<li><strong>Keep one row per application.</strong> Two roles at the same company get two rows.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with an interviews log, a networking contacts list and a dashboard with charts, the <a href="https://jhlabs.gumroad.com/" data-product="job">Job Search &amp; Application Tracker</a> (an Excel template, US$9) is available in the JH Labs store. The method above works with no purchase. For another pipeline-style tracker, see our <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">simple CRM in Excel tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

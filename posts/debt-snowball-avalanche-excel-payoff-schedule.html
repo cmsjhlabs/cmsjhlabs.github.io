@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Snowball vs Avalanche in Excel: Build a Payoff Schedule with Rollover | JH Labs</title>
+<meta name="description" content="Build a debt snowball or avalanche payoff schedule in Excel: monthly interest, payoff order with COUNTIF, rollover of freed-up minimums with SUMIF, debt-free month and interest saved. Tested formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/debt-snowball-avalanche-excel-payoff-schedule.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Debt Snowball vs Avalanche in Excel: Build a Payoff Schedule with Rollover | JH Labs">
+<meta property="og:description" content="Build a debt snowball or avalanche payoff schedule in Excel: monthly interest, payoff order with COUNTIF, rollover of freed-up minimums with SUMIF, debt-free month and interest saved. Tested formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/debt-snowball-avalanche-excel-payoff-schedule.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Debt Snowball vs Avalanche in Excel: Build a Payoff Schedule with Rollover",
+ "description": "Build a debt snowball or avalanche payoff schedule in Excel: monthly interest, payoff order with COUNTIF, rollover of freed-up minimums with SUMIF, debt-free month and interest saved. Tested formulas.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/debt-snowball-avalanche-excel-payoff-schedule.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Debt Snowball vs Avalanche in Excel: Build a Payoff Schedule with Rollover</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>The debt snowball and the debt avalanche are two ways to order your debts. Both pay every minimum each month and put any spare money on one "focus" debt. When that debt is gone, its minimum rolls over to the next one. The only difference is the order: the snowball goes smallest balance first, the avalanche goes highest interest rate first. This tutorial builds a month-by-month schedule in Excel that does the rollover properly, then reads off the debt-free month and the total interest. I checked every result below against a separate calculation written in Python. The functions used (<code>COUNTIF</code>, <code>SUMIF</code>, <code>MIN</code>, <code>MAX</code>) work in any version of Excel.</p>
+
+<h2>Step 1: list the debts</h2>
+<p>Create a sheet named <code>Debts</code> with headers in row 1: Name, Balance, APR, Minimum. My example has three debts:</p>
+<table>
+<thead><tr><th>Row</th><th>A: Name</th><th>B: Balance</th><th>C: APR</th><th>D: Minimum</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Store card</td><td>1,500</td><td>12%</td><td>45</td></tr>
+<tr><td>3</td><td>Visa</td><td>4,000</td><td>24%</td><td>120</td></tr>
+<tr><td>4</td><td>Car loan</td><td>9,000</td><td>7%</td><td>260</td></tr>
+</tbody></table>
+<p>Type the extra amount you can pay each month in <code>G1</code> (200 in the example). In <code>G2</code>, the monthly budget is every minimum plus the extra:</p>
+<pre><code>=SUM(D2:D4)+G1</code></pre>
+<p>That returns 625. The key idea of both methods is that this budget stays the same every month until you are debt-free. When a debt is paid off, its 45 or 120 does not disappear from your budget; it moves to the next debt.</p>
+
+<h2>Step 2: the payoff order</h2>
+<p>Create a second sheet named <code>Plan</code>. Put the debt names in <code>B1:D1</code> and the payoff order (1 = pay first) in <code>F1:H1</code>, one number per debt, in the same left-to-right order. You can type the numbers, or let a formula rank them. For the snowball, the smallest balance gets 1. In <code>F1</code>, <code>G1</code> and <code>H1</code>:</p>
+<pre><code>F1: =COUNTIF(Debts!$B$2:$B$4,"&lt;"&amp;Debts!B2)+1
+G1: =COUNTIF(Debts!$B$2:$B$4,"&lt;"&amp;Debts!B3)+1
+H1: =COUNTIF(Debts!$B$2:$B$4,"&lt;"&amp;Debts!B4)+1</code></pre>
+<p>Each formula counts how many balances are smaller than this one and adds 1. The result is 1, 2, 3: store card, Visa, car loan. For the avalanche, count how many rates are <em>higher</em>:</p>
+<pre><code>F1: =COUNTIF(Debts!$C$2:$C$4,"&gt;"&amp;Debts!C2)+1</code></pre>
+<p>Filled across the same way, that gives 2, 1, 3: the Visa at 24% goes first. If two debts have the same balance or rate they get the same number, so break the tie by typing the order by hand.</p>
+
+<h2>Step 3: the month-by-month schedule</h2>
+<p>On <code>Plan</code>, use these columns from row 2 down:</p>
+<table>
+<thead><tr><th>A</th><th>B to D</th><th>E</th><th>F to H</th><th>I</th><th>J</th></tr></thead>
+<tbody>
+<tr><td>Month</td><td>Balance after payment (one per debt)</td><td>Leftover for the focus debt</td><td>Balance after minimum (helper)</td><td>Total balance</td><td>Interest</td></tr>
+</tbody></table>
+<p>Row 2 is month 0, before any payment. Put 0 in <code>A2</code> and link the starting balances: <code>B2</code> is <code>=Debts!B2</code>, <code>C2</code> is <code>=Debts!B3</code>, <code>D2</code> is <code>=Debts!B4</code>. Row 3 is month 1. In <code>A3</code> type <code>=A2+1</code>.</p>
+<p><strong>Interest and minimums.</strong> Each month a debt grows by one twelfth of its APR, then gets its minimum. If the minimum is more than what is owed, it only pays what is owed, so the balance after the minimum can never go below zero. In <code>F3</code>:</p>
+<pre><code>=MAX(0,B2*(1+Debts!$C$2/12)-Debts!$D$2)</code></pre>
+<p>Use the same formula in <code>G3</code> with <code>C2</code>, <code>Debts!$C$3</code> and <code>Debts!$D$3</code>, and in <code>H3</code> with <code>D2</code>, <code>Debts!$C$4</code> and <code>Debts!$D$4</code>. For month 1 that gives 1,470, 3,960 and 8,792.50 (for example, the store card is 1,500 plus 1% interest = 1,515, less its 45 minimum).</p>
+<p><strong>Interest for the month.</strong> In <code>J3</code>:</p>
+<pre><code>=B2*Debts!$C$2/12+C2*Debts!$C$3/12+D2*Debts!$C$4/12</code></pre>
+<p><strong>The leftover.</strong> The leftover is the budget minus the minimums actually paid. The minimums actually paid are what was owed after interest, less what is left after the minimum, which is the starting balance plus interest less <code>F:H</code>. In <code>E3</code>:</p>
+<pre><code>=MAX(0,Debts!$G$2-(SUM(B2:D2)+J3-SUM(F3:H3)))</code></pre>
+<p>In month 1 that is 625 &minus; 425 = 200, the extra amount.</p>
+<p><strong>The rollover.</strong> This is the part most spreadsheets get wrong. The leftover goes to the debt with order 1. If it clears that debt with money to spare, the rest should flow on to order 2 in the same month, and so on. A debt therefore receives the leftover minus whatever the higher-priority debts still needed, and never more than it owes itself. <code>SUMIF</code> adds up what the higher-priority debts needed. In <code>B3</code>:</p>
+<pre><code>=F3-MIN(F3,MAX(0,$E3-SUMIF($F$1:$H$1,"&lt;"&amp;F$1,$F3:$H3)))</code></pre>
+<p>Copy <code>B3</code> to <code>C3</code> and <code>D3</code>; the references shift to <code>G</code> and <code>H</code> by themselves. For the store card (order 1) nothing comes before it, so it receives the full 200 and ends month 1 at 1,270. The Visa (order 2) would only get what is left after the store card's 1,470, which is nothing, so it stays at 3,960. Note that the order numbers in <code>F1:H1</code> and the amounts in <code>F3:H3</code> sit side by side in matching columns; <code>SUMIF</code> needs both ranges to have the same shape.</p>
+<p>Finally, total balance in <code>I3</code> is <code>=SUM(B3:D3)</code>. Fill row 3 down to row 362 for 30 years of months.</p>
+
+<h2>Step 4: watch the snowball roll</h2>
+<p>With the snowball order, the store card is cleared in month 7. From month 8 the leftover in column E jumps from 200 to 245, because the store card's 45 minimum has rolled over, and the Visa now gets 120 + 245 = 365 a month. The Visa is gone in month 18 and the car loan in month 27.</p>
+<p>Two summary formulas finish the job. The debt-free month is the number of months that still end with a balance, plus one:</p>
+<pre><code>=COUNTIF(I3:I362,"&gt;0.005")+1
+=SUM(J3:J362)</code></pre>
+<p>The second formula is the total interest. The <code>0.005</code> in the first one ignores rounding dust smaller than half a cent. If it returns 361, the debts are not cleared within 30 years.</p>
+
+<h2>Step 5: compare the methods</h2>
+<p>Change the numbers in <code>F1:H1</code> to try another order. To see what minimum payments alone would do, temporarily set <code>E3</code> to <code>0</code> and fill it down, so nothing extra is paid and nothing rolls over. My results:</p>
+<table>
+<thead><tr><th>Plan</th><th>Debt-free in</th><th>Total interest</th></tr></thead>
+<tbody>
+<tr><td>Minimums only</td><td>56 months</td><td>4,073.93</td></tr>
+<tr><td>Snowball, 200 extra</td><td>27 months</td><td>1,925.96</td></tr>
+<tr><td>Avalanche, 200 extra</td><td>26 months</td><td>1,739.11</td></tr>
+</tbody></table>
+<p>Both methods more than halve the interest compared with paying minimums only, and most of that saving comes from the extra 200 plus the rollover, not from the order. The avalanche saved another 186.85 and one month here because the 24% Visa was cleared first. The snowball cleared its first debt in month 7 instead of month 15, and some people find that early win is what keeps them going. Run your own numbers before deciding: the gap can be large when rates are far apart and tiny when they are close.</p>
+
+<h2>Things to keep in mind</h2>
+<ul>
+<li><strong>It is an estimate.</strong> Lenders often charge interest daily, add fees, or lower the minimum as the balance falls. Compare with your statements every few months and restart the schedule from the real balances.</li>
+<li><strong>Check that each minimum covers its interest.</strong> If balance &times; APR / 12 is more than the minimum, that debt grows on minimums alone.</li>
+<li><strong>Keep the budget fixed.</strong> The method only works if freed-up minimums go to the next debt instead of back into spending.</li>
+<li><strong>Stop adding new debt</strong> to the cards you are paying off, or the schedule will not hold.</li>
+</ul>
+<p>This article is general information about spreadsheets and budgeting, not financial advice. If you are struggling with repayments, a free debt counselling service in your country can help.</p>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with up to 15 debts, a 30-year schedule, a dashboard and a payments log, the <a href="https://jhlabs.gumroad.com/" data-product="debt">Debt Snowball &amp; Avalanche Payoff Planner</a> (an Excel template, US$12) is available in the JH Labs store. The method above works with no purchase. For the rest of the household numbers, see our <a href="monthly-budget-excel-track-spending.html">monthly budget tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Employee Leave in Excel (Working Days, Half Days, Balances) | JH Labs</title>
+<meta name="description" content="Build an employee leave tracker in Excel: count working days with NETWORKDAYS and a holiday list, handle half days, calculate balances with SUMIFS, see who is off this week and shade a leave calendar.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/employee-leave-tracker-excel-working-days-balances.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Employee Leave in Excel (Working Days, Half Days, Balances) | JH Labs">
+<meta property="og:description" content="Build an employee leave tracker in Excel: count working days with NETWORKDAYS and a holiday list, handle half days, calculate balances with SUMIFS, see who is off this week and shade a leave calendar.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/employee-leave-tracker-excel-working-days-balances.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Employee Leave in Excel (Working Days, Half Days, Balances)",
+ "description": "Build an employee leave tracker in Excel: count working days with NETWORKDAYS and a holiday list, handle half days, calculate balances with SUMIFS, see who is off this week and shade a leave calendar.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/employee-leave-tracker-excel-working-days-balances.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Employee Leave in Excel (Working Days, Half Days, Balances)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>A small team does not need HR software to answer three questions: how many days did this request use, how many days does each person have left, and who is off this week. A spreadsheet answers all three if it counts <em>working</em> days rather than calendar days. This tutorial builds a leave tracker with a holiday list, a leave log, balances and a who-is-off check. I tested every formula on the example data in LibreOffice and checked the results by hand. The functions used (<code>NETWORKDAYS</code>, <code>SUMIFS</code>, <code>COUNTIFS</code>, <code>WEEKDAY</code>, <code>SUMPRODUCT</code>) work in Excel 2010 and later.</p>
+<p>One note before you start: how much leave people get, and how sick or unpaid leave works, depends on your country and your contracts. The spreadsheet only counts what you tell it to. Check your local rules yourself.</p>
+
+<h2>Step 1: a holiday list</h2>
+<p>Create a sheet named <code>Settings</code>. In <code>A1</code> type <code>Date</code>, and below it list your public holidays as real dates. For the example I used Friday 26 March 2027 and Monday 29 March 2027 (an Easter weekend) in <code>A2</code> and <code>A3</code>. Leave room down to row 40 so you can add the rest of the year, and the next year when leave crosses into it.</p>
+<p>The dates must be real dates, not text that looks like a date. If <code>=ISNUMBER(A2)</code> returns FALSE, Excel is treating the cell as text and the holiday will be ignored. Our guide to <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a> covers the usual causes.</p>
+
+<h2>Step 2: the leave log</h2>
+<p>Create a sheet named <code>Log</code> with these headers in row 1:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+<tbody>
+<tr><td>Employee</td><td>Type</td><td>Start</td><td>End</td><td>Half day</td><td>Working days</td><td>Status</td></tr>
+</tbody></table>
+<p>One row per request. Columns A to E and G are typed; F is a formula. Add drop-downs with Data, Data Validation, List: <code>Annual,Sick,Personal,Unpaid</code> for column B, <code>No,Yes</code> for E and <code>Approved,Pending,Declined</code> for G. Drop-downs matter here more than anywhere: "annual " with a trailing space would quietly drop out of every balance.</p>
+<p>The example log has four rows:</p>
+<table>
+<thead><tr><th>Employee</th><th>Type</th><th>Start</th><th>End</th><th>Half day</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Ana</td><td>Annual</td><td>Mon 22 Mar 2027</td><td>Fri 2 Apr 2027</td><td>No</td><td>Approved</td></tr>
+<tr><td>Ben</td><td>Sick</td><td>Wed 24 Mar 2027</td><td>Wed 24 Mar 2027</td><td>Yes</td><td>Approved</td></tr>
+<tr><td>Ana</td><td>Annual</td><td>Thu 15 Apr 2027</td><td>Fri 16 Apr 2027</td><td>No</td><td>Pending</td></tr>
+<tr><td>Ben</td><td>Annual</td><td>Tue 30 Mar 2027</td><td>Wed 31 Mar 2027</td><td>No</td><td>Approved</td></tr>
+</tbody></table>
+
+<h2>Step 3: count working days, including half days</h2>
+<p>In <code>F2</code>:</p>
+<pre><code>=NETWORKDAYS(C2, D2, Settings!$A$2:$A$40) - IF(E2="Yes", 0.5, 0)</code></pre>
+<p><code>NETWORKDAYS</code> counts Monday to Friday between the two dates, including both ends, and skips any date in the holiday range. Ana's first request runs over two weeks: 10 weekdays, minus the two Easter holidays, gives 8. A simple <code>=D2-C2+1</code> would have said 12, which is why calendar-day subtraction is the most common mistake in leave sheets.</p>
+<p>Ben's sick half day returned 0.5: one working day minus half a day. The same rule works for a request that ends at lunchtime on its last day, such as 3.5 days. Fill the formula down. If your weekend is not Saturday and Sunday, <code>NETWORKDAYS.INTL</code> takes a weekend code as its third argument (for example <code>7</code> for Friday and Saturday) and the holidays as its fourth.</p>
+
+<h2>Step 4: balances with SUMIFS</h2>
+<p>Create a sheet named <code>Employees</code> with headers <code>Name</code>, <code>Annual</code>, <code>Carry-over</code> and <code>Left</code> in row 1. Ana has 20 annual days plus 3 carried over; Ben has 20 and none. In <code>D2</code>:</p>
+<pre><code>=B2 + C2 - SUMIFS(Log!$F$2:$F$500, Log!$A$2:$A$500, A2,
+                  Log!$B$2:$B$500, "Annual", Log!$G$2:$G$500, "Approved")</code></pre>
+<p>This adds up the working days of Ana's approved annual leave. Ana returned 15 (20 + 3 &minus; 8). Her pending April request is not deducted until you change its status to Approved, and then her balance drops to 13. Ben returned 18: his two approved annual days count, but his sick half day does not, because the formula only looks at Annual.</p>
+<p>Repeat the column for each leave type that has an allowance, changing <code>"Annual"</code> to <code>"Sick"</code> and so on. To count only one year, add a year condition: put the year in a helper column with <code>=YEAR(C2)</code> and add <code>Log!$H$2:$H$500, 2027</code> to the <code>SUMIFS</code>. Highlight negatives with Home, Conditional Formatting, Highlight Cells Rules, Less Than, 0.</p>
+
+<h2>Step 5: who is off this week</h2>
+<p>Put a date in <code>Settings!D1</code> (for a live file, <code>=TODAY()</code>; for the example, Wednesday 24 March 2027). The Monday of that week is:</p>
+<pre><code>Settings!D2:  =D1 - WEEKDAY(D1, 3)</code></pre>
+<p><code>WEEKDAY(date, 3)</code> numbers Monday as 0 and Sunday as 6, so subtracting it always lands on Monday. The example returned 22 March 2027. A request overlaps that week when it starts on or before Sunday and ends on or after Monday. In a spare log column:</p>
+<pre><code>=IF(AND(C2 &lt;= Settings!$D$2 + 6, D2 &gt;= Settings!$D$2), "Off", "")</code></pre>
+<p>Ana's two-week request and Ben's half day were flagged "Off". Ben's leave on 30 March and Ana's April request were not. Filter the column to get the list, or count overlapping requests in one cell:</p>
+<pre><code>=SUMPRODUCT((Log!C2:C500 &lt;= D2 + 6) * (Log!D2:D500 &gt;= D2))</code></pre>
+<p>That returned 2. Testing overlap this way catches long requests that started last week, which a "start date is this week" test would miss. Add <code>*(Log!G2:G500&lt;&gt;"Declined")</code> inside the <code>SUMPRODUCT</code> if you keep declined requests in the log.</p>
+
+<h2>Step 6: a leave calendar with conditional formatting</h2>
+<p>For a visual planner, create a sheet with names down column A and dates across row 1 (type the first date in <code>B1</code>, then <code>=B1+1</code> to the right). In <code>B2</code>:</p>
+<pre><code>=COUNTIFS(Log!$A$2:$A$500, $A2, Log!$C$2:$C$500, "&lt;="&amp;B$1,
+          Log!$D$2:$D$500, "&gt;="&amp;B$1, Log!$G$2:$G$500, "Approved")</code></pre>
+<p>It returns 1 on days the person is on approved leave and 0 otherwise. Fill it across and down, then add a conditional formatting rule "Format only cells that contain, Cell value, equal to 1" with a fill colour, and a second rule using the formula <code>=WEEKDAY(B$1,2)&gt;5</code> to shade weekends. A result of 2 means two requests overlap for the same person, which is worth a red rule of its own. To colour by leave type, give each type a number in a helper column and use <code>SUMIFS</code> on that number instead of <code>COUNTIFS</code>, with one rule per type.</p>
+
+<h2>Keeping it healthy</h2>
+<ul>
+<li><strong>Never delete old requests.</strong> They are the history behind every balance. Filter them out of view instead.</li>
+<li><strong>Update the holiday list once a year</strong>, before anyone books leave in the new year.</li>
+<li><strong>Keep names identical</strong> on both sheets; a drop-down on the log's Employee column that points at the Employees list prevents mismatches.</li>
+<li><strong>Decide how cross-year requests count.</strong> The simplest rule is "the year the leave starts"; split a request into two rows if you need exact years.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with a dashboard, balances for six leave types and a colour-coded year planner, the <a href="https://jhlabs.gumroad.com/" data-product="leave">Employee Leave &amp; PTO Tracker 2027</a> (an Excel template, US$15) is available in the JH Labs store. The method above works with no purchase. For scheduling the days people do work, see our <a href="employee-shift-schedule-excel-overnight-hours-labour-cost.html">shift schedule tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
