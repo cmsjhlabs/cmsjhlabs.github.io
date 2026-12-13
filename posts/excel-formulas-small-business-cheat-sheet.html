@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Formulas Every Small Business Spreadsheet Needs (Cheat Sheet) | JH Labs</title>
+<meta name="description" content="25 Excel formulas for small business with tested examples: SUMIFS, COUNTIFS, INDEX/MATCH, EOMONTH, NETWORKDAYS, SUMPRODUCT, PMT, NPV, IRR and more.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-formulas-small-business-cheat-sheet.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel Formulas Every Small Business Spreadsheet Needs (Cheat Sheet) | JH Labs">
+<meta property="og:description" content="25 Excel formulas for small business with tested examples: SUMIFS, COUNTIFS, INDEX/MATCH, EOMONTH, NETWORKDAYS, SUMPRODUCT, PMT, NPV, IRR and more.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-formulas-small-business-cheat-sheet.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel Formulas Every Small Business Spreadsheet Needs (Cheat Sheet)",
+ "description": "25 Excel formulas for small business with tested examples: SUMIFS, COUNTIFS, INDEX/MATCH, EOMONTH, NETWORKDAYS, SUMPRODUCT, PMT, NPV, IRR and more.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-formulas-small-business-cheat-sheet.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel Formulas Every Small Business Spreadsheet Needs (Cheat Sheet)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Most small-business spreadsheets, whether a budget, an invoice log, a sales pipeline or a roster, are built from the same 20 or so formulas. This cheat sheet lists them with one worked example each, the business job it does, and a link to the JH Labs tutorial that uses it in a full build. Every example below was typed into a test workbook, recalculated in LibreOffice Calc, and compared with an independent calculation; all 27 results matched. The functions work in Excel 2010 and later, Excel for the web, LibreOffice and Google Sheets.</p>
+
+<h2>The sample data</h2>
+<p>All examples refer to this small sheet. Sales are in A1:E7:</p>
+<table>
+<thead><tr><th>Row</th><th>A Date</th><th>B Rep</th><th>C Region</th><th>D Amount</th><th>E Status</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>5 Jan 2026</td><td>Ann</td><td>North</td><td>1,200</td><td>Paid</td></tr>
+<tr><td>3</td><td>18 Jan 2026</td><td>Ben</td><td>South</td><td>800</td><td>Unpaid</td></tr>
+<tr><td>4</td><td>3 Feb 2026</td><td>Ann</td><td>South</td><td>1,500</td><td>Paid</td></tr>
+<tr><td>5</td><td>20 Feb 2026</td><td>Cara</td><td>North</td><td>600</td><td>Unpaid</td></tr>
+<tr><td>6</td><td>11 Mar 2026</td><td>Ben</td><td>North</td><td>2,000</td><td>Paid</td></tr>
+<tr><td>7</td><td>25 Mar 2026</td><td>Ann</td><td>North</td><td>900</td><td>Paid</td></tr>
+</tbody></table>
+<p>A price list is in H1:K4, with holidays in M2:M3 (25 December 2026 and 1 January 2027), cash flows in O2:O5 (-10,000, 3,000, 4,000, 5,000) and a shift start and end in Q2 and R2 (22:00 and 06:00):</p>
+<table>
+<thead><tr><th>Row</th><th>H SKU</th><th>I Product</th><th>J Price</th><th>K Units sold</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>P-100</td><td>Widget</td><td>12.50</td><td>40</td></tr>
+<tr><td>3</td><td>P-200</td><td>Gadget</td><td>30.00</td><td>10</td></tr>
+<tr><td>4</td><td>P-300</td><td>Gizmo</td><td>7.25</td><td>50</td></tr>
+</tbody></table>
+<p>The formulas use fixed dates such as <code>DATE(2026,3,31)</code> so the results can be checked. In a live file you would usually use <code>TODAY()</code> or a cell holding an “as of” date. On a real sheet, also use ranges that leave room to grow, such as <code>D2:D1000</code>.</p>
+<h2>1. SUMIFS: total with conditions</h2>
+<p>Adds the numbers in one column where other columns match your conditions. This is the workhorse of almost every small-business report.</p>
+<pre><code>=SUMIFS(D2:D7, B2:B7, "Ann", E2:E7, "Paid")</code></pre>
+<p>Returns <strong>3,600</strong>: Ann&rsquo;s paid sales (1,200 + 1,500 + 900). Business example: paid revenue per salesperson, spending per budget category, hours per client. Every pair after the first argument is a range and a condition, and all of them must be true.</p>
+<p class="meta">Used in: <a href="monthly-budget-excel-track-spending.html">monthly budget</a>, <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracker</a>.</p>
+<h2>2. SUMIFS by month (date range)</h2>
+<p>To total a month, give SUMIFS two conditions on the same date column: on or after the first day, and before the first day of the next month.</p>
+<pre><code>=SUMIFS(D2:D7, A2:A7, "&gt;="&amp;DATE(2026,2,1), A2:A7, "&lt;"&amp;DATE(2026,3,1))</code></pre>
+<p>Returns <strong>2,100</strong> for February (1,500 + 600). Business example: monthly sales or expenses from a dated transactions list. Joining the operator and the date with <code>&amp;</code> is required; <code>"&gt;=DATE(2026,2,1)"</code> in quotes is treated as text and matches nothing.</p>
+<p class="meta">Used in: <a href="excel-kpi-dashboard-this-year-vs-last-year.html">KPI dashboard</a>, <a href="cash-flow-forecast-13-week-excel.html">13-week cash flow forecast</a>.</p>
+<h2>3. COUNTIFS: count with conditions</h2>
+<p>Counts rows that meet every condition.</p>
+<pre><code>=COUNTIFS(C2:C7, "North", E2:E7, "Unpaid")</code></pre>
+<p>Returns <strong>1</strong>: only Cara&rsquo;s North sale is unpaid. Business example: unpaid invoices per region, open jobs per technician, applications at each stage.</p>
+<p class="meta">Used in: <a href="job-application-tracker-excel-response-rate-funnel.html">job application tracker</a>, <a href="employee-leave-tracker-excel-working-days-balances.html">employee leave tracker</a>.</p>
+<h2>4. AVERAGEIFS: average with conditions</h2>
+<p>Averages one column for the rows that meet your conditions.</p>
+<pre><code>=AVERAGEIFS(D2:D7, C2:C7, "North")</code></pre>
+<p>Returns <strong>1,175</strong>: the four North sales (1,200, 600, 2,000, 900) divided by 4. Business example: average order value per region or average won deal size. If no rows match it returns <code>#DIV/0!</code>, so wrap it in IFERROR (formula 7) on a live sheet.</p>
+<p class="meta">Used in: <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">simple CRM</a>.</p>
+<h2>5. VLOOKUP with exact match</h2>
+<p>Finds a value in the first column of a table and returns a value from a column to its right. Always put <code>FALSE</code> as the last argument.</p>
+<pre><code>=VLOOKUP("P-200", H2:J4, 3, FALSE)</code></pre>
+<p>Returns <strong>30</strong>, the price of P-200 from the price list in H2:J4. Business example: pull a product&rsquo;s price or a stage&rsquo;s probability into a row. Without <code>FALSE</code>, VLOOKUP does an approximate match and can quietly return the wrong row from an unsorted list.</p>
+<p class="meta">Used in: <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">simple CRM</a>, <a href="sales-commission-calculator-excel-tiered-marginal-retroactive.html">sales commission calculator</a>.</p>
+<h2>6. INDEX/MATCH: look up in any direction</h2>
+<p>MATCH finds the position of a value; INDEX returns whatever sits in that position in another column. Unlike VLOOKUP it can look to the left, and inserting a column does not break it.</p>
+<pre><code>=INDEX(H2:H4, MATCH("Gizmo", I2:I4, 0))</code></pre>
+<p>Returns <strong>P-300</strong>: the SKU for the product named Gizmo, even though the SKU column is to the left of the name. The <code>0</code> means exact match. Business example: find a client&rsquo;s rate or a product code from its name.</p>
+<p class="meta">Used in: <a href="track-freelance-hours-invoice-excel.html">freelance hours and invoice</a>, <a href="employee-shift-schedule-excel-overnight-hours-labour-cost.html">shift schedule</a>.</p>
+<h2>7. IFERROR: a friendly message instead of #N/A</h2>
+<p>Replaces any error with a value you choose.</p>
+<pre><code>=IFERROR(VLOOKUP("P-999", H2:J4, 3, FALSE), "Not found")</code></pre>
+<p>Returns <strong>Not found</strong> because P-999 is not in the price list. Business example: show a blank or 0 instead of <code>#N/A</code> or <code>#DIV/0!</code> so totals still add up. Use it on purpose, not everywhere: it also hides typos that you would want to see.</p>
+<p class="meta">Used in: <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">simple CRM</a>.</p>
+<h2>8. IF with AND: flag overdue items</h2>
+<p>IF tests a condition; AND requires several conditions to be true at once.</p>
+<pre><code>=IF(AND(E3="Unpaid", DATE(2026,3,31)-A3&gt;30), "Overdue", "")</code></pre>
+<p>Returns <strong>Overdue</strong>: Ben&rsquo;s sale on 18 January is unpaid and 72 days old at 31 March. Business example: flag unpaid invoices older than 30 days. On a live sheet, replace the fixed date with <code>TODAY()</code>.</p>
+<p class="meta">Used in: <a href="track-freelance-hours-invoice-excel.html">freelance hours and invoice</a>, <a href="wedding-budget-spreadsheet-excel-payments-rsvp-tracker.html">wedding budget spreadsheet</a>.</p>
+<h2>9. COUNTIF: spot duplicates</h2>
+<p>Counts how many times a value appears in a range. Above 1 means a duplicate.</p>
+<pre><code>=COUNTIF($B$2:$B$7, B2)&gt;1</code></pre>
+<p>Returns <strong>TRUE</strong> because Ann appears three times. Business example: catch an invoice number or customer email that was entered twice. Fill it down a helper column and filter for TRUE.</p>
+<p class="meta">Used in: <a href="remove-duplicate-rows-csv.html">remove duplicate rows</a>.</p>
+<h2>10. Absolute references ($): share of total</h2>
+<p>A <code>$</code> locks a column or row so it does not move when you fill a formula down. <code>$D$2:$D$7</code> stays fixed while <code>D2</code> moves to D3, D4 and so on.</p>
+<pre><code>=D2/SUM($D$2:$D$7)</code></pre>
+<p>Returns <strong>0.1714</strong> (17.1% once formatted as a percentage): Ann&rsquo;s first sale is 1,200 of 7,000. Business example: each product&rsquo;s share of revenue. Without the dollar signs, the total range would slide down one row with every copy and the shares would be wrong. Press F4 in Excel to cycle through the reference types.</p>
+
+<h2>11. Running total (mixed reference)</h2>
+<p>Lock only the start of the range, and it grows as you fill down. This is the formula as it appears in row 7 after typing <code>=SUM($D$2:D2)</code> in row 2 and filling down.</p>
+<pre><code>=SUM($D$2:D7)</code></pre>
+<p>Returns <strong>7,000</strong>, the running total at the last row. Business example: cumulative sales for the year, or a bank-style running balance.</p>
+
+<h2>12. EOMONTH: month-end and “end of next month” due dates</h2>
+<p>Returns the last day of a month, a number of months before or after a date. 0 is this month, 1 is next month.</p>
+<pre><code>=EOMONTH(A2, 1)</code></pre>
+<p>Returns <strong>28 February 2026</strong> for a sale on 5 January. Format the cell as a date; otherwise you will see the date serial number 46081. Business example: “payment due end of next month” terms, or month-end reporting dates.</p>
+<p class="meta">Used in: <a href="track-freelance-hours-invoice-excel.html">freelance hours and invoice</a>.</p>
+<h2>13. EDATE: same day N months later</h2>
+<p>Adds whole months to a date. If the day does not exist in the target month, it uses the last day of that month.</p>
+<pre><code>=EDATE(DATE(2026,1,31), 1)</code></pre>
+<p>Returns <strong>28 February 2026</strong>: one month after 31 January. Business example: contract renewals, subscription billing dates, lease expiries, and the first day of the next month in a monthly report.</p>
+<p class="meta">Used in: <a href="excel-kpi-dashboard-this-year-vs-last-year.html">KPI dashboard</a>, <a href="rental-property-income-expenses-excel-rent-arrears-yield.html">rental property tracker</a>.</p>
+<h2>14. NETWORKDAYS: working days between two dates</h2>
+<p>Counts weekdays (Monday to Friday) between two dates, including both ends, and skips any holidays you list.</p>
+<pre><code>=NETWORKDAYS(DATE(2026,12,21), DATE(2027,1,1), M2:M3)</code></pre>
+<p>Returns <strong>8</strong>: 21 December 2026 to 1 January 2027 has 10 weekdays, minus Christmas Day and New Year&rsquo;s Day listed in M2:M3. Business example: leave days taken, or working days to deliver a job. Keep the holiday list on its own sheet and update it yearly. NETWORKDAYS.INTL handles other weekend patterns.</p>
+<p class="meta">Used in: <a href="employee-leave-tracker-excel-working-days-balances.html">employee leave tracker</a>, <a href="gantt-chart-excel-conditional-formatting.html">Gantt chart</a>.</p>
+<h2>15. WORKDAY: a date N working days ahead</h2>
+<p>The other direction: the date that is N working days after a start date, skipping weekends and holidays.</p>
+<pre><code>=WORKDAY(DATE(2026,12,24), 3, M2:M3)</code></pre>
+<p>Returns <strong>30 December 2026</strong>: from Thursday 24 December, Friday is a holiday, then 28, 29 and 30 December. Business example: “ships in 3 business days” or a project task&rsquo;s finish date.</p>
+<p class="meta">Used in: <a href="gantt-chart-excel-conditional-formatting.html">Gantt chart</a>.</p>
+<h2>16. DATEDIF: whole years or months (with caveats)</h2>
+<p>Counts complete years (<code>"y"</code>), months (<code>"m"</code>) or leftover months after whole years (<code>"ym"</code>) between two dates.</p>
+<pre><code>=DATEDIF(DATE(2024,3,15), DATE(2026,12,14), "y")
+=DATEDIF(DATE(2024,3,15), DATE(2026,12,14), "ym")</code></pre>
+<p>Returns <strong>2</strong> and <strong>8</strong>: 15 March 2024 to 14 December 2026 is 2 years and 8 complete months. Business example: an employee&rsquo;s length of service. Caveats: Excel keeps DATEDIF only for compatibility, so it does not appear in the function list or autocomplete; it returns <code>#NUM!</code> if the start date is after the end date; and Microsoft warns that the <code>"md"</code> unit can give wrong results, so avoid it.</p>
+<p class="meta">Used in: <a href="sinking-funds-excel-savings-goals-monthly-amount.html">sinking funds (why we chose a different months formula)</a>.</p>
+<h2>17. SUMPRODUCT: weighted totals and averages</h2>
+<p>Multiplies ranges row by row and adds the results. Divided by the total weight, that is a weighted average.</p>
+<pre><code>=SUMPRODUCT(J2:J4, K2:K4)/SUM(K2:K4)</code></pre>
+<p>Returns <strong>11.625</strong>: the average selling price weighted by units (40 &times; 12.50 + 10 &times; 30 + 50 &times; 7.25 = 1,162.50, over 100 units). A plain AVERAGE of the three prices would say 16.58, which overstates it. Business example: average price per unit sold, weighted forecast, average margin across products.</p>
+<p class="meta">Used in: <a href="cash-flow-forecast-13-week-excel.html">13-week cash flow forecast</a>, <a href="sales-commission-calculator-excel-tiered-marginal-retroactive.html">sales commission calculator</a>.</p>
+<h2>18. ROUND: money to the cent</h2>
+<p>Rounds a number to a set number of decimal places. Formatting only changes what you see; ROUND changes the stored value.</p>
+<pre><code>=ROUND(J4*1.0825, 2)</code></pre>
+<p>Returns <strong>7.85</strong>: a 7.25 price plus 8.25% tax is 7.848125, rounded to the cent. Business example: round tax on each invoice line so the lines add up to the total the customer sees.</p>
+<p class="meta">Used in: <a href="track-freelance-hours-invoice-excel.html">freelance hours and invoice</a>.</p>
+<h2>19. TEXT: month labels</h2>
+<p>Turns a date into a label in the format you choose.</p>
+<pre><code>=TEXT(A2, "mmm yyyy")
+=TEXT(A2, "yyyy-mm")</code></pre>
+<p>Return <strong>Jan 2026</strong> and <strong>2026-01</strong>. Business example: month labels for a report, or a sortable year-month key in a helper column for grouping. The result is text, so you cannot do date maths on it. Format codes can differ by language: some non-English versions of Excel use other letters for year and month.</p>
+<p class="meta">Used in: <a href="excel-kpi-dashboard-this-year-vs-last-year.html">KPI dashboard</a>.</p>
+<h2>20. Conditional formatting: highlight a whole row</h2>
+<p>Not a cell formula but a rule: select A2:E7, choose Conditional Formatting, New Rule, “Use a formula to determine which cells to format”, and enter:</p>
+<pre><code>=$E2="Unpaid"</code></pre>
+<p>Write the rule for the top-left cell of the selection (row 2). The <code>$</code> before E keeps every column looking at the Status column, while the row number moves, so the whole row is shaded when that row is unpaid. In our test the rule returned FALSE for row 2 (Paid) and TRUE for row 3 (Unpaid). Business example: shade overdue invoices, low stock or leave days.</p>
+<p class="meta">Used in: <a href="gantt-chart-excel-conditional-formatting.html">Gantt chart</a>, <a href="habit-tracker-excel-streaks-conditional-formatting.html">habit tracker</a>.</p>
+<h2>21. Data validation lists: stop typos before they happen</h2>
+<p>A drop-down list is the cheapest way to keep a spreadsheet accurate, because SUMIFS and COUNTIFS treat “Unpiad” as a different status. Select the Status column, choose Data, Data Validation, Allow: List, and either type the choices (<code>Paid,Unpaid</code>) or point at a range such as <code>=$L$2:$L$3</code> where the choices are listed. A range is easier to change later. This is a setting rather than a formula, so there is no result to check; our test workbook applied it to E2:E7.</p>
+<p class="meta">Used in: <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">simple CRM</a>, <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracker</a>.</p>
+<h2>22. MOD: hours for shifts that cross midnight</h2>
+<p>Subtracting a 22:00 start from a 06:00 finish gives a negative time. MOD with 1 wraps it into the next day; multiplying by 24 turns a fraction of a day into hours.</p>
+<pre><code>=MOD(R2-Q2, 1)*24</code></pre>
+<p>Returns <strong>8</strong> hours for a 22:00 to 06:00 shift. Business example: timesheets and rosters with night shifts.</p>
+<p class="meta">Used in: <a href="employee-shift-schedule-excel-overnight-hours-labour-cost.html">shift schedule</a>.</p>
+<h2>23. PMT: loan repayment</h2>
+<p>The fixed repayment on a loan: rate per period, number of periods, and the amount borrowed. Enter the loan as a negative to get a positive payment.</p>
+<pre><code>=PMT(7%/12, 60, -20000)</code></pre>
+<p>Returns <strong>396.02</strong>: the monthly repayment on 20,000 borrowed at 7% a year over 5 years. Divide the annual rate by 12 and multiply years by 12 for monthly payments. Business example: compare an equipment loan with leasing. The result ignores fees, which an APR or comparison rate includes.</p>
+<p class="meta">Used in: <a href="../tools/loan-payoff-calculator.html">debt payoff calculator (related)</a>.</p>
+<h2>24. NPV: is an investment worth it?</h2>
+<p>Net present value: future cash flows discounted at your required return, minus what you pay today. Here O2 is the up-front cost (-10,000) and O3:O5 are the inflows at the end of years 1 to 3 (3,000, 4,000, 5,000).</p>
+<pre><code>=O2+NPV(10%, O3:O5)</code></pre>
+<p>Returns <strong>-210.37</strong>. Negative means the project returns less than 10% a year. A common mistake is to include the year-0 cost inside NPV, which discounts it by a year; add it outside as shown. Business example: is a 10,000 machine that saves 3,000 to 5,000 a year worth buying?</p>
+
+<h2>25. IRR: the return an investment earns</h2>
+<p>The discount rate at which NPV is exactly zero, so the yearly return the cash flows earn.</p>
+<pre><code>=IRR(O2:O5)</code></pre>
+<p>Returns <strong>8.9%</strong> for the same cash flows, consistent with the negative NPV at 10%. Business example: compare it with your borrowing cost or your hurdle rate. IRR assumes regular periods; for irregular dates use XIRR, and treat any IRR on cash flows that change sign more than once with caution.</p>
+
+<h2>Habits that prevent most spreadsheet errors</h2>
+<ul>
+<li><strong>Keep data in a plain table</strong>: one row per transaction, one column per field, no blank rows, no merged cells. Every formula above relies on it.</li>
+<li><strong>Store dates as real dates</strong>, not text. If <code>=ISNUMBER(A2)</code> returns FALSE, the date is text; our guide to <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a> covers the repair.</li>
+<li><strong>Put assumptions in cells</strong>, such as a tax rate, an interest rate or a holiday list, and refer to them with <code>$</code> references instead of typing numbers into formulas.</li>
+<li><strong>Cross-check totals</strong>: monthly SUMIFS should add up to the grand total. If they do not, some rows have missing or mistyped dates or categories.</li>
+</ul>
+<p>Want ready-made sheets that use these formulas? See our list of <a href="free-excel-templates-small-business.html">free Excel templates and calculators for small business</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
