@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge Many CSV Files with Different Columns (Python) | JH Labs</title>
+<meta name="description" content="Merge many CSV files with different columns">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/merge-csv-files-different-columns.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Merge Many CSV Files with Different Columns (Python) | JH Labs">
+<meta property="og:description" content="Merge many CSV files with different columns">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/merge-csv-files-different-columns.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Combine dozens of CSV files that have different, reordered or misspelled columns into one clean file using Python or pandas, keeping track of the source file.",
+ "description": "Merge many CSV files with different columns",
+ "datePublished": "2026-12-13",
+ "dateModified": "2026-12-13",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/merge-csv-files-different-columns.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Combine dozens of CSV files that have different, reordered or misspelled columns into one clean file using Python or pandas, keeping track of the source file.</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-13">13 December 2026</time></p>
+<p>Merging CSV files is easy when every file has identical headers: stick them together and keep one header row. Real folders are rarely that tidy. One export has <code>Email</code>, another has <code>email </code> with a trailing space, a third adds a <code>phone</code> column, and a fourth lists the same columns in a different order. Concatenating them with <code>cat *.csv</code> or copy-paste gives you misaligned columns and repeated header lines in the data. This guide shows how to merge by column <em>name</em> instead of position.</p>
+
+<h2>Why simple concatenation fails</h2>
+<ul>
+<li><strong>Repeated headers.</strong> <code>cat a.csv b.csv</code> puts the second file's header row in the middle of your data.</li>
+<li><strong>Different column order.</strong> Values land under the wrong heading because position, not name, is used.</li>
+<li><strong>Different column sets.</strong> A column that exists in only some files has to be filled with blanks for the rest.</li>
+<li><strong>Header spelling.</strong> <code>Name</code>, <code>name</code> and <code>name </code> are three columns to a computer.</li>
+<li><strong>Encoding and BOM.</strong> Files saved by Excel often start with an invisible byte-order mark that corrupts the first header.</li>
+</ul>
+
+<h2>The approach</h2>
+<ol>
+<li>Read each file with a header-aware reader so rows become name-to-value mappings.</li>
+<li>Normalise header names: strip spaces and lower-case them.</li>
+<li>Build the union of all column names, in the order first seen.</li>
+<li>Write every row against that union, leaving missing values blank.</li>
+<li>Add a <code>source_file</code> column so you can trace any row back to its origin.</li>
+</ol>
+
+<h2>Python standard library version</h2>
+<p>Put your files in a <code>data</code> folder and run this script next to it. I tested it with two files, one with <code>id,Name,email</code> and one with <code>id,name ,phone</code>. It correctly recognised <code>Name</code> and <code>name </code> as the same column and produced five columns and three rows.</p>
+<pre><code>import csv, glob
+
+files = sorted(glob.glob("data/*.csv"))
+columns = []          # union of headers, in first-seen order
+rows = []
+
+for path in files:
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        for name in reader.fieldnames:
+            name = name.strip().lower()
+            if name not in columns:
+                columns.append(name)
+        for row in reader:
+            row = {(k or "").strip().lower(): v for k, v in row.items()}
+            row["source_file"] = path
+            rows.append(row)
+
+columns.append("source_file")
+with open("merged.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, fieldnames=columns, restval="")
+    w.writeheader()
+    w.writerows(rows)
+
+print(len(files), "files,", len(rows), "rows,", len(columns), "columns")</code></pre>
+<p>With the two sample files the output is:</p>
+<pre><code>id,name,email,phone,source_file
+1,A,a@x,,data/a.csv
+2,B,b@x,,data/a.csv
+3,C,,555,data/b.csv</code></pre>
+<p>Notes on the code: <code>restval=""</code> fills columns a row does not have. <code>newline=""</code> keeps line breaks inside quoted fields intact. Rows shorter than the header produce a <code>None</code> key in <code>DictReader</code>, which is why the code uses <code>(k or "")</code> rather than assuming every key is a string. If one file is saved in a different encoding such as Windows-1252, add a fallback: try <code>utf-8-sig</code> first and retry with <code>cp1252</code> on <code>UnicodeDecodeError</code>.</p>
+
+<h2>pandas version</h2>
+<p>If pandas is installed, <code>concat</code> aligns columns by name automatically. Read everything as strings so identifiers keep leading zeros and nothing is turned into a float:</p>
+<pre><code>import glob
+import pandas as pd
+
+frames = []
+for path in sorted(glob.glob("data/*.csv")):
+    df = pd.read_csv(path, dtype=str, encoding="utf-8-sig")
+    df.columns = df.columns.str.strip().str.lower()
+    df["source_file"] = path
+    frames.append(df)
+
+merged = pd.concat(frames, ignore_index=True, sort=False)
+merged.to_csv("merged.csv", index=False)
+print(merged.shape)</code></pre>
+<p>The <code>sort=False</code> argument keeps columns in first-seen order instead of sorting them alphabetically. Normalising the column names <em>before</em> concatenating is the important step. Without it, pandas would keep <code>Name</code> and <code>name</code> as separate columns, exactly as shown when I ran the unnormalised version on the sample files.</p>
+
+<h2>When columns have different names for the same thing</h2>
+<p>Lower-casing handles case and spaces, but not synonyms such as <code>e-mail</code>, <code>email_address</code> and <code>Email</code>. Use a simple mapping applied after normalising:</p>
+<pre><code>ALIASES = {"e-mail": "email", "email_address": "email", "tel": "phone", "mobile": "phone"}
+name = ALIASES.get(name, name)</code></pre>
+<p>Print the final list of columns after a first run and look for near-duplicates. Adding two or three aliases usually solves it. If two columns genuinely hold the same data in different files, map them to one name; if they differ in meaning, keep them apart.</p>
+
+<h2>Large files</h2>
+<p>The scripts above hold all rows in memory, which is fine up to a few hundred megabytes. For much bigger inputs, do two passes: the first reads only headers to build the column list, the second streams each file row by row straight into the output writer. Memory use then stays flat regardless of total size.</p>
+
+<h2>After merging</h2>
+<ul>
+<li>Verify the row count equals the sum of the individual files' data rows.</li>
+<li>Look for duplicate records that appear in more than one source, then remove them with a key such as email. Our guide on <a href="remove-duplicate-rows-csv.html">removing duplicate rows from a CSV</a> covers that step, and the free <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">CSV Dedupe Lite</a> does it from the command line.</li>
+<li>If a date column came from several systems, check it for mixed formats before analysis (see <a href="fix-mixed-date-formats-spreadsheet.html">fixing DD/MM vs MM/DD dates</a>).</li>
+</ul>
+
+<h2>Prefer not to maintain scripts?</h2>
+<p>The <a href="https://jhlabs.gumroad.com/l/smfbey">CSV &amp; Excel Cleanup Toolkit</a> (US$12) from JH Labs includes ready-made merge and join commands, plus date fixing, tidy-up and conversion tools, with a step-by-step guide. The scripts on this page are free to copy and adapt whichever way you go.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

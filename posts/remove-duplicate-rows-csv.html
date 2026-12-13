@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Duplicate Rows from a CSV: Excel, Python and a Free Tool | JH Labs</title>
+<meta name="description" content="How to remove duplicate rows from a CSV (Excel, Python, and a free tool)">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/remove-duplicate-rows-csv.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Remove Duplicate Rows from a CSV: Excel, Python and a Free Tool | JH Labs">
+<meta property="og:description" content="How to remove duplicate rows from a CSV (Excel, Python, and a free tool)">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/remove-duplicate-rows-csv.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to remove duplicate rows from a CSV file using Excel, plain Python, pandas, or a free command-line tool, including duplicates that differ only by case or spaces.",
+ "description": "How to remove duplicate rows from a CSV (Excel, Python, and a free tool)",
+ "datePublished": "2026-12-13",
+ "dateModified": "2026-12-13",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/remove-duplicate-rows-csv.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to remove duplicate rows from a CSV file using Excel, plain Python, pandas, or a free command-line tool, including duplicates that differ only by case or spaces.</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-13">13 December 2026</time></p>
+<p>Duplicate rows creep into CSV files all the time: a contact list exported twice, two exports concatenated, a form submitted on a double click. Removing them sounds trivial until you notice that <code>ann@x.com</code> and <code>Ann@x.com </code> (capital letter, trailing space) are the same person but not identical text. This guide covers four ways to do it, from a few clicks in Excel to a short script, and explains the traps that make a naive de-duplication miss rows.</p>
+
+<h2>First decide what "duplicate" means</h2>
+<p>There are two common definitions, and picking the wrong one is the usual source of bad results.</p>
+<ul>
+<li><strong>Whole-row duplicates:</strong> every column is identical. Safe and simple.</li>
+<li><strong>Key duplicates:</strong> one column (or a few) identifies the record, such as <code>email</code> or <code>order_id</code>, and the other columns may differ. You must also choose which copy to keep, usually the first or the last.</li>
+</ul>
+<p>Also decide whether comparison should ignore case and surrounding spaces. For emails and names, it almost always should.</p>
+
+<h2>Always work on a copy</h2>
+<p>De-duplication deletes data. Save the original file under another name first, or use a method that writes to a new file, as the scripts below do.</p>
+
+<h2>Method 1: Excel's Remove Duplicates</h2>
+<ol>
+<li>Open the CSV in Excel and select any cell in your data.</li>
+<li>Go to <strong>Data &gt; Remove Duplicates</strong>.</li>
+<li>Tick <em>My data has headers</em>, then tick only the columns that define a duplicate. Tick all columns for whole-row matching, or just <code>email</code> for key matching.</li>
+<li>Click OK. Excel keeps the first occurrence and tells you how many rows it removed.</li>
+</ol>
+<p>Excel's comparison ignores letter case, but it does <em>not</em> ignore leading or trailing spaces, so <code>"ann@x.com"</code> and <code>"ann@x.com "</code> survive as two rows. Fix that first with a helper column: in an empty column enter <code>=LOWER(TRIM(B2))</code>, fill it down, and run Remove Duplicates on that helper column. (If you only need to see which rows repeat before deleting anything, use <code>=IF(COUNTIF($B$2:B2,B2)&gt;1,"dup","")</code> and filter on "dup".)</p>
+<p>Two more cautions. Excel can silently reformat values when it opens a CSV: long numbers become scientific notation and leading zeros vanish from ZIP codes or IDs. If your key is an ID, import the file through <strong>Data &gt; From Text/CSV</strong> and set that column to Text. And if you have Microsoft 365, <code>=UNIQUE(A2:D1000)</code> returns the distinct rows as a live formula without touching the source.</p>
+
+<h2>Method 2: Python standard library (no installs)</h2>
+<p>This script uses only the standard library, so it runs anywhere Python 3 does. It compares the chosen key columns after stripping spaces and lower-casing, keeps the first or last occurrence, and writes a new file. I ran it against a four-row sample containing <code>Ann@x.com </code> as a hidden duplicate and it correctly returned three rows.</p>
+<pre><code>import csv
+
+def dedupe(src, dst, key=None, keep="first"):
+    with open(src, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        rows = list(reader)
+        fields = reader.fieldnames
+
+    def k(r):
+        cols = key or fields          # key=None means whole row
+        return tuple((r[c] or "").strip().lower() for c in cols)
+
+    seen = {}
+    for i, r in enumerate(rows):
+        if keep == "last" or k(r) not in seen:
+            seen[k(r)] = (i, r)
+    out = [r for _, r in sorted(seen.values(), key=lambda t: t[0])]
+
+    with open(dst, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(out)
+    return len(rows), len(out)
+
+print(dedupe("contacts.csv", "contacts_clean.csv", key=["email"]))</code></pre>
+<p>A few details matter here. <code>encoding="utf-8-sig"</code> strips the invisible byte-order mark that Excel adds to exported CSVs; without it your first column header can end up named <code>\ufeffname</code>. <code>newline=""</code> is required by the <code>csv</code> module so that line endings inside quoted fields survive. And the dictionary keeps rows in their original order because we sort by the stored row index at the end.</p>
+
+<h2>Method 3: pandas</h2>
+<p>If you already use pandas, it is shorter. Read everything as text so IDs keep their leading zeros, build a normalised key, and drop on that key:</p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("contacts.csv", dtype=str)
+df["email_key"] = df["email"].str.strip().str.lower()
+clean = df.drop_duplicates(subset="email_key", keep="first").drop(columns="email_key")
+clean.to_csv("contacts_clean.csv", index=False)
+print(len(df), "->", len(clean))</code></pre>
+<p>Use <code>keep="last"</code> to keep the newest copy when the file is in date order, or <code>df.duplicated(subset="email_key").sum()</code> to count duplicates without removing them.</p>
+
+<h2>Method 4: a free command-line tool</h2>
+<p>If you would rather not write code, our free <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">CSV Dedupe Lite</a> is a single Python file with no dependencies. It detects the delimiter and text encoding automatically, never overwrites your original, and can ignore case and spaces:</p>
+<pre><code>python3 csv_dedupe_lite.py dedupe contacts.csv --key email -i -o contacts_clean.csv
+python3 csv_dedupe_lite.py profile contacts.csv</code></pre>
+<p>The <code>profile</code> command prints row and column counts, blank counts and duplicate counts, which is a good way to check a file before and after cleaning.</p>
+
+<h2>Check the result</h2>
+<ul>
+<li>Compare row counts: original minus removed should equal the new total.</li>
+<li>Spot-check a few removed rows to confirm they really were the same record.</li>
+<li>Near-duplicates such as <code>Jon Smith</code> and <code>John Smith</code> are not caught by any exact method. Normalise or review those by hand.</li>
+<li>If the duplicates come from several files, merge them first and de-duplicate once (see our guide to <a href="merge-csv-files-different-columns.html">merging CSV files with different columns</a>).</li>
+</ul>
+
+<h2>When you do this every week</h2>
+<p>For one-off cleanups the methods above are plenty. If you repeat the job often and also need merging, lookups between files, date repair and tidying of phone numbers, the paid <a href="https://jhlabs.gumroad.com/l/smfbey">CSV &amp; Excel Cleanup Toolkit</a> (US$12) bundles those commands in the same style as the free tool, with a step-by-step guide. The free tool and the scripts on this page will keep working either way.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
