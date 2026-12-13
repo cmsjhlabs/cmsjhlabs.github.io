@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Break-Even Calculator: Units, Revenue and Margin of Safety | JH Labs</title>
+<meta name="description" content="Free break-even calculator: enter fixed costs, price and variable cost to get break-even units and revenue, contribution margin and margin of safety, with a chart. Runs in your browser.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/break-even-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Free Break-Even Calculator: Units, Revenue and Margin of Safety | JH Labs">
+<meta property="og:description" content="Free break-even calculator: enter fixed costs, price and variable cost to get break-even units and revenue, contribution margin and margin of safety, with a chart. Runs in your browser.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/break-even-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Free Break-Even Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/break-even-calculator.html",
+ "description": "Free break-even calculator: enter fixed costs, price and variable cost to get break-even units and revenue, contribution margin and margin of safety, with a chart. Runs in your browser.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a break-even point?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the sales volume at which total revenue equals total costs, so profit is zero. Below it you make a loss; above it you make a profit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is contribution margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The amount each unit contributes toward fixed costs and profit: selling price minus variable cost per unit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is margin of safety?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "How far sales can fall below your target (or current) volume before you hit break-even, shown here in units and as a percentage of the target."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it for services?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Treat a billable hour or a project as a unit, with price per hour and the variable cost per hour (subcontractors, fees)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this send my numbers anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. All calculations run in your browser and nothing is stored or transmitted."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Free Break-Even Calculator</h1>
+<p>Enter your fixed costs, price per unit and variable cost per unit to see how many units you must sell to cover costs, plus your contribution margin and margin of safety.</p>
+<section class="tool" aria-label="Break-even calculator">
+<div class="grid2">
+<div><label for="fixed">Fixed costs (per period)</label><input id="fixed" type="number" min="0" step="any" value="1000"></div>
+<div><label for="price">Price per unit</label><input id="price" type="number" min="0" step="any" value="50"></div>
+<div><label for="variable">Variable cost per unit</label><input id="variable" type="number" min="0" step="any" value="30"></div>
+<div><label for="target">Target sales volume (units)</label><input id="target" type="number" min="0" step="any" value="80"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oUnits">-</b><span>Break-even units</span></div>
+<div><b id="oRev">-</b><span>Break-even revenue</span></div>
+<div><b id="oCM">-</b><span>Contribution margin per unit</span></div>
+<div><b id="oCMR">-</b><span>Contribution margin ratio</span></div>
+<div><b id="oMOS">-</b><span>Margin of safety (target)</span></div>
+<div><b id="oProfit">-</b><span>Profit at target volume</span></div>
+</div>
+<canvas id="chart" width="640" height="320" role="img" aria-label="Chart of revenue and total cost against units sold"></canvas>
+<p class="meta">Blue line: revenue. Orange line: total cost. They cross at the break-even point.</p>
+</section>
+<aside class="cta"><h2>Track this every month</h2>
+<p>Break-even only helps if you compare it with real results. The <a href="https://jhlabs.gumroad.com/l/mdxsm">Small Business KPI Scorecard</a> (Excel) tracks targets against actuals in one workbook. To make sure you can survive until you reach break-even, the <a href="https://jhlabs.gumroad.com/l/odgoaa">13-Week Cash Flow Forecast</a> shows your weekly cash position and buffer.</p>
+<a class="btn" href="https://jhlabs.gumroad.com/l/mdxsm">KPI Scorecard</a> <a class="btn" href="https://jhlabs.gumroad.com/l/odgoaa">13-Week Cash Flow Forecast</a></aside>
+<h2>How break-even is calculated</h2>
+<p>Every unit you sell brings in the price and costs you the variable cost (materials, packaging, payment fees, per-unit labour). What is left over is the <strong>contribution margin</strong>: price minus variable cost. That money first pays your fixed costs (rent, software, salaries, insurance), and only after those are covered does it become profit.</p>
+<p>The formulas are simple. Contribution margin = price - variable cost. Break-even units = fixed costs / contribution margin. Break-even revenue = break-even units x price. The contribution margin ratio is the margin divided by price, and break-even revenue can also be found as fixed costs / ratio, which is handy when you sell many products and only know an average margin.</p>
+<p><strong>Worked example.</strong> Fixed costs are 1,000 per month, you sell at 50 and each unit costs 30 to make. The contribution margin is 20 (a 40% ratio), so you need 1,000 / 20 = 50 units, or 2,500 in revenue, to break even. If you expect to sell 80 units, the <strong>margin of safety</strong> is 30 units, or 37.5% of expected sales: sales could fall by that much before you start losing money. Profit at 80 units is 80 x 20 - 1,000 = 600.</p>
+<h2>Using the result well</h2>
+<p>If the break-even number looks out of reach, you have three levers: raise the price, cut variable cost, or reduce fixed costs. A small price rise has a large effect, because the whole increase goes straight to the contribution margin. Remember that the model assumes costs behave perfectly: fixed costs stay fixed and variable costs scale evenly. In practice, fixed costs step up when you hire or rent more space, and discounts at volume change the price. Treat the answer as a planning guide and rerun it for best, expected and worst cases. If the price is not above the variable cost, no sales volume can break even, and the calculator will tell you so.</p>
+<p class="meta">Not financial advice. This calculator is for general planning and education only. Check your numbers with a qualified accountant before making business decisions.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is a break-even point?</summary><p>It is the sales volume at which total revenue equals total costs, so profit is zero. Below it you make a loss; above it you make a profit.</p></details><details><summary>What is contribution margin?</summary><p>The amount each unit contributes toward fixed costs and profit: selling price minus variable cost per unit.</p></details><details><summary>What is margin of safety?</summary><p>How far sales can fall below your target (or current) volume before you hit break-even, shown here in units and as a percentage of the target.</p></details><details><summary>Can I use it for services?</summary><p>Yes. Treat a billable hour or a project as a unit, with price per hour and the variable cost per hour (subcontractors, fees).</p></details><details><summary>Does this send my numbers anywhere?</summary><p>No. All calculations run in your browser and nothing is stored or transmitted.</p></details>
+<aside class="note"><p>Related: <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="break-even-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f(n,d){return isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d}):'-'}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n)||'#888'}
+function vals(){return{fixed:$('fixed').value,price:$('price').value,variable:$('variable').value,target:$('target').value}}
+function draw(o,r){var c=$('chart'),x=c.getContext('2d'),W=c.width,H=c.height,L=60,B=36,T=14,R=14;
+x.clearRect(0,0,W,H);var dark=window.matchMedia('(prefers-color-scheme:dark)').matches;x.fillStyle=dark?'#12161d':'#fff';x.fillRect(0,0,W,H);
+var fg=dark?'#a3adbd':'#5a6475',price=parseFloat(o.price)||0,fixed=parseFloat(o.fixed)||0,tgt=parseFloat(o.target)||0;
+var qmax=Math.max(tgt,r.valid?r.units*2:10,10);var ymax=Math.max(price*qmax,BreakEvenCalc.totalCost(o,qmax),1);
+function X(q){return L+(W-L-R)*q/qmax}function Y(v){return H-B-(H-B-T)*v/ymax}
+x.strokeStyle=fg;x.fillStyle=fg;x.lineWidth=1;x.font='12px sans-serif';
+x.beginPath();x.moveTo(L,T);x.lineTo(L,H-B);x.lineTo(W-R,H-B);x.stroke();
+for(var i=0;i<=4;i++){var v=ymax*i/4,q=qmax*i/4;x.textAlign='right';x.fillText(f(v,0),L-6,Y(v)+4);x.textAlign='center';x.fillText(f(q,0),X(q),H-B+16);
+x.globalAlpha=.2;x.beginPath();x.moveTo(L,Y(v));x.lineTo(W-R,Y(v));x.stroke();x.globalAlpha=1}
+x.textAlign='center';x.fillText('Units sold',(L+W-R)/2,H-4);
+function line(fn,col){x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();x.moveTo(X(0),Y(fn(0)));x.lineTo(X(qmax),Y(fn(qmax)));x.stroke()}
+line(function(q){return BreakEvenCalc.revenue(o,q)},dark?'#7db2ff':'#0b5fd6');
+line(function(q){return BreakEvenCalc.totalCost(o,q)},dark?'#ffb066':'#c4580a');
+if(r.valid){x.fillStyle=dark?'#fff':'#000';x.beginPath();x.arc(X(r.units),Y(r.revenue),5,0,7);x.fill();x.textAlign='left';x.fillText('Break-even: '+f(r.units,1)+' units',Math.min(X(r.units)+8,W-150),Y(r.revenue)-10)}}
+function update(){var o=vals(),r=BreakEvenCalc.breakEven(o);
+$('msg').textContent=r.valid?'':'Price must be higher than variable cost per unit, otherwise you can never break even.';
+$('oCM').textContent=f(r.contributionMargin);$('oCMR').textContent=f(r.contributionMarginRatio*100,1)+'%';
+if(r.valid){$('oUnits').textContent=f(r.units,1)+(r.units%1?' (round up to '+r.unitsRounded+')':'');$('oRev').textContent=f(r.revenue);
+if(r.marginOfSafetyUnits!=null){$('oMOS').textContent=f(r.marginOfSafetyUnits,1)+' units ('+f(r.marginOfSafetyPct*100,1)+'%)';$('oProfit').textContent=f(r.targetProfit)}else{$('oMOS').textContent='-';$('oProfit').textContent='-'}}
+else{$('oUnits').textContent='-';$('oRev').textContent='-';$('oMOS').textContent='-';$('oProfit').textContent='-'}
+draw(o,r)}
+document.querySelector('.tool').addEventListener('input',update);update();
+})();
+</script>
+</body>
+</html>

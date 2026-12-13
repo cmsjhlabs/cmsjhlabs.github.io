@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice Generator (No Signup, Print to PDF) | JH Labs</title>
+<meta name="description" content="Free online invoice generator with no signup. Add line items, tax, discount, currency and due date, then print or save as PDF. Runs in your browser; data never leaves your device.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/invoice-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Free Invoice Generator (No Signup, Print to PDF) | JH Labs">
+<meta property="og:description" content="Free online invoice generator with no signup. Add line items, tax, discount, currency and due date, then print or save as PDF. Runs in your browser; data never leaves your device.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/invoice-generator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Free Invoice Generator",
+ "url": "https://cmsjhlabs.github.io/tools/invoice-generator.html",
+ "description": "Free online invoice generator with no signup. Add line items, tax, discount, currency and due date, then print or save as PDF. Runs in your browser; data never leaves your device.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is this invoice generator really free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. There is no signup, watermark or limit. It runs in your browser and nothing is sent to a server."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I save my invoice as a PDF?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Click Print / Save as PDF, then choose Save as PDF as the destination in your browser's print dialog. The print layout hides the form and shows only the invoice."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is tax calculated before or after the discount?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "After. The discount reduces the subtotal first, and tax is charged on the discounted amount."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is my data stored?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only in your browser's localStorage on this device. Press Clear to remove it. We never receive it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it for GST or VAT invoices?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can enter the GST or VAT rate as the tax percentage. Check whether your jurisdiction requires extra details such as a registration number on the invoice."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Free Invoice Generator (no signup)</h1>
+<p>Create a clean invoice in your browser: add your details, line items, tax and discount, watch the live preview, then print or save it as a PDF. Nothing is uploaded and there is no account.</p>
+<style>
+.inv-preview{background:#fff;color:#111;border:1px solid var(--border);border-radius:8px;padding:1.2rem;margin:1rem 0}
+.inv-preview table{margin:.8rem 0}.inv-preview th{background:#eef1f6;color:#111}.inv-preview td,.inv-preview th{border-color:#ccd2dc}
+.inv-preview h2{margin-top:0;color:#111}.inv-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.r{text-align:right}.pre{white-space:pre-line}
+@media print{.site-header,.site-footer,.crumbs,h1,.tool,.cta,.noprint,.skip,aside,details,h2.noprint,main>p,main>h2{display:none!important}
+body{background:#fff;color:#000;font-size:11pt}.wrap{max-width:none;padding:0}.inv-preview{border:0;padding:0;margin:0}.inv-preview h2{display:block!important}.inv-preview *{display:revert}.inv-preview table{display:table!important}.inv-preview tr{display:table-row!important}.inv-preview td,.inv-preview th{display:table-cell!important}.inv-preview div{display:block}.inv-top{display:flex!important}}
+</style>
+<section class="tool noprint" aria-label="Invoice form">
+<div class="grid2">
+<div><label for="fromName">Your business name</label><input id="fromName" data-k="fromName"></div>
+<div><label for="fromAddr">Your address / contact</label><textarea id="fromAddr" rows="2" data-k="fromAddr"></textarea></div>
+<div><label for="toName">Client name</label><input id="toName" data-k="toName"></div>
+<div><label for="toAddr">Client address</label><textarea id="toAddr" rows="2" data-k="toAddr"></textarea></div>
+<div><label for="invNo">Invoice number</label><input id="invNo" data-k="invNo" value="INV-0001"></div>
+<div><label for="invDate">Invoice date</label><input id="invDate" type="date" data-k="invDate"></div>
+<div><label for="dueDate">Due date</label><input id="dueDate" type="date" data-k="dueDate"></div>
+<div><label for="cur">Currency</label><select id="cur" data-k="cur"><option value="$">USD $</option><option value="&euro;">EUR &euro;</option><option value="&pound;">GBP &pound;</option><option value="A$">AUD A$</option><option value="C$">CAD C$</option><option value="NZ$">NZD NZ$</option><option value="&yen;">JPY/CNY &yen;</option><option value="&#8377;">INR &#8377;</option><option value="">None</option></select></div>
+</div>
+<h2 style="margin-top:1rem">Line items</h2>
+<div class="rows"><table id="items"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th><th></th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="addItem">Add line</button>
+<div class="grid2">
+<div><label for="taxPct">Tax %</label><input id="taxPct" type="number" min="0" step="any" data-k="taxPct" value="0"></div>
+<div><label for="discount">Discount</label><input id="discount" type="number" min="0" step="any" data-k="discount" value="0"></div>
+<div><label for="discType">Discount type</label><select id="discType" data-k="discType"><option value="percent">Percent (%)</option><option value="amount">Fixed amount</option></select></div>
+</div>
+<label for="notes">Notes / payment details</label><textarea id="notes" rows="3" data-k="notes"></textarea>
+<button type="button" class="primary" id="printBtn">Print / Save as PDF</button>
+<button type="button" id="clearBtn">Clear</button>
+<p class="meta">Your entries are saved only in this browser (localStorage). Nothing is uploaded. In the print dialog, choose "Save as PDF" as the destination.</p>
+</section>
+<h2 class="noprint">Preview</h2>
+<section class="inv-preview" id="preview" aria-live="polite"></section>
+<aside class="cta noprint"><h2>Invoicing every week?</h2>
+<p>Stop retyping line items. The <a href="https://jhlabs.gumroad.com/l/cncor">Freelancer Invoice &amp; Time Tracker for Excel</a> logs billable hours, builds invoices with tax and flags overdue payments. Or grab the <a href="https://jhlabs.gumroad.com/l/avivoz">free Excel invoice template</a>.</p>
+<a class="btn" href="https://jhlabs.gumroad.com/l/cncor">See the Invoice &amp; Time Tracker</a></aside>
+<h2>How the invoice totals are calculated</h2>
+<p>Each line amount is quantity times unit price, rounded to the cent. The subtotal is the sum of all lines. The discount is then taken off the subtotal, either as a percentage or as a fixed amount (never more than the subtotal). Tax is calculated on the discounted amount, and the total due is the discounted amount plus tax. This is the most common order of operations, and it means a discount also reduces the tax you charge.</p>
+<p><strong>Worked example.</strong> Two lines: 2 hours of design at 100.00 (200.00) and 1.5 hours of review at 40.00 (60.00) give a subtotal of 260.00. A 10% discount is 26.00, leaving 234.00. At 10% tax the tax is 23.40, so the total due is 257.40.</p>
+<h2>What to put on a professional invoice</h2>
+<p>A clear invoice gets paid faster. Include a unique invoice number (so you and your client can reference it), the invoice date and due date, your business name and contact details, the client name and address, a description of each item with quantity and price, and the total. Many countries also require a tax or business registration number and the words "tax invoice" when you charge sales tax, GST or VAT. Add payment details (bank account, PayPal or payment link) and your terms, such as "Net 14", in the notes box. Check the rules where you operate, because requirements vary.</p>
+<h2>Privacy</h2>
+<p>This generator runs entirely in your browser. There is no account, no server, no analytics and no network request after the page loads. The Clear button wipes what is stored on your device. Because data lives in this browser only, clearing site data or using a private window will remove it, so save your PDF before you close the tab.</p>
+<p class="meta">This tool helps format invoices and does not provide legal or tax advice. Check local invoicing requirements.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is this invoice generator really free?</summary><p>Yes. There is no signup, watermark or limit. It runs in your browser and nothing is sent to a server.</p></details><details><summary>How do I save my invoice as a PDF?</summary><p>Click Print / Save as PDF, then choose Save as PDF as the destination in your browser's print dialog. The print layout hides the form and shows only the invoice.</p></details><details><summary>Is tax calculated before or after the discount?</summary><p>After. The discount reduces the subtotal first, and tax is charged on the discounted amount.</p></details><details><summary>Where is my data stored?</summary><p>Only in your browser's localStorage on this device. Press Clear to remove it. We never receive it.</p></details><details><summary>Can I use it for GST or VAT invoices?</summary><p>You can enter the GST or VAT rate as the tax percentage. Check whether your jurisdiction requires extra details such as a registration number on the invoice.</p></details>
+<aside class="note"><p>Related: <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="invoice-calc.js"></script>
+<script>
+(function(){
+var KEY='jhlabs-invoice-v1',$=function(i){return document.getElementById(i)};
+var fields=Array.prototype.slice.call(document.querySelectorAll('[data-k]'));
+var tbody=document.querySelector('#items tbody');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function addRow(d){d=d||{};var tr=document.createElement('tr');
+tr.innerHTML='<td><input class="d" aria-label="Description"></td><td><input class="q" type="number" min="0" step="any" aria-label="Quantity"></td><td><input class="p" type="number" min="0" step="any" aria-label="Unit price"></td><td class="amt r">0.00</td><td><button type="button" aria-label="Remove line">&times;</button></td>';
+tr.querySelector('.d').value=d.d||'';tr.querySelector('.q').value=d.q==null?1:d.q;tr.querySelector('.p').value=d.p==null?'':d.p;
+tr.querySelector('button').onclick=function(){tr.remove();update()};tbody.appendChild(tr)}
+function items(){return Array.prototype.map.call(tbody.rows,function(r){return{d:r.querySelector('.d').value,q:r.querySelector('.q').value,p:r.querySelector('.p').value}})}
+function fmt(n){var c=$('cur').value;return (c?c+' ':'')+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function curText(){var s=document.createElement('span');s.innerHTML=$('cur').value;return s.textContent}
+function fmtT(n){var c=curText();return (c?c+' ':'')+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function update(){
+var its=items(),r=InvoiceCalc.computeInvoice({items:its.map(function(i){return{qty:i.q,price:i.p}}),taxPct:$('taxPct').value,discount:$('discount').value,discountType:$('discType').value});
+Array.prototype.forEach.call(tbody.rows,function(row,i){row.querySelector('.amt').textContent=fmtT(r.lines[i])});
+var rows=its.map(function(i,k){return '<tr><td>'+esc(i.d)+'</td><td class="r">'+esc(i.q)+'</td><td class="r">'+fmtT(parseFloat(i.p)||0)+'</td><td class="r">'+fmtT(r.lines[k])+'</td></tr>'}).join('');
+var v=function(k){return esc($(k).value)};
+$('preview').innerHTML='<div class="inv-top"><div><h2>Invoice '+v('invNo')+'</h2><div>Date: '+v('invDate')+'<br>Due: '+v('dueDate')+'</div></div><div class="pre"><strong>'+v('fromName')+'</strong>\n'+v('fromAddr')+'</div></div>'+
+'<p class="pre"><strong>Bill to</strong>\n'+v('toName')+'\n'+v('toAddr')+'</p>'+
+'<table><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Unit price</th><th class="r">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+'<table><tbody><tr><td>Subtotal</td><td class="r">'+fmtT(r.subtotal)+'</td></tr>'+(r.discountAmt?'<tr><td>Discount</td><td class="r">-'+fmtT(r.discountAmt)+'</td></tr>':'')+
+'<tr><td>Tax ('+esc($('taxPct').value||0)+'%)</td><td class="r">'+fmtT(r.tax)+'</td></tr><tr><th>Total due</th><th class="r">'+fmtT(r.total)+'</th></tr></tbody></table>'+
+'<p class="pre">'+v('notes')+'</p>';
+save()}
+function save(){try{var o={items:items()};fields.forEach(function(f){o[f.dataset.k]=f.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(o){fields.forEach(function(f){if(o[f.dataset.k]!=null)f.value=o[f.dataset.k]});(o.items||[]).forEach(addRow)}
+if(!tbody.rows.length)addRow({d:'',q:1});
+if(!$('invDate').value)$('invDate').value=new Date().toISOString().slice(0,10)}
+function clearAll(){try{localStorage.removeItem(KEY)}catch(e){}fields.forEach(function(f){f.value=f.defaultValue||''});$('cur').selectedIndex=0;$('discType').selectedIndex=0;tbody.innerHTML='';addRow({d:'',q:1});$('invDate').value=new Date().toISOString().slice(0,10);update()}
+$('addItem').onclick=function(){addRow();update()};$('clearBtn').onclick=function(){if(confirm('Clear all invoice data?'))clearAll()};$('printBtn').onclick=function(){update();window.print()};
+document.querySelector('.tool').addEventListener('input',update);load();update();
+})();
+</script>
+</body>
+</html>
