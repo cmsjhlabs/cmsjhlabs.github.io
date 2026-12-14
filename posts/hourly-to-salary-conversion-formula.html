@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Convert Hourly Pay to Annual Salary (and Back) | JH Labs</title>
+<meta name="description" content="Convert hourly pay to annual salary and back: rate x hours per week x paid weeks, the 2,080-hour rule, unpaid leave, part-time, and monthly vs weekly pay.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/hourly-to-salary-conversion-formula.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Convert Hourly Pay to Annual Salary (and Back) | JH Labs">
+<meta property="og:description" content="Convert hourly pay to annual salary and back: rate x hours per week x paid weeks, the 2,080-hour rule, unpaid leave, part-time, and monthly vs weekly pay.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/hourly-to-salary-conversion-formula.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Convert Hourly Pay to Annual Salary (and Back)",
+ "description": "Convert hourly pay to annual salary and back: rate x hours per week x paid weeks, the 2,080-hour rule, unpaid leave, part-time, and monthly vs weekly pay.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/hourly-to-salary-conversion-formula.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Convert Hourly Pay to Annual Salary (and Back)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Job ads quote pay in different ways. One says 25 an hour, another says 60,000 a year, a third says 2,400 a fortnight. To compare them you need to put them on the same footing, and that means knowing how many hours you actually get paid for in a year. This guide gives you the formula in both directions, explains the popular "2,080 hours" shortcut and when it is wrong, and shows how unpaid leave, part-time hours and different pay periods change the answer. Every figure below was checked with a separate Python calculation and with the code behind our free calculator, so the numbers match.</p>
+
+<aside class="note"><p><strong>Want the answer without the maths?</strong> The free <a href="../tools/hourly-to-salary-calculator.html">Hourly to Salary Calculator</a> runs in your browser. Enter an hourly rate or a salary, your hours per week and any unpaid weeks off, and it shows the annual, monthly, fortnightly and weekly figures. Its defaults (25 an hour, 38 hours a week, 52 weeks) are used in the first example below.</p></aside>
+
+<h2>The formula: hourly to annual</h2>
+<pre><code>annual pay = hourly rate x hours per week x paid weeks per year
+paid weeks = weeks per year - unpaid weeks off</code></pre>
+<p>A year has 52 weeks (52.14 if you want to be exact, but pay calculations almost always use 52). If all your leave is paid, paid weeks is simply 52.</p>
+<p>Example: 25 an hour, 38 hours a week, 52 paid weeks.</p>
+<pre><code>25 x 38 x 52 = 49,400 a year</code></pre>
+
+<h2>The formula: annual back to hourly</h2>
+<p>Run the same formula backwards:</p>
+<pre><code>hourly rate = annual pay / (hours per week x paid weeks)</code></pre>
+<p>A salary of 60,000 for a 38-hour week with 52 paid weeks is 60,000 / (38 &times; 52) = 60,000 / 1,976 = <strong>30.36</strong> an hour. The same 60,000 for a 40-hour week is 60,000 / 2,080 = <strong>28.85</strong> an hour. Same salary, different hourly value, because you work 104 more hours a year for it.</p>
+
+<h2>The 2,080-hour rule</h2>
+<p>You will often see the shortcut "multiply the hourly rate by 2,080". That number is just 40 hours &times; 52 weeks:</p>
+<pre><code>annual pay = hourly rate x 2,080   (40-hour week, all 52 weeks paid)</code></pre>
+<p>So 25 an hour becomes 25 &times; 2,080 = 52,000 a year. A rougher mental version is "double the hourly rate and add three zeros": 25 an hour is about 50,000. That works because 2,080 is close to 2,000.</p>
+<p>The rule is only right when the full-time week is 40 hours. Many workplaces use 35, 37.5 or 38 hours. At 38 hours, 25 an hour is 49,400, not 52,000, a gap of 2,600 a year. Always use your real weekly hours.</p>
+
+<h2>Unpaid leave and time off</h2>
+<p>If some weeks are unpaid (unpaid leave, a seasonal shutdown, a contract with gaps), take them out of the paid weeks. With the same 25 an hour and 38 hours, but 4 unpaid weeks:</p>
+<pre><code>paid weeks = 52 - 4 = 48
+annual pay = 25 x 38 x 48 = 45,600</code></pre>
+<p>That is 3,800 less than the 49,400 you would get with every week paid. Paid annual leave and paid public holidays do <em>not</em> come off, because you are still paid for those weeks.</p>
+<p>The weekly and monthly figures should reflect the unpaid time too. Averaged over the whole year, 45,600 is 45,600 / 52 = <strong>876.92</strong> a week and 45,600 / 12 = <strong>3,800</strong> a month. That average is what you can safely budget around, even though you earn 950 in a working week.</p>
+
+<h2>Part-time hours</h2>
+<p>Part-time pay uses exactly the same formula with fewer hours. At 30 an hour for 20 hours a week, every week paid:</p>
+<pre><code>30 x 20 x 52 = 31,200 a year</code></pre>
+<p>When a part-time job is advertised as a "pro-rata" salary, the ad usually quotes the full-time equivalent. A role at 60,000 pro-rata for 20 hours of a 38-hour week pays 60,000 &times; 20 / 38, about 31,579 a year. Check which figure the ad means.</p>
+
+<h2>Monthly vs fortnightly vs weekly pay</h2>
+<p>This is the part that trips people up. A year is not 4 weeks &times; 12 months, so:</p>
+<pre><code>monthly     = annual / 12
+weekly      = annual / 52
+fortnightly = weekly x 2   (= annual / 26)</code></pre>
+<p>There are 26 fortnights in a year, not 24. So a pay of 2,400 a fortnight is 2,400 &times; 26 = <strong>62,400</strong> a year, which is <strong>5,200</strong> a month, not 4,800. Going the other way, 5,000 a month is 60,000 a year, which is <strong>1,153.85</strong> a week and <strong>2,307.69</strong> a fortnight.</p>
+<p>Converting weekly to monthly? Multiply by 52 and divide by 12, which is the same as multiplying by about 4.33. Using 4 instead makes a monthly budget look about 8% smaller than your real income.</p>
+
+<h2>Worked example: comparing three offers</h2>
+<p>Say you work 38 hours a week and are comparing three jobs, all with paid leave:</p>
+<table>
+<thead><tr><th>Offer</th><th>As advertised</th><th>Annual</th><th>Monthly</th><th>Hourly (38 h)</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>25 an hour</td><td>49,400</td><td>4,116.67</td><td>25.00</td></tr>
+<tr><td>B</td><td>60,000 a year</td><td>60,000</td><td>5,000.00</td><td>30.36</td></tr>
+<tr><td>C</td><td>2,400 a fortnight</td><td>62,400</td><td>5,200.00</td><td>31.58</td></tr>
+</tbody></table>
+<p>Offer C is the best paid, though "2,400 a fortnight" does not sound like much more than "60,000 a year" until you convert it. For C: 62,400 / (38 &times; 52) = 62,400 / 1,976 = 31.58 an hour.</p>
+<p>Pay is only part of the comparison. Overtime, allowances, retirement contributions, commuting time and paid leave all change what a job is worth to you, so use the converted figures as a starting point.</p>
+
+<h2>A note for freelancers: billable hours</h2>
+<p>If you work for yourself, the hours you are paid for are only the <strong>billable</strong> ones. Admin, sales, invoicing and learning are unpaid, and so are holidays and sick days. A freelancer who wants 60,000 a year and expects 25 billable hours a week for 46 weeks (6 weeks off for leave, illness and quiet periods) has 25 &times; 46 = 1,150 billable hours:</p>
+<pre><code>hourly rate = 60,000 / (25 x 46) = 52.17</code></pre>
+<p>That is far higher than the 28.85 the 2,080-hour rule would suggest, and it is before business costs and tax. In the calculator, enter 60,000 as the salary, 25 hours a week and 6 unpaid weeks to get the same 52.17. For a rate that also covers expenses and a tax buffer, see the <a href="../tools/freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>.</p>
+
+<h2>Gross vs take-home pay</h2>
+<p>Everything above is <strong>gross</strong> pay, before income tax and other deductions. Take-home pay depends on your country, your tax bracket and things like retirement contributions, so it cannot be worked out from these formulas alone. Use your tax authority's own calculator for that step. This guide is general information only, not financial or tax advice.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How much is 20 an hour per year?</h3>
+<p>At 40 hours a week with every week paid, 20 &times; 2,080 = 41,600. At 38 hours it is 20 &times; 38 &times; 52 = 39,520. Use your own weekly hours for an exact figure.</p>
+<h3>Why does my monthly pay not equal four weekly pays?</h3>
+<p>Because a month averages about 4.33 weeks, not 4. Monthly pay is annual pay divided by 12, so it is a little more than four weeks of pay.</p>
+<h3>Should I include paid holidays in the hours?</h3>
+<p>Yes. If leave is paid, those weeks count as paid weeks, so use 52. Only take out weeks you are not paid for.</p>
+<h3>How do I convert a salary to an hourly rate quickly?</h3>
+<p>For a 40-hour week, divide the salary by 2,080 (or roughly halve it and drop three zeros: 60,000 is about 30 an hour). For other hours, divide by hours per week &times; 52.</p>
+
+<h2>Convert any pay figure in seconds</h2>
+<p>To switch between hourly, annual, monthly, fortnightly and weekly pay with your own hours and unpaid weeks, use the free <a href="../tools/hourly-to-salary-calculator.html">Hourly to Salary Calculator</a>. If you freelance and want to log income and set money aside for tax each month, the <a href="https://jhlabs.gumroad.com/" data-product="freelance">Freelancer Income &amp; Tax Set-Aside Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="freelance-income-tax-set-aside-excel.html">freelance income and tax set-aside in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

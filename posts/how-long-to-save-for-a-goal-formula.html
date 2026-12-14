@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Long Will It Take to Save for a Goal? (With and Without Interest) | JH Labs</title>
+<meta name="description" content="How many months to reach a savings goal, with and without interest: (goal - saved) / deposit, the NPER formula, the deposit you need, and Excel equivalents.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-long-to-save-for-a-goal-formula.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How Long Will It Take to Save for a Goal? (With and Without Interest) | JH Labs">
+<meta property="og:description" content="How many months to reach a savings goal, with and without interest: (goal - saved) / deposit, the NPER formula, the deposit you need, and Excel equivalents.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-long-to-save-for-a-goal-formula.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How Long Will It Take to Save for a Goal? (With and Without Interest)",
+ "description": "How many months to reach a savings goal, with and without interest: (goal - saved) / deposit, the NPER formula, the deposit you need, and Excel equivalents.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-long-to-save-for-a-goal-formula.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How Long Will It Take to Save for a Goal? (With and Without Interest)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Whether you are saving for a car, a deposit on a home, a holiday or an emergency buffer, two questions come up: "If I save this much a month, when will I get there?" and "If I want it by a certain date, how much do I need to save each month?" Both have simple answers if you ignore interest, and only slightly harder ones if you include it. This guide gives you the formulas for both, works through an example with and without interest, and shows the matching Excel functions. Every figure below was checked with a separate Python calculation and with the code behind our free calculator, so the numbers match.</p>
+
+<aside class="note"><p><strong>Want the answer without the maths?</strong> The free <a href="../tools/savings-goal-calculator.html">Savings Goal Calculator</a> runs in your browser. Enter your goal, what you have saved, a monthly deposit and an interest rate, and it shows how many months it will take, or the monthly deposit you need for a target date. Its defaults (a 10,000 goal, 1,000 saved, 400 a month, 4% a year) are the example below.</p></aside>
+
+<h2>Without interest: the simple formula</h2>
+<pre><code>months = (goal - already saved) / monthly deposit</code></pre>
+<p>Round the answer <strong>up</strong> to a whole month, because you cannot make part of a deposit next month and call it done.</p>
+<p>Example: a goal of 10,000, 1,000 already saved, and 400 a month.</p>
+<pre><code>(10,000 - 1,000) / 400 = 22.5, so 23 months</code></pre>
+<p>After 22 deposits you have 9,800; the 23rd takes you to 10,200 (or you can stop once you hit 10,000 with a 200 top-up). If your balance earns no interest, or you want a cautious estimate, this is all you need.</p>
+
+<h2>With interest: the NPER formula</h2>
+<p>When your savings earn interest, each month's balance grows a little on its own, so you get there sooner. Assume interest is added monthly at a rate of <code>r = annual rate / 12</code> and you deposit at the end of each month. After <em>n</em> months, your balance is:</p>
+<pre><code>balance = S x (1 + r)^n + D x ((1 + r)^n - 1) / r</code></pre>
+<p>Here <strong>S</strong> is what you have saved now, <strong>D</strong> is the monthly deposit and <strong>G</strong> is the goal. Set the balance equal to the goal and solve for <em>n</em>:</p>
+<pre><code>months = ln((G x r + D) / (S x r + D)) / ln(1 + r)</code></pre>
+<p>Again, round up. This is the same calculation spreadsheet programs do with their NPER ("number of periods") function.</p>
+<p>Same example, now earning 4% a year, so r = 0.04 / 12 = 0.003333:</p>
+<pre><code>G x r + D = 10,000 x 0.003333 + 400 = 433.33
+S x r + D =  1,000 x 0.003333 + 400 = 403.33
+months = ln(433.33 / 403.33) / ln(1.003333) = 21.56, so 22 months</code></pre>
+<p>After 22 months the balance is <strong>10,190.91</strong>. You deposited 22 &times; 400 = 8,800 on top of your starting 1,000, and interest added <strong>390.91</strong>. Interest saved you about one month compared with the 23 months above.</p>
+
+<h2>How much do I need to save each month?</h2>
+<p>Often the date is fixed and the deposit is what you need to find. Without interest:</p>
+<pre><code>monthly deposit = (goal - already saved) / months</code></pre>
+<p>With interest (the PMT calculation):</p>
+<pre><code>monthly deposit = (G - S x (1 + r)^n) x r / ((1 + r)^n - 1)</code></pre>
+<p>To reach 10,000 in 24 months from 1,000 saved:</p>
+<ul>
+<li><strong>No interest:</strong> 9,000 / 24 = <strong>375.00</strong> a month.</li>
+<li><strong>At 4% a year:</strong> <strong>357.49</strong> a month. You deposit 8,579.78 in total and interest covers 420.22.</li>
+</ul>
+<p>If the deposit comes out at zero or below, your current balance will grow past the goal on interest alone, and you do not need to add anything.</p>
+
+<h2>How the timeline changes the deposit</h2>
+<p>Here is the same goal (10,000, with 1,000 saved, at 4% a year) over three timelines:</p>
+<table>
+<thead><tr><th>Months</th><th>Deposit per month</th><th>Total deposited</th><th>Interest earned</th></tr></thead>
+<tbody>
+<tr><td>18</td><td>482.65</td><td>8,687.69</td><td>312.31</td></tr>
+<tr><td>24</td><td>357.49</td><td>8,579.78</td><td>420.22</td></tr>
+<tr><td>36</td><td>232.38</td><td>8,365.77</td><td>634.23</td></tr>
+</tbody></table>
+<p>The longer the timeline, the more of the goal interest pays for. It still only covers a small share at savings-account rates, so the deposit does most of the work. Interest matters more over many years or at larger balances.</p>
+
+<h2>Starting from zero</h2>
+<p>With nothing saved and 250 a month toward 10,000:</p>
+<ul>
+<li><strong>No interest:</strong> 10,000 / 250 = <strong>40 months</strong>.</li>
+<li><strong>At 4% a year:</strong> the NPER formula gives 37.61, so <strong>38 months</strong>, ending at 10,109.97 with 609.97 of interest.</li>
+</ul>
+
+<h2>The Excel and Google Sheets equivalents</h2>
+<p>Spreadsheets have both calculations built in. They treat money you pay in as negative, so deposits and your starting balance get a minus sign and the goal is positive:</p>
+<pre><code>=NPER(4%/12, -400, -1000, 10000)    returns 21.56 (months)
+=PMT(4%/12, 24, -1000, 10000)       returns -357.49 (per month)</code></pre>
+<p>The arguments are: monthly rate, monthly deposit (for NPER) or number of months (for PMT), what you have now, and the goal. Wrap NPER in <code>=ROUNDUP(...,0)</code> to get whole months, and put a minus in front of PMT to show a positive deposit. With a rate of 0, NPER and PMT give the simple no-interest answers. Both assume deposits at the end of each month, which is what the formulas above and the calculator use.</p>
+
+<h2>What the formulas do not include</h2>
+<p>Real accounts can differ: interest may be paid daily or quarterly, bonus rates may depend on conditions, rates change over time, and interest may be taxed. Treat any interest figure as an estimate and the no-interest figure as your safe baseline. This guide is general information only, not financial advice; check your own bank's terms.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why round the number of months up?</h3>
+<p>Because 22.5 months means you are still short after 22 deposits. You need a 23rd month to finish, even if the last deposit is smaller.</p>
+<h3>Does it matter if I deposit at the start of the month?</h3>
+<p>A little. Depositing at the start gives each deposit one extra month of interest, so you get there very slightly sooner. In a spreadsheet, add 1 as the last argument of NPER or PMT. The difference is small at typical savings rates.</p>
+<h3>What rate should I use?</h3>
+<p>Use the annual rate your account actually pays, not a promotional rate that ends early. If you are unsure, run it at 0% too and plan around the slower answer.</p>
+<h3>How is this different from a sinking fund?</h3>
+<p>A sinking fund is a savings goal with a fixed due date, usually for a known bill. The monthly deposit formula above is the same idea. Our <a href="sinking-fund-calculator-how-much-to-save-per-month.html">sinking fund guide</a> covers planning several of them at once.</p>
+
+<h2>Work out your own goal</h2>
+<p>To see how many months your goal will take, or the deposit you need for a target date, with or without interest, use the free <a href="../tools/savings-goal-calculator.html">Savings Goal Calculator</a>. If you want to log deposits and see each goal's balance and on-track status, the <a href="https://jhlabs.gumroad.com/" data-product="savings">Savings Goals &amp; Sinking Funds Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="sinking-funds-excel-savings-goals-monthly-amount.html">sinking funds and savings goals in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
