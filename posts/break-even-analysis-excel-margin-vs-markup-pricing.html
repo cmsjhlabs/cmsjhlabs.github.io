@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break-Even Analysis in Excel (Margin vs Markup Pricing, Fees, Sales Mix) | JH Labs</title>
+<meta name="description" content="Break-even analysis in Excel: price from a target margin (not a markup), include payment fees, and get break-even units for several products with SUMPRODUCT.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/break-even-analysis-excel-margin-vs-markup-pricing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Break-Even Analysis in Excel (Margin vs Markup Pricing, Fees, Sales Mix) | JH Labs">
+<meta property="og:description" content="Break-even analysis in Excel: price from a target margin (not a markup), include payment fees, and get break-even units for several products with SUMPRODUCT.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/break-even-analysis-excel-margin-vs-markup-pricing.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Break-Even Analysis in Excel (Margin vs Markup Pricing, Fees, Sales Mix)",
+ "description": "Break-even analysis in Excel: price from a target margin (not a markup), include payment fees, and get break-even units for several products with SUMPRODUCT.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/break-even-analysis-excel-margin-vs-markup-pricing.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Break-Even Analysis in Excel (Margin vs Markup Pricing, Fees, Sales Mix)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Two questions decide whether a small product business works: is each item priced to leave enough after its own costs, and how many items do you need to sell each month to cover the rent? This tutorial answers both in Excel. It covers the difference between margin and markup (the most common pricing mistake), a price formula that includes payment fees, and a break-even calculation that works when you sell several products at different margins. The numbers below come from a sample workbook I recalculated in LibreOffice and checked against a separate script. Every function used (<code>SUMPRODUCT</code>, <code>SUM</code>, <code>CEILING</code>, <code>IFERROR</code>) works in Excel 2010 and later.</p>
+
+<h2>Step 1: variable cost per unit</h2>
+<p>Variable costs are the ones that rise with every item you sell: materials, packaging, the shipping you pay, and your making time if you pay yourself per item. Fixed costs (rent, software, insurance) are kept separate and come in at Step 5.</p>
+<p>Take a 200 g candle: 4.20 of wax, wick and jar, 12 minutes of labour at 25 an hour, 0.90 packaging, 1.50 shipping and 0.20 for labels. With those in <code>B2:F2</code> (labour minutes in <code>C2</code>, hourly rate in <code>J1</code>):</p>
+<pre><code>=B2 + C2/60*$J$1 + D2 + E2 + F2</code></pre>
+<p>That returns 4.20 + 5.00 + 0.90 + 1.50 + 0.20 = <strong>11.80</strong>. Leaving out labour is the classic way to underprice handmade goods: here it is 5.00 of the 11.80.</p>
+
+<h2>Step 2: margin and markup are not the same</h2>
+<p>Both describe the gap between cost and price, measured against different bases:</p>
+<ul>
+<li><strong>Margin</strong> = profit &divide; <em>price</em>. A 55% margin means you keep 55 of every 100 you take.</li>
+<li><strong>Markup</strong> = profit &divide; <em>cost</em>. A 100% markup means the price is twice the cost.</li>
+</ul>
+<p>They convert with <code>=markup/(1+markup)</code> for the margin and <code>=margin/(1-margin)</code> for the markup. A 50% margin equals a 100% markup; a 150% markup is a 60% margin.</p>
+<p>The mistake: wanting a 55% margin and typing <code>=11.80*(1+55%)</code>. That gives 18.29, which is a 55% <em>markup</em>. The real margin is (18.29 &minus; 11.80) &divide; 18.29 = 35.5%, about 20 points short. To price from a target margin, divide instead:</p>
+<pre><code>=cost/(1-target_margin)        11.80/(1-55%) = 26.22</code></pre>
+
+<h2>Step 3: include payment fees in the price</h2>
+<p>Card processors and sales channels usually charge a percentage of the price plus a fixed amount per sale. Because part of the fee depends on the price, you cannot just add it to cost. Solve for the price that still leaves your target margin after fees. With cost in <code>G2</code>, target margin in <code>H2</code>, fee % in <code>$J$2</code> and the fixed fee in <code>$J$3</code>:</p>
+<pre><code>=IFERROR((G2+$J$3)/(1-H2-$J$2), "")</code></pre>
+<p>With a 2.9% + 0.30 fee: (11.80 + 0.30) &divide; (1 &minus; 0.55 &minus; 0.029) = <strong>28.74</strong>. Round up to a cleaner price with <code>=CEILING(28.74, 0.5)</code>, which gives 29.00. Check it: fees are 29.00 &times; 2.9% + 0.30 = 1.14, so 29.00 &minus; 11.80 &minus; 1.14 = 16.06 is left, a 55.4% margin. If <code>H2</code> plus the fee % reaches 100%, the denominator hits zero or below and no price works; add a check for that instead of trusting the result.</p>
+<p>If you prefer to price by markup on total cost (fees included), the equivalent is:</p>
+<pre><code>=(G2+$J$3)*(1+H2)/(1-$J$2*(1+H2))</code></pre>
+<p>A travel candle costing 5.90 at a 150% markup comes out at 16.71, or 17.00 rounded up.</p>
+
+<h2>Step 4: contribution per unit</h2>
+<p>Contribution is what each sale leaves after its own variable costs and fees: <code>=price - variable_cost - fees</code>. It is the amount each unit adds towards fixed costs, then profit. For the candle at 29.00 it is 16.06. Contribution, not price, drives break-even.</p>
+
+<h2>Step 5: break-even for one product</h2>
+<p>List fixed costs on their own sheet and convert each to a monthly amount (yearly &divide; 12, weekly &times; 52 &divide; 12). Then:</p>
+<pre><code>break-even units = monthly fixed costs / contribution per unit</code></pre>
+<p>With fixed costs of 2,000 a month and only the candle, that is 2,000 &divide; 16.06 = 124.5, so <strong>125 candles</strong> a month (always round up: you cannot sell half a candle).</p>
+
+<h2>Step 6: several products and the sales mix</h2>
+<p>Most makers sell several items with very different contributions. The break-even point then depends on the <em>mix</em>: how many of each you expect to sell. Set up a small table with price in column B, variable cost (including fees) in C and planned monthly units in D:</p>
+<table>
+<thead><tr><th>Product</th><th>Price</th><th>Variable cost</th><th>Planned units</th><th>Contribution</th></tr></thead>
+<tbody>
+<tr><td>Candle</td><td>29.00</td><td>12.94</td><td>60</td><td>16.06</td></tr>
+<tr><td>Soap bar</td><td>14.50</td><td>4.74</td><td>100</td><td>9.76</td></tr>
+<tr><td>Lip balm</td><td>5.00</td><td>2.73</td><td>70</td><td>2.27</td></tr>
+</tbody></table>
+<p>Contribution in <code>E2</code> is <code>=B2-C2</code>, filled down. The weighted average contribution uses <code>SUMPRODUCT</code>, which multiplies each row's units by its contribution and adds the results. With fixed costs in <code>H1</code>:</p>
+<pre><code>H2 (planned units):          =SUM(D2:D4)
+H3 (planned contribution):   =SUMPRODUCT(D2:D4, E2:E4)
+H4 (planned revenue):        =SUMPRODUCT(D2:D4, B2:B4)
+H5 (avg contribution/unit):  =IFERROR(H3/H2, 0)
+H6 (break-even units):       =IFERROR(H1/H5, "n/a")
+H7 (break-even revenue):     =IFERROR(H1/(H3/H4), "n/a")
+H8 (margin of safety):       =IFERROR((H4-H7)/H4, "n/a")</code></pre>
+<p>On this data: 230 planned units, 2,098.50 of contribution and 3,540 of revenue. The weighted average contribution is 9.12, so break-even is 2,000 &divide; 9.12 = <strong>219.2 units</strong>, or 3,373.84 of revenue. Planned profit is only 98.50 and the margin of safety is 4.7%: a slow month and this shop loses money.</p>
+<p>Do not use a plain average of the three contributions. <code>=AVERAGE(E2:E4)</code> gives 9.36 and a break-even of 213.6 units, which looks safer than it is, because lip balm (the weakest item) makes up 30% of the planned units. To split break-even by product, multiply by each product's share of units: <code>=$H$6*D2/$H$2</code>. The candle's share is 26.1%, or 57.2 of the 219.2 units.</p>
+
+<h2>Step 7: a break-even chart</h2>
+<p>Make a small table with units sold in the first column (0, 50, 100 and so on, past your break-even), revenue as <code>=A12*$H$4/$H$2</code> (units &times; average price) and total cost as <code>=$H$1+A12*($H$4-$H$3)/$H$2</code> (fixed costs plus units &times; average variable cost). Insert a scatter chart with straight lines. The point where the revenue line crosses the total-cost line is your break-even; the gap to the right is profit.</p>
+
+<h2>Step 8: what-if checks</h2>
+<p>Because everything flows from a few cells, testing a change is quick. Raising every price 5% with the same costs and volumes adds 3,540 &times; 5% = 177 of contribution, taking profit from 98.50 to 275.50 (a little less in practice, because percentage fees rise with price). Try a cost rise or a 10% drop in volume the same way before you commit to a new price list.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Markup used as margin.</strong> Divide by (1 &minus; margin); do not multiply by (1 + margin).</li>
+<li><strong>Fees left out.</strong> A 2.9% + 0.30 fee is 1.14 on a 29.00 item, about 7% of the contribution.</li>
+<li><strong>Fixed costs in the unit cost.</strong> Keep rent out of the per-item cost, or you count it twice in break-even.</li>
+<li><strong>Ignoring the mix.</strong> Selling more low-contribution items raises the number you need.</li>
+</ul>
+<p>This is general spreadsheet guidance, not financial or tax advice. Enter prices without sales tax.</p>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with up to 50 products, fixed costs at any frequency, four what-if scenarios and a dashboard chart, the <a href="https://jhlabs.gumroad.com/" data-product="breakeven">Break-Even &amp; Product Pricing Calculator</a> (an Excel template, US$12) is available in the JH Labs store. The method above works with no purchase. For related tutorials, see <a href="online-shop-profit-tracker-excel-fees-cogs-net-profit.html">tracking online shop profit</a> and <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing and menu pricing</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
