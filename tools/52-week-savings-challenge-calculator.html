@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>52-Week Savings Challenge Calculator and Printable Chart</title>
+<meta name="description" content="Free 52-week savings challenge calculator: classic, reverse, fixed or a custom target, with dates, running totals, round-up and a printable checklist.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/52-week-savings-challenge-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="52-Week Savings Challenge Calculator with Dates and a Printable Checklist (Free) | JH Labs">
+<meta property="og:description" content="Free 52-week savings challenge calculator: classic, reverse, fixed or a custom target, with dates, running totals, round-up and a printable checklist.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/52-week-savings-challenge-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "52-Week Savings Challenge Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/52-week-savings-challenge-calculator.html",
+ "description": "Free 52-week savings challenge calculator: classic, reverse, fixed or a custom target, with dates, running totals, round-up and a printable checklist.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much do you save with the 52-week challenge?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The classic challenge saves 1 in week 1, 2 in week 2 and so on up to 52 in week 52, which adds up to 1,378. Multiply by your starting amount for other versions: 2,756 starting at 2, 6,890 starting at 5 and 13,780 starting at 10."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the reverse 52-week challenge?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You make the biggest deposit first (52 times your base amount) and the smallest last. The total is the same as the classic version, but the hard weeks come early in the year instead of in December, when spending is usually highest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the custom target option work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It keeps the classic rising pattern but scales it to your goal: week n saves n times target / 1,378, rounded to the cent or to your round-up amount. Week 52 is then set to whatever is left, so the 52 deposits add up to your target exactly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I print the chart?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Press Print checklist (or your browser's print command) and the page prints only the 52-week table with a tick box for each week, the dates and the running total, ready to stick on the fridge."
+   }
+  }
+ ]
+}
+</script>
+<style>
+.ck{display:inline-block;width:1rem;height:1rem;border:1.5px solid currentColor;border-radius:3px;vertical-align:middle}
+#tbl td,#tbl th{text-align:right}#tbl td:first-child,#tbl th:first-child,#tbl td:last-child,#tbl th:last-child{text-align:center}
+.printhead{display:none}
+@media print{.site-header,.site-footer,.crumbs,.skip,.noprint,main>*:not(#sheet),#sheet .noprint{display:none!important}
+body{background:#fff;color:#000;font-size:10pt}.wrap{max-width:none;padding:0}#sheet{border:0;padding:0;margin:0;background:#fff}.printhead{display:block}
+#sheet .rows{overflow:visible}#tbl{min-width:0;width:100%;border-collapse:collapse}#tbl td,#tbl th{padding:1px 6px;border-bottom:1px solid #999}#tbl tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>52-Week Savings Challenge Calculator</h1>
+<p>Plan a 52-week savings challenge your way. Pick the classic version (save 1 in week 1, 2 in week 2, up to 52 in week 52), the reverse version, a fixed weekly amount, or a custom target the deposits add up to exactly. Add a start date to get the date of every deposit, round awkward amounts up to 1, 5 or 10, then print the 52-week checklist.</p>
+
+<section class="tool noprint" aria-labelledby="h-a">
+<h2 id="h-a">Your challenge</h2>
+<div class="grid2">
+<div><label for="type">Challenge type</label><select id="type"><option value="classic" selected>Classic: week n &times; base</option><option value="reverse">Reverse: biggest deposit first</option><option value="fixed">Fixed: same amount every week</option><option value="custom">Custom target total</option></select></div>
+<div id="baseBox"><label for="base">Base amount (week 1 for classic)</label><input id="base" type="number" min="0" step="0.01" inputmode="decimal" value="1"></div>
+<div id="targetBox" hidden><label for="target">Target total after 52 weeks</label><input id="target" type="number" min="0" step="0.01" inputmode="decimal" value="3000"></div>
+<div><label for="start">Start date (optional)</label><input id="start" type="date" value="2027-01-01"></div>
+<div><label for="round">Round deposits</label><select id="round"><option value="0" selected>No rounding (to the cent)</option><option value="1">Up to the nearest 1</option><option value="5">Up to the nearest 5</option><option value="10">Up to the nearest 10</option></select></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<h2 id="h-b">Results</h2>
+<div class="out" aria-live="polite">
+<div><b id="o1">-</b><span>Total after 52 weeks</span></div>
+<div><b id="o2">-</b><span>Average per week</span></div>
+<div><b id="o3">-</b><span>Saved by week 26</span></div>
+<div><b id="o4">-</b><span>Largest deposit</span></div>
+<div><b id="o5">-</b><span>Last deposit date</span></div>
+</div>
+</section>
+
+<section id="sheet" class="tool" aria-labelledby="h-c">
+<div class="printhead"><strong id="ptitle">52-Week Savings Challenge</strong> &middot; tick each week as you save it.</div>
+<h2 id="h-c" class="noprint">52-week chart and checklist</h2>
+<p class="noprint"><button type="button" id="print" class="primary">Print checklist</button></p>
+<div class="rows"><table id="tbl"><caption class="noprint">Every deposit and the running total</caption><thead><tr><th scope="col">Week</th><th scope="col">Date</th><th scope="col">Deposit</th><th scope="col">Running total</th><th scope="col">Done</th></tr></thead><tbody></tbody><tfoot><tr><th scope="row">Total</th><td></td><td id="ft">-</td><td></td><td></td></tr></tfoot></table></div>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Classic:</strong> <code>deposit = week &times; base</code>. The total is <code>base &times; 52 &times; 53 / 2 = base &times; 1,378</code>.</li>
+<li><strong>Reverse:</strong> <code>deposit = (53 - week) &times; base</code>. Same total as the classic, with the big deposits first.</li>
+<li><strong>Fixed:</strong> <code>deposit = base</code> every week, so the total is <code>52 &times; base</code>.</li>
+<li><strong>Custom target:</strong> weeks 1 to 51 save <code>week &times; target / 1,378</code>, rounded to the cent (or to the nearest 1, 5 or 10 if you choose rounding). Week 52 is <code>target - sum of weeks 1 to 51</code>, so the total equals your target exactly.</li>
+<li><strong>Round up:</strong> for classic, reverse and fixed, each deposit is rounded up to the next multiple of 1, 5 or 10, so the total goes up a little.</li>
+<li><strong>Dates:</strong> week n is due on <code>start date + 7 &times; (n - 1)</code> days. Leave the date blank to get a chart without dates.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> The classic challenge with a base of 1, starting Friday 1 January 2027: week 1 saves 1.00 and week 52, on 24 December 2027, saves 52.00. The total is 1,378.00, an average of 26.50 a week, and 351.00 of it is saved by the halfway point in week 26. Switch to reverse and you would have 1,027.00 saved by week 26 instead.</p>
+<p class="meta">General information only, not financial advice. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want totals for other starting amounts, the maths behind 1,378 and an Excel set-up? Read <a href="../posts/52-week-savings-challenge-how-much-variations.html">how much the 52-week savings challenge saves</a>. For a goal with a deadline, try the <a href="savings-goal-calculator.html">savings goal calculator</a> or the <a href="sinking-fund-calculator.html">sinking fund calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How much do you save with the 52-week challenge?</h3>
+<p>The classic challenge saves 1 in week 1, 2 in week 2 and so on up to 52 in week 52, which adds up to 1,378. Multiply by your starting amount for other versions: 2,756 starting at 2, 6,890 starting at 5 and 13,780 starting at 10.</p>
+<h3>What is the reverse 52-week challenge?</h3>
+<p>You make the biggest deposit first (52 times your base amount) and the smallest last. The total is the same as the classic version, but the hard weeks come early in the year instead of in December, when spending is usually highest.</p>
+<h3>How does the custom target option work?</h3>
+<p>It keeps the classic rising pattern but scales it to your goal: week n saves n times target / 1,378, rounded to the cent or to your round-up amount. Week 52 is then set to whatever is left, so the 52 deposits add up to your target exactly.</p>
+<h3>Can I print the chart?</h3>
+<p>Yes. Press Print checklist (or your browser's print command) and the page prints only the 52-week table with a tick box for each week, the dates and the running total, ready to stick on the fridge.</p>
+<p>For a year-long tracker with the challenge laid out, tick-off weeks, a progress bar and a streak counter, the <a href="https://jhlabs.gumroad.com/" data-product="challenge">52-Week Savings Challenge 2027 Tracker</a> (an Excel template, US$5) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/52-week-savings-challenge-how-much-variations.html">52-week savings challenge totals and variations</a>, the <a href="savings-goal-calculator.html">savings goal calculator</a>, the <a href="compound-interest-calculator.html">compound interest calculator</a>, the <a href="net-worth-calculator.html">net worth calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="savings-challenge-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},OUT=['o1','o2','o3','o4','o5'];
+var LBL={base:'base amount (zero or more)',target:'target total (zero or more)',roundTo:'rounding',start:'start date'};
+var NAMES={classic:'Classic',reverse:'Reverse',fixed:'Fixed',custom:'Custom target'};
+function m(x){return x===null||x===undefined?'-':x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function d(s){if(!s)return '';var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+function clear(){OUT.forEach(function(i){$(i).textContent='-'});$('tbl').tBodies[0].innerHTML='';$('ft').textContent='-'}
+function update(){var type=$('type').value,custom=type==='custom';$('baseBox').hidden=custom;$('targetBox').hidden=!custom;
+var o=SavingsChallenge.calculate({type:type,base:$('base').value,target:$('target').value,roundTo:$('round').value,start:$('start').value});
+if(!o.valid){$('msg').textContent=o.errors[0]==='tooSmall'?'That target is too small for this rounding: choose less rounding or a bigger target.':'Check '+o.errors.map(function(e){return LBL[e]}).join(', ')+'.';clear();return}
+$('msg').textContent='';if(!o.rows.length){clear();return}
+var max=Math.max.apply(null,o.rows.map(function(r){return r.deposit}));
+[m(o.total),m(o.average),m(o.halfway),m(max),o.endDate?d(o.endDate):'-'].forEach(function(v,i){$(OUT[i]).textContent=v});
+$('ptitle').textContent='52-Week Savings Challenge ('+NAMES[o.type]+'): '+m(o.total);
+var h='';o.rows.forEach(function(r){h+='<tr><td>'+r.week+'</td><td>'+(r.date?d(r.date):'')+'</td><td>'+m(r.deposit)+'</td><td>'+m(r.total)+'</td><td><span class="ck" aria-label="not done"></span></td></tr>'});
+$('tbl').tBodies[0].innerHTML=h;$('ft').textContent=m(o.total)}
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);
+$('print').addEventListener('click',function(){window.print()});update();
+})();
+</script>
+</body>
+</html>

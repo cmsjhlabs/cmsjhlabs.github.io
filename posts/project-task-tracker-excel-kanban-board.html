@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Task Tracker in Excel with a Kanban Board View</title>
+<meta name="description" content="Build a project task tracker in Excel: % complete, overdue flags, RAG health rules, a formula-driven kanban board with INDEX and SMALL, and workload by week.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/project-task-tracker-excel-kanban-board.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Project Task Tracker in Excel: % Complete, Overdue Flags, RAG Health and a Kanban Board | JH Labs">
+<meta property="og:description" content="Build a project task tracker in Excel: % complete, overdue flags, RAG health rules, a formula-driven kanban board with INDEX and SMALL, and workload by week.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/project-task-tracker-excel-kanban-board.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Project Task Tracker in Excel: % Complete, Overdue Flags, RAG Health and a Kanban Board",
+ "description": "Build a project task tracker in Excel: % complete, overdue flags, RAG health rules, a formula-driven kanban board with INDEX and SMALL, and workload by week.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/project-task-tracker-excel-kanban-board.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Project Task Tracker in Excel: % Complete, Overdue Flags, RAG Health and a Kanban Board</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A small team does not need project management software to keep a project on track. One Excel table of tasks, a few formulas and a second sheet that lays the tasks out as a board will tell you how far along the project is, what is overdue, whether it is healthy and who has too much on. This guide builds each piece with a ten-task example, using only formulas that work in Excel 2016 and later. Every figure was checked in Python and again in JavaScript.</p>
+
+<h2>The tasks table</h2>
+<p>Start with one row per task on a sheet called Tasks: ID in A, task in B, owner in C, status in D (To do, Doing, Review or Done), start date in E, due date in F, estimated hours in G and % complete in H. Put today's date in <code>$M$1</code> with <code>=TODAY()</code>; for the example, it is fixed at Monday 15 March 2027 so the numbers stay put.</p>
+<table>
+<thead><tr><th>#</th><th>Task</th><th>Owner</th><th>Status</th><th>Due</th><th>Est. hrs</th><th>% done</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Kick-off and brief</td><td>Ana</td><td>Done</td><td>2 Mar</td><td>4</td><td>100%</td></tr>
+<tr><td>2</td><td>Site audit</td><td>Ben</td><td>Done</td><td>5 Mar</td><td>8</td><td>100%</td></tr>
+<tr><td>3</td><td>Wireframes</td><td>Ana</td><td>Review</td><td>12 Mar</td><td>12</td><td>90%</td></tr>
+<tr><td>4</td><td>Copywriting</td><td>Cara</td><td>Doing</td><td>19 Mar</td><td>16</td><td>50%</td></tr>
+<tr><td>5</td><td>Visual design</td><td>Ana</td><td>To do</td><td>24 Mar</td><td>20</td><td>0%</td></tr>
+<tr><td>6</td><td>Build pages</td><td>Ben</td><td>To do</td><td>2 Apr</td><td>30</td><td>0%</td></tr>
+<tr><td>7</td><td>Product photos</td><td>Cara</td><td>Doing</td><td>12 Mar</td><td>6</td><td>20%</td></tr>
+<tr><td>8</td><td>SEO set-up</td><td>Ben</td><td>Doing</td><td>18 Mar</td><td>6</td><td>50%</td></tr>
+<tr><td>9</td><td>Testing</td><td>Cara</td><td>To do</td><td>6 Apr</td><td>10</td><td>0%</td></tr>
+<tr><td>10</td><td>Launch</td><td>Ana</td><td>To do</td><td>9 Apr</td><td>4</td><td>0%</td></tr>
+</tbody></table>
+<p>The project starts on 1 March (the earliest start date) and ends on 9 April (the latest due date). Add a data validation drop-down to column D so the statuses are always spelled the same way; every formula below depends on that.</p>
+
+<h2>% complete, the right way</h2>
+<p>A plain average of column H gives 41%, but that treats a 4-hour task the same as a 30-hour one. Weight it by the estimate instead:</p>
+<pre><code>Project % complete: =SUMPRODUCT(G2:G11,H2:H11)/SUM(G2:G11)</code></pre>
+<p>That is 35 of 116 hours done, or 30.2%. Compare it with how much of the schedule has gone:</p>
+<pre><code>Time elapsed: =($M$1-MIN(E2:E11))/(MAX(F2:F11)-MIN(E2:E11))</code></pre>
+<p>14 of 39 days have passed, which is 35.9%. The project is 5.7 percentage points behind where a straight-line plan would put it.</p>
+
+<h2>Overdue flags</h2>
+<p>A task is overdue when its due date has passed and it is not finished. Add two helper columns:</p>
+<pre><code>Overdue (I2):       =AND(F2&lt;$M$1,H2&lt;1)
+Remaining hrs (J2): =G2*(1-H2)
+Overdue count:      =COUNTIF(I2:I11,TRUE)</code></pre>
+<p>In the example, Wireframes and Product photos were both due on 12 March and are not done, so they are 3 days overdue and the count is 2. To highlight them, select A2:H11 and add a conditional formatting rule with the formula <code>=$I2</code> and a red fill.</p>
+
+<h2>RAG health rules</h2>
+<p>A red, amber or green status turns those numbers into one word for a client update. Write the rules down first so the colour is never a matter of mood. A simple set:</p>
+<ul>
+<li><strong>Red:</strong> 3 or more overdue tasks, or progress more than 15 points behind time elapsed.</li>
+<li><strong>Amber:</strong> 1 or 2 overdue tasks, or more than 5 points behind.</li>
+<li><strong>Green:</strong> everything else.</li>
+</ul>
+<pre><code>=IF(OR(P1&gt;=3,P3-P2&gt;0.15),"RED",IF(OR(P1&gt;=1,P3-P2&gt;0.05),"AMBER","GREEN"))</code></pre>
+<p>Here P1 is the overdue count, P2 the project % complete and P3 the time elapsed. With 2 overdue tasks and a gap of 5.7 points, the project is <strong>AMBER</strong>. Finishing Wireframes and Product photos would clear both overdue flags and lift progress to 41 of 116 hours (35.3%), within a point of time elapsed, so the project would turn GREEN.</p>
+
+<h2>A formula-driven kanban board</h2>
+<p>On a Board sheet, type the four statuses across B1:E1. Each column should list the tasks with that status, top to bottom, and update itself when a status changes. The trick is <code>SMALL</code>: it returns the 1st, 2nd, 3rd... smallest row number among the matching tasks, and <code>INDEX</code> turns that row number into the task name. In B2:</p>
+<pre><code>=IFERROR(INDEX(Tasks!$B$2:$B$200,
+  SMALL(IF(Tasks!$D$2:$D$200=B$1,ROW(Tasks!$D$2:$D$200)-ROW(Tasks!$D$2)+1),
+  ROWS(B$2:B2))),"")</code></pre>
+<p>In Excel 2016 and 2019 confirm it with Ctrl+Shift+Enter, because the <code>IF</code> works on a whole range. Then fill it right to E2 and down as far as you need, say row 30. <code>ROWS(B$2:B2)</code> counts 1, 2, 3 as you go down, so each row asks for the next match; when there are no more, <code>SMALL</code> errors and <code>IFERROR</code> leaves the cell blank. If you would rather avoid array entry, <code>AGGREGATE</code> does the same job as a normal formula:</p>
+<pre><code>=IFERROR(INDEX(Tasks!$B$2:$B$200,AGGREGATE(15,6,
+  (ROW(Tasks!$D$2:$D$200)-ROW(Tasks!$D$2)+1)/(Tasks!$D$2:$D$200=B$1),
+  ROWS(B$2:B2))),"")</code></pre>
+<p>Dividing by the TRUE/FALSE test turns non-matching rows into errors, and option 6 tells <code>AGGREGATE</code> to ignore them. The example board looks like this:</p>
+<table>
+<thead><tr><th>To do</th><th>Doing</th><th>Review</th><th>Done</th></tr></thead>
+<tbody>
+<tr><td>Visual design</td><td>Copywriting</td><td>Wireframes</td><td>Kick-off and brief</td></tr>
+<tr><td>Build pages</td><td>Product photos</td><td></td><td>Site audit</td></tr>
+<tr><td>Testing</td><td>SEO set-up</td><td></td><td></td></tr>
+<tr><td>Launch</td><td></td><td></td><td></td></tr>
+</tbody></table>
+<p>Change a status in the Tasks sheet and the card moves column on its own. To show the owner on the card too, use the same formula with <code>Tasks!$C$2:$C$200</code> in a column next to it.</p>
+
+<h2>Workload by week</h2>
+<p>Finally, see who has too much on. On a Workload sheet, list the owners in A2:A4 and put Monday dates across B1:E1 (15, 22 and 29 March and 5 April). Sum the remaining hours due in each week:</p>
+<pre><code>=SUMIFS(Tasks!$J$2:$J$200,Tasks!$C$2:$C$200,$A2,
+  Tasks!$F$2:$F$200,"&gt;="&amp;B$1,Tasks!$F$2:$F$200,"&lt;"&amp;B$1+7)</code></pre>
+<p>Add an "Overdue" column before the weeks using a single condition, <code>"&lt;"&amp;$B$1</code>, so late work is not lost:</p>
+<table>
+<thead><tr><th>Owner</th><th>Overdue</th><th>w/c 15 Mar</th><th>w/c 22 Mar</th><th>w/c 29 Mar</th><th>w/c 5 Apr</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Ana</td><td>1.2</td><td>0</td><td>20</td><td>0</td><td>4</td><td>25.2</td></tr>
+<tr><td>Ben</td><td>0</td><td>3</td><td>0</td><td>30</td><td>0</td><td>33</td></tr>
+<tr><td>Cara</td><td>4.8</td><td>8</td><td>0</td><td>0</td><td>10</td><td>22.8</td></tr>
+</tbody></table>
+<p>Ben has 30 hours of page building due in one week. That is the conversation to have now, not on 1 April: split the task, start it earlier or move some of it to Ana.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Does the kanban formula work in Excel 2016?</h3>
+<p>Yes. The INDEX and SMALL version needs Ctrl+Shift+Enter in Excel 2016 and 2019; the AGGREGATE version works as a normal formula in Excel 2010 and later. In Microsoft 365, FILTER is a shorter option.</p>
+<h3>Why weight % complete by hours?</h3>
+<p>Because tasks differ in size. In the example the simple average is 41%, but only 35 of 116 estimated hours are done, so the project is really 30.2% complete.</p>
+<h3>What counts as overdue?</h3>
+<p>A due date before today with less than 100% done. A finished task is never overdue, even if it was completed late.</p>
+<h3>Can I sort the board by due date?</h3>
+<p>The formulas list tasks in table order, so sort the Tasks table by due date and the board follows.</p>
+
+<h2>Track your own projects</h2>
+<p>Everything above can be built from a blank workbook in under an hour. If you would rather start from a finished tracker with projects and tasks, a health check, a printable board and 12 weeks of workload against capacity, the <a href="https://jhlabs.gumroad.com/" data-product="projects">Client Project &amp; Task Tracker</a> (an Excel template, US$12) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="okr-examples-small-business-how-to-score.html">OKR examples and how to score them</a>, <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">a simple CRM and sales pipeline</a>, <a href="gantt-chart-excel-conditional-formatting.html">a Gantt chart in Excel</a>, the <a href="../tools/time-card-calculator.html">time card calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

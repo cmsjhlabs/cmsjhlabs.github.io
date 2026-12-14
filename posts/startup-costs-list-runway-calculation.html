@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startup Costs List and Runway Calculation (with Excel)</title>
+<meta name="description" content="A startup costs list with low and high estimates, monthly burn, runway = cash / net burn, month-by-month cash with a revenue ramp and the funding gap, in Excel.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/startup-costs-list-runway-calculation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Startup Costs List and Runway Calculation: Burn Rate, Cash by Month and Funding Gap | JH Labs">
+<meta property="og:description" content="A startup costs list with low and high estimates, monthly burn, runway = cash / net burn, month-by-month cash with a revenue ramp and the funding gap, in Excel.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/startup-costs-list-runway-calculation.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Startup Costs List and Runway Calculation: Burn Rate, Cash by Month and Funding Gap",
+ "description": "A startup costs list with low and high estimates, monthly burn, runway = cash / net burn, month-by-month cash with a revenue ramp and the funding gap, in Excel.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/startup-costs-list-runway-calculation.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Startup Costs List and Runway Calculation: Burn Rate, Cash by Month and Funding Gap</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Most new businesses that run out of money do not run out because the idea was bad. They run out because the money needed before sales took off was underestimated. Two numbers protect you from that: the total you will spend before opening, and your runway, the number of months your cash lasts after opening. This guide lists the common startup cost categories with low and high estimates, works out monthly burn and runway, then builds a month-by-month cash forecast with a revenue ramp to find the funding gap. Every figure was checked in Python and again in JavaScript.</p>
+
+<h2>Step 1: list your one-off startup costs</h2>
+<p>One-off costs are what you pay once, before or around launch. Give each a low and a high estimate rather than one number: it forces you to think about what could go wrong. Here is an example for a small product business with a workshop:</p>
+<table>
+<thead><tr><th>Category</th><th>Low</th><th>High</th></tr></thead>
+<tbody>
+<tr><td>Registration, licences and permits</td><td>400</td><td>1,200</td></tr>
+<tr><td>Equipment and tools</td><td>6,000</td><td>11,000</td></tr>
+<tr><td>Opening stock</td><td>3,000</td><td>5,000</td></tr>
+<tr><td>Website, branding and photos</td><td>1,500</td><td>4,000</td></tr>
+<tr><td>Premises deposit and fit-out</td><td>2,500</td><td>6,000</td></tr>
+<tr><td>Accountant and legal set-up</td><td>800</td><td>2,000</td></tr>
+<tr><td>Launch marketing</td><td>1,200</td><td>3,000</td></tr>
+<tr><td><strong>Subtotal</strong></td><td>15,400</td><td>32,200</td></tr>
+<tr><td>Contingency (15%)</td><td>2,310</td><td>4,830</td></tr>
+<tr><td><strong>Total one-off costs</strong></td><td>17,710</td><td>37,030</td></tr>
+</tbody></table>
+<p>The gap between low and high is large, and that is honest. Plan with the high column. If you come in under it, the difference becomes extra runway. A contingency line of 10 to 20% covers the things you have not thought of yet, and there are always some.</p>
+
+<h2>Step 2: work out monthly burn</h2>
+<p>Burn is what the business spends each month just to stay open, whether or not anything sells. In the example the fixed monthly costs are rent 1,600, part-time wages 2,200, the owner's own pay 2,000, software and subscriptions 180, insurance 140, utilities and phone 280, ongoing marketing 600 and accounting 150: a total of <strong>7,150 a month</strong>. Include the owner's pay. If you need money to live on, it is a cost of the business, and leaving it out makes the runway look longer than it is.</p>
+<p>Sales also bring variable costs. Here the goods sold cost 35% of revenue, so each 1.00 of sales leaves 0.65 towards the fixed costs. That gives two definitions you will use:</p>
+<pre><code>Gross burn = fixed costs per month
+Net burn   = fixed costs + variable costs - revenue
+Runway     = cash / net burn   (in months)
+Break-even revenue = fixed costs / (1 - variable cost %)</code></pre>
+<p>Break-even revenue here is <code>7,150 / 0.65 = 11,000</code> a month. Below that, every month eats into your cash. For a fuller break-even analysis by product, see the <a href="../tools/break-even-calculator.html">break-even calculator</a>.</p>
+
+<h2>Step 3: the simple runway</h2>
+<p>Suppose the owner has 60,000 to start with. After the high estimate of one-off costs (37,030) there is 22,970 left in the bank on opening day.</p>
+<ul>
+<li>With no sales at all, runway is <code>22,970 / 7,150 = 3.2</code> months.</li>
+<li>With first-month sales of 1,500, net burn is <code>7,150 + 525 - 1,500 = 6,175</code>, so runway is <code>22,970 / 6,175 = 3.7</code> months.</li>
+</ul>
+<p>Both numbers are useful warnings, but both assume nothing changes. In reality sales grow, so you need a forecast month by month.</p>
+
+<h2>Step 4: month-by-month cash with a revenue ramp</h2>
+<p>Assume sales start at 1,500 and grow by 1,000 a month. Each month, closing cash = opening cash + revenue - variable costs - fixed costs:</p>
+<table>
+<thead><tr><th>Month</th><th>Revenue</th><th>Variable (35%)</th><th>Net cash flow</th><th>Closing cash</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1,500</td><td>525</td><td>-6,175</td><td>16,795</td></tr>
+<tr><td>2</td><td>2,500</td><td>875</td><td>-5,525</td><td>11,270</td></tr>
+<tr><td>3</td><td>3,500</td><td>1,225</td><td>-4,875</td><td>6,395</td></tr>
+<tr><td>4</td><td>4,500</td><td>1,575</td><td>-4,225</td><td>2,170</td></tr>
+<tr><td>5</td><td>5,500</td><td>1,925</td><td>-3,575</td><td>-1,405</td></tr>
+<tr><td>6</td><td>6,500</td><td>2,275</td><td>-2,925</td><td>-4,330</td></tr>
+<tr><td>7</td><td>7,500</td><td>2,625</td><td>-2,275</td><td>-6,605</td></tr>
+<tr><td>8</td><td>8,500</td><td>2,975</td><td>-1,625</td><td>-8,230</td></tr>
+<tr><td>9</td><td>9,500</td><td>3,325</td><td>-975</td><td>-9,205</td></tr>
+<tr><td>10</td><td>10,500</td><td>3,675</td><td>-325</td><td>-9,530</td></tr>
+<tr><td>11</td><td>11,500</td><td>4,025</td><td>325</td><td>-9,205</td></tr>
+<tr><td>12</td><td>12,500</td><td>4,375</td><td>975</td><td>-8,230</td></tr>
+</tbody></table>
+<p>The business is heading the right way and turns cash-flow positive in month 11, once sales pass 11,000. But the cash runs out in month 5 and keeps falling until month 10, when it bottoms out at -9,530.</p>
+
+<h2>Step 5: the funding gap</h2>
+<p>The funding gap is the extra money needed so the lowest point in the forecast stays above a safety buffer:</p>
+<pre><code>Funding gap = MAX(0, buffer - lowest closing cash)</code></pre>
+<p>With no buffer, the gap is 9,530. A more sensible buffer is at least one month of fixed costs (7,150), which makes the gap <code>7,150 + 9,530 = 16,680</code>. The options are to raise or borrow that amount, cut the one-off costs towards the low column, reduce fixed costs, or find a faster sales ramp. If you borrow, put the repayments into the fixed costs and rerun the forecast; the <a href="../tools/loan-payment-calculator.html">loan payment calculator</a> gives the monthly figure.</p>
+
+<h2>Setting it up in Excel</h2>
+<p>On a Startup sheet, put categories in A, low in B and high in C, with the contingency rate in <code>$F$1</code>:</p>
+<pre><code>Subtotal (B9):     =SUM(B2:B8)
+Contingency (B10): =B9*$F$1
+Total (B11):       =B9+B10</code></pre>
+<p>On a Forecast sheet, keep the inputs in cells: starting cash minus one-off costs in <code>$I$1</code>, fixed costs in <code>$I$2</code>, variable cost % in <code>$I$3</code>, buffer in <code>$I$4</code>. Months go in A2:A13, revenue in column B (type it in, or use <code>=B2+1000</code> for a steady ramp):</p>
+<pre><code>Variable costs (C2): =B2*$I$3
+Net cash flow (D2):  =B2-C2-$I$2
+Closing cash (E2):   =$I$1+D2     then E3: =E2+D3, filled down
+Lowest cash:         =MIN(E2:E13)
+Funding gap:         =MAX(0,$I$4-MIN(E2:E13))
+Runway at month 1:   =IF(D2&gt;=0,"Cash-flow positive",$I$1/-D2)
+First month below 0: =IFERROR(MATCH(TRUE,INDEX(E2:E13&lt;0,0),0),"None")</code></pre>
+<p>The <code>INDEX(...,0)</code> wrapper lets the <code>MATCH</code> work without Ctrl+Shift+Enter in older versions of Excel. Add conditional formatting to column E with <code>=E2&lt;$I$4</code> and a red fill, so every month below the buffer stands out.</p>
+
+<p>This guide is general planning information, not tax, legal or financial advice. Tax, deposits and payment terms can shift when cash actually moves, so check the details for your situation with a qualified adviser.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between gross burn and net burn?</h3>
+<p>Gross burn is everything you spend in a month. Net burn is spending minus the money that comes in, so it is what actually leaves the bank. Runway should use net burn, but check gross burn too: it is your runway if sales stop.</p>
+<h3>How many months of runway should a new business have?</h3>
+<p>Enough to reach break-even with a buffer to spare. In the example, the business needs 10 months of losses before it turns positive, so 3.7 months of runway is far too short.</p>
+<h3>Should I use the low or high startup cost estimate?</h3>
+<p>Plan with the high estimate plus contingency. Costs nearly always come in higher than the first guess, and any saving becomes extra runway rather than a shortfall.</p>
+<h3>Why does the forecast use a revenue ramp?</h3>
+<p>Because new businesses rarely sell at full speed from day one. A month-by-month forecast with growing sales shows the lowest cash point, which is the number that decides how much funding you need.</p>
+
+<h2>Plan your own launch</h2>
+<p>Test the numbers with the free <a href="../tools/break-even-calculator.html">break-even calculator</a> and the <a href="../tools/loan-payment-calculator.html">loan payment calculator</a>. If you would rather start from a finished workbook with startup costs, funding, a 12-month cash plan, runway and break-even already built, the <a href="https://jhlabs.gumroad.com/" data-product="startup">Startup Costs &amp; Launch Budget Planner</a> (an Excel template, US$9) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="cash-flow-forecast-13-week-excel.html">a 13-week cash flow forecast in Excel</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="loan-repayment-formula-pmt-extra-payments.html">the loan repayment formula</a>, <a href="marketing-roi-roas-cac-formulas.html">marketing ROI and CAC formulas</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

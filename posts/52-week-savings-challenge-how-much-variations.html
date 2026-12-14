@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>52-Week Savings Challenge: How Much You Save and Variations</title>
+<meta name="description" content="How much the 52-week savings challenge saves at 1, 2, 5 and 10, the n(n+1)/2 maths behind 1,378, reverse, fixed and custom-target versions and Excel set-up.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/52-week-savings-challenge-how-much-variations.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="52-Week Savings Challenge: How Much You Save, the Maths, Variations and an Excel Set-Up | JH Labs">
+<meta property="og:description" content="How much the 52-week savings challenge saves at 1, 2, 5 and 10, the n(n+1)/2 maths behind 1,378, reverse, fixed and custom-target versions and Excel set-up.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/52-week-savings-challenge-how-much-variations.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "52-Week Savings Challenge: How Much You Save, the Maths, Variations and an Excel Set-Up",
+ "description": "How much the 52-week savings challenge saves at 1, 2, 5 and 10, the n(n+1)/2 maths behind 1,378, reverse, fixed and custom-target versions and Excel set-up.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/52-week-savings-challenge-how-much-variations.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>52-Week Savings Challenge: How Much You Save, the Maths, Variations and an Excel Set-Up</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>The 52-week savings challenge is one of the simplest saving habits there is: put away 1 in week 1, 2 in week 2, 3 in week 3, and keep going until you save 52 in the last week of the year. This guide shows exactly how much each version saves, the one-line formula behind the total, the popular variations (reverse, fixed and custom target) and how to build the chart in Excel. Every figure was checked in Python and again in JavaScript.</p>
+
+<aside class="note"><p><strong>Just want your chart?</strong> The free <a href="../tools/52-week-savings-challenge-calculator.html">52-Week Savings Challenge Calculator</a> builds all 52 rows with dates, deposits and a running total for any version below, and prints a tick-box checklist.</p></aside>
+
+<h2>How much does the 52-week challenge save?</h2>
+<p>The classic version multiplies the week number by a base amount. With a base of 1 you save 1,378 by the end of the year. Change the base and the total scales with it:</p>
+<table>
+<thead><tr><th>Base (week 1)</th><th>Week 52 deposit</th><th>Total after 52 weeks</th><th>Average per week</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>52</td><td>1,378</td><td>26.50</td></tr>
+<tr><td>2</td><td>104</td><td>2,756</td><td>53.00</td></tr>
+<tr><td>5</td><td>260</td><td>6,890</td><td>132.50</td></tr>
+<tr><td>10</td><td>520</td><td>13,780</td><td>265.00</td></tr>
+</tbody></table>
+<p>Check the average before you commit: a base of 5 averages 132.50 a week and asks for 260 in the final week. Pick a base you could manage at the end, not just the start.</p>
+
+<h2>The maths: why it is 1,378</h2>
+<p>Adding 1 + 2 + 3 + ... + 52 is a triangular number, and there is a short cut for it. Write the sum forwards and backwards and add the pairs: 1 + 52, 2 + 51, 3 + 50 and so on. Every pair makes 53, and there are 52 of them, which counts the total twice. So:</p>
+<pre><code>1 + 2 + ... + n = n &times; (n + 1) / 2
+52 &times; 53 / 2 = 1,378
+Total with base b = b &times; 1,378</code></pre>
+<p>The same formula tells you where you are part-way through. After week <code>k</code> of the classic challenge you have saved <code>b &times; k &times; (k + 1) / 2</code>. At the halfway point, week 26, that is only 351 with a base of 1: about a quarter of the total, because the big deposits are all still ahead.</p>
+
+<h2>Variations</h2>
+<h3>Reverse challenge</h3>
+<p>Start with the biggest deposit and work down: week 1 saves <code>52 &times; b</code>, week 2 saves <code>51 &times; b</code>, and week 52 saves just <code>b</code>. The formula for week n is <code>(53 - n) &times; b</code>. The total is the same 1,378 per unit of base, but the money arrives much sooner: by week 13 you have saved 598 instead of 91, and by week 26 you have 1,027 instead of 351. The smallest deposits then land in December.</p>
+<h3>Fixed weekly amount</h3>
+<p>The plainest version saves the same amount every week: <code>total = 52 &times; amount</code>. Saving 26.50 a week reaches the same 1,378 as the classic challenge, with no big weeks at the end. It is the easiest to automate.</p>
+<h3>Custom target</h3>
+<p>If you have a goal, say 3,000 for a holiday, you can keep the rising pattern and scale it to fit. Each week saves <code>n &times; target / 1,378</code>, rounded to the cent, and the last week takes whatever is left so the total lands exactly on the goal:</p>
+<pre><code>Weeks 1 to 51: deposit = ROUND(n &times; 3,000 / 1,378, 2)
+Week 52:       deposit = 3,000 - (sum of weeks 1 to 51)</code></pre>
+<table>
+<thead><tr><th>Week</th><th>1</th><th>2</th><th>10</th><th>26</th><th>51</th><th>52</th></tr></thead>
+<tbody><tr><td>Deposit</td><td>2.18</td><td>4.35</td><td>21.77</td><td>56.60</td><td>111.03</td><td>113.21</td></tr></tbody></table>
+<p>Weeks 1 to 51 add up to 2,886.79, so week 52 is 113.21 and the total is exactly 3,000.00. If odd cents annoy you, round each week to a whole number instead: the weekly amounts become 2, 4, 7 and so on, weeks 1 to 51 total 2,886, and week 52 becomes 114. The target is still hit exactly, because the last week always absorbs the rounding.</p>
+<h3>Rounding up</h3>
+<p>For the other versions, rounding every deposit up to a round number makes cash or transfers easier. Use <code>CEILING(deposit, 5)</code> to round up to the next 5. With a base of 2.50, the classic challenge would total 3,445; rounded up to the next 5 each week it becomes 3,510, because odd weeks such as 2.50 and 7.50 are pushed up to 5 and 10.</p>
+
+<h2>Setting it up in Excel</h2>
+<p>Put your settings at the side: base amount in <code>$G$1</code>, start date in <code>$G$2</code> and target in <code>$G$3</code> (custom version only). Then build the table with headers in row 1 and weeks in rows 2 to 53:</p>
+<pre><code>Week (A2):           1, and =A2+1 filled down to A53
+Date (B2):           =$G$2+7*(A2-1)
+Classic (C2):        =A2*$G$1
+Reverse (C2):        =(53-A2)*$G$1
+Fixed (C2):          =$G$1
+Custom (C2:C52):     =ROUND(A2*$G$3/1378,2)
+Custom week 52 (C53): =$G$3-SUM(C2:C52)
+Running total (D2):  =SUM($C$2:C2)
+Saved so far:        =SUMIFS(C2:C53,E2:E53,"x")</code></pre>
+<p>Use only one of the deposit formulas in column C. Format column B as a date. Column E is your checklist: type an x when you make the deposit, and the <code>SUMIFS</code> cell shows what you have actually saved, as opposed to what the plan says. Add a progress figure with <code>=saved/SUM(C2:C53)</code> formatted as a percentage.</p>
+<p>To round up, wrap the deposit: <code>=CEILING(A2*$G$1,5)</code>. <code>CEILING</code> works in every version since Excel 2010; Excel 2013 and later also have <code>CEILING.MATH</code>.</p>
+
+<p><strong>Tip:</strong> with the classic version, check the last month before you start. The final four weeks alone need 49 + 50 + 51 + 52 = 202 per unit of base. If you miss a week, add it to the next deposit rather than quitting; the total only depends on the sum.</p>
+<p>This guide is general information, not financial advice.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How much do I save with the 52-week challenge starting at 1?</h3>
+<p>1,378 after 52 weeks. The deposits are 1 to 52, and 52 &times; 53 / 2 = 1,378. Starting at 2 doubles it to 2,756; starting at 5 gives 6,890 and at 10 gives 13,780.</p>
+<h3>Is the reverse challenge easier?</h3>
+<p>For many people, yes. The total is the same, but the large deposits fall in January and February, and you have 1,027 (per unit of base) saved by week 26 instead of 351.</p>
+<h3>Can I do the challenge every two weeks instead?</h3>
+<p>Yes. A 26-payday version saves n &times; base on payday n, which totals 26 &times; 27 / 2 = 351 per unit of base, so use a base about four times bigger to reach the same total: a base of 4 gives 1,404.</p>
+<h3>How do I hit an exact savings goal?</h3>
+<p>Use the custom target version: weeks 1 to 51 save n &times; target / 1,378, rounded, and week 52 is the target minus everything before it. The deposits then add up to the target to the cent.</p>
+
+<h2>Build your own chart</h2>
+<p>The free <a href="../tools/52-week-savings-challenge-calculator.html">52-Week Savings Challenge Calculator</a> does all of the above in one place and prints a checklist. If you would rather start from a finished workbook where you tick off each week and watch a progress bar and streak fill up, the <a href="https://jhlabs.gumroad.com/" data-product="challenge">52-Week Savings Challenge 2027 Tracker</a> (an Excel template, US$5) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="../tools/savings-goal-calculator.html">savings goal calculator</a>, <a href="../tools/sinking-fund-calculator.html">sinking fund calculator</a>, <a href="how-to-calculate-net-worth.html">how to calculate net worth</a>, <a href="compound-interest-formula-monthly-contributions.html">compound interest with monthly contributions</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
