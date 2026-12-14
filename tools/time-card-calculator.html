@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Card Calculator with Breaks, Overnight Shifts and Overtime</title>
+<meta name="description" content="Free weekly time card calculator: start and end times, unpaid breaks and overnight shifts, hours in decimal and h:mm, weekly total, pay and overtime.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/time-card-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Time Card Calculator with Breaks, Overnight Shifts and Overtime (Free) | JH Labs">
+<meta property="og:description" content="Free weekly time card calculator: start and end times, unpaid breaks and overnight shifts, hours in decimal and h:mm, weekly total, pay and overtime.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/time-card-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Time Card Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/time-card-calculator.html",
+ "description": "Free weekly time card calculator: start and end times, unpaid breaks and overnight shifts, hours in decimal and h:mm, weekly total, pay and overtime.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate hours worked for a shift that goes past midnight?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If the end time is earlier than the start time, add 24 hours to the end before subtracting. 22:00 to 06:00 is (6 + 24) - 22 = 8 hours; with a 30-minute unpaid break that is 7.5 hours. In Excel, =MOD(end-start,1)*24 does the same thing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I convert hours and minutes to decimal hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the minutes by 60 and add them to the hours. 8 hours 15 minutes is 8 + 15/60 = 8.25 hours, and 7 hours 45 minutes is 7.75 hours. Multiply decimal hours by the hourly rate to get pay."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is weekly overtime worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hours above the weekly threshold are overtime and paid at the overtime multiple. 47.75 hours with overtime after 40 at 1.5 times a 20 hourly rate is 40 x 20 = 800 plus 7.75 x 30 = 232.50, so 1,032.50 in total. Overtime rules differ by country, state and contract."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are breaks included in hours worked?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enter only unpaid breaks in the break column; they are subtracted from the time between start and end. Paid rest breaks stay in the total, so leave them out of the break column."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Time Card Calculator</h1>
+<p>Enter a start time, end time and unpaid break for each day of the week. The calculator handles shifts that run past midnight, shows each day in decimal hours and hours:minutes, adds up the week and, if you enter an hourly rate, works out pay with optional weekly overtime.</p>
+<section class="tool" aria-label="Time card calculator">
+<div class="rows"><table id="days"><caption>Week (leave a day blank if you did not work)</caption><thead><tr><th scope="col">Day</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Unpaid break (min)</th><th scope="col">Hours</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear all days</button>
+<div class="grid2">
+<div><label for="rate">Hourly rate (optional)</label><input id="rate" type="number" min="0" step="any" value="20"></div>
+<div><label for="otAfter">Overtime after this many hours a week (optional)</label><input id="otAfter" type="number" min="0" step="any" value="40"></div>
+<div><label for="otMult">Overtime rate multiple</label><input id="otMult" type="number" min="1" step="any" value="1.5"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="o1">-</b><span>Total hours (decimal)</span></div>
+<div><b id="o2">-</b><span>Total hours (h:mm)</span></div>
+<div><b id="o3">-</b><span>Regular hours</span></div>
+<div><b id="o4">-</b><span>Overtime hours</span></div>
+<div><b id="o5">-</b><span>Total pay</span></div>
+<div><b id="o6">-</b><span>Days worked</span></div>
+</div>
+<h3>Formula used</h3>
+<p id="formula"><code>-</code></p>
+</section>
+<h2>How it's calculated</h2>
+<p>For each day the calculator takes the time between start and end, then subtracts the unpaid break:</p>
+<p><code>hours = (end - start, adding 24 hours if end is earlier than start) - break minutes / 60</code></p>
+<ul>
+<li><strong>Overnight shifts:</strong> 22:00 to 06:00 is read as running past midnight, so it is 8 hours, not minus 16. This is the same as <code>=MOD(end-start,1)*24</code> in Excel.</li>
+<li><strong>Decimal and h:mm:</strong> 8 hours 15 minutes is shown as 8.25 and 8:15. Pay is always calculated from decimal hours.</li>
+<li><strong>Overtime:</strong> hours above the weekly threshold are paid at the multiple: <code>pay = rate &times; regular hours + rate &times; multiple &times; overtime hours</code>. Leave the threshold blank for no overtime.</li>
+<li>A start time equal to the end time counts as 0 hours. A shift of 24 hours or more cannot be entered as one row; split it across two days.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Monday to Thursday 09:00 to 17:30 with a 30-minute break is 8 hours a day, 32 in total. Friday 09:00 to 17:45 less 30 minutes is 8.25 hours. Saturday night 22:00 to 06:00 less 30 minutes is 7.5 hours. The week is 47.75 hours (47:45). At 20 an hour with overtime after 40 hours at 1.5 times: 40 &times; 20 = 800 plus 7.75 &times; 30 = 232.50, so total pay is 1,032.50.</p>
+<p class="meta">General information only, not payroll, tax or legal advice. Overtime rules (daily or weekly thresholds, double time, rest-break rules) differ by country, state, award and contract, and pay before tax is not take-home pay. Your times stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method step by step? Read <a href="../posts/how-to-calculate-hours-worked-time-card.html">how to calculate hours worked on a time card</a>, including the Excel formulas. To turn an hourly rate into a yearly figure, use the <a href="hourly-to-salary-calculator.html">hourly to salary calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate hours worked for a shift that goes past midnight?</h3>
+<p>If the end time is earlier than the start time, add 24 hours to the end before subtracting. 22:00 to 06:00 is (6 + 24) - 22 = 8 hours; with a 30-minute unpaid break that is 7.5 hours. In Excel, =MOD(end-start,1)*24 does the same thing.</p>
+<h3>How do I convert hours and minutes to decimal hours?</h3>
+<p>Divide the minutes by 60 and add them to the hours. 8 hours 15 minutes is 8 + 15/60 = 8.25 hours, and 7 hours 45 minutes is 7.75 hours. Multiply decimal hours by the hourly rate to get pay.</p>
+<h3>How is weekly overtime worked out?</h3>
+<p>Hours above the weekly threshold are overtime and paid at the overtime multiple. 47.75 hours with overtime after 40 at 1.5 times a 20 hourly rate is 40 x 20 = 800 plus 7.75 x 30 = 232.50, so 1,032.50 in total. Overtime rules differ by country, state and contract.</p>
+<h3>Are breaks included in hours worked?</h3>
+<p>Enter only unpaid breaks in the break column; they are subtracted from the time between start and end. Paid rest breaks stay in the total, so leave them out of the break column.</p>
+<p>If you track hours for several people or projects every week, the <a href="https://jhlabs.gumroad.com/" data-product="timesheet">Timesheet &amp; Project Hours Tracker</a> (an Excel template, US$12) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-hours-worked-time-card.html">how to calculate hours worked (with Excel formulas)</a>, <a href="../posts/employee-shift-schedule-excel-overnight-hours-labour-cost.html">shift schedules with overnight hours and labour cost</a>, the <a href="hourly-to-salary-calculator.html">hourly to salary calculator</a>, the <a href="pto-accrual-calculator.html">PTO accrual calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="time-card-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f(n){return isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'-'}
+var DEF=[['09:00','17:30',30],['09:00','17:30',30],['09:00','17:30',30],['09:00','17:30',30],['09:00','17:45',30],['22:00','06:00',30],['','','']];
+var tb=$('days').tBodies[0];
+TimeCardCalc.DAYS.forEach(function(name,d){
+var tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=name;tr.appendChild(th);
+[['s','time','Start time'],['e','time','End time'],['b','number','Unpaid break in minutes']].forEach(function(c,k){
+var td=document.createElement('td'),i=document.createElement('input');i.type=c[1];i.className=c[0];i.id=c[0]+d;i.setAttribute('aria-label',name+' '+c[2].toLowerCase());
+if(c[1]==='number'){i.min='0';i.step='1'}i.value=String(DEF[d][k]);td.appendChild(i);tr.appendChild(td)});
+var h=document.createElement('td');h.className='h';h.id='h'+d;tr.appendChild(h);tb.appendChild(tr)});
+var MSG={time:'enter both a start and an end time (or leave the day blank)',break:'the unpaid break must be zero or more and shorter than the shift'};
+function update(){
+var days=[];for(var d=0;d<7;d++)days.push({start:$('s'+d).value,end:$('e'+d).value,brk:$('b'+d).value});
+var r=TimeCardCalc.calc({days:days,rate:$('rate').value,otAfter:$('otAfter').value,otMult:$('otMult').value}),msgs=[];
+r.rows.forEach(function(x,d){$('h'+d).textContent=x.error?'-':x.blank?'':x.hours.toFixed(2)+' ('+TimeCardCalc.hm(x.minutes)+')'+(x.overnight?' overnight':'');
+if(x.error)msgs.push(x.day+': '+MSG[x.error]+'.')});
+var bad={};r.errors.forEach(function(e){if(e.day===null)bad[e.field]=1});
+if(bad.rate)msgs.push('Enter an hourly rate of zero or more, or leave it blank.');if(bad.otAfter)msgs.push('Enter overtime hours of zero or more, or leave it blank.');if(bad.otMult)msgs.push('Enter an overtime multiple of 1 or more.');
+$('o1').textContent=r.hours.toFixed(2);$('o2').textContent=r.hm;$('o6').textContent=String(r.daysWorked);
+var otOk=!bad.otAfter&&!bad.otMult;
+$('o3').textContent=otOk?r.regularHours.toFixed(2):'-';$('o4').textContent=otOk?r.overtimeHours.toFixed(2):'-';
+var payOk=otOk&&!bad.rate&&r.pay!==null;$('o5').textContent=payOk?f(r.pay):'-';
+$('formula').firstChild.textContent=(payOk?(r.overtimeHours>0?f(r.rate)+' x '+r.regularHours.toFixed(2)+' + '+f(r.rate)+' x '+r.otMult+' x '+r.overtimeHours.toFixed(2)+' = '+f(r.regularPay)+' + '+f(r.overtimePay)+' = '+f(r.pay):f(r.rate)+' x '+r.hours.toFixed(2)+' hours = '+f(r.pay)):'Total '+r.hours.toFixed(2)+' hours ('+r.hm+'); enter an hourly rate to see pay');
+$('msg').textContent=msgs.join(' ')}
+$('clear').addEventListener('click',function(){for(var d=0;d<7;d++){$('s'+d).value='';$('e'+d).value='';$('b'+d).value=''}update()});
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment Tracker in Excel: Days Left, Overdue and Study Hours</title>
+<meta name="description" content="Build a semester assignment tracker in Excel: days-left formula, overdue highlighting, weekly study hours vs a goal and a running weighted grade.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/study-schedule-assignment-tracker-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Study Schedule and Assignment Tracker in Excel: Days Left, Overdue Alerts and Study Hours | JH Labs">
+<meta property="og:description" content="Build a semester assignment tracker in Excel: days-left formula, overdue highlighting, weekly study hours vs a goal and a running weighted grade.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/study-schedule-assignment-tracker-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Study Schedule and Assignment Tracker in Excel: Days Left, Overdue Alerts and Study Hours",
+ "description": "Build a semester assignment tracker in Excel: days-left formula, overdue highlighting, weekly study hours vs a goal and a running weighted grade.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/study-schedule-assignment-tracker-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Study Schedule and Assignment Tracker in Excel: Days Left, Overdue Alerts and Study Hours</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A semester usually goes wrong the same way: three deadlines land in the same week, one of them was forgotten, and the study hours that should have been spread out get crammed into two nights. A single spreadsheet with every assignment, a "days left" column that updates itself, red highlighting for anything overdue, and a small study log fixes most of that. This guide builds one step by step in Excel (the same formulas work in Google Sheets), then adds a running weighted grade. The worked examples use a fixed "today" of Wednesday 10 March 2027 and were checked with a separate Python calculation.</p>
+
+<h2>Step 1: one row per assignment</h2>
+<p>On a sheet called Assignments, add these headings in row 1 and list everything from every course outline at the start of term, including exams and quizzes:</p>
+<ul>
+<li><strong>A Course</strong>, <strong>B Assignment</strong>, <strong>C Due date</strong>, <strong>D Weight</strong> (as a % of the course grade), <strong>E Status</strong> (Not started, In progress, Done), <strong>F Score</strong> (%), <strong>G Days left</strong>.</li>
+</ul>
+<p>Turn the range into a table (Insert &gt; Table) so new rows pick up the formulas and formatting automatically. Use Data Validation &gt; List for the Status column so "Done" is always spelled the same way; the formulas below depend on it.</p>
+
+<h2>Step 2: the days-left formula</h2>
+<p>Excel stores dates as whole numbers, so subtracting today's date from the due date gives the days remaining:</p>
+<pre><code>=IF(E2="Done","",C2-TODAY())</code></pre>
+<p>Format the column as a number, not a date. Finished work shows blank so it drops out of view. With today as 10 March 2027:</p>
+<table>
+<thead><tr><th>Assignment</th><th>Due</th><th>Status</th><th>Days left</th></tr></thead>
+<tbody>
+<tr><td>Reading quiz 4</td><td>5 Mar 2027</td><td>Done</td><td>(blank)</td></tr>
+<tr><td>Essay draft</td><td>8 Mar 2027</td><td>In progress</td><td>-2</td></tr>
+<tr><td>Lab report 3</td><td>12 Mar 2027</td><td>In progress</td><td>2</td></tr>
+<tr><td>Problem set 5</td><td>15 Mar 2027</td><td>Not started</td><td>5</td></tr>
+<tr><td>Midterm exam</td><td>24 Mar 2027</td><td>Not started</td><td>14</td></tr>
+</tbody></table>
+<p>A negative number means overdue: the essay draft was due two days ago. To count only school days instead, use <code>=NETWORKDAYS(TODAY(),C2)-1</code>, which skips weekends and can take a list of holidays as a third argument.</p>
+
+<h2>Step 3: highlight overdue and due-soon work</h2>
+<p>Select the data rows (A2:G100, say), then Home &gt; Conditional Formatting &gt; New Rule &gt; "Use a formula to determine which cells to format". The dollar signs lock the column so the whole row changes colour.</p>
+<pre><code>Overdue (red fill):        =AND($E2&lt;&gt;"Done",$C2&lt;TODAY())
+Due within 7 days (amber): =AND($E2&lt;&gt;"Done",$C2&gt;=TODAY(),$C2-TODAY()&lt;=7)
+Done (grey text):          =$E2="Done"</code></pre>
+<p>Put the overdue rule first in the rule manager. In the example, the essay draft turns red, the lab report and problem set turn amber, and the midterm stays plain until 17 March. Sort the table by due date and the next thing to work on is always near the top.</p>
+<p>Add two summary cells above the table so you see the state of the semester at a glance:</p>
+<pre><code>Overdue:            =COUNTIFS(E2:E100,"&lt;&gt;Done",C2:C100,"&lt;"&amp;TODAY(),B2:B100,"&lt;&gt;")
+Due in next 7 days: =COUNTIFS(E2:E100,"&lt;&gt;Done",C2:C100,"&gt;="&amp;TODAY(),C2:C100,"&lt;="&amp;TODAY()+7)
+Completed:          =COUNTIF(E2:E100,"Done")/COUNTA(B2:B100)</code></pre>
+<p>With the five rows above, that gives 1 overdue, 2 due in the next 7 days and 20% complete.</p>
+
+<h2>Step 4: weekly study hours vs a goal</h2>
+<p>On a second sheet called Study Log, record each session: <strong>A Date</strong>, <strong>B Course</strong>, <strong>C Hours</strong> (in decimal: 45 minutes is 0.75). Then build a small weekly summary with each week's Monday in column E:</p>
+<pre><code>Week starting (Monday): =C2-WEEKDAY(C2,3)          (for any date in C2)
+Hours that week:        =SUMIFS($C:$C,$A:$A,"&gt;="&amp;E2,$A:$A,"&lt;"&amp;E2+7)
+% of goal:              =F2/$H$1                    (weekly goal in H1)</code></pre>
+<p><code>WEEKDAY(date,3)</code> returns 0 for Monday, so subtracting it always lands on the Monday of that week; for 10 March 2027 it gives Monday 8 March. If your goal is 15 hours and you logged 12.5, the week is at 83%. Add a data bar (Conditional Formatting &gt; Data Bars) to the % column for a quick visual. A per-course split is the same SUMIFS with one more condition: <code>$B:$B,"Chemistry"</code>.</p>
+<p>A useful rule of thumb is to plan study hours before the week starts and compare with what you logged at the end. The gap tells you more than either number on its own.</p>
+
+<h2>Step 5: a running weighted grade</h2>
+<p>Because the tracker already holds each assignment's weight and score, it can show your current grade per course. Most courses weight work differently, so a plain average is wrong; you need a weighted average of only the work that has been marked:</p>
+<pre><code>=SUMPRODUCT((A2:A100="Chemistry")*D2:D100*F2:F100)
+ / SUMIFS(D2:D100,A2:A100,"Chemistry",F2:F100,"&lt;&gt;")</code></pre>
+<p>Example for one course: a 10% assignment scored 85, a 25% midterm scored 78, 15% of lab reports scored 92, and the 50% final has no score yet.</p>
+<pre><code>earned so far = 0.10 x 85 + 0.25 x 78 + 0.15 x 92 = 8.5 + 19.5 + 13.8 = 41.8
+weight marked = 10% + 25% + 15% = 50%
+current grade = 41.8 / 50 = 83.6%</code></pre>
+<p>To find what you need on the final for an 80% course grade: <code>(80 - 41.8) / 50% = 76.4%</code>. For 90% overall you would need 96.4%. Our guide to the <a href="weighted-grade-calculator-formula-final-exam.html">weighted grade formula and the score needed on the final</a> explains this in detail, and the free <a href="../tools/weighted-grade-calculator.html">Weighted Grade Calculator</a> does it instantly in your browser.</p>
+<p>Treat this as your own estimate. Your school's official grade may differ because of curves, dropped scores, extra credit or rounding, so always check grades and deadlines in your school's own system.</p>
+
+<h2>Keeping it useful all semester</h2>
+<ul>
+<li><strong>Enter everything in week one.</strong> Copy every due date from every course outline before classes get busy.</li>
+<li><strong>Update status as you go</strong>, not at the end of the week. The overdue count only works if "Done" is current.</li>
+<li><strong>Freeze the header row</strong> (View &gt; Freeze Panes) and keep the summary cells above it.</li>
+<li><strong>Check the week ahead every Sunday</strong>: filter Days left to 0 to 7 and plan study blocks around those items.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate days left until a due date in Excel?</h3>
+<p>Subtract today from the due date: =C2-TODAY(), formatted as a number. Wrap it in IF so finished work shows blank: =IF(E2="Done","",C2-TODAY()). A negative result means the item is overdue.</p>
+<h3>How do I highlight overdue assignments automatically?</h3>
+<p>Use conditional formatting with a formula rule such as =AND($E2&lt;&gt;"Done",$C2&lt;TODAY()) and a red fill. It re-checks every time the file opens, so items turn red on their own once the due date passes.</p>
+<h3>How do I total study hours per week?</h3>
+<p>Log each session with a date and hours, then use SUMIFS between the week's Monday and the following Monday: =SUMIFS(C:C,A:A,"&gt;="&amp;E2,A:A,"&lt;"&amp;E2+7). Divide by your weekly goal for a percentage.</p>
+<h3>How do I work out my current grade when the final is not marked yet?</h3>
+<p>Divide the weighted points earned by the weight marked so far. With 41.8 points from 50% of the course, the current grade is 41.8 / 50 = 83.6%. Blank scores are left out of both totals.</p>
+
+<h2>Start your own tracker</h2>
+<p>Everything above takes about half an hour to build from a blank sheet. If you would rather start from a finished workbook with a dashboard, a weekly planner, a study log with hours against your goal and grades by subject, the <a href="https://jhlabs.gumroad.com/" data-product="study">Student Study Planner &amp; Assignment Tracker 2027</a> (an Excel template, US$9) is available in the JH Labs store. For the grade maths on its own, use the free <a href="../tools/weighted-grade-calculator.html">Weighted Grade Calculator</a>. Everything here works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="weighted-grade-calculator-formula-final-exam.html">the weighted grade formula and what you need on the final</a>, <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks and conditional formatting</a>, <a href="gantt-chart-excel-conditional-formatting.html">a Gantt chart in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

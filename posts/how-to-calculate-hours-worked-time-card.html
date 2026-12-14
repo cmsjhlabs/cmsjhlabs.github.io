@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Hours Worked on a Time Card (Decimal + Excel)</title>
+<meta name="description" content="Calculate hours worked from start and end times: decimal hours, a minutes-to-decimal table, unpaid breaks, overnight shifts, overtime and Excel formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-hours-worked-time-card.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Hours Worked on a Time Card: Decimal Hours, Breaks and Overnight Shifts | JH Labs">
+<meta property="og:description" content="Calculate hours worked from start and end times: decimal hours, a minutes-to-decimal table, unpaid breaks, overnight shifts, overtime and Excel formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-hours-worked-time-card.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Hours Worked on a Time Card: Decimal Hours, Breaks and Overnight Shifts",
+ "description": "Calculate hours worked from start and end times: decimal hours, a minutes-to-decimal table, unpaid breaks, overnight shifts, overtime and Excel formulas.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-hours-worked-time-card.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Hours Worked on a Time Card: Decimal Hours, Breaks and Overnight Shifts</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Working out hours from a time card looks like simple subtraction until a shift ends at 17:20, someone takes a 45-minute lunch, or a night shift finishes at 06:00 the next morning. Then the usual mistakes creep in: 7 hours 50 minutes gets typed as 7.50, overnight shifts come out negative, and overtime is paid on the wrong number. This guide walks through the method by hand, gives a minutes-to-decimal table, and shows the Excel formulas that handle every case. All examples were checked with a separate Python calculation and with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the total?</strong> The free <a href="../tools/time-card-calculator.html">Time Card Calculator</a> takes a start time, end time and unpaid break for each day, handles shifts past midnight, and gives the week in decimal hours and h:mm, with pay and overtime if you enter a rate. Its defaults are the weekly example below.</p></aside>
+
+<h2>Step 1: subtract the start time from the end time</h2>
+<p>Convert both times to minutes after midnight, or simply count the hours and minutes between them. A shift from 08:45 to 17:20:</p>
+<pre><code>17:20 - 08:45 = 8 hours 35 minutes</code></pre>
+<p>If the minutes of the end time are smaller than the start's, borrow an hour: 17:20 becomes 16:80, and 16:80 - 08:45 = 8:35.</p>
+
+<h2>Step 2: take off unpaid breaks</h2>
+<p>Subtract only unpaid breaks, usually a meal break. Paid rest breaks stay in the total. With a 45-minute unpaid lunch:</p>
+<pre><code>8:35 - 0:45 = 7 hours 50 minutes</code></pre>
+
+<h2>Step 3: convert to decimal hours</h2>
+<p>Payroll multiplies hours by a rate, and that only works with decimal hours. Divide the minutes by 60 and add them to the whole hours:</p>
+<pre><code>7 hours 50 minutes = 7 + 50 / 60 = 7.8333 hours</code></pre>
+<p>At 22.50 an hour that shift pays <code>7.8333 x 22.50 = 176.25</code>. The classic error is writing 7:50 as 7.50, which would pay only 168.75 and short the worker 7.50.</p>
+<table>
+<thead><tr><th>Minutes</th><th>Decimal</th><th>Minutes</th><th>Decimal</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>0.08</td><td>35</td><td>0.58</td></tr>
+<tr><td>10</td><td>0.17</td><td>40</td><td>0.67</td></tr>
+<tr><td>15</td><td>0.25</td><td>45</td><td>0.75</td></tr>
+<tr><td>20</td><td>0.33</td><td>50</td><td>0.83</td></tr>
+<tr><td>25</td><td>0.42</td><td>55</td><td>0.92</td></tr>
+<tr><td>30</td><td>0.50</td><td>60</td><td>1.00</td></tr>
+</tbody></table>
+<p>Round only at the end. Adding rounded daily figures (0.83 instead of 0.8333) can drift by a few cents over a week.</p>
+
+<h2>Overnight shifts that cross midnight</h2>
+<p>A shift from 22:00 to 06:00 gives <code>6 - 22 = -16</code> if you subtract directly. When the end time is earlier than the start, the shift finished the next day, so add 24 hours to the end:</p>
+<pre><code>(06:00 + 24:00) - 22:00 = 8 hours
+8:00 - 0:30 unpaid break = 7.5 hours</code></pre>
+<p>Another example: 23:30 to 07:15 is (7.25 + 24) - 23.5 = <strong>7.75 hours</strong>. Record the shift on the day it started so each shift appears once.</p>
+
+<h2>A full week, with overtime</h2>
+<p>Here is a week with one late finish and one night shift, an unpaid 30-minute break every day, and a rate of 20 an hour with overtime after 40 hours a week at 1.5 times.</p>
+<table>
+<thead><tr><th>Day</th><th>Start</th><th>End</th><th>Break</th><th>Hours</th></tr></thead>
+<tbody>
+<tr><td>Mon to Thu (each)</td><td>09:00</td><td>17:30</td><td>30 min</td><td>8.00</td></tr>
+<tr><td>Fri</td><td>09:00</td><td>17:45</td><td>30 min</td><td>8.25</td></tr>
+<tr><td>Sat (overnight)</td><td>22:00</td><td>06:00</td><td>30 min</td><td>7.50</td></tr>
+<tr><td>Sun</td><td>-</td><td>-</td><td>-</td><td>0</td></tr>
+</tbody></table>
+<p>The week totals 4 x 8 + 8.25 + 7.5 = <strong>47.75 hours</strong>, or 47:45 in hours and minutes. Regular hours are 40 and overtime is 7.75:</p>
+<pre><code>regular:  40.00 x 20.00 =   800.00
+overtime:  7.75 x 30.00 =   232.50
+total pay               = 1,032.50</code></pre>
+<p>Weekly overtime is only one rule. Some places use daily thresholds, double time after a set number of hours, or penalty rates for nights and weekends, so check the rules that apply to you.</p>
+
+<h2>The Excel formulas</h2>
+<p>Put the start time in B2, the end time in C2 (both entered as times, such as 9:00 or 17:30) and the unpaid break in minutes in D2. Excel stores times as fractions of a day, so one hour is 1/24.</p>
+<pre><code>Hours (decimal):   =MOD(C2-B2,1)*24-D2/60
+Hours (h:mm):      =MOD(C2-B2,1)-D2/1440     format as [h]:mm
+Week total:        =SUM(E2:E8)
+Regular hours:     =MIN(E9,40)
+Overtime hours:    =MAX(0,E9-40)
+Pay:               =F9*Rate+G9*Rate*1.5</code></pre>
+<ul>
+<li><strong>Why MOD?</strong> <code>MOD(C2-B2,1)</code> wraps a negative difference into the next day, so 22:00 to 06:00 returns 8 hours instead of an error or a negative number.</li>
+<li><strong>Why [h]:mm?</strong> The plain h:mm format resets after 24 hours, so a week of 47:45 would show as 23:45. Square brackets keep counting.</li>
+<li><strong>Blank days:</strong> <code>=IF(COUNT(B2:C2)&lt;2,"",MOD(C2-B2,1)*24-D2/60)</code> leaves a row empty until both times are entered. SUM ignores the empty text.</li>
+<li><strong>Rounding to the quarter hour:</strong> if your policy rounds, use <code>=MROUND(E2,0.25)</code>. The 7.8333-hour shift becomes 7.75.</li>
+</ul>
+<p>Avoid typing times as text such as "9.00" or "9am" without a space; Excel will not treat them as times and the subtraction fails. If your timesheet was exported from another system, check one cell first with <code>=ISNUMBER(B2)</code>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Reading h:mm as decimal.</strong> 7:30 is 7.5 hours, but 7:50 is 7.83, not 7.5.</li>
+<li><strong>Negative night shifts.</strong> Use MOD or add 24 hours when the end is earlier than the start.</li>
+<li><strong>Subtracting paid breaks.</strong> Only unpaid time comes off.</li>
+<li><strong>Overtime on the wrong total.</strong> Apply the weekly threshold to the week's total, not to each day, unless your rule is a daily one.</li>
+</ul>
+<p>This guide is general information only, not payroll or legal advice.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I convert 7 hours 45 minutes to decimal?</h3>
+<p>Divide the minutes by 60: 45 / 60 = 0.75, so 7 hours 45 minutes is 7.75 hours. At 20 an hour that is 155.00.</p>
+<h3>How do I calculate hours for a shift that ends after midnight?</h3>
+<p>Add 24 hours to the end time before subtracting. 22:00 to 06:00 is 30 - 22 = 8 hours. In Excel, =MOD(end-start,1)*24 does this automatically.</p>
+<h3>Should breaks be subtracted from hours worked?</h3>
+<p>Subtract unpaid breaks only. A 30-minute unpaid meal break turns an 8.5-hour span into 8 paid hours. Paid rest breaks stay in the total.</p>
+<h3>Why does my Excel total show 23:45 instead of 47:45?</h3>
+<p>The cell uses the h:mm format, which wraps every 24 hours. Change the number format to [h]:mm to show total hours, or multiply by 24 for decimal hours.</p>
+
+<h2>Total your own week</h2>
+<p>To add up a week in seconds, with overnight shifts and overtime handled for you, use the free <a href="../tools/time-card-calculator.html">Time Card Calculator</a>. For rosters and labour cost across a team, see our guide to <a href="employee-shift-schedule-excel-overnight-hours-labour-cost.html">shift schedules in Excel with overnight hours</a>. If you track hours for several people or projects each week, the <a href="https://jhlabs.gumroad.com/" data-product="timesheet">Timesheet &amp; Project Hours Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="track-freelance-hours-invoice-excel.html">tracking freelance hours and invoices in Excel</a>, <a href="hourly-to-salary-conversion-formula.html">converting hourly pay to salary</a>, <a href="employee-leave-tracker-excel-working-days-balances.html">an employee leave tracker</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
