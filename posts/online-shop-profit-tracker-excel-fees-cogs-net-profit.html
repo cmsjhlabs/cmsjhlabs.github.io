@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Online Shop Profit in Excel (Fees, COGS, Shipping and Net Profit per Order) | JH Labs</title>
+<meta name="description" content="Track real profit for a small online shop in Excel: per-order platform and payment fees, shipping labels, COGS, net margin, a monthly P&amp;L and low-stock flags.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/online-shop-profit-tracker-excel-fees-cogs-net-profit.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Online Shop Profit in Excel (Fees, COGS, Shipping and Net Profit per Order) | JH Labs">
+<meta property="og:description" content="Track real profit for a small online shop in Excel: per-order platform and payment fees, shipping labels, COGS, net margin, a monthly P&amp;L and low-stock flags.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/online-shop-profit-tracker-excel-fees-cogs-net-profit.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Online Shop Profit in Excel (Fees, COGS, Shipping and Net Profit per Order)",
+ "description": "Track real profit for a small online shop in Excel: per-order platform and payment fees, shipping labels, COGS, net margin, a monthly P&L and low-stock flags.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/online-shop-profit-tracker-excel-fees-cogs-net-profit.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Online Shop Profit in Excel (Fees, COGS, Shipping and Net Profit per Order)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>A sales report tells you what customers paid. It does not tell you what you kept. For a small online shop the gap is made of many small costs: the marketplace's commission, the payment processor's cut, the shipping label, the materials and packaging in each item, and the ads and subscriptions that keep the shop running. This tutorial builds a spreadsheet that subtracts all of them, order by order, and rolls the result up into a monthly profit and loss. I tested every formula below in LibreOffice on a few sample orders and checked the results by hand. The functions (<code>INDEX</code>, <code>MATCH</code>, <code>COUNTIF</code>, <code>SUMIFS</code>, <code>EDATE</code>) work in Excel 2010 and later.</p>
+
+<h2>Step 1: a fee table per sales channel</h2>
+<p>Most shops sell in more than one place, and each place charges differently. Create a sheet named <code>Channels</code> with headers in row 1 and one channel per row from row 2:</p>
+<table>
+<thead><tr><th>A: Channel</th><th>B: Fee %</th><th>C: Fixed fee</th><th>D: Processing %</th><th>E: Processing fixed</th></tr></thead>
+<tbody>
+<tr><td>Marketplace</td><td>6.5%</td><td>0.20</td><td>3.0%</td><td>0.25</td></tr>
+<tr><td>Website</td><td>0%</td><td>0.00</td><td>2.9%</td><td>0.30</td></tr>
+</tbody></table>
+<p>These rates are examples, not any real platform's prices. Copy your own from your platform's fee page and your payment provider's statement. Keeping them in one table means that when a platform changes its fees you edit one cell, not every order.</p>
+
+<h2>Step 2: a products table with unit cost</h2>
+<p>Create a sheet named <code>Products</code>. Column A holds the SKU (a short unique code such as <code>CND-LAV-8</code>) and column B the unit cost: materials plus packaging for one item. For a candle that might be wax, wick, fragrance and jar (4.10) plus box and label (0.85), so 4.95. This is your cost of goods sold (COGS) per unit. Spend ten minutes getting it right; it is usually the biggest cost after the item itself.</p>
+
+<h2>Step 3: the orders table</h2>
+<p>Create a sheet named <code>Orders</code> with these headers in row 1. Columns A to I are typed; J to P are formulas.</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr></thead>
+<tbody>
+<tr><td>Date</td><td>Order no.</td><td>Channel</td><td>SKU</td><td>Qty</td><td>Item price</td><td>Shipping charged</td><td>Discount</td><td>Label cost</td></tr>
+</tbody></table>
+<p>Use one row per product. An order with two different products gets two rows with the same order number; type shipping charged, discount and label cost on the first row only. Add drop-downs to C and D with Data, Data Validation, List, pointing at the channel and SKU columns, so a typo cannot drop a sale out of your totals.</p>
+<p>Revenue in <code>J2</code> is what the buyer paid for that row:</p>
+<pre><code>=E2*F2+G2-H2</code></pre>
+
+<h2>Step 4: charge fixed fees once per order</h2>
+<p>Percentage fees apply to every row, but a fixed fee such as 0.20 per order should be charged once, not once per product. A helper column finds the first row of each order. In <code>P2</code>:</p>
+<pre><code>=IF(COUNTIF($B$2:B2,B2)=1,1,0)</code></pre>
+<p>The range grows as you fill down, so the formula counts how many times this order number has appeared so far. The first row returns 1, later rows of the same order return 0.</p>
+
+<h2>Step 5: platform fee, processing fee and COGS</h2>
+<p>In <code>K2</code> (platform fee), look up the channel's percentage and fixed fee:</p>
+<pre><code>=J2*INDEX(Channels!$B$2:$B$10,MATCH(C2,Channels!$A$2:$A$10,0))
+ +P2*INDEX(Channels!$C$2:$C$10,MATCH(C2,Channels!$A$2:$A$10,0))</code></pre>
+<p>In <code>L2</code> (processing fee), the same pattern with columns D and E:</p>
+<pre><code>=J2*INDEX(Channels!$D$2:$D$10,MATCH(C2,Channels!$A$2:$A$10,0))
+ +P2*INDEX(Channels!$E$2:$E$10,MATCH(C2,Channels!$A$2:$A$10,0))</code></pre>
+<p>Type each formula on one line in Excel; it is split here only to fit the page. In <code>M2</code> (COGS):</p>
+<pre><code>=E2*INDEX(Products!$B$2:$B$200,MATCH(D2,Products!$A$2:$A$200,0))</code></pre>
+<p>This example applies the fee percentages to the whole revenue, including shipping. Many platforms work that way, but check yours: if a fee only applies to the item price, use <code>E2*F2</code> instead of <code>J2</code> in that formula.</p>
+
+<h2>Step 6: net profit and margin per order</h2>
+<pre><code>N2 (net profit): =J2-K2-L2-I2-M2
+O2 (margin):     =IF(J2=0,"",N2/J2)</code></pre>
+<p>Here is one tested order: two candles at 24.00 on the marketplace, 4.95 shipping charged, a 4.85 label. Revenue was 2 &times; 24.00 + 4.95 = 52.95. The platform fee was 52.95 &times; 6.5% + 0.20 = 3.64, processing was 52.95 &times; 3% + 0.25 = 1.84, and COGS was 2 &times; 4.95 = 9.90. Net profit came to 52.95 &minus; 3.64 &minus; 1.84 &minus; 4.85 &minus; 9.90 = 32.72, a 62% margin.</p>
+<p>A second order had two rows: one candle at 24.00 with 4.95 shipping and a 4.20 label, and one 22.00 candle with a unit cost of 4.75. The first row carried both fixed fees (platform 2.08, processing 1.12). The second row was charged only percentages: 22.00 &times; 6.5% = 1.43 and 22.00 &times; 3% = 0.66, for a net profit of 15.16. Without the helper column, that order would have paid the 0.45 of fixed fees twice.</p>
+
+<h2>Step 7: a monthly profit and loss</h2>
+<p>Create a sheet named <code>Summary</code>. Put the first day of a month in <code>A2</code> and <code>=EDATE(A2,1)</code> in <code>A3</code>, then fill down for 12 months. Gross profit for the month (all order profit, before other costs) is:</p>
+<pre><code>=SUMIFS(Orders!$N$2:$N$2000,Orders!$A$2:$A$2000,"&gt;="&amp;A2,Orders!$A$2:$A$2000,"&lt;"&amp;EDATE(A2,1))</code></pre>
+<p>Swap column N for J to get revenue, K for platform fees, and so on. With the three test rows above, the month returned revenue of 103.90 and gross profit of 64.48, matching the row totals.</p>
+<p>Costs that are not tied to one order, such as ads, website plans, market stall fees and equipment, go on a separate <code>Expenses</code> sheet (date in A, category in B, amount in C) and are summed with the same date pattern. Net profit is gross profit minus those expenses. For example, a month with revenue of 4,000, gross profit of 2,400 and expenses of 610 (ads 220, subscriptions 44, supplies 96, stall fees 250) has a net profit of 1,790, a 44.75% net margin. Keep materials and packaging off the Expenses sheet: they are already in COGS, and counting them twice understates profit.</p>
+
+<h2>Step 8: stock left and best sellers</h2>
+<p>Add Opening stock (C), Stock added (D) and Reorder point (G) to <code>Products</code>. Units sold in <code>E2</code> come straight from the orders:</p>
+<pre><code>E2 (sold):       =SUMIFS(Orders!$E$2:$E$2000,Orders!$D$2:$D$2000,A2)
+F2 (stock left): =C2+D2-E2
+H2 (status):     =IF(F2&lt;=G2,"Reorder","OK")</code></pre>
+<p>A product that started with 24, had 60 made, and sold 72 has 12 left; with a reorder point of 15 it shows "Reorder". For best sellers, total net profit per SKU with <code>=SUMIFS(Orders!$N$2:$N$2000,Orders!$D$2:$D$2000,A2)</code>, then sort that column, or use <code>LARGE</code> with <code>INDEX</code>/<code>MATCH</code> to list the top few. Ranking by profit rather than revenue often reorders the list: a cheap item with low material costs can beat an expensive one that eats packaging and postage.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving sales tax in the price.</strong> If you collect sales tax, VAT or GST, or a marketplace collects it for you, keep it out of item price and shipping so revenue is not overstated. This is a profit tracker, not tax or accounting advice; ask an accountant how to report your sales.</li>
+<li><strong>Forgetting the label.</strong> Shipping charged is revenue; the label you buy is a cost. Track both, or free-shipping orders will look more profitable than they are.</li>
+<li><strong>Stale unit costs.</strong> When material prices rise, update the Products table. Note that past orders recalculate with the new cost, so for a large change consider a new SKU.</li>
+<li><strong>Refunds.</strong> Record the refunded amount as a discount on that order so revenue and profit drop.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with a dashboard, a 12-month P&amp;L and low-stock alerts, the <a href="https://jhlabs.gumroad.com/" data-product="shop">Online Shop Profit &amp; Sales Tracker</a> (an Excel template, US$15) is available in the JH Labs store. The method above works with no purchase. For related trackers, see our <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking tutorial</a> and the <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing guide</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
