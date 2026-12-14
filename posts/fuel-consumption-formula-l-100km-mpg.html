@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel Consumption Formula: L/100km, MPG and Trip Cost</title>
+<meta name="description" content="Work out fuel consumption with the full-tank method, convert L/100km to mpg (US and UK) with 235.21 and 282.48, cost a trip and log it in Excel.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/fuel-consumption-formula-l-100km-mpg.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Fuel Consumption Formula: L/100km, MPG Conversion and Trip Cost (with Excel) | JH Labs">
+<meta property="og:description" content="Work out fuel consumption with the full-tank method, convert L/100km to mpg (US and UK) with 235.21 and 282.48, cost a trip and log it in Excel.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/fuel-consumption-formula-l-100km-mpg.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Fuel Consumption Formula: L/100km, MPG Conversion and Trip Cost (with Excel)",
+ "description": "Work out fuel consumption with the full-tank method, convert L/100km to mpg (US and UK) with 235.21 and 282.48, cost a trip and log it in Excel.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/fuel-consumption-formula-l-100km-mpg.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Fuel Consumption Formula: L/100km, MPG Conversion and Trip Cost (with Excel)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>The number on a car's dashboard or in its brochure is rarely the number you actually get. The only reliable way to know your real fuel consumption is to measure it from what goes into the tank, and once you have that figure, trip costs and cost per kilometre are simple multiplication. This guide covers the full-tank method, how to convert between L/100km and mpg (and where the conversion constants come from), how to cost a trip, and the Excel formulas to keep a running log. Every example was checked with a separate Python calculation.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> works out trip cost, consumption from a fill-up in L/100km and mpg (US and UK), and cost per km or mile with running costs. Its defaults are the examples below.</p></aside>
+
+<h2>The full-tank method</h2>
+<p>Fuel consumption is fuel used divided by distance. The trick is measuring the fuel used accurately, and a full tank does that for you:</p>
+<ol>
+<li>Fill the tank until the pump clicks off. Reset the trip meter (or note the odometer).</li>
+<li>Drive normally until you need fuel again.</li>
+<li>Fill to the first click again. The amount it takes is exactly what you used since the last fill.</li>
+</ol>
+<pre><code>L/100km = litres added / km since last full tank x 100
+41.6 L / 520 km x 100 = 8.0 L/100km</code></pre>
+<p>In miles and gallons the formula flips, because mpg is distance per fuel rather than fuel per distance:</p>
+<pre><code>mpg = miles since last full tank / gallons added
+280 miles / 9.5 US gallons = 29.47 mpg (US)</code></pre>
+<p>A single tank can be off by a litre or two, because pumps click off at slightly different levels. Track three or more tanks and combine them by adding up the totals, not by averaging the per-tank figures:</p>
+<table>
+<thead><tr><th>Tank</th><th>km</th><th>Litres</th><th>L/100km</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>520</td><td>41.6</td><td>8.00</td></tr>
+<tr><td>2</td><td>610</td><td>46.4</td><td>7.61</td></tr>
+<tr><td>3</td><td>480</td><td>39.2</td><td>8.17</td></tr>
+<tr><td><strong>Total</strong></td><td>1,610</td><td>127.2</td><td><strong>7.90</strong></td></tr>
+</tbody></table>
+<p>127.2 / 1,610 x 100 = 7.90 L/100km. The simple average of the three rows is 7.92, slightly wrong because it gives a short tank the same weight as a long one.</p>
+
+<h2>Converting L/100km and mpg</h2>
+<p>Three exact definitions are all you need: 1 mile = 1.609344 km, 1 US gallon = 3.785411784 litres and 1 UK (imperial) gallon = 4.54609 litres.</p>
+<p><strong>Where 235.21 comes from.</strong> At 1 mpg (US) a car goes 1.609344 km on 3.785411784 litres. Scale that to 100 km:</p>
+<pre><code>L/100km at 1 mpg US = 100 x 3.785411784 / 1.609344 = 235.2146
+L/100km at 1 mpg UK = 100 x 4.54609 / 1.609344     = 282.4809</code></pre>
+<p>Because L/100km and mpg are inverses, you divide the constant by either figure to get the other:</p>
+<pre><code>L/100km = 235.21 / mpg (US)      mpg (US) = 235.21 / L/100km
+L/100km = 282.48 / mpg (UK)      mpg (UK) = 282.48 / L/100km</code></pre>
+<p>So 8 L/100km is 235.21 / 8 = 29.4 mpg US, or 282.48 / 8 = 35.3 mpg UK. The 29.47 mpg US car above is 235.21 / 29.47 = 7.98 L/100km. A quick reference:</p>
+<table>
+<thead><tr><th>L/100km</th><th>mpg (US)</th><th>mpg (UK)</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>47.0</td><td>56.5</td></tr>
+<tr><td>6</td><td>39.2</td><td>47.1</td></tr>
+<tr><td>7</td><td>33.6</td><td>40.4</td></tr>
+<tr><td>8</td><td>29.4</td><td>35.3</td></tr>
+<tr><td>10</td><td>23.5</td><td>28.2</td></tr>
+<tr><td>12</td><td>19.6</td><td>23.5</td></tr>
+</tbody></table>
+<p>Between the two mpg systems, multiply US mpg by 4.54609 / 3.785411784 = 1.201 to get UK mpg: 30 mpg US is 36.0 mpg UK. Always check which gallon a figure uses before comparing cars.</p>
+
+<h2>Costing a trip</h2>
+<p>Fuel used is distance times consumption; cost is fuel used times price:</p>
+<pre><code>fuel used = 450 km x 7.5 / 100 = 33.75 L
+cost      = 33.75 L x 1.80     = 60.75   (0.135 per km)</code></pre>
+<p>With miles and mpg, divide instead of multiply: a 300-mile drive at 28 mpg (US) uses 300 / 28 = 10.71 gallons, which at 3.40 a gallon is <strong>36.43</strong>, or 72.86 for the return trip. Make sure the price and the gallon match: a price per litre must be multiplied by 3.785411784 to get a price per US gallon.</p>
+<p>For the full cost of driving, add the yearly running costs (servicing, tyres, insurance, registration) to the fuel bill and divide by the distance. At 15,000 km a year, 7.5 L/100km and 1.80 a litre, fuel is 2,025.00; add 2,000.00 of running costs and the total of 4,025.00 works out at about 0.268 per km.</p>
+
+<h2>The Excel formulas</h2>
+<p>Log every fill-up on one row: date in A, odometer reading in B, litres added in C and total paid in D. Row 2 is the first full tank, which only sets the starting odometer.</p>
+<pre><code>Distance (E3):        =B3-B2
+L/100km (F3):         =C3/E3*100
+mpg US (G3):          =235.2146/F3
+mpg UK (H3):          =282.4809/F3
+Fuel cost per km (I3): =D3/E3
+Overall L/100km:      =SUM(C3:C20)/(MAX(B2:B20)-B2)*100</code></pre>
+<ul>
+<li><strong>Exact constants:</strong> <code>=100*CONVERT(1,"gal","l")/CONVERT(1,"mi","km")</code> returns 235.2146, and using <code>"uk_gal"</code> returns 282.4809, so you can build the constant instead of typing it.</li>
+<li><strong>Partial fills:</strong> if you did not fill to the top, leave F blank for that row with <code>=IF(J3="Partial","",C3/E3*100)</code> and let the next full tank cover both, using the overall formula.</li>
+<li><strong>Trip cost:</strong> with distance in B12, consumption in B13 and price in B14, <code>=B12*B13/100*B14</code>.</li>
+</ul>
+<p>The overall figure ignores the litres in row 2 on purpose: that fill-up happened before the distance you are measuring started.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Averaging the per-tank figures.</strong> Divide total litres by total distance instead.</li>
+<li><strong>Mixing gallons.</strong> A UK mpg figure is about 20% higher than a US one for the same car.</li>
+<li><strong>Converting mpg by multiplying.</strong> L/100km and mpg are inverses, so the conversion is always a division.</li>
+</ul>
+<p>This guide is general information only. Real consumption varies with traffic, load, weather and driving style, and mileage reimbursement rates are set by tax offices and employers, not by fuel figures.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for L/100km?</h3>
+<p>Litres used divided by kilometres driven, times 100. 41.6 litres over 520 km is 41.6 / 520 x 100 = 8.0 L/100km. Lower is better.</p>
+<h3>How do I convert mpg to L/100km?</h3>
+<p>Divide 235.21 by US mpg, or 282.48 by UK mpg. 30 mpg US is 235.21 / 30 = 7.84 L/100km. The same division works in reverse.</p>
+<h3>Why is my calculated consumption different from the dashboard?</h3>
+<p>Trip computers estimate from injector data and are often a few percent optimistic. The full-tank method measures what actually went in, so it is the better figure for budgets.</p>
+<h3>How do I work out the fuel cost per km?</h3>
+<p>Multiply L/100km by the price per litre and divide by 100. At 7.5 L/100km and 1.80 a litre, fuel costs 7.5 x 1.80 / 100 = 0.135 per km.</p>
+
+<h2>Work out your own figures</h2>
+<p>Use the free <a href="../tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> for a trip, a fill-up or your yearly cost per km in seconds. If you claim business trips, see our guide to <a href="business-expense-mileage-tracker-excel-tax-time.html">a business expense and mileage tracker in Excel</a>. To log every fill-up, service and running cost over the year, the <a href="https://jhlabs.gumroad.com/" data-product="vehicle">Vehicle Fuel, Maintenance &amp; Running Costs Log</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="home-maintenance-schedule-checklist-excel.html">a home maintenance schedule in Excel</a>, <a href="track-subscriptions-excel-next-due-date-edate.html">tracking bills with next-due dates</a>, <a href="monthly-budget-excel-track-spending.html">a monthly budget in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Order Tracker in Excel: Deposits and Balances Due</title>
+<meta name="description" content="Track custom orders in Excel: deposits, balance due, days until due, late flags and a weekly production list built with SUMIFS and COUNTIFS.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/customer-order-tracker-excel-deposits-balances.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Customer Order Tracker in Excel: Deposits, Balances Due and a Weekly Production List | JH Labs">
+<meta property="og:description" content="Track custom orders in Excel: deposits, balance due, days until due, late flags and a weekly production list built with SUMIFS and COUNTIFS.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/customer-order-tracker-excel-deposits-balances.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Customer Order Tracker in Excel: Deposits, Balances Due and a Weekly Production List",
+ "description": "Track custom orders in Excel: deposits, balance due, days until due, late flags and a weekly production list built with SUMIFS and COUNTIFS.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/customer-order-tracker-excel-deposits-balances.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Customer Order Tracker in Excel: Deposits, Balances Due and a Weekly Production List</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>If you make things to order, such as furniture, cakes, printed or embroidered goods, or commissioned art, the hard part is rarely the making. It is remembering which customer has paid a deposit, how much is still owed, and what has to be finished this week. A notebook works for five orders and falls apart at twenty. This guide builds a customer order tracker in Excel that calculates deposits and balances due, counts the days until each order is due, flags late work and produces a weekly production list with SUMIFS and COUNTIFS. All figures in the worked example were checked with a separate Python calculation.</p>
+
+<h2>The order sheet</h2>
+<p>Put one order per row and format the range as a table (Insert &gt; Table) so new rows pick up the formulas automatically. These columns cover most custom-order businesses:</p>
+<table>
+<thead><tr><th>Column</th><th>Heading</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Order #</td><td>typed</td></tr>
+<tr><td>B</td><td>Customer</td><td>typed</td></tr>
+<tr><td>C</td><td>Item / description</td><td>typed</td></tr>
+<tr><td>D</td><td>Order date</td><td>date</td></tr>
+<tr><td>E</td><td>Due date</td><td>date</td></tr>
+<tr><td>F</td><td>Order total</td><td>number</td></tr>
+<tr><td>G</td><td>Deposit %</td><td>percent</td></tr>
+<tr><td>H</td><td>Deposit required</td><td>formula</td></tr>
+<tr><td>I</td><td>Paid to date</td><td>number</td></tr>
+<tr><td>J</td><td>Balance due</td><td>formula</td></tr>
+<tr><td>K</td><td>Status</td><td>drop-down</td></tr>
+<tr><td>L</td><td>Days until due</td><td>formula</td></tr>
+<tr><td>M</td><td>Flag</td><td>formula</td></tr>
+</tbody></table>
+<p>For the status drop-down, select column K, choose Data &gt; Data Validation &gt; List and enter <code>Quoted,Confirmed,In production,Ready,Delivered</code>. Consistent status words are what make the counting formulas later reliable.</p>
+
+<h2>Deposits and balance due</h2>
+<p>Keep a single <em>Paid to date</em> column that includes the deposit and any later payments. That way the balance is one subtraction and you never double count:</p>
+<pre><code>Deposit required (H2): =ROUND(F2*G2,2)
+Balance due (J2):      =F2-I2
+Deposit check:         =IF(I2&gt;=H2,"Deposit paid","Deposit due "&amp;TEXT(H2-I2,"0.00"))</code></pre>
+<p>ROUND keeps a 30% deposit on an odd total to whole cents. If you prefer a fixed deposit amount rather than a percentage, type it straight into H and drop column G.</p>
+<p>A common question is whether to start work before the deposit arrives. The deposit check makes that decision visible: any order showing "Deposit due" is one to chase before you buy materials. Your terms and conditions, not the spreadsheet, decide what happens if a customer cancels, so make sure they are written down and agreed.</p>
+
+<h2>Days until due and late flags</h2>
+<p>TODAY() recalculates every time the file opens, so these columns are always current:</p>
+<pre><code>Days until due (L2): =IF(K2="Delivered","",E2-TODAY())
+Flag (M2):           =IF(K2="Delivered","",IF(E2&lt;TODAY(),"Late",IF(E2-TODAY()&lt;=7,"Due within 7 days","")))</code></pre>
+<p>Delivered orders show blanks so they stop cluttering the view. Add conditional formatting with <code>=$M2="Late"</code> in red and <code>=$M2="Due within 7 days"</code> in amber, applied to the whole table.</p>
+
+<h2>Worked example</h2>
+<p>Six orders, viewed on Tuesday 15 December 2026:</p>
+<table>
+<thead><tr><th>#</th><th>Item</th><th>Due</th><th>Total</th><th>Dep. %</th><th>Paid</th><th>Balance</th><th>Status</th><th>Days</th></tr></thead>
+<tbody>
+<tr><td>1001</td><td>Oak dining table</td><td>18 Dec</td><td>2,400</td><td>30%</td><td>720</td><td>1,680</td><td>In production</td><td>3</td></tr>
+<tr><td>1002</td><td>Celebration cake</td><td>19 Dec</td><td>650</td><td>50%</td><td>325</td><td>325</td><td>Confirmed</td><td>4</td></tr>
+<tr><td>1003</td><td>12 embroidered jackets</td><td>16 Dec</td><td>960</td><td>50%</td><td>200</td><td>760</td><td>In production</td><td>1</td></tr>
+<tr><td>1004</td><td>Wall shelves</td><td>11 Dec</td><td>380</td><td>30%</td><td>114</td><td>266</td><td>In production</td><td>-4</td></tr>
+<tr><td>1005</td><td>Portrait commission</td><td>22 Dec</td><td>850</td><td>50%</td><td>850</td><td>0</td><td>Ready</td><td>7</td></tr>
+<tr><td>1006</td><td>20 gift hampers</td><td>14 Dec</td><td>1,200</td><td>30%</td><td>1,200</td><td>0</td><td>Delivered</td><td></td></tr>
+</tbody></table>
+<p>Order 1003 needs a 480.00 deposit but only 200 has been paid, so the deposit check shows "Deposit due 280.00". Order 1004 was due on 11 December and is not delivered, so it is flagged Late. Orders 1001, 1002, 1003 and 1005 are all within seven days.</p>
+
+<h2>The weekly production list</h2>
+<p>On a summary sheet, put the Monday of the current week in B1:</p>
+<pre><code>Week starting (B1): =TODAY()-WEEKDAY(TODAY(),3)</code></pre>
+<p><code>WEEKDAY(...,3)</code> numbers Monday as 0, so on Tuesday 15 December this returns Monday 14 December. Then count and total the open orders due that week, using the table name <code>Orders</code>:</p>
+<pre><code>Orders due this week:  =COUNTIFS(Orders[Due date],"&gt;="&amp;B1,Orders[Due date],"&lt;"&amp;B1+7,Orders[Status],"&lt;&gt;Delivered")
+Value due this week:   =SUMIFS(Orders[Order total],Orders[Due date],"&gt;="&amp;B1,Orders[Due date],"&lt;"&amp;B1+7,Orders[Status],"&lt;&gt;Delivered")
+Balance to collect:    =SUMIFS(Orders[Balance due],Orders[Due date],"&gt;="&amp;B1,Orders[Due date],"&lt;"&amp;B1+7,Orders[Status],"&lt;&gt;Delivered")
+Late orders:           =COUNTIFS(Orders[Due date],"&lt;"&amp;TODAY(),Orders[Status],"&lt;&gt;Delivered")
+Total outstanding:     =SUMIFS(Orders[Balance due],Orders[Status],"&lt;&gt;Delivered")</code></pre>
+<p>For the week of 14 December the example gives <strong>3 orders</strong> (1001, 1002 and 1003; the hampers were delivered and order 1005 falls on the 22nd), worth <strong>4,010</strong>, with <strong>2,765</strong> still to collect on delivery. There is 1 late order, and the total outstanding across all open orders is <strong>3,031</strong>.</p>
+<p>In Excel 365 or 2024 you can also list the week's jobs, sorted by due date, with one formula:</p>
+<pre><code>=SORT(FILTER(Orders[[Order '#]:[Due date]],(Orders[Due date]&gt;=B1)*(Orders[Due date]&lt;B1+7)*(Orders[Status]&lt;&gt;"Delivered"),"Nothing due"),5)</code></pre>
+<p>The apostrophe before # is how structured references escape that character. Print this list on Monday morning and it becomes the week's production plan.</p>
+
+<h2>Keeping the tracker reliable</h2>
+<ul>
+<li><strong>Log payments, not just totals.</strong> If customers pay in several instalments, keep a second table of payments (order number, date, amount, method) and make <em>Paid to date</em> a formula: <code>=SUMIFS(Payments[Amount],Payments[Order '#],A2)</code>. You then have a record of when each amount arrived.</li>
+<li><strong>Never delete delivered orders.</strong> Filter them out of the view instead. A year of delivered orders shows your busiest months, average order value and repeat customers.</li>
+<li><strong>Agree the due date in writing.</strong> The due date drives every flag and count, so use the date you promised the customer, not the date you hope to finish.</li>
+<li><strong>Check it weekly.</strong> Five minutes every Monday with the production list and the late count catches problems while there is still time to call the customer.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the balance due after a deposit?</h3>
+<p>Subtract everything paid from the order total: =total-paid_to_date. A 2,400 order with a 720 deposit has 1,680 left to pay.</p>
+<h3>How do I count orders due this week in Excel?</h3>
+<p>Use COUNTIFS with two date conditions and a status condition: due date on or after the Monday, before the Monday plus 7, and status not Delivered.</p>
+<h3>How do I show days until an order is due?</h3>
+<p>Subtract today from the due date with =due_date-TODAY(). A negative number means the order is late; wrap it in IF to show a blank once delivered.</p>
+<h3>Should the deposit be a percentage or a fixed amount?</h3>
+<p>Either works. A percentage scales with the order, while a fixed amount suits small standard items. Many makers use 30 to 50% for custom work, but set terms that fit your costs.</p>
+
+<h2>Build your tracker</h2>
+<p>Everything above works in a blank workbook. If you would rather start with the table, drop-downs, flags and weekly summary already set up, the <a href="https://jhlabs.gumroad.com/" data-product="orders">Customer Order &amp; Delivery Tracker</a> (an Excel template) is available in the JH Labs store. Everything in this guide works with no purchase. It is general information only, not legal, tax or accounting advice.</p>
+
+<aside class="note"><p>Related: <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with deposits in Excel</a>, <a href="online-shop-profit-tracker-excel-fees-cogs-net-profit.html">an online shop profit tracker</a>, <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">a simple CRM and sales pipeline</a>, <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking with reorder points</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

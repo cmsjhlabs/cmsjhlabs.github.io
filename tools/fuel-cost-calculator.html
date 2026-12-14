@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel Cost Calculator: Trip Cost, L/100km, MPG and Cost per km</title>
+<meta name="description" content="Free fuel cost calculator: trip fuel cost, fuel economy from a fill-up in L/100km and mpg (US and UK), and cost per km or mile with running costs.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/fuel-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Fuel Cost Calculator: Trip Cost, L/100km, MPG and Cost per km (Free) | JH Labs">
+<meta property="og:description" content="Free fuel cost calculator: trip fuel cost, fuel economy from a fill-up in L/100km and mpg (US and UK), and cost per km or mile with running costs.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/fuel-cost-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Fuel Cost Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/fuel-cost-calculator.html",
+ "description": "Free fuel cost calculator: trip fuel cost, fuel economy from a fill-up in L/100km and mpg (US and UK), and cost per km or mile with running costs.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the fuel cost of a trip?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the distance by the consumption to get the fuel used, then multiply by the price. 450 km at 7.5 L/100km uses 450 x 7.5 / 100 = 33.75 litres, and at 1.80 a litre that costs 60.75."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I convert L/100km to mpg?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide 235.21 by the L/100km figure for US mpg, or 282.48 for UK (imperial) mpg. 8 L/100km is 235.21 / 8 = 29.4 mpg US and 282.48 / 8 = 35.3 mpg UK. The same division converts mpg back to L/100km."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out fuel consumption from a fill-up?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fill the tank, reset the trip meter, and at the next fill-up divide the litres needed to refill by the distance driven, then multiply by 100. 41.6 litres after 520 km is 41.6 / 520 x 100 = 8.0 L/100km."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why are US and UK mpg different?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A US gallon is 3.785411784 litres and a UK (imperial) gallon is 4.54609 litres, so the same car does about 20% more miles per UK gallon. 30 mpg US equals about 36 mpg UK."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Fuel Cost Calculator</h1>
+<p>Three calculators in one page: the fuel cost of a trip, your real fuel consumption from a full-tank fill-up, and the cost per kilometre or mile once insurance, servicing and other running costs are added. Each works in kilometres or miles, litres or US or UK gallons, and L/100km or mpg.</p>
+
+<section class="tool" aria-labelledby="h-a">
+<h2 id="h-a">1. Trip fuel cost</h2>
+<div class="grid2">
+<div><label for="a_d">Distance</label><input id="a_d" type="number" min="0" step="any" value="450"></div>
+<div><label for="a_du">Distance unit</label><select id="a_du"><option value="km">kilometres</option><option value="mi">miles</option></select></div>
+<div><label for="a_c">Fuel consumption</label><input id="a_c" type="number" min="0" step="any" value="7.5"></div>
+<div><label for="a_cu">Consumption unit</label><select id="a_cu"><option value="l100km">L/100km</option><option value="mpgus">mpg (US)</option><option value="mpguk">mpg (UK)</option></select></div>
+<div><label for="a_p">Fuel price (optional)</label><input id="a_p" type="number" min="0" step="any" value="1.80"></div>
+<div><label for="a_pu">Price per</label><select id="a_pu"><option value="L">litre</option><option value="usgal">US gallon</option><option value="ukgal">UK gallon</option></select></div>
+</div>
+<p id="a_msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="a1">-</b><span>Trip fuel cost</span></div>
+<div><b id="a2">-</b><span>Fuel used (litres)</span></div>
+<div><b id="a3">-</b><span>Fuel used (US / UK gal)</span></div>
+<div><b id="a4">-</b><span>Cost per km / per mile</span></div>
+<div><b id="a5">-</b><span>Consumption (L/100km)</span></div>
+<div><b id="a6">-</b><span>mpg US / mpg UK</span></div>
+</div>
+<p id="a_f"><code>-</code></p>
+</section>
+
+<section class="tool" aria-labelledby="h-b">
+<h2 id="h-b">2. Fuel consumption from a fill-up</h2>
+<p>Fill the tank, reset the trip meter, drive as normal, then fill up again. Enter the distance since the last fill and the amount it took to fill the tank.</p>
+<div class="grid2">
+<div><label for="b_d">Distance since last full tank</label><input id="b_d" type="number" min="0" step="any" value="520"></div>
+<div><label for="b_du">Distance unit</label><select id="b_du"><option value="km">kilometres</option><option value="mi">miles</option></select></div>
+<div><label for="b_v">Fuel added to fill the tank</label><input id="b_v" type="number" min="0" step="any" value="41.6"></div>
+<div><label for="b_vu">Volume unit</label><select id="b_vu"><option value="L">litres</option><option value="usgal">US gallons</option><option value="ukgal">UK gallons</option></select></div>
+<div><label for="b_p">Price per litre / gallon (optional)</label><input id="b_p" type="number" min="0" step="any" value="1.80"></div>
+</div>
+<p id="b_msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="b1">-</b><span>L/100km</span></div>
+<div><b id="b2">-</b><span>mpg (US)</span></div>
+<div><b id="b3">-</b><span>mpg (UK)</span></div>
+<div><b id="b4">-</b><span>km per litre</span></div>
+<div><b id="b5">-</b><span>Cost of this tank</span></div>
+<div><b id="b6">-</b><span>Fuel cost per km / per mile</span></div>
+</div>
+<p id="b_f"><code>-</code></p>
+</section>
+
+<section class="tool" aria-labelledby="h-c">
+<h2 id="h-c">3. Cost per km or mile, with running costs</h2>
+<div class="grid2">
+<div><label for="c_d">Distance driven per year</label><input id="c_d" type="number" min="0" step="any" value="15000"></div>
+<div><label for="c_du">Distance unit</label><select id="c_du"><option value="km">kilometres</option><option value="mi">miles</option></select></div>
+<div><label for="c_c">Fuel consumption</label><input id="c_c" type="number" min="0" step="any" value="7.5"></div>
+<div><label for="c_cu">Consumption unit</label><select id="c_cu"><option value="l100km">L/100km</option><option value="mpgus">mpg (US)</option><option value="mpguk">mpg (UK)</option></select></div>
+<div><label for="c_p">Fuel price</label><input id="c_p" type="number" min="0" step="any" value="1.80"></div>
+<div><label for="c_pu">Price per</label><select id="c_pu"><option value="L">litre</option><option value="usgal">US gallon</option><option value="ukgal">UK gallon</option></select></div>
+<div><label for="c_r0">Servicing and tyres per year (optional)</label><input id="c_r0" type="number" min="0" step="any" value="600"></div>
+<div><label for="c_r1">Insurance per year (optional)</label><input id="c_r1" type="number" min="0" step="any" value="900"></div>
+<div><label for="c_r2">Registration and fees per year (optional)</label><input id="c_r2" type="number" min="0" step="any" value="500"></div>
+<div><label for="c_r3">Other per year: parking, tolls, cleaning (optional)</label><input id="c_r3" type="number" min="0" step="any" value=""></div>
+</div>
+<p id="c_msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="c1">-</b><span>Total cost per km</span></div>
+<div><b id="c2">-</b><span>Total cost per mile</span></div>
+<div><b id="c3">-</b><span>Fuel per year</span></div>
+<div><b id="c4">-</b><span>Running costs per year</span></div>
+<div><b id="c5">-</b><span>Total per year</span></div>
+<div><b id="c6">-</b><span>Total per month</span></div>
+</div>
+<p id="c_f"><code>-</code></p>
+</section>
+
+<h2>How it's calculated</h2>
+<p>Everything is converted to kilometres, litres and L/100km first, using the exact definitions: 1 mile = 1.609344 km, 1 US gallon = 3.785411784 litres and 1 UK (imperial) gallon = 4.54609 litres.</p>
+<ul>
+<li><strong>Trip cost:</strong> <code>fuel used = distance &times; L/100km / 100</code>, then <code>cost = fuel used &times; price per litre</code>. A price per gallon is divided by the litres in that gallon first.</li>
+<li><strong>mpg to L/100km:</strong> <code>L/100km = 235.21 / mpg (US)</code> or <code>282.48 / mpg (UK)</code>. The constants are 100 &times; litres per gallon / km per mile, so the same division works in both directions.</li>
+<li><strong>Fill-up method:</strong> <code>L/100km = litres added / distance since last full tank &times; 100</code>. Only a full-to-full fill gives a true figure; averaging several tanks smooths out pump shut-off differences.</li>
+<li><strong>Cost per km:</strong> <code>(fuel per year + running costs per year) / distance per year</code>. Per mile is per km &times; 1.609344.</li>
+<li>Blank optional fields count as nothing. A distance of zero gives no cost per km, and an mpg of zero is rejected because it has no L/100km equivalent.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A 450 km trip at 7.5 L/100km uses 33.75 litres, which at 1.80 a litre costs 60.75, or 0.135 per km. A fill-up of 41.6 litres after 520 km is 8.0 L/100km, 29.4 mpg US or 35.3 mpg UK. Driving 15,000 km a year at 7.5 L/100km and 1.80 a litre is 1,125 litres and 2,025.00 of fuel; add 2,000.00 of servicing, insurance and registration and the car costs 4,025.00 a year, about 0.268 per km, 0.432 per mile or 335.42 a month.</p>
+<p class="meta">General information only, not financial or tax advice. Real consumption varies with traffic, load, weather, tyre pressure and driving style, and fuel prices change daily, so treat the results as estimates. Mileage claim rates for tax or reimbursement are set by your tax office or employer, not by this calculation. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method and the Excel formulas? Read <a href="../posts/fuel-consumption-formula-l-100km-mpg.html">the fuel consumption formula: L/100km, mpg and trip cost</a>. For business trips, see <a href="../posts/business-expense-mileage-tracker-excel-tax-time.html">tracking business mileage in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the fuel cost of a trip?</h3>
+<p>Multiply the distance by the consumption to get the fuel used, then multiply by the price. 450 km at 7.5 L/100km uses 450 x 7.5 / 100 = 33.75 litres, and at 1.80 a litre that costs 60.75.</p>
+<h3>How do I convert L/100km to mpg?</h3>
+<p>Divide 235.21 by the L/100km figure for US mpg, or 282.48 for UK (imperial) mpg. 8 L/100km is 235.21 / 8 = 29.4 mpg US and 282.48 / 8 = 35.3 mpg UK. The same division converts mpg back to L/100km.</p>
+<h3>How do I work out fuel consumption from a fill-up?</h3>
+<p>Fill the tank, reset the trip meter, and at the next fill-up divide the litres needed to refill by the distance driven, then multiply by 100. 41.6 litres after 520 km is 41.6 / 520 x 100 = 8.0 L/100km.</p>
+<h3>Why are US and UK mpg different?</h3>
+<p>A US gallon is 3.785411784 litres and a UK (imperial) gallon is 4.54609 litres, so the same car does about 20% more miles per UK gallon. 30 mpg US equals about 36 mpg UK.</p>
+<p>To log every fill-up, service and running cost for one or more vehicles over the year, the <a href="https://jhlabs.gumroad.com/" data-product="vehicle">Vehicle Fuel, Maintenance &amp; Running Costs Log</a> (an Excel template, US$9) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/fuel-consumption-formula-l-100km-mpg.html">fuel consumption formulas for L/100km and mpg (with Excel)</a>, <a href="../posts/business-expense-mileage-tracker-excel-tax-time.html">a business expense and mileage tracker</a>, <a href="../posts/home-maintenance-schedule-checklist-excel.html">a home maintenance schedule in Excel</a>, the <a href="subscription-cost-calculator.html">subscription cost calculator</a>, the <a href="percentage-change-calculator.html">percentage change calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="fuel-cost-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},v=function(i){return $(i).value};
+function f(n,d){d=d===undefined?2:d;return n!==null&&isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'-'}
+function set(p,vals){vals.forEach(function(x,i){$(p+(i+1)).textContent=x})}
+var MSG={distance:'Enter a distance of zero or more.',cons:'Enter a fuel consumption above zero (mpg cannot be zero).',price:'Enter a price of zero or more, or leave it blank.',volume:'Enter the fuel added, above zero.'};
+var MSGB={distance:'Enter the distance since the last full tank, above zero.'};
+function msgs(r,extra){return r.errors.map(function(e){return (extra&&extra[e])||MSG[e]||'Running costs must be zero or more, or blank.'}).filter(function(x,i,a){return a.indexOf(x)===i}).join(' ')}
+
+function update(){
+var a=FuelCalc.trip({distance:v('a_d'),distUnit:v('a_du'),cons:v('a_c'),consUnit:v('a_cu'),price:v('a_p'),priceUnit:v('a_pu')});
+$('a_msg').textContent=a.valid?'':msgs(a);
+if(a.valid){set('a',[a.cost===null?'-':f(a.cost),f(a.litres),f(a.usGal)+' / '+f(a.ukGal),a.costPerKm===null?'-':f(a.costPerKm,3)+' / '+f(a.costPerMile,3),f(a.conv.l100),a.conv.mpgUS===null?'-':f(a.conv.mpgUS,1)+' / '+f(a.conv.mpgUK,1)]);
+$('a_f').firstChild.textContent=f(a.km,1)+' km x '+f(a.conv.l100)+' L/100km / 100 = '+f(a.litres)+' L'+(a.cost===null?'; enter a price to see the cost':' x '+f(a.pricePerL,3)+' per litre = '+f(a.cost))}
+else{set('a',['-','-','-','-','-','-']);$('a_f').firstChild.textContent='-'}
+var b=FuelCalc.fillup({distance:v('b_d'),distUnit:v('b_du'),volume:v('b_v'),volUnit:v('b_vu'),price:v('b_p')});
+$('b_msg').textContent=b.valid?'':msgs(b,MSGB);
+if(b.valid){set('b',[f(b.conv.l100),f(b.conv.mpgUS,1),f(b.conv.mpgUK,1),f(b.conv.kmPerL),b.cost===null?'-':f(b.cost),b.cost===null?'-':f(b.costPerKm,3)+' / '+f(b.costPerMile,3)]);
+$('b_f').firstChild.textContent=f(b.litres)+' L / '+f(b.km,1)+' km x 100 = '+f(b.conv.l100)+' L/100km; 235.21 / '+f(b.conv.l100)+' = '+f(b.conv.mpgUS,1)+' mpg US'}
+else{set('b',['-','-','-','-','-','-']);$('b_f').firstChild.textContent='-'}
+var c=FuelCalc.running({distance:v('c_d'),distUnit:v('c_du'),cons:v('c_c'),consUnit:v('c_cu'),price:v('c_p'),priceUnit:v('c_pu'),running:[v('c_r0'),v('c_r1'),v('c_r2'),v('c_r3')]});
+$('c_msg').textContent=c.valid?'':msgs(c,{price:'Enter a fuel price of zero or more.'});
+if(c.valid){set('c',[c.costPerKm===null?'-':f(c.costPerKm,3),c.costPerMile===null?'-':f(c.costPerMile,3),f(c.fuelCost),f(c.otherCost),f(c.total),f(c.perMonth)]);
+$('c_f').firstChild.textContent='('+f(c.fuelCost)+' fuel + '+f(c.otherCost)+' running) / '+f(c.km,0)+' km = '+(c.costPerKm===null?'- (enter a distance above zero)':f(c.costPerKm,3)+' per km')}
+else{set('c',['-','-','-','-','-','-']);$('c_f').firstChild.textContent='-'}
+}
+document.querySelectorAll('.tool').forEach(function(s){s.addEventListener('input',update);s.addEventListener('change',update)});update();
+})();
+</script>
+</body>
+</html>

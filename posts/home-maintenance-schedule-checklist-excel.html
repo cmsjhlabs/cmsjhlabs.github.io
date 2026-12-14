@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Maintenance Schedule and Checklist in Excel (Next Due)</title>
+<meta name="description" content="A monthly, seasonal and annual home maintenance checklist, plus an Excel schedule with EDATE next-due dates, overdue status and warranty expiry tracking.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/home-maintenance-schedule-checklist-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Home Maintenance Schedule and Checklist in Excel: Next-Due Dates, Overdue Alerts and Warranties | JH Labs">
+<meta property="og:description" content="A monthly, seasonal and annual home maintenance checklist, plus an Excel schedule with EDATE next-due dates, overdue status and warranty expiry tracking.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/home-maintenance-schedule-checklist-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Home Maintenance Schedule and Checklist in Excel: Next-Due Dates, Overdue Alerts and Warranties",
+ "description": "A monthly, seasonal and annual home maintenance checklist, plus an Excel schedule with EDATE next-due dates, overdue status and warranty expiry tracking.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/home-maintenance-schedule-checklist-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Home Maintenance Schedule and Checklist in Excel: Next-Due Dates, Overdue Alerts and Warranties</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Most home repairs that get expensive started as a small job that was forgotten: a blocked gutter, a filter that was never changed, an appliance whose warranty quietly ran out a month before it failed. A maintenance schedule fixes that by turning "I should check that sometime" into a date. This guide gives a starter checklist of monthly, seasonal and annual tasks, then builds the spreadsheet that works out when each task is next due, flags anything overdue and tracks warranty expiry dates. The formulas and dates below were checked with a separate Python calculation.</p>
+
+<h2>A starter maintenance checklist</h2>
+<p>Every home is different, so treat this as a list to edit, not a rulebook. Climate, the age of the house and the manufacturer's instructions for each appliance should set the final frequencies.</p>
+<table>
+<thead><tr><th>How often</th><th>Typical tasks</th></tr></thead>
+<tbody>
+<tr><td>Monthly</td><td>Press the test button on smoke alarms; clean the range-hood filter; check the heating or cooling filter; run water in rarely used sinks and showers; look under sinks for drips.</td></tr>
+<tr><td>Every 3 months</td><td>Replace or wash the heating or cooling filter; clean the dishwasher filter; vacuum fridge coils and vents; check window and door seals.</td></tr>
+<tr><td>Every 6 months (spring and autumn)</td><td>Clean gutters and downpipes; check the roof line and paths from the ground; flush the washing machine; check outdoor taps and hoses before the cold or hot season.</td></tr>
+<tr><td>Yearly</td><td>Service the heating or cooling system; flush the water heater as the manual describes; replace smoke-alarm batteries if they are not sealed units; pest inspection; check insurance and the home inventory.</td></tr>
+</tbody></table>
+<p>Anything involving gas, mains electricity, roofs or structural work belongs with a licensed tradesperson. The schedule's job is to remind you when to book them.</p>
+
+<h2>Setting up the schedule</h2>
+<p>Create a sheet with one row per task and format it as a table (Insert &gt; Table) so formulas fill down automatically:</p>
+<table>
+<thead><tr><th>Column</th><th>Heading</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Task</td><td>Replace heating/cooling filter</td></tr>
+<tr><td>B</td><td>Area</td><td>Heating and cooling</td></tr>
+<tr><td>C</td><td>Every (months)</td><td>3</td></tr>
+<tr><td>D</td><td>Last done</td><td>20/08/2026</td></tr>
+<tr><td>E</td><td>Next due</td><td>formula</td></tr>
+<tr><td>F</td><td>Days until due</td><td>formula</td></tr>
+<tr><td>G</td><td>Status</td><td>formula</td></tr>
+</tbody></table>
+<p>Storing the frequency as a number of months (1, 3, 6, 12) rather than words like "quarterly" is what makes the next-due formula possible.</p>
+
+<h2>The next-due formula: EDATE</h2>
+<p>EDATE adds whole months to a date, which is exactly what a recurring task needs:</p>
+<pre><code>Next due (E2):       =EDATE(D2,C2)
+Days until due (F2): =E2-TODAY()</code></pre>
+<p>Format E as a date and F as a whole number. EDATE handles month ends sensibly: a task last done on 31 August 2026 that repeats every 6 months is next due on 28 February 2027, because February has no 31st. Adding 30 days per month instead would drift by several days a year.</p>
+<p>When you complete a task, overwrite <em>Last done</em> with the new date and the next-due date moves forward by itself. If you want a history, copy the old row to a log sheet first.</p>
+<p>Some tasks belong to a season rather than an interval, such as servicing the cooling system every April. For a fixed month, use the next 1 April from today:</p>
+<pre><code>=DATE(YEAR(TODAY())+(TODAY()&gt;=DATE(YEAR(TODAY()),4,1)),4,1)</code></pre>
+<p>On 15 December 2026 this returns 1 April 2027; on 31 March 2026 it returns 1 April 2026.</p>
+
+<h2>Overdue status and conditional formatting</h2>
+<p>A status column turns dates into something you can scan in a second:</p>
+<pre><code>=IF(D2="","Not started",IF(E2&lt;TODAY(),"Overdue",IF(F2&lt;=14,"Due soon","OK")))</code></pre>
+<p>Here is how four tasks look on 15 December 2026:</p>
+<table>
+<thead><tr><th>Task</th><th>Every</th><th>Last done</th><th>Next due</th><th>Days</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Heating/cooling filter</td><td>3</td><td>20 Aug 2026</td><td>20 Nov 2026</td><td>-25</td><td>Overdue</td></tr>
+<tr><td>Water heater flush</td><td>12</td><td>10 Nov 2025</td><td>10 Nov 2026</td><td>-35</td><td>Overdue</td></tr>
+<tr><td>Clean gutters</td><td>6</td><td>25 Jun 2026</td><td>25 Dec 2026</td><td>10</td><td>Due soon</td></tr>
+<tr><td>Test smoke alarms</td><td>1</td><td>1 Dec 2026</td><td>1 Jan 2027</td><td>17</td><td>OK</td></tr>
+</tbody></table>
+<p>To colour the rows, select the table body, choose Home &gt; Conditional Formatting &gt; New Rule &gt; Use a formula, and enter <code>=$G2="Overdue"</code> with a red fill, then a second rule <code>=$G2="Due soon"</code> with amber. The dollar sign before G keeps every cell in the row looking at the status column.</p>
+<p>For a summary at the top of the sheet, count each status and sort the list by days until due so the most urgent job is always first:</p>
+<pre><code>Overdue tasks:   =COUNTIF(G:G,"Overdue")
+Due in 14 days:  =COUNTIF(G:G,"Due soon")
+Next 5 jobs:     =TAKE(SORTBY(A2:F40,F2:F40,1),5)</code></pre>
+<p>TAKE and SORTBY need Excel 365 or Excel 2024; in older versions, sort the table by column F instead.</p>
+
+<h2>Tracking warranty expiry</h2>
+<p>A second sheet listing appliances and big purchases pays for itself the first time something breaks. Use columns for item, purchase date (B), warranty length in months (C), expiry (D) and status (E):</p>
+<pre><code>Expiry (D2):  =EDATE(B2,C2)
+Days left:    =MAX(0,D2-TODAY())
+Status (E2):  =IF(D2&lt;TODAY(),"Expired",IF(D2-TODAY()&lt;=90,"Expiring soon","Active"))</code></pre>
+<p>A dishwasher bought on 12 March 2024 with a 24-month warranty expired on 12 March 2026. Cooling equipment bought on 20 January 2024 with 36 months of cover runs to 20 January 2027, only 36 days away, so it shows "Expiring soon" and is worth a check-up while it is still covered. A fridge bought on 28 February 2025 with 36 months runs to 28 February 2028. Some warranties end the day before the anniversary, so check the paperwork for anything close to the line.</p>
+<p>Add columns for the serial number, the seller and where the receipt is saved. That same list doubles as a home inventory for insurance purposes.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the next due date for a recurring task in Excel?</h3>
+<p>Use =EDATE(last_done, months). A task done on 20 August 2026 every 3 months is next due on 20 November 2026. EDATE moves to the last valid day when a month is shorter.</p>
+<h3>How do I highlight overdue tasks?</h3>
+<p>Add a status column with =IF(next_due&lt;TODAY(),"Overdue","OK"), then a conditional formatting rule using =$G2="Overdue" with a red fill applied to the whole table.</p>
+<h3>How often should home maintenance be done?</h3>
+<p>Small checks monthly, filters every one to three months, gutters and outdoor checks twice a year, and system servicing yearly is a common starting point. Your manuals and local climate should set the final schedule.</p>
+<h3>How do I work out when a warranty expires?</h3>
+<p>Add the warranty length in months to the purchase date with =EDATE(purchase_date, months). 24 months from 12 March 2024 is 12 March 2026.</p>
+
+<h2>Start your own schedule</h2>
+<p>A blank workbook with the columns above, EDATE and the status formula takes about twenty minutes to set up. If you would rather start from a finished file with a task list, warranty tracker and home inventory already built, the <a href="https://jhlabs.gumroad.com/" data-product="homemaint">Home Maintenance Schedule &amp; Home Inventory</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase. This guide is general information only, not building, electrical or safety advice.</p>
+
+<aside class="note"><p>Related: <a href="home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a home renovation budget in Excel</a>, <a href="track-subscriptions-excel-next-due-date-edate.html">next-due dates for bills with EDATE</a>, <a href="fuel-consumption-formula-l-100km-mpg.html">the fuel consumption formula</a>, the <a href="../tools/fuel-cost-calculator.html">fuel cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
