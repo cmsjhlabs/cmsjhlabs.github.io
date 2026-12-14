@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Cost Calculator: Recipe Cost per Portion &amp; Menu Price (Free) | JH Labs</title>
+<meta name="description" content="Free food cost calculator: enter ingredient pack prices, quantities used and yield to get cost per portion, food cost % and a menu price for your target.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/food-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Food Cost Calculator: Recipe Cost per Portion &amp; Menu Price (Free) | JH Labs">
+<meta property="og:description" content="Free food cost calculator: enter ingredient pack prices, quantities used and yield to get cost per portion, food cost % and a menu price for your target.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/food-cost-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Food Cost Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/food-cost-calculator.html",
+ "description": "Free food cost calculator: enter ingredient pack prices, quantities used and yield to get cost per portion, food cost % and a menu price for your target.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you calculate food cost percentage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cost of one portion by the menu price without tax, then multiply by 100. A dish that costs 4.11 to make and sells for 18.50 has a food cost of 22.2%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is yield and why does it matter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yield is the share of what you buy that you can actually serve after trimming, peeling or cooking loss. At 90% yield, each usable gram costs 1 / 0.9 = 11% more than the invoice price suggests, so ignoring yield makes dishes look cheaper than they are."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What food cost percentage should I aim for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no single right number. Many operators use a target somewhere around 25 to 35%, with drinks often lower and some mains higher. Use the target as a guide and compare it with the gross profit each dish makes in cash."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the menu price include tax?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Food cost % should be worked out on the price without sales tax, VAT or GST. If your menu prices include tax, enter the rate and the calculator removes it first, and adds it back to the suggested price. If your prices exclude tax, leave it at 0."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Food Cost Calculator</h1>
+<p>Cost a recipe from what you actually pay suppliers. Enter each ingredient's pack price and size, how much the recipe uses and its yield, and see the cost per portion, the food cost % at your menu price and a suggested price for your target food cost.</p>
+<section class="tool" aria-label="Food cost calculator">
+<div class="rows"><table id="ings" aria-label="Recipe ingredients"><thead><tr><th scope="col">Ingredient</th><th scope="col">Pack price</th><th scope="col">Pack size</th><th scope="col">Unit</th><th scope="col">Used in recipe (same unit)</th><th scope="col">Yield %</th><th scope="col">Line cost</th><th scope="col"><span class="meta">Remove</span></th></tr></thead><tbody></tbody><tfoot><tr><th scope="row" colspan="6">Batch cost</th><th id="fBatch"></th><th></th></tr></tfoot></table></div>
+<button type="button" id="add">Add ingredient</button> <button type="button" id="reset">Reset example recipe</button>
+<div class="grid2">
+<div><label for="portions">Portions per batch</label><input id="portions" type="number" min="0" step="any" value="1"></div>
+<div><label for="price">Menu price per portion</label><input id="price" type="number" min="0" step="any" value="18.50"></div>
+<div><label for="tax">Tax included in menu price (%)</label><input id="tax" type="number" min="0" step="any" value="0"></div>
+<div><label for="target">Target food cost (%)</label><input id="target" type="number" min="0" max="99" step="any" value="30"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oPer">-</b><span>Cost per portion</span></div>
+<div><b id="oPct">-</b><span>Food cost % (on price without tax)</span></div>
+<div><b id="oGp">-</b><span>Gross profit per portion</span></div>
+<div><b id="oSug">-</b><span id="lSug">Suggested menu price</span></div>
+</div>
+<p id="note" class="meta"></p>
+<figure style="margin:0">
+<svg id="chart" viewBox="0 0 640 96" width="100%" role="img" aria-labelledby="chartT" style="max-width:40rem;background:var(--bg);border:1px solid var(--border);border-radius:8px"><title id="chartT">Where the menu price goes</title></svg>
+<figcaption class="meta">Where the menu price goes: food cost, gross profit and tax.</figcaption>
+</figure>
+</section>
+<h2>How food cost is calculated</h2>
+<p>Each ingredient line turns a supplier pack into the cost of what the recipe uses. Enter the pack price and pack size, and the quantity used <strong>in the same unit</strong> as the pack (if you buy tomatoes by the 5 kg box and use grams, enter the pack size as 5000 g). Yield is the share you can actually serve after trimming, peeling or cooking loss; leave it at 100 if there is no waste.</p>
+<ul>
+<li><strong>Line cost</strong> = pack price / pack size &times; quantity used / yield.</li>
+<li><strong>Cost per portion</strong> = sum of line costs / portions per batch.</li>
+<li><strong>Price without tax</strong> = menu price / (1 + tax rate).</li>
+<li><strong>Food cost %</strong> = cost per portion / price without tax.</li>
+<li><strong>Suggested menu price</strong> = cost per portion / target food cost % &times; (1 + tax rate), rounded up to the next 0.10.</li>
+</ul>
+<p><strong>Worked example.</strong> The example recipe is one plate of smashed avocado toast. 90 g of an 800 g sourdough loaf costing 8.50 at 95% yield is 8.50 / 800 &times; 90 / 0.95 = 1.01. 60 g of tomatoes from a 5,000 g box costing 15.00 at 90% yield is 0.20. With an avocado (1.90), 40 g of feta (0.88) and 15 ml of olive oil (0.13), the portion costs 4.11. At 18.50 with no tax in the price, food cost is 22.2% and gross profit is 14.39. For a 30% target, the suggested price is 4.11 / 0.30 = 13.71, rounded up to 13.80, so the current price is comfortably above it.</p>
+<p>Ignoring yield is the most common costing mistake: at 90% yield every usable gram costs 11% more than the invoice suggests. For a batch recipe such as a tray of muffins, enter the whole batch and the number of portions it makes.</p>
+<p class="meta">This is a generic calculator, not financial or tax advice. Supplier prices change, so re-cost dishes when invoices move. A food cost target is a guide, not a rule: drinks, mains and desserts often run at different percentages. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How do you calculate food cost percentage?</summary><p>Divide the cost of one portion by the menu price without tax, then multiply by 100. A dish that costs 4.11 to make and sells for 18.50 has a food cost of 22.2%.</p></details><details><summary>What is yield and why does it matter?</summary><p>Yield is the share of what you buy that you can actually serve after trimming, peeling or cooking loss. At 90% yield, each usable gram costs 1 / 0.9 = 11% more than the invoice price suggests, so ignoring yield makes dishes look cheaper than they are.</p></details><details><summary>What food cost percentage should I aim for?</summary><p>There is no single right number. Many operators use a target somewhere around 25 to 35%, with drinks often lower and some mains higher. Use the target as a guide and compare it with the gross profit each dish makes in cash.</p></details><details><summary>Should the menu price include tax?</summary><p>Food cost % should be worked out on the price without sales tax, VAT or GST. If your menu prices include tax, enter the rate and the calculator removes it first, and adds it back to the suggested price. If your prices exclude tax, leave it at 0.</p></details>
+<p>If you cost a whole menu, the <a href="https://jhlabs.gumroad.com/" data-product="recipe">Recipe Costing &amp; Menu Pricing Calculator</a> (an Excel template, US$19) adds unit conversion, recipe cards and a menu-engineering dashboard. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/recipe-costing-excel-food-cost-menu-pricing.html">how to cost recipes in Excel (food cost %, menu pricing and menu engineering)</a>, <a href="../posts/break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis and margin vs markup in Excel</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="food-cost-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},tb=document.querySelector('#ings tbody'),F=FoodCostCalc,NS='http://www.w3.org/2000/svg',MAX=30;
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null||!isFinite(n)?'-':(Math.round(n*10)/10)+'%'}
+function addRow(i){if(tb.rows.length>=MAX)return;var tr=document.createElement('tr');
+tr.innerHTML='<td><input class="nm"></td><td><input class="pr" type="number" step="any" min="0"></td><td><input class="pk" type="number" step="any" min="0"></td><td><select class="un">'+F.UNITS.map(function(u){return '<option>'+u+'</option>'}).join('')+'</select></td><td><input class="us" type="number" step="any" min="0"></td><td><input class="yl" type="number" step="any" min="0" max="100" placeholder="100"></td><td class="c"></td><td><button type="button" class="x">&times;</button></td>';
+if(i){tr.querySelector('.nm').value=i.name;tr.querySelector('.pr').value=i.price;tr.querySelector('.pk').value=i.packQty;tr.querySelector('.un').value=i.unit;tr.querySelector('.us').value=i.usedQty;tr.querySelector('.yl').value=i.yieldPct}
+tr.querySelector('.x').onclick=function(){tr.remove();label();update()};tb.appendChild(tr);label()}
+function label(){Array.prototype.forEach.call(tb.rows,function(r,i){var n='ingredient '+(i+1);[['nm','Name'],['pr','Pack price'],['pk','Pack size'],['un','Unit'],['us','Quantity used'],['yl','Yield %']].forEach(function(a){r.querySelector('.'+a[0]).setAttribute('aria-label',a[1]+', '+n)});r.querySelector('.x').setAttribute('aria-label','Remove '+n)});$('add').disabled=tb.rows.length>=MAX}
+function fill(){tb.innerHTML='';F.DEFAULTS.forEach(addRow)}
+function el(n,a,txt){var e=document.createElementNS(NS,n);for(var x in a)e.setAttribute(x,a[x]);if(txt!=null)e.textContent=txt;return e}
+function chart(r,price){var s=$('chart');while(s.childNodes.length>1)s.removeChild(s.lastChild);if(!r.valid||!(price>0))return;
+var food=r.perPortion,gp=Math.max(0,r.grossProfit),tax=r.taxAmount,tot=Math.max(price,food+gp+tax),W=608,x=16;
+[[food,'Food cost','#d9822b'],[gp,'Gross profit','var(--accent)'],[tax,'Tax','var(--muted)']].forEach(function(d,j){var w=W*d[0]/tot;if(w>0)s.appendChild(el('rect',{x:x,y:14,width:w,height:30,fill:d[2]}));
+s.appendChild(el('rect',{x:16+j*200,y:60,width:12,height:12,fill:d[2]}));s.appendChild(el('text',{x:34+j*200,y:71,fill:'var(--fg)','font-size':'12'},d[1]+' '+f(d[0])));x+=w})}
+function update(){var ings=Array.prototype.map.call(tb.rows,function(r){return{name:r.querySelector('.nm').value,price:r.querySelector('.pr').value,packQty:r.querySelector('.pk').value,unit:r.querySelector('.un').value,usedQty:r.querySelector('.us').value,yieldPct:r.querySelector('.yl').value}});
+var r=F.recipe({ingredients:ings,portions:$('portions').value,menuPrice:$('price').value,taxPct:$('tax').value,targetPct:$('target').value}),msg=[],k=0;
+Array.prototype.forEach.call(tb.rows,function(row,i){var e=ings[i],empty=!e.price.trim()&&!e.packQty.trim()&&!e.usedQty.trim();row.querySelector('.c').textContent=empty?'':(r.lines[k]&&r.lines[k].ok?f(r.lines[k].cost):'check');if(!empty)k++});
+$('fBatch').textContent=f(r.batchCost);
+if(r.badLines)msg.push(r.badLines+' ingredient line'+(r.badLines>1?'s need':' needs')+' a pack size above zero and a yield between 1 and 100%.');
+if(!r.valid){msg.push('Enter the number of portions per batch.');$('msg').textContent=msg.join(' ');['oPer','oPct','oGp','oSug'].forEach(function(i){$(i).textContent='-'});$('note').textContent='';chart(r,0);return}
+var tgt=parseFloat($('target').value);if(!(tgt>0&&tgt<100))msg.push('Enter a target food cost between 0 and 100% to see a suggested price.');
+if(!(r.netPrice>0))msg.push('Enter a menu price to see the food cost %.');
+$('msg').textContent=msg.join(' ');
+$('oPer').textContent=f(r.perPortion);$('oPct').textContent=p(r.foodCostPct);$('oGp').textContent=f(r.grossProfit);$('oSug').textContent=f(r.suggested);
+$('lSug').textContent='Suggested menu price for '+(tgt>0&&tgt<100?p(tgt):'your target')+(parseFloat($('tax').value)>0?' (incl. tax)':'');
+$('note').textContent=r.suggested==null||!(r.netPrice>0)?'':(r.overTarget?'Above target: at the current price food cost is higher than your target. ':'Within target. ')+'Exact price for the target: '+f(r.suggestedExact)+'. Batch cost '+f(r.batchCost)+'.';
+chart(r,parseFloat($('price').value))}
+$('add').onclick=function(){addRow();update();tb.rows[tb.rows.length-1].querySelector('.nm').focus()};$('reset').onclick=function(){fill();update()};
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);fill();update();
+})();
+</script>
+</body>
+</html>

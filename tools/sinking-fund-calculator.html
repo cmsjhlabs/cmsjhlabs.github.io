@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinking Fund Calculator: Monthly Savings per Goal (Free) | JH Labs</title>
+<meta name="description" content="Free sinking fund calculator: enter savings goals with a target, amount saved and date to see months left, the monthly amount needed and your total.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/sinking-fund-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Sinking Fund Calculator: Monthly Savings per Goal (Free) | JH Labs">
+<meta property="og:description" content="Free sinking fund calculator: enter savings goals with a target, amount saved and date to see months left, the monthly amount needed and your total.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/sinking-fund-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Sinking Fund Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/sinking-fund-calculator.html",
+ "description": "Free sinking fund calculator: enter savings goals with a target, amount saved and date to see months left, the monthly amount needed and your total.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a sinking fund?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Money you set aside a little at a time for a known future cost, such as insurance, a holiday, gifts or a car repair, so the bill does not land on one month's budget."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are the months left counted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Whole calendar months from this month to the target month, ignoring the day: (target year - this year) x 12 + target month - this month. The minimum is 1, so a goal due this month, or already overdue, needs the full remaining amount now."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my total monthly saving drop later on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each goal only needs money until its target month. Once a nearer goal is fully funded, its monthly amount drops out of the total, which the timeline shows month by month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my data saved or sent anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. All calculations happen in your browser and nothing is saved or transmitted. If you refresh the page, the example goals come back."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Sinking Fund Calculator</h1>
+<p>List the things you are saving for, with the target amount, what you have saved already and the date you need the money. The calculator shows the months left, how much to put aside each month for each goal, your total monthly saving and how that total changes over time.</p>
+<section class="tool" aria-label="Sinking fund calculator">
+<div class="rows"><table id="goals"><thead><tr><th>Goal</th><th>Target amount</th><th>Already saved</th><th>Target date</th><th></th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="addRow">Add goal</button> <span id="count" class="meta"></span>
+<div class="grid2">
+<div><label for="asof">Starting from (today)</label><input id="asof" type="date"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" id="summary" aria-live="polite"></div>
+<div class="rows"><table id="results"><thead><tr><th>Goal</th><th>Still to save</th><th>Months left</th><th>Save per month</th><th>Saved so far</th></tr></thead><tbody></tbody></table></div>
+<h3>Monthly saving timeline</h3>
+<div id="chart"></div>
+<div class="rows"><table id="timeline"><thead><tr><th>Months</th><th>Save per month</th><th>Goals being funded</th></tr></thead><tbody></tbody></table></div>
+</section>
+<h2>How the sinking fund amounts are calculated</h2>
+<p>For each goal the calculator works out how much is still to save and spreads it evenly over the months left:</p>
+<p><code>still to save = max(0, target - already saved)</code><br><code>save per month = still to save / months left</code></p>
+<p><strong>The months-left rule:</strong> whole calendar months from the "starting from" month to the target month, ignoring the day of the month, with a minimum of 1:</p>
+<p><code>months left = max(1, (target year - this year) x 12 + (target month - this month))</code></p>
+<p>So from any day in December 2026, a goal dated 10 April 2027 has 4 months left, and the plan is to save in December, January, February and March. A goal due this month, or one whose date has passed, counts as 1 month: the whole remaining amount is needed now, and the calculator flags overdue goals. The total monthly saving is the sum of every goal's amount; the timeline shows how it falls as nearer goals are fully funded.</p>
+<p><strong>Worked example.</strong> Starting 15 December 2026: car insurance of 1,200 with 300 saved, due 30 June 2027, has 6 months left, so 150 a month. A holiday of 3,000 with 500 saved, due 1 October 2027, has 10 months left: 250 a month. Gifts of 800 with 100 saved for December 2027 need 700 / 12 = 58.33, and a 1,500 laptop for June 2028 needs 1,500 / 18 = 83.33. That is 541.67 a month until May 2027, then 391.67 until September, 141.67 for October and November, and 83.33 a month after that.</p>
+<p class="meta">A planning aid, not financial advice. The plan ignores interest you might earn and assumes equal monthly amounts. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To track this in a spreadsheet, read <a href="../posts/sinking-funds-excel-savings-goals-monthly-amount.html">how to track sinking funds in Excel</a>, then fit the total into a <a href="../posts/monthly-budget-excel-track-spending.html">monthly budget</a> or follow your progress in a <a href="../posts/net-worth-tracker-excel-monthly-balances-carry-forward.html">net worth tracker</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is a sinking fund?</summary><p>Money you set aside a little at a time for a known future cost, such as insurance, a holiday, gifts or a car repair, so the bill does not land on one month's budget.</p></details><details><summary>How are the months left counted?</summary><p>Whole calendar months from this month to the target month, ignoring the day: (target year - this year) x 12 + target month - this month. The minimum is 1, so a goal due this month, or already overdue, needs the full remaining amount now.</p></details><details><summary>Why does my total monthly saving drop later on?</summary><p>Each goal only needs money until its target month. Once a nearer goal is fully funded, its monthly amount drops out of the total, which the timeline shows month by month.</p></details><details><summary>Is my data saved or sent anywhere?</summary><p>No. All calculations happen in your browser and nothing is saved or transmitted. If you refresh the page, the example goals come back.</p></details>
+<p>If you want to log deposits and see each fund's balance, on-track status and a monthly grid, the <a href="https://jhlabs.gumroad.com/" data-product="savings">Savings Goals &amp; Sinking Funds Tracker</a> (an Excel template, US$9) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="sinking-fund-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},tb=document.querySelector('#goals tbody'),MAX=15;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function f(n){return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function md(ym){if(!ym)return '-';var p=ym.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,1)).toLocaleDateString(undefined,{month:'short',year:'numeric',timeZone:'UTC'})}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function plus(m){var d=new Date();return iso(new Date(d.getFullYear(),d.getMonth()+m,1))}
+function row(d){var tr=document.createElement('tr');
+tr.innerHTML='<td><input class="n" aria-label="Goal name"></td><td><input class="t" type="number" min="0" step="any" aria-label="Target amount"></td><td><input class="s" type="number" min="0" step="any" aria-label="Already saved"></td><td><input class="d" type="date" aria-label="Target date"></td><td><button type="button" aria-label="Remove goal">&times;</button></td>';
+tr.querySelector('.n').value=d.n;tr.querySelector('.t').value=d.t;tr.querySelector('.s').value=d.s;tr.querySelector('.d').value=d.d;
+tr.querySelector('button').onclick=function(){tr.remove();update()};tb.appendChild(tr)}
+function goals(){return Array.prototype.map.call(tb.rows,function(r,i){return{name:r.querySelector('.n').value||'Goal '+(i+1),target:r.querySelector('.t').value,saved:r.querySelector('.s').value,date:r.querySelector('.d').value}})}
+function groups(tl){var g=[];tl.forEach(function(t){var k=t.goals.join('|'),last=g[g.length-1];if(last&&last.k===k)last.to=t.month;else g.push({k:k,from:t.month,to:t.month,total:t.total,goals:t.goals})});return g}
+function chart(tl){if(!tl.length)return '';var max=Math.max.apply(null,tl.map(function(t){return t.total}))||1,W=640,H=180,B=24,n=tl.length,bw=(W-10)/n;
+var s='<svg viewBox="0 0 '+W+' '+(H+B)+'" width="100%" role="img" aria-label="Bar chart of the total to save each month" style="max-width:40rem">';
+tl.forEach(function(t,i){var h=Math.max(1,(H-18)*t.total/max),x=5+i*bw;s+='<rect x="'+(x+1).toFixed(1)+'" y="'+(H-h).toFixed(1)+'" width="'+Math.max(1,bw-2).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" style="fill:var(--accent)"><title>'+md(t.month)+': '+f(t.total)+'</title></rect>';
+if(i===0||i===n-1||(n>6&&i%Math.ceil(n/6)===0&&n-1-i>=Math.ceil(n/12)))s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H+16)+'" text-anchor="middle" font-size="12" fill="currentColor">'+md(t.month)+'</text>'});
+s+='<text x="5" y="12" font-size="12" fill="currentColor">Max '+f(max)+' / month</text>';return s+'</svg>'}
+function update(){var today=$('asof').value||iso(new Date()),r=SinkingFundCalc.plan(goals(),today);
+$('addRow').disabled=tb.rows.length>=MAX;$('count').textContent=tb.rows.length+' of '+MAX+' goals';
+var msg=[];if(r.invalid.length)msg.push('Check these goals (they need a target above zero and a target date): '+r.invalid.join(', ')+'.');
+var od=r.rows.filter(function(x){return x.overdue&&!x.done}).map(function(x){return x.name});if(od.length)msg.push('Target date already passed, so the full remaining amount is shown as due this month: '+od.join(', ')+'.');
+$('msg').textContent=msg.join(' ');
+var last=r.timeline.length?r.timeline[r.timeline.length-1].month:'';
+$('summary').innerHTML='<div><b>'+f(r.totalMonthly)+'</b><span>Total to save this month</span></div><div><b>'+f(r.totalRemaining)+'</b><span>Still to save across all goals</span></div><div><b>'+r.rows.filter(function(x){return!x.done}).length+' of '+r.rows.length+'</b><span>Goals still to fund</span></div><div><b>'+md(last)+'</b><span>Last month of saving</span></div>';
+document.querySelector('#results tbody').innerHTML=r.rows.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+f(x.remaining)+'</td><td>'+(x.done?'-':x.months+(x.overdue?' (overdue)':''))+'</td><td>'+(x.done?'Funded':f(x.monthly))+'</td><td>'+x.progress.toFixed(0)+'%</td></tr>'}).join('');
+$('chart').innerHTML=chart(r.timeline);
+document.querySelector('#timeline tbody').innerHTML=groups(r.timeline).map(function(g){return '<tr><td>'+md(g.from)+(g.to!==g.from?' to '+md(g.to):'')+'</td><td>'+f(g.total)+'</td><td>'+esc(g.goals.join(', '))+'</td></tr>'}).join('')}
+$('addRow').onclick=function(){if(tb.rows.length<MAX){row({n:'',t:'',s:'',d:''});update()}};
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);
+$('asof').value=iso(new Date());
+row({n:'Car insurance',t:1200,s:300,d:plus(6)});row({n:'Holiday',t:3000,s:500,d:plus(10)});row({n:'Gifts',t:800,s:100,d:plus(12)});row({n:'New laptop',t:1500,s:0,d:plus(18)});update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted Grade Calculator + Final Exam Score Needed (Free) | JH Labs</title>
+<meta name="description" content="Free weighted grade calculator: enter category weights and scores or points to get your weighted average and the score you need on the final exam.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/weighted-grade-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Weighted Grade Calculator + Final Exam Score Needed (Free) | JH Labs">
+<meta property="og:description" content="Free weighted grade calculator: enter category weights and scores or points to get your weighted average and the score you need on the final exam.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/weighted-grade-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Weighted Grade Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/weighted-grade-calculator.html",
+ "description": "Free weighted grade calculator: enter category weights and scores or points to get your weighted average and the score you need on the final exam.",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What if my weights do not add up to 100%?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator divides by the total weight you entered, so the weights are normalised automatically, and it shows a warning. Check your syllabus: a missing category or a typo is the usual cause."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I enter a percentage or points?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either. If you fill in points earned and points possible, the category score is earned / possible x 100 and the score % box is ignored. Otherwise the score % is used. Leave both empty for a category with no marks yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does it mean if the score needed is over 100%?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Even a perfect final would not lift your overall grade to the target under this weighting. The calculator also shows the highest overall grade you can still reach. Extra credit or curving, if your course has them, are not included."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my data saved or sent anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. All calculations happen in your browser and nothing is saved or transmitted. If you refresh the page, the example categories come back."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Weighted Grade Calculator with Final Exam Solver</h1>
+<p>Enter each grading category with its weight and your score (as a percentage or as points earned out of points possible) to get your weighted average, then see what you need on the final exam to finish on the grade you want.</p>
+<section class="tool" aria-label="Weighted grade calculator">
+<div class="rows"><table id="cats"><thead><tr><th>Category</th><th>Weight %</th><th>Score %</th><th>or points earned</th><th>out of</th><th></th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="addRow">Add category</button> <span id="count" class="meta"></span>
+<h3>What do I need on the final?</h3>
+<div class="grid2">
+<div><label for="fw">Final exam weight %</label><input id="fw" type="number" min="0" max="100" step="any" value="25"></div>
+<div><label for="target">Overall grade I want %</label><input id="target" type="number" min="0" step="any" value="85"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" id="summary" aria-live="polite"></div>
+<div class="rows"><table id="breakdown"><thead><tr><th>Category</th><th>Weight %</th><th>Normalised weight</th><th>Score %</th><th>Points towards average</th></tr></thead><tbody></tbody></table></div>
+</section>
+<h2>How the weighted grade is calculated</h2>
+<p>Each category's score is a percentage: either the score you typed, or points earned / points possible x 100. The weighted average multiplies each score by its weight, adds those up and divides by the total weight of the categories that have a score:</p>
+<p><code>weighted average = sum(weight x score) / sum(weight)</code></p>
+<p>Dividing by the total weight is what normalises the result. If your weights add up to 80 because the final has not happened yet, you get your average so far. If the weights you entered (including the final) do not add up to 100, the calculator still divides by their total but shows a warning, because it usually means a category is missing or mistyped. Categories with no score are left out until you enter one.</p>
+<p>For the final exam, with W the total weight of graded categories and Wf the final's weight:</p>
+<p><code>score needed = (target x (W + Wf) - sum(weight x score)) / Wf</code></p>
+<p><strong>Worked example.</strong> Homework 92% (weight 20), quizzes 34 out of 40 = 85% (weight 15), midterm 78% (weight 25) and a project of 46 out of 50 = 92% (weight 15). The sum of weight x score is 1,840 + 1,275 + 1,950 + 1,380 = 6,445 over a weight of 75, so the average so far is 85.93%. With a final worth 25% and a target of 85%, you need (85 x 100 - 6,445) / 25 = 82.2% on the final. Scoring 0 would leave you at 64.45% and a perfect 100 would give 89.45%.</p>
+<p class="meta">Results depend on the weights and scores you enter. Your school's rules (rounding, dropped scores, curving, extra credit, minimum exam marks) may differ, so check your syllabus or ask your teacher. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Teachers: see <a href="../posts/excel-gradebook-weighted-grades-missing-work-attendance.html">how to build a gradebook in Excel with weighted categories</a>, or the same weighted-average idea applied to staff in the <a href="../posts/employee-performance-bonus-calculator-excel-weighted-scorecard.html">weighted scorecard tutorial</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What if my weights do not add up to 100%?</summary><p>The calculator divides by the total weight you entered, so the weights are normalised automatically, and it shows a warning. Check your syllabus: a missing category or a typo is the usual cause.</p></details><details><summary>Should I enter a percentage or points?</summary><p>Either. If you fill in points earned and points possible, the category score is earned / possible x 100 and the score % box is ignored. Otherwise the score % is used. Leave both empty for a category with no marks yet.</p></details><details><summary>What does it mean if the score needed is over 100%?</summary><p>Even a perfect final would not lift your overall grade to the target under this weighting. The calculator also shows the highest overall grade you can still reach. Extra credit or curving, if your course has them, are not included.</p></details><details><summary>Is my data saved or sent anywhere?</summary><p>No. All calculations happen in your browser and nothing is saved or transmitted. If you refresh the page, the example categories come back.</p></details>
+<p>If you grade a whole class, the <a href="https://jhlabs.gumroad.com/" data-product="grades">Teacher Gradebook &amp; Attendance Tracker</a> (an Excel template, US$12) is available in the JH Labs store, with weighted categories, missing and excused work, letter grades and attendance. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="weighted-grade-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},tb=document.querySelector('#cats tbody'),MAX=15;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function p(n){return n==null||!isFinite(n)?'-':(Math.round(n*100)/100).toLocaleString(undefined,{maximumFractionDigits:2})+'%'}
+function n2(n){return (Math.round(n*100)/100).toLocaleString(undefined,{maximumFractionDigits:2})}
+function row(d){var tr=document.createElement('tr');
+tr.innerHTML='<td><input class="n" aria-label="Category name"></td><td><input class="w" type="number" min="0" step="any" aria-label="Weight percent"></td><td><input class="s" type="number" min="0" step="any" aria-label="Score percent"></td><td><input class="e" type="number" min="0" step="any" aria-label="Points earned"></td><td><input class="p" type="number" min="0" step="any" aria-label="Points possible"></td><td><button type="button" aria-label="Remove category">&times;</button></td>';
+tr.querySelector('.n').value=d.n;tr.querySelector('.w').value=d.w;tr.querySelector('.s').value=d.s==null?'':d.s;tr.querySelector('.e').value=d.e==null?'':d.e;tr.querySelector('.p').value=d.p==null?'':d.p;
+tr.querySelector('button').onclick=function(){tr.remove();update()};tb.appendChild(tr)}
+function cats(){return Array.prototype.map.call(tb.rows,function(r,i){return{name:r.querySelector('.n').value||'Category '+(i+1),weight:r.querySelector('.w').value,score:r.querySelector('.s').value,earned:r.querySelector('.e').value,possible:r.querySelector('.p').value}})}
+function update(){var c=cats(),r=WeightedGradeCalc.weighted(c),fin=WeightedGradeCalc.neededOnFinal(c,$('fw').value,$('target').value);
+$('addRow').disabled=tb.rows.length>=MAX;$('count').textContent=tb.rows.length+' of '+MAX+' categories';
+var msg=[],tw=fin.valid?fin.totalWeight:r.totalWeight;
+if(Math.abs(tw-100)>1e-6)msg.push('Your weights'+(fin.valid?' (including the final)':'')+' add up to '+p(tw)+', not 100%. The results are normalised: each weight is divided by the total.');
+if(r.negative)msg.push('Weights cannot be negative.');
+if(r.ungraded.length)msg.push('No score yet, left out: '+r.ungraded.join(', ')+'.');
+$('msg').textContent=msg.join(' ');
+var need='-',lab='Score needed on the final';
+if(fin.valid&&r.average!==null){need=p(fin.needed);if(fin.secured){need='0%';lab='Target already secured (even a 0 on the final)'}else if(!fin.achievable)lab='Needed on the final: above 100%, not reachable'}
+else if(fin.valid){need=p($('target').value*1);lab='Score needed on the final (no other grades yet)'}
+$('summary').innerHTML='<div><b>'+p(r.average)+'</b><span>Weighted average so far</span></div><div><b>'+need+'</b><span>'+lab+'</span></div><div><b>'+(fin.valid?p(fin.ifHundred):'-')+'</b><span>Overall with 100% on the final</span></div><div><b>'+(fin.valid?p(fin.ifZero):'-')+'</b><span>Overall with 0% on the final</span></div>';
+document.querySelector('#breakdown tbody').innerHTML=r.rows.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+n2(x.weight)+'</td><td>'+(x.score!==null&&r.gradedWeight>0&&x.weight>0?p(x.weight/r.gradedWeight*100):'-')+'</td><td>'+p(x.score)+'</td><td>'+(x.contribution==null?'-':n2(x.contribution))+'</td></tr>'}).join('')}
+$('addRow').onclick=function(){if(tb.rows.length<MAX){row({n:'',w:''});update()}};
+document.querySelector('.tool').addEventListener('input',update);
+row({n:'Homework',w:20,s:92});row({n:'Quizzes',w:15,e:34,p:40});row({n:'Midterm',w:25,s:78});row({n:'Project',w:15,e:46,p:50});update();
+})();
+</script>
+</body>
+</html>

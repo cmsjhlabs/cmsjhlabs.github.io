@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Cost Calculator: Monthly, Yearly &amp; 5-Year Totals (Free) | JH Labs</title>
+<meta name="description" content="Free subscription cost calculator: add weekly, monthly, quarterly, yearly or every-N-days bills and see the monthly, yearly and 5-year cost of each.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/subscription-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Subscription Cost Calculator: Monthly, Yearly &amp; 5-Year Totals (Free) | JH Labs">
+<meta property="og:description" content="Free subscription cost calculator: add weekly, monthly, quarterly, yearly or every-N-days bills and see the monthly, yearly and 5-year cost of each.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/subscription-cost-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Subscription Cost Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/subscription-cost-calculator.html",
+ "description": "Free subscription cost calculator: add weekly, monthly, quarterly, yearly or every-N-days bills and see the monthly, yearly and 5-year cost of each.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why is a weekly bill not just the amount times 4?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A month is longer than four weeks. A year has 365 / 7 = 52.14 weeks, so a weekly bill costs amount x 52.14 a year, or about 4.35 times the amount each month. Multiplying by 4 understates it by about 8%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I enter a bill that renews every 28 or 90 days?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose \"Every N days\" as the cycle and type the number of days. The yearly cost is amount x 365 / N, and the monthly cost is that divided by 12."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the 5-year cost include price rises?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is simply the yearly cost times five at today's prices. Subscriptions often go up over time, so treat it as a lower estimate of what you would pay if you kept everything."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my data saved or sent anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. All calculations happen in your browser and nothing is saved or transmitted. If you refresh the page, the example list comes back."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Subscription Cost Calculator</h1>
+<p>List your subscriptions and recurring bills, whatever their billing cycle, and see what each one really costs per month, per year and over five years, plus your totals. Weekly and every-N-days bills are converted with 365 days a year, so nothing is underestimated.</p>
+<section class="tool" aria-label="Subscription cost calculator">
+<div class="rows"><table id="subs"><thead><tr><th>Subscription</th><th>Amount</th><th>Billing cycle</th><th>Every N days</th><th></th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="addRow">Add subscription</button> <span id="count" class="meta"></span>
+<div class="grid2">
+<div><label for="sort">Sort results by</label><select id="sort"><option value="desc">Highest monthly cost first</option><option value="asc">Lowest monthly cost first</option><option value="name">Name</option><option value="none">Order entered</option></select></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" id="summary" aria-live="polite"></div>
+<div id="chart"></div>
+<div class="rows"><table id="results"><thead><tr><th>Subscription</th><th>Billed</th><th>Per month</th><th>Per year</th><th>Over 5 years</th><th>Share</th></tr></thead><tbody></tbody><tfoot><tr><th>Total</th><th></th><th id="fM"></th><th id="fY"></th><th id="f5"></th><th></th></tr></tfoot></table></div>
+</section>
+<h2>How the subscription cost is calculated</h2>
+<p>Bills arrive on different cycles, so the calculator turns every one into a yearly figure first and then divides by 12 for the monthly cost. Month-based cycles use the number of months in the cycle; day-based cycles use 365 days a year:</p>
+<ul>
+<li><strong>Monthly:</strong> yearly = amount x 12</li>
+<li><strong>Quarterly:</strong> yearly = amount x 4 (amount / 3 per month)</li>
+<li><strong>Yearly:</strong> yearly = amount (amount / 12 per month)</li>
+<li><strong>Weekly:</strong> yearly = amount x 365 / 7</li>
+<li><strong>Every N days:</strong> yearly = amount x 365 / N</li>
+</ul>
+<p>Monthly = yearly / 12 and the 5-year cost = yearly x 5. The share column is each row's part of the total monthly cost, which makes the few bills that dominate the total easy to spot. Leap years are ignored, so a weekly bill can be a few cents off a real calendar year.</p>
+<p><strong>Worked example.</strong> The starting list has video streaming at 15.99 a month, music at 11.99 a month, cloud storage at 99.00 a year, a news app at 3.50 a week, design software at 29.97 a quarter and a meal kit at 60.00 every 14 days. The news app is 3.50 x 365 / 7 / 12 = 15.21 a month, almost as much as streaming. The meal kit is 60 x 365 / 14 / 12 = 130.36 a month, more than everything else combined. The total is 191.79 a month, 2,301.43 a year and 11,507.13 over five years at today's prices.</p>
+<p class="meta">This is a planning tool, not financial advice. Prices, taxes and currency conversion vary, and providers change their prices. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want to track due dates and free trials too? Read <a href="../posts/track-subscriptions-excel-next-due-date-edate.html">how to track subscriptions in Excel with next due dates</a>, or fold the total into a <a href="../posts/monthly-budget-excel-track-spending.html">monthly budget in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Why is a weekly bill not just the amount times 4?</summary><p>A month is longer than four weeks. A year has 365 / 7 = 52.14 weeks, so a weekly bill costs amount x 52.14 a year, or about 4.35 times the amount each month. Multiplying by 4 understates it by about 8%.</p></details><details><summary>How do I enter a bill that renews every 28 or 90 days?</summary><p>Choose "Every N days" as the cycle and type the number of days. The yearly cost is amount x 365 / N, and the monthly cost is that divided by 12.</p></details><details><summary>Does the 5-year cost include price rises?</summary><p>No. It is simply the yearly cost times five at today's prices. Subscriptions often go up over time, so treat it as a lower estimate of what you would pay if you kept everything.</p></details><details><summary>Is my data saved or sent anywhere?</summary><p>No. All calculations happen in your browser and nothing is saved or transmitted. If you refresh the page, the example list comes back.</p></details>
+<p>If you would rather keep a running list with next due dates, free-trial end dates and a month-by-month cost view, the <a href="https://jhlabs.gumroad.com/" data-product="subs">Subscriptions &amp; Recurring Bills Tracker</a> (an Excel template, US$9) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="subscription-cost-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},tb=document.querySelector('#subs tbody'),MAX=25;
+var LABEL={weekly:'Weekly',monthly:'Monthly',quarterly:'Quarterly',yearly:'Yearly',days:'Every N days'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function f(n){return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function row(d){var tr=document.createElement('tr');
+tr.innerHTML='<td><input class="n" aria-label="Subscription name"></td><td><input class="a" type="number" min="0" step="any" aria-label="Amount per billing"></td><td><select class="c" aria-label="Billing cycle">'+SubscriptionCostCalc.CYCLES.map(function(c){return '<option value="'+c+'">'+LABEL[c]+'</option>'}).join('')+'</select></td><td><input class="d" type="number" min="1" step="any" aria-label="Every N days"></td><td><button type="button" aria-label="Remove subscription">&times;</button></td>';
+tr.querySelector('.n').value=d.n;tr.querySelector('.a').value=d.a;tr.querySelector('.c').value=d.c;tr.querySelector('.d').value=d.d||'';
+tr.querySelector('button').onclick=function(){tr.remove();update()};tb.appendChild(tr)}
+function rows(){return Array.prototype.map.call(tb.rows,function(r,i){var c=r.querySelector('.c').value,d=r.querySelector('.d');d.disabled=c!=='days';
+return{name:r.querySelector('.n').value||'Subscription '+(i+1),amount:r.querySelector('.a').value,cycle:c,days:d.value}})}
+function billed(x){return f(x.amount)+' '+(x.cycle==='days'?'every '+x.days+' days':LABEL[x.cycle].toLowerCase())}
+function chart(r){if(!r.rows.length)return '';var max=Math.max.apply(null,r.rows.map(function(x){return x.monthly}))||1,h=26,W=640,L=170,n=r.rows.length;
+var s='<svg viewBox="0 0 '+W+' '+(n*h+8)+'" width="100%" role="img" aria-label="Bar chart of monthly cost per subscription" style="max-width:40rem;color:inherit">';
+r.rows.forEach(function(x,i){var w=Math.max(1,(W-L-90)*x.monthly/max),y=4+i*h;
+s+='<text x="'+(L-6)+'" y="'+(y+16)+'" text-anchor="end" font-size="13" fill="currentColor">'+esc(x.name.length>22?x.name.slice(0,21)+'…':x.name)+'</text><rect x="'+L+'" y="'+(y+3)+'" width="'+w.toFixed(1)+'" height="'+(h-8)+'" rx="3" style="fill:var(--accent)"></rect><text x="'+(L+w+6).toFixed(1)+'" y="'+(y+16)+'" font-size="13" fill="currentColor">'+f(x.monthly)+'</text>'});
+return s+'</svg>'}
+function update(){var r=SubscriptionCostCalc.summarise(rows(),$('sort').value);
+$('addRow').disabled=tb.rows.length>=MAX;$('count').textContent=tb.rows.length+' of '+MAX+' rows';
+$('msg').textContent=r.invalid.length?'Check these rows (amount must be zero or more; "Every N days" needs a number of days above zero): '+r.invalid.join(', ')+'.':'';
+var top=r.rows.slice().sort(function(a,b){return b.monthly-a.monthly})[0];
+$('summary').innerHTML='<div><b>'+f(r.totalMonthly)+'</b><span>Total per month</span></div><div><b>'+f(r.totalYearly)+'</b><span>Total per year</span></div><div><b>'+f(r.totalFiveYear)+'</b><span>Cost over 5 years</span></div><div><b>'+(top?esc(top.name):'-')+'</b><span>Biggest monthly cost'+(top?' ('+f(top.monthly)+')':'')+'</span></div>';
+$('chart').innerHTML=chart(r);
+document.querySelector('#results tbody').innerHTML=r.rows.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+billed(x)+'</td><td>'+f(x.monthly)+'</td><td>'+f(x.yearly)+'</td><td>'+f(x.fiveYear)+'</td><td>'+x.share.toFixed(1)+'%</td></tr>'}).join('');
+$('fM').textContent=f(r.totalMonthly);$('fY').textContent=f(r.totalYearly);$('f5').textContent=f(r.totalFiveYear)}
+$('addRow').onclick=function(){if(tb.rows.length<MAX){row({n:'',a:'',c:'monthly'});update()}};
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);
+row({n:'Video streaming',a:15.99,c:'monthly'});row({n:'Music',a:11.99,c:'monthly'});row({n:'Cloud storage',a:99,c:'yearly'});row({n:'News app',a:3.5,c:'weekly'});row({n:'Design software',a:29.97,c:'quarterly'});row({n:'Meal kit',a:60,c:'days',d:14});update();
+})();
+</script>
+</body>
+</html>

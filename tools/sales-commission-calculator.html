@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Commission Calculator: Flat, Tiered Marginal &amp; Retroactive (Free) | JH Labs</title>
+<meta name="description" content="Free sales commission calculator: compare flat rate, tiered marginal and tiered retroactive commission, with quota attainment, base salary and up to 5 tiers.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/sales-commission-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Sales Commission Calculator: Flat, Tiered Marginal &amp; Retroactive (Free) | JH Labs">
+<meta property="og:description" content="Free sales commission calculator: compare flat rate, tiered marginal and tiered retroactive commission, with quota attainment, base salary and up to 5 tiers.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/sales-commission-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Sales Commission Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/sales-commission-calculator.html",
+ "description": "Free sales commission calculator: compare flat rate, tiered marginal and tiered retroactive commission, with quota attainment, base salary and up to 5 tiers.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the difference between marginal and retroactive commission tiers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With marginal tiers, each slice of sales is paid at the rate of the tier it falls in, like income-tax brackets. With retroactive tiers, once attainment reaches a tier, that tier's rate applies to all sales in the period. Retroactive always pays at least as much when rates rise with each tier."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does reaching exactly 100% of quota count as reaching the 100% tier?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In this calculator, yes: a tier is reached when attainment is equal to or above its start. Your plan document may word it differently, so check it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do the tiers start at a percentage of quota?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Most tiered plans are written in terms of quota attainment, so the same tier table works for reps with different quotas. A tier starting at 60% with a 40,000 quota starts at 24,000 of sales."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this the commission I will actually be paid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not necessarily. Real plans can add accelerators, caps, draws, clawbacks and rules about when a sale counts. This tool applies only the simple rules described on this page and is not payroll, tax or legal advice."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Sales Commission Calculator</h1>
+<p>Work out commission for one period three ways: a flat rate, tiered <strong>marginal</strong> (each band of sales at its own rate) and tiered <strong>retroactive</strong> (all sales at the rate of the highest tier reached). See quota attainment, the gap between the two tier methods and total pay with an optional base salary.</p>
+<section class="tool" aria-label="Sales commission calculator">
+<div class="grid2">
+<div><label for="sales">Sales for the period</label><input id="sales" type="number" min="0" step="any" value="50000"></div>
+<div><label for="quota">Quota for the period</label><input id="quota" type="number" min="0" step="any" value="40000"></div>
+<div><label for="flat">Flat commission rate (%)</label><input id="flat" type="number" min="0" step="any" value="6"></div>
+<div><label for="base">Base salary for the period (optional)</label><input id="base" type="number" min="0" step="any" placeholder="0"></div>
+</div>
+<h2 id="tiersH" style="font-size:1.05rem;margin-bottom:0">Tier table (up to 5 tiers)</h2>
+<p class="meta" style="margin-top:.2rem">Each tier starts at a % of quota. The first tier should start at 0%. The example rates are only an illustration.</p>
+<div class="rows"><table id="tiers" aria-labelledby="tiersH"><thead><tr><th scope="col">Tier</th><th scope="col">Starts at (% of quota)</th><th scope="col">Rate (%)</th><th scope="col">Sales in band</th><th scope="col">Marginal commission</th><th scope="col"><span class="meta">Remove</span></th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="add">Add tier</button> <button type="button" id="reset">Reset example tiers</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oAtt">-</b><span id="lAtt">Quota attainment</span></div>
+<div><b id="oFlat">-</b><span id="lFlat">Flat rate commission</span></div>
+<div><b id="oMarg">-</b><span id="lMarg">Tiered marginal commission</span></div>
+<div><b id="oRetro">-</b><span id="lRetro">Tiered retroactive commission</span></div>
+<div><b id="oDiff">-</b><span>Retroactive minus marginal</span></div>
+<div><b id="oPay">-</b><span id="lPay">Total pay (base + commission)</span></div>
+</div>
+<p id="note" class="meta"></p>
+<figure style="margin:0">
+<svg id="chart" viewBox="0 0 640 280" width="100%" role="img" aria-labelledby="chartT" style="max-width:40rem;background:var(--bg);border:1px solid var(--border);border-radius:8px"><title id="chartT">Commission at different sales levels</title></svg>
+<figcaption class="meta">Commission from zero to 150% of quota (or beyond your sales figure). Solid: marginal. Dashed: retroactive. Dotted: flat rate. The vertical line marks your sales.</figcaption>
+</figure>
+</section>
+<h2>How the commission is calculated</h2>
+<p>Enter the credited sales and the quota for one period, a flat rate to compare against, and your tier table. Attainment is <strong>sales / quota</strong>. Each tier starts at a percentage of quota, so a tier starting at 60% with a 40,000 quota begins at 24,000 of sales. Tiers are sorted by their start, blank rows are ignored, and a tier counts as reached when attainment is equal to or above its start.</p>
+<ul>
+<li><strong>Flat rate:</strong> sales &times; flat rate.</li>
+<li><strong>Tiered marginal:</strong> the sum, for every tier, of (sales inside that tier's band) &times; (that tier's rate). This works like income-tax brackets: going into a higher tier only raises the rate on the sales above its start.</li>
+<li><strong>Tiered retroactive:</strong> sales &times; (rate of the highest tier reached). Once you reach a tier, its rate applies to every sale in the period.</li>
+<li><strong>Total pay:</strong> base salary + commission, shown for both tier methods.</li>
+</ul>
+<p><strong>Worked example.</strong> Quota 40,000 and sales 50,000, so attainment is 125%. Tiers start at 0%, 60%, 100% and 130% with rates of 4%, 6%, 9% and 12%. Marginal: 24,000 &times; 4% + 16,000 &times; 6% + 10,000 &times; 9% = 960 + 960 + 900 = 2,820. Retroactive: 125% reaches the 100% tier, so 50,000 &times; 9% = 4,500. Same sales, a difference of 1,680. A flat 6% would pay 3,000.</p>
+<p>The chart shows why retroactive plans have a "cliff": at 99% of quota the example pays 39,600 &times; 6% = 2,376, and one more 400 sale lifts it to 40,000 &times; 9% = 3,600. The marginal line has no jumps, only a steeper slope after each tier start.</p>
+<p class="meta">This is a generic calculator, not payroll, tax or legal advice. It does not apply accelerators, caps, draws, clawbacks, splits or timing rules (for example paying only on paid invoices). Your signed commission plan decides what is owed. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the difference between marginal and retroactive commission tiers?</summary><p>With marginal tiers, each slice of sales is paid at the rate of the tier it falls in, like income-tax brackets. With retroactive tiers, once attainment reaches a tier, that tier's rate applies to all sales in the period. Retroactive always pays at least as much when rates rise with each tier.</p></details><details><summary>Does reaching exactly 100% of quota count as reaching the 100% tier?</summary><p>In this calculator, yes: a tier is reached when attainment is equal to or above its start. Your plan document may word it differently, so check it.</p></details><details><summary>Why do the tiers start at a percentage of quota?</summary><p>Most tiered plans are written in terms of quota attainment, so the same tier table works for reps with different quotas. A tier starting at 60% with a 40,000 quota starts at 24,000 of sales.</p></details><details><summary>Is this the commission I will actually be paid?</summary><p>Not necessarily. Real plans can add accelerators, caps, draws, clawbacks and rules about when a sale counts. This tool applies only the simple rules described on this page and is not payroll, tax or legal advice.</p></details>
+<p>If you pay commission to a team, the <a href="https://jhlabs.gumroad.com/" data-product="commission">Sales Commission Tracker &amp; Calculator</a> (an Excel template, US$15) supports both tier methods, accelerators, caps, draws and a payout sheet per rep per month. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/sales-commission-calculator-excel-tiered-marginal-retroactive.html">how to calculate sales commission in Excel (tiered, marginal vs retroactive, caps and draws)</a>, <a href="../posts/simple-crm-excel-sales-pipeline-weighted-forecast.html">a simple CRM in Excel with a weighted sales forecast</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="commission-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},tb=document.querySelector('#tiers tbody'),C=CommissionCalc,NS='http://www.w3.org/2000/svg';
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function k(n){return Math.abs(n)>=1e6?(Math.round(n/1e5)/10)+'M':Math.abs(n)>=1e3?(Math.round(n/100)/10)+'k':String(Math.round(n))}
+function p(n){return (Math.round(n*100)/100)+'%'}
+function addRow(t){if(tb.rows.length>=C.MAX_TIERS)return;var tr=document.createElement('tr');
+tr.innerHTML='<th scope="row" class="n"></th><td><input class="s" type="number" step="any" min="0"></td><td><input class="r" type="number" step="any" min="0"></td><td class="b"></td><td class="a"></td><td><button type="button" class="x">&times;</button></td>';
+tr.querySelector('.s').value=t?t.start:'';tr.querySelector('.r').value=t?t.rate:'';
+tr.querySelector('.x').onclick=function(){tr.remove();number();update()};tb.appendChild(tr);number()}
+function number(){Array.prototype.forEach.call(tb.rows,function(r,i){r.querySelector('.n').textContent=i+1;r.querySelector('.s').setAttribute('aria-label','Tier '+(i+1)+' starts at, % of quota');r.querySelector('.r').setAttribute('aria-label','Tier '+(i+1)+' rate, %');r.querySelector('.x').setAttribute('aria-label','Remove tier '+(i+1))});$('add').disabled=tb.rows.length>=C.MAX_TIERS}
+function fill(){tb.innerHTML='';C.DEFAULT_TIERS.forEach(addRow)}
+function el(n,a,txt){var e=document.createElementNS(NS,n);for(var x in a)e.setAttribute(x,a[x]);if(txt!=null)e.textContent=txt;return e}
+function chart(o,r){var s=$('chart');while(s.childNodes.length>1)s.removeChild(s.lastChild);if(!r.valid)return;
+var W=640,H=280,L=56,R=16,T=16,B=34,xmax=Math.max(r.quota*1.5,r.sales*1.1),pts=[],i,x;
+for(i=0;i<=120;i++)pts.push(xmax*i/120);r.tiers.forEach(function(t){x=r.quota*t.start/100;if(x>0&&x<xmax){pts.push(x-1e-6*xmax,x)}});pts.sort(function(a,b){return a-b});
+var ser=[[],[],[]],ymax=0;pts.forEach(function(v){var c=C.commission({sales:v,quota:o.quota,flatRate:o.flatRate,tiers:o.tiers});ser[0].push([v,c.marginal]);ser[1].push([v,c.retroactive]);ser[2].push([v,c.flat]);ymax=Math.max(ymax,c.marginal,c.retroactive,c.flat)});
+if(!(ymax>0))ymax=1;var X=function(v){return L+(W-L-R)*v/xmax},Y=function(v){return H-B-(H-T-B)*v/ymax};
+var g=el('g',{fill:'currentColor','font-size':'11'});s.appendChild(g);s.style.color='var(--muted)';
+for(i=0;i<=4;i++){g.appendChild(el('line',{x1:L,x2:W-R,y1:Y(ymax*i/4),y2:Y(ymax*i/4),stroke:'var(--border)'}));g.appendChild(el('text',{x:L-6,y:Y(ymax*i/4)+4,'text-anchor':'end'},k(ymax*i/4)))}
+for(i=0;i<=5;i++)g.appendChild(el('text',{x:X(xmax*i/5),y:H-B+16,'text-anchor':'middle'},k(xmax*i/5)));
+g.appendChild(el('text',{x:(L+W-R)/2,y:H-4,'text-anchor':'middle'},'Sales'));
+g.appendChild(el('line',{x1:X(r.quota),x2:X(r.quota),y1:T,y2:H-B,stroke:'var(--muted)','stroke-dasharray':'2 4'}));g.appendChild(el('text',{x:X(r.quota)+4,y:T+10},'Quota'));
+var st=[{c:'var(--accent)',d:''},{c:'#d9822b',d:'7 4'},{c:'var(--muted)',d:'2 3'}];
+ser.forEach(function(sr,j){s.appendChild(el('polyline',{points:sr.map(function(q){return X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)}).join(' '),fill:'none',stroke:st[j].c,'stroke-width':j==2?1.5:2.5,'stroke-dasharray':st[j].d}))});
+s.appendChild(el('line',{x1:X(r.sales),x2:X(r.sales),y1:T,y2:H-B,stroke:'var(--fg)','stroke-width':1}));
+['Marginal','Retroactive','Flat'].forEach(function(n,j){var y=T+6+j*15;s.appendChild(el('line',{x1:L+10,x2:L+34,y1:y,y2:y,stroke:st[j].c,'stroke-width':2.5,'stroke-dasharray':st[j].d}));s.appendChild(el('text',{x:L+40,y:y+4,fill:'var(--fg)','font-size':'11'},n))})}
+function update(){var tiers=Array.prototype.map.call(tb.rows,function(r){return{start:r.querySelector('.s').value,rate:r.querySelector('.r').value}});
+var o={sales:$('sales').value,quota:$('quota').value,flatRate:$('flat').value,tiers:tiers,baseSalary:$('base').value},r=C.commission(o),msg=[];
+Array.prototype.forEach.call(tb.rows,function(row){row.querySelector('.b').textContent='';row.querySelector('.a').textContent=''});
+if(!r.valid){if(r.noQuota)msg.push('Enter a quota above zero to use the tiers.');if(r.noTiers)msg.push('Add at least one tier.');if(r.negative)msg.push('Sales, rates and tier starts cannot be negative.');
+$('msg').textContent=msg.join(' ');['oAtt','oMarg','oRetro','oDiff','oPay'].forEach(function(i){$(i).textContent='-'});$('oFlat').textContent=f(r.flat);$('note').textContent='';chart(o,r);return}
+// show band results against the sorted tier order
+var rows=Array.prototype.slice.call(tb.rows).filter(function(row){return !(row.querySelector('.s').value.trim()===''&&row.querySelector('.r').value.trim()==='')});
+var order=rows.map(function(row){return{row:row,s:parseFloat(row.querySelector('.s').value)||0}});order.sort(function(a,b){return a.s-b.s});
+r.bands.forEach(function(b,i){if(!order[i])return;order[i].row.querySelector('.b').textContent=f(b.salesInBand);order[i].row.querySelector('.a').textContent=f(b.amount)});
+if(r.firstTierAboveZero)msg.push('Your first tier starts above 0%, so sales below it earn no tiered commission.');
+if(r.duplicate)msg.push('Two tiers start at the same %: the later one wins.');
+$('msg').textContent=msg.join(' ');
+var base=r.base>0;$('oAtt').textContent=p(r.attainment);$('oFlat').textContent=f(r.flat);$('oMarg').textContent=f(r.marginal);$('oRetro').textContent=f(r.retroactive);
+$('lRetro').textContent='Tiered retroactive ('+p(r.retroRate)+' on all sales)';$('lMarg').textContent='Tiered marginal (effective '+p(r.effectiveMarginalRate)+')';
+$('oDiff').textContent=f(r.difference);$('oPay').textContent=f(r.totalMarginal)+' / '+f(r.totalRetroactive);$('lPay').textContent=base?'Total pay with base: marginal / retroactive':'Total pay (add a base salary): marginal / retroactive';
+$('note').textContent=r.tierReached>=0?'Highest tier reached: tier '+(r.tierReached+1)+' (starts at '+p(r.tiers[r.tierReached].start)+' of quota). Flat rate total pay: '+f(r.totalFlat)+'.':'No tier reached yet.';
+chart(o,r)}
+$('add').onclick=function(){addRow();update();tb.rows[tb.rows.length-1].querySelector('.s').focus()};$('reset').onclick=function(){fill();update()};
+document.querySelector('.tool').addEventListener('input',update);fill();update();
+})();
+</script>
+</body>
+</html>
