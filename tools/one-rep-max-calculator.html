@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Rep Max Calculator: Epley, Brzycki and Lombardi 1RM</title>
+<meta name="description" content="Free one rep max calculator: estimate your 1RM from weight and reps with the Epley, Brzycki and Lombardi formulas, plus a %1RM training load table.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/one-rep-max-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="One Rep Max Calculator: Epley, Brzycki and Lombardi 1RM (Free) | JH Labs">
+<meta property="og:description" content="Free one rep max calculator: estimate your 1RM from weight and reps with the Epley, Brzycki and Lombardi formulas, plus a %1RM training load table.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/one-rep-max-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "One Rep Max Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/one-rep-max-calculator.html",
+ "description": "Free one rep max calculator: estimate your 1RM from weight and reps with the Epley, Brzycki and Lombardi formulas, plus a %1RM training load table.",
+ "applicationCategory": "HealthApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate my one rep max without testing it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lift a weight you can control for 2 to 10 good reps, then use a formula. With Epley, 100 kg for 5 reps gives 100 x (1 + 5 / 30) = 116.7 kg. Averaging Epley, Brzycki and Lombardi gives about 115.5 kg."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which 1RM formula is most accurate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "None is best for everyone. They agree closely at low reps and drift apart as reps rise: for 100 kg they span 112.5 to 117.5 kg at 5 reps but 128.2 to 144.0 kg at 12 reps. Averaging the three smooths out the differences, and all are most reliable between 2 and 10 reps."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the calculator stop at 12 reps?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The formulas were fitted to low-rep sets. Above about 12 reps, endurance matters more than strength and the estimates spread out quickly, so the calculator rejects higher reps rather than give a misleading number."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What weight should I use for 5 sets of 5?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many programs use about 80 to 85% of 1RM for sets of five. With an estimated 1RM of 115.5 kg, 80% is 92.4 kg, or 92.5 kg after rounding to the nearest 2.5 kg."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>One Rep Max Calculator</h1>
+<p>Enter a weight and the number of clean reps you did with it (1 to 12) to estimate your one rep max (1RM) with three common formulas: Epley, Brzycki and Lombardi. The average of the three drives a training load table from 50% to 100% of 1RM, rounded to loads you can actually put on a bar.</p>
+
+<section class="tool" aria-labelledby="h-a">
+<h2 id="h-a">Estimate your 1RM</h2>
+<div class="grid2">
+<div><label for="w">Weight lifted</label><input id="w" type="number" min="0" step="any" value="100"></div>
+<div><label for="r">Reps completed (1 to 12)</label><input id="r" type="number" min="1" max="12" step="1" value="5"></div>
+<div><label for="u">Unit</label><select id="u"><option value="kg">kg</option><option value="lb">lb</option></select></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="o1">-</b><span>Estimated 1RM (average)</span></div>
+<div><b id="o2">-</b><span>Epley</span></div>
+<div><b id="o3">-</b><span>Brzycki</span></div>
+<div><b id="o4">-</b><span>Lombardi</span></div>
+<div><b id="o5">-</b><span>Range of the three</span></div>
+<div><b id="o6">-</b><span>Average in the other unit</span></div>
+</div>
+<p id="f"><code>-</code></p>
+<h3>Training loads by % of 1RM</h3>
+<div class="rows"><table id="pct"><thead><tr><th>% of 1RM</th><th>Load</th><th id="rh">Rounded (2.5 kg)</th><th>Approx. reps</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<h2>How it's calculated</h2>
+<p>With weight <code>w</code> lifted for <code>r</code> reps:</p>
+<ul>
+<li><strong>Epley:</strong> <code>1RM = w &times; (1 + r / 30)</code></li>
+<li><strong>Brzycki:</strong> <code>1RM = w &times; 36 / (37 - r)</code></li>
+<li><strong>Lombardi:</strong> <code>1RM = w &times; r<sup>0.10</sup></code></li>
+<li><strong>Average:</strong> the mean of the three. A single rep is your 1RM, so 1 rep returns the weight itself for every formula (plain Epley would add 3.3%).</li>
+<li><strong>Load table:</strong> <code>load = average 1RM &times; % / 100</code>, rounded to the nearest 2.5 kg or 5 lb. Approximate reps use the Brzycki formula in reverse, <code>reps = 37 - 36 &times; % / 100</code>, rounded.</li>
+<li>Reps must be a whole number from 1 to 12, and the weight above zero. 1 lb = 0.45359237 kg exactly.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> 100 kg for 5 reps gives Epley 100 &times; (1 + 5 / 30) = 116.67 kg, Brzycki 100 &times; 36 / 32 = 112.50 kg and Lombardi 100 &times; 5<sup>0.10</sup> = 117.46 kg. The average is 115.54 kg (254.7 lb), so 80% for a working set is 92.4 kg, or 92.5 kg on the bar.</p>
+<p class="meta">Estimates only, not medical or training advice. Formulas assume a hard set taken close to failure with good technique, and real maxes vary with the lift, training age and fatigue. Do not attempt a true max without a spotter or safety arms, and check with a qualified professional if you have an injury or health condition. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the formulas explained, with Excel versions? Read <a href="../posts/one-rep-max-formulas-epley-brzycki.html">one rep max formulas: Epley, Brzycki and Lombardi</a>. For tracking habits alongside training, see <a href="../posts/habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate my one rep max without testing it?</h3>
+<p>Lift a weight you can control for 2 to 10 good reps, then use a formula. With Epley, 100 kg for 5 reps gives 100 x (1 + 5 / 30) = 116.7 kg. Averaging Epley, Brzycki and Lombardi gives about 115.5 kg.</p>
+<h3>Which 1RM formula is most accurate?</h3>
+<p>None is best for everyone. They agree closely at low reps and drift apart as reps rise: for 100 kg they span 112.5 to 117.5 kg at 5 reps but 128.2 to 144.0 kg at 12 reps. Averaging the three smooths out the differences, and all are most reliable between 2 and 10 reps.</p>
+<h3>Why does the calculator stop at 12 reps?</h3>
+<p>The formulas were fitted to low-rep sets. Above about 12 reps, endurance matters more than strength and the estimates spread out quickly, so the calculator rejects higher reps rather than give a misleading number.</p>
+<h3>What weight should I use for 5 sets of 5?</h3>
+<p>Many programs use about 80 to 85% of 1RM for sets of five. With an estimated 1RM of 115.5 kg, 80% is 92.4 kg, or 92.5 kg after rounding to the nearest 2.5 kg.</p>
+<p>To log every session, track estimated 1RMs and spot personal records over the year, the <a href="https://jhlabs.gumroad.com/" data-product="workout">Workout Log &amp; Strength Progress Tracker 2027</a> (an Excel template, US$9) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/one-rep-max-formulas-epley-brzycki.html">one rep max formulas with worked examples and Excel</a>, <a href="../posts/habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker in Excel</a>, the <a href="percentage-change-calculator.html">percentage change calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="one-rep-max-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f(n,d){d=d===undefined?2:d;return n!==null&&isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):'-'}
+function g(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+var MSG={weight:'Enter the weight lifted, above zero.',reps:'Enter whole reps from 1 to 12. Estimates above 12 reps are unreliable.'};
+function update(){
+var r=OneRepMax.estimate({weight:$('w').value,reps:$('r').value,unit:$('u').value}),tb=document.querySelector('#pct tbody');
+$('msg').textContent=r.valid?'':r.errors.map(function(e){return MSG[e]}).join(' ');
+if(!r.valid){['o1','o2','o3','o4','o5','o6'].forEach(function(i){$(i).textContent='-'});$('f').firstChild.textContent='-';tb.innerHTML='';return}
+var u=' '+r.unit;
+$('o1').textContent=f(r.average)+u;$('o2').textContent=f(r.epley)+u;$('o3').textContent=f(r.brzycki)+u;$('o4').textContent=f(r.lombardi)+u;
+$('o5').textContent=f(r.low)+' to '+f(r.high)+u;$('o6').textContent=f(r.averageOther,1)+' '+r.otherUnit;
+$('f').firstChild.textContent=r.reps===1?'1 rep: the 1RM is the weight itself, '+f(r.weight)+u:'('+f(r.epley)+' + '+f(r.brzycki)+' + '+f(r.lombardi)+') / 3 = '+f(r.average)+u;
+$('rh').textContent='Rounded ('+g(r.step)+' '+r.unit+')';
+tb.innerHTML=r.table.map(function(x){return '<tr><td>'+x.pct+'%</td><td>'+f(x.load,1)+u+'</td><td>'+g(x.rounded)+u+'</td><td>'+x.reps+'</td></tr>'}).join('');
+}
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

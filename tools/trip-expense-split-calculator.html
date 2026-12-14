@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Expense Split Calculator: Who Owes Whom</title>
+<meta name="description" content="Free trip expense split calculator: who paid what, split among everyone or selected people, each person's balance and the fewest transfers to settle up.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/trip-expense-split-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Trip Expense Split Calculator: Who Owes Whom and How to Settle Up (Free) | JH Labs">
+<meta property="og:description" content="Free trip expense split calculator: who paid what, split among everyone or selected people, each person's balance and the fewest transfers to settle up.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/trip-expense-split-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<style>.who label{display:inline-block;font-weight:400;margin:0 .6rem 0 0;white-space:nowrap}.who input{width:auto;margin-right:.2rem}#transfers li{margin:.2rem 0}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Trip Expense Split Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/trip-expense-split-calculator.html",
+ "description": "Free trip expense split calculator: who paid what, split among everyone or selected people, each person's balance and the fewest transfers to settle up.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you split trip expenses fairly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Record who paid for each expense and who shared it. Each person's balance is what they paid minus their share of every expense they were part of. Positive balances are owed money, negative balances owe money, and the balances always add up to zero."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out who owes whom after a trip?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Settle the balances, not the individual expenses. The largest debtor pays the largest creditor as much as one of them needs, then repeat. With four people that takes at most three transfers, instead of one payment per shared bill."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens to the leftover cents when a bill does not split evenly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator works in whole cents. 182.35 split four ways is 45.5875 each, so three people pay 45.59 and one pays 45.58. The leftover cents go one each to the first people in the split, so the shares always add back to the bill exactly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I leave someone out of an expense?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Untick the people who were not part of it, for example a dinner one person skipped. Their share of that expense is zero and the cost is split among the people who stay ticked."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Trip Expense Split Calculator</h1>
+<p>Add who is on the trip (up to 8 people), then each shared expense: who paid, how much, and who it should be split among. The calculator shows what everyone paid, their fair share and their balance, then the fewest simple transfers that settle everything. All maths is done in whole cents, so the totals always reconcile.</p>
+
+<section class="tool" aria-labelledby="h-a">
+<h2 id="h-a">1. People</h2>
+<div class="grid2">
+<div><label for="np">Number of people</label><select id="np"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+</div>
+<div class="grid2" id="names"><div><label for="p0">Person 1</label><input id="p0" class="pn" type="text" maxlength="24" value="Alex"></div><div><label for="p1">Person 2</label><input id="p1" class="pn" type="text" maxlength="24" value="Bea"></div><div><label for="p2">Person 3</label><input id="p2" class="pn" type="text" maxlength="24" value="Chris"></div><div><label for="p3">Person 4</label><input id="p3" class="pn" type="text" maxlength="24" value="Dana"></div><div><label for="p4">Person 5</label><input id="p4" class="pn" type="text" maxlength="24" value=""></div><div><label for="p5">Person 6</label><input id="p5" class="pn" type="text" maxlength="24" value=""></div><div><label for="p6">Person 7</label><input id="p6" class="pn" type="text" maxlength="24" value=""></div><div><label for="p7">Person 8</label><input id="p7" class="pn" type="text" maxlength="24" value=""></div></div>
+<h2 id="h-b">2. Expenses</h2>
+<div class="rows"><table id="ex"><thead><tr><th>Expense</th><th>Paid by</th><th>Amount</th><th>Split among</th><th></th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="addRow">Add expense</button> <button type="button" id="clear">Clear expenses</button> <span id="count" class="meta"></span>
+<p id="msg" class="warn" role="alert"></p>
+<h2 id="h-c">3. Balances and settle-up</h2>
+<div class="out" aria-live="polite">
+<div><b id="o1">-</b><span>Total spent</span></div>
+<div><b id="o2">-</b><span>Expenses counted</span></div>
+<div><b id="o3">-</b><span>Transfers to settle up</span></div>
+</div>
+<div class="rows"><table id="bal"><thead><tr><th>Person</th><th>Paid</th><th>Fair share</th><th>Balance</th></tr></thead><tbody></tbody><tfoot><tr><th>Total</th><th id="tP"></th><th id="tS"></th><th id="tN"></th></tr></tfoot></table></div>
+<ol id="transfers" aria-live="polite"></ol>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Shares:</strong> each expense is converted to cents and divided by the number of people it is split among: <code>share = floor(cents / people)</code>. The leftover cents (<code>cents - share &times; people</code>) go one each to the first people in the split, so the shares add back to the bill exactly.</li>
+<li><strong>Balance:</strong> <code>balance = total paid - total fair share</code>. A positive balance is owed money; a negative balance owes money. The balances always sum to zero.</li>
+<li><strong>Settle-up:</strong> the person who owes the most pays the person owed the most, the smaller of the two amounts. That clears at least one person, so repeat until everyone is at zero. With n people it never takes more than n - 1 transfers.</li>
+<li>Rows with a blank amount are ignored. An amount below zero, or an expense with nobody ticked, is flagged and not counted.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Four friends spend 1,342.35: Alex pays 640.00 for accommodation, Bea 420.00 for car hire and fuel, Chris 182.35 for groceries, all split four ways, and Dana 100.00 for a dinner Chris skipped. Balances: Alex +296.07, Bea +76.08, Chris -128.24, Dana -243.91. Settle-up: Dana pays Alex 243.91, Chris pays Bea 76.08, and Chris pays Alex 52.16. Three transfers instead of eleven.</p>
+<p class="meta">General information only. The calculator splits costs equally among the people ticked on each line; for unequal arrangements (one room shared by two, for example) enter separate lines. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method and an Excel version with SUMIFS? Read <a href="../posts/split-trip-expenses-who-owes-whom.html">how to split trip expenses and work out who owes whom</a>. For a household budget, see <a href="../posts/monthly-budget-excel-track-spending.html">a monthly budget in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you split trip expenses fairly?</h3>
+<p>Record who paid for each expense and who shared it. Each person's balance is what they paid minus their share of every expense they were part of. Positive balances are owed money, negative balances owe money, and the balances always add up to zero.</p>
+<h3>How do I work out who owes whom after a trip?</h3>
+<p>Settle the balances, not the individual expenses. The largest debtor pays the largest creditor as much as one of them needs, then repeat. With four people that takes at most three transfers, instead of one payment per shared bill.</p>
+<h3>What happens to the leftover cents when a bill does not split evenly?</h3>
+<p>The calculator works in whole cents. 182.35 split four ways is 45.5875 each, so three people pay 45.59 and one pays 45.58. The leftover cents go one each to the first people in the split, so the shares always add back to the bill exactly.</p>
+<h3>Can I leave someone out of an expense?</h3>
+<p>Yes. Untick the people who were not part of it, for example a dinner one person skipped. Their share of that expense is zero and the cost is split among the people who stay ticked.</p>
+<p>To plan the itinerary, budget each day and track what the trip actually cost, the <a href="https://jhlabs.gumroad.com/" data-product="travel">Travel Planner &amp; Trip Budget</a> (an Excel template, US$9) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/split-trip-expenses-who-owes-whom.html">splitting trip expenses: the net-balance method and Excel</a>, <a href="../posts/monthly-budget-excel-track-spending.html">a monthly budget in Excel</a>, the <a href="fuel-cost-calculator.html">fuel cost calculator</a>, the <a href="subscription-cost-calculator.html">subscription cost calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="trip-split-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},tb=document.querySelector('#ex tbody'),MAX=30,P=TripSplit.MAX_PEOPLE;
+function f(n){return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function n(){return +$('np').value}
+function names(){var a=[];for(var i=0;i<n();i++)a.push($('p'+i).value);return a}
+function shown(i){var v=$('p'+i).value.trim();return v||'Person '+(i+1)}
+function row(d){var tr=document.createElement('tr'),k=tb.rows.length+1,opts='',box='';
+for(var i=0;i<P;i++){opts+='<option value="'+i+'">'+esc(shown(i))+'</option>';box+='<label data-i="'+i+'"><input type="checkbox" value="'+i+'"'+(!d.among||d.among.indexOf(i)>=0?' checked':'')+'><span>'+esc(shown(i))+'</span></label>'}
+tr.innerHTML='<td><input class="d" aria-label="Expense '+k+' description"></td><td><select class="p" aria-label="Expense '+k+' paid by">'+opts+'</select></td><td><input class="a" type="number" min="0" step="0.01" aria-label="Expense '+k+' amount"></td><td class="who" role="group" aria-label="Expense '+k+' split among">'+box+'</td><td><button type="button" aria-label="Remove expense '+k+'">&times;</button></td>';
+tr.querySelector('.d').value=d.d||'';tr.querySelector('.p').value=String(d.p||0);tr.querySelector('.a').value=d.a===undefined?'':d.a;
+tr.querySelector('button').onclick=function(){tr.remove();update()};tb.appendChild(tr)}
+function sync(){var k=n();for(var i=0;i<P;i++)$('p'+i).parentNode.style.display=i<k?'':'none';
+Array.prototype.forEach.call(tb.rows,function(tr){var s=tr.querySelector('.p');if(+s.value>=k)s.value='0';
+Array.prototype.forEach.call(s.options,function(o,i){o.textContent=shown(i);o.hidden=o.disabled=i>=k});
+Array.prototype.forEach.call(tr.querySelectorAll('.who label'),function(l,i){l.querySelector('span').textContent=shown(i);l.style.display=i<k?'':'none'})})}
+function expenses(){var k=n();return Array.prototype.map.call(tb.rows,function(tr){var among=[];
+Array.prototype.forEach.call(tr.querySelectorAll('.who input'),function(c,i){if(c.checked&&i<k)among.push(i)});
+return {payer:tr.querySelector('.p').value,amount:tr.querySelector('.a').value,among:among,label:tr.querySelector('.d').value}})}
+function update(){sync();var r=TripSplit.calculate(names(),expenses()),b=document.querySelector('#bal tbody');
+$('addRow').disabled=tb.rows.length>=MAX;$('count').textContent=tb.rows.length+' of '+MAX+' rows';
+$('msg').textContent=r.valid?'':'Check expense row'+(r.rowErrors.length>1?'s ':' ')+r.rowErrors.map(function(i){return i+1}).join(', ')+': the amount must be zero or more and at least one person must be ticked.';
+if(!r.valid){['o1','o2','o3','tP','tS','tN'].forEach(function(i){$(i).textContent='-'});b.innerHTML='';$('transfers').innerHTML='';return}
+$('o1').textContent=f(r.total);$('o2').textContent=r.count;$('o3').textContent=r.transfers.length;
+b.innerHTML=r.people.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+f(p.paid)+'</td><td>'+f(p.share)+'</td><td>'+(p.netCents>0?'+':'')+f(p.net)+(p.netCents>0?' (is owed)':p.netCents<0?' (owes)':' (square)')+'</td></tr>'}).join('');
+var sp=0,ss=0;r.people.forEach(function(p){sp+=Math.round(p.paid*100);ss+=Math.round(p.share*100)});$('tP').textContent=f(sp/100);$('tS').textContent=f(ss/100);$('tN').textContent=f(0);
+$('transfers').innerHTML=r.transfers.length?r.transfers.map(function(t){return '<li><strong>'+esc(t.fromName)+'</strong> pays <strong>'+esc(t.toName)+'</strong> '+f(t.amount)+'</li>'}).join(''):'<li>Everyone is square: no transfers needed.</li>'}
+[{d:'Accommodation',p:0,a:'640.00'},{d:'Car hire and fuel',p:1,a:'420.00'},{d:'Groceries',p:2,a:'182.35'},{d:'Dinner (Chris skipped)',p:3,a:'100.00',among:[0,1,3]}].forEach(row);
+$('addRow').onclick=function(){if(tb.rows.length<MAX){row({p:0});update()}};
+$('clear').onclick=function(){tb.innerHTML='';row({p:0});update()};
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

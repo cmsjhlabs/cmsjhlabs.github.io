@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Split Trip Expenses and Work Out Who Owes Whom</title>
+<meta name="description" content="Split shared trip costs fairly with the net-balance method, settle up in the fewest transfers, handle leftover cents and build it in Excel with SUMIFS.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/split-trip-expenses-who-owes-whom.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Split Trip Expenses and Work Out Who Owes Whom (with Excel) | JH Labs">
+<meta property="og:description" content="Split shared trip costs fairly with the net-balance method, settle up in the fewest transfers, handle leftover cents and build it in Excel with SUMIFS.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/split-trip-expenses-who-owes-whom.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Split Trip Expenses and Work Out Who Owes Whom (with Excel)",
+ "description": "Split shared trip costs fairly with the net-balance method, settle up in the fewest transfers, handle leftover cents and build it in Excel with SUMIFS.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/split-trip-expenses-who-owes-whom.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Split Trip Expenses and Work Out Who Owes Whom (with Excel)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Group trips generate a pile of small debts. One person books the accommodation, another pays for fuel, someone covers the groceries, and one dinner only three of you went to. The cleaner approach is to work out one balance per person and then settle those balances in as few payments as possible. This guide walks through the net-balance method, the settle-up algorithm with a full worked example, how to handle cents that do not divide evenly, and an Excel set-up with SUMIFS. Every figure was checked in Python and again in JavaScript.</p>
+
+<aside class="note"><p><strong>Just want the answer?</strong> The free <a href="../tools/trip-expense-split-calculator.html">Trip Expense Split Calculator</a> handles up to 8 people, expenses split among everyone or selected people, and shows each balance plus the settle-up transfers. Its defaults are the example below.</p></aside>
+
+<h2>The net-balance method</h2>
+<p>For every expense you need three facts: who paid, how much, and who shared it. From those, each person gets two totals:</p>
+<pre><code>paid       = sum of every expense this person paid for
+fair share = sum of (amount / people sharing) for every expense they were part of
+balance    = paid - fair share</code></pre>
+<p>A positive balance means the group owes that person money. A negative balance means they owe the group. Because every dollar paid is also somebody's share, the balances always add up to exactly zero, which makes a handy check.</p>
+
+<h2>A worked example</h2>
+<p>Four friends, Alex, Bea, Chris and Dana, share a long weekend:</p>
+<table>
+<thead><tr><th>Expense</th><th>Paid by</th><th>Amount</th><th>Split among</th></tr></thead>
+<tbody>
+<tr><td>Accommodation</td><td>Alex</td><td>640.00</td><td>All four</td></tr>
+<tr><td>Car hire and fuel</td><td>Bea</td><td>420.00</td><td>All four</td></tr>
+<tr><td>Groceries</td><td>Chris</td><td>182.35</td><td>All four</td></tr>
+<tr><td>Dinner</td><td>Dana</td><td>100.00</td><td>Alex, Bea, Dana</td></tr>
+</tbody></table>
+<p>The trip cost 1,342.35. Accommodation is 160.00 each and the car 105.00 each. Groceries are 182.35 / 4 = 45.5875 each, and the dinner 100.00 / 3 = 33.333 each for the three who went. Working in whole cents (see the next section), the totals are:</p>
+<table>
+<thead><tr><th>Person</th><th>Paid</th><th>Fair share</th><th>Balance</th></tr></thead>
+<tbody>
+<tr><td>Alex</td><td>640.00</td><td>343.93</td><td>+296.07</td></tr>
+<tr><td>Bea</td><td>420.00</td><td>343.92</td><td>+76.08</td></tr>
+<tr><td>Chris</td><td>182.35</td><td>310.59</td><td>-128.24</td></tr>
+<tr><td>Dana</td><td>100.00</td><td>343.91</td><td>-243.91</td></tr>
+<tr><td><strong>Total</strong></td><td>1,342.35</td><td>1,342.35</td><td>0.00</td></tr>
+</tbody></table>
+<p>Chris's share is lower because he skipped the dinner. Alex and Bea are owed money; Chris and Dana owe it.</p>
+
+<h2>Handling cents that do not divide evenly</h2>
+<p>182.35 split four ways is 45.5875, which is not a real amount of money. If you round every share to 45.59, the four shares add up to 182.36, a cent more than the receipt. The fix is to work in whole cents:</p>
+<pre><code>cents     = 18235
+base      = floor(18235 / 4) = 4558
+leftover  = 18235 - 4558 x 4 = 3
+shares    = 45.59, 45.59, 45.59, 45.58</code></pre>
+<p>The leftover cents go one each to the first people in the split. The shares must add back to the bill exactly, or the balances will not sum to zero. The dinner works the same way: 10,000 cents / 3 is 3,333 with one left over, so Alex's share is 33.34 and Bea's and Dana's are 33.33.</p>
+
+<h2>Settling up in the fewest transfers</h2>
+<p>Repaying each bill separately would take eleven payments here: three people repay Alex, three repay Bea, three repay Chris and two repay Dana. Settling the balances instead takes at most one fewer transfer than there are people. The greedy method is simple:</p>
+<ol>
+<li>Find the person who owes the most (the most negative balance) and the person owed the most (the most positive).</li>
+<li>The debtor pays the creditor the smaller of the two amounts. That brings at least one of them to zero.</li>
+<li>Update both balances and repeat until everyone is at zero.</li>
+</ol>
+<p>Applied to the example:</p>
+<pre><code>Start:  Alex +296.07  Bea +76.08  Chris -128.24  Dana -243.91
+1. Dana pays Alex  243.91   ->  Alex +52.16  Bea +76.08  Chris -128.24  Dana 0
+2. Chris pays Bea   76.08   ->  Alex +52.16  Bea 0       Chris -52.16   Dana 0
+3. Chris pays Alex  52.16   ->  everyone 0</code></pre>
+<p>Three transfers instead of eleven. In step 2 the largest creditor is Bea (76.08 beats Alex's remaining 52.16), so Chris pays her first. Each step clears at least one person, which is why n people never need more than n - 1 transfers. It is not always the absolute minimum in unusual cases, but it is close and easy to check.</p>
+
+<h2>Setting it up in Excel</h2>
+<p>Use one sheet for expenses and one for the summary. On the <strong>Expenses</strong> sheet: date in A, description in B, paid by in C, amount in D, then one column per person (E to H for Alex to Dana) holding 1 if they share that expense and 0 if not.</p>
+<pre><code>People sharing (I2):   =SUM(E2:H2)
+Alex's share (J2):     =IF($I2=0,0,$D2*E2/$I2)   fill right to M2 for Dana</code></pre>
+<p>On the <strong>Summary</strong> sheet, put the names in A2:A5:</p>
+<pre><code>Paid (B2):        =SUMIFS(Expenses!$D:$D,Expenses!$C:$C,A2)
+Fair share (C2):  =SUM(Expenses!J:J)     (K:K for Bea, and so on)
+Balance (D2):     =ROUND(B2-C2,2)
+Check:            =SUM(D2:D5)            should be 0.00</code></pre>
+<p>To find each settle-up step, copy the balances into a working column F and use:</p>
+<pre><code>Owes most:   =INDEX(A2:A5,MATCH(MIN(F2:F5),F2:F5,0))
+Owed most:   =INDEX(A2:A5,MATCH(MAX(F2:F5),F2:F5,0))
+Amount:      =MIN(MAX(F2:F5),-MIN(F2:F5))</code></pre>
+<p>Record the transfer, add the amount to the debtor's working balance, subtract it from the creditor's, and repeat until <code>=MAX(F2:F5)</code> returns 0.</p>
+<p>One difference to watch: the spreadsheet splits in fractions of a cent and rounds only the final balance, giving Alex +296.08 and Dana -243.92, a cent away from the whole-cent method. Both versions reconcile here, but with many uneven splits, rounding at the end can leave a stray cent, so always look at the check cell.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Splitting everything equally.</strong> If someone skipped an activity, leave them out of that line instead of adjusting by hand later.</li>
+<li><strong>Forgetting who paid is also a sharer.</strong> The payer's own share still counts in their fair share.</li>
+</ul>
+<p>This guide is general information only. For uneven arrangements, such as a couple sharing one room, enter separate lines so each cost is split among the right people.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the easiest way to split group trip costs?</h3>
+<p>Log each expense with who paid and who shared it, work out one balance per person (paid minus fair share), then settle the balances. That avoids repaying every bill separately.</p>
+<h3>How many payments does it take to settle up?</h3>
+<p>At most one fewer than the number of people. Four people need at most three transfers, however many expenses there were.</p>
+<h3>What if someone did not take part in an expense?</h3>
+<p>Leave them out of that line. Their share of it is zero, and the cost is divided among the people who did take part, so the dinner above is split three ways.</p>
+<h3>Why do the shares not add up to the receipt?</h3>
+<p>Rounding each share separately can add or lose a cent. Split in whole cents and give the leftover cents to one person each, so 182.35 four ways is 45.59, 45.59, 45.59 and 45.58.</p>
+
+<h2>Split your own trip</h2>
+<p>Use the free <a href="../tools/trip-expense-split-calculator.html">Trip Expense Split Calculator</a> to get balances and settle-up transfers in seconds. For everyday spending at home, see our guide to <a href="monthly-budget-excel-track-spending.html">a monthly budget in Excel</a>. To plan the itinerary, budget each day and track what the trip really cost, the <a href="https://jhlabs.gumroad.com/" data-product="travel">Travel Planner &amp; Trip Budget</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="fuel-consumption-formula-l-100km-mpg.html">fuel consumption and trip fuel cost</a>, <a href="event-budget-excel-break-even-attendees.html">an event budget in Excel</a>, <a href="sinking-funds-excel-savings-goals-monthly-amount.html">sinking funds for savings goals</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Rep Max Formulas: Epley, Brzycki and Lombardi (1RM)</title>
+<meta name="description" content="Estimate your one rep max with the Epley, Brzycki and Lombardi formulas: worked examples, a %1RM load table, Excel formulas and the limits of 1RM estimates.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/one-rep-max-formulas-epley-brzycki.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="One Rep Max Formulas: Epley, Brzycki and Lombardi (with Excel) | JH Labs">
+<meta property="og:description" content="Estimate your one rep max with the Epley, Brzycki and Lombardi formulas: worked examples, a %1RM load table, Excel formulas and the limits of 1RM estimates.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/one-rep-max-formulas-epley-brzycki.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "One Rep Max Formulas: Epley, Brzycki and Lombardi (with Excel)",
+ "description": "Estimate your one rep max with the Epley, Brzycki and Lombardi formulas: worked examples, a %1RM load table, Excel formulas and the limits of 1RM estimates.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/one-rep-max-formulas-epley-brzycki.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>One Rep Max Formulas: Epley, Brzycki and Lombardi (with Excel)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Your one rep max (1RM) is the heaviest weight you can lift once with good form. It is the number most strength programs are built around, because working sets are prescribed as a percentage of it. Testing a true max is tiring and carries more risk than a normal set, so most lifters estimate it instead from a heavier set of a few reps. This guide covers the three most widely used estimation formulas, worked examples, a percentage table for planning training loads, how to log it all in Excel, and where the estimates stop being trustworthy. Every figure was checked in Python and again in JavaScript.</p>
+
+<aside class="note"><p><strong>Just need the number?</strong> The free <a href="../tools/one-rep-max-calculator.html">One Rep Max Calculator</a> takes a weight and 1 to 12 reps, returns all three estimates and their average, and builds a rounded %1RM load table in kg or lb. Its defaults are the first example below.</p></aside>
+
+<h2>The three formulas</h2>
+<p>Each formula takes the weight lifted, <code>w</code>, and the reps completed, <code>r</code>, from a hard set taken close to failure:</p>
+<pre><code>Epley:    1RM = w x (1 + r / 30)
+Brzycki:  1RM = w x 36 / (37 - r)
+Lombardi: 1RM = w x r^0.10</code></pre>
+<p>Epley adds 3.33% for every rep. Brzycki grows slowly at first and then faster, because the denominator shrinks towards zero as reps approach 37. Lombardi uses a power curve, so each extra rep adds a little less than the one before. A single rep is already a 1RM, so for <code>r = 1</code> the answer should be the weight itself. Brzycki and Lombardi do that naturally; plain Epley would add 3.3%, so calculators (ours included) return <code>w</code> for one rep.</p>
+
+<h2>Worked examples</h2>
+<p><strong>100 kg for 5 reps.</strong></p>
+<pre><code>Epley:    100 x (1 + 5 / 30) = 116.67 kg
+Brzycki:  100 x 36 / 32      = 112.50 kg
+Lombardi: 100 x 5^0.10       = 117.46 kg
+Average:  (116.67 + 112.50 + 117.46) / 3 = 115.54 kg</code></pre>
+<p>The three disagree by about 5 kg. That spread is a useful reminder that a 1RM estimate is a range, not a precise figure. The average, 115.54 kg, is a sensible single number, and in pounds it is 254.7 lb (1 lb = 0.45359237 kg exactly).</p>
+<p><strong>225 lb for 8 reps.</strong> Epley gives 225 x (1 + 8 / 30) = 285.0 lb, Brzycki 225 x 36 / 29 = 279.3 lb and Lombardi 225 x 8<sup>0.10</sup> = 277.0 lb, for an average of 280.4 lb.</p>
+<p>The formulas agree closely at low reps and drift apart as reps rise. For the same 100 kg bar:</p>
+<table>
+<thead><tr><th>Reps</th><th>Epley</th><th>Brzycki</th><th>Lombardi</th><th>Average</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td></tr>
+<tr><td>2</td><td>106.7</td><td>102.9</td><td>107.2</td><td>105.6</td></tr>
+<tr><td>3</td><td>110.0</td><td>105.9</td><td>111.6</td><td>109.2</td></tr>
+<tr><td>5</td><td>116.7</td><td>112.5</td><td>117.5</td><td>115.5</td></tr>
+<tr><td>8</td><td>126.7</td><td>124.1</td><td>123.1</td><td>124.6</td></tr>
+<tr><td>10</td><td>133.3</td><td>133.3</td><td>125.9</td><td>130.9</td></tr>
+<tr><td>12</td><td>140.0</td><td>144.0</td><td>128.2</td><td>137.4</td></tr>
+</tbody></table>
+<p>At 10 reps Epley and Brzycki give exactly the same answer (both multiply by 4/3), while Lombardi is about 7 kg lower. At 12 reps the spread is nearly 16 kg.</p>
+
+<h2>A %1RM table for training loads</h2>
+<p>Once you have an estimate, working loads are a percentage of it: <code>load = 1RM x % / 100</code>. Round to something you can load on the bar, usually 2.5 kg or 5 lb. The approximate reps column runs the Brzycki formula backwards, <code>reps = 37 - 36 x % / 100</code>, as a guide to how many reps a load allows. With the 115.54 kg average:</p>
+<table>
+<thead><tr><th>% of 1RM</th><th>Load (kg)</th><th>Rounded (2.5 kg)</th><th>Approx. reps</th></tr></thead>
+<tbody>
+<tr><td>100%</td><td>115.5</td><td>115</td><td>1</td></tr>
+<tr><td>95%</td><td>109.8</td><td>110</td><td>3</td></tr>
+<tr><td>90%</td><td>104.0</td><td>105</td><td>5</td></tr>
+<tr><td>85%</td><td>98.2</td><td>97.5</td><td>6</td></tr>
+<tr><td>80%</td><td>92.4</td><td>92.5</td><td>8</td></tr>
+<tr><td>75%</td><td>86.7</td><td>87.5</td><td>10</td></tr>
+<tr><td>70%</td><td>80.9</td><td>80</td><td>12</td></tr>
+<tr><td>60%</td><td>69.3</td><td>70</td><td>15</td></tr>
+<tr><td>50%</td><td>57.8</td><td>57.5</td><td>19</td></tr>
+</tbody></table>
+<p>For the 225 lb example, 75% of 280.4 lb is 210.3 lb, which rounds to 210 lb.</p>
+
+<h2>Logging it in Excel</h2>
+<p>Keep one row per top set: date in A, exercise in B, weight in C and reps in D. Then add the estimates in the next columns:</p>
+<pre><code>Epley (E2):     =IF(D2=1,C2,C2*(1+D2/30))
+Brzycki (F2):   =C2*36/(37-D2)
+Lombardi (G2):  =C2*D2^0.1
+Average (H2):   =AVERAGE(E2:G2)
+80% load (I2):  =MROUND(H2*0.8,2.5)
+Best squat:     =MAXIFS(H:H,B:B,"Squat")</code></pre>
+<ul>
+<li><strong>Guard the rep range:</strong> wrap the average in <code>=IF(AND(D2&gt;=1,D2&lt;=12),AVERAGE(E2:G2),"")</code> so a high-rep set does not show a misleading max.</li>
+<li><strong>Pounds:</strong> use <code>=MROUND(H2*0.8,5)</code>, or convert with <code>=CONVERT(H2,"kg","lbm")</code>.</li>
+<li><strong>Progress:</strong> plot column H for one exercise over time. Different weight and rep combinations become comparable, so 105 kg x 4 (119.0 kg Epley) and 95 kg x 8 (120.3 kg) can be compared with 100 kg x 5 (116.7 kg).</li>
+</ul>
+
+<h2>Limits of 1RM estimates</h2>
+<ul>
+<li><strong>Reps matter most.</strong> The formulas were fitted to low-rep sets. Between 2 and 10 reps they are usually within a few percent; beyond 12 the error grows quickly, which is why our calculator rejects more than 12.</li>
+<li><strong>The set must be hard.</strong> Five easy reps with three left in the tank underestimates your max. Estimates assume you stopped close to failure with consistent form.</li>
+<li><strong>Lifts and people differ.</strong> Trained lifters often manage more reps at a given percentage on squats than on presses, and endurance-trained people do more reps at every percentage.</li>
+<li><strong>Fatigue moves the number.</strong> Sleep, earlier sets and time of day can shift an estimate by several percent, so watch trends rather than single sessions.</li>
+</ul>
+<p>This guide is general information, not medical or training advice. Never attempt a true max without a spotter or safety arms, and speak to a qualified professional if you have an injury or health condition.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Epley formula?</h3>
+<p>1RM = weight x (1 + reps / 30). 100 kg for 5 reps gives 100 x (1 + 5 / 30) = 116.7 kg. It adds 3.33% of the weight for each rep.</p>
+<h3>Is Epley or Brzycki more accurate?</h3>
+<p>Neither wins for everyone. Brzycki reads lower at low reps and higher above 10, and the two match exactly at 10 reps. Averaging them with Lombardi gives a steadier figure.</p>
+<h3>How many reps should I use to estimate my max?</h3>
+<p>A hard set of 3 to 6 reps gives the most reliable estimate. Sets above 10 reps depend more on muscular endurance, and above 12 reps the formulas are not worth trusting.</p>
+<h3>How do I calculate 80% of my one rep max?</h3>
+<p>Multiply the 1RM by 0.8 and round to a loadable weight. 80% of 115.54 kg is 92.43 kg, which rounds to 92.5 kg with 2.5 kg steps; in Excel use =MROUND(H2*0.8,2.5).</p>
+
+<h2>Work out your own numbers</h2>
+<p>Use the free <a href="../tools/one-rep-max-calculator.html">One Rep Max Calculator</a> to get all three estimates and a rounded load table in seconds. If you track routines as well as lifts, see our guide to <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks in Excel</a>. To log every session, track estimated maxes and spot personal records through the year, the <a href="https://jhlabs.gumroad.com/" data-product="workout">Workout Log &amp; Strength Progress Tracker 2027</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="percentage-change-formula-increase-decrease.html">the percentage change formula</a>, <a href="study-schedule-assignment-tracker-excel.html">a study schedule tracker in Excel</a>, <a href="weekly-meal-planner-excel-grocery-list-sumif-roundup.html">a weekly meal planner in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
