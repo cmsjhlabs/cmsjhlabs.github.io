@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Formula with Monthly Contributions, Explained</title>
+<meta name="description" content="The compound interest formula with monthly contributions: worked examples, compounding frequency compared, a year-by-year table and the spreadsheet FV version.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/compound-interest-formula-monthly-contributions.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Compound Interest Formula with Monthly Contributions (Worked Examples) | JH Labs">
+<meta property="og:description" content="The compound interest formula with monthly contributions: worked examples, compounding frequency compared, a year-by-year table and the spreadsheet FV version.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/compound-interest-formula-monthly-contributions.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Compound Interest Formula with Monthly Contributions (Worked Examples)",
+ "description": "The compound interest formula with monthly contributions: worked examples, compounding frequency compared, a year-by-year table and the spreadsheet FV version.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/compound-interest-formula-monthly-contributions.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Compound Interest Formula with Monthly Contributions (Worked Examples)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Compound interest means you earn interest on your interest, and given enough time the growth on past growth outweighs the money you put in. Most people do not just make one deposit, though: they start with a lump sum and add something every month. This guide gives the formula for both parts, works through a full example, compares compounding frequencies, shows a year-by-year table and gives the one-line spreadsheet version. Every figure below was checked with a separate Python calculation and with the code behind our free calculator, so the numbers match.</p>
+
+<aside class="note"><p><strong>Want the answer without the maths?</strong> The free <a href="../tools/compound-interest-calculator.html">Compound Interest Calculator</a> runs in your browser. Enter a starting amount, rate, years, compounding frequency and a monthly contribution, and it shows the final balance, the interest earned and a year-by-year table. Its defaults (10,000 at 5% compounded monthly for 10 years, plus 200 a month) are the example below.</p></aside>
+
+<h2>The two parts of the formula</h2>
+<p>Split the balance into what your starting amount becomes and what your contributions become, then add them.</p>
+<p><strong>1. The starting amount (lump sum):</strong></p>
+<pre><code>FV of lump sum = P x (1 + r / k)^(k x t)</code></pre>
+<ul>
+<li><strong>P</strong> is the starting amount (the principal).</li>
+<li><strong>r</strong> is the annual interest rate as a decimal (5% = 0.05).</li>
+<li><strong>k</strong> is how many times a year interest is compounded: 1 annually, 4 quarterly, 12 monthly, 365 daily.</li>
+<li><strong>t</strong> is the number of years.</li>
+</ul>
+<p><strong>2. The monthly contributions (an annuity):</strong></p>
+<pre><code>FV of contributions = C x ((1 + i)^m - 1) / i</code></pre>
+<ul>
+<li><strong>C</strong> is the amount added at the end of each month.</li>
+<li><strong>i</strong> is the interest rate per month. With monthly compounding it is simply <code>r / 12</code>.</li>
+<li><strong>m</strong> is the number of monthly contributions: <code>12 x t</code>.</li>
+</ul>
+<p>The total is <code>FV = P x (1 + r / k)^(k x t) + C x ((1 + i)^m - 1) / i</code>, and the interest earned is that total minus everything you put in: <code>P + C x m</code>.</p>
+
+<h2>Worked example: 10,000 plus 200 a month at 5%</h2>
+<p>You start with 10,000, add 200 at the end of every month, and earn 5% a year compounded monthly for 10 years.</p>
+<pre><code>i = 0.05 / 12 = 0.0041667
+m = 10 x 12 = 120
+(1 + i)^120 = 1.647009
+
+starting amount:  10,000 x 1.647009              = 16,470.09
+contributions:    200 x (1.647009 - 1) / 0.0041667 = 31,056.46
+final balance:    16,470.09 + 31,056.46          = 47,526.55</code></pre>
+<p>You put in 10,000 + 200 x 120 = <strong>34,000</strong>, so <strong>13,526.55</strong> of the 47,526.55 is interest.</p>
+
+<h2>Year by year: where compounding kicks in</h2>
+<p>Keep the same plan going for 30 years and watch the interest column. Early on it is small; later it dwarfs the deposits.</p>
+<table>
+<thead><tr><th>Year</th><th>Total put in</th><th>Total interest</th><th>Balance</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>12,400</td><td>567.39</td><td>12,967.39</td></tr>
+<tr><td>5</td><td>22,000</td><td>4,434.80</td><td>26,434.80</td></tr>
+<tr><td>10</td><td>34,000</td><td>13,526.55</td><td>47,526.55</td></tr>
+<tr><td>20</td><td>58,000</td><td>51,333.14</td><td>109,333.14</td></tr>
+<tr><td>30</td><td>82,000</td><td>129,129.17</td><td>211,129.17</td></tr>
+</tbody></table>
+<p>By year 30, interest (129,129.17) is more than one and a half times what you deposited. The second decade added about 37,800 of interest; the third added almost 77,800. Time does most of the work, which is why starting early matters more than starting big.</p>
+
+<h2>Does the compounding frequency matter?</h2>
+<p>Less than the advertising suggests. Here is 10,000 at 5% for 10 years, with and without 200 a month. For frequencies other than monthly, the calculator converts the rate to an equivalent monthly rate, <code>i = (1 + r / k)^(k / 12) - 1</code>, so the monthly contributions earn the same effective rate.</p>
+<table>
+<thead><tr><th>Compounded</th><th>Lump sum only</th><th>With 200 a month</th></tr></thead>
+<tbody>
+<tr><td>Annually</td><td>16,288.95</td><td>47,161.58</td></tr>
+<tr><td>Quarterly</td><td>16,436.19</td><td>47,458.30</td></tr>
+<tr><td>Monthly</td><td>16,470.09</td><td>47,526.55</td></tr>
+<tr><td>Daily</td><td>16,486.65</td><td>47,559.87</td></tr>
+</tbody></table>
+<p>Going from annual to daily compounding adds under 200 on the lump sum over 10 years. To compare accounts that compound differently, use the <strong>effective annual rate</strong>: <code>(1 + r / k)^k - 1</code>. At 5% compounded monthly that is 1.004167^12 - 1 = <strong>5.116%</strong>.</p>
+
+<h2>Contributions only: starting from zero</h2>
+<p>If you start with nothing, the lump-sum part is zero and only the annuity formula is left. Saving 500 a month at 7% compounded monthly for 30 years:</p>
+<pre><code>i = 0.07 / 12 = 0.0058333,  m = 360
+FV = 500 x ((1.0058333)^360 - 1) / 0.0058333 = 609,985.50</code></pre>
+<p>You deposit 500 x 360 = 180,000, and the other <strong>429,985.50</strong> is compound growth. Remember that real investment returns go up and down from year to year; a steady 7% is an assumption, not a promise.</p>
+
+<h2>Contributions at the start of the month</h2>
+<p>The formulas above assume each contribution goes in at the end of the month. If you pay in at the start, every contribution earns one extra month of interest, so multiply the contributions part by <code>(1 + i)</code>. In the main example that raises it from 31,056.46 to 31,185.86 and the final balance to 47,655.95, a difference of about 129 over 10 years.</p>
+
+<h2>At 0% interest</h2>
+<p>With no interest the formula for contributions divides by zero, so use the plain sum: <code>FV = P + C x m</code>. 10,000 plus 200 a month for 10 years is exactly <strong>34,000</strong>. The calculator handles this case automatically.</p>
+
+<h2>The rule of 72</h2>
+<p>For a quick mental check on a lump sum, divide 72 by the annual rate to estimate how many years it takes to double. At 6%, 72 / 6 = 12 years. The exact answer for annual compounding is 11.9 years, and 10,000 at 6% for 12 years grows to 20,121.96, so the rule is close.</p>
+
+<h2>The spreadsheet version</h2>
+<p>Excel and Google Sheets do the whole calculation with FV. As with other finance functions, money you pay in is entered as negative to get a positive result:</p>
+<pre><code>=FV(5%/12, 120, -200, -10000)        returns 47,526.55
+=FV(5%/12, 120, -200, -10000, 1)     returns 47,655.95 (contributions at the start)
+=FV(7%/12, 360, -500, 0)             returns 609,985.50</code></pre>
+<p>FV assumes the rate per period matches the payment period, so for monthly contributions use a monthly rate. For a balance at each year end, put the year number in a column and use <code>=FV(5%/12, A2*12, -200, -10000)</code>, filled down.</p>
+
+<h2>What the formula does not include</h2>
+<p>The result assumes a fixed rate and contributions that never change. Real rates change, investment returns vary, and fees, tax and inflation all reduce what the money is really worth. This guide is general information only, not financial advice.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for compound interest with monthly contributions?</h3>
+<p>Add the growth of the starting amount, P x (1 + r/k)^(k x t), to the growth of the contributions, C x ((1 + i)^m - 1) / i, where i is the monthly rate and m the number of months. 10,000 plus 200 a month at 5% for 10 years gives 47,526.55.</p>
+<h3>Is daily compounding much better than monthly?</h3>
+<p>Not really. On 10,000 at 5% for 10 years, daily compounding gives 16,486.65 against 16,470.09 monthly, a difference of about 17. Compare accounts by their effective annual rate instead.</p>
+<h3>How much of my balance is interest?</h3>
+<p>Subtract everything you put in from the final balance. In the main example, 47,526.55 - 34,000 = 13,526.55. After 30 years of the same plan, interest is 129,129.17 of a 211,129.17 balance.</p>
+<h3>What if the interest rate is 0%?</h3>
+<p>The balance is just the starting amount plus every contribution: 10,000 + 200 x 120 = 34,000. There is no interest, so nothing compounds.</p>
+
+<h2>Work out your own numbers</h2>
+<p>To see your final balance, interest earned and a year-by-year table with any compounding frequency, use the free <a href="../tools/compound-interest-calculator.html">Compound Interest Calculator</a>. If you are saving towards something specific, our guide on <a href="how-long-to-save-for-a-goal-formula.html">how long it takes to save for a goal</a> runs the same maths the other way round. If you want to log real deposits against several goals, the <a href="https://jhlabs.gumroad.com/" data-product="savings">Savings Goals &amp; Sinking Funds Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="how-long-to-save-for-a-goal-formula.html">how long to save for a goal</a>, <a href="sinking-fund-calculator-how-much-to-save-per-month.html">how much to save per month for a sinking fund</a>, <a href="how-to-calculate-net-worth.html">how to calculate net worth</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

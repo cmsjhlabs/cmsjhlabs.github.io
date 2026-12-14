@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reorder Point Calculator with Safety Stock and EOQ (Free)</title>
+<meta name="description" content="Free reorder point calculator: daily usage x lead time + safety stock, the max-minus-average safety stock method, and an optional EOQ order quantity.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/reorder-point-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Reorder Point Calculator with Safety Stock and EOQ (Free) | JH Labs">
+<meta property="og:description" content="Free reorder point calculator: daily usage x lead time + safety stock, the max-minus-average safety stock method, and an optional EOQ order quantity.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/reorder-point-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Reorder Point Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/reorder-point-calculator.html",
+ "description": "Free reorder point calculator: daily usage x lead time + safety stock, the max-minus-average safety stock method, and an optional EOQ order quantity.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you calculate a reorder point?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reorder point = average daily usage x average lead time in days + safety stock. Selling 20 units a day with a 7-day lead time and 160 units of safety stock, you reorder when stock falls to 20 x 7 + 160 = 300 units."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is safety stock calculated with the simple method?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Safety stock = maximum daily usage x maximum lead time - average daily usage x average lead time. With a busiest day of 30 units and a longest lead time of 10 days, that is 30 x 10 - 20 x 7 = 160 units."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is EOQ and when should I use it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The economic order quantity, EOQ = square root of (2 x annual demand x cost per order / holding cost per unit per year), is the order size that balances ordering costs against storage costs. 7,300 units a year, 50 per order and 2 per unit per year gives about 604 units."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Reorder Point Calculator</h1>
+<p>Find the stock level at which to place your next order, so new stock arrives before you run out. Work out safety stock from your busiest day and slowest delivery, or enter your own, and optionally get the economic order quantity (EOQ) for how much to order.</p>
+<section class="tool" aria-label="Reorder point calculator">
+<div class="grid2">
+<div><label for="avgDaily">Average daily usage (units)</label><input id="avgDaily" type="number" min="0" step="any" value="20"></div>
+<div><label for="avgLead">Average lead time (days)</label><input id="avgLead" type="number" min="0" step="any" value="7"></div>
+<div><label for="ssMethod">Safety stock</label><select id="ssMethod"><option value="maxavg">Calculate: max usage x max lead - average usage x average lead</option><option value="manual">Enter my own</option></select></div>
+<div id="wMaxDaily"><label for="maxDaily">Maximum daily usage (units)</label><input id="maxDaily" type="number" min="0" step="any" value="30"></div>
+<div id="wMaxLead"><label for="maxLead">Maximum lead time (days)</label><input id="maxLead" type="number" min="0" step="any" value="10"></div>
+<div id="wSafety" hidden><label for="safety">Safety stock (units)</label><input id="safety" type="number" min="0" step="any" value="100"></div>
+</div>
+<h3>Order quantity (optional)</h3>
+<div class="grid2">
+<div><label for="annualDemand">Annual demand (units; blank = daily usage x 365)</label><input id="annualDemand" type="number" min="0" step="any" value=""></div>
+<div><label for="orderCost">Cost per order</label><input id="orderCost" type="number" min="0" step="any" value="50"></div>
+<div><label for="holdingCost">Holding cost per unit per year</label><input id="holdingCost" type="number" min="0" step="any" value="2"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="o1">-</b><span>Reorder point (units)</span></div>
+<div><b id="o2">-</b><span>Usage during lead time</span></div>
+<div><b id="o3">-</b><span>Safety stock</span></div>
+<div><b id="o4">-</b><span>Economic order quantity (EOQ)</span></div>
+<div><b id="o5">-</b><span>Orders per year at the EOQ</span></div>
+<div><b id="o6">-</b><span>Days between orders</span></div>
+</div>
+<h3>Formula used</h3>
+<p id="formula"><code>-</code></p>
+</section>
+<h2>How it's calculated</h2>
+<p>The reorder point is the stock you expect to use while you wait for a delivery, plus a buffer for surprises:</p>
+<p><code>reorder point = average daily usage &times; average lead time + safety stock</code></p>
+<ul>
+<li><strong>Safety stock (simple max - average method):</strong> <code>maximum daily usage &times; maximum lead time - average daily usage &times; average lead time</code>. It covers a worst case of your busiest selling days during your slowest delivery. It is never below zero.</li>
+<li><strong>Economic order quantity:</strong> <code>EOQ = &radic;(2 &times; D &times; S / H)</code>, where D is annual demand in units, S is the cost of placing one order and H is the cost of holding one unit for a year. Orders per year are <code>D / EOQ</code> and days between orders are <code>365 &times; EOQ / D</code>.</li>
+<li>Usage and lead time must be in the same unit of time (days here). If you count in weeks, convert first.</li>
+</ul>
+<p><strong>Worked example.</strong> You sell 20 units a day on average and the supplier usually takes 7 days, so you use 20 &times; 7 = 140 units while you wait. Your busiest days reach 30 units and deliveries have taken up to 10 days, so safety stock is 30 &times; 10 - 140 = 160 units and the reorder point is 140 + 160 = 300 units. With 7,300 units a year, 50 per order and a holding cost of 2 per unit per year, EOQ = &radic;(2 &times; 7,300 &times; 50 / 2) = 604.15, so you would order about 604 units roughly 12 times a year, every 30 days or so.</p>
+<p class="meta">General information only, not business advice. Real demand and supplier lead times vary, and suppliers may have minimum order quantities, pack sizes or price breaks that change the best order size. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want to track stock levels as well? Our tutorial on <a href="../posts/simple-inventory-tracking-excel-reorder-points.html">inventory tracking in Excel with reorder points</a> builds a sheet that flags low stock automatically.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you calculate a reorder point?</h3>
+<p>Reorder point = average daily usage x average lead time in days + safety stock. Selling 20 units a day with a 7-day lead time and 160 units of safety stock, you reorder when stock falls to 20 x 7 + 160 = 300 units.</p>
+<h3>How is safety stock calculated with the simple method?</h3>
+<p>Safety stock = maximum daily usage x maximum lead time - average daily usage x average lead time. With a busiest day of 30 units and a longest lead time of 10 days, that is 30 x 10 - 20 x 7 = 160 units.</p>
+<h3>What is EOQ and when should I use it?</h3>
+<p>The economic order quantity, EOQ = square root of (2 x annual demand x cost per order / holding cost per unit per year), is the order size that balances ordering costs against storage costs. 7,300 units a year, 50 per order and 2 per unit per year gives about 604 units.</p>
+<p>If you want a ready-made workbook that tracks stock in and out, flags items below their reorder point and values your stock, the <a href="https://jhlabs.gumroad.com/l/fxsxjc" data-product="inventory">Small Business Inventory &amp; Stock Tracker</a> (an Excel template, US$17) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/reorder-point-safety-stock-formula.html">the reorder point and safety stock formula</a>, <a href="../posts/simple-inventory-tracking-excel-reorder-points.html">inventory tracking in Excel</a>, the <a href="break-even-calculator.html">break-even calculator</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="reorder-point-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function g(n){return n!==null&&isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:2}):'-'}
+var MSG={avgDaily:'Enter an average daily usage of zero or more.',avgLead:'Enter an average lead time of zero or more days.',maxDaily:'Enter a maximum daily usage at least as high as the average.',maxLead:'Enter a maximum lead time at least as long as the average.',safety:'Enter a safety stock of zero or more units.'};
+var EMSG={annualDemand:'For EOQ, enter an annual demand above zero (or a daily usage above zero).',orderCost:'For EOQ, enter a cost per order above zero.',holdingCost:'For EOQ, enter a holding cost per unit per year above zero.'};
+function update(){
+var manual=$('ssMethod').value==='manual';$('wMaxDaily').hidden=manual;$('wMaxLead').hidden=manual;$('wSafety').hidden=!manual;
+var r=ReorderPointCalc.calc({avgDaily:$('avgDaily').value,avgLead:$('avgLead').value,ssMethod:$('ssMethod').value,maxDaily:$('maxDaily').value,maxLead:$('maxLead').value,safety:$('safety').value,annualDemand:$('annualDemand').value,orderCost:$('orderCost').value,holdingCost:$('holdingCost').value});
+var ids=['o1','o2','o3','o4','o5','o6'];
+if(!r.valid){ids.forEach(function(i){$(i).textContent='-'});$('formula').firstChild.textContent='-';$('msg').textContent=MSG[r.errors[0]];return}
+$('o1').textContent=g(r.reorderPoint);$('o2').textContent=g(r.leadDemand);$('o3').textContent=g(r.safetyStock);
+$('o4').textContent=g(r.eoq);$('o5').textContent=g(r.ordersPerYear);$('o6').textContent=r.daysBetween===null?'-':r.daysBetween.toFixed(1);
+var s=(r.method==='maxavg'?'safety stock = '+g(r.maxDaily)+' x '+g(r.maxLead)+' - '+g(r.avgDaily)+' x '+g(r.avgLead)+' = '+g(r.safetyStock)+'; ':'')+'reorder point = '+g(r.avgDaily)+' x '+g(r.avgLead)+' + '+g(r.safetyStock)+' = '+g(r.reorderPoint);
+if(r.eoq!==null)s+='; EOQ = sqrt(2 x '+g(r.annualDemand)+' x '+$('orderCost').value+' / '+$('holdingCost').value+') = '+g(r.eoq);
+$('formula').firstChild.textContent=s;
+$('msg').textContent=r.eoqError?EMSG[r.eoqError]:''}
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reorder Point Formula with Safety Stock and EOQ (Worked Examples)</title>
+<meta name="description" content="How to calculate a reorder point: daily usage x lead time + safety stock, the max-minus-average safety stock method and EOQ, with worked examples.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/reorder-point-safety-stock-formula.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Reorder Point Formula with Safety Stock and EOQ (Worked Examples) | JH Labs">
+<meta property="og:description" content="How to calculate a reorder point: daily usage x lead time + safety stock, the max-minus-average safety stock method and EOQ, with worked examples.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/reorder-point-safety-stock-formula.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Reorder Point Formula with Safety Stock and EOQ (Worked Examples)",
+ "description": "How to calculate a reorder point: daily usage x lead time + safety stock, the max-minus-average safety stock method and EOQ, with worked examples.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/reorder-point-safety-stock-formula.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Reorder Point Formula with Safety Stock and EOQ (Worked Examples)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Run out of a best seller and you lose sales; order too early and cash sits on a shelf. The reorder point is the stock level that tells you when to order, so the new delivery arrives just as the old stock runs low. This guide explains the reorder point formula, the simplest reliable way to size safety stock, and the economic order quantity (EOQ) for deciding how much to order. Every figure below was checked with a separate Python calculation and with the code behind our free calculator, so the numbers match.</p>
+
+<aside class="note"><p><strong>Want the answer without the maths?</strong> The free <a href="../tools/reorder-point-calculator.html">Reorder Point Calculator</a> runs in your browser. Enter your average and maximum daily usage and lead times, plus optional ordering and holding costs, and it shows the reorder point, safety stock and EOQ. Its defaults are the example below.</p></aside>
+
+<h2>The reorder point formula</h2>
+<pre><code>reorder point = average daily usage x average lead time + safety stock</code></pre>
+<ul>
+<li><strong>Average daily usage</strong> is how many units you sell or use on a typical day. Take total units sold over the last 30 to 90 days and divide by the number of days.</li>
+<li><strong>Average lead time</strong> is how many days a supplier usually takes from the day you order to the day the stock is ready to sell.</li>
+<li><strong>Safety stock</strong> is the extra buffer that covers busier-than-usual days or a late delivery.</li>
+</ul>
+<p>The first part, <code>usage x lead time</code>, is the <strong>lead-time demand</strong>: what you expect to sell while you wait. Without safety stock you would hit zero on the exact day the order arrives, which only works if nothing ever goes wrong.</p>
+
+<h2>Safety stock: the max-minus-average method</h2>
+<p>Statistical methods need the standard deviation of your sales and lead times. The simple method needs two numbers you probably know already: your busiest day and your slowest delivery.</p>
+<pre><code>safety stock = maximum daily usage x maximum lead time - average daily usage x average lead time</code></pre>
+<p>The first term is a worst case: selling at your busiest rate for the whole of your longest wait. The second is the normal case. The difference is the buffer that stops even the worst case emptying the shelf. If it comes out negative, treat it as zero.</p>
+
+<h2>Worked example: 20 units a day, 7-day lead time</h2>
+<p>A shop sells 20 units of an item on an average day. The supplier usually delivers in 7 days. On the busiest days it sells 30, and the slowest delivery in the past year took 10 days.</p>
+<pre><code>lead-time demand = 20 x 7               = 140
+safety stock     = 30 x 10 - 20 x 7     = 300 - 140 = 160
+reorder point    = 140 + 160            = 300</code></pre>
+<p>When stock falls to <strong>300 units</strong>, place the next order. On a normal cycle you sell 140 while you wait and the delivery arrives with 160 still on the shelf. In the worst case, 30 a day for 10 days, you sell all 300 and the order arrives just as you run out.</p>
+<p>Notice a shortcut: with this method, the reorder point always equals <code>maximum daily usage x maximum lead time</code>, here 30 x 10 = 300, because the average terms cancel out. The split still shows how much buffer you normally have left when a delivery lands.</p>
+
+<h2>A second example: a slow seller with a long lead time</h2>
+<p>A specialty item sells 5 a day on average and 8 on a busy day. It ships from overseas in 14 days on average, and has taken as long as 21.</p>
+<pre><code>lead-time demand = 5 x 14        = 70
+safety stock     = 8 x 21 - 70   = 168 - 70 = 98
+reorder point    = 70 + 98       = 168</code></pre>
+<p>The long, unpredictable lead time is what drives the buffer: safety stock is bigger than the stock you normally use while waiting. Finding a faster or more reliable supplier would cut it sharply.</p>
+
+<h2>Entering your own safety stock</h2>
+<p>If you already have a buffer you trust, say "two weeks of average sales", skip the max-minus-average step and add it directly. For the first example, a 100-unit buffer gives a reorder point of 20 x 7 + 100 = 240. The calculator has an "Enter my own" option for this.</p>
+
+<h2>How much to order: the EOQ formula</h2>
+<p>The reorder point tells you <em>when</em> to order. The economic order quantity tells you <em>how much</em>. Small, frequent orders cost more in handling and delivery fees; large, rare orders cost more in storage and tied-up cash. EOQ is the order size where the two costs balance:</p>
+<pre><code>EOQ = &radic;(2 x D x S / H)</code></pre>
+<ul>
+<li><strong>D</strong> is annual demand in units. If you sell 20 a day all year, D = 20 x 365 = 7,300.</li>
+<li><strong>S</strong> is the cost of placing one order: admin time, delivery charges, receiving.</li>
+<li><strong>H</strong> is the cost of holding one unit in stock for a year: storage, insurance, shrinkage and the cost of the money tied up.</li>
+</ul>
+<p>With D = 7,300, S = 50 and H = 2:</p>
+<pre><code>EOQ = &radic;(2 x 7,300 x 50 / 2) = &radic;365,000 = 604.15
+orders per year     = 7,300 / 604.15  = 12.08
+days between orders = 365 x 604.15 / 7,300 = 30.2</code></pre>
+<p>So order about 604 units roughly once a month. Here is why it is the cheapest size:</p>
+<table>
+<thead><tr><th>Order size</th><th>Ordering cost a year</th><th>Holding cost a year</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>300</td><td>1,216.67</td><td>300.00</td><td>1,516.67</td></tr>
+<tr><td>604.15 (EOQ)</td><td>604.15</td><td>604.15</td><td>1,208.30</td></tr>
+<tr><td>1,000</td><td>365.00</td><td>1,000.00</td><td>1,365.00</td></tr>
+</tbody></table>
+<p>Ordering cost is <code>D / Q x S</code> and holding cost is <code>Q / 2 x H</code> (the average stock is half an order). At the EOQ the two are equal, and the total is <code>&radic;(2 x D x S x H)</code> = 1,208.30. The curve is flat near the bottom, so rounding to a pack size of 600 costs almost nothing extra.</p>
+
+<h2>The spreadsheet version</h2>
+<p>With average usage in B2, average lead time in C2, maximum usage in D2 and maximum lead time in E2:</p>
+<pre><code>Safety stock:   =MAX(0, D2*E2 - B2*C2)
+Reorder point:  =B2*C2 + MAX(0, D2*E2 - B2*C2)
+EOQ:            =SQRT(2*F2*G2/H2)     (F2 annual demand, G2 cost per order, H2 holding cost)
+Reorder flag:   =IF(I2<=J2, "Reorder", "")   (I2 stock on hand, J2 reorder point)</code></pre>
+<p>Our tutorial on <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking in Excel with reorder points</a> builds a full tracker around these formulas, with stock levels from SUMIFS and low-stock alerts.</p>
+
+<h2>Keeping the numbers honest</h2>
+<p>Recalculate every few months, and sooner for seasonal items: a reorder point set in a quiet month will be too low in a busy one. Measure lead time from the order date to the day stock is ready to sell. Minimum order quantities and price breaks can make a different order size cheaper than the EOQ. This guide is general information only, not business advice.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the reorder point formula?</h3>
+<p>Reorder point = average daily usage x average lead time + safety stock. At 20 units a day, a 7-day lead time and 160 units of safety stock, you reorder at 20 x 7 + 160 = 300 units.</p>
+<h3>How do I calculate safety stock without statistics?</h3>
+<p>Use the max-minus-average method: maximum daily usage x maximum lead time minus average daily usage x average lead time. With 30 a day at most and up to 10 days' wait, that is 300 - 140 = 160 units.</p>
+<h3>Is EOQ worth using for a small business?</h3>
+<p>Yes, as a guide. It shows whether you order too often or too much at a time. Treat it as a starting point and round to pack sizes or supplier minimums; near the EOQ, small changes in order size barely change the total cost.</p>
+<h3>What if my lead time is in weeks?</h3>
+<p>Convert so that usage and lead time use the same unit. A 2-week lead time is 14 days, or use weekly usage with lead time in weeks. Mixing units, such as daily usage with weeks of lead time, gives a reorder point that is far too low.</p>
+
+<h2>Work out your own reorder points</h2>
+<p>To get the reorder point, safety stock and EOQ for any item, use the free <a href="../tools/reorder-point-calculator.html">Reorder Point Calculator</a>. If you would rather start from a finished workbook that tracks stock in and out and flags items below their reorder point, the <a href="https://jhlabs.gumroad.com/l/fxsxjc" data-product="inventory">Small Business Inventory &amp; Stock Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking in Excel with reorder points</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
