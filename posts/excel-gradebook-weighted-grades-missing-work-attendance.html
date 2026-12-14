@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build a Gradebook in Excel (Weighted Categories, Missing Work, Attendance %) | JH Labs</title>
+<meta name="description" content="Build a gradebook in Excel: weighted category grades with SUMIFS and SUMPRODUCT, excused and missing codes, letter grades, attendance % and an at-risk flag.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-gradebook-weighted-grades-missing-work-attendance.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Build a Gradebook in Excel (Weighted Categories, Missing Work, Attendance %) | JH Labs">
+<meta property="og:description" content="Build a gradebook in Excel: weighted category grades with SUMIFS and SUMPRODUCT, excused and missing codes, letter grades, attendance % and an at-risk flag.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-gradebook-weighted-grades-missing-work-attendance.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Build a Gradebook in Excel (Weighted Categories, Missing Work, Attendance %)",
+ "description": "Build a gradebook in Excel: weighted category grades with SUMIFS and SUMPRODUCT, excused and missing codes, letter grades, attendance % and an at-risk flag.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-gradebook-weighted-grades-missing-work-attendance.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Build a Gradebook in Excel (Weighted Categories, Missing Work, Attendance %)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>A simple average of scores is rarely how a course is graded. Tests usually count for more than homework, an excused assignment should not count at all, and missing work should count as zero until it is handed in. This tutorial builds an Excel gradebook that handles all of that, plus letter grades, an attendance percentage and an "at risk" flag. I built the example in LibreOffice and checked every result by hand. The functions used (<code>SUMIFS</code>, <code>SUMPRODUCT</code>, <code>VLOOKUP</code>, <code>COUNTIF</code>) work in Excel 2010 and later.</p>
+
+<h2>Step 1: lay out the grid</h2>
+<p>Create a sheet named <code>Grades</code>. Put one assignment in each column from C to I, with three header rows: the category in row 1, the maximum points in row 2 and the assignment name in row 3. Students go from row 4 down, with names in column A. My example has seven assignments:</p>
+<table>
+<thead><tr><th></th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr></thead>
+<tbody>
+<tr><td>1 Category</td><td>Homework</td><td>Homework</td><td>Homework</td><td>Homework</td><td>Quiz</td><td>Quiz</td><td>Test</td></tr>
+<tr><td>2 Out of</td><td>10</td><td>10</td><td>10</td><td>10</td><td>20</td><td>20</td><td>50</td></tr>
+<tr><td>3 Name</td><td>HW1</td><td>HW2</td><td>HW3</td><td>HW4</td><td>Quiz 1</td><td>Quiz 2</td><td>Test 1</td></tr>
+<tr><td>4 Maya R.</td><td>9</td><td>10</td><td>M</td><td>EX</td><td>15</td><td>18</td><td></td></tr>
+</tbody></table>
+<p>Each score cell holds one of four things. A number is the points earned. <strong>M</strong> means missing and counts as 0. <strong>EX</strong> means excused and is ignored. A blank means not graded yet and is also ignored. Test 1 has not been marked, so it is blank.</p>
+<p>To stop typos, select the score cells (C4 down to I40, say) and add Data, Data Validation, Custom, with this formula:</p>
+<pre><code>=OR(C4="", AND(ISNUMBER(C4), C4&gt;=0), C4="M", C4="EX")</code></pre>
+<p>Anything other than a number, M, EX or blank is then rejected.</p>
+
+<h2>Step 2: the category weights</h2>
+<p>To the right of the grid, put the category names in <code>K1:M1</code> (Homework, Quiz, Test) and their weights in <code>K2:M2</code> (20%, 30%, 50%). The weights should add to 100%; a check cell such as <code>=SUM(K2:M2)</code> catches mistakes. Row 4 of these columns will hold each student's category percentage.</p>
+
+<h2>Step 3: category percentage, the points way</h2>
+<p>Inside a category, the usual method is total points earned divided by total points possible. That way a 20-point quiz counts twice as much as a 10-point quiz. Points earned is a <code>SUMIFS</code> over the row, which conveniently skips text such as M and EX:</p>
+<pre><code>=SUMIFS($C4:$I4, $C$1:$I$1, K$1)</code></pre>
+<p>Points possible has to include the maximum for every assignment that has a number <em>or</em> an M, and leave out blanks and EX. <code>SUMPRODUCT</code> does this in one go:</p>
+<pre><code>=SUMPRODUCT(($C$1:$I$1=K$1)*(ISNUMBER($C4:$I4)+($C4:$I4="M")), $C$2:$I$2)</code></pre>
+<p>The first bracket is 1 for columns in this category. The second is 1 when the cell is a number or an M. Multiplying them by the "out of" row adds up only the maximums that count. Put the two together in <code>K4</code> and fill right to M4:</p>
+<pre><code>=IFERROR(SUMIFS($C4:$I4,$C$1:$I$1,K$1)/SUMPRODUCT(($C$1:$I$1=K$1)*(ISNUMBER($C4:$I4)+($C4:$I4="M")),$C$2:$I$2),"")</code></pre>
+<p>For Maya, Homework returned 63.3%: she earned 9 + 10 = 19 points out of 30 possible (HW1, HW2 and the missing HW3; the excused HW4 is ignored). Quiz returned 82.5% (33 out of 40). Test showed blank, because nothing in that category has been graded yet, and <code>IFERROR</code> turns the divide-by-zero into an empty cell.</p>
+
+<h2>Step 4: the weighted overall grade</h2>
+<p>The obvious formula, <code>=K4*K2+L4*L2+M4*M2</code>, gives the wrong answer early in a term. With no test marked yet, half of the weight is missing and every student looks like they are failing. The fix is to divide by the weights of the categories that do have grades, which rescales them to 100%:</p>
+<pre><code>=IFERROR(SUMPRODUCT($K$2:$M$2, K4:M4)/SUMPRODUCT($K$2:$M$2*ISNUMBER(K4:M4)), "")</code></pre>
+<p>The top line adds weight &times; percentage. <code>SUMPRODUCT</code> treats the blank Test cell as zero there. The bottom line adds only the weights of categories with a number. For Maya that is (20% &times; 63.3% + 30% &times; 82.5%) / 50% = 74.8%. Homework is effectively worth 40% and Quiz 60% until a test is marked; after that, the full 20/30/50 split applies automatically.</p>
+
+<h2>Step 5: letter grades from a scale</h2>
+<p>Make a sheet named <code>Scale</code> with the lowest percentage for each letter in column A and the letter in column B, sorted from lowest to highest:</p>
+<table>
+<thead><tr><th>A (from)</th><th>B (letter)</th></tr></thead>
+<tbody>
+<tr><td>0%</td><td>F</td></tr>
+<tr><td>60%</td><td>D</td></tr>
+<tr><td>70%</td><td>C</td></tr>
+<tr><td>80%</td><td>B</td></tr>
+<tr><td>90%</td><td>A</td></tr>
+</tbody></table>
+<p>Then, next to the overall grade in <code>N4</code>:</p>
+<pre><code>=IF(N4="", "", VLOOKUP(N4, Scale!$A$2:$B$6, 2, TRUE))</code></pre>
+<p>With <code>TRUE</code>, <code>VLOOKUP</code> finds the largest "from" value that is not above the grade, so 74.8% returns C. The table must be sorted ascending for this to work, and it must start at 0%. Use your school's own cut-offs. Note that 89.96% is still below 90%; if your school rounds to a whole percent first, use <code>ROUND(N4,2)</code> inside the lookup.</p>
+
+<h2>Step 6: attendance percentage</h2>
+<p>On a sheet named <code>Attendance</code>, give each student a row and each school day a column, and record P (present), L (late), A (absent) or E (excused). A list validation with the source <code>P,L,A,E</code> keeps the codes clean. Count each code with <code>COUNTIF</code>, for example <code>=COUNTIF(C2:AP2,"P")</code>, then:</p>
+<pre><code>=IF(P+L+A=0, "", (P+L)/(P+L+A))</code></pre>
+<p>where P, L and A are the cells holding those counts. Late counts as attended here, and excused days are left out entirely, so they neither help nor hurt. My test row had 34 P, 2 L, 3 A and 1 E over 40 days, which gave 36 / 39 = 92.3%. If your school treats late differently, change the top line.</p>
+
+<h2>Step 7: flag students at risk</h2>
+<p>With a pass mark of 60% and an attendance threshold of 90%, the flag is:</p>
+<pre><code>=IF(OR(AND(ISNUMBER(N4), N4&lt;0.6), AND(ISNUMBER(att), att&lt;0.9)), "At risk", "")</code></pre>
+<p>Replace <code>att</code> with the student's attendance cell. The <code>ISNUMBER</code> checks matter: without them, a student with no grades yet (a blank) would be compared as if it were zero and flagged by mistake. Maya, at 74.8% and 92.3%, is not flagged. A conditional formatting rule on the column, or a filter, gives you a short list to follow up.</p>
+
+<h2>Keeping it reliable</h2>
+<ul>
+<li><strong>Do not sort the grid.</strong> If student names live on another sheet, sorting one sheet breaks the link between names and scores. Add new students at the bottom.</li>
+<li><strong>Use M, not 0, for missing work.</strong> The result is the same today, but M is easy to find and replace when the work comes in.</li>
+<li><strong>Check the weights each term.</strong> A total that is not 100% still calculates, which makes the error easy to miss.</li>
+<li><strong>Keep one file per class per term.</strong> Save a copy for the next term rather than clearing history.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with a dashboard and a printable progress report, the <a href="https://jhlabs.gumroad.com/" data-product="grades">Teacher Gradebook &amp; Attendance Tracker</a> (an Excel template, US$12) is available in the JH Labs store. The method above works with no purchase. For more formulas like these, see the <a href="excel-formulas-small-business-cheat-sheet.html">Excel formulas cheat sheet</a> and the <a href="habit-tracker-excel-streaks-conditional-formatting.html">habit tracker tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
