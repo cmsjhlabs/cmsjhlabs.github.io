@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Are Your Subscriptions Really Costing You per Year? (A 15-Minute Audit) | JH Labs</title>
+<meta name="description" content="Convert weekly, monthly, quarterly and annual subscriptions to one monthly and yearly total, work out cost per use, and decide what to keep or cancel.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/subscription-cost-per-year-calculator-audit.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How Much Are Your Subscriptions Really Costing You per Year? (A 15-Minute Audit) | JH Labs">
+<meta property="og:description" content="Convert weekly, monthly, quarterly and annual subscriptions to one monthly and yearly total, work out cost per use, and decide what to keep or cancel.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/subscription-cost-per-year-calculator-audit.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How Much Are Your Subscriptions Really Costing You per Year? (A 15-Minute Audit)",
+ "description": "Convert weekly, monthly, quarterly and annual subscriptions to one monthly and yearly total, work out cost per use, and decide what to keep or cancel.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/subscription-cost-per-year-calculator-audit.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How Much Are Your Subscriptions Really Costing You per Year? (A 15-Minute Audit)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Subscriptions are designed to be easy to forget. Each one looks small on its own, and they bill on different cycles: some weekly, some monthly, some once a year. That makes it hard to answer a simple question: what do they cost me in total? This guide shows a 15-minute audit. You list every recurring charge, convert each one to the same monthly and yearly basis, work out the cost per use, and apply a simple keep-or-cancel rule. Every figure below was checked with a separate Python calculation and with the code behind our free calculator, so the numbers match.</p>
+
+<aside class="note"><p><strong>Want the answer without the maths?</strong> The free <a href="../tools/subscription-cost-calculator.html">Subscription Cost Calculator</a> runs in your browser. Enter each subscription with its price and billing cycle, and it shows the monthly, yearly and five-year cost of each one and the total. Its default list is the same one used below.</p></aside>
+
+<h2>Step 1: list every recurring charge (5 minutes)</h2>
+<p>Open the last three months of bank and card statements and search for anything that repeats. Three months catches most quarterly charges; for annual ones, also search your email for words like "renewal", "receipt" and "your plan". Look for:</p>
+<ul>
+<li>Video, music and audiobook streaming</li>
+<li>Cloud storage and backup</li>
+<li>News, magazine and app subscriptions</li>
+<li>Software and design tools</li>
+<li>Gym, fitness and class memberships</li>
+<li>Meal kits, coffee or other regular deliveries</li>
+<li>Phone add-ons, game passes, premium tiers of free apps</li>
+<li>Free trials that are about to turn into paid plans</li>
+</ul>
+<p>Write down each one with its price and how often it bills. Do not judge yet; just get the list complete.</p>
+
+<h2>Step 2: normalise every price to monthly and yearly</h2>
+<p>You cannot compare a weekly charge with an annual one until they are on the same basis. Convert everything to a yearly cost first, then divide by 12 for monthly:</p>
+<pre><code>weekly:        yearly = price x 52        (the calculator uses 365 / 7 = 52.14 weeks)
+every N days:  yearly = price x 365 / N
+monthly:       yearly = price x 12
+quarterly:     yearly = price x 4
+annual:        yearly = price
+monthly cost = yearly cost / 12</code></pre>
+<p>The most common mistake is treating weekly as "times 4". A month is about 4.35 weeks, not 4, so a weekly charge times 4 understates the monthly cost by about 8%. The quick version is weekly &times; 52 / 12. A news app at 3.50 a week is 3.50 &times; 52 = 182.00 a year, or 15.17 a month. The calculator is a touch more exact and uses 365 days a year, so it shows 3.50 &times; 365 / 7 = <strong>182.50</strong> a year and <strong>15.21</strong> a month. Either is close enough for an audit; just use the same rule for every line.</p>
+<p>The same trap applies to "every two weeks". A delivery at 60 every 14 days is not 120 a month. It is 60 &times; 365 / 14 = 1,564.29 a year, or 130.36 a month, which is 124.29 a year more than the "twice a month" guess.</p>
+
+<h2>Worked example: six subscriptions</h2>
+<table>
+<thead><tr><th>Subscription</th><th>Price</th><th>Cycle</th><th>Monthly</th><th>Yearly</th><th>Share</th></tr></thead>
+<tbody>
+<tr><td>Meal kit</td><td>60.00</td><td>Every 14 days</td><td>130.36</td><td>1,564.29</td><td>68.0%</td></tr>
+<tr><td>Video streaming</td><td>15.99</td><td>Monthly</td><td>15.99</td><td>191.88</td><td>8.3%</td></tr>
+<tr><td>News app</td><td>3.50</td><td>Weekly</td><td>15.21</td><td>182.50</td><td>7.9%</td></tr>
+<tr><td>Music</td><td>11.99</td><td>Monthly</td><td>11.99</td><td>143.88</td><td>6.3%</td></tr>
+<tr><td>Design software</td><td>29.97</td><td>Quarterly</td><td>9.99</td><td>119.88</td><td>5.2%</td></tr>
+<tr><td>Cloud storage</td><td>99.00</td><td>Annual</td><td>8.25</td><td>99.00</td><td>4.3%</td></tr>
+<tr><td colspan="3"><strong>Total</strong></td><td><strong>191.79</strong></td><td><strong>2,301.43</strong></td><td>100%</td></tr>
+</tbody></table>
+<p>Two things stand out. First, the total: 191.79 a month feels manageable, but it is <strong>2,301.43</strong> a year, and 11,507.13 over five years at today's prices. Second, the cheap-looking weekly news app costs more per year than the music subscription, because "3.50" hides 52 charges. Sorting by monthly cost, as the table does, shows you where the money really goes: here one item is over two thirds of the total.</p>
+
+<h2>Step 3: work out the cost per use</h2>
+<p>A price on its own does not tell you whether something is good value. Cost per use does:</p>
+<pre><code>cost per use = monthly cost / times used per month</code></pre>
+<p>Be honest and use what you actually did last month, not what you plan to do. Some examples from the list above:</p>
+<ul>
+<li><strong>Music</strong> at 11.99 a month, used about 25 times: 11.99 / 25 = <strong>0.48</strong> per use. Good value.</li>
+<li><strong>Video streaming</strong> at 15.99 a month, watched twice: 15.99 / 2 = <strong>about 8.00</strong> per use. Compare that with renting or buying the two things you watched.</li>
+<li><strong>Design software</strong> at 9.99 a month, opened once a month: 9.99 per use. Fine if it earns you money that month; questionable if it is "just in case".</li>
+</ul>
+
+<h2>Step 4: the keep-or-cancel rule</h2>
+<p>For each line, ask three questions. Keep it only if the answer to all three is yes:</p>
+<ol>
+<li><strong>Did I use it in the last 30 days?</strong> (For seasonal things, did I use it last season?)</li>
+<li><strong>Is the cost per use lower than the alternative?</strong> The alternative might be paying per item, a cheaper plan, a shared plan, or simply doing without.</li>
+<li><strong>Would I sign up again today at this price?</strong> If the honest answer is no, inertia is the only reason it is still there.</li>
+</ol>
+<p>In the example, cancelling the video service and the news app would save 191.88 + 182.50 = <strong>374.38</strong> a year. You can always rejoin later; most services make that easy. If you are unsure, cancel and note the date. If you have not missed it in a month, you have your answer.</p>
+<p>Before you cancel, check the terms: some plans have minimum periods, cancellation fees or lose stored data. Also look for cheaper options first, such as an annual plan, a lower tier, or pausing instead of cancelling. This guide is general education, not financial advice; check your own contracts and rules.</p>
+
+<h2>Step 5: put the next audit in your calendar</h2>
+<p>New subscriptions creep back in, and prices rise. Set a reminder to repeat the audit every three or six months, and another one two days before every free trial ends. Keeping the list in one place makes the next audit take five minutes instead of fifteen.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I convert a weekly subscription to monthly?</h3>
+<p>Multiply by 52 and divide by 12, which is about 4.33 times the weekly price. Do not multiply by 4: that leaves out roughly one week's charge every quarter. The calculator uses 365 / 7 weeks a year, which is slightly more exact.</p>
+<h3>Is an annual plan cheaper than monthly?</h3>
+<p>Often, but only if you would keep it all year. Compare the annual price with the monthly price &times; 12, then ask whether you will still use it in month nine. A cheaper plan you stop using is not a saving.</p>
+<h3>Should I count free trials?</h3>
+<p>Yes. List them with the price they will charge after the trial and the date it ends. That way they show up in the total and you get a chance to cancel before the first payment.</p>
+<h3>How often should I do a subscription audit?</h3>
+<p>Every three to six months is enough for most people, plus a quick check whenever a price-rise email arrives.</p>
+
+<h2>Total yours in one place</h2>
+<p>Add your own list to the free <a href="../tools/subscription-cost-calculator.html">Subscription Cost Calculator</a> to see the monthly, yearly and five-year totals. To track renewals in a spreadsheet, see our <a href="track-subscriptions-excel-next-due-date-edate.html">subscription tracking tutorial for Excel</a>. Or, if you would rather start from a finished workbook with next due dates, trial end alerts and a month-by-month cost view, the <a href="https://jhlabs.gumroad.com/" data-product="subs">Subscriptions &amp; Recurring Bills Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

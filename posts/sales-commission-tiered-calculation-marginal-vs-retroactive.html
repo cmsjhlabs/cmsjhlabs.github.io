@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Tiered Sales Commission Is Calculated: Marginal vs Retroactive Tiers | JH Labs</title>
+<meta name="description" content="Marginal tiers pay each slice of sales at its own rate; retroactive tiers pay all sales at the top rate reached. Worked example, accelerators and draws.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/sales-commission-tiered-calculation-marginal-vs-retroactive.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How Tiered Sales Commission Is Calculated: Marginal vs Retroactive Tiers | JH Labs">
+<meta property="og:description" content="Marginal tiers pay each slice of sales at its own rate; retroactive tiers pay all sales at the top rate reached. Worked example, accelerators and draws.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/sales-commission-tiered-calculation-marginal-vs-retroactive.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How Tiered Sales Commission Is Calculated: Marginal vs Retroactive Tiers",
+ "description": "Marginal tiers pay each slice of sales at its own rate; retroactive tiers pay all sales at the top rate reached. Worked example, accelerators and draws.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/sales-commission-tiered-calculation-marginal-vs-retroactive.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How Tiered Sales Commission Is Calculated: Marginal vs Retroactive Tiers</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Tiered commission plans pay a higher rate as a salesperson sells more. That part is simple. What is not simple is that "tiered" can mean two very different calculations, and the gap between them can be thousands on a single month. This guide explains the two methods, marginal and retroactive, with one worked example, then covers accelerators and draws. Every figure was checked with a separate Python calculation and with the code behind our free calculator, so the numbers match.</p>
+
+<aside class="note"><p><strong>Want the answer without the maths?</strong> The free <a href="../tools/sales-commission-calculator.html">Sales Commission Calculator</a> runs in your browser. Enter sales, quota and up to five tiers, and it shows flat, marginal and retroactive commission side by side with a chart. Its default plan is the one used below.</p></aside>
+
+<h2>The example plan</h2>
+<p>All the numbers in this guide use one illustrative plan. Quota is 40,000 for the month. Tiers start at a percentage of quota:</p>
+<table>
+<thead><tr><th>Tier</th><th>Starts at (% of quota)</th><th>Starts at (sales)</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0%</td><td>0</td><td>4%</td></tr>
+<tr><td>2</td><td>60%</td><td>24,000</td><td>6%</td></tr>
+<tr><td>3</td><td>100%</td><td>40,000</td><td>9%</td></tr>
+<tr><td>4</td><td>130%</td><td>52,000</td><td>12%</td></tr>
+</tbody></table>
+<p>The salesperson sells 50,000, so <strong>attainment</strong> is:</p>
+<pre><code>attainment = sales / quota x 100 = 50,000 / 40,000 x 100 = 125%</code></pre>
+
+<h2>Method 1: marginal tiers (like tax brackets)</h2>
+<p>With marginal tiers, each slice of sales is paid at the rate of the tier it falls into. Moving into a higher tier only raises the rate on the sales <em>above</em> that tier's start. If you know how income tax brackets work, this is the same idea.</p>
+<pre><code>marginal commission = sum of (sales inside each tier's band x that tier's rate)</code></pre>
+<p>For 50,000 of sales:</p>
+<table>
+<thead><tr><th>Band</th><th>Sales in band</th><th>Rate</th><th>Commission</th></tr></thead>
+<tbody>
+<tr><td>0 to 24,000</td><td>24,000</td><td>4%</td><td>960</td></tr>
+<tr><td>24,000 to 40,000</td><td>16,000</td><td>6%</td><td>960</td></tr>
+<tr><td>40,000 to 52,000</td><td>10,000</td><td>9%</td><td>900</td></tr>
+<tr><td>52,000 and up</td><td>0</td><td>12%</td><td>0</td></tr>
+<tr><td colspan="3"><strong>Total</strong></td><td><strong>2,820</strong></td></tr>
+</tbody></table>
+<p>The effective rate is 2,820 / 50,000 = 5.64%: higher than the first tier, lower than the top tier reached.</p>
+
+<h2>Method 2: retroactive tiers (whole amount at the top rate)</h2>
+<p>With retroactive tiers (sometimes called "cliff" or "full-value" tiers), once attainment reaches a tier, that tier's rate applies to <em>every</em> sale in the period, not just the sales above the threshold.</p>
+<pre><code>retroactive commission = total sales x rate of the highest tier reached</code></pre>
+<p>At 125% attainment the highest tier reached is tier 3 (starts at 100%), so:</p>
+<pre><code>50,000 x 9% = 4,500</code></pre>
+<p>That is <strong>1,680 more</strong> than the marginal method for exactly the same sales. For comparison, a flat 6% on everything would pay 3,000.</p>
+
+<h2>The cliff: why the method matters most near a threshold</h2>
+<p>Retroactive plans jump at every tier start. Look at what happens either side of quota:</p>
+<table>
+<thead><tr><th>Sales</th><th>Attainment</th><th>Marginal</th><th>Retroactive</th></tr></thead>
+<tbody>
+<tr><td>30,000</td><td>75%</td><td>1,320</td><td>1,800</td></tr>
+<tr><td>39,600</td><td>99%</td><td>1,896</td><td>2,376</td></tr>
+<tr><td>40,000</td><td>100%</td><td>1,920</td><td>3,600</td></tr>
+<tr><td>55,000</td><td>137.5%</td><td>3,360</td><td>6,600</td></tr>
+</tbody></table>
+<p>Under the retroactive method, one extra sale of 400 (from 39,600 to 40,000) lifts commission from 2,376 to 3,600, a jump of 1,224. Under the marginal method the same 400 earns 24, because 400 &times; 6% = 24. That cliff is a strong motivator, but it also invites behaviour you may not want: pulling deals forward from next month, or holding them back when a target is out of reach. Marginal plans have no jumps, only a steeper slope after each tier start.</p>
+<p>The 55,000 row in full, marginal: 960 + 960 + (12,000 &times; 9% = 1,080) + (3,000 &times; 12% = 360) = 3,360. Retroactive: 137.5% reaches the 130% tier, so 55,000 &times; 12% = 6,600.</p>
+
+<h2>Accelerators</h2>
+<p>An <strong>accelerator</strong> is simply a higher rate that kicks in above quota, to reward over-performance. In the example plan, tiers 3 (9%) and 4 (12%) are accelerators. Some plans express them as a multiplier instead, for example "1.5&times; the base rate above 100% of quota". With a 6% base rate that is the same as a 9% tier starting at 100%, so it fits straight into the tier table.</p>
+<p>Accelerators are usually marginal, even in plans that call themselves retroactive below quota, because a retroactive top tier can become expensive fast. Check which method your plan uses for each tier; a plan document should say so in plain words.</p>
+
+<h2>Draws, briefly</h2>
+<p>A <strong>draw</strong> is an advance on commission, paid so income stays steady while deals take time to close. There are two common types:</p>
+<ul>
+<li><strong>Recoverable draw:</strong> the advance is repaid from future commission. With a 2,000 monthly draw and 2,820 of earned commission, the extra paid is 2,820 - 2,000 = 820. If commission is only 1,500, the 500 shortfall is carried forward and taken from later commission.</li>
+<li><strong>Non-recoverable draw:</strong> a guaranteed minimum. If commission is 1,500 against a 2,000 draw, the person keeps 2,000 and nothing is carried forward.</li>
+</ul>
+<p>Draws change when money is paid, not how commission is calculated, so work out commission first with whichever tier method applies, then apply the draw.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Not saying which method.</strong> "6% above 24,000" can be read either way. Write "marginal" or "retroactive" in the plan.</li>
+<li><strong>A first tier that starts above zero.</strong> If tier 1 starts at 60%, sales below that pay nothing. That may be intended, but make it explicit.</li>
+<li><strong>Mixing periods.</strong> Quota and sales must cover the same period: a monthly quota against quarterly sales triples attainment.</li>
+<li><strong>Forgetting the rules outside the formula.</strong> Caps, clawbacks on cancelled deals, split credit and "paid only when the invoice is paid" all change the final payout.</li>
+</ul>
+<p>This guide is general education about how the calculations work. It is not payroll, tax or legal advice: the signed commission plan decides what is owed, so check your own rules.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Which is better, marginal or retroactive tiers?</h3>
+<p>Neither is better in general. Marginal tiers cost less and have no cliffs, which makes them easier to forecast and harder to game. Retroactive tiers pay more and give a stronger push toward each threshold. Many businesses use marginal tiers for exactly the predictability.</p>
+<h3>How do I convert a retroactive plan to a marginal one?</h3>
+<p>You cannot keep the same rates and the same total pay. To pay similar amounts at typical attainment, marginal rates usually need to be higher. Use the calculator to compare both methods at the attainment levels your team usually hits.</p>
+<h3>Is commission calculated on revenue or profit?</h3>
+<p>Either, depending on the plan. The tier maths is identical; only the "sales" figure changes. Profit-based plans use gross profit (sales minus cost of goods) as the base.</p>
+<h3>What happens exactly at a tier boundary?</h3>
+<p>In the calculator, reaching a tier start exactly counts as reaching that tier, so 40,000 of sales at a 40,000 quota is 100% and gets the 9% retroactive rate. Your plan may define it differently ("above" rather than "at or above"), so check the wording.</p>
+
+<h2>Compare both methods with your own plan</h2>
+<p>Try your own quota and tiers in the free <a href="../tools/sales-commission-calculator.html">Sales Commission Calculator</a>. To build the same thing in a spreadsheet, see our <a href="sales-commission-calculator-excel-tiered-marginal-retroactive.html">sales commission tutorial for Excel</a>. Or, if you pay commission to a team and want a finished workbook with both tier methods, accelerators, caps, draws and a payout sheet per rep, the <a href="https://jhlabs.gumroad.com/" data-product="commission">Sales Commission Tracker &amp; Calculator</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
