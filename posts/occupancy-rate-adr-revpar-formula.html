@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Occupancy Rate, ADR and RevPAR: Formulas for Short-Term Rental Hosts | JH Labs</title>
+<meta name="description" content="Occupancy rate, ADR and RevPAR formulas for short-term rental hosts, with cleaning fees, platform fees and net income per available night in a worked example.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/occupancy-rate-adr-revpar-formula.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Occupancy Rate, ADR and RevPAR: Formulas for Short-Term Rental Hosts | JH Labs">
+<meta property="og:description" content="Occupancy rate, ADR and RevPAR formulas for short-term rental hosts, with cleaning fees, platform fees and net income per available night in a worked example.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/occupancy-rate-adr-revpar-formula.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Occupancy Rate, ADR and RevPAR: Formulas for Short-Term Rental Hosts",
+ "description": "Occupancy rate, ADR and RevPAR formulas for short-term rental hosts, with cleaning fees, platform fees and net income per available night in a worked example.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/occupancy-rate-adr-revpar-formula.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Occupancy Rate, ADR and RevPAR: Formulas for Short-Term Rental Hosts</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Hotels have measured performance with three numbers for decades: occupancy rate, average daily rate (ADR) and revenue per available room (RevPAR). They work just as well for a holiday flat, a cabin or a spare room you let by the night. Each one answers a different question, and looking at only one of them can lead you to the wrong pricing decision. This guide gives the formulas, explains what to include and leave out, and works through one month of bookings. Every figure was checked with a separate Python calculation.</p>
+
+<aside class="note"><p><strong>Want the numbers straight away?</strong> The free <a href="../tools/rental-occupancy-calculator.html">Rental Occupancy Calculator</a> works out occupancy, ADR, RevPAR, platform fees and net income per available night in your browser. Its default inputs are the example month used below.</p></aside>
+
+<h2>Start with nights available</h2>
+<p>All three measures depend on one figure that is easy to get wrong: <strong>nights available</strong>. It is the nights in the period minus any nights you blocked yourself, such as when you stayed there, a relative used it, or it was closed for repairs:</p>
+<pre><code>nights available = nights in period - blocked nights</code></pre>
+<p>A 30-night month with 2 nights blocked for maintenance has 28 nights available. Leaving blocked nights in makes occupancy look worse than your market really is; taking out nights that were simply unbooked makes it look better. Only nights you chose not to offer come out.</p>
+
+<h2>Occupancy rate</h2>
+<pre><code>occupancy rate = nights booked / nights available x 100</code></pre>
+<p>Occupancy tells you how much of your available time was sold. Count nights, not stays: a guest who arrives on the 3rd and leaves on the 6th booked 3 nights. If a stay crosses the end of the month, count only the nights that fall inside the month you are measuring.</p>
+
+<h2>ADR (average daily rate)</h2>
+<pre><code>ADR = nightly revenue / nights booked</code></pre>
+<p>ADR is the average price you achieved per booked night. Use the <strong>room rate only</strong>. Leave out cleaning fees, pet fees, security deposits and any taxes you collect for someone else. Cleaning fees in particular are charged once per stay, not per night, so including them makes short stays look far more valuable than long ones and pushes ADR up whenever your average stay gets shorter. Keeping ADR to the nightly rate means it moves only when your pricing moves.</p>
+
+<h2>RevPAR (revenue per available night)</h2>
+<pre><code>RevPAR = nightly revenue / nights available
+       = occupancy rate x ADR</code></pre>
+<p>RevPAR combines the other two. It tells you how much room revenue each night you offered earned, booked or not. This is the number that settles the classic host dilemma: is it better to fill more nights at a lower price, or fewer nights at a higher one? Whichever gives the higher RevPAR earned more from the same calendar (before per-stay costs, covered below).</p>
+
+<h2>Worked example: one month</h2>
+<p>A one-bedroom flat in a 30-night month, with 2 nights blocked:</p>
+<table>
+<thead><tr><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Nights available</td><td>28</td></tr>
+<tr><td>Nights booked</td><td>17</td></tr>
+<tr><td>Nightly revenue (room rate only)</td><td>3,390.00</td></tr>
+<tr><td>Cleaning fees charged to guests</td><td>360.00</td></tr>
+<tr><td>Platform fee</td><td>12% of gross</td></tr>
+</tbody></table>
+<pre><code>occupancy = 17 / 28        = 60.7%
+ADR       = 3,390 / 17     = 199.41
+RevPAR    = 3,390 / 28     = 121.07   (check: 0.6071 x 199.41 = 121.07)</code></pre>
+<p>If you had wrongly put the cleaning fees into ADR, you would get 3,750 / 17 = 220.59, an ADR about 11% higher than the price you actually charged per night.</p>
+
+<h2>Platform fees and net per available night</h2>
+<p>ADR and RevPAR describe your pricing, not what lands in your bank account. For that, start from gross booking revenue, take off platform fees and the costs you paid, and divide by nights available:</p>
+<pre><code>gross = nightly revenue + cleaning fees
+platform fees = gross x fee %
+net = gross - platform fees - your costs
+net per available night = net / nights available</code></pre>
+<p>In the example, gross is 3,390 + 360 = 3,750. At 12% the platform fees are 450, so net before your own costs is 3,300. That is 3,300 / 28 = <strong>117.86</strong> per available night, or 194.12 per booked night. Booking sites charge fees in different ways (some take a share from the host, some from the guest, some split it), so use the percentage that is actually deducted from your payouts. This example assumes the fee applies to the whole amount including cleaning.</p>
+<p>Now add what you paid out. If cleaners and supplies cost 425 for the month, net falls to 2,875, which is 102.68 per available night. This is where cleaning fees belong: in gross revenue, set against the cleaning costs they are meant to cover, not inside ADR.</p>
+
+<h2>Comparing two months</h2>
+<p>Suppose the next month you dropped the price. 24 of 30 available nights were booked for 3,600 of nightly revenue:</p>
+<table>
+<thead><tr><th>Measure</th><th>Month 1</th><th>Month 2</th></tr></thead>
+<tbody>
+<tr><td>Occupancy</td><td>60.7%</td><td>80.0%</td></tr>
+<tr><td>ADR</td><td>199.41</td><td>150.00</td></tr>
+<tr><td>RevPAR</td><td>121.07</td><td>120.00</td></tr>
+</tbody></table>
+<p>Occupancy jumped by almost 20 points, which feels like success, yet RevPAR barely moved. Month 2 also had more stays, which usually means more cleans, more wear and more of your time. Looking at occupancy alone would have hidden that the lower price earned about the same room revenue for more work. That is why it is worth tracking all three together, plus net per available night.</p>
+
+<h2>In a spreadsheet</h2>
+<p>With nights available in <code>B1</code>, nights booked in <code>B2</code>, nightly revenue in <code>B3</code>, cleaning fees in <code>B4</code>, fee % in <code>B5</code> and your costs in <code>B6</code>:</p>
+<pre><code>Occupancy:          =B2/B1
+ADR:                =IF(B2&gt;0,B3/B2,"")
+RevPAR:             =B3/B1
+Net:                =(B3+B4)*(1-B5)-B6
+Net per avail night:=((B3+B4)*(1-B5)-B6)/B1</code></pre>
+<p>Format occupancy as a percentage. For a full booking log that splits stays across months, see our <a href="short-term-rental-tracker-excel-occupancy-adr-revpar.html">short-term rental tracker tutorial</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a good occupancy rate for a short-term rental?</h3>
+<p>It depends heavily on your location, season and price. A high occupancy with a low ADR can earn less than a moderate one at a higher price, so compare RevPAR with your own past months rather than chasing one occupancy figure.</p>
+<h3>Should cleaning fees be included in ADR?</h3>
+<p>No. ADR should reflect the nightly rate only. Count cleaning fees in gross revenue and set them against your cleaning costs when you work out net income.</p>
+<h3>Do owner-blocked nights count as available?</h3>
+<p>No. Nights you chose not to offer come out of nights available. Nights you offered but nobody booked stay in, because they are part of the result you are measuring.</p>
+<h3>Is RevPAR the same as profit?</h3>
+<p>No. RevPAR is room revenue per available night before fees and costs. Net per available night, after platform fees and your own costs, is closer to what you keep, though it is still before tax and fixed costs such as rent or mortgage payments.</p>
+
+<p>These formulas describe performance. They are general information about calculations, not financial, tax or legal advice, and local rules for short-term letting differ.</p>
+
+<h2>Track it every month</h2>
+<p>For a quick monthly check, the free <a href="../tools/rental-occupancy-calculator.html">Rental Occupancy Calculator</a> is all you need. If you manage several properties and want bookings, expenses and a calendar in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="str">Short-Term Rental Host Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

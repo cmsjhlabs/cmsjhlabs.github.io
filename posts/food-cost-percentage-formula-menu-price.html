@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Food Cost Percentage (and Set Menu Prices) | JH Labs</title>
+<meta name="description" content="Food cost % = plate cost / menu price. Work out plate cost with yield, price a dish for a target food cost and handle tax-inclusive menus, with an example.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/food-cost-percentage-formula-menu-price.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Food Cost Percentage (and Set Menu Prices) | JH Labs">
+<meta property="og:description" content="Food cost % = plate cost / menu price. Work out plate cost with yield, price a dish for a target food cost and handle tax-inclusive menus, with an example.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/food-cost-percentage-formula-menu-price.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Food Cost Percentage (and Set Menu Prices)",
+ "description": "Food cost % = plate cost / menu price. Work out plate cost with yield, price a dish for a target food cost and handle tax-inclusive menus, with an example.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/food-cost-percentage-formula-menu-price.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Food Cost Percentage (and Set Menu Prices)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Food cost percentage is the single number most kitchens use to check whether a dish is priced sensibly. It tells you what share of the selling price goes on ingredients. The formula is simple, but three details trip people up: trim and cooking loss (yield), sales tax included in the menu price, and rounding the price you actually print. This guide walks through all three with one worked example, and every figure was checked with a separate Python calculation.</p>
+
+<aside class="note"><p><strong>Want the answer without the maths?</strong> The free <a href="../tools/food-cost-calculator.html">Food Cost Calculator</a> runs in your browser. Enter pack prices, quantities and yield, and it shows plate cost, food cost %, gross profit and a suggested menu price. Its default recipe is the same one used below, so you can follow along.</p></aside>
+
+<h2>The food cost percentage formula</h2>
+<pre><code>food cost % = plate cost / menu price (without tax) x 100</code></pre>
+<p><strong>Plate cost</strong> (also called portion cost) is what the ingredients on one plate cost you. <strong>Menu price</strong> is what you keep from the sale, which means the price before any sales tax, VAT or GST. If a dish costs 4.00 to make and sells for 16.00 before tax, food cost is 4.00 / 16.00 = 25%. The other 75% is gross profit, which has to cover labour, rent, energy and everything else before any of it is profit.</p>
+
+<h2>Step 1: cost per unit of each ingredient</h2>
+<p>Start from what you pay the supplier. Divide the pack price by the pack size to get a cost per gram, millilitre or piece:</p>
+<pre><code>cost per unit = pack price / pack size</code></pre>
+<p>Tomatoes at 15.00 for a 5 kg box cost 15.00 / 5,000 = 0.0030 per gram. Keep everything in one base unit (grams, millilitres or "each") so the quantities on the recipe card multiply cleanly.</p>
+
+<h2>Step 2: adjust for yield</h2>
+<p>You rarely serve everything you buy. Bread loses its crusts, tomatoes lose their cores, meat shrinks when cooked. <strong>Yield %</strong> is the share you can actually use. Charge the waste to the part you serve by dividing by the yield:</p>
+<pre><code>usable cost per unit = pack price / pack size / yield %</code></pre>
+<p>At 90% yield the tomatoes cost 0.0030 / 0.90 = 0.00333 per usable gram, about 11% more than the invoice suggests. This is the most common costing mistake: skipping yield makes every dish look cheaper than it is. To measure yield, weigh a pack before prep, weigh the usable part after, and divide the second number by the first.</p>
+
+<h2>Step 3: add up the plate cost</h2>
+<p>Multiply each usable cost per unit by the quantity on the plate, then add the lines:</p>
+<pre><code>line cost = pack price / pack size x quantity used / yield %
+plate cost = sum of line costs / portions per batch</code></pre>
+<p>Here is a smashed avocado toast, one portion per batch:</p>
+<table>
+<thead><tr><th>Ingredient</th><th>Pack</th><th>Used</th><th>Yield</th><th>Line cost</th></tr></thead>
+<tbody>
+<tr><td>Sourdough loaf</td><td>800 g for 8.50</td><td>90 g</td><td>95%</td><td>1.01</td></tr>
+<tr><td>Avocados</td><td>20 each for 38.00</td><td>1 each</td><td>100%</td><td>1.90</td></tr>
+<tr><td>Feta</td><td>1,000 g for 22.00</td><td>40 g</td><td>100%</td><td>0.88</td></tr>
+<tr><td>Tomatoes</td><td>5,000 g for 15.00</td><td>60 g</td><td>90%</td><td>0.20</td></tr>
+<tr><td>Olive oil</td><td>4,000 ml for 34.00</td><td>15 ml</td><td>100%</td><td>0.13</td></tr>
+<tr><td colspan="4"><strong>Plate cost</strong></td><td><strong>4.11</strong></td></tr>
+</tbody></table>
+<p>The sourdough line, in full: 8.50 / 800 &times; 90 / 0.95 = 1.0066. The lines are shown rounded, so they add to 4.12, but the unrounded total is 4.1141, which rounds to 4.11. If a recipe makes a batch (a tray of 12 muffins, a pot of 20 soups), divide the batch total by the number of portions. Small items such as salt, garnish and takeaway packaging are worth adding too: a few cents a plate adds up over a month.</p>
+
+<h2>Step 4: food cost % at your menu price</h2>
+<p>Say the toast sells for 18.50 and your prices do not include tax:</p>
+<pre><code>food cost % = 4.1141 / 18.50 = 22.2%
+gross profit = 18.50 - 4.11 = 14.39</code></pre>
+
+<h2>Step 5: tax-inclusive menus</h2>
+<p>In many countries the printed price includes sales tax, VAT or GST. That tax is not yours, so take it out before calculating food cost:</p>
+<pre><code>net price = menu price / (1 + tax rate)</code></pre>
+<p>With 10% tax included, 18.50 / 1.10 = 16.82. Food cost becomes 4.1141 / 16.82 = <strong>24.5%</strong>, not 22.2%, and gross profit drops to 12.70 a plate. Note that you divide by 1.10; you do not subtract 10% of 18.50 (that would give 16.65, which is wrong). Skipping this step makes every dish look about two points better than it really is.</p>
+
+<h2>Step 6: set a menu price for a target food cost</h2>
+<p>Turn the formula around to find the price that hits your target:</p>
+<pre><code>price before tax = plate cost / target food cost %
+menu price = plate cost / target % x (1 + tax rate), rounded up</code></pre>
+<p>For a 30% target with no tax: 4.1141 / 0.30 = 13.71, rounded up to the next 0.10 gives 13.80. With 10% tax included: 13.71 &times; 1.10 = 15.08, which rounds up to <strong>15.10</strong>. The current price of 18.50 is comfortably above both, so this dish is safe. Always round up, not to the nearest step, so the printed price never falls below your target. Many cafés then round again to a tidy price point such as 15.50.</p>
+<p>A target is a guide, not a law. Drinks often run at a lower food cost than hot meals, and a dish with a higher percentage can still bring in more cash per plate than a cheap one. Compare gross profit as well as the percentage before you cut an item.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using invoice cost without yield.</strong> Weigh before and after prep at least once per ingredient.</li>
+<li><strong>Calculating on the tax-inclusive price.</strong> Divide by 1 + tax rate first.</li>
+<li><strong>Old prices.</strong> Update pack prices when invoices change; one supplier rise can move a whole menu.</li>
+<li><strong>Portions drift.</strong> A recipe card says 40 g of feta, but a busy line may use 55 g. Weigh a few plates now and then.</li>
+</ul>
+<p>These formulas give you costs and margins. Your rent, labour and local market still shape the final price, and nothing here is financial or tax advice.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a good food cost percentage?</h3>
+<p>Many restaurants aim for somewhere around 25% to 35% across the menu, but it depends on your concept, labour costs and prices in your area. Track the number over time and per dish rather than chasing one figure.</p>
+<h3>Is food cost % the same as markup?</h3>
+<p>No. Food cost % divides cost by price. Markup compares price with cost: a 25% food cost is the same as a 4&times; markup (price = cost &times; 4). Our <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">margin vs markup tutorial</a> explains the difference.</p>
+<h3>Should I include tax in the menu price when calculating?</h3>
+<p>No. Use the price without tax, because the tax is passed on and never becomes revenue. If your printed prices include tax, divide by 1 + tax rate first.</p>
+<h3>How do I handle a recipe that makes several portions?</h3>
+<p>Cost the whole batch, then divide by the number of portions it yields. Use the number you actually serve, not the theoretical maximum, so spillage and tasting are covered.</p>
+
+<h2>Cost a whole menu</h2>
+<p>For a quick check on one dish, the free <a href="../tools/food-cost-calculator.html">Food Cost Calculator</a> is enough. If you want to cost every recipe from one ingredient list, see our <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing tutorial for Excel</a>. Or, if you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/" data-product="recipe">Recipe Costing &amp; Menu Pricing Calculator</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
