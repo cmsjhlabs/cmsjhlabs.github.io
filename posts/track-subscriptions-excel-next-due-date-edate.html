@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Subscriptions in Excel (Next Due Dates with EDATE, Monthly Cost, 12-Month Calendar) | JH Labs</title>
+<meta name="description" content="Track subscriptions in Excel: monthly cost for any billing cycle, next due dates that roll forward with EDATE, trial alerts and a 12-month bill calendar.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/track-subscriptions-excel-next-due-date-edate.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Subscriptions in Excel (Next Due Dates with EDATE, Monthly Cost, 12-Month Calendar) | JH Labs">
+<meta property="og:description" content="Track subscriptions in Excel: monthly cost for any billing cycle, next due dates that roll forward with EDATE, trial alerts and a 12-month bill calendar.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/track-subscriptions-excel-next-due-date-edate.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Subscriptions in Excel (Next Due Dates with EDATE, Monthly Cost, 12-Month Calendar)",
+ "description": "Track subscriptions in Excel: monthly cost for any billing cycle, next due dates that roll forward with EDATE, trial alerts and a 12-month bill calendar.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/track-subscriptions-excel-next-due-date-edate.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Subscriptions in Excel (Next Due Dates with EDATE, Monthly Cost, 12-Month Calendar)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Subscriptions are easy to start and easy to forget. A streaming service here, a yearly app renewal there, and a weekly delivery you meant to pause: added up, they are often more than people guess. A spreadsheet can show the real monthly cost, the next date each bill is due, which free trials end soon and which months will be expensive. This tutorial builds that in Excel with classic functions (<code>VLOOKUP</code>, <code>EDATE</code>, <code>EOMONTH</code>, <code>ROUNDUP</code>, <code>MOD</code>) that work in Excel 2010 and later. I built the example in a test workbook, recalculated it in LibreOffice and checked every result below against an independent calculation.</p>
+
+<h2>Step 1: a cycle table</h2>
+<p>Bills come in different rhythms. Create a sheet named <code>Cycles</code> with headers in row 1 and these rows from row 2:</p>
+<table>
+<thead><tr><th>Cycle</th><th>Months</th></tr></thead>
+<tbody>
+<tr><td>Monthly</td><td>1</td></tr>
+<tr><td>Quarterly</td><td>3</td></tr>
+<tr><td>Half-yearly</td><td>6</td></tr>
+<tr><td>Yearly</td><td>12</td></tr>
+</tbody></table>
+<p>Weekly bills are handled separately, because a week is not a whole number of months.</p>
+
+<h2>Step 2: the subscription list</h2>
+<p>Create a sheet named <code>Subs</code> with these headers in row 1:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>Amount</td><td>Cycle</td><td>First due</td><td>Months</td><td>Monthly cost</td><td>Months elapsed</td><td>Next due</td><td>Days to go</td><td>Cancel-by</td><td>Alert</td></tr>
+</tbody></table>
+<p>You type A to D, plus J for trials. The rest are formulas. Put a drop-down on column C (Data, Data Validation, List) with the source <code>Monthly,Quarterly,Half-yearly,Yearly,Weekly</code>, so a typo cannot break the maths. Put today's date in <code>N1</code>: use <code>=TODAY()</code> for a live file, or type a fixed date while testing. My examples use 15 January 2027.</p>
+<p>"First due" is any past date the bill was charged, for example the date on your last statement. You never update it; the formulas roll it forward. Make sure it is a real date, not text (see <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a> if your dates came from a bank export).</p>
+
+<h2>Step 3: monthly cost for any cycle</h2>
+<p>In <code>E2</code>, look up the months per cycle, then in <code>F2</code> turn the amount into a monthly figure:</p>
+<pre><code>E2: =IFERROR(VLOOKUP(C2, Cycles!$A$2:$B$5, 2, FALSE), 0)
+F2: =IF(C2="Weekly", B2*365/7/12, B2/E2)</code></pre>
+<p>A yearly 99.00 became 8.25 a month, a quarterly electricity bill of 312.40 became 104.13, and a weekly 3.50 news subscription became 15.21 (3.50 &times; 365 &divide; 7 &divide; 12). Weekly bills are the ones people underestimate: "3.50" sounds small until you see it as 15.21 a month. <code>=SUM(F2:F7)</code> gives the total monthly cost; my six test rows came to 179.40. Multiply by 12 for the yearly figure.</p>
+
+<h2>Step 4: a next due date that rolls forward</h2>
+<p>This is the useful part. You want the first due date that is on or after today, without editing anything each month. <code>EDATE(date, n)</code> returns the same day <em>n</em> months later. First count the whole months between the first due date and today in <code>G2</code>:</p>
+<pre><code>G2: =(YEAR($N$1)-YEAR(D2))*12+MONTH($N$1)-MONTH(D2)</code></pre>
+<p>Then in <code>H2</code>, format the cell as a date and enter:</p>
+<pre><code>=IF(D2&gt;=$N$1, D2,
+ IF(C2="Weekly", D2+7*ROUNDUP(($N$1-D2)/7, 0),
+ IF(EDATE(D2, INT(G2/E2)*E2)&gt;=$N$1, EDATE(D2, INT(G2/E2)*E2),
+    EDATE(D2, (INT(G2/E2)+1)*E2))))</code></pre>
+<p>Read it from the top. If the first due date is still in the future, that is the next due date. For weekly bills, divide the days since the first date by 7, round up, and add that many weeks. For month-based cycles, <code>INT(G2/E2)</code> is the number of whole cycles that fit in the months elapsed; if that cycle's date has already passed this month, take one more cycle.</p>
+<p>Results with today = 15 Jan 2027:</p>
+<ul>
+<li>Video streaming, monthly, first due 8 Mar 2024: 34 months elapsed, 8 Jan 2027 has passed, so the next due date is <strong>8 Feb 2027</strong>.</li>
+<li>Electricity, quarterly, first due 17 Mar 2025: 22 months elapsed, 7 whole quarters lands on 17 Dec 2026 (passed), so the next is <strong>17 Mar 2027</strong>.</li>
+<li>News site, weekly, first due Tuesday 4 Feb 2025: 710 days, 710 &divide; 7 = 101.4, rounded up to 102 weeks, giving <strong>19 Jan 2027</strong>.</li>
+</ul>
+<p>Why calculate from the first date instead of adding one month to last month's due date? Month-end bills. A bill first due on 31 Aug 2026 gives <code>EDATE(D2,6)</code> = 28 Feb 2027 and <code>EDATE(D2,7)</code> = 31 Mar 2027. If you chained from February instead, every later date would drift to the 28th.</p>
+<p>In <code>I2</code>, <code>=H2-$N$1</code> gives the days to go (8 Feb is 24 days away). A conditional formatting rule such as <code>=$I2&lt;=7</code> highlights anything due within a week, and sorting by column H gives you an upcoming-bills list.</p>
+
+<h2>Step 5: free trial and cancel-by alerts</h2>
+<p>For a trial, set "First due" to the day the first charge will happen and "Cancel-by" (column J) to the last day you can cancel. In <code>K2</code>:</p>
+<pre><code>=IF(J2="", "", IF(AND(J2&gt;=$N$1, J2-$N$1&lt;=14), "Cancel or keep?", ""))</code></pre>
+<p>A meditation app trial with a cancel-by date of 21 Jan 2027 showed "Cancel or keep?", because it is 6 days away. Change 14 to suit how much warning you want.</p>
+
+<h2>Step 6: a 12-month bill calendar</h2>
+<p>The monthly average hides the lumpy months, when the yearly insurance and a quarterly utility bill land together. Create a sheet named <code>Calendar</code>. In <code>B1</code> put the first of the current month, <code>=DATE(YEAR(Subs!$N$1),MONTH(Subs!$N$1),1)</code>, and in <code>C1</code> <code>=EDATE(B1,1)</code>, filled right to <code>M1</code>. In <code>A2</code> use <code>=Subs!A2</code>. Then in <code>B2</code>, filled right and down:</p>
+<pre><code>=IF(Subs!$C2="Weekly",
+  Subs!$B2*MAX(0, INT((EOMONTH(B$1,0)-Subs!$D2)/7)-MAX(0, ROUNDUP((B$1-Subs!$D2)/7, 0))+1),
+  IF(AND(B$1&gt;=DATE(YEAR(Subs!$D2),MONTH(Subs!$D2),1),
+         MOD((YEAR(B$1)-YEAR(Subs!$D2))*12+MONTH(B$1)-MONTH(Subs!$D2), Subs!$E2)=0),
+     Subs!$B2, 0))</code></pre>
+<p>For month-based bills, the month gets the amount when the number of months since the first due date divides evenly by the cycle length, which is what <code>MOD(...)=0</code> tests. For weekly bills, the formula counts how many weekly dates fall between the first and last day of the month: the last week number in the month minus the first, plus one. That is why a weekly bill costs 4 &times; 3.50 = 14.00 in most months but 17.50 in March 2027, which has five Tuesdays.</p>
+<p>The electricity bill showed 312.40 in Mar, Jun, Sep and Dec 2027 and zero in the other months. Total each column with <code>=SUM(B2:B7)</code>; in my test, January came to 129.97 and March to 375.88. A column chart of these totals shows at a glance which months need a buffer. If you like to set money aside for the big ones, our <a href="sinking-funds-excel-savings-goals-monthly-amount.html">sinking funds tutorial</a> shows how.</p>
+
+<h2>Keeping it useful</h2>
+<ul>
+<li><strong>Do not delete cancelled subscriptions straight away.</strong> Add a Status column and exclude them with <code>SUMIFS</code>, so you keep a record of what you stopped and when.</li>
+<li><strong>Rate how much you use each one.</strong> A 1-to-5 usage column next to monthly cost makes the "do I still need this?" list obvious.</li>
+<li><strong>Update prices when they change.</strong> The next due date takes care of itself; the amount does not.</li>
+<li><strong>Check the total against a bank statement once a quarter.</strong> Anything charged that is not on your list is worth a look.</li>
+</ul>
+<p>This is a tracking method, not financial advice.</p>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with a dashboard, category chart and trial alerts, the <a href="https://jhlabs.gumroad.com/" data-product="subs">Subscriptions &amp; Recurring Bills Tracker</a> (an Excel template, US$9) is available in the JH Labs store. The method above works with no purchase. For the rest of your spending, see our <a href="monthly-budget-excel-track-spending.html">monthly budget tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
