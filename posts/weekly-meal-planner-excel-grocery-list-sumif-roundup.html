@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make a Weekly Meal Planner in Excel That Builds Your Grocery List | JH Labs</title>
+<meta name="description" content="Build a weekly meal planner in Excel that writes your grocery list: SUMIF to scale recipes by servings, ROUNDUP for whole packs, cost per serving.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/weekly-meal-planner-excel-grocery-list-sumif-roundup.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Weekly Meal Planner in Excel That Builds Your Grocery List | JH Labs">
+<meta property="og:description" content="Build a weekly meal planner in Excel that writes your grocery list: SUMIF to scale recipes by servings, ROUNDUP for whole packs, cost per serving.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/weekly-meal-planner-excel-grocery-list-sumif-roundup.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Weekly Meal Planner in Excel That Builds Your Grocery List",
+ "description": "Build a weekly meal planner in Excel that writes your grocery list: SUMIF to scale recipes by servings, ROUNDUP for whole packs, cost per serving.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/weekly-meal-planner-excel-grocery-list-sumif-roundup.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Weekly Meal Planner in Excel That Builds Your Grocery List</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Most meal planners stop at a grid of dinners. The useful part is what comes next: adding up every ingredient for the week, scaling each recipe to the number of people eating, and turning grams into packs you can actually buy. This tutorial builds that in Excel with four small sheets and a handful of classic functions (<code>SUMIF</code>, <code>INDEX</code>, <code>MATCH</code>, <code>ROUNDUP</code>). They work in Excel 2010 and later, on Mac and Windows. I built the example in a test workbook and checked every result below against a separate calculation.</p>
+
+<h2>Step 1: an ingredients sheet with pack sizes</h2>
+<p>Create a sheet named <code>Ingredients</code> with headers in row 1: <strong>A</strong> Ingredient, <strong>B</strong> Aisle, <strong>C</strong> Unit, <strong>D</strong> Pack size, <strong>E</strong> Pack price. One row per thing you buy:</p>
+<table>
+<thead><tr><th>Ingredient</th><th>Aisle</th><th>Unit</th><th>Pack size</th><th>Pack price</th></tr></thead>
+<tbody>
+<tr><td>Sweet potato</td><td>Produce</td><td>g</td><td>1000</td><td>3.50</td></tr>
+<tr><td>Brown onion</td><td>Produce</td><td>each</td><td>1</td><td>0.50</td></tr>
+<tr><td>Beef mince</td><td>Meat</td><td>g</td><td>500</td><td>7.50</td></tr>
+<tr><td>Eggs</td><td>Dairy</td><td>each</td><td>12</td><td>6.00</td></tr>
+</tbody></table>
+<p>The pack size is written in the ingredient's own unit: a 1 kg bag is 1000 (g), a dozen eggs is 12 (each). Every recipe quantity for that ingredient must use the same unit. That one rule removes the need for unit conversion, which is where most homemade grocery lists go wrong.</p>
+
+<h2>Step 2: recipes, and a long table of recipe ingredients</h2>
+<p>Create a sheet named <code>Recipes</code> with <strong>A</strong> Recipe, <strong>B</strong> Servings (how many the quantities make) and <strong>C</strong> Planned servings (a formula, Step 4). Then a sheet named <code>Lines</code> with one row per ingredient per recipe: <strong>A</strong> Recipe, <strong>B</strong> Ingredient, <strong>C</strong> Qty (for the whole recipe), <strong>D</strong> Line cost, <strong>E</strong> Qty this week.</p>
+<p>This "long" layout, one row per pair instead of one column per ingredient, is what makes the totals easy: Excel can add up a column by any recipe or any ingredient with a single <code>SUMIF</code>. Add drop-downs to <code>Lines!A:B</code> (Data, Data Validation, List, source <code>=Recipes!$A$2:$A$101</code> and <code>=Ingredients!$A$2:$A$301</code>) so the names always match exactly.</p>
+<p>In the test file, two recipes used sweet potato: a chickpea curry for 4 with 500 g, and a chicken traybake for 4 with 600 g.</p>
+
+<h2>Step 3: the weekly plan</h2>
+<p>Create a sheet named <code>Plan</code>. Put the days in <code>A2:A8</code> (type a start date in A2 and use <code>=A2+1</code> below it). Give each meal two columns, a recipe and a servings count: <strong>B</strong> Breakfast, <strong>C</strong> serves, <strong>D</strong> Lunch, <strong>E</strong> serves, <strong>F</strong> Dinner, <strong>G</strong> serves. Add the same recipe drop-down to B, D and F.</p>
+<p>In the test week the curry was planned for 4 servings on Tuesday, and the traybake for 6 on Saturday because guests were coming.</p>
+
+<h2>Step 4: planned servings per recipe</h2>
+<p>Back on <code>Recipes</code>, count how many servings of each recipe the week needs. One <code>SUMIF</code> per meal column, added together, in <code>C2</code>:</p>
+<pre><code>=SUMIF(Plan!$B$2:$B$8, A2, Plan!$C$2:$C$8)
++SUMIF(Plan!$D$2:$D$8, A2, Plan!$E$2:$E$8)
++SUMIF(Plan!$F$2:$F$8, A2, Plan!$G$2:$G$8)</code></pre>
+<p>A recipe planned twice (cook a big soup on Monday, eat the rest on Thursday) simply adds up. The curry returned 4 and the traybake returned 6.</p>
+
+<h2>Step 5: scale every recipe line to the week</h2>
+<p>On <code>Lines</code>, the quantity needed this week is the recipe quantity times planned servings divided by recipe servings. In <code>E2</code>:</p>
+<pre><code>=IFERROR(C2 * INDEX(Recipes!$C$2:$C$101, MATCH(A2, Recipes!$A$2:$A$101, 0))
+           / INDEX(Recipes!$B$2:$B$101, MATCH(A2, Recipes!$A$2:$A$101, 0)), 0)</code></pre>
+<p>The curry line returned 500 &times; 4 / 4 = 500 g. The traybake line returned 600 &times; 6 / 4 = 900 g. Lines for recipes that are not on the plan return 0, so they drop out of the list automatically.</p>
+<p>While you are on this sheet, the line cost (what the ingredients in one batch cost) goes in <code>D2</code>:</p>
+<pre><code>=IFERROR(C2 / INDEX(Ingredients!$D$2:$D$301, MATCH(B2, Ingredients!$A$2:$A$301, 0))
+            * INDEX(Ingredients!$E$2:$E$301, MATCH(B2, Ingredients!$A$2:$A$301, 0)), 0)</code></pre>
+<p>500 g of beef mince from a 500 g pack at 7.50 costs 7.50. Cost per serving for a recipe is then <code>=SUMIF(Lines!$A$2:$A$801, A2, Lines!$D$2:$D$801)/B2</code> on the Recipes sheet. A spaghetti bolognese for 4 with ten ingredient lines came to 14.73 a batch, or 3.68 a serving.</p>
+
+<h2>Step 6: total each ingredient and round up to whole packs</h2>
+<p>On <code>Ingredients</code>, add <strong>F</strong> Needed, <strong>G</strong> Packs and <strong>H</strong> Cost:</p>
+<pre><code>F2:  =SUMIF(Lines!$B$2:$B$801, A2, Lines!$E$2:$E$801)
+G2:  =IF(F2&lt;=0, 0, ROUNDUP(ROUND(F2/D2, 6), 0))
+H2:  =G2*E2</code></pre>
+<p>Sweet potato returned 500 + 900 = 1,400 g. In 1,000 g bags that is 1.4, which <code>ROUNDUP</code> turns into 2 bags, so the cost is 2 &times; 3.50 = 7.00. Onions were used in four planned recipes, one of them scaled by 1.5, for a total of 4.5. You cannot buy half an onion, so the list says 5, costing 2.50.</p>
+<p>The inner <code>ROUND(..., 6)</code> is there on purpose. Scaled quantities can carry tiny floating-point leftovers, so 3 packs might come out as 3.0000000001. Without the guard, <code>ROUNDUP</code> would turn that into 4 packs.</p>
+
+<h2>Step 7: tick what you already have</h2>
+<p>Add a column <strong>I</strong> "Have it" on <code>Ingredients</code> and type x next to anything already in the cupboard. Then:</p>
+<pre><code>Shopping total:  =SUM(H2:H301)
+Already have:    =SUMIFS(H2:H301, I2:I301, "&lt;&gt;")
+To spend:        =SUM(H2:H301) - SUMIFS(H2:H301, I2:I301, "&lt;&gt;")</code></pre>
+<p>The <code>"&lt;&gt;"</code> criterion means "not blank", so anything you type in column I counts as a tick. In the test week the full list came to 323.90. Ticking garlic, salt, olive oil and honey took off 16.00, leaving 307.90 to spend. Add a conditional formatting rule on <code>A2:H301</code> with the formula <code>=$I2&lt;&gt;""</code> and strikethrough grey text, and ticked rows fade out.</p>
+
+<h2>Step 8: a shopping list in aisle order</h2>
+<p>The quickest version needs no formulas at all. Turn on a filter (Data, Filter), show only rows where Needed is above 0, and sort by Aisle. If you would rather have a separate printable list that updates itself, give each needed item a sort key and a rank:</p>
+<pre><code>J2 (key):  =IF(F2&gt;0, MATCH(B2, Aisles!$A$2:$A$13, 0)*1000 + ROW(), "")
+K2 (rank): =IF(J2="", "", COUNTIF($J$2:$J$301, "&lt;"&amp;J2) + 1)</code></pre>
+<p><code>Aisles!A2:A13</code> lists your store's aisles in the order you walk them. The key puts every Produce item before every Bakery item. Adding <code>ROW()</code> keeps each key unique. On the list sheet, row <em>n</em> fetches item number <em>n</em> with <code>=IFERROR(INDEX(Ingredients!$A$2:$A$301, MATCH(n, Ingredients!$K$2:$K$301, 0)), "")</code>, and the same pattern works for quantity, packs and cost. An aisle that is not in your list makes <code>MATCH</code> fail, so wrap it in <code>IFERROR(..., 99)</code> to push unknown aisles to the end.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Mixed units.</strong> If milk is in ml on Ingredients, a recipe line of "1" means 1 ml, not 1 litre. Show the unit next to each recipe line with an <code>INDEX/MATCH</code> so you can see it.</li>
+<li><strong>Names that almost match.</strong> "Tomatoes" and "Tomato" are different to <code>SUMIF</code>. Drop-downs prevent this.</li>
+<li><strong>Wildcards.</strong> <code>SUMIF</code> treats <code>*</code> and <code>?</code> in a name as wildcards. Keep them out of recipe and ingredient names.</li>
+<li><strong>Reading cost per serving as the shop bill.</strong> Cost per serving counts only the ingredients a meal uses. The grocery total is higher because you buy whole packs, and the leftovers carry into next week.</li>
+</ul>
+<p>Prices in a planner like this are your own estimates, and the method says nothing about nutrition. It is a shopping and budgeting tool, not dietary advice. For costing dishes in more depth, see our <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing tutorial</a>. To fit the food budget into the rest of the month, the <a href="monthly-budget-excel-track-spending.html">monthly budget guide</a> covers that.</p>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout, the <a href="https://jhlabs.gumroad.com/" data-product="meal">Weekly Meal Planner &amp; Grocery List</a> (an Excel template, US$9) is in the JH Labs store. It has the planner, the aisle-sorted grocery list with a Have it column, and a dashboard. Everything above works without buying anything.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
