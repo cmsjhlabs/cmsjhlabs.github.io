@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hourly to Salary Calculator: Annual, Monthly, Weekly Pay (Free) | JH Labs</title>
+<meta name="description" content="Free hourly to salary calculator: convert an hourly rate to annual, monthly, fortnightly and weekly pay, with unpaid weeks off, or a salary back to hourly.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/hourly-to-salary-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Hourly to Salary Calculator: Annual, Monthly, Weekly Pay (Free) | JH Labs">
+<meta property="og:description" content="Free hourly to salary calculator: convert an hourly rate to annual, monthly, fortnightly and weekly pay, with unpaid weeks off, or a salary back to hourly.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/hourly-to-salary-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Hourly to Salary Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/hourly-to-salary-calculator.html",
+ "description": "Free hourly to salary calculator: convert an hourly rate to annual, monthly, fortnightly and weekly pay, with unpaid weeks off, or a salary back to hourly.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I convert an hourly rate to an annual salary?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the hourly rate by the hours you work each week and by the number of paid weeks in the year. At 25 an hour for 38 hours a week and 52 paid weeks, that is 25 x 38 x 52 = 49,400 a year."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why are monthly and weekly pay averages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Months have different numbers of working days, so the calculator spreads the annual figure evenly: monthly pay is annual pay / 12 and weekly pay is annual pay / weeks per year. If you take unpaid weeks off, those averages fall even though your hourly rate does not change."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are these figures before or after tax?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Before tax. The calculator converts gross pay only and does not include tax, retirement contributions, overtime, allowances or paid leave rules, which vary by country and employer."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Hourly to Salary Calculator</h1>
+<p>Turn an hourly rate into annual, monthly, fortnightly and weekly pay, allowing for unpaid weeks off. Switch the mode to go the other way and find the hourly rate a salary works out to.</p>
+<section class="tool" aria-label="Hourly to salary calculator">
+<div class="grid2">
+<div><label for="mode">Mode</label><select id="mode"><option value="hourly">Hourly rate to salary</option><option value="salary">Salary to hourly rate</option></select></div>
+<div id="wRate"><label for="rate">Hourly rate</label><input id="rate" type="number" min="0" step="any" value="25"></div>
+<div id="wSalary" hidden><label for="salary">Salary amount</label><input id="salary" type="number" min="0" step="any" value="60000"></div>
+<div id="wPeriod" hidden><label for="period">Salary is paid per</label><select id="period"><option value="year">Year</option><option value="month">Month</option><option value="fortnight">Fortnight</option><option value="week">Week</option></select></div>
+<div><label for="hours">Hours per week</label><input id="hours" type="number" min="0" step="any" value="38"></div>
+<div><label for="weeks">Weeks per year</label><input id="weeks" type="number" min="1" max="53" step="any" value="52"></div>
+<div><label for="unpaid">Unpaid weeks off per year</label><input id="unpaid" type="number" min="0" step="any" value="0"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oRate">-</b><span>Hourly rate</span></div>
+<div><b id="oAnnual">-</b><span>Annual pay</span></div>
+<div><b id="oMonthly">-</b><span>Monthly pay (annual / 12)</span></div>
+<div><b id="oFortnightly">-</b><span>Fortnightly pay</span></div>
+<div><b id="oWeekly">-</b><span>Weekly pay (average)</span></div>
+</div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<p>The calculator first works out how many weeks you are actually paid for, then multiplies out to a year and divides back down to each pay period:</p>
+<ul>
+<li><strong>Paid weeks</strong> = weeks per year - unpaid weeks off.</li>
+<li><strong>Annual pay</strong> = hourly rate &times; hours per week &times; paid weeks.</li>
+<li><strong>Monthly pay</strong> = annual pay / 12.</li>
+<li><strong>Weekly pay</strong> = annual pay / weeks per year, and <strong>fortnightly pay</strong> = weekly pay &times; 2. These are averages across the whole year, so unpaid time off lowers them.</li>
+<li><strong>Salary to hourly</strong>: hourly rate = annual pay / (hours per week &times; paid weeks). A monthly salary is first multiplied by 12, a weekly one by the weeks per year and a fortnightly one by half the weeks per year.</li>
+</ul>
+<p><strong>Worked example.</strong> At 25 an hour for 38 hours a week and 52 paid weeks, annual pay is 25 &times; 38 &times; 52 = 49,400. That is 4,116.67 a month, 1,900.00 a fortnight and 950.00 a week. Take 2 unpaid weeks off and the paid weeks drop to 50: annual pay becomes 47,500, which averages 913.46 a week. Going the other way, a salary of 60,000 a year for 38 hours a week and 52 paid weeks works out to 60,000 / 1,976 hours = 30.36 an hour.</p>
+<p class="meta">General information only, not financial or tax advice. All figures are gross pay before tax and other deductions, and ignore overtime, penalty rates and paid leave rules. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<p>If you work for yourself, read <a href="../posts/freelance-income-tax-set-aside-excel.html">how much of your freelance income to set aside for tax</a>, or use the <a href="freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a> to work out the rate you need to charge.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I convert an hourly rate to an annual salary?</h3>
+<p>Multiply the hourly rate by the hours you work each week and by the number of paid weeks in the year. At 25 an hour for 38 hours a week and 52 paid weeks, that is 25 x 38 x 52 = 49,400 a year.</p>
+<h3>Why are monthly and weekly pay averages?</h3>
+<p>Months have different numbers of working days, so the calculator spreads the annual figure evenly: monthly pay is annual pay / 12 and weekly pay is annual pay / weeks per year. If you take unpaid weeks off, those averages fall even though your hourly rate does not change.</p>
+<h3>Are these figures before or after tax?</h3>
+<p>Before tax. The calculator converts gross pay only and does not include tax, retirement contributions, overtime, allowances or paid leave rules, which vary by country and employer.</p>
+<p>If you freelance and want to log income and set money aside for tax each month, the <a href="https://jhlabs.gumroad.com/" data-product="freelance">Freelancer Income &amp; Tax Set-Aside Tracker</a> (an Excel template, US$15) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/freelance-income-tax-set-aside-excel.html">freelance income and tax set-aside in Excel</a>, the <a href="freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="hourly-salary-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f(n){return isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'-'}
+var OUT=['oRate','oAnnual','oMonthly','oFortnightly','oWeekly'];
+function update(){var m=$('mode').value;
+$('wRate').hidden=m!=='hourly';$('wSalary').hidden=m!=='salary';$('wPeriod').hidden=m!=='salary';
+var r=HourlySalaryCalc.convert({mode:m,rate:$('rate').value,salary:$('salary').value,period:$('period').value,hoursPerWeek:$('hours').value,weeksPerYear:$('weeks').value,unpaidWeeks:$('unpaid').value});
+if(!r.valid){var e=[];if(r.errors.indexOf('hours')>=0)e.push('Enter hours per week above zero.');if(r.errors.indexOf('weeks')>=0)e.push('Weeks per year must be between 1 and 53.');if(r.errors.indexOf('unpaid')>=0)e.push('Unpaid weeks off must be fewer than the weeks per year.');
+$('msg').textContent=e.join(' ');OUT.forEach(function(id){$(id).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';$('oRate').textContent=f(r.rate);$('oAnnual').textContent=f(r.annual);$('oMonthly').textContent=f(r.monthly);$('oFortnightly').textContent=f(r.fortnightly);$('oWeekly').textContent=f(r.weekly);
+$('note').textContent='Based on '+r.paidWeeks.toLocaleString()+' paid weeks and '+r.paidHours.toLocaleString(undefined,{maximumFractionDigits:2})+' paid hours a year. Gross pay before tax.'}
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

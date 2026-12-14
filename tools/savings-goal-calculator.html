@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings Goal Calculator: Months to Goal or Monthly Deposit (Free) | JH Labs</title>
+<meta name="description" content="Free savings goal calculator: see how many months to reach a goal with a monthly deposit and optional interest, or the monthly deposit needed by a target date.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/savings-goal-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Savings Goal Calculator: Months to Goal or Monthly Deposit (Free) | JH Labs">
+<meta property="og:description" content="Free savings goal calculator: see how many months to reach a goal with a monthly deposit and optional interest, or the monthly deposit needed by a target date.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/savings-goal-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Savings Goal Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/savings-goal-calculator.html",
+ "description": "Free savings goal calculator: see how many months to reach a goal with a monthly deposit and optional interest, or the monthly deposit needed by a target date.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How long will it take to reach my savings goal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Without interest, divide what is still to save by the monthly deposit and round up: 9,000 / 400 = 22.5, so 23 months. With interest the calculator uses the compound interest formula, so the goal arrives a little sooner."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is interest added?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator assumes interest compounds monthly at the annual rate / 12 and that each deposit is made at the end of the month. Real accounts may calculate interest daily, pay it on a different schedule, or change their rate, so treat the result as an estimate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if I already have the money saved?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If the amount already saved is at or above the goal, the calculator shows 0 months and a required deposit of 0. If interest alone would grow your savings to the goal by the target date, the required deposit is also 0."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Savings Goal Calculator</h1>
+<p>Find out how many months it will take to reach a savings goal with a fixed monthly deposit, or how much you need to put away each month to reach it by a target date. Add an interest rate if your savings earn interest, or leave it at 0.</p>
+<section class="tool" aria-label="Savings goal calculator">
+<div class="grid2">
+<div><label for="mode">What do you want to find?</label><select id="mode"><option value="time">Months to reach my goal</option><option value="deposit">Monthly deposit for a target date</option></select></div>
+<div><label for="goal">Savings goal</label><input id="goal" type="number" min="0" step="any" value="10000"></div>
+<div><label for="start">Already saved</label><input id="start" type="number" min="0" step="any" value="1000"></div>
+<div id="wDeposit"><label for="deposit">Monthly deposit</label><input id="deposit" type="number" min="0" step="any" value="400"></div>
+<div id="wDate" hidden><label for="date">Target date</label><input id="date" type="date"></div>
+<div><label for="rate">Annual interest rate (%)</label><input id="rate" type="number" min="0" step="any" value="4"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="o1">-</b><span id="l1"></span></div>
+<div><b id="o2">-</b><span id="l2"></span></div>
+<div><b id="o3">-</b><span>Total of your deposits</span></div>
+<div><b id="o4">-</b><span>Interest earned</span></div>
+</div>
+<h3>Formula used</h3>
+<p id="formula"><code>-</code></p>
+</section>
+<h2>How it's calculated</h2>
+<p>The calculator assumes each deposit is made at the end of the month and that interest compounds monthly at <code>r = annual rate / 12</code>. With <code>S</code> already saved and a monthly deposit <code>D</code>, the balance after <code>n</code> months is:</p>
+<p><code>balance = S &times; (1 + r)^n + D &times; ((1 + r)^n - 1) / r</code></p>
+<ul>
+<li><strong>Months to reach goal G</strong>: <code>n = ln((G &times; r + D) / (S &times; r + D)) / ln(1 + r)</code>, rounded up to a whole month. At 0% interest this is simply <code>n = (G - S) / D</code>, rounded up.</li>
+<li><strong>Monthly deposit for n months</strong>: <code>D = (G - S &times; (1 + r)^n) &times; r / ((1 + r)^n - 1)</code>. At 0% interest, <code>D = (G - S) / n</code>. The months to a target date are whole calendar months from this month to the target month, ignoring the day.</li>
+</ul>
+<p><strong>Worked example.</strong> You want 10,000, have 1,000 saved and can put away 400 a month at 4% a year (r = 0.04 / 12 = 0.00333). The formula gives n = 21.56, so it takes 22 months. After 22 months the balance is 10,190.91: 1,000 to start, 8,800 of deposits and 390.91 of interest. At 0% interest it would take 9,000 / 400 = 22.5, so 23 months. To reach the same goal in exactly 24 months at 4%, you need to deposit 357.49 a month.</p>
+<p class="meta">General information only, not financial advice. Interest rates change and many accounts calculate interest daily or pay it on a different schedule, so treat the result as an estimate. The calculator ignores tax on interest and fees. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Saving for several things at once? Use the <a href="sinking-fund-calculator.html">sinking fund calculator</a> to split your saving across goals, and read <a href="../posts/sinking-funds-excel-savings-goals-monthly-amount.html">how to track sinking funds and savings goals in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How long will it take to reach my savings goal?</h3>
+<p>Without interest, divide what is still to save by the monthly deposit and round up: 9,000 / 400 = 22.5, so 23 months. With interest the calculator uses the compound interest formula, so the goal arrives a little sooner.</p>
+<h3>When is interest added?</h3>
+<p>The calculator assumes interest compounds monthly at the annual rate / 12 and that each deposit is made at the end of the month. Real accounts may calculate interest daily, pay it on a different schedule, or change their rate, so treat the result as an estimate.</p>
+<h3>What if I already have the money saved?</h3>
+<p>If the amount already saved is at or above the goal, the calculator shows 0 months and a required deposit of 0. If interest alone would grow your savings to the goal by the target date, the required deposit is also 0.</p>
+<p>If you want to log deposits and see each goal's balance, on-track status and a monthly grid, the <a href="https://jhlabs.gumroad.com/" data-product="savings">Savings Goals &amp; Sinking Funds Tracker</a> (an Excel template, US$9) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: the <a href="sinking-fund-calculator.html">sinking fund calculator</a>, <a href="../posts/sinking-funds-excel-savings-goals-monthly-amount.html">sinking funds and savings goals in Excel</a>, <a href="../posts/sinking-fund-calculator-how-much-to-save-per-month.html">how much to save each month for a sinking fund</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="savings-goal-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f(n){return isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'-'}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function md(n){var d=new Date();return new Date(d.getFullYear(),d.getMonth()+n,1).toLocaleDateString(undefined,{month:'short',year:'numeric'})}
+function set(o1,l1,o2,l2,o3,o4){$('o1').textContent=o1;$('l1').textContent=l1;$('o2').textContent=o2;$('l2').textContent=l2;$('o3').textContent=o3;$('o4').textContent=o4}
+function update(){var m=$('mode').value,today=iso(new Date()),msg='';
+$('wDeposit').hidden=m!=='time';$('wDate').hidden=m!=='deposit';
+var o={goal:$('goal').value,start:$('start').value,deposit:$('deposit').value,ratePct:$('rate').value},r,rate=Math.max(0,parseFloat(o.ratePct)||0);
+var fm=rate>0?'r = '+rate+'% / 12 = '+(rate/1200).toFixed(5)+'; ':'r = 0 (no interest); ';
+if(m==='time'){r=SavingsGoalCalc.monthsToGoal(o);
+if(!r.valid){msg='Enter a savings goal above zero.';set('-','Months to reach goal','-','Balance at that point','-','-');fm='-'}
+else if(!r.reachable){msg='With no deposit and nothing earning interest, the balance never grows. Enter a monthly deposit.';set('-','Months to reach goal','-','Balance at that point','-','-');fm='-'}
+else{set(String(r.months),'Months to reach goal'+(r.months?' ('+md(r.months)+')':''),f(r.finalBalance),'Balance at that point',f(r.totalDeposits),f(r.interest));
+fm+=r.months===0?'already saved >= goal, so n = 0':rate>0?'n = ln((G x r + D) / (S x r + D)) / ln(1 + r) = '+r.exact.toFixed(2)+', rounded up to '+r.months:'n = (G - S) / D = '+r.exact.toFixed(2)+', rounded up to '+r.months}}
+else{var n=SavingsGoalCalc.monthsBetween(today,$('date').value);r=SavingsGoalCalc.depositForMonths(Object.assign({months:n},o));
+if(!r.valid){msg=r.error==='goal'?'Enter a savings goal above zero.':'Pick a target date in a later month than this one.';set('-','Monthly deposit needed','-','Balance at target date','-','-');fm='-'}
+else{set(f(r.deposit),'Monthly deposit needed ('+r.months+' months)',f(r.finalBalance),'Balance at target date',f(r.totalDeposits),f(r.interest));
+fm+=rate>0?'D = (G - S x (1 + r)^n) x r / ((1 + r)^n - 1) with n = '+r.months:'D = (G - S) / n with n = '+r.months;if(r.deposit===0)fm+=', and below zero means no deposit is needed'}}
+$('msg').textContent=msg;$('formula').firstChild.textContent=fm}
+var d=new Date();$('date').value=iso(new Date(d.getFullYear(),d.getMonth()+24,1));
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

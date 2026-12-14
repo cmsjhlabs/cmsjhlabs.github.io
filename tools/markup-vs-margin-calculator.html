@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markup vs Margin Calculator: Convert and Price (Free) | JH Labs</title>
+<meta name="description" content="Free markup vs margin calculator: convert markup % to margin % and back, and find a price from cost and a target margin or markup, with a table of common rates.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/markup-vs-margin-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Markup vs Margin Calculator: Convert and Price (Free) | JH Labs">
+<meta property="og:description" content="Free markup vs margin calculator: convert markup % to margin % and back, and find a price from cost and a target margin or markup, with a table of common rates.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/markup-vs-margin-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Markup vs Margin Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/markup-vs-margin-calculator.html",
+ "description": "Free markup vs margin calculator: convert markup % to margin % and back, and find a price from cost and a target margin or markup, with a table of common rates.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is a 50% markup the same as a 50% margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A 50% markup on a cost of 40 gives a price of 60 and a profit of 20, which is 20 / 60 = 33.33% of the price. To get a 50% margin you need a 100% markup: cost 40, price 80."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I convert markup to margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the markup by 1 plus the markup, working in decimals: margin = markup / (1 + markup). To go from margin to markup, divide the margin by 1 minus the margin: markup = margin / (1 - margin)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can't I enter a margin of 100%?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A 100% margin would mean the item cost nothing, so no price and no markup can produce it from a real cost. Margin is always below 100% when cost is above zero, while markup has no upper limit."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Markup vs Margin Calculator</h1>
+<p>Convert a markup percentage to the margin it really gives you, or a target margin to the markup you need. Then price an item from its cost and either a target margin or a markup.</p>
+<section class="tool" aria-label="Markup vs margin calculator">
+<h2>Convert markup and margin</h2>
+<div class="grid2">
+<div><label for="markup">Markup (%)</label><input id="markup" type="number" min="0" step="any" value="50"></div>
+<div><label for="margin">Margin (%)</label><input id="margin" type="number" min="0" max="99.99" step="any" value="30"></div>
+</div>
+<div class="out" aria-live="polite">
+<div><b id="oMargin">-</b><span id="lMargin">Margin from this markup</span></div>
+<div><b id="oMarkup">-</b><span id="lMarkup">Markup needed for this margin</span></div>
+</div>
+<h2>Price from cost</h2>
+<div class="grid2">
+<div><label for="cost">Cost per item</label><input id="cost" type="number" min="0" step="any" value="40"></div>
+<div><label for="basis">Target type</label><select id="basis"><option value="margin">Target margin</option><option value="markup">Markup on cost</option></select></div>
+<div><label for="pct" id="lPct">Target margin (%)</label><input id="pct" type="number" min="0" step="any" value="30"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oPrice">-</b><span>Selling price</span></div>
+<div><b id="oProfit">-</b><span>Profit per item</span></div>
+<div><b id="oPMargin">-</b><span>Margin</span></div>
+<div><b id="oPMarkup">-</b><span>Markup</span></div>
+</div>
+<h2>Common markups and the margin they give</h2>
+<div class="rows"><table id="tbl"><thead><tr><th scope="col">Markup on cost</th><th scope="col">Margin on price</th><th scope="col">Price for a cost of 100</th></tr></thead><tbody></tbody></table></div>
+</section>
+<h2>How it's calculated</h2>
+<p>Markup and margin both describe the same profit, measured against different bases. Markup is profit as a share of <strong>cost</strong>; margin is profit as a share of <strong>price</strong>.</p>
+<ul>
+<li><strong>Markup</strong> = (price - cost) / cost.</li>
+<li><strong>Margin</strong> = (price - cost) / price.</li>
+<li><strong>Markup to margin</strong>: margin = markup / (1 + markup), with both as decimals.</li>
+<li><strong>Margin to markup</strong>: markup = margin / (1 - margin).</li>
+<li><strong>Price from a target margin</strong> = cost / (1 - margin). <strong>Price from a markup</strong> = cost &times; (1 + markup).</li>
+</ul>
+<p><strong>Worked example.</strong> An item costs 40 and you want a 30% margin. Price = 40 / (1 - 0.30) = 57.14, so profit is 17.14, which is a markup of 17.14 / 40 = 42.86%. If you had simply added 30% to the cost instead, the price would be 52.00 and the margin only 23.08%. A 50% markup on the same cost gives a price of 60.00 and a margin of 20 / 60 = 33.33%.</p>
+<p class="meta">General information only, not financial advice. The calculator works on the numbers you enter: include every cost that varies per sale (materials, shipping, payment fees, packaging) in the cost. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build this into a pricing sheet, read <a href="../posts/break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis and margin vs markup pricing in Excel</a>, or check a real cost and price in the <a href="profit-margin-calculator.html">profit margin calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is a 50% markup the same as a 50% margin?</h3>
+<p>No. A 50% markup on a cost of 40 gives a price of 60 and a profit of 20, which is 20 / 60 = 33.33% of the price. To get a 50% margin you need a 100% markup: cost 40, price 80.</p>
+<h3>How do I convert markup to margin?</h3>
+<p>Divide the markup by 1 plus the markup, working in decimals: margin = markup / (1 + markup). To go from margin to markup, divide the margin by 1 minus the margin: markup = margin / (1 - margin).</p>
+<h3>Why can't I enter a margin of 100%?</h3>
+<p>A 100% margin would mean the item cost nothing, so no price and no markup can produce it from a real cost. Margin is always below 100% when cost is above zero, while markup has no upper limit.</p>
+<p>If you price several products and want break-even units alongside margin and markup, the <a href="https://jhlabs.gumroad.com/" data-product="breakeven">Break-Even &amp; Product Pricing Calculator</a> (an Excel template, US$12) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis and margin vs markup in Excel</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="markup-margin-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f(n){return n!=null&&isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'-'}
+function pct(n){return n==null||!isFinite(n)?'-':f(n)+'%'}
+document.querySelector('#tbl tbody').innerHTML=MarkupMarginCalc.table([10,20,25,33,50,75,100,200]).map(function(r){return '<tr><td>'+r.markup+'%</td><td>'+pct(r.margin)+'</td><td>'+f(100+r.markup)+'</td></tr>'}).join('');
+function update(){var msg=[];
+var k=$('markup').value,m=$('margin').value;
+$('oMargin').textContent=k===''?'-':pct(MarkupMarginCalc.markupToMargin(k));
+var mk=m===''?null:MarkupMarginCalc.marginToMarkup(m);$('oMarkup').textContent=pct(mk);if(m!==''&&mk==null)msg.push('A margin must be below 100%.');
+var b=$('basis').value;$('lPct').textContent=b==='margin'?'Target margin (%)':'Markup on cost (%)';
+var r=MarkupMarginCalc.price({cost:$('cost').value,pct:$('pct').value,basis:b});
+if(r.valid){$('oPrice').textContent=f(r.price);$('oProfit').textContent=f(r.profit);$('oPMargin').textContent=pct(r.marginPct);$('oPMarkup').textContent=pct(r.markupPct)}
+else{['oPrice','oProfit','oPMargin','oPMarkup'].forEach(function(id){$(id).textContent='-'});msg.push(r.error==='margin'?'The target margin must be below 100%.':r.error==='cost'?'Cost cannot be negative.':'Markup must be above -100%.')}
+$('msg').textContent=msg.join(' ')}
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>
