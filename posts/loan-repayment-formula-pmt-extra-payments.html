@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Repayment Formula (PMT): Monthly, Fortnightly and Extra Repayments | JH Labs</title>
+<meta name="description" content="How loan repayments are calculated: the PMT formula with a worked example, total interest, fortnightly and weekly repayments, and what extra repayments save.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/loan-repayment-formula-pmt-extra-payments.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Loan Repayment Formula (PMT): Monthly, Fortnightly and Extra Repayments | JH Labs">
+<meta property="og:description" content="How loan repayments are calculated: the PMT formula with a worked example, total interest, fortnightly and weekly repayments, and what extra repayments save.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/loan-repayment-formula-pmt-extra-payments.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Loan Repayment Formula (PMT): Monthly, Fortnightly and Extra Repayments",
+ "description": "How loan repayments are calculated: the PMT formula with a worked example, total interest, fortnightly and weekly repayments, and what extra repayments save.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/loan-repayment-formula-pmt-extra-payments.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Loan Repayment Formula (PMT): Monthly, Fortnightly and Extra Repayments</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Whether it is a home loan, a car loan or a personal loan, most fixed-rate loans are "amortising": you pay the same amount every period, and each repayment covers that period's interest plus a slice of the balance. The repayment comes from one formula, usually called PMT. This guide explains the formula, works through a full example, shows how the numbers change for fortnightly and weekly repayments, and measures what an extra repayment really saves. Every figure below was checked with a separate Python calculation and with the code behind our free calculator, so the numbers match.</p>
+
+<aside class="note"><p><strong>Want the answer without the maths?</strong> The free <a href="../tools/loan-payment-calculator.html">Loan Payment Calculator</a> runs in your browser. Enter the amount, rate, term and frequency, plus an optional extra repayment, and it shows the repayment, total interest, and the time and interest the extra saves. Its defaults (300,000 over 30 years at 6%, monthly, with 200 extra) are the example below.</p></aside>
+
+<h2>The PMT formula</h2>
+<pre><code>repayment = P x r / (1 - (1 + r)^-n)</code></pre>
+<ul>
+<li><strong>P</strong> is the amount borrowed (the principal).</li>
+<li><strong>r</strong> is the interest rate <em>per repayment period</em>: the annual rate divided by 12 for monthly repayments, 26 for fortnightly or 52 for weekly.</li>
+<li><strong>n</strong> is the number of repayments: years &times; repayments per year.</li>
+</ul>
+<p>The formula finds the one fixed amount that, after interest is charged each period, brings the balance to exactly zero on the last repayment.</p>
+
+<h2>Worked example: 300,000 over 30 years at 6%</h2>
+<pre><code>r = 0.06 / 12 = 0.005
+n = 30 x 12 = 360
+(1 + r)^-n = 1.005^-360 = 0.166042
+repayment = 300,000 x 0.005 / (1 - 0.166042) = 1,500 / 0.833958 = 1,798.65</code></pre>
+<p>So the monthly repayment is <strong>1,798.65</strong>. Over 360 months you repay 1,798.65 &times; 360 = <strong>647,514.57</strong>, and the total interest is that minus the 300,000 borrowed: <strong>347,514.57</strong>.</p>
+
+<h2>Where each repayment goes</h2>
+<p>In the first month, interest is charged on the full balance: 300,000 &times; 0.005 = <strong>1,500</strong>. Only the remaining <strong>298.65</strong> of the 1,798.65 repayment reduces the balance. As the balance falls, the interest share shrinks and the principal share grows, until the last repayments are almost all principal. That is why early extra repayments are so powerful.</p>
+
+<h2>Total interest</h2>
+<pre><code>total interest = repayment x n - P</code></pre>
+<p>Two smaller examples:</p>
+<ul>
+<li><strong>Car loan:</strong> 25,000 over 5 years at 7.5%. r = 0.075 / 12 = 0.00625 and n = 60, so the repayment is <strong>500.95</strong> a month and total interest is <strong>5,056.92</strong>.</li>
+<li><strong>Interest-free loan:</strong> at 0% the formula divides by zero, so use the simple version: <code>repayment = P / n</code>. 12,000 over 2 years is 12,000 / 24 = <strong>500</strong> a month with no interest.</li>
+</ul>
+
+<h2>Monthly vs fortnightly vs weekly</h2>
+<p>Change r and n to match the frequency and use the same formula. For the 300,000 loan at 6% over 30 years:</p>
+<table>
+<thead><tr><th>Frequency</th><th>r</th><th>n</th><th>Repayment</th><th>Total interest</th></tr></thead>
+<tbody>
+<tr><td>Monthly</td><td>0.06 / 12</td><td>360</td><td>1,798.65</td><td>347,514.57</td></tr>
+<tr><td>Fortnightly</td><td>0.06 / 26</td><td>780</td><td>829.75</td><td>347,204.22</td></tr>
+<tr><td>Weekly</td><td>0.06 / 52</td><td>1,560</td><td>414.79</td><td>347,071.20</td></tr>
+</tbody></table>
+<p>Simply switching frequency saves very little: a few hundred over 30 years. The well-known "fortnightly trick" is different. It means paying <em>half the monthly repayment</em> every fortnight: 1,798.65 / 2 = 899.33. There are 26 fortnights in a year, so you pay the equivalent of 13 monthly repayments instead of 12. That pays the loan off in 638 fortnights (about 24 years 6 months) and total interest drops to 273,078.55, saving <strong>74,436.02</strong> compared with monthly repayments. The saving comes from the extra money, not the frequency. In the calculator, choose fortnightly and enter an extra of 69.58 (899.33 - 829.75) to see the same result.</p>
+
+<h2>What an extra repayment saves</h2>
+<p>There is no neat formula for the effect of extra repayments, because the last repayment is a partial one. The reliable method is to step through the loan one period at a time:</p>
+<pre><code>interest  = balance x r
+balance   = balance + interest - (repayment + extra)
+repeat until the balance reaches 0 (the last repayment is only what is left)</code></pre>
+<p>For the 300,000 loan with an extra <strong>200 a month</strong> (1,998.65 in total):</p>
+<ul>
+<li>The loan is cleared in <strong>279 months</strong> (23 years 3 months) instead of 360.</li>
+<li>That is <strong>81 months</strong> (6 years 9 months) sooner.</li>
+<li>Interest falls from 347,514.57 to 256,341.13, saving <strong>91,173.43</strong>.</li>
+</ul>
+<p>The bigger the extra, the bigger the saving, but with diminishing returns:</p>
+<table>
+<thead><tr><th>Extra per month</th><th>Months to repay</th><th>Months saved</th><th>Interest saved</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>360</td><td>0</td><td>0</td></tr>
+<tr><td>100</td><td>313</td><td>47</td><td>53,346.41</td></tr>
+<tr><td>200</td><td>279</td><td>81</td><td>91,173.43</td></tr>
+<tr><td>500</td><td>212</td><td>148</td><td>160,294.97</td></tr>
+</tbody></table>
+<p>For the car loan, an extra 100 a month clears it in 49 months instead of 60, saving 11 months and <strong>1,013.61</strong> of interest. On the 0% loan, an extra 100 a month (600 in total) clears 12,000 in 20 months instead of 24, but there is no interest to save.</p>
+
+<h2>The spreadsheet versions</h2>
+<p>Excel and Google Sheets have the same functions. They treat money you receive as positive and money you pay as negative, so put a minus in front of the loan amount to get a positive repayment:</p>
+<pre><code>=PMT(6%/12, 360, -300000)          returns 1,798.65
+=PMT(6%/26, 780, -300000)          returns 829.75
+=NPER(6%/12, -1998.65, 300000)     returns 278.36 (so 279 repayments)</code></pre>
+<p>NPER gives the number of repayments for a given repayment, so with the extra included it shows how long the loan takes; round it up, because the last repayment is a partial one. For a full line-by-line schedule, see our guide to <a href="loan-amortization-schedule-excel-extra-payments.html">building a loan amortization schedule in Excel</a>.</p>
+
+<h2>What the formula does not include</h2>
+<p>Real loans can differ from the textbook figure. Many lenders calculate interest daily and charge it monthly, round repayments up, add account or establishment fees, or limit how much extra you can pay on a fixed rate. Variable rates change, and each change resets the repayment. Ask the lender for exact figures. This guide is general information only, not financial advice.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why is so much of my early repayment interest?</h3>
+<p>Because interest is charged on the balance, and the balance is highest at the start. In the example, 1,500 of the first 1,798.65 repayment is interest. The share falls every month as the balance comes down.</p>
+<h3>Is it better to make a lump-sum or a regular extra repayment?</h3>
+<p>Money paid earlier saves more interest, so a lump sum now beats the same total spread over later years. A regular extra is easier to keep up. Both reduce the balance that future interest is charged on, so either helps.</p>
+<h3>Does an extra repayment lower my regular repayment?</h3>
+<p>Usually not. On most loans the repayment stays the same and the loan simply finishes sooner, which is what the calculator shows. Some lenders will recalculate a lower repayment if you ask; then you save less interest.</p>
+<h3>What if the interest rate is 0%?</h3>
+<p>Divide the amount by the number of repayments: 12,000 over 24 months is 500 a month. Total interest is 0, and extra repayments shorten the loan without saving any interest.</p>
+
+<h2>Work out your own loan</h2>
+<p>To see your repayment, total interest and what an extra repayment would save, monthly, fortnightly or weekly, use the free <a href="../tools/loan-payment-calculator.html">Loan Payment Calculator</a>. If you want a full schedule with recurring and one-off extras and three loans compared side by side, the <a href="https://jhlabs.gumroad.com/" data-product="loan">Loan &amp; Mortgage Amortization Calculator with Extra Payments</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="loan-amortization-schedule-excel-extra-payments.html">loan amortization schedules in Excel</a>, <a href="debt-snowball-avalanche-excel-payoff-schedule.html">debt snowball and avalanche</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

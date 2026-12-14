@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Payment Calculator: Monthly, Fortnightly or Weekly Repayments (Free) | JH Labs</title>
+<meta name="description" content="Free loan payment calculator: monthly, fortnightly or weekly repayments, total interest, and how much time and interest an extra repayment saves.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/loan-payment-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Loan Payment Calculator: Monthly, Fortnightly or Weekly Repayments (Free) | JH Labs">
+<meta property="og:description" content="Free loan payment calculator: monthly, fortnightly or weekly repayments, total interest, and how much time and interest an extra repayment saves.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/loan-payment-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Loan Payment Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/loan-payment-calculator.html",
+ "description": "Free loan payment calculator: monthly, fortnightly or weekly repayments, total interest, and how much time and interest an extra repayment saves.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is a loan repayment calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the PMT formula: repayment = P x r / (1 - (1 + r)^-n), where P is the amount borrowed, r is the interest rate per period (annual rate / 12 for monthly) and n is the number of repayments. 300,000 at 6% over 30 years is 1,798.65 a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does an extra repayment save?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every extra dollar goes straight off the balance, so less interest is charged on every later repayment. In the default example, an extra 200 a month clears the loan in 279 months instead of 360, 81 months sooner, and saves 91,173.43 of interest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens at 0% interest?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The repayment is simply the amount borrowed divided by the number of repayments, total interest is 0, and an extra repayment shortens the loan but cannot save any interest."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Loan Payment Calculator</h1>
+<p>Work out the regular repayment on a loan, monthly, fortnightly or weekly, and the total interest over its life. Add an optional extra repayment to see how much sooner the loan is paid off and how much interest you save.</p>
+<section class="tool" aria-label="Loan payment calculator">
+<div class="grid2">
+<div><label for="amount">Loan amount</label><input id="amount" type="number" min="0" step="any" value="300000"></div>
+<div><label for="rate">Annual interest rate (%)</label><input id="rate" type="number" min="0" max="100" step="any" value="6"></div>
+<div><label for="years">Loan term (years)</label><input id="years" type="number" min="0" max="100" step="any" value="30"></div>
+<div><label for="freq">Repayment frequency</label><select id="freq"><option value="monthly">Monthly</option><option value="fortnightly">Fortnightly</option><option value="weekly">Weekly</option></select></div>
+<div><label for="extra">Extra repayment each period (optional)</label><input id="extra" type="number" min="0" step="any" value="200"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="o1">-</b><span id="l1">Repayment</span></div>
+<div><b id="o2">-</b><span>Total interest</span></div>
+<div><b id="o3">-</b><span>Total repaid</span></div>
+<div><b id="o4">-</b><span id="l4">Paid off with the extra</span></div>
+<div><b id="o5">-</b><span>Time saved by the extra</span></div>
+<div><b id="o6">-</b><span>Interest saved by the extra</span></div>
+</div>
+<h3>Formula used</h3>
+<p id="formula"><code>-</code></p>
+</section>
+<h2>How it's calculated</h2>
+<p>The repayment is the standard PMT (amortising loan) formula. With <code>P</code> borrowed, an interest rate per period <code>r = annual rate / periods per year</code> (12 monthly, 26 fortnightly, 52 weekly) and <code>n = years &times; periods per year</code> repayments:</p>
+<p><code>repayment = P &times; r / (1 - (1 + r)^-n)</code></p>
+<ul>
+<li><strong>Total interest</strong> is <code>repayment &times; n - P</code>.</li>
+<li><strong>At 0% interest</strong> the repayment is <code>P / n</code> and there is no interest.</li>
+<li><strong>With an extra repayment</strong> the calculator steps through the loan one period at a time: interest is charged on the balance, then the repayment plus the extra comes off, and the final repayment is only what is left owing. Time saved is shown in months (periods saved &times; 12 / periods per year).</li>
+</ul>
+<p><strong>Worked example.</strong> 300,000 over 30 years at 6% a year, repaid monthly: r = 0.06 / 12 = 0.005 and n = 360, so the repayment is 1,798.65 a month. Over 30 years you repay 647,514.57, of which 347,514.57 is interest. Paying an extra 200 a month clears the loan in 279 months (23 years 3 months), 81 months sooner, and saves 91,173.43 of interest.</p>
+<p class="meta">General information only, not financial advice. Real loans can differ: lenders may calculate interest daily, round repayments, charge fees, limit or charge for extra repayments, or change a variable rate. Ask your lender for exact figures. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Paying off several debts? The <a href="debt-snowball-calculator.html">debt snowball calculator</a> compares snowball and avalanche orders, and <a href="../posts/loan-amortization-schedule-excel-extra-payments.html">how to build a loan amortization schedule in Excel</a> shows every repayment line by line.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is a loan repayment calculated?</h3>
+<p>With the PMT formula: repayment = P x r / (1 - (1 + r)^-n), where P is the amount borrowed, r is the interest rate per period (annual rate / 12 for monthly) and n is the number of repayments. 300,000 at 6% over 30 years is 1,798.65 a month.</p>
+<h3>How much does an extra repayment save?</h3>
+<p>Every extra dollar goes straight off the balance, so less interest is charged on every later repayment. In the default example, an extra 200 a month clears the loan in 279 months instead of 360, 81 months sooner, and saves 91,173.43 of interest.</p>
+<h3>What happens at 0% interest?</h3>
+<p>The repayment is simply the amount borrowed divided by the number of repayments, total interest is 0, and an extra repayment shortens the loan but cannot save any interest.</p>
+<p>If you want a full repayment schedule with recurring and one-off extras and three loans side by side, the <a href="https://jhlabs.gumroad.com/" data-product="loan">Loan &amp; Mortgage Amortization Calculator with Extra Payments</a> (an Excel template, US$9) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/loan-repayment-formula-pmt-extra-payments.html">the loan repayment formula and extra repayments</a>, the <a href="loan-payoff-calculator.html">debt payoff calculator</a>, the <a href="debt-snowball-calculator.html">debt snowball calculator</a>, <a href="../posts/loan-amortization-schedule-excel-extra-payments.html">loan amortization schedules in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="loan-payment-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f(n){return isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'-'}
+function ym(m){m=Math.round(m*10)/10;var y=Math.floor(m/12),r=Math.round((m-y*12)*10)/10;return (y?y+(y===1?' year':' years'):'')+(y&&r?' ':'')+(r||!y?r+(r===1?' month':' months'):'')}
+var unit={monthly:'month',fortnightly:'fortnight',weekly:'week'};
+function update(){
+var r=LoanPaymentCalc.calc({amount:$('amount').value,ratePct:$('rate').value,years:$('years').value,frequency:$('freq').value,extra:$('extra').value}),msg='',ids=['o1','o2','o3','o4','o5','o6'];
+if(!r.valid){var e=r.errors[0];msg=e==='amount'?'Enter a loan amount above zero.':e==='rate'?'Enter an interest rate from 0 to 100%.':'Enter a loan term long enough for at least one repayment (up to 100 years).';
+ids.forEach(function(i){$(i).textContent='-'});$('l1').textContent='Repayment';$('formula').firstChild.textContent='-';$('msg').textContent=msg;return}
+var u=unit[r.frequency];
+$('l1').textContent='Repayment per '+u+' ('+r.periods+' repayments)';
+$('o1').textContent=f(r.payment);$('o2').textContent=f(r.totalInterest);$('o3').textContent=f(r.totalPaid);
+if(r.extra>0){$('l4').textContent='Paid off with '+f(r.extra)+' extra per '+u;$('o4').textContent=ym(r.periodsWithExtra*12/r.perYear);$('o5').textContent=ym(r.monthsSaved);$('o6').textContent=f(r.interestSaved)}
+else{$('l4').textContent='Time to pay off';$('o4').textContent=ym(r.periods*12/r.perYear);$('o5').textContent='-';$('o6').textContent='-'}
+$('formula').firstChild.textContent=r.rate>0?'r = '+$('rate').value+'% / '+r.perYear+' = '+r.rate.toFixed(6)+', n = '+r.periods+'; repayment = P x r / (1 - (1 + r)^-n) = '+f(r.payment):'r = 0, n = '+r.periods+'; repayment = P / n = '+f(r.payment);
+$('msg').textContent=msg}
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

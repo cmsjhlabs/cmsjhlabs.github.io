@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GST / VAT Calculator: Add or Remove Tax at Any Rate (Free) | JH Labs</title>
+<meta name="description" content="Free GST/VAT/sales tax calculator: add tax to a price or remove it from a tax-inclusive total at any rate, with net, tax and gross for one or many amounts.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/gst-vat-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="GST / VAT Calculator: Add or Remove Tax at Any Rate (Free) | JH Labs">
+<meta property="og:description" content="Free GST/VAT/sales tax calculator: add tax to a price or remove it from a tax-inclusive total at any rate, with net, tax and gross for one or many amounts.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/gst-vat-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "GST / VAT Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/gst-vat-calculator.html",
+ "description": "Free GST/VAT/sales tax calculator: add tax to a price or remove it from a tax-inclusive total at any rate, with net, tax and gross for one or many amounts.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the tax in a tax-inclusive price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the tax-inclusive price by rate / (100 + rate). At 10% that is 10/110, which is the same as dividing by 11: 1,650 / 11 = 150 of tax, leaving 1,500 before tax. At 20% it is 20/120, so divide by 6."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can't I just take 10% off the total?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the tax was 10% of the price before tax, not 10% of the total. 10% of 1,650 is 165, which is 15 too much. Dividing by 1.10 gives the pre-tax price of 1,500, and the tax is 1,650 - 1,500 = 150."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the calculator round?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The tax on each amount is rounded to the nearest cent and the other figure is worked out from it, so net + tax always equals gross. With several amounts, each line is rounded and then the lines are totalled, which can differ by a cent or two from rounding the total once."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>GST / VAT Calculator</h1>
+<p>Add GST, VAT or sales tax to a price, or take it out of a tax-inclusive total, at any rate. The calculator shows the amount before tax (net), the tax and the total including tax (gross), for one amount or a list of amounts.</p>
+<section class="tool" aria-label="GST and VAT calculator">
+<div class="grid2">
+<div><label for="mode">What do you want to do?</label><select id="mode"><option value="add">Add tax to an amount before tax</option><option value="remove">Remove tax from a tax-inclusive amount</option></select></div>
+<div><label for="rate">Tax rate (%)</label><input id="rate" type="number" min="0" step="any" value="10"></div>
+<div><label for="multi">Amounts</label><select id="multi"><option value="one">One amount</option><option value="many">Several amounts (one per line)</option></select></div>
+<div id="wAmount"><label for="amount" id="lAmount">Amount before tax</label><input id="amount" type="number" step="any" value="1500"></div>
+<div id="wLines" hidden><label for="lines" id="lLines">Amounts before tax, one per line</label><textarea id="lines" rows="5">1500
+250
+49.95</textarea></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oNet">-</b><span>Net (before tax)</span></div>
+<div><b id="oTax">-</b><span>Tax</span></div>
+<div><b id="oGross">-</b><span>Gross (including tax)</span></div>
+</div>
+<div id="wTable" class="rows" hidden><table id="tbl"><caption>Each amount</caption><thead><tr><th scope="col">#</th><th scope="col">Net</th><th scope="col">Tax</th><th scope="col">Gross</th></tr></thead><tbody></tbody></table></div>
+<h3>Formula used</h3>
+<p id="formula"><code>-</code></p>
+</section>
+<h2>How it's calculated</h2>
+<p>With a tax rate of <code>t</code> (10% means <code>t = 0.10</code>):</p>
+<ul>
+<li><strong>Adding tax</strong> to an amount before tax: <code>tax = net &times; t</code> and <code>gross = net &times; (1 + t)</code>.</li>
+<li><strong>Removing tax</strong> from a tax-inclusive amount: <code>net = gross / (1 + t)</code> and <code>tax = gross &times; t / (1 + t)</code>.</li>
+<li>At 10%, <code>t / (1 + t)</code> is <code>10 / 110 = 1/11</code>, so <strong>the tax in a tax-inclusive price is the price &divide; 11</strong>. At 20% it is &divide; 6, at 15% it is &times; 3/23, and at 5% it is &divide; 21.</li>
+</ul>
+<p>The tax is rounded to the nearest cent and the other figure is worked out from it, so net + tax always equals gross. With several amounts, each line is rounded and then totalled.</p>
+<p><strong>Worked example.</strong> Adding 10% to 1,500 gives 150 of tax and a total of 1,650. Going the other way, 1,650 including 10% tax contains 1,650 / 11 = 150 of tax, leaving 1,500. Taking 10% off 1,650 would give 165, which is wrong, because the tax was 10% of the price before tax. At 20%, a price of 120 including tax contains 120 / 6 = 20 of tax.</p>
+<p class="meta">General information only, not tax or legal advice. Which rate applies, which items are exempt or zero-rated, and how tax must be rounded or shown on invoices depend on where you are and what you sell: check your local tax authority's guidance. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Pricing a job or a product? The <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a> works out a price before tax, and the free <a href="invoice-generator.html">invoice generator</a> adds tax to each invoice.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the tax in a tax-inclusive price?</h3>
+<p>Multiply the tax-inclusive price by rate / (100 + rate). At 10% that is 10/110, which is the same as dividing by 11: 1,650 / 11 = 150 of tax, leaving 1,500 before tax. At 20% it is 20/120, so divide by 6.</p>
+<h3>Why can't I just take 10% off the total?</h3>
+<p>Because the tax was 10% of the price before tax, not 10% of the total. 10% of 1,650 is 165, which is 15 too much. Dividing by 1.10 gives the pre-tax price of 1,500, and the tax is 1,650 - 1,500 = 150.</p>
+<h3>How does the calculator round?</h3>
+<p>The tax on each amount is rounded to the nearest cent and the other figure is worked out from it, so net + tax always equals gross. With several amounts, each line is rounded and then the lines are totalled, which can differ by a cent or two from rounding the total once.</p>
+<p>If you quote jobs with tax, markup and a deposit, the <a href="https://jhlabs.gumroad.com/" data-product="quote">Job Estimate &amp; Quote Builder</a> (an Excel template, US$15) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-gst-vat-add-remove.html">how to add or remove GST/VAT</a>, the <a href="invoice-generator.html">free invoice generator</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="../posts/job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="gst-vat-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f(n){return isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'-'}
+function update(){
+var mode=$('mode').value,many=$('multi').value==='many',rate=$('rate').value,msg='',r,p=parseFloat(rate);
+$('wAmount').hidden=many;$('wLines').hidden=!many;$('wTable').hidden=!many;
+var what=mode==='add'?'before tax':'including tax';$('lAmount').textContent='Amount '+what;$('lLines').textContent='Amounts '+what+', one per line';
+r=many?GstVatCalc.lines({amounts:$('lines').value,ratePct:rate,mode:mode}):GstVatCalc.calc({amount:$('amount').value,ratePct:rate,mode:mode});
+var tb=$('tbl').tBodies[0];tb.textContent='';
+if(!r.valid){$('msg').textContent='Enter a tax rate of 0% or more.';['oNet','oTax','oGross'].forEach(function(i){$(i).textContent='-'});$('formula').firstChild.textContent='-';return}
+if(many&&r.badLines.length)msg='Ignored line'+(r.badLines.length>1?'s ':' ')+r.badLines.join(', ')+': not a number.';
+$('oNet').textContent=f(r.net);$('oTax').textContent=f(r.tax);$('oGross').textContent=f(r.gross);
+if(many)r.items.forEach(function(x,i){var tr=tb.insertRow();[String(i+1),f(x.net),f(x.tax),f(x.gross)].forEach(function(v){tr.insertCell().textContent=v})});
+var t='t = '+p+'% = '+(p/100);
+$('formula').firstChild.textContent=mode==='add'?t+'; tax = net x t, gross = net x (1 + t) = net x '+(1+p/100):
+t+'; net = gross / '+(1+p/100)+', tax = gross x t / (1 + t)'+(p>0?' = gross / '+(Math.round((100+p)/p*10000)/10000):' = 0');
+$('msg').textContent=msg}
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>
