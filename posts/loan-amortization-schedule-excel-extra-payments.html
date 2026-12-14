@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build a Loan Amortization Schedule in Excel (PMT, IPMT, PPMT and Extra Payments) | JH Labs</title>
+<meta name="description" content="Build a loan amortization schedule in Excel with PMT, IPMT and PPMT, then add extra payments to see the new payoff date and the interest you save.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/loan-amortization-schedule-excel-extra-payments.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Build a Loan Amortization Schedule in Excel (PMT, IPMT, PPMT and Extra Payments) | JH Labs">
+<meta property="og:description" content="Build a loan amortization schedule in Excel with PMT, IPMT and PPMT, then add extra payments to see the new payoff date and the interest you save.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/loan-amortization-schedule-excel-extra-payments.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Build a Loan Amortization Schedule in Excel (PMT, IPMT, PPMT and Extra Payments)",
+ "description": "Build a loan amortization schedule in Excel with PMT, IPMT and PPMT, then add extra payments to see the new payoff date and the interest you save.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/loan-amortization-schedule-excel-extra-payments.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Build a Loan Amortization Schedule in Excel (PMT, IPMT, PPMT and Extra Payments)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>An amortization schedule shows every payment on a loan and how it splits between interest and principal. With one in a spreadsheet you can answer the questions that matter: when the loan ends, how much interest it costs in total, and what an extra payment each month would save. This tutorial builds one in Excel, explains the three functions behind it (<code>PMT</code>, <code>IPMT</code> and <code>PPMT</code>) and then adds extra payments. I recalculated every figure below in LibreOffice and checked it against an independent script. The functions work in Excel 2010 and later.</p>
+<p>The example loan is 250,000 at 6% a year over 30 years, paid monthly. Your numbers will differ, and this is a worked example, not financial advice.</p>
+
+<h2>Step 1: the inputs</h2>
+<p>Put the inputs at the top of a sheet so every formula can point to them:</p>
+<table>
+<thead><tr><th>Cell</th><th>Label</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>B1</td><td>Loan amount</td><td>250000</td></tr>
+<tr><td>B2</td><td>Annual rate</td><td>6%</td></tr>
+<tr><td>B3</td><td>Years</td><td>30</td></tr>
+<tr><td>B4</td><td>Payments per year</td><td>12</td></tr>
+<tr><td>B5</td><td>First payment date</td><td>1 Feb 2027</td></tr>
+<tr><td>B6</td><td>Extra per payment</td><td>0 (for now)</td></tr>
+</tbody></table>
+<p>The rate per payment is <code>B2/B4</code> (0.5% a month) and the number of payments is <code>B3*B4</code> (360). Most loan calculators use this nominal-rate convention. Your lender may calculate interest daily, so expect small differences.</p>
+
+<h2>Step 2: the regular payment with PMT</h2>
+<p>In <code>B7</code>:</p>
+<pre><code>=ROUND(PMT(B2/B4, B3*B4, -B1), 2)</code></pre>
+<p><code>PMT(rate, nper, pv)</code> returns the fixed payment that pays off <code>pv</code> over <code>nper</code> periods. The loan amount is entered as a negative number because Excel treats money you receive as positive and money you pay as negative. Without the minus sign the result is negative. The unrounded result is 1,498.876..., so the payment is <strong>1,498.88</strong>. Rounding to cents matches what you actually pay.</p>
+
+<h2>Step 3: IPMT and PPMT for any single payment</h2>
+<p>Every payment covers the interest for the period first, and the rest reduces the balance. <code>IPMT</code> and <code>PPMT</code> return those two parts for a chosen payment number, with no schedule needed:</p>
+<pre><code>Interest in payment 1:    =IPMT(B2/B4, 1, B3*B4, -B1)     returns 1,250.00
+Principal in payment 1:   =PPMT(B2/B4, 1, B3*B4, -B1)     returns 248.88
+Interest in payment 120:  =IPMT(B2/B4, 120, B3*B4, -B1)   returns 1,048.32
+Principal in payment 120: =PPMT(B2/B4, 120, B3*B4, -B1)   returns 450.55</code></pre>
+<p>The first payment is 1,250.00 of interest (250,000 &times; 0.5%) and only 248.88 of principal. Ten years in, the principal share has not quite doubled. That is why early extra payments are so effective: every dollar of extra principal stops earning interest for all the remaining years. For a whole year of interest, <code>=CUMIPMT(B2/B4, B3*B4, B1, 1, 12, 0)</code> returns -14,916.49 for the first 12 payments (it returns a negative number, so wrap it in <code>-</code> or <code>ABS</code>).</p>
+
+<h2>Step 4: the schedule</h2>
+<p>Put headers in row 10: <code>No.</code>, <code>Date</code>, <code>Opening</code>, <code>Interest</code>, <code>Payment</code>, <code>Extra</code>, <code>Principal</code>, <code>Closing</code> in columns A to H. Row 11 is the first payment:</p>
+<pre><code>A11  1
+B11  =EDATE($B$5, A11-1)
+C11  =$B$1
+D11  =ROUND(C11*$B$2/$B$4, 2)
+E11  =MIN($B$7, C11+D11)
+F11  =MIN($B$6, C11+D11-E11)
+G11  =E11+F11-D11
+H11  =ROUND(C11-G11, 2)</code></pre>
+<p>Row 12 links to the row above and goes blank once the loan is paid off:</p>
+<pre><code>A12  =IF(N(H11)&lt;=0, "", A11+1)
+B12  =IF(A12="", "", EDATE($B$5, A12-1))
+C12  =IF(A12="", "", H11)
+D12  =IF(A12="", "", ROUND(C12*$B$2/$B$4, 2))
+E12  =IF(A12="", "", MIN($B$7, C12+D12))
+F12  =IF(A12="", "", MIN($B$6, C12+D12-E12))
+G12  =IF(A12="", "", E12+F12-D12)
+H12  =IF(A12="", "", ROUND(C12-G12, 2))</code></pre>
+<p>Copy row 12 down to row 370 for 360 payments. <code>EDATE</code> keeps the same day each month and moves a 31st to the last day of shorter months. For fortnightly or weekly payments, use <code>=$B$5+(A12-1)*14</code> or <code>*7</code> instead, set B4 to 26 or 52, and copy the formulas further down.</p>
+<p>The <code>MIN</code> in column E makes the final payment exactly what is left. In the example the balance before payment 360 is 1,488.01, interest is 7.44, so the last payment is 1,495.45 rather than 1,498.88, and the closing balance is exactly 0.</p>
+<p>Add the totals anywhere above the table:</p>
+<pre><code>Total interest:    =SUM(D11:D370)
+Payments made:     =COUNT(G11:G370)
+Payoff date:       =MAX(B11:B370)</code></pre>
+<p>With no extras the schedule returned 360 payments, a payoff date of 1 January 2057 and total interest of <strong>289,593.37</strong>. The shortcut <code>=B7*B3*B4-B1</code> gives a slightly different figure, because it ignores the rounding of each month's interest and the smaller last payment. The schedule is the figure you would actually pay.</p>
+
+<h2>Step 5: add extra payments</h2>
+<p>Write down the no-extras total, then type 200 in <code>B6</code>. Column F now adds 200 to every payment, and all of it goes to principal. The <code>MIN</code> in column F stops the extra from overshooting the balance at the end. The schedule now returns:</p>
+<ul>
+<li>267 payments instead of 360, so the loan ends 93 payments (7 years and 9 months) sooner, on 1 April 2049.</li>
+<li>Total interest of 203,361.39, which is <strong>86,231.98 less</strong> than without extras.</li>
+</ul>
+<p>You can sanity-check the payment count without the schedule: <code>=NPER(B2/B4, -(B7+B6), B1)</code> returns 266.86, which rounds up to 267 payments.</p>
+<p>For one-off lump sums, add a column I named <code>Lump sum</code> and type amounts next to the months they are paid. Then change the extra formula to include it:</p>
+<pre><code>F11  =MIN($B$6+I11, C11+D11-E11)</code></pre>
+<p>and the same with <code>I12</code> in row 12 before you copy it down. As a test, with B6 back at 0, a single 10,000 lump sum with payment 12 cut total interest by 42,081.90 and the loan by 34 payments.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the annual rate per month.</strong> <code>PMT(6%, 360, ...)</code> treats 6% as the monthly rate. Always divide by the payments per year.</li>
+<li><strong>Reducing the payment after an extra.</strong> If you keep the regular payment the same, extras shorten the loan. Recalculating PMT on the new balance lowers the payment instead and saves far less interest.</li>
+<li><strong>Comparing the wrong totals.</strong> Compare total interest, not total paid per month. A fortnightly schedule with the same yearly cost saves only a little; it is the extra money paid that makes the difference.</li>
+<li><strong>Forgetting fees and rate changes.</strong> A fixed-rate schedule is an estimate. Variable rates, fees and offset accounts change the real result.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout, the <a href="https://jhlabs.gumroad.com/" data-product="loan">Loan &amp; Mortgage Amortization Calculator with Extra Payments</a> (an Excel template, US$9) compares three loans side by side with recurring and one-off extras, monthly, fortnightly or weekly payments, and charts. The method above works with no purchase. If you are paying off several debts at once, see our <a href="debt-snowball-avalanche-excel-payoff-schedule.html">debt snowball and avalanche tutorial</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
