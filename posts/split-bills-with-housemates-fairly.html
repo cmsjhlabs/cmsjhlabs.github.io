@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Split Bills with Housemates Fairly (with Excel)</title>
+<meta name="description" content="Split household bills with housemates: equal shares, shares by room size, pro-rata by days for move-in and move-out, leftover cents and an Excel set-up.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/split-bills-with-housemates-fairly.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Split Bills with Housemates Fairly: Equal, by Room Size and by Days (with Excel) | JH Labs">
+<meta property="og:description" content="Split household bills with housemates: equal shares, shares by room size, pro-rata by days for move-in and move-out, leftover cents and an Excel set-up.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/split-bills-with-housemates-fairly.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Split Bills with Housemates Fairly: Equal, by Room Size and by Days (with Excel)",
+ "description": "Split household bills with housemates: equal shares, shares by room size, pro-rata by days for move-in and move-out, leftover cents and an Excel set-up.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/split-bills-with-housemates-fairly.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Split Bills with Housemates Fairly: Equal, by Room Size and by Days (with Excel)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Most arguments in shared houses about bills are not about the amount but about the method: should the person with the biggest room pay more rent? What does someone owe for a quarter they only lived in for two months? Where does the odd cent go? This guide covers the three common methods, equal, by shares and pro-rata by days, with a worked example for each, a rule for leftover cents and an Excel set-up. Every figure was checked in Python and again in JavaScript.</p>
+
+<aside class="note"><p><strong>Settling up after a one-off?</strong> For shared costs where different people paid different bills, the free <a href="../tools/trip-expense-split-calculator.html">Trip Expense Split Calculator</a> works out each balance and the fewest transfers to settle up.</p></aside>
+
+<h2>Agree the method first</h2>
+<p>Before any bill arrives, agree which method applies to which bill and write it down. A common pattern is: rent by room size, utilities and internet equally, and anything billed for a period pro-rata by days when someone moves in or out. The maths below is easy; changing the rules after a large bill arrives is what causes trouble.</p>
+
+<h2>Method 1: split equally</h2>
+<p>For bills everyone benefits from about the same amount, such as internet or a cleaning product run, divide by the number of people:</p>
+<pre><code>share = bill / people</code></pre>
+<p>Three housemates, Sam, Priya and Theo, share an internet plan of 89.99 a month. 89.99 / 3 = 29.9967, which is not a real amount. Rounding every share up to 30.00 collects 90.00, a cent too much. The fix is covered in the leftover cents section below: two people pay 30.00 and one pays 29.99.</p>
+
+<h2>Method 2: split by shares (room size)</h2>
+<p>When rooms differ a lot, many households split rent in proportion to room size. Give each person a number of shares, here the floor area of their room, and divide:</p>
+<pre><code>share = bill x person's shares / total shares</code></pre>
+<p>The rent is 2,400 a month. Sam's room is 16 m&sup2;, Priya's 12 m&sup2; and Theo's 10 m&sup2;, 38 m&sup2; in total:</p>
+<table>
+<thead><tr><th>Housemate</th><th>Room (m&sup2;)</th><th>Exact share</th><th>Pays</th></tr></thead>
+<tbody>
+<tr><td>Sam</td><td>16</td><td>1,010.526</td><td>1,010.53</td></tr>
+<tr><td>Priya</td><td>12</td><td>757.895</td><td>757.89</td></tr>
+<tr><td>Theo</td><td>10</td><td>631.579</td><td>631.58</td></tr>
+<tr><td><strong>Total</strong></td><td>38</td><td>2,400.000</td><td>2,400.00</td></tr>
+</tbody></table>
+<p>Shares do not have to be square metres. Some households weight a room with its own bathroom as 1.2 shares and a standard room as 1.0, or count a couple sharing a room as two shares for utilities. The formula is the same; only the share numbers change.</p>
+
+<h2>Method 3: pro-rata by days (move-in and move-out)</h2>
+<p>Bills like electricity often cover a quarter. If someone moved in or out part-way through, split by person-days: the number of days each person lived there during the billing period.</p>
+<pre><code>days present = MIN(move-out, period end) - MAX(move-in, period start) + 1
+share        = bill x person's days / total person-days</code></pre>
+<p>The electricity bill is 412.37 for 1 July to 30 September 2027, a 92-day period. Sam and Priya were there throughout; Theo moved in on 31 July, so he was there for 62 days (31 July plus 31 days of August and 30 of September). Total person-days: 92 + 92 + 62 = 246.</p>
+<table>
+<thead><tr><th>Housemate</th><th>Days</th><th>Exact share</th><th>Pays</th></tr></thead>
+<tbody>
+<tr><td>Sam</td><td>92</td><td>154.2197</td><td>154.22</td></tr>
+<tr><td>Priya</td><td>92</td><td>154.2197</td><td>154.22</td></tr>
+<tr><td>Theo</td><td>62</td><td>103.9307</td><td>103.93</td></tr>
+<tr><td><strong>Total</strong></td><td>246</td><td>412.3700</td><td>412.37</td></tr>
+</tbody></table>
+<p>Split equally, everyone would have paid about 137.46. Pro-rata by days, Theo pays 33.53 less, reflecting the month he did not live there. Count both the move-in and move-out days as days present (that is what the + 1 does), and agree that rule up front.</p>
+
+<h2>Handling leftover cents</h2>
+<p>Whatever the method, the rounded shares must add back to the bill exactly. Two simple rules work:</p>
+<ul>
+<li><strong>Largest remainder.</strong> Work in cents, round every share down, then give the leftover cents one each to the people with the biggest fractions. For the internet bill, 8,999 cents / 3 = 2,999.67 each; round down to 2,999 each (8,997), leaving 2 cents for two people: 30.00, 30.00 and 29.99.</li>
+<li><strong>Last person balances.</strong> Round everyone except the last person to 2 decimal places, and make the last share <code>bill - sum of the others</code>. It is the easiest rule in a spreadsheet, and in all three examples here it gives the same result as the largest remainder method.</li>
+</ul>
+
+<h2>Setting it up in Excel</h2>
+<p>Use a <strong>People</strong> sheet with names in A2:A4, room shares in B2:B4, move-in dates in C2:C4 and move-out dates in D2:D4 (leave move-out blank for current housemates). On a <strong>Bill</strong> sheet, put the amount in B1, the period start in B2 and the period end in B3. Then, for each person in rows 6 to 8:</p>
+<pre><code>Days present (B6):   =MAX(0,MIN(IF(People!D2="",$B$3,People!D2),$B$3)-MAX(People!C2,$B$2)+1)
+Equal (C6):          =ROUND($B$1/COUNT(People!$B$2:$B$4),2)
+By shares (D6):      =ROUND($B$1*People!B2/SUM(People!$B$2:$B$4),2)
+By days (E6):        =ROUND($B$1*B6/SUM($B$6:$B$8),2)</code></pre>
+<p>Fill rows 6 and 7 down, then overwrite the last row with the balancing formula so the totals always reconcile, for example <code>=$B$1-SUM(E6:E7)</code> in E8. Finish with a check cell, <code>=SUM(E6:E8)-$B$1</code>, which should show 0.00. A person who had not moved in by the period end gets 0 days and a 0.00 share automatically.</p>
+<p>To keep a running record, add a <strong>Payments</strong> sheet listing who paid each bill and use <code>SUMIFS</code> to total what each person paid and what they owe, the same net-balance method used in <a href="split-trip-expenses-who-owes-whom.html">splitting trip expenses</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Splitting a period bill by months.</strong> A "two out of three months" split ignores that months have different lengths. Count days.</li>
+<li><strong>Not writing it down.</strong> A one-line note of the agreed methods saves arguments later.</li>
+</ul>
+<p>This guide is general information only, not legal or tenancy advice. How rent, deposits and bills must be handled can depend on your lease and local rules, so check those for anything beyond dividing up costs.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is it fairer to split rent by room size?</h3>
+<p>Often, when rooms differ a lot. Splitting by floor area means the largest room pays the most; equal rent suits rooms of similar size. Agree the method before anyone moves in.</p>
+<h3>How do I split a bill when someone moves out mid-month?</h3>
+<p>Count the days each person lived there in the billing period and split by person-days: bill x their days / total days of everyone.</p>
+<h3>What do I do with the odd cent?</h3>
+<p>Work in cents and give leftover cents to the people with the largest fractions, or let the last person's share be the bill minus everyone else's. Either way the total matches the bill.</p>
+<h3>Should a couple sharing a room pay double?</h3>
+<p>For rent, many households treat the room as one share. For usage-based bills like electricity or water, counting each person as a share is common. It is a household decision; the formulas work either way.</p>
+
+<h2>Split your own bills</h2>
+<p>For a one-off where different people paid different costs, the free <a href="../tools/trip-expense-split-calculator.html">Trip Expense Split Calculator</a> settles everyone up in a few transfers. If you would rather start from a finished workbook that splits every recurring bill equally, by shares or by days, with a running balance per housemate, the <a href="https://jhlabs.gumroad.com/" data-product="bills">Housemate &amp; Shared Bills Splitter</a> (an Excel template, US$7) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="split-trip-expenses-who-owes-whom.html">splitting trip expenses and who owes whom</a>, <a href="monthly-budget-excel-track-spending.html">a monthly budget in Excel</a>, <a href="track-subscriptions-excel-next-due-date-edate.html">tracking subscriptions and due dates</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

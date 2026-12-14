@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Log in Excel: Books per Month and Reading Goal Pace</title>
+<meta name="description" content="Build a reading log in Excel: books and pages per month with COUNTIFS and SUMIFS, a reading goal pace formula and an ahead or behind check for the year.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/reading-log-excel-reading-goal-pace.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Reading Log in Excel: Books and Pages per Month and Your Reading Goal Pace | JH Labs">
+<meta property="og:description" content="Build a reading log in Excel: books and pages per month with COUNTIFS and SUMIFS, a reading goal pace formula and an ahead or behind check for the year.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/reading-log-excel-reading-goal-pace.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Reading Log in Excel: Books and Pages per Month and Your Reading Goal Pace",
+ "description": "Build a reading log in Excel: books and pages per month with COUNTIFS and SUMIFS, a reading goal pace formula and an ahead or behind check for the year.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/reading-log-excel-reading-goal-pace.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Reading Log in Excel: Books and Pages per Month and Your Reading Goal Pace</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A yearly reading goal is easy to set in January and easy to lose track of by June. A simple reading log in Excel fixes that: one row per book, a monthly summary built with COUNTIFS and SUMIFS, and a pace formula that tells you on any day whether you are ahead of or behind your goal. This guide sets up all three with a worked example. The book titles in it are invented, and every figure was checked in Python and again in JavaScript.</p>
+
+<h2>Step 1: the log sheet</h2>
+<p>Create a sheet called <strong>Log</strong> and turn it into an Excel table (Insert &gt; Table) so new rows pick up the formulas automatically. Use these columns:</p>
+<table>
+<thead><tr><th>Column</th><th>Heading</th><th>What goes in it</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Title</td><td>Book title</td></tr>
+<tr><td>B</td><td>Author</td><td>Author name</td></tr>
+<tr><td>C</td><td>Format</td><td>Print, ebook or audio (a drop-down list keeps it tidy)</td></tr>
+<tr><td>D</td><td>Pages</td><td>Page count</td></tr>
+<tr><td>E</td><td>Started</td><td>Date started</td></tr>
+<tr><td>F</td><td>Finished</td><td>Date finished; leave blank while reading</td></tr>
+<tr><td>G</td><td>Rating</td><td>1 to 5</td></tr>
+<tr><td>H</td><td>Days to read</td><td><code>=IF(F2="","",F2-E2+1)</code></td></tr>
+</tbody></table>
+<p>Only books with a finish date count towards the goal. A blank finish date means "currently reading", which keeps half-read books out of your totals. Add data validation on G (whole number between 1 and 5) and on E and F (dates only) so typing mistakes do not break the summaries.</p>
+
+<h2>A worked example</h2>
+<p>Here is a reader with a goal of 24 books in 2027, checking progress on 30 June:</p>
+<table>
+<thead><tr><th>Title</th><th>Pages</th><th>Finished</th></tr></thead>
+<tbody>
+<tr><td>The Salt Orchard</td><td>312</td><td>19 Jan 2027</td></tr>
+<tr><td>Glass Harbour</td><td>248</td><td>8 Feb 2027</td></tr>
+<tr><td>A Field Guide to Small Hours</td><td>196</td><td>27 Feb 2027</td></tr>
+<tr><td>The Cartographer's Daughter-in-Law</td><td>421</td><td>22 Mar 2027</td></tr>
+<tr><td>Northbound Signals</td><td>288</td><td>11 Apr 2027</td></tr>
+<tr><td>Lanterns for Nobody</td><td>164</td><td>30 Apr 2027</td></tr>
+<tr><td>The Ninth Library</td><td>356</td><td>25 May 2027</td></tr>
+<tr><td>Copper Weather</td><td>232</td><td>14 Jun 2027</td></tr>
+<tr><td>Quiet Arithmetic</td><td>274</td><td>28 Jun 2027</td></tr>
+</tbody></table>
+<p>That is 9 books and 2,491 pages, an average of 276.8 pages per book.</p>
+
+<h2>Step 2: books and pages per month</h2>
+<p>On a <strong>Summary</strong> sheet, put the year in B1 (2027) and the month numbers 1 to 12 in A4:A15. Then count finished books and sum their pages with a date range for each month:</p>
+<pre><code>Books (B4):  =COUNTIFS(Log!$F:$F,"&gt;="&amp;DATE($B$1,A4,1),Log!$F:$F,"&lt;"&amp;EDATE(DATE($B$1,A4,1),1))
+Pages (C4):  =SUMIFS(Log!$D:$D,Log!$F:$F,"&gt;="&amp;DATE($B$1,A4,1),Log!$F:$F,"&lt;"&amp;EDATE(DATE($B$1,A4,1),1))</code></pre>
+<p>Fill both down to row 15. The pair of conditions, on or after the 1st of the month and before the 1st of the next month, is more reliable than matching on a month name, and EDATE handles December rolling into January for you. For the example the first half of the year looks like this:</p>
+<table>
+<thead><tr><th>Month</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th></tr></thead>
+<tbody>
+<tr><td>Books</td><td>1</td><td>2</td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>Pages</td><td>312</td><td>444</td><td>421</td><td>452</td><td>356</td><td>506</td></tr>
+</tbody></table>
+<p>A clustered column chart of B4:C15 (with pages on a secondary axis) shows the year at a glance.</p>
+
+<h2>Step 3: the reading goal pace formula</h2>
+<p>The question is not "how many books have I read?" but "how many should I have read by now?". Spread the goal evenly over the year:</p>
+<pre><code>expected by today = goal x days elapsed / days in year
+ahead or behind   = books finished - expected by today</code></pre>
+<p>On 30 June 2027, 181 days of a 365-day year have passed (counting 1 January as day 1). For a goal of 24:</p>
+<pre><code>expected = 24 x 181 / 365 = 11.90 books
+finished = 9
+behind by 2.90 books</code></pre>
+<p>This reader is almost three books behind pace. To catch up, they need the remaining 15 books in 184 days: one book every 12.27 days, or about 2.5 books a month, against the 1.5 a month they have managed so far.</p>
+<p>In Excel, with the goal in B2:</p>
+<pre><code>Finished (B3):        =COUNTIFS(Log!$F:$F,"&gt;="&amp;DATE($B$1,1,1),Log!$F:$F,"&lt;="&amp;DATE($B$1,12,31))
+Days in year (E1):    =DATE($B$1,12,31)-DATE($B$1,1,1)+1
+Days elapsed (E2):    =MAX(0,MIN(TODAY(),DATE($B$1,12,31))-DATE($B$1,1,1)+1)
+Expected (E3):        =ROUND($B$2*E2/E1,2)
+Ahead/behind (E4):    =B3-E3
+Status (E5):          =IF(E4&gt;=0,"Ahead by "&amp;TEXT(E4,"0.0"),"Behind by "&amp;TEXT(-E4,"0.0"))
+Books per month to finish (E6): =IF(E1-E2=0,"",MAX(0,$B$2-B3)/((E1-E2)/(E1/12)))</code></pre>
+<p>Days in year returns 366 in a leap year automatically, and the MIN and MAX keep the pace sensible before the year starts and after it ends. Apply a green fill to E4 when it is zero or more and an amber fill when it is negative.</p>
+
+<h2>Optional: pace in pages</h2>
+<p>Books vary in length, so a goal in pages can be fairer. Swap the book count for pages: <code>=SUMIFS(Log!$D:$D,Log!$F:$F,"&gt;="&amp;DATE($B$1,1,1),Log!$F:$F,"&lt;="&amp;DATE($B$1,12,31))</code> for pages read, and the same expected-by-today formula with a page goal. The example reader has averaged 2,491 / 181 = 13.76 pages a day.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting books by start date.</strong> Use the finish date, or a book you started in December will count in the wrong year.</li>
+<li><strong>Typing dates as text.</strong> A date typed as "19th Jan" is text and COUNTIFS will skip it. Use data validation on the date columns.</li>
+<li><strong>Dividing the goal by 12 for pace.</strong> Months are 28 to 31 days long, so day-based pace is more accurate.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I know if I am on track for my reading goal?</h3>
+<p>Multiply your goal by the fraction of the year that has passed (days elapsed / days in year) and compare that with the books you have finished. More than expected means you are ahead.</p>
+<h3>Should rereads and abandoned books count?</h3>
+<p>That is up to you, but decide once and be consistent. A simple approach is a Status column (Finished, Abandoned, Reread) and an extra COUNTIFS condition on it.</p>
+<h3>How many books a month do I need for a 24 book goal?</h3>
+<p>Two a month on average. If you fall behind, divide the books left by the months left; the example reader needs about 2.5 a month from July.</p>
+<h3>Do audiobooks count towards the goal?</h3>
+<p>Most readers count them. Record them with Format set to Audio so you can filter them out with a COUNTIFS condition if you prefer.</p>
+
+<h2>Start your own log</h2>
+<p>The formulas above are all you need to build a working reading log. If you would rather start from a finished workbook with a 2027 dashboard, monthly charts, a to-read list and goal pace already set up, the <a href="https://jhlabs.gumroad.com/" data-product="reading">Reading Log &amp; Book Tracker 2027</a> (an Excel template, US$7) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, <a href="study-schedule-assignment-tracker-excel.html">a study schedule and assignment tracker</a>, <a href="how-long-to-save-for-a-goal-formula.html">how long to reach a savings goal</a>, the free <a href="../tools/percentage-change-calculator.html">percentage change calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

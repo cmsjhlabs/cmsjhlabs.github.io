@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing ROI Calculator: ROAS, CAC and Cost per Lead</title>
+<meta name="description" content="Free marketing ROI calculator: cost per lead, CAC, conversion rate, ROAS, ROI on revenue and on gross profit, and the break-even ROAS for your margin.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/marketing-roi-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Marketing ROI Calculator: ROAS, CAC, Cost per Lead and Break-Even ROAS (Free) | JH Labs">
+<meta property="og:description" content="Free marketing ROI calculator: cost per lead, CAC, conversion rate, ROAS, ROI on revenue and on gross profit, and the break-even ROAS for your margin.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/marketing-roi-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Marketing ROI Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/marketing-roi-calculator.html",
+ "description": "Free marketing ROI calculator: cost per lead, CAC, conversion rate, ROAS, ROI on revenue and on gross profit, and the break-even ROAS for your margin.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the difference between ROAS and ROI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ROAS is revenue divided by spend, so 9,000 of revenue from 2,500 of spend is a ROAS of 3.6. ROI subtracts the spend first and divides by it: (9,000 - 2,500) / 2,500 = 260% on revenue. ROI on gross profit goes further and only counts the profit the sales leave after product costs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a break-even ROAS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the ROAS at which the gross profit from a campaign exactly pays for the campaign: break-even ROAS = 1 / gross margin. At a 40% margin you need a ROAS of 2.5; at 25% you need 4.0. Below that, the campaign loses money even though it brings in sales."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is customer acquisition cost (CAC) calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "CAC = marketing spend / new customers won. 2,500 of spend that wins 50 customers is a CAC of 50. Cost per lead is the same idea one step earlier in the funnel: spend / leads, so 400 leads cost 6.25 each."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if I leave a field blank or enter zero?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator still works. Any figure that would need a blank value, or a division by zero, shows a dash instead of an error. Leave the margin blank and you still get ROAS and ROI on revenue; add it to see ROI on gross profit and the break-even ROAS."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Marketing ROI Calculator</h1>
+<p>Enter what a campaign or channel cost and what it produced. The calculator shows cost per lead, customer acquisition cost (CAC), conversion rate, return on ad spend (ROAS) and ROI. Add your gross margin to see ROI on gross profit and the break-even ROAS, the number that tells you whether a campaign actually made money.</p>
+
+<section class="tool" aria-labelledby="h-a">
+<h2 id="h-a">Campaign figures</h2>
+<div class="grid2">
+<div><label for="spend">Marketing spend</label><input id="spend" type="number" min="0" step="0.01" inputmode="decimal" value="2500"></div>
+<div><label for="leads">Leads (enquiries, sign-ups)</label><input id="leads" type="number" min="0" step="1" inputmode="numeric" value="400"></div>
+<div><label for="customers">New customers</label><input id="customers" type="number" min="0" step="1" inputmode="numeric" value="50"></div>
+<div><label for="revenue">Revenue from those customers</label><input id="revenue" type="number" min="0" step="0.01" inputmode="decimal" value="9000"></div>
+<div><label for="margin">Gross margin % (optional)</label><input id="margin" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="40"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<h2 id="h-b">Results</h2>
+<div class="out" aria-live="polite">
+<div><b id="o1">-</b><span>Cost per lead</span></div>
+<div><b id="o2">-</b><span>Customer acquisition cost (CAC)</span></div>
+<div><b id="o3">-</b><span>Lead-to-customer conversion</span></div>
+<div><b id="o4">-</b><span>Revenue per customer</span></div>
+<div><b id="o5">-</b><span>ROAS (revenue / spend)</span></div>
+<div><b id="o6">-</b><span>ROI on revenue</span></div>
+<div><b id="o7">-</b><span>Gross profit</span></div>
+<div><b id="o8">-</b><span>Profit after marketing</span></div>
+<div><b id="o9">-</b><span>ROI on gross profit</span></div>
+<div><b id="o10">-</b><span>Break-even ROAS (1 / margin)</span></div>
+</div>
+<p id="verdict" aria-live="polite"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Cost per lead:</strong> <code>CPL = spend / leads</code>. <strong>CAC:</strong> <code>CAC = spend / customers</code>. <strong>Conversion:</strong> <code>customers / leads</code>.</li>
+<li><strong>ROAS:</strong> <code>ROAS = revenue / spend</code>, shown as a multiple (3.6x means 3.60 of revenue per 1.00 spent).</li>
+<li><strong>ROI on revenue:</strong> <code>(revenue - spend) / spend</code>. This flatters a campaign because it ignores the cost of what you sold.</li>
+<li><strong>ROI on gross profit:</strong> <code>gross profit = revenue &times; margin</code>, then <code>(gross profit - spend) / spend</code>. Below 0% the campaign lost money.</li>
+<li><strong>Break-even ROAS:</strong> <code>1 / margin</code>. A campaign with a ROAS above this number covers its own cost.</li>
+<li>Blank fields are allowed. A result that needs a blank value, or would divide by zero, shows a dash.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> 2,500 of spend brings 400 leads and 50 new customers who spend 9,000 between them, at a 40% gross margin. Cost per lead is 6.25, CAC 50.00 and conversion 12.5%. ROAS is 3.6x and ROI on revenue 260%. Gross profit is 3,600, so profit after marketing is 1,100 and ROI on gross profit is 44%. The break-even ROAS at 40% margin is 2.5x, so this campaign clears it.</p>
+<p class="meta">General information only, not financial advice. Attribution (which sales a campaign really caused) is the hard part; the calculator assumes the figures you enter belong to that campaign. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the formulas, a second example and an Excel set-up? Read <a href="../posts/marketing-roi-roas-cac-formulas.html">marketing ROI, ROAS and CAC formulas</a>. For pricing and margin, see the <a href="break-even-calculator.html">break-even calculator</a> and the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between ROAS and ROI?</h3>
+<p>ROAS is revenue divided by spend, so 9,000 of revenue from 2,500 of spend is a ROAS of 3.6. ROI subtracts the spend first and divides by it: (9,000 - 2,500) / 2,500 = 260% on revenue. ROI on gross profit goes further and only counts the profit the sales leave after product costs.</p>
+<h3>What is a break-even ROAS?</h3>
+<p>It is the ROAS at which the gross profit from a campaign exactly pays for the campaign: break-even ROAS = 1 / gross margin. At a 40% margin you need a ROAS of 2.5; at 25% you need 4.0. Below that, the campaign loses money even though it brings in sales.</p>
+<h3>How is customer acquisition cost (CAC) calculated?</h3>
+<p>CAC = marketing spend / new customers won. 2,500 of spend that wins 50 customers is a CAC of 50. Cost per lead is the same idea one step earlier in the funnel: spend / leads, so 400 leads cost 6.25 each.</p>
+<h3>What if I leave a field blank or enter zero?</h3>
+<p>The calculator still works. Any figure that would need a blank value, or a division by zero, shows a dash instead of an error. Leave the margin blank and you still get ROAS and ROI on revenue; add it to see ROI on gross profit and the break-even ROAS.</p>
+<p>To track a whole year of campaigns by channel and month, with budget vs actual, CAC and ROAS calculated for you, the <a href="https://jhlabs.gumroad.com/" data-product="marketing">Marketing Budget &amp; Campaign ROI Tracker</a> (an Excel template, US$12) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/marketing-roi-roas-cac-formulas.html">marketing ROI, ROAS and CAC formulas with Excel</a>, <a href="../posts/break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, the <a href="percentage-change-calculator.html">percentage change calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="marketing-roi-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},IDS=['spend','leads','customers','revenue','margin'],OUT=['o1','o2','o3','o4','o5','o6','o7','o8','o9','o10'];
+var LBL={spend:'marketing spend',leads:'leads',customers:'new customers',revenue:'revenue',margin:'gross margin (0 to 100%)'};
+function m(x){return x===null?'-':x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(x){return x===null?'-':(Math.round(x*1000)/10).toLocaleString(undefined,{maximumFractionDigits:1})+'%'}
+function r(x){return x===null?'-':(Math.round(x*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+'x'}
+function update(){var inp={};IDS.forEach(function(i){inp[i]=$(i).value});var o=MarketingROI.calculate(inp);
+if(!o.valid){$('msg').textContent='Check '+o.errors.map(function(e){return LBL[e]}).join(', ')+': enter a number of zero or more.';OUT.forEach(function(i){$(i).textContent='-'});$('verdict').textContent='';return}
+$('msg').textContent=o.notes.length?'More customers than leads: check the figures (conversion is over 100%).':'';
+[m(o.cpl),m(o.cac),p(o.conversion),m(o.revenuePerCustomer),r(o.roas),p(o.roiRevenue),m(o.grossProfit),m(o.profitAfterMarketing),p(o.roiProfit),r(o.breakEvenRoas)].forEach(function(v,i){$(OUT[i]).textContent=v});
+var v='';if(o.profitable!==null&&o.spend>0){v=o.profitable?'This campaign covers its cost: gross profit is '+m(o.grossProfit)+' against '+m(o.spend)+' of spend.':'This campaign loses money: gross profit of '+m(o.grossProfit)+' does not cover '+m(o.spend)+' of spend.';
+if(o.roas!==null&&o.breakEvenRoas!==null)v+=' ROAS '+r(o.roas)+' vs break-even '+r(o.breakEvenRoas)+'.'}
+else if(o.margin===null&&o.roas!==null)v='Add your gross margin to see whether this ROAS is profitable.';$('verdict').textContent=v}
+document.querySelector('.tool').addEventListener('input',update);update();
+})();
+</script>
+</body>
+</html>
