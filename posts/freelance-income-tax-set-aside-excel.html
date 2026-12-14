@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much to Set Aside for Tax as a Freelancer: An Excel Income Tracker | JH Labs</title>
+<meta name="description" content="Track freelance income in Excel and work out what to set aside for tax each month: flat rate or your own brackets, a running shortfall and safe to spend.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/freelance-income-tax-set-aside-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How Much to Set Aside for Tax as a Freelancer: An Excel Income Tracker | JH Labs">
+<meta property="og:description" content="Track freelance income in Excel and work out what to set aside for tax each month: flat rate or your own brackets, a running shortfall and safe to spend.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/freelance-income-tax-set-aside-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How Much to Set Aside for Tax as a Freelancer: An Excel Income Tracker",
+ "description": "Track freelance income in Excel and work out what to set aside for tax each month: flat rate or your own brackets, a running shortfall and safe to spend.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/freelance-income-tax-set-aside-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How Much to Set Aside for Tax as a Freelancer: An Excel Income Tracker</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>When you work for yourself, nobody holds back tax from your pay. The money lands in full, and the bill arrives months later. The usual advice is to put a share of every payment aside, but "a share" is vague. This tutorial builds a small Excel tracker that answers three questions: how much did I earn this month, how much of it should go into tax savings, and am I ahead or behind? I tested every formula in LibreOffice and checked the results by hand. The functions (<code>SUMIFS</code>, <code>EDATE</code>, <code>SUMPRODUCT</code>, <code>MAX</code>) work in Excel 2010 and later.</p>
+<p>One warning first. The rates in this article are made-up examples, not any country's tax rules. Use a rate from your last return, your tax office's guidance or your adviser. This is a budgeting method, not tax advice.</p>
+
+<h2>Step 1: an income table with a paid date</h2>
+<p>Create a sheet named <code>Income</code> with these headers in row 1:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead>
+<tbody>
+<tr><td>Date invoiced</td><td>Client</td><td>Project</td><td>Amount</td><td>Terms (days)</td><td>Due date</td><td>Paid date</td><td>Status</td></tr>
+</tbody></table>
+<p>Type one row per invoice. Leave <code>G</code> blank until the money arrives. Enter amounts without any sales tax you collect for the government, because that money was never yours to spend. In <code>F2</code> the due date is the invoice date plus the terms:</p>
+<pre><code>=A2+E2</code></pre>
+<p>Put an "as of" date in <code>J1</code> (<code>=TODAY()</code> for a live file). The status in <code>H2</code> is then:</p>
+<pre><code>=IF(A2="", "", IF(G2&lt;&gt;"", "Paid", IF($J$1&gt;F2, "Overdue", "Unpaid")))</code></pre>
+<p>An invoice dated 15 October on 7-day terms is due 22 October. With an as-of date of 27 January and no paid date, it shows "Overdue". Add a red conditional format for "Overdue" and you have a chase list. The money you are owed is <code>=SUMIFS(D2:D1000, H2:H1000, "&lt;&gt;Paid", A2:A1000, "&lt;&gt;")</code>.</p>
+
+<h2>Step 2: income and profit by month</h2>
+<p>Most freelancers budget on money received, so count income by the paid date, not the invoice date. (Some tax systems use the invoice date instead. Ask which applies to you and swap column <code>G</code> for <code>A</code> below.) Keep business expenses on an <code>Expenses</code> sheet: date in <code>A</code>, amount in <code>D</code>, and a <code>Y</code> or <code>N</code> in <code>E</code> for whether you expect it to reduce your taxable profit.</p>
+<p>Create a sheet named <code>SetAside</code>. Put the first month of your tax year in <code>A2</code> as a real date, for example 1 July 2026, and in <code>A3</code> use <code>=EDATE(A2,1)</code>. Fill down to <code>A13</code> for twelve months. Then:</p>
+<pre><code>B2 (income):
+=SUMIFS(Income!$D$2:$D$1000, Income!$G$2:$G$1000, "&gt;="&amp;A2, Income!$G$2:$G$1000, "&lt;"&amp;EDATE(A2,1))
+
+C2 (deductible expenses):
+=SUMIFS(Expenses!$D$2:$D$1000, Expenses!$A$2:$A$1000, "&gt;="&amp;A2, Expenses!$A$2:$A$1000, "&lt;"&amp;EDATE(A2,1), Expenses!$E$2:$E$1000, "Y")
+
+D2 (taxable profit, estimated):  =B2-C2
+E2 (taxable profit, year so far): =SUM($D$2:D2)</code></pre>
+<p>The pair of date conditions picks every payment from the first of the month up to, but not including, the first of the next. Unpaid invoices have no paid date, so they are left out until the money arrives. In my test the first three months had taxable profits of 8,000, 3,000 and 6,000, so column <code>E</code> read 8,000, 11,000 and 17,000.</p>
+
+<h2>Step 3: the simple version, one flat rate</h2>
+<p>Put your rate in a cell, say <code>H1</code> = 25%. The set-aside on the year so far is:</p>
+<pre><code>F2: =MAX(0, E2)*$H$1</code></pre>
+<p>That returned 2,000, 2,750 and 4,250. Why work on the year-to-date figure rather than each month alone? Because tax is charged on the year. If you have a loss month, the year-to-date profit drops and so does the amount you need. <code>MAX(0, ...)</code> stops a loss from turning into a negative set-aside for the year.</p>
+<p>The amount to move this month is the change since last month:</p>
+<pre><code>G2: =F2
+G3: =F3-F2   (fill down)</code></pre>
+<p>That gave 2,000, 750 and 1,500.</p>
+
+<h2>Step 4: brackets you define yourself</h2>
+<p>Many tax systems are progressive: a higher rate applies only to the part of the profit above a threshold. You can copy that shape with your own estimated bands. On a sheet named <code>Rates</code>, put the thresholds in <code>A2:A4</code> and the rates in <code>B2:B4</code>, lowest first. In my test I used two bands: 10% from 0 and 20% above 15,000. In <code>C2</code> work out the step up in rate from the band before:</p>
+<pre><code>C2: =B2
+C3: =B3-B2   (fill down)</code></pre>
+<p>Then the set-aside on the year so far replaces the flat-rate formula in <code>F2</code>:</p>
+<pre><code>=SUMPRODUCT((E2&gt;Rates!$A$2:$A$3)*(E2-Rates!$A$2:$A$3)*Rates!$C$2:$C$3)</code></pre>
+<p>For each band the formula takes the profit above the threshold and multiplies it by the step in rate, so each slice ends up at its own rate. At 17,000: 17,000 &times; 10% + 2,000 &times; 10% = 1,900. That is the same as 15,000 at 10% plus 2,000 at 20%. The three months returned 800, 1,100 and 1,900, so the monthly amounts in column <code>G</code> became 800, 300 and 800. Notice the third month: the year crossed the 15,000 line, so part of that month's profit was set aside at the higher rate. For more bands, add rows below, fill the <code>C</code> formula down and extend the three ranges to match.</p>
+
+<h2>Step 5: what you actually moved, and the running balance</h2>
+<p>A plan only helps if you compare it with what you did. In column <code>H</code> type the amount you actually moved into your tax savings account each month. Then:</p>
+<pre><code>I2 (set aside so far):     =SUM($H$2:H2)
+J2 (surplus or shortfall): =I2-F2</code></pre>
+<p>If you already had money in the account at the start of the year, add it to <code>I2</code>. With transfers of 900, 500 and 600 under the bracket method, the set-aside so far was 900, 1,400 and 2,000 against 800, 1,100 and 1,900 needed, so column <code>J</code> showed +100, +300 and +100. A negative number means you are behind and should move that amount now. If you pay estimated tax each quarter, add up columns <code>G</code> and <code>H</code> in blocks of three rows.</p>
+
+<h2>Step 6: safe to spend</h2>
+<p>The figure most freelancers actually want is what they can spend without being caught out. A simple version for the year so far is:</p>
+<pre><code>=SUM($B$2:B4) - SUMIFS(Expenses!$D$2:$D$1000, Expenses!$A$2:$A$1000, "&gt;="&amp;$A$2, Expenses!$A$2:$A$1000, "&lt;"&amp;EDATE(A4,1)) - F4</code></pre>
+<p>That is the version for three months in (row 4); point it at the current month's row. In words: profit so far, minus the set-aside needed so far. Use all expenses here, not only the deductible ones, because they all cost you cash. It is a guide, not a bank balance. It ignores money you are still owed and bills not yet paid.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Setting aside from invoices instead of payments.</strong> If you budget on cash, an unpaid invoice should not create a set-aside you cannot fund.</li>
+<li><strong>Applying the top rate to everything.</strong> With brackets, only the slice above each threshold gets the higher rate. The <code>SUMPRODUCT</code> step method handles that for you.</li>
+<li><strong>Forgetting the year start.</strong> If your tax year starts in April or July, start the month list there, or the year-to-date total mixes two years.</li>
+<li><strong>Treating the result as your tax bill.</strong> Allowances, credits and other contributions vary by country. Check your rate with an adviser once a year.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with invoices, clients, expenses, quarterly totals and a dashboard, the <a href="https://jhlabs.gumroad.com/" data-product="freelance">Freelancer Income &amp; Tax Set-Aside Tracker</a> (an Excel template, US$15) is available in the JH Labs store. The method above works with no purchase. Related tutorials: <a href="track-freelance-hours-invoice-excel.html">tracking freelance hours and invoices</a> and the <a href="business-expense-mileage-tracker-excel-tax-time.html">business expense tracker</a>.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
