@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Budget in Excel: Estimate vs Actual, Ticket Income and Break-Even Attendees | JH Labs</title>
+<meta name="description" content="Build an event budget in Excel: fixed and per-attendee costs, estimate vs actual with SUMIFS, ticket income, payment flags and a break-even attendee formula.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/event-budget-excel-break-even-attendees.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Event Budget in Excel: Estimate vs Actual, Ticket Income and Break-Even Attendees | JH Labs">
+<meta property="og:description" content="Build an event budget in Excel: fixed and per-attendee costs, estimate vs actual with SUMIFS, ticket income, payment flags and a break-even attendee formula.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/event-budget-excel-break-even-attendees.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Event Budget in Excel: Estimate vs Actual, Ticket Income and Break-Even Attendees",
+ "description": "Build an event budget in Excel: fixed and per-attendee costs, estimate vs actual with SUMIFS, ticket income, payment flags and a break-even attendee formula.",
+ "datePublished": "2026-12-14",
+ "dateModified": "2026-12-14",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/event-budget-excel-break-even-attendees.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Event Budget in Excel: Estimate vs Actual, Ticket Income and Break-Even Attendees</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-14">14 December 2026</time></p>
+<p>Whether you are running a conference, a workshop or a fundraiser, the money questions are the same. What will it cost? What have we already paid? Will ticket sales and sponsors cover it? And how many people do we need before we stop losing money? This tutorial builds a spreadsheet that answers all four. It separates fixed costs from per-attendee costs, which is the step most event budgets skip, and that split is what makes a break-even figure possible. The functions used (<code>SUMIFS</code>, <code>COUNTIF</code>, <code>ROUNDUP</code>, <code>IF</code>) work in Excel 2010 and later. I checked every number in the example by hand.</p>
+
+<h2>Step 1: a settings cell for headcount</h2>
+<p>Create a sheet named <code>Settings</code>. In <code>A1</code> type "Planned attendees" and in <code>B1</code> type your planning number, for example 120. In <code>A2</code> type "Capacity" and in <code>B2</code> the venue limit, for example 150. Every per-attendee cost will read B1, so when your estimate changes you edit one cell.</p>
+
+<h2>Step 2: the budget table</h2>
+<p>Create a sheet named <code>Budget</code> with these headers in row 1:</p>
+<table>
+<thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr></thead>
+<tbody>
+<tr><td>Category</td><td>Item</td><td>Cost type</td><td>Unit cost</td><td>Estimate</td><td>Actual</td><td>Paid</td><td>Due date</td><td>Forecast</td></tr>
+</tbody></table>
+<p>Cost type is either "Fixed" or "Per attendee". Add a drop-down with Data, Data Validation, List, and a source of <code>Fixed,Per attendee</code>, so a typo cannot slip in. A fixed cost is the same whatever the turnout: venue hire, AV, a speaker fee. A per-attendee cost grows with every person: catering, badges, a gift bag.</p>
+<p>In <code>E2</code>, the estimate is the unit cost for a fixed line, or the unit cost times the headcount for a per-attendee line:</p>
+<pre><code>=IF(C2="Per attendee", D2*Settings!$B$1, D2)</code></pre>
+<p>In <code>I2</code>, the forecast uses the actual invoice once you have it, and the estimate until then:</p>
+<pre><code>=IF(F2="", E2, F2)</code></pre>
+<p>This one column is the key to a budget that stays honest. Early on, everything is an estimate. As invoices arrive, the forecast quietly switches to real numbers line by line, and the total tells you where you will actually land.</p>
+<p>My test budget had six lines:</p>
+<table>
+<thead><tr><th>Category</th><th>Item</th><th>Type</th><th>Unit cost</th><th>Estimate</th></tr></thead>
+<tbody>
+<tr><td>Venue</td><td>Hall hire</td><td>Fixed</td><td>6,000</td><td>6,000</td></tr>
+<tr><td>AV</td><td>Projector and sound</td><td>Fixed</td><td>2,500</td><td>2,500</td></tr>
+<tr><td>Speakers</td><td>Keynote fee</td><td>Fixed</td><td>3,000</td><td>3,000</td></tr>
+<tr><td>Marketing</td><td>Social ads</td><td>Fixed</td><td>1,500</td><td>1,500</td></tr>
+<tr><td>Catering</td><td>Lunch and coffee</td><td>Per attendee</td><td>45</td><td>5,400</td></tr>
+<tr><td>Printing</td><td>Badges and programs</td><td>Per attendee</td><td>5</td><td>600</td></tr>
+</tbody></table>
+<p>With 120 planned attendees, catering returned 45 &times; 120 = 5,400 and printing 5 &times; 120 = 600. The total forecast was 19,000: 13,000 of fixed costs and 6,000 of per-attendee costs.</p>
+
+<h2>Step 3: budget vs estimate vs actual by category</h2>
+<p>On a <code>Summary</code> sheet, list your categories in column A and your budget for each in column B. Then in <code>C2</code>, <code>D2</code> and <code>E2</code>:</p>
+<pre><code>C2 (estimate): =SUMIFS(Budget!$E$2:$E$200, Budget!$A$2:$A$200, A2)
+D2 (actual):   =SUMIFS(Budget!$F$2:$F$200, Budget!$A$2:$A$200, A2)
+E2 (forecast): =SUMIFS(Budget!$I$2:$I$200, Budget!$A$2:$A$200, A2)
+F2 (left):     =B2-E2</code></pre>
+<p>Compare the budget with the forecast, not with the actual. The actual column only holds invoices received so far, so it always looks comfortably under budget until the last week. A negative number in column F means the category will overspend; a conditional formatting rule that turns it red makes that obvious.</p>
+
+<h2>Step 4: what is paid and what is due</h2>
+<p>Add two more columns to the Budget sheet. In <code>J2</code>, the balance still to pay, which never drops below zero:</p>
+<pre><code>=MAX(0, I2-G2)</code></pre>
+<p>In <code>K2</code>, a status flag:</p>
+<pre><code>=IF(J2=0, "Paid", IF(H2="", "To pay", IF(H2&lt;TODAY(), "Overdue", IF(H2&lt;=TODAY()+14, "Due soon", "To pay"))))</code></pre>
+<p>Suppliers often take a deposit and the balance a week or two before the event, so a 14-day "Due soon" window is a useful early warning. Filter column K for Overdue and Due soon and you have this week's payment list. <code>=SUM(Budget!J2:J200)</code> gives the total still owed.</p>
+
+<h2>Step 5: ticket income from the attendee list</h2>
+<p>Keep one row per person on an <code>Attendees</code> sheet, with the ticket type in column C. On the Summary sheet, list each ticket type with its price and count the people:</p>
+<pre><code>J2 (registered):    =COUNTIF(Attendees!$C$2:$C$501, H2)
+K2 (ticket income): =I2*J2</code></pre>
+<p>where H2 is the ticket type and I2 its price. Fill both down, one row per ticket type. My test list had 80 Standard tickets at 120 (9,600), 30 Early bird at 90 (2,700) and 10 free speaker tickets, so 120 people and 12,300 of ticket income. Free tickets matter: those 10 speakers eat lunch too, so they belong in the headcount even though they bring in nothing.</p>
+<p>Registrations against capacity is <code>=COUNTA(Attendees!$A$2:$A$501)/Settings!$B$2</code>, formatted as a percentage. My 120 people in a 150-seat room returned 80%.</p>
+
+<h2>Step 6: the break-even attendee count</h2>
+<p>Each extra attendee brings in the average ticket income and costs the per-attendee amount. The difference is what each person contributes towards the fixed costs. Sponsorship and other income cover part of the fixed costs before anyone buys a ticket. So:</p>
+<pre><code>Break-even attendees = (fixed costs - sponsorship) / (average ticket income per attendee - cost per attendee)</code></pre>
+<p>In Excel, with a sponsorship total in <code>B10</code>:</p>
+<pre><code>Fixed costs (B11):      =SUMIFS(Budget!$I$2:$I$200, Budget!$C$2:$C$200, "Fixed")
+Per attendee (B12):     =SUMIFS(Budget!$D$2:$D$200, Budget!$C$2:$C$200, "Per attendee")
+Avg ticket (B13):       =IFERROR(SUM(K2:K9)/SUM(J2:J9), 0)
+Break-even (B14):       =IF(B13&lt;=B12, "n/a", ROUNDUP((B11-B10)/(B13-B12), 0))</code></pre>
+<p>My numbers: fixed costs 13,000, sponsorship 4,000, average ticket income 102.50, per-attendee cost 50. That gives 9,000 / 52.50 = 171.4, which <code>ROUNDUP</code> turns into 172 attendees. With 120 registered, the event was 52 people short of breaking even. The full profit and loss agreed: income of 12,300 + 4,000 = 16,300 against costs of 19,000 left a shortfall of 2,700.</p>
+<p>The formula also shows which lever matters most. Raising sponsorship to 7,000 cut the break-even point to 6,000 / 52.50 = 114.3, so 115 people, and the same 120 registrations moved into a small surplus. A higher early-bird price raises the average ticket income and lowers the break-even point too. The <code>IF</code> guard returns "n/a" when the average ticket is not above the per-attendee cost: at that point every extra person loses money and no headcount breaks even.</p>
+<p>Two cautions. The average ticket depends on your ticket mix, so a late surge of free or discounted tickets moves the break-even figure. And this is a planning estimate, not a guarantee: caterers usually charge for a guaranteed number, which may be higher than the people who turn up.</p>
+
+<h2>Keeping it healthy</h2>
+<ul>
+<li><strong>Type actuals as invoices arrive.</strong> The forecast is only as current as column F.</li>
+<li><strong>Keep a contingency line.</strong> 5 to 10% of the budget as a fixed "Contingency" line stops one surprise from wiping out the surplus.</li>
+<li><strong>Count pledged and paid money separately.</strong> A sponsor who has agreed but not paid is still a risk.</li>
+<li><strong>Revisit the headcount.</strong> Update the planned attendees cell when registrations settle, so per-attendee lines reflect reality.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with an attendee list, run sheet and task tracker already wired up, the <a href="https://jhlabs.gumroad.com/" data-product="event">Event Planner &amp; Budget Tracker</a> (an Excel template, US$15) is available in the JH Labs store. The method above works with no purchase. Planning a wedding instead? See our <a href="wedding-budget-spreadsheet-excel-payments-rsvp-tracker.html">wedding budget and RSVP tutorial</a>, or the <a href="cash-flow-forecast-13-week-excel.html">13-week cash flow forecast</a> for a business view.</p>
+
+<aside class="note"><p>Related: <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
