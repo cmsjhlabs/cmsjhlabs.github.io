@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Percentage Formulas: % of Total, % Change, Increase by %</title>
+<meta name="description" content="Excel percentage formulas with worked results: % of total with $ anchoring, % change, increase or decrease by a %, reverse %, and formatting pitfalls.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-percentage-formulas-increase-of-total.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel Percentage Formulas: % of Total, % Change, Increase or Decrease by a %, and Reverse % | JH Labs">
+<meta property="og:description" content="Excel percentage formulas with worked results: % of total with $ anchoring, % change, increase or decrease by a %, reverse %, and formatting pitfalls.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-percentage-formulas-increase-of-total.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel Percentage Formulas: % of Total, % Change, Increase or Decrease by a %, and Reverse %",
+ "description": "Excel percentage formulas with worked results: % of total with $ anchoring, % change, increase or decrease by a %, reverse %, and formatting pitfalls.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-percentage-formulas-increase-of-total.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate a percentage of a total in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Divide the part by the total and lock the total with dollar signs, for example =B2/$B$6, then format the column as Percentage. The dollar signs keep the formula pointing at the total when you fill it down."}
+  },
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for percentage change?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use =(new-old)/old, for example =(C2-B2)/B2, and format the result as Percentage. =C2/B2-1 gives the same answer. A positive result is an increase and a negative result is a decrease."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why does Excel show 1000% when I format 10 as a percentage?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Percentage format multiplies the stored value by 100 for display, so the number 10 shows as 1000%. Store percentages as decimals (0.1 for 10%) or type 10% with the percent sign, and Excel stores 0.1 for you."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I remove a percentage that was added to a price?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Divide by one plus the rate, not multiply by one minus it. A price of 132 that includes 10% tax was 132/1.1 = 120 before tax. Multiplying 132 by 0.9 gives 118.80, which is wrong."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel Percentage Formulas: % of Total, % Change, Increase or Decrease by a %, and Reverse %</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Percentages in Excel are simple division, but there are a few traps: a total reference that slides away when you fill down, a format that turns 10 into 1000%, and a "reverse" calculation that most people get wrong the first time. This guide covers the formulas you will actually use, each with a worked result checked in Python. Everything here works in every current version of Excel, and in Google Sheets with the same formulas.</p>
+
+<h2>How Excel stores percentages</h2>
+<p>To Excel, 25% is just the number 0.25 with Percentage format applied. That has two consequences. First, you never need <code>*100</code> in a formula: <code>=B2/B6</code> gives 0.3, and formatting the cell as Percentage (Ctrl+Shift+5, or Home &gt; %) displays 30%. If you multiply by 100 <em>and</em> apply Percentage format, you get 3000%. Second, you can type a percentage straight into a formula: <code>=B2*15%</code> is the same as <code>=B2*0.15</code>.</p>
+
+<h2>Percentage of total, with $ anchoring</h2>
+<p>A month of business costs in B2:B5, with the total in B6:</p>
+<table>
+<thead><tr><th>A: Cost</th><th>B: Amount</th><th>C: % of total</th></tr></thead>
+<tbody>
+<tr><td>Rent</td><td>1,800</td><td>30%</td></tr>
+<tr><td>Wages</td><td>2,400</td><td>40%</td></tr>
+<tr><td>Stock</td><td>1,500</td><td>25%</td></tr>
+<tr><td>Marketing</td><td>300</td><td>5%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>6,000</strong></td><td><strong>100%</strong></td></tr>
+</tbody></table>
+<p>In C2, type the formula and fill it down to C5:</p>
+<pre><code>=B2/$B$6</code></pre>
+<p>The <code>$</code> signs make <code>$B$6</code> an absolute reference, so every row divides by the total. Without them, <code>=B2/B6</code> filled down becomes <code>=B3/B7</code>, <code>=B4/B8</code> and so on, dividing by empty cells and returning <code>#DIV/0!</code>. Press F4 after clicking on B6 in the formula bar to add the dollar signs. A good check is that the percentages add up to 100%: <code>=SUM(C2:C5)</code>.</p>
+<p>If the costs are in an Excel Table, a structured reference does the anchoring for you: <code>=[@Amount]/SUM([Amount])</code>. For a share of a subset, combine it with SUMIFS, for example a category's share of the year's spending: <code>=SUMIFS(B:B,A:A,"Rent")/SUM(B:B)</code>.</p>
+
+<h2>Percentage change between two numbers</h2>
+<p>The formula is (new &minus; old) &divide; old. Sales in B (last month) and C (this month):</p>
+<table>
+<thead><tr><th>A: Item</th><th>B: Old</th><th>C: New</th><th>D: % change</th></tr></thead>
+<tbody>
+<tr><td>Sales</td><td>5,000</td><td>6,000</td><td>20.0%</td></tr>
+<tr><td>Orders</td><td>7,000</td><td>5,600</td><td>&minus;20.0%</td></tr>
+<tr><td>Jan to Feb revenue</td><td>1,390</td><td>1,490</td><td>7.2%</td></tr>
+<tr><td>Feb to Mar revenue</td><td>1,490</td><td>1,350</td><td>&minus;9.4%</td></tr>
+</tbody></table>
+<pre><code>=(C2-B2)/B2</code></pre>
+<p><code>=C2/B2-1</code> gives the identical result and is a little shorter. The brackets in the first version matter: <code>=C2-B2/B2</code> divides first and returns 5,999.</p>
+<p>When the old value is 0, percentage change has no meaning and Excel returns <code>#DIV/0!</code>. Show a blank or a label instead of hiding every error:</p>
+<pre><code>=IF(B2=0,"n/a",(C2-B2)/B2)</code></pre>
+<p>When the old value is negative, such as a loss turning into a profit, the sign of the result is misleading. <code>=(C2-B2)/ABS(B2)</code> at least gets the direction right, but for negative bases a plain difference is usually clearer than a percentage. The <a href="../tools/percentage-change-calculator.html">percentage change calculator</a> gives quick answers outside a spreadsheet.</p>
+
+<h2>Increase or decrease by a percentage</h2>
+<p>Multiply by one plus the rate to increase, and one minus the rate to decrease. With the rate in its own cell, say F1, you can change it once and every formula follows:</p>
+<pre><code>Increase 250 by 12%:  =B2*(1+12%)     → 280
+Decrease 80 by 25%:   =B3*(1-25%)     → 60
+Rate in a cell:       =B2*(1+$F$1)</code></pre>
+<p>To raise a whole column of prices in place without formulas, type 1.05 in a spare cell, copy it, select the prices and use Paste Special &gt; Multiply. Every price goes up 5%. Delete the helper cell afterwards.</p>
+<p>Increases and decreases do not cancel out. 100 up 20% is 120, and 120 down 20% is <strong>96</strong>, not 100, because the second percentage is taken from a bigger number.</p>
+
+<h2>Reverse percentages: the original before a change</h2>
+<p>This is the one most people get wrong. If a price of 132 <em>includes</em> 10% tax, the price before tax is not 132 less 10%. Divide by one plus the rate instead:</p>
+<pre><code>Price before tax:  =B2/(1+10%)       → 120
+Tax included:      =B2-B2/(1+10%)    → 12
+Wrong:             =B2*(1-10%)       → 118.80</code></pre>
+<p>The same logic works for discounts. If a sale price of 60 is after a 25% discount, the original was <code>=60/(1-25%)</code> = <strong>80</strong>. Our guide to <a href="how-to-calculate-gst-vat-add-remove.html">adding and removing GST or VAT</a> applies this to tax invoices, and the <a href="percentage-change-formula-increase-decrease.html">percentage change formula guide</a> explains the maths behind it.</p>
+
+<h2>Percentage formatting pitfalls</h2>
+<ul>
+<li><strong>10 becomes 1000%.</strong> Applying Percentage format to a cell that already holds 10 displays 1000%, because Excel multiplies by 100 for display. Either divide the values by 100 first (copy a cell holding 100, then Paste Special &gt; Divide) or type them as 10%.</li>
+<li><strong>Typing into a formatted cell.</strong> If a cell is <em>already</em> formatted as Percentage, typing 10 stores 0.1 and shows 10%, but only because of Excel's automatic percent entry option (File &gt; Options &gt; Advanced). Pasted values do not get this treatment, so pasted data can still show 1000%.</li>
+<li><strong>Rounding on screen only.</strong> 7.19% with no decimal places displays as 7%, but the full value is still used in later formulas. Wrap the result in <code>ROUND(...,4)</code> if you need the stored value to match what you see (4 decimal places of a fraction is 2 decimal places of a percent).</li>
+<li><strong>Percent vs percentage points.</strong> A margin moving from 4% to 5% is a rise of 1 percentage point but a 25% increase. <code>=C2-B2</code> gives the points; <code>=(C2-B2)/B2</code> gives the percent. Label which one you mean.</li>
+<li><strong>Text percentages.</strong> "15%" imported from a CSV is often text, and <code>=B2*C2</code> returns <code>#VALUE!</code>. <code>=VALUE(C2)</code> converts it to 0.15.</li>
+<li><strong>Averaging percentages.</strong> The average of two stores' margins is not the business's margin unless the stores have equal sales. Divide total profit by total sales instead.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate a percentage of a total in Excel?</h3>
+<p>Divide the part by the total and lock the total with dollar signs, for example =B2/$B$6, then format the column as Percentage. The dollar signs keep the formula pointing at the total when you fill it down.</p>
+<h3>What is the Excel formula for percentage change?</h3>
+<p>Use =(new-old)/old, for example =(C2-B2)/B2, and format the result as Percentage. =C2/B2-1 gives the same answer. A positive result is an increase and a negative result is a decrease.</p>
+<h3>Why does Excel show 1000% when I format 10 as a percentage?</h3>
+<p>Percentage format multiplies the stored value by 100 for display, so the number 10 shows as 1000%. Store percentages as decimals (0.1 for 10%) or type 10% with the percent sign, and Excel stores 0.1 for you.</p>
+<h3>How do I remove a percentage that was added to a price?</h3>
+<p>Divide by one plus the rate, not multiply by one minus it. A price of 132 that includes 10% tax was 132/1.1 = 120 before tax. Multiplying 132 by 0.9 gives 118.80, which is wrong.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>Percentage of total is how a budget shows where the money goes, as the <a href="monthly-budget-excel-track-spending.html">monthly budget tutorial</a> shows, and percentage change drives the year-on-year columns in a KPI report. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/ltldcd">Personal Budget &amp; Expense Tracker</a> and the <a href="https://jhlabs.gumroad.com/l/mdxsm">Small Business KPI Scorecard</a> are Excel templates in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: the <a href="../tools/percentage-change-calculator.html">percentage change calculator</a>, <a href="percentage-change-formula-increase-decrease.html">the percentage change formula explained</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

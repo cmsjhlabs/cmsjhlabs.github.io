@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Date Formulas: DATEDIF, NETWORKDAYS, WORKDAY, EDATE</title>
+<meta name="description" content="Excel date formulas with worked results: DATEDIF for age and tenure, NETWORKDAYS with holidays, WORKDAY, EDATE, EOMONTH and days until a date.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-date-formulas-datedif-networkdays-edate.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel Date Formulas: DATEDIF, NETWORKDAYS, WORKDAY, EDATE and EOMONTH with Worked Examples | JH Labs">
+<meta property="og:description" content="Excel date formulas with worked results: DATEDIF for age and tenure, NETWORKDAYS with holidays, WORKDAY, EDATE, EOMONTH and days until a date.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-date-formulas-datedif-networkdays-edate.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel Date Formulas: DATEDIF, NETWORKDAYS, WORKDAY, EDATE and EOMONTH with Worked Examples",
+ "description": "Excel date formulas with worked results: DATEDIF for age and tenure, NETWORKDAYS with holidays, WORKDAY, EDATE, EOMONTH and days until a date.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-date-formulas-datedif-networkdays-edate.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why can't I find DATEDIF in Excel's function list?",
+   "acceptedAnswer": {"@type": "Answer", "text": "DATEDIF is kept for compatibility with old Lotus 1-2-3 workbooks. It works in every current version of Excel, but it does not appear in Formula AutoComplete or the Insert Function dialog, so you have to type the whole formula yourself."}
+  },
+  {
+   "@type": "Question",
+   "name": "Does NETWORKDAYS count the start and end dates?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both dates are included if they are working days, so NETWORKDAYS for a Monday to the following Friday returns 5, not 4. Subtract 1 if you want the gap between two dates rather than the count of days."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add months to a date without going past the end of the month?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use EDATE. It moves to the same day number in the target month and, if that day does not exist, returns the last day of the month instead, so EDATE of 31 January plus one month gives 28 February."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my date formula show a number like 46371?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Excel stores dates as serial numbers and the result cell has a General or Number format. Format the cell as a date (Ctrl+1, then Date) and the same value displays as a date. DATEDIF and NETWORKDAYS return counts, so those cells should stay as numbers."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel Date Formulas: DATEDIF, NETWORKDAYS, WORKDAY, EDATE and EOMONTH with Worked Examples</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Most date questions in a spreadsheet come down to a handful of functions: how old is someone, how long has an employee been here, how many working days are left, and what date is three months from now. This guide works through each one with real dates. Every result below was checked in Python, day by day, against a "today" of <strong>15 December 2026</strong>. All the functions here work in Excel 2010 and later, including Microsoft 365, and in Excel for Mac.</p>
+
+<h2>How Excel stores dates</h2>
+<p>A date in Excel is a whole number: the count of days since 1 January 1900. That is why subtracting two dates gives the days between them, and adding 30 to a date gives the date 30 days later. If a formula result shows a five-digit number instead of a date, the value is right and only the cell format is wrong. If a date will not calculate at all, it is probably text; our guide to <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a> shows how to convert it.</p>
+<p>The examples use <code>TODAY()</code> in some places. It updates every time the workbook recalculates, so your answers will differ from the ones here if you are reading on another day. To reproduce these results exactly, type 15 Dec 2026 into a cell and point at it instead.</p>
+
+<h2>DATEDIF: age and tenure in years, months and days</h2>
+<pre><code>=DATEDIF(start_date, end_date, unit)</code></pre>
+<p>The unit is a text code: <code>"Y"</code> for complete years, <code>"M"</code> for complete months, <code>"D"</code> for days, <code>"YM"</code> for months left over after the whole years, and <code>"MD"</code> for days left over after the whole months.</p>
+<table>
+<thead><tr><th>Question</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Age, born 22 Mar 1990 (A2)</td><td><code>=DATEDIF(A2,TODAY(),"Y")</code></td><td>36</td></tr>
+<tr><td>Years of service, hired 1 Aug 2019 (A3)</td><td><code>=DATEDIF(A3,TODAY(),"Y")</code></td><td>7</td></tr>
+<tr><td>Months of service</td><td><code>=DATEDIF(A3,TODAY(),"M")</code></td><td>88</td></tr>
+<tr><td>Extra months after the years</td><td><code>=DATEDIF(A3,TODAY(),"YM")</code></td><td>4</td></tr>
+<tr><td>Days of service</td><td><code>=DATEDIF(A3,TODAY(),"D")</code></td><td>2,693</td></tr>
+</tbody></table>
+<p>Join them into one readable tenure label:</p>
+<pre><code>=DATEDIF(A3,TODAY(),"Y")&amp;" years, "&amp;DATEDIF(A3,TODAY(),"YM")&amp;" months"</code></pre>
+<p>That displays <strong>7 years, 4 months</strong>.</p>
+
+<h3>DATEDIF quirks to know</h3>
+<ul>
+<li><strong>It is hidden.</strong> DATEDIF exists for compatibility with Lotus 1-2-3. Excel does not offer it in AutoComplete or Insert Function, so type it in full. It still works in every current version.</li>
+<li><strong>Start must come first.</strong> If the start date is later than the end date, DATEDIF returns <code>#NUM!</code> rather than a negative number. Wrap it in <code>IF(A2&gt;B2,"",...)</code> when either order is possible.</li>
+<li><strong>Avoid "MD".</strong> Microsoft's own documentation warns that the "MD" unit can return a negative number, zero or an inaccurate result, and month-end starts such as 31 January are where it goes wrong. For leftover days, use EDATE instead:</li>
+</ul>
+<pre><code>=TODAY()-EDATE(A3,DATEDIF(A3,TODAY(),"M"))</code></pre>
+<p>EDATE moves the hire date forward 88 whole months to 1 Dec 2026, and the subtraction leaves <strong>14</strong> days. So the full tenure is 7 years, 4 months and 14 days.</p>
+<p>An alternative for age that avoids DATEDIF entirely is <code>=INT(YEARFRAC(A2,TODAY(),1))</code>, which also gives 36 here. DATEDIF is the more exact of the two around birthdays, because YEARFRAC works with fractions of a year.</p>
+
+<h2>Days until a date</h2>
+<p>Plain subtraction counts calendar days. With a deadline of 1 Mar 2027 in B2:</p>
+<pre><code>=B2-TODAY()</code></pre>
+<p>That gives <strong>76</strong> days. For a countdown to a birthday that repeats every year, build this year's date and roll it forward if it has passed:</p>
+<pre><code>=LET(b,DATE(YEAR(TODAY()),MONTH(A2),DAY(A2)),IF(b&lt;TODAY(),EDATE(b,12),b)-TODAY())</code></pre>
+<p>For the 22 March birthday that returns <strong>97</strong> days. LET needs Excel 2021 or Microsoft 365; in older versions, repeat the DATE expression instead of naming it <code>b</code>. Someone born on 29 February gets 1 March in non-leap years.</p>
+
+<h2>NETWORKDAYS: working days between two dates</h2>
+<pre><code>=NETWORKDAYS(start_date, end_date, [holidays])</code></pre>
+<p>NETWORKDAYS counts Monday to Friday and <strong>includes both the start and end date</strong>. Put your public holidays in a range, here H2:H4:</p>
+<table>
+<thead><tr><th>H: Holiday</th></tr></thead>
+<tbody>
+<tr><td>25 Dec 2026 (Friday)</td></tr>
+<tr><td>28 Dec 2026 (Monday)</td></tr>
+<tr><td>1 Jan 2027 (Friday)</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>Question</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Weekdays in December 2026</td><td><code>=NETWORKDAYS("1 Dec 2026","31 Dec 2026")</code></td><td>23</td></tr>
+<tr><td>Working days after holidays</td><td><code>=NETWORKDAYS("1 Dec 2026","31 Dec 2026",$H$2:$H$4)</code></td><td>21</td></tr>
+<tr><td>Working days from today to 1 Mar 2027</td><td><code>=NETWORKDAYS(TODAY(),B2,$H$2:$H$4)</code></td><td>52</td></tr>
+</tbody></table>
+<p>December 2026 starts on a Tuesday and has 23 weekdays; the two December holidays bring that to 21. The 1 January holiday falls outside the range, so it is ignored. A holiday that lands on a weekend is not subtracted twice.</p>
+<p>Typed dates inside quotes work, but in a real sheet keep the start and end in cells. Text dates are read using your system's regional settings, so "1/3/2027" means different days in different countries.</p>
+
+<h3>NETWORKDAYS.INTL for other weekends</h3>
+<p>If your weekend is not Saturday and Sunday, use NETWORKDAYS.INTL with a weekend code or a seven-character mask, Monday first, where 1 means a day off:</p>
+<pre><code>Sunday only:     =NETWORKDAYS.INTL("1 Dec 2026","31 Dec 2026",11,$H$2:$H$4)
+Friday-Saturday: =NETWORKDAYS.INTL("1 Dec 2026","31 Dec 2026",7,$H$2:$H$4)
+Same, as a mask: =NETWORKDAYS.INTL("1 Dec 2026","31 Dec 2026","0000110",$H$2:$H$4)</code></pre>
+<p>These return <strong>25</strong> and <strong>22</strong>. With a Friday-Saturday weekend, the 25 December holiday already falls on a day off, so only 28 December is removed. A part-time worker on Monday, Wednesday and Friday would use the mask <code>"0101011"</code>.</p>
+
+<h2>WORKDAY: a date so many working days away</h2>
+<pre><code>=WORKDAY(start_date, days, [holidays])</code></pre>
+<p>WORKDAY does the reverse of NETWORKDAYS: it returns the date that is a given number of working days after the start, not counting the start itself. An order placed on Friday 18 Dec 2026 with a 10-working-day lead time:</p>
+<pre><code>=WORKDAY("18 Dec 2026",10)              → Fri 1 Jan 2027
+=WORKDAY("18 Dec 2026",10,$H$2:$H$4)    → Wed 6 Jan 2027</code></pre>
+<p>Without holidays the count runs 21&ndash;25 Dec and 28&ndash;31 Dec, then lands on 1 January. With the three holidays skipped it lands on <strong>6 January</strong>. Use a negative number of days to count backwards, for example the date to send a reminder 5 working days before a deadline. <code>WORKDAY.INTL</code> takes the same weekend codes as NETWORKDAYS.INTL.</p>
+
+<h2>EDATE and EOMONTH: whole months</h2>
+<p>Adding 30 to a date is not "one month later". EDATE adds calendar months and handles short months; EOMONTH returns the last day of a month.</p>
+<table>
+<thead><tr><th>Formula</th><th>Result</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><code>=EDATE("31 Jan 2027",1)</code></td><td>28 Feb 2027</td><td>Monthly billing date</td></tr>
+<tr><td><code>=EDATE("31 Aug 2026",6)</code></td><td>28 Feb 2027</td><td>Six-month probation end</td></tr>
+<tr><td><code>=EDATE(TODAY(),-3)</code></td><td>15 Sep 2026</td><td>Three months ago</td></tr>
+<tr><td><code>=EOMONTH(TODAY(),0)</code></td><td>31 Dec 2026</td><td>End of this month</td></tr>
+<tr><td><code>=EOMONTH(TODAY(),1)</code></td><td>31 Jan 2027</td><td>End of next month</td></tr>
+<tr><td><code>=EOMONTH(TODAY(),-1)+1</code></td><td>1 Dec 2026</td><td>First day of this month</td></tr>
+</tbody></table>
+<p>EDATE never spills into the next month: when the day number does not exist, it uses the last day of the target month. Note that EDATE does not remember the original day, so chaining <code>=EDATE(previous,1)</code> down a column drifts from the 31st to the 28th after February. Use <code>=EDATE($A$2,ROW()-1)</code> style formulas that always count from the first date instead. Invoice terms of "end of month plus 30 days" are <code>=EOMONTH(A2,0)+30</code>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Dates stored as text.</strong> Every function here returns <code>#VALUE!</code> or a wrong count. <code>=ISNUMBER(A2)</code> should be TRUE for a real date.</li>
+<li><strong>Off-by-one with NETWORKDAYS.</strong> It counts both ends, while plain subtraction counts the gap, so Monday to Friday is 4 by subtraction and 5 by NETWORKDAYS.</li>
+<li><strong>Holidays as text.</strong> A holiday list pasted from a website often comes in as text and is silently ignored. Check with ISNUMBER.</li>
+<li><strong>Volatile TODAY().</strong> A tenure report "as at" a date should use a fixed date cell, or the numbers change every day.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Why can't I find DATEDIF in Excel's function list?</h3>
+<p>DATEDIF is kept for compatibility with old Lotus 1-2-3 workbooks. It works in every current version of Excel, but it does not appear in Formula AutoComplete or the Insert Function dialog, so you have to type the whole formula yourself.</p>
+<h3>Does NETWORKDAYS count the start and end dates?</h3>
+<p>Yes. Both dates are included if they are working days, so NETWORKDAYS for a Monday to the following Friday returns 5, not 4. Subtract 1 if you want the gap between two dates rather than the count of days.</p>
+<h3>How do I add months to a date without going past the end of the month?</h3>
+<p>Use EDATE. It moves to the same day number in the target month and, if that day does not exist, returns the last day of the month instead, so EDATE of 31 January plus one month gives 28 February.</p>
+<h3>Why does my date formula show a number like 46371?</h3>
+<p>Excel stores dates as serial numbers and the result cell has a General or Number format. Format the cell as a date (Ctrl+1, then Date) and the same value displays as a date. DATEDIF and NETWORKDAYS return counts, so those cells should stay as numbers.</p>
+
+<h2>Put it to work</h2>
+<p>Working-day counts and leave balances are the core of the <a href="employee-leave-tracker-excel-working-days-balances.html">employee leave tracker tutorial</a>, and EDATE drives next-due dates in <a href="track-subscriptions-excel-next-due-date-edate.html">tracking subscriptions</a>. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/uviysk">Project Planner with Gantt Chart</a> handles task dependencies and holidays, and the <a href="https://jhlabs.gumroad.com/l/csswje" data-product="shift">Employee Shift Schedule &amp; Timesheet</a> covers weekly rosters, hours and overtime. Both are Excel templates in the JH Labs store; everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="employee-leave-tracker-excel-working-days-balances.html">an employee leave tracker</a>, <a href="track-subscriptions-excel-next-due-date-edate.html">next due dates with EDATE</a>, the <a href="../tools/pto-accrual-calculator.html">PTO accrual calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

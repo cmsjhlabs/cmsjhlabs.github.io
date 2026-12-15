@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel IF, IFS and Nested IF with AND/OR: Worked Examples</title>
+<meta name="description" content="Excel IF formulas with worked results: nested IF vs IFS, AND and OR tests, IFERROR, SWITCH, grade and commission tiers, plus the common mistakes.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-if-ifs-nested-if-and-or-examples.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel IF, Nested IF and IFS with AND, OR, IFERROR and SWITCH: Worked Examples | JH Labs">
+<meta property="og:description" content="Excel IF formulas with worked results: nested IF vs IFS, AND and OR tests, IFERROR, SWITCH, grade and commission tiers, plus the common mistakes.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-if-ifs-nested-if-and-or-examples.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel IF, Nested IF and IFS with AND, OR, IFERROR and SWITCH: Worked Examples",
+ "description": "Excel IF formulas with worked results: nested IF vs IFS, AND and OR tests, IFERROR, SWITCH, grade and commission tiers, plus the common mistakes.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-if-ifs-nested-if-and-or-examples.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How many IF functions can be nested in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Excel 2007 and later allow up to 64 nested IF functions. In practice, more than three or four levels is hard to read and check, so switch to IFS or a lookup table long before the limit."}
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between IF and IFS?",
+   "acceptedAnswer": {"@type": "Answer", "text": "IF tests one condition and returns one of two results. IFS takes several condition and result pairs and returns the result for the first condition that is TRUE. IFS needs Excel 2019, Excel 2021 or Microsoft 365, and it has no built-in otherwise value, so end it with TRUE and a default."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my IF formula return FALSE?",
+   "acceptedAnswer": {"@type": "Answer", "text": "You left out the value_if_false argument, so Excel shows FALSE when the test fails. Add a third argument, such as an empty string written as two double quotes, to show a blank instead."}
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use AND and OR together in one IF?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nest them, for example IF(AND(B2>=15000,OR(C2=\"North\",C2=\"South\")),\"Bonus\",\"No\"). Each AND or OR returns TRUE or FALSE, and IF then picks the result."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel IF, Nested IF and IFS with AND, OR, IFERROR and SWITCH: Worked Examples</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p><code>IF</code> is the decision-maker of Excel: if a test is true, return one thing, otherwise return another. Add <code>AND</code>, <code>OR</code> and a few related functions and you can grade students, assign commission tiers, flag accounts for review and hide error messages. This guide works through each pattern on small example tables, and every result was checked in Python. IF, AND, OR and IFERROR work in every current version of Excel; IFS and SWITCH need Excel 2019, Excel 2021 or Microsoft 365.</p>
+
+<h2>The IF syntax</h2>
+<pre><code>=IF(logical_test, value_if_true, [value_if_false])</code></pre>
+<p>The test is anything that comes out TRUE or FALSE: <code>B2&gt;=50</code>, <code>C2="Paid"</code>, <code>D2&lt;&gt;""</code>. Text results go in double quotes, numbers and cell references do not. A simple pass/fail on a score in B2:</p>
+<pre><code>=IF(B2&gt;=50,"Pass","Fail")</code></pre>
+<p>If you leave out the third argument and the test fails, Excel shows the word FALSE. Use <code>""</code> as the third argument when you want a blank.</p>
+
+<h2>Grades: nested IF vs IFS</h2>
+<p>Scores in column B, with A for 85 or more, B for 70 or more, C for 50 or more and F below that:</p>
+<table>
+<thead><tr><th>A: Student</th><th>B: Score</th><th>C: Grade</th></tr></thead>
+<tbody>
+<tr><td>Ava</td><td>92</td><td>A</td></tr>
+<tr><td>Ben</td><td>78</td><td>B</td></tr>
+<tr><td>Cal</td><td>85</td><td>A</td></tr>
+<tr><td>Dee</td><td>64</td><td>C</td></tr>
+<tr><td>Eli</td><td>49</td><td>F</td></tr>
+<tr><td>Fay</td><td>70</td><td>B</td></tr>
+</tbody></table>
+<p>The nested IF version puts a second IF in the "false" slot of the first, and so on:</p>
+<pre><code>=IF(B2&gt;=85,"A",IF(B2&gt;=70,"B",IF(B2&gt;=50,"C","F")))</code></pre>
+<p>The IFS version lists the tests in order and returns the result for the first one that is TRUE:</p>
+<pre><code>=IFS(B2&gt;=85,"A",B2&gt;=70,"B",B2&gt;=50,"C",TRUE,"F")</code></pre>
+<p>Both fill the Grade column above. Cal at exactly 85 gets an A and Fay at exactly 70 gets a B because the tests use <code>&gt;=</code>. The final <code>TRUE,"F"</code> in IFS is the catch-all: IFS has no "otherwise" argument, and without it a score below 50 returns <code>#N/A</code>.</p>
+<h3>Order matters</h3>
+<p>Both versions stop at the first true test, so tiers must run from highest to lowest (or lowest to highest with <code>&lt;</code>). Written the other way round,</p>
+<pre><code>=IF(B2&gt;=50,"C",IF(B2&gt;=70,"B",IF(B2&gt;=85,"A","F")))</code></pre>
+<p>gives every passing student a C, because 92 is already "&gt;=50" and Excel never reaches the later tests. Only Eli's F is still right. This is the most common nested IF bug, and it raises no error.</p>
+<p>Once there are more than four or five bands, a lookup table is easier to maintain than either formula. Put the thresholds 0, 50, 70, 85 in one column and F, C, B, A next to them, then use an approximate match: <code>=XLOOKUP(B2,$F$2:$F$5,$G$2:$G$5,,-1)</code>. Our <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP guide</a> explains the match modes.</p>
+
+<h2>AND and OR inside IF</h2>
+<p><code>AND</code> is TRUE only when every test is true; <code>OR</code> is TRUE when at least one is. A sales team, with sales in B and the return rate (%) in C:</p>
+<table>
+<thead><tr><th>A: Rep</th><th>B: Sales</th><th>C: Returns %</th><th>D: Bonus</th><th>E: Flag</th></tr></thead>
+<tbody>
+<tr><td>Ava</td><td>31,200</td><td>1.5</td><td>500</td><td>OK</td></tr>
+<tr><td>Ben</td><td>18,400</td><td>0.8</td><td>500</td><td>OK</td></tr>
+<tr><td>Cal</td><td>9,600</td><td>3.1</td><td>0</td><td>Review</td></tr>
+<tr><td>Dee</td><td>25,000</td><td>2.4</td><td>0</td><td>OK</td></tr>
+<tr><td>Eli</td><td>12,750</td><td>1.2</td><td>0</td><td>OK</td></tr>
+</tbody></table>
+<p>A 500 bonus for sales of at least 15,000 <em>and</em> returns under 2%:</p>
+<pre><code>=IF(AND(B2&gt;=15000,C2&lt;2),500,0)</code></pre>
+<p>Ava and Ben qualify. Dee has the sales but too many returns, and Eli has low returns but not enough sales. A review flag when sales are under 10,000 <em>or</em> returns are 3% or more:</p>
+<pre><code>=IF(OR(B2&lt;10000,C2&gt;=3),"Review","OK")</code></pre>
+<p>Only Cal is flagged; he fails both tests, but one would have been enough. AND and OR accept up to 255 tests each, and you can nest one inside the other: <code>AND(B2&gt;=15000,OR(C2&lt;2,A2="Dee"))</code>.</p>
+
+<h2>Commission tiers</h2>
+<p>A flat rate based on the sales band: 5% at 25,000 or more, 3% at 10,000 or more, otherwise nothing.</p>
+<pre><code>=B2*IF(B2&gt;=25000,5%,IF(B2&gt;=10000,3%,0))
+=B2*IFS(B2&gt;=25000,5%,B2&gt;=10000,3%,TRUE,0)</code></pre>
+<p>On the table above that pays Ava <strong>1,560</strong>, Ben <strong>552</strong>, Cal <strong>0</strong>, Dee <strong>1,250</strong> (exactly 25,000 reaches the top band) and Eli <strong>382.50</strong>, a total of <strong>3,744.50</strong>. This is a "retroactive" scheme, where the whole amount earns the top rate reached. If only the sales above each threshold earn the higher rate, you need a marginal formula instead; our guide to <a href="sales-commission-tiered-calculation-marginal-vs-retroactive.html">marginal vs retroactive commission tiers</a> covers both.</p>
+
+<h2>IFERROR: replacing error messages</h2>
+<pre><code>=IFERROR(value, value_if_error)</code></pre>
+<p>A price per unit of <code>=C2/B2</code> shows <code>#DIV/0!</code> when the units cell is 0 or empty. Wrap it:</p>
+<pre><code>=IFERROR(C2/B2,"")</code></pre>
+<p>Use it with care. IFERROR hides <em>every</em> error, including a mistyped range or a missing lookup value that you would want to know about. A more targeted option is <code>=IF(B2=0,"",C2/B2)</code>, which only handles the case you expect. For lookups, <code>IFNA</code> catches only <code>#N/A</code> and lets real errors through.</p>
+
+<h2>SWITCH: matching exact values</h2>
+<p>When you are comparing one cell against a list of exact values, SWITCH is shorter than nested IFs. Region codes in A2:</p>
+<pre><code>=SWITCH(A2,"N","North","S","South","E","East","Unknown")</code></pre>
+<p>"S" returns South and "W" returns Unknown, the default given as the last argument. Leave the default out and an unmatched code returns <code>#N/A</code>. SWITCH only tests equality; for ranges such as "70 or more", use IFS.</p>
+<p>A common trick is <code>SWITCH(TRUE, B2&gt;=85,"A", B2&gt;=70,"B", "F")</code>, which behaves like IFS with a default. It works, but IFS with a final <code>TRUE</code> is easier for the next person to read.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Numbers in quotes.</strong> <code>=IF(B2&gt;="50",...)</code> compares a number with text, and in Excel any text sorts above any number, so the test is always FALSE. Leave numbers unquoted.</li>
+<li><strong>Numbers stored as text.</strong> The opposite problem: imported scores that are text never pass a numeric test. <code>=ISNUMBER(B2)</code> should be TRUE.</li>
+<li><strong>Writing "between" in one step.</strong> <code>=IF(50&lt;=B2&lt;70,...)</code> does not work in Excel. Use <code>AND(B2&gt;=50,B2&lt;70)</code>.</li>
+<li><strong>Unbalanced brackets.</strong> Every nested IF needs its own closing bracket. Excel colours bracket pairs while you edit, and Alt+Enter inside the formula bar lets you put each level on its own line.</li>
+<li><strong>Hard-coded thresholds.</strong> Putting 85, 70 and 50 in cells and referring to them (<code>$H$2</code>) means you change a rule in one place, not in every formula.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How many IF functions can be nested in Excel?</h3>
+<p>Excel 2007 and later allow up to 64 nested IF functions. In practice, more than three or four levels is hard to read and check, so switch to IFS or a lookup table long before the limit.</p>
+<h3>What is the difference between IF and IFS?</h3>
+<p>IF tests one condition and returns one of two results. IFS takes several condition and result pairs and returns the result for the first condition that is TRUE. IFS needs Excel 2019, Excel 2021 or Microsoft 365, and it has no built-in otherwise value, so end it with TRUE and a default.</p>
+<h3>Why does my IF formula return FALSE?</h3>
+<p>You left out the value_if_false argument, so Excel shows FALSE when the test fails. Add a third argument, such as an empty string written as two double quotes, to show a blank instead.</p>
+<h3>Can I use AND and OR together in one IF?</h3>
+<p>Yes. Nest them, for example IF(AND(B2&gt;=15000,OR(C2="North",C2="South")),"Bonus","No"). Each AND or OR returns TRUE or FALSE, and IF then picks the result.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>Traffic-light status columns built with IF and AND are the backbone of a KPI report, and pairing them with <a href="excel-conditional-formatting-formula-rules.html">conditional formatting formula rules</a> colours the cells to match. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/mdxsm">Small Business KPI Scorecard</a> is an Excel template in the JH Labs store that tracks targets against actuals in one workbook. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="sales-commission-tiered-calculation-marginal-vs-retroactive.html">tiered sales commission</a>, <a href="excel-gradebook-weighted-grades-missing-work-attendance.html">an Excel gradebook with weighted grades</a>, the <a href="../tools/sales-commission-calculator.html">sales commission calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

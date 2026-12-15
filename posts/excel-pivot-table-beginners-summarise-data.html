@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Pivot Tables for Beginners: Summarise Data Step by Step</title>
+<meta name="description" content="A beginner&#x27;s guide to Excel pivot tables: prepare data as a Table, build a pivot, show % of total, group dates by month, add slicers and refresh.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-pivot-table-beginners-summarise-data.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel Pivot Tables for Beginners: Summarise Data by Category, Region and Month | JH Labs">
+<meta property="og:description" content="A beginner&#x27;s guide to Excel pivot tables: prepare data as a Table, build a pivot, show % of total, group dates by month, add slicers and refresh.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-pivot-table-beginners-summarise-data.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel Pivot Tables for Beginners: Summarise Data by Category, Region and Month",
+ "description": "A beginner's guide to Excel pivot tables: prepare data as a Table, build a pivot, show % of total, group dates by month, add slicers and refresh.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-pivot-table-beginners-summarise-data.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why doesn't my pivot table update when I change the data?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Pivot tables do not recalculate like formulas. After changing the source data, right-click the pivot and choose Refresh, or use Data, Refresh All. If new rows are missing after a refresh, the source was a fixed range rather than an Excel Table."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my pivot table show Count instead of Sum?",
+   "acceptedAnswer": {"@type": "Answer", "text": "If the column contains any blank or text cells, Excel defaults to Count. Fix the data, then change it in Value Field Settings to Sum. A column of real numbers with no blanks defaults to Sum."}
+  },
+  {
+   "@type": "Question",
+   "name": "Can I group dates by month and year in a pivot table?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes. Put the date field in Rows, right-click any date, choose Group and select Months and Years. Select both if your data covers more than one year, or January of different years will be added together."}
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use a pivot table or SUMIFS?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use a pivot table to explore and summarise quickly, especially when you do not know yet which breakdown you need. Use SUMIFS when the report has a fixed layout, must update without a refresh, or needs to sit beside other formulas."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel Pivot Tables for Beginners: Summarise Data by Category, Region and Month</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A pivot table turns a long list of transactions into a summary: sales by product, by region, by month, or all three at once, with no formulas. You drag fields into place and Excel does the adding up. This guide builds one step by step from a twelve-row sales list, and every total below was checked in Python. The steps are for Excel 2016 and later on Windows, including Microsoft 365; Excel for Mac has the same features with slightly different menus.</p>
+
+<h2>The example data</h2>
+<p>A small café supplier's orders, with Date in A, Category in B, Region in C, Units in D and Revenue in E, rows 2 to 13:</p>
+<table>
+<thead><tr><th>A: Date</th><th>B: Category</th><th>C: Region</th><th>D: Units</th><th>E: Revenue</th></tr></thead>
+<tbody>
+<tr><td>6 Jan 2027</td><td>Coffee</td><td>City</td><td>40</td><td>480</td></tr>
+<tr><td>13 Jan 2027</td><td>Tea</td><td>Suburbs</td><td>25</td><td>250</td></tr>
+<tr><td>20 Jan 2027</td><td>Coffee</td><td>Suburbs</td><td>30</td><td>360</td></tr>
+<tr><td>27 Jan 2027</td><td>Cups</td><td>City</td><td>100</td><td>300</td></tr>
+<tr><td>3 Feb 2027</td><td>Tea</td><td>City</td><td>35</td><td>350</td></tr>
+<tr><td>10 Feb 2027</td><td>Coffee</td><td>City</td><td>55</td><td>660</td></tr>
+<tr><td>17 Feb 2027</td><td>Cups</td><td>Suburbs</td><td>80</td><td>240</td></tr>
+<tr><td>24 Feb 2027</td><td>Coffee</td><td>Suburbs</td><td>20</td><td>240</td></tr>
+<tr><td>3 Mar 2027</td><td>Tea</td><td>Suburbs</td><td>30</td><td>300</td></tr>
+<tr><td>10 Mar 2027</td><td>Coffee</td><td>City</td><td>45</td><td>540</td></tr>
+<tr><td>17 Mar 2027</td><td>Cups</td><td>City</td><td>120</td><td>360</td></tr>
+<tr><td>24 Mar 2027</td><td>Tea</td><td>City</td><td>15</td><td>150</td></tr>
+</tbody></table>
+<p>Total revenue is 4,230 from 595 units.</p>
+
+<h2>Step 1: get the data ready</h2>
+<p>Pivot tables are forgiving about size but strict about shape. Before you start, check that:</p>
+<ul>
+<li>There is <strong>one header row</strong> with a unique name in every column, and no merged cells.</li>
+<li>Each row is <strong>one record</strong>. No subtotal rows or blank rows in the middle.</li>
+<li>Each column holds <strong>one type of data</strong>. Dates are real dates and amounts are real numbers, not text. <code>=ISNUMBER(A2)</code> should be TRUE for both.</li>
+<li>Spelling is consistent. "City" and "City " (with a trailing space) become two separate rows in the pivot.</li>
+</ul>
+<p>Then click any cell in the data and press <strong>Ctrl+T</strong> (or Insert &gt; Table), tick "My table has headers" and click OK. On the Table Design tab, give it a name such as <code>Sales</code>. An Excel Table grows automatically when you add rows below it, so a pivot built on it picks up new orders on the next refresh. A pivot built on a fixed range like A1:E13 silently ignores row 14. If your data comes from several CSV exports, our guides to <a href="merge-csv-files-different-columns.html">merging CSV files</a> and <a href="remove-duplicate-rows-csv.html">removing duplicate rows</a> help you get to one clean list first.</p>
+
+<h2>Step 2: create the pivot table</h2>
+<ol>
+<li>Click any cell in the table.</li>
+<li>Go to <strong>Insert &gt; PivotTable</strong>. The Table/Range box should already say <code>Sales</code>.</li>
+<li>Choose <strong>New Worksheet</strong> and click OK.</li>
+</ol>
+<p>Excel adds a new sheet with an empty pivot on the left and the <strong>PivotTable Fields</strong> pane on the right. The pane lists your column headers at the top and four boxes underneath: Filters, Columns, Rows and Values. If the pane disappears, click inside the pivot to bring it back.</p>
+
+<h2>Step 3: rows, columns and values</h2>
+<p>Drag fields into the boxes:</p>
+<ul>
+<li><strong>Category</strong> to Rows: one row per category.</li>
+<li><strong>Region</strong> to Columns: one column per region.</li>
+<li><strong>Revenue</strong> to Values: Excel shows "Sum of Revenue".</li>
+</ul>
+<table>
+<thead><tr><th>Sum of Revenue</th><th>City</th><th>Suburbs</th><th>Grand Total</th></tr></thead>
+<tbody>
+<tr><td>Coffee</td><td>1,680</td><td>600</td><td>2,280</td></tr>
+<tr><td>Cups</td><td>660</td><td>240</td><td>900</td></tr>
+<tr><td>Tea</td><td>500</td><td>550</td><td>1,050</td></tr>
+<tr><td>Grand Total</td><td>2,840</td><td>1,390</td><td>4,230</td></tr>
+</tbody></table>
+<p>The grand total matches the 4,230 in the source data, which is the first check to make on any new pivot. Rows sort alphabetically by default; to sort by revenue instead, right-click a number in the Grand Total column and choose Sort &gt; Largest to Smallest.</p>
+<p>To change the question, drag fields between boxes. Move Region to Rows under Category and you get a nested list instead of a grid. Put Region in Filters and a drop-down appears above the pivot to show one region at a time. Drag Units into Values as well and each category shows both revenue and units side by side.</p>
+
+<h2>Step 4: value field settings</h2>
+<p>Click the arrow next to "Sum of Revenue" in the Values box and choose <strong>Value Field Settings</strong>. Two tabs matter:</p>
+<ul>
+<li><strong>Summarize Values By</strong> switches between Sum, Count, Average, Max, Min and others. Count of Revenue shows the number of orders: Coffee 5, Cups 3, Tea 4. Average shows 456, 300 and 262.50.</li>
+<li><strong>Show Values As</strong> turns the numbers into percentages. "% of Grand Total" divides every cell by 4,230:</li>
+</ul>
+<table>
+<thead><tr><th>% of Grand Total</th><th>City</th><th>Suburbs</th><th>Grand Total</th></tr></thead>
+<tbody>
+<tr><td>Coffee</td><td>39.7%</td><td>14.2%</td><td>53.9%</td></tr>
+<tr><td>Cups</td><td>15.6%</td><td>5.7%</td><td>21.3%</td></tr>
+<tr><td>Tea</td><td>11.8%</td><td>13.0%</td><td>24.8%</td></tr>
+<tr><td>Grand Total</td><td>67.1%</td><td>32.9%</td><td>100.0%</td></tr>
+</tbody></table>
+<p>"% of Column Total" answers a different question: what share of each region's sales comes from each category. Coffee is 59.2% of City sales but only 43.2% of Suburbs sales, while Tea is 39.6% of Suburbs. "% of Row Total" gives the split across regions for each category.</p>
+<p>While you are in Value Field Settings, click <strong>Number Format</strong> and pick Number or Currency. Formatting the cells directly works too, but the format can be lost on refresh.</p>
+
+<h2>Step 5: group dates by month</h2>
+<p>Remove Category from Rows and drag <strong>Date</strong> in instead. In Excel 2016 and later, Excel often groups dates automatically and adds Months (and sometimes Quarters and Years) fields. If it lists every date instead, right-click any date in the pivot, choose <strong>Group</strong>, select <strong>Months</strong> and <strong>Years</strong>, and click OK.</p>
+<table>
+<thead><tr><th>Month</th><th>Sum of Revenue</th><th>% of Grand Total</th></tr></thead>
+<tbody>
+<tr><td>Jan</td><td>1,390</td><td>32.9%</td></tr>
+<tr><td>Feb</td><td>1,490</td><td>35.2%</td></tr>
+<tr><td>Mar</td><td>1,350</td><td>31.9%</td></tr>
+<tr><td>Grand Total</td><td>4,230</td><td>100.0%</td></tr>
+</tbody></table>
+<p>Always include Years when your data spans more than one year; grouped by month alone, January 2026 and January 2027 are added together. If Group is greyed out or says "Cannot group that selection", at least one cell in the date column is text or blank. Fix the source, refresh, and try again.</p>
+
+<h2>Step 6: slicers</h2>
+<p>A slicer is a panel of buttons that filters the pivot with one click. Click inside the pivot, then <strong>PivotTable Analyze &gt; Insert Slicer</strong>, tick Region and click OK. Click "City" and the month table shows City only: 780 in January, 1,010 in February and 1,050 in March. Ctrl+click selects several buttons, and the funnel icon with a red cross clears the filter. Right-click a slicer and use Report Connections to make one slicer control several pivots built on the same data, which is the start of a simple dashboard.</p>
+
+<h2>Step 7: refresh</h2>
+<p>This is the step that catches everyone: <strong>a pivot table does not update when the data changes</strong>. After adding or editing rows, right-click the pivot and choose <strong>Refresh</strong>, or use <strong>Data &gt; Refresh All</strong> (Ctrl+Alt+F5) to update every pivot in the file. To refresh automatically each time the workbook opens, go to PivotTable Analyze &gt; Options &gt; Data and tick "Refresh data when opening the file".</p>
+
+<h2>Pivot table or SUMIFS?</h2>
+<p>The same grid can be built with formulas. With categories in G2:G4 and regions in H1:I1:</p>
+<pre><code>=SUMIFS(Sales[Revenue],Sales[Category],$G2,Sales[Region],H$1)</code></pre>
+<p>That gives the same 1,680 for Coffee in the City. A pivot is faster to build and to rearrange, and better for exploring. SUMIFS updates instantly with no refresh, keeps a fixed layout that will not shift when a new category appears, and can sit next to targets and other formulas. Many workbooks use both: a pivot to find the story, SUMIFS for the report. Our <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS guide</a> covers the formula route in depth. In current Microsoft 365, the newer <code>PIVOTBY</code> and <code>GROUPBY</code> functions produce a pivot-style summary as a live formula, but they are not available in Excel 2021 or earlier.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why doesn't my pivot table update when I change the data?</h3>
+<p>Pivot tables do not recalculate like formulas. After changing the source data, right-click the pivot and choose Refresh, or use Data, Refresh All. If new rows are missing after a refresh, the source was a fixed range rather than an Excel Table.</p>
+<h3>Why does my pivot table show Count instead of Sum?</h3>
+<p>If the column contains any blank or text cells, Excel defaults to Count. Fix the data, then change it in Value Field Settings to Sum. A column of real numbers with no blanks defaults to Sum.</p>
+<h3>Can I group dates by month and year in a pivot table?</h3>
+<p>Yes. Put the date field in Rows, right-click any date, choose Group and select Months and Years. Select both if your data covers more than one year, or January of different years will be added together.</p>
+<h3>Should I use a pivot table or SUMIFS?</h3>
+<p>Use a pivot table to explore and summarise quickly, especially when you do not know yet which breakdown you need. Use SUMIFS when the report has a fixed layout, must update without a refresh, or needs to sit beside other formulas.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>Once a pivot shows the breakdown you need, the <a href="excel-kpi-dashboard-this-year-vs-last-year.html">KPI dashboard tutorial</a> shows how to turn it into a this-year-versus-last-year report. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/mdxsm">Small Business KPI Scorecard</a> tracks targets against actuals, and the <a href="https://jhlabs.gumroad.com/l/smfbey">CSV &amp; Excel Cleanup Toolkit</a> merges and de-duplicates exports before they reach a pivot. Both are in the JH Labs store; everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with multiple criteria</a>, <a href="excel-kpi-dashboard-this-year-vs-last-year.html">a KPI dashboard in Excel</a>, <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
