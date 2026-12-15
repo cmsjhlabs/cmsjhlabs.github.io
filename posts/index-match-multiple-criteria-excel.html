@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INDEX MATCH with Multiple Criteria in Excel (and XLOOKUP)</title>
+<meta name="description" content="Look up a value that matches two criteria in Excel with INDEX MATCH, a helper column or XLOOKUP, return several columns and handle #N/A, with worked results.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/index-match-multiple-criteria-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="INDEX MATCH with Multiple Criteria in Excel: Array Formula, Helper Column and XLOOKUP | JH Labs">
+<meta property="og:description" content="Look up a value that matches two criteria in Excel with INDEX MATCH, a helper column or XLOOKUP, return several columns and handle #N/A, with worked results.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/index-match-multiple-criteria-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "INDEX MATCH with Multiple Criteria in Excel: Array Formula, Helper Column and XLOOKUP",
+ "description": "Look up a value that matches two criteria in Excel with INDEX MATCH, a helper column or XLOOKUP, return several columns and handle #N/A, with worked results.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/index-match-multiple-criteria-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does my INDEX MATCH with multiple criteria return #N/A?",
+   "acceptedAnswer": {"@type": "Answer", "text": "In Excel 2019 and earlier the array version must be entered with Ctrl+Shift+Enter. Other common causes are extra spaces, numbers stored as text, or ranges of different heights. Wrapping the array in an extra INDEX removes the need for Ctrl+Shift+Enter."}
+  },
+  {
+   "@type": "Question",
+   "name": "Can XLOOKUP use multiple criteria?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use 1 as the lookup value and multiply the tests as the lookup array, for example =XLOOKUP(1,(A2:A8=G2)*(B2:B8=H2),C2:C8,\"Not found\"). XLOOKUP needs Microsoft 365, Excel 2021 or later, or Excel for the web."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I use OR instead of AND in the criteria?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Add the tests instead of multiplying them, and match on a value greater than zero: MATCH(1,--(((A2:A8=\"Tee\")+(A2:A8=\"Cap\"))>0),0). Multiplying means all conditions must be true; adding means at least one is."}
+  },
+  {
+   "@type": "Question",
+   "name": "Is a helper column better than an array formula?",
+   "acceptedAnswer": {"@type": "Answer", "text": "It is easier to read and check, and faster on very large lists because each key is built once. Join the criteria with a separator such as a pipe so different combinations cannot produce the same key."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>INDEX MATCH with Multiple Criteria in Excel: Array Formula, Helper Column and XLOOKUP</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A normal lookup finds one value in one column: the price of "Hoodie". Real lists are rarely that tidy. A clothing price list has a hoodie in small, medium and large, so the lookup has to match the product <em>and</em> the size. This guide shows three ways to do that in Excel: the INDEX/MATCH array formula that works in every version, a helper column that is easier to read, and XLOOKUP for Microsoft 365. Every result below was checked in Python.</p>
+
+<h2>The example data</h2>
+<p>A price and stock list with Product in A, Size in B, Price in C and Stock in D, rows 2 to 8:</p>
+<table>
+<thead><tr><th>Row</th><th>A: Product</th><th>B: Size</th><th>C: Price</th><th>D: Stock</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Tee</td><td>S</td><td>18</td><td>40</td></tr>
+<tr><td>3</td><td>Tee</td><td>M</td><td>20</td><td>25</td></tr>
+<tr><td>4</td><td>Tee</td><td>L</td><td>22</td><td>10</td></tr>
+<tr><td>5</td><td>Hoodie</td><td>S</td><td>45</td><td>12</td></tr>
+<tr><td>6</td><td>Hoodie</td><td>M</td><td>48</td><td>8</td></tr>
+<tr><td>7</td><td>Hoodie</td><td>L</td><td>50</td><td>0</td></tr>
+<tr><td>8</td><td>Cap</td><td>One size</td><td>15</td><td>30</td></tr>
+</tbody></table>
+<p>The criteria sit in G2 (Product: <code>Hoodie</code>) and H2 (Size: <code>M</code>). The answer we want is a price of 48 from row 6. A plain <code>=VLOOKUP(G2,A2:D8,3,FALSE)</code> returns 45, the first Hoodie it meets, which is the wrong size. If you are new to lookups, our <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP vs INDEX MATCH guide</a> covers the single-criterion versions first.</p>
+
+<h2>Method 1: INDEX MATCH array formula (all versions)</h2>
+<pre><code>=INDEX(C2:C8,MATCH(1,(A2:A8=G2)*(B2:B8=H2),0))</code></pre>
+<p>How it works, from the inside out:</p>
+<ul>
+<li><code>(A2:A8=G2)</code> tests every product and returns seven TRUE/FALSE values. Rows 5, 6 and 7 are TRUE.</li>
+<li><code>(B2:B8=H2)</code> does the same for size. Rows 3 and 6 are TRUE.</li>
+<li>Multiplying the two turns TRUE into 1 and FALSE into 0, and only a row that passes both tests stays at 1: <code>{0;0;0;0;1;0;0}</code>. Multiplication acts as AND.</li>
+<li><code>MATCH(1,...,0)</code> finds the first 1, in position 5.</li>
+<li><code>INDEX(C2:C8,5)</code> returns the fifth price: <strong>48</strong>.</li>
+</ul>
+<p>Add a third criterion by multiplying in another test, for example <code>*(E2:E8=I2)</code>.</p>
+<h3>Ctrl+Shift+Enter in older Excel</h3>
+<p>In Microsoft 365 and Excel 2021 or later, press Enter as normal. In Excel 2019 and earlier this is an array formula: you must confirm it with <strong>Ctrl+Shift+Enter</strong>, and Excel shows it wrapped in curly braces. Press plain Enter and you get <code>#N/A</code> or a wrong answer, which is the most common reason this formula "doesn't work" when copied from the web. If the file will be opened in old versions, you can avoid the keystroke by adding an extra INDEX, which forces the array to evaluate:</p>
+<pre><code>=INDEX(C2:C8,MATCH(1,INDEX((A2:A8=G2)*(B2:B8=H2),0),0))</code></pre>
+<p>It returns the same 48 and works with a normal Enter in every version.</p>
+
+<h2>Method 2: a helper column (simplest to audit)</h2>
+<p>Add a column that joins the criteria into one key. In E2, fill down:</p>
+<pre><code>=A2&amp;"|"&amp;B2</code></pre>
+<p>The keys read <code>Tee|S</code>, <code>Tee|M</code> and so on down to <code>Cap|One size</code>. Now an ordinary single-criterion lookup does the job:</p>
+<pre><code>=INDEX(C2:C8,MATCH(G2&amp;"|"&amp;H2,E2:E8,0))</code></pre>
+<p>Result: 48. The <code>|</code> separator matters. Without it, "AB" joined to "C" and "A" joined to "BC" both become "ABC" and can match the wrong row. A helper column is also faster than array formulas on very large lists, because each key is calculated once rather than on every lookup. The cost is an extra column, which you can hide.</p>
+
+<h2>Method 3: XLOOKUP with multiple criteria (365 and 2021+)</h2>
+<p>XLOOKUP accepts the same multiplied array as its lookup array:</p>
+<pre><code>=XLOOKUP(1,(A2:A8=G2)*(B2:B8=H2),C2:C8,"Not found")</code></pre>
+<p>Result: 48, with no Ctrl+Shift+Enter and a built-in "if not found" argument. XLOOKUP is available in Microsoft 365, Excel 2021 and later, and Excel for the web; in Excel 2019 and earlier it returns <code>#NAME?</code>. If the same product and size appear twice, XLOOKUP returns the first match; add <code>,0,-1</code> as the last two arguments (match mode 0, search mode -1) to search from the bottom and return the last one instead.</p>
+
+<h2>Returning more than one column</h2>
+<p>Often you want price and stock together. With XLOOKUP, widen the return array:</p>
+<pre><code>=XLOOKUP(1,(A2:A8=G2)*(B2:B8=H2),C2:D8,"Not found")</code></pre>
+<p>It spills two cells across: <strong>48</strong> and <strong>8</strong>. With INDEX/MATCH in any version, let a second MATCH pick the column from the header row. With headers in C1:D1 and the wanted headers in I1 and J1 (Price, Stock), put this in I2 and copy it right:</p>
+<pre><code>=INDEX($C$2:$D$8,MATCH(1,INDEX(($A$2:$A$8=$G2)*($B$2:$B$8=$H2),0),0),MATCH(I$1,$C$1:$D$1,0))</code></pre>
+<p>I2 returns 48 and J2 returns 8. Because the column is looked up by name, the formula keeps working if someone inserts a column between Price and Stock.</p>
+<p>If you need <em>all</em> rows that match rather than the first, that is a filter, not a lookup. In 365, <code>=FILTER(C2:D8,(A2:A8="Hoodie")*(D2:D8&gt;0))</code> returns every hoodie that is in stock: 45/12 and 48/8. The large is left out because its stock is 0.</p>
+
+<h2>Error handling</h2>
+<p>Change H2 to <code>XL</code> and there is no Hoodie in XL. The INDEX/MATCH versions return <code>#N/A</code>, and XLOOKUP returns "Not found" from its fourth argument. For INDEX/MATCH, wrap it:</p>
+<pre><code>=IFNA(INDEX(C2:C8,MATCH(1,INDEX((A2:A8=G2)*(B2:B8=H2),0),0)),"Not found")</code></pre>
+<p>Prefer <code>IFNA</code> over <code>IFERROR</code>. IFNA only catches "no match"; IFERROR also hides typos in the formula, such as a misspelled function name, so a broken sheet looks fine. IFNA works in Excel 2013 and later.</p>
+<p>When a lookup returns #N/A even though you can see the row, the usual causes are:</p>
+<ul>
+<li><strong>Extra spaces:</strong> "M " is not "M". Check with <code>=LEN(B6)</code>, and clean with TRIM.</li>
+<li><strong>Numbers stored as text:</strong> a size or code typed as the number 10 does not equal the text "10". Make both sides the same type.</li>
+<li><strong>Ranges of different sizes:</strong> A2:A8 and B2:B9 in the same array formula give #N/A or #VALUE!. Keep every range the same height, or use an Excel Table so they grow together.</li>
+</ul>
+
+<h2>Shortcut: SUMIFS when the answer is a number</h2>
+<p>When the value you want is numeric and each combination appears once, <code>=SUMIFS(C2:C8,A2:A8,G2,B2:B8,H2)</code> also returns 48 and needs no array maths. Be careful, though: it returns 0, not an error, when nothing matches, and it silently adds the prices together if a combination appears twice. For prices that is usually wrong; for totals it is exactly right. Our <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with multiple criteria guide</a> covers that side.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why does my INDEX MATCH with multiple criteria return #N/A?</h3>
+<p>In Excel 2019 and earlier the array version must be entered with Ctrl+Shift+Enter. Other common causes are extra spaces, numbers stored as text, or ranges of different heights. Wrapping the array in an extra INDEX removes the need for Ctrl+Shift+Enter.</p>
+<h3>Can XLOOKUP use multiple criteria?</h3>
+<p>Yes. Use 1 as the lookup value and multiply the tests as the lookup array, for example =XLOOKUP(1,(A2:A8=G2)*(B2:B8=H2),C2:C8,"Not found"). XLOOKUP needs Microsoft 365, Excel 2021 or later, or Excel for the web.</p>
+<h3>How do I use OR instead of AND in the criteria?</h3>
+<p>Add the tests instead of multiplying them, and match on a value greater than zero: MATCH(1,--(((A2:A8="Tee")+(A2:A8="Cap"))&gt;0),0). Multiplying means all conditions must be true; adding means at least one is.</p>
+<h3>Is a helper column better than an array formula?</h3>
+<p>It is easier to read and check, and faster on very large lists because each key is built once. Join the criteria with a separator such as a pipe so different combinations cannot produce the same key.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>Multi-criteria lookups are the backbone of a stock list, where one product comes in several sizes or colours. The <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking tutorial</a> builds one with reorder points, and the <a href="https://jhlabs.gumroad.com/l/fxsxjc">Small Business Inventory &amp; Stock Tracker</a> is a finished workbook with stock levels, reorder alerts and lookups already set up. It is in the JH Labs store; everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP vs INDEX MATCH</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with multiple criteria</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists for your criteria cells</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

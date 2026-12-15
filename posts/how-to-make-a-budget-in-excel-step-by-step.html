@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make a Budget in Excel Step by Step (with Formulas)</title>
+<meta name="description" content="Build a budget in Excel step by step: set categories, total spending by month with SUMIFS, compare budget vs actual, flag overspending and chart the result.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-make-a-budget-in-excel-step-by-step.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Budget in Excel Step by Step: Categories, SUMIFS, Budget vs Actual and a Chart | JH Labs">
+<meta property="og:description" content="Build a budget in Excel step by step: set categories, total spending by month with SUMIFS, compare budget vs actual, flag overspending and chart the result.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-make-a-budget-in-excel-step-by-step.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Budget in Excel Step by Step: Categories, SUMIFS, Budget vs Actual and a Chart",
+ "description": "Build a budget in Excel step by step: set categories, total spending by month with SUMIFS, compare budget vs actual, flag overspending and chart the result.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-make-a-budget-in-excel-step-by-step.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the easiest way to make a budget in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use two sheets: a transactions list where you record every purchase, and a budget sheet with one row per category. A SUMIFS formula totals each category for the month, and Budget minus Actual shows what is left."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total spending by month and category in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use SUMIFS with three conditions: the category, the date on or after the first of the month, and the date before the first of the next month, for example =SUMIFS(Tx[Amount],Tx[Category],$A4,Tx[Date],\">=\"&$B$1,Tx[Date],\"<\"&EDATE($B$1,1))."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I highlight overspending in my Excel budget?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Select the budget rows and add a conditional formatting rule that uses a formula such as =$D4<0, where column D is Budget minus Actual. Any category that has gone over turns the colour you choose."}
+  },
+  {
+   "@type": "Question",
+   "name": "How many budget categories should I have?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Eight to twelve suits most households. Fewer hides where money goes, and more makes every purchase hard to classify. Include savings as its own category so it is planned rather than left over."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Budget in Excel Step by Step: Categories, SUMIFS, Budget vs Actual and a Chart</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A budget spreadsheet only needs to answer two questions: how much did I plan to spend on each thing, and how much did I actually spend? This step-by-step guide builds one from scratch in Excel with a transactions list, a monthly budget grid, SUMIFS to do the adding up, a variance column, red flags for overspending and a chart. The example uses one month of real-looking figures, and every total below was checked in Python. It works in Excel 2010 and later; the one 365-only shortcut is marked.</p>
+
+<h2>Step 1: plan the layout</h2>
+<p>Use two sheets in one workbook:</p>
+<ul>
+<li><strong>Transactions</strong>: one row per purchase or bill. Date, Category, Description, Amount. You only ever add rows here.</li>
+<li><strong>Budget</strong>: one row per category, with the planned amount, the actual amount (calculated) and the difference.</li>
+</ul>
+<p>Keeping raw entries separate from the summary is what makes the budget easy to maintain: you never type over a formula, and you can add a new month without rebuilding anything. On the Transactions sheet, select the headers and data and press <strong>Ctrl+T</strong> to make an Excel Table named <code>Tx</code>, so the formulas pick up new rows automatically.</p>
+
+<h2>Step 2: choose your categories and amounts</h2>
+<p>Start with eight to twelve categories. Too few and you cannot see where money goes; too many and every purchase becomes a judgement call. The example household has a take-home income of 4,200 a month:</p>
+<table>
+<thead><tr><th>Category</th><th>Monthly budget</th></tr></thead>
+<tbody>
+<tr><td>Rent</td><td>1,600</td></tr>
+<tr><td>Groceries</td><td>600</td></tr>
+<tr><td>Transport</td><td>250</td></tr>
+<tr><td>Utilities</td><td>220</td></tr>
+<tr><td>Eating out</td><td>200</td></tr>
+<tr><td>Fun</td><td>150</td></tr>
+<tr><td>Savings</td><td>500</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>3,520</strong></td></tr>
+</tbody></table>
+<p>Income minus the total budget, <code>=4200-SUM(B4:B10)</code>, leaves 680 unallocated. Some people give every dollar a job until this reaches zero; others keep it as a buffer. Either way, put savings in as a category so it is planned, not whatever is left at the end. For irregular costs like car registration or gifts, set aside a monthly amount as described in our <a href="sinking-funds-excel-savings-goals-monthly-amount.html">sinking funds guide</a>.</p>
+<p>To stop typos like "Grocery" versus "Groceries" splitting your totals, make the Category column on the Transactions sheet a drop-down that reads from the budget list. Our <a href="excel-drop-down-list-data-validation.html">drop-down list guide</a> shows how.</p>
+
+<h2>Step 3: record transactions</h2>
+<p>January's entries, plus the first rows of February:</p>
+<table>
+<thead><tr><th>Date</th><th>Category</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>1 Jan 2027</td><td>Rent</td><td>1,600.00</td></tr>
+<tr><td>4 Jan 2027</td><td>Groceries</td><td>142.30</td></tr>
+<tr><td>8 Jan 2027</td><td>Transport</td><td>60.00</td></tr>
+<tr><td>11 Jan 2027</td><td>Groceries</td><td>168.45</td></tr>
+<tr><td>12 Jan 2027</td><td>Utilities</td><td>231.80</td></tr>
+<tr><td>15 Jan 2027</td><td>Eating out</td><td>86.50</td></tr>
+<tr><td>18 Jan 2027</td><td>Groceries</td><td>155.20</td></tr>
+<tr><td>21 Jan 2027</td><td>Fun</td><td>45.00</td></tr>
+<tr><td>24 Jan 2027</td><td>Eating out</td><td>132.00</td></tr>
+<tr><td>25 Jan 2027</td><td>Groceries</td><td>171.60</td></tr>
+<tr><td>28 Jan 2027</td><td>Transport</td><td>75.00</td></tr>
+<tr><td>30 Jan 2027</td><td>Savings</td><td>500.00</td></tr>
+<tr><td>1 Feb 2027</td><td>Rent</td><td>1,600.00</td></tr>
+<tr><td>3 Feb 2027</td><td>Groceries</td><td>120.00</td></tr>
+</tbody></table>
+<p>Enter spending as positive numbers and make sure dates are real dates: <code>=ISNUMBER(A2)</code> should return TRUE. Text dates are silently skipped by SUMIFS. If you download a bank export instead of typing, map each row to a category in an extra column and paste the rows in.</p>
+
+<h2>Step 4: total each category by month with SUMIFS</h2>
+<p>On the Budget sheet, put the first day of the month you are reporting in B1 (1 Jan 2027). With categories in A4:A10 and budgets in B4:B10, the Actual in C4 is:</p>
+<pre><code>=SUMIFS(Tx[Amount],Tx[Category],$A4,Tx[Date],"&gt;="&amp;$B$1,Tx[Date],"&lt;"&amp;EDATE($B$1,1))</code></pre>
+<p>It adds every amount whose category matches the row and whose date is on or after 1 January and before 1 February. <code>EDATE($B$1,1)</code> moves the date one month on, so the same formula handles 28, 30 or 31-day months. Change B1 to 1 Feb 2027 and the whole sheet switches to February: rent 1,600 and groceries 120 so far. The February rows are why the date conditions matter; without them, January's groceries would include February's shopping.</p>
+<p>For a full-year view, put the first of each month across C3:N3 and use <code>"&gt;="&amp;C$3</code> and <code>"&lt;"&amp;EDATE(C$3,1)</code> instead, so one formula fills a twelve-month grid. A final column of <code>=SUM(C4:N4)</code> gives the year to date. More date and criteria tricks are in our <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with multiple criteria guide</a>.</p>
+
+<h2>Step 5: budget vs actual and variance</h2>
+<p>Add two more columns. Remaining in D4 is <code>=B4-C4</code>, so a negative number means overspent. % used in E4 is <code>=IF(B4=0,"",C4/B4)</code>, formatted as a percentage. The IF avoids a <code>#DIV/0!</code> for a category with no budget. For January:</p>
+<table>
+<thead><tr><th>Category</th><th>Budget</th><th>Actual</th><th>Remaining</th><th>% used</th></tr></thead>
+<tbody>
+<tr><td>Rent</td><td>1,600.00</td><td>1,600.00</td><td>0.00</td><td>100.0%</td></tr>
+<tr><td>Groceries</td><td>600.00</td><td>637.55</td><td>-37.55</td><td>106.3%</td></tr>
+<tr><td>Transport</td><td>250.00</td><td>135.00</td><td>115.00</td><td>54.0%</td></tr>
+<tr><td>Utilities</td><td>220.00</td><td>231.80</td><td>-11.80</td><td>105.4%</td></tr>
+<tr><td>Eating out</td><td>200.00</td><td>218.50</td><td>-18.50</td><td>109.2%</td></tr>
+<tr><td>Fun</td><td>150.00</td><td>45.00</td><td>105.00</td><td>30.0%</td></tr>
+<tr><td>Savings</td><td>500.00</td><td>500.00</td><td>0.00</td><td>100.0%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>3,520.00</strong></td><td><strong>3,367.85</strong></td><td><strong>152.15</strong></td><td><strong>95.7%</strong></td></tr>
+</tbody></table>
+<p>The total looks healthy, 152.15 under plan, but three categories are over. That is the point of a category budget: the underspend on transport and fun is hiding groceries, utilities and eating out running over. Below the table, add income and what is left: <code>=4200-C11</code> gives 832.15 left after all spending and the 500 saved, and the savings rate <code>=C10/4200</code> is 11.9%.</p>
+
+<h2>Step 6: flag overspending with conditional formatting</h2>
+<p>Select A4:E10, then <strong>Home &gt; Conditional Formatting &gt; New Rule &gt; Use a formula to determine which cells to format</strong>, and enter:</p>
+<pre><code>=$D4&lt;0</code></pre>
+<p>Pick a light red fill. The Groceries, Utilities and Eating out rows turn red. The <code>$</code> before D keeps every cell in the row looking at the Remaining column. For an early warning, add a second rule <code>=AND($E4&gt;=0.9,$D4&gt;=0)</code> in amber to catch categories at 90% or more that have not gone over yet. Our <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas guide</a> covers rule order and more examples. Data bars on the % used column (Conditional Formatting &gt; Data Bars) also give a quick visual.</p>
+
+<h2>Step 7: add a chart</h2>
+<p>Select A3:C10 (Category, Budget and Actual with their headers) and choose <strong>Insert &gt; Clustered Column</strong>. Each category gets a pair of bars, so the three overspent categories stand out where the Actual bar is taller. Leave the Total row out of the selection or its bars will dwarf everything else. Because the chart reads from the summary table, it updates when you change the month in B1. If rent is much bigger than everything else, a clustered bar chart sorted by budget is easier to read.</p>
+
+<h2>Keep it going</h2>
+<p>Update the transactions weekly; a five-minute habit beats a two-hour catch-up. After two or three months, compare each budget to the average actual and adjust: a budget you overshoot every month is a forecast, not a plan. Our <a href="monthly-budget-excel-track-spending.html">monthly budget tracking guide</a> goes further into setting budgets from your real spending and tracking your savings rate over time.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the easiest way to make a budget in Excel?</h3>
+<p>Use two sheets: a transactions list where you record every purchase, and a budget sheet with one row per category. A SUMIFS formula totals each category for the month, and Budget minus Actual shows what is left.</p>
+<h3>How do I total spending by month and category in Excel?</h3>
+<p>Use SUMIFS with three conditions: the category, the date on or after the first of the month, and the date before the first of the next month, for example =SUMIFS(Tx[Amount],Tx[Category],$A4,Tx[Date],"&gt;="&amp;$B$1,Tx[Date],"&lt;"&amp;EDATE($B$1,1)).</p>
+<h3>How do I highlight overspending in my Excel budget?</h3>
+<p>Select the budget rows and add a conditional formatting rule that uses a formula such as =$D4&lt;0, where column D is Budget minus Actual. Any category that has gone over turns the colour you choose.</p>
+<h3>How many budget categories should I have?</h3>
+<p>Eight to twelve suits most households. Fewer hides where money goes, and more makes every purchase hard to classify. Include savings as its own category so it is planned rather than left over.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>Once the budget shows what you can put aside each month, the <a href="../tools/savings-goal-calculator.html">savings goal calculator</a> works out how long a goal will take or how much to save to reach it by a date. If you would rather not build the sheets yourself, the <a href="https://jhlabs.gumroad.com/l/ltldcd">Personal Budget &amp; Expense Tracker</a> is a finished workbook with categories, monthly budget vs actual and charts already set up. It is in the JH Labs store; everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="monthly-budget-excel-track-spending.html">a monthly budget that tracks spending</a>, <a href="sinking-funds-excel-savings-goals-monthly-amount.html">sinking funds in Excel</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with multiple criteria</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

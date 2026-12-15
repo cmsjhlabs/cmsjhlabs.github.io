@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Text Functions: LEFT, MID, RIGHT, FIND and Splitting Text</title>
+<meta name="description" content="Split names and codes in Excel with LEFT, MID, RIGHT, LEN and FIND, clean text with TRIM and PROPER, use TEXTSPLIT in 365 and join text with TEXTJOIN.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-text-functions-left-mid-right-split.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel Text Functions: LEFT, MID, RIGHT, FIND, TRIM and How to Split and Join Text | JH Labs">
+<meta property="og:description" content="Split names and codes in Excel with LEFT, MID, RIGHT, LEN and FIND, clean text with TRIM and PROPER, use TEXTSPLIT in 365 and join text with TEXTJOIN.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-text-functions-left-mid-right-split.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel Text Functions: LEFT, MID, RIGHT, FIND, TRIM and How to Split and Join Text",
+ "description": "Split names and codes in Excel with LEFT, MID, RIGHT, LEN and FIND, clean text with TRIM and PROPER, use TEXTSPLIT in 365 and join text with TEXTJOIN.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-text-functions-left-mid-right-split.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I split text by a delimiter in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "In Microsoft 365, Excel for the web or Excel 2024 use =TEXTSPLIT(A2,\",\"). In older versions combine LEFT, MID, RIGHT and FIND, or use Data, Text to Columns for a one-off split that does not update."}
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between FIND and SEARCH?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Both return the position of text inside a cell. FIND is case-sensitive and does not support wildcards. SEARCH ignores case and allows * and ? wildcards. Both return #VALUE! when the text is not found."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why doesn't TRIM remove all the spaces?",
+   "acceptedAnswer": {"@type": "Answer", "text": "TRIM removes normal spaces only. Text copied from web pages often contains non-breaking spaces, character 160, which TRIM ignores. Use =TRIM(SUBSTITUTE(A2,CHAR(160),\" \")) to replace them first."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my date turn into a number when I join it to text?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Joining with & or TEXTJOIN uses the underlying serial number, not the cell format. Wrap the date in TEXT, for example TEXT(C2,\"d mmm yyyy\"), to control how it appears."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel Text Functions: LEFT, MID, RIGHT, FIND, TRIM and How to Split and Join Text</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Imported data rarely arrives in the columns you need. Full names sit in one cell, product codes pack the region, year and item number together, and stray spaces stop lookups from matching. Excel's text functions fix all of that with formulas that update when the data changes. This guide covers the core functions with worked results (every one checked in Python), then the newer split functions in Microsoft 365, the no-formula alternatives, and joining text back together. Version notes are given for each function that is not in every Excel.</p>
+
+<h2>The building blocks</h2>
+<table>
+<thead><tr><th>Formula</th><th>With A2 = "Jane Smith"</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>=LEN(A2)</code></td><td>10</td><td>Number of characters, spaces included</td></tr>
+<tr><td><code>=FIND(" ",A2)</code></td><td>5</td><td>Position of the first space</td></tr>
+<tr><td><code>=LEFT(A2,4)</code></td><td>Jane</td><td>First 4 characters</td></tr>
+<tr><td><code>=RIGHT(A2,5)</code></td><td>Smith</td><td>Last 5 characters</td></tr>
+<tr><td><code>=MID(A2,6,3)</code></td><td>Smi</td><td>3 characters starting at position 6</td></tr>
+</tbody></table>
+<p>LEFT, MID and RIGHT need to know how many characters to take. Hard-coded numbers only work when every value has the same length, so in practice you combine them with FIND and LEN to locate a separator.</p>
+
+<h2>Split a full name into first and last</h2>
+<pre><code>First:  =LEFT(A2,FIND(" ",A2)-1)
+Last:   =RIGHT(A2,LEN(A2)-FIND(" ",A2))</code></pre>
+<p>For "Jane Smith" the space is at position 5, so the first name is the 4 characters before it ("Jane") and the last name is the 10 &minus; 5 = 5 characters after it ("Smith"). The <code>-1</code> stops the space itself from being included.</p>
+<p>Middle names break this. For "Mary Ann Lee" the last-name formula returns "Ann Lee", because it takes everything after the <em>first</em> space. The classic fix for the last word works in every version:</p>
+<pre><code>=TRIM(RIGHT(SUBSTITUTE(A2," ",REPT(" ",100)),100))</code></pre>
+<p>It replaces each space with 100 spaces, takes the last 100 characters (which now contain only the last word plus padding) and trims the padding off. Result: "Lee". If a name has no space at all, FIND returns <code>#VALUE!</code>; wrap the formula in <code>IFERROR(...,A2)</code> to return the whole name instead.</p>
+
+<h2>Split a product code</h2>
+<p>When every code has the same pattern, fixed positions are fine. With A3 = <code>AU-2027-0042</code>:</p>
+<table>
+<thead><tr><th>Part</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Region</td><td><code>=LEFT(A3,2)</code></td><td>AU</td></tr>
+<tr><td>Year</td><td><code>=MID(A3,4,4)</code></td><td>2027</td></tr>
+<tr><td>Item</td><td><code>=RIGHT(A3,4)</code></td><td>0042</td></tr>
+</tbody></table>
+<p>Text functions always return text, so "2027" and "0042" are text that looks like numbers. That keeps the leading zeros, but SUM ignores them and a lookup against real numbers fails. Convert with <code>=VALUE(RIGHT(A3,4))</code> or <code>=--RIGHT(A3,4)</code>, which returns the number 42.</p>
+<p>For an email domain, take everything after the @: <code>=MID(A4,FIND("@",A4)+1,100)</code> turns <code>sam@example.com</code> into <code>example.com</code>. Asking MID for more characters than exist is fine; it just stops at the end.</p>
+
+<h2>FIND vs SEARCH</h2>
+<p>Both return a position, with two differences. <strong>FIND is case-sensitive</strong> and does not allow wildcards; <strong>SEARCH ignores case</strong> and accepts <code>*</code> and <code>?</code>. With A5 = "Sam Smith", <code>=FIND("s",A5)</code> returns <code>#VALUE!</code> because there is no lower-case s, while <code>=SEARCH("s",A5)</code> returns 1. A common use of SEARCH is a "contains" test: <code>=ISNUMBER(SEARCH("refund",B2))</code> is TRUE whenever the description mentions a refund in any capitalisation.</p>
+
+<h2>Clean text first: TRIM, CLEAN and PROPER</h2>
+<ul>
+<li><code>=TRIM(A6)</code> removes spaces at the start and end and squeezes runs of spaces inside the text down to one. "&nbsp;&nbsp;jane&nbsp;&nbsp;&nbsp;SMITH&nbsp;" becomes "jane SMITH".</li>
+<li><code>=PROPER(TRIM(A6))</code> capitalises each word: "Jane Smith". Check the odd ones: PROPER turns "o'neil mcdonald" into "O'Neil Mcdonald", which is right for the first name and wrong for the second. <code>UPPER</code> and <code>LOWER</code> do what they say.</li>
+<li><code>=CLEAN(A6)</code> removes non-printing characters such as line breaks from pasted data.</li>
+</ul>
+<p>One trap neither function handles: the non-breaking space (character 160) that comes in from web pages. TRIM leaves it alone, so the cell still looks padded. Replace it first: <code>=TRIM(SUBSTITUTE(A6,CHAR(160)," "))</code>. Messy spacing is also the usual reason duplicates survive a clean-up; see <a href="excel-remove-duplicates-highlight-count.html">removing and counting duplicates</a>.</p>
+
+<h2>TEXTSPLIT, TEXTBEFORE and TEXTAFTER (newer Excel only)</h2>
+<p>Microsoft 365, Excel for the web and Excel 2024 have three functions that replace most of the formulas above. They are <strong>not</strong> in Excel 2021, 2019 or earlier, where they return <code>#NAME?</code>, so do not use them in a file that will be opened in older versions.</p>
+<table>
+<thead><tr><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>=TEXTSPLIT("AU-2027-0042","-")</code></td><td>AU | 2027 | 0042, spilled across three cells</td></tr>
+<tr><td><code>=TEXTBEFORE("Jane Smith"," ")</code></td><td>Jane</td></tr>
+<tr><td><code>=TEXTAFTER("Mary Ann Lee"," ",-1)</code></td><td>Lee (the -1 counts from the end)</td></tr>
+<tr><td><code>=TEXTAFTER("sam@example.com","@")</code></td><td>example.com</td></tr>
+</tbody></table>
+<p>TEXTSPLIT also takes a row delimiter, so one formula can turn a cell like "a,b;c,d" into a two-by-two grid. Like other spilling formulas, it shows <code>#SPILL!</code> if the cells it needs are not empty.</p>
+
+<h2>No-formula alternatives</h2>
+<p><strong>Text to Columns</strong> (Data &gt; Text to Columns) splits a column at a delimiter such as a comma, space or hyphen, or at fixed widths, in every version of Excel. In step 3 of the wizard you can set a column to Text to keep leading zeros. It overwrites the columns to the right without asking, so insert empty columns first, and the result is static: new rows are not split.</p>
+<p><strong>Flash Fill</strong> (Excel 2013 and later) learns from an example. Type "Jane" next to "Jane Smith", move to the next cell and press <strong>Ctrl+E</strong>. Excel fills the rest of the column by copying the pattern. It is fast and handy for a one-off clean-up, but it is a guess, not a rule: check the results, especially for names with middle names or missing parts, and remember it does not update when the source changes.</p>
+
+<h2>Joining text: &amp;, CONCAT and TEXTJOIN</h2>
+<p>The ampersand works in every version: <code>=B2&amp;" "&amp;C2</code> joins "Jane" and "Smith" with a space. <code>CONCAT</code> (Excel 2019 and later) does the same for a whole range but adds no separators. <code>TEXTJOIN</code>, also Excel 2019 and later, is the useful one:</p>
+<pre><code>=TEXTJOIN(", ",TRUE,B2:B5)</code></pre>
+<p>The first argument is the separator and TRUE skips empty cells, so a list of Tee, Hoodie, an empty cell and Cap becomes "Tee, Hoodie, Cap" with no doubled comma.</p>
+<p>Numbers and dates lose their formatting when joined. If C2 holds the date 15 January 2027, <code>="Due "&amp;C2</code> shows "Due 46402", the date's serial number. Format it inside the formula: <code>="Due "&amp;TEXT(C2,"d mmm yyyy")</code> returns "Due 15 Jan 2027". Use <code>TEXT(D2,"0000")</code> to put leading zeros back on an item number. If dates are arriving as text in the first place, our guide to <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a> helps.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I split text by a delimiter in Excel?</h3>
+<p>In Microsoft 365, Excel for the web or Excel 2024 use =TEXTSPLIT(A2,","). In older versions combine LEFT, MID, RIGHT and FIND, or use Data, Text to Columns for a one-off split that does not update.</p>
+<h3>What is the difference between FIND and SEARCH?</h3>
+<p>Both return the position of text inside a cell. FIND is case-sensitive and does not support wildcards. SEARCH ignores case and allows * and ? wildcards. Both return #VALUE! when the text is not found.</p>
+<h3>Why doesn't TRIM remove all the spaces?</h3>
+<p>TRIM removes normal spaces only. Text copied from web pages often contains non-breaking spaces, character 160, which TRIM ignores. Use =TRIM(SUBSTITUTE(A2,CHAR(160)," ")) to replace them first.</p>
+<h3>Why does my date turn into a number when I join it to text?</h3>
+<p>Joining with &amp; or TEXTJOIN uses the underlying serial number, not the cell format. Wrap the date in TEXT, for example TEXT(C2,"d mmm yyyy"), to control how it appears.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>Splitting, trimming and fixing case are the everyday jobs when cleaning a customer list or a supplier export. The <a href="https://jhlabs.gumroad.com/l/smfbey">CSV &amp; Excel Cleanup Toolkit</a> packages these clean-up formulas, plus de-duplication and checks, into ready-made sheets you paste your data into. It is in the JH Labs store; everything above works with no purchase. If you are combining several exports first, see <a href="merge-csv-files-different-columns.html">merging CSV files with different columns</a>.</p>
+
+<aside class="note"><p>Related: <a href="excel-remove-duplicates-highlight-count.html">removing, highlighting and counting duplicates</a>, <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a>, <a href="excel-formulas-small-business-cheat-sheet.html">Excel formulas cheat sheet for small business</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

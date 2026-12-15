@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Duplicates: Remove, Highlight and Count Unique Values</title>
+<meta name="description" content="Remove duplicates in Excel and keep the first entry, use UNIQUE or a COUNTIF helper, highlight repeats with conditional formatting and count unique values.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-remove-duplicates-highlight-count.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Remove, Highlight and Count Duplicates in Excel (Every Version) | JH Labs">
+<meta property="og:description" content="Remove duplicates in Excel and keep the first entry, use UNIQUE or a COUNTIF helper, highlight repeats with conditional formatting and count unique values.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-remove-duplicates-highlight-count.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Remove, Highlight and Count Duplicates in Excel (Every Version)",
+ "description": "Remove duplicates in Excel and keep the first entry, use UNIQUE or a COUNTIF helper, highlight repeats with conditional formatting and count unique values.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-remove-duplicates-highlight-count.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Remove Duplicates keep the first or the last entry?",
+   "acceptedAnswer": {"@type": "Answer", "text": "It keeps the first occurrence from the top and deletes the later ones. To keep the latest record instead, sort the data newest first before clicking Remove Duplicates."}
+  },
+  {
+   "@type": "Question",
+   "name": "Is Remove Duplicates case sensitive?",
+   "acceptedAnswer": {"@type": "Answer", "text": "No. Remove Duplicates, COUNTIF and UNIQUE all treat upper and lower case as the same. They do not ignore extra spaces, so run TRIM on the column first or near-identical entries will survive."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count unique values in older Excel without UNIQUE?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use =SUMPRODUCT(1/COUNTIF(range,range)). If the range can contain blank cells, use =SUMPRODUCT((range<>\"\")/COUNTIF(range,range&\"\")) instead, or the first formula returns #DIV/0!."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I highlight only the second and later duplicates?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Select the range and add a conditional formatting formula rule such as =COUNTIF($B$2:$B2,$B2)>1. The expanding range means the first copy stays unformatted and only the repeats are coloured."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Remove, Highlight and Count Duplicates in Excel (Every Version)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Duplicate rows creep into every list that is pasted together from exports, forms or old files: the same customer twice, the same order three times. Excel gives you four ways to deal with them, and they answer different questions: delete the repeats, list the distinct values, colour the repeats so you can check them by eye, or simply count them. This guide works through all four on one ten-row list, and every result below was checked in Python. Notes on which Excel version you need are given as we go.</p>
+
+<h2>The example data</h2>
+<p>A sign-up list with Name in column A and Email in column B, rows 2 to 11:</p>
+<table>
+<thead><tr><th>Row</th><th>A: Name</th><th>B: Email</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Ana Lee</td><td>ana@example.com</td></tr>
+<tr><td>3</td><td>Ben Ross</td><td>ben@example.com</td></tr>
+<tr><td>4</td><td>Cara Diaz</td><td>cara@example.com</td></tr>
+<tr><td>5</td><td>Ben Ross</td><td>ben@example.com</td></tr>
+<tr><td>6</td><td>Dev Shah</td><td>dev@example.com</td></tr>
+<tr><td>7</td><td>Ana Lee</td><td>ana@example.com</td></tr>
+<tr><td>8</td><td>Eli Park</td><td>eli@example.com</td></tr>
+<tr><td>9</td><td>Cara Diaz</td><td>cara.d@example.com</td></tr>
+<tr><td>10</td><td>Ben Ross</td><td>ben@example.com</td></tr>
+<tr><td>11</td><td>Fay Moss</td><td>fay@example.com</td></tr>
+</tbody></table>
+<p>Ben appears three times and Ana twice with the same email. Cara appears twice, but with two different email addresses, so whether row 9 is a duplicate depends on which column you treat as the key. That choice is the most important decision in this whole guide.</p>
+
+<h2>Method 1: the Remove Duplicates button</h2>
+<p>Make a copy of the sheet first, because this deletes rows. Then click any cell in the data, go to <strong>Data &gt; Remove Duplicates</strong>, make sure "My data has headers" is ticked, and choose the columns that must match for two rows to count as the same:</p>
+<ul>
+<li><strong>Name and Email both ticked:</strong> Excel reports "3 duplicate values found and removed; 7 unique values remain". Rows 5, 7 and 10 go.</li>
+<li><strong>Name only:</strong> 4 removed, 6 remain. Row 9 also goes, and the second Cara email is lost.</li>
+</ul>
+<p>Remove Duplicates always <strong>keeps the first occurrence</strong> from the top and deletes the later ones. If you want to keep the most recent record instead, sort the data newest first before you run it. The button works in every desktop version since Excel 2007. Two things it does not do: it ignores case (BEN@example.com and ben@example.com count as the same), but it does <em>not</em> ignore stray spaces, so "ben@example.com " with a trailing space survives. Clean the text first with <code>=TRIM(B2)</code>; our <a href="excel-text-functions-left-mid-right-split.html">Excel text functions guide</a> covers TRIM and CLEAN. For a large CSV that is too big to open comfortably, see <a href="remove-duplicate-rows-csv.html">removing duplicate rows from a CSV</a>.</p>
+
+<h2>Method 2: UNIQUE in Excel 365 and 2021</h2>
+<p>If you have Microsoft 365, Excel 2021 or later, or Excel for the web, a formula can list the distinct values without touching the original data:</p>
+<pre><code>=UNIQUE(B2:B11)</code></pre>
+<p>Typed in D2, it spills seven emails down the column in first-seen order: ana, ben, cara, dev, eli, cara.d and fay. Point it at both columns, <code>=UNIQUE(A2:B11)</code>, and it returns the seven distinct name-and-email pairs. Wrap it in <code>SORT</code> for alphabetical order. The third argument changes the question: <code>=UNIQUE(B2:B11,,TRUE)</code> returns only the values that appear <em>exactly once</em>, which here is five emails (cara, dev, eli, cara.d and fay). Ana and Ben are left out because they repeat.</p>
+<p>The result updates when the source changes, which is the big advantage over the button. In Excel 2019 and earlier, UNIQUE does not exist and the formula shows <code>#NAME?</code>.</p>
+
+<h2>Method 3: a COUNTIF helper column (any version)</h2>
+<p>In older Excel, or when you want to review before deleting, add a helper column. In C2, fill down to C11:</p>
+<pre><code>=COUNTIF($B$2:B2,B2)</code></pre>
+<p>The range starts locked at B2 and grows as you fill down, so each row counts how many times its email has appeared <em>so far</em>. The results are 1, 1, 1, 2, 1, 2, 1, 1, 3, 1. Every 1 is a first occurrence; anything above 1 is a repeat. Filter column C for values greater than 1, delete those three rows, and you have the same result as the button with Name and Email ticked. For a duplicate key across two columns, count on both: <code>=COUNTIFS($A$2:A2,A2,$B$2:B2,B2)</code>.</p>
+<p>If you want to flag <em>every</em> copy, including the first, use the full range instead: <code>=COUNTIF($B$2:$B$11,B2)&gt;1</code> returns TRUE for the five rows that share an email with another row.</p>
+
+<h2>Highlight duplicates with conditional formatting</h2>
+<p>Select B2:B11 and choose <strong>Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Duplicate Values</strong>. Excel colours all five cells that have a twin somewhere in the range: three Ben rows and two Ana rows. That is useful for spotting, but it highlights the first copy as well.</p>
+<p>To highlight only the repeats, the rows you would delete, use a formula rule. Select B2:B11, then <strong>New Rule &gt; Use a formula to determine which cells to format</strong>, and enter:</p>
+<pre><code>=COUNTIF($B$2:$B2,$B2)&gt;1</code></pre>
+<p>Three cells light up: rows 5, 7 and 10. To shade the whole row, select A2:B11 before creating the rule; the <code>$B</code> keeps every cell in the row looking at the email column. Our <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas guide</a> explains the dollar-sign anchoring in detail.</p>
+
+<h2>Count unique and duplicate values</h2>
+<p>In Excel 365 and 2021 the simplest count is:</p>
+<pre><code>=COUNTA(UNIQUE(B2:B11))</code></pre>
+<p>That returns 7. In any version, the classic formula is:</p>
+<pre><code>=SUMPRODUCT(1/COUNTIF(B2:B11,B2:B11))</code></pre>
+<p>It works by giving each row a share of its group: the three Ben rows each score 1/3, the two Ana rows 1/2, and each single email 1. The shares add up to 1 per distinct value, so the total is 7.</p>
+<table>
+<thead><tr><th>Question</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Distinct emails</td><td><code>=SUMPRODUCT(1/COUNTIF(B2:B11,B2:B11))</code></td><td>7</td></tr>
+<tr><td>Extra copies to delete</td><td><code>=ROWS(B2:B11)-</code> the distinct count</td><td>3</td></tr>
+<tr><td>Emails that appear more than once</td><td><code>=SUMPRODUCT((COUNTIF(B2:B11,B2:B11)&gt;1)/COUNTIF(B2:B11,B2:B11))</code></td><td>2</td></tr>
+<tr><td>Emails that appear exactly once</td><td><code>=SUMPRODUCT(--(COUNTIF(B2:B11,B2:B11)=1))</code></td><td>5</td></tr>
+</tbody></table>
+
+<h3>The blank-cell pitfall</h3>
+<p>Extend the range to B2:B12 with B12 empty, as you would to leave room for new rows, and <code>SUMPRODUCT(1/COUNTIF(...))</code> returns <code>#DIV/0!</code>. COUNTIF finds no match for the empty criterion, so one of the divisions is 1/0. The standard fix ignores blanks:</p>
+<pre><code>=SUMPRODUCT((B2:B12&lt;&gt;"")/COUNTIF(B2:B12,B2:B12&amp;""))</code></pre>
+<p>That returns 7 again. Blanks also catch out the 365 version: <code>=COUNTA(UNIQUE(B2:B12))</code> returns 8, because UNIQUE lists the empty cell as a value of its own. Use <code>=COUNTA(UNIQUE(FILTER(B2:B12,B2:B12&lt;&gt;"")))</code> instead. On tens of thousands of rows the SUMPRODUCT version also gets slow, because it runs one COUNTIF per row; a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> or UNIQUE is much faster there.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Does Remove Duplicates keep the first or the last entry?</h3>
+<p>It keeps the first occurrence from the top and deletes the later ones. To keep the latest record instead, sort the data newest first before clicking Remove Duplicates.</p>
+<h3>Is Remove Duplicates case sensitive?</h3>
+<p>No. Remove Duplicates, COUNTIF and UNIQUE all treat upper and lower case as the same. They do not ignore extra spaces, so run TRIM on the column first or near-identical entries will survive.</p>
+<h3>How do I count unique values in older Excel without UNIQUE?</h3>
+<p>Use =SUMPRODUCT(1/COUNTIF(range,range)). If the range can contain blank cells, use =SUMPRODUCT((range&lt;&gt;"")/COUNTIF(range,range&amp;"")) instead, or the first formula returns #DIV/0!.</p>
+<h3>How do I highlight only the second and later duplicates?</h3>
+<p>Select the range and add a conditional formatting formula rule such as =COUNTIF($B$2:$B2,$B2)&gt;1. The expanding range means the first copy stays unformatted and only the repeats are coloured.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>If your duplicates come from stitching several exports together, start with <a href="merge-csv-files-different-columns.html">merging CSV files with different columns</a>, then de-duplicate once. The <a href="https://jhlabs.gumroad.com/l/smfbey">CSV &amp; Excel Cleanup Toolkit</a> bundles ready-made sheets for trimming, de-duplicating and checking lists, and it is in the JH Labs store; everything above works with no purchase. For CSV files there is also the free command-line tool linked at the top of this page.</p>
+
+<aside class="note"><p>Related: <a href="remove-duplicate-rows-csv.html">removing duplicate rows from a CSV</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with multiple criteria</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
