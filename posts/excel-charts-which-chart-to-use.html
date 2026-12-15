@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Excel Chart to Use: Column, Bar, Line, Pie, Combo, Scatter</title>
+<meta name="description" content="Pick the right Excel chart: column, bar, line, pie, combo or scatter, when each misleads, quick formatting steps and charts that grow with a Table.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-charts-which-chart-to-use.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Which Excel Chart Should You Use? Column, Bar, Line, Pie, Combo and Scatter Explained | JH Labs">
+<meta property="og:description" content="Pick the right Excel chart: column, bar, line, pie, combo or scatter, when each misleads, quick formatting steps and charts that grow with a Table.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-charts-which-chart-to-use.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Which Excel Chart Should You Use? Column, Bar, Line, Pie, Combo and Scatter Explained",
+ "description": "Pick the right Excel chart: column, bar, line, pie, combo or scatter, when each misleads, quick formatting steps and charts that grow with a Table.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-charts-which-chart-to-use.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the best Excel chart for comparing months?",
+   "acceptedAnswer": {"@type": "Answer", "text": "A line chart if you care about the trend, a column chart if you care about each month's size. Both keep time running left to right. Avoid pie charts for time: slices cannot show order."}
+  },
+  {
+   "@type": "Question",
+   "name": "When should I use a pie chart in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Only for parts of one whole that add up to 100%, with about five slices or fewer and clearly different sizes. For anything else, a sorted bar chart is easier to read."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make an Excel chart update automatically when I add data?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Convert the data to a Table with Ctrl+T before you insert the chart. New rows typed directly below the Table become part of it, and the chart picks them up. For a rolling window such as the last 6 months, use a named range built with OFFSET or INDEX."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I put a percentage and a dollar amount on the same chart?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use a combo chart: Insert > Combo, show the amounts as clustered columns, the percentage as a line, and tick Secondary Axis for the line. Label both axes so readers know which scale is which."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Which Excel Chart Should You Use? Column, Bar, Line, Pie, Combo and Scatter Explained</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Excel offers dozens of chart types, but almost every business chart is one of six: column, bar, line, pie, combo or scatter. The right choice depends on one question: what should the reader notice first? A size, a trend, a share of a whole, or a relationship between two numbers. This guide gives a rule for each, shows how each can mislead, and ends with charts that update themselves. The example numbers were checked in Python.</p>
+
+<h2>The example data</h2>
+<p>Six months of revenue and gross profit for a small shop, with Month in A, Revenue in B, Gross profit in C and Margin % in D (<code>=C2/B2</code>, formatted as a percentage):</p>
+<table>
+<thead><tr><th>Row</th><th>A: Month</th><th>B: Revenue</th><th>C: Gross profit</th><th>D: Margin %</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Jan</td><td>18,200</td><td>7,100</td><td>39.0%</td></tr>
+<tr><td>3</td><td>Feb</td><td>19,400</td><td>7,700</td><td>39.7%</td></tr>
+<tr><td>4</td><td>Mar</td><td>17,800</td><td>6,800</td><td>38.2%</td></tr>
+<tr><td>5</td><td>Apr</td><td>21,000</td><td>8,600</td><td>41.0%</td></tr>
+<tr><td>6</td><td>May</td><td>22,600</td><td>9,500</td><td>42.0%</td></tr>
+<tr><td>7</td><td>Jun</td><td>24,100</td><td>10,400</td><td>43.2%</td></tr>
+</tbody></table>
+
+<h2>Quick chooser</h2>
+<table>
+<thead><tr><th>You want to show</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Sizes across a few periods or items</td><td>Column</td></tr>
+<tr><td>Ranking of many items or long labels</td><td>Bar (horizontal), sorted</td></tr>
+<tr><td>Trend over many periods</td><td>Line</td></tr>
+<tr><td>Share of one whole (100%)</td><td>Pie or doughnut, 5 slices or fewer</td></tr>
+<tr><td>Two measures with different units</td><td>Combo with secondary axis</td></tr>
+<tr><td>Does X move with Y?</td><td>Scatter</td></tr>
+</tbody></table>
+
+<h2>Column charts: compare sizes</h2>
+<p>Select A1:C7 and choose <strong>Insert &gt; Column or Bar Chart &gt; Clustered Column</strong>. Revenue and gross profit appear side by side for each month. Columns are best when there are about 12 categories or fewer and the labels are short, such as months or regions.</p>
+<p><strong>How it misleads:</strong> a value axis that does not start at zero. Column length is read as size, so if two products sold 102 and 108 units and the axis starts at 100, the bars are 2 and 8 units tall: the second looks four times bigger, when the real difference is about 5.9%. Right-click the axis, choose <strong>Format Axis</strong> and set <strong>Minimum</strong> to 0.</p>
+
+<h2>Bar charts: rank many items</h2>
+<p>A bar chart is a column chart turned sideways. Use it when labels are long or there are more than about 12 items. Sort the data so the longest bar is at the top; Excel plots the first row at the bottom, so tick <strong>Categories in reverse order</strong> under Format Axis if needed. The zero-baseline rule still applies.</p>
+
+<h2>Line charts: show a trend</h2>
+<p>Use a line when order matters and there are many points: 12 months, 52 weeks, daily sales. Select A1:B7 and choose <strong>Insert &gt; Line</strong>.</p>
+<p><strong>How it misleads:</strong> lines imply something happened between points, so do not connect categories that have no order, such as regions. A line axis does not have to start at zero (the slope is the message), but say so if the range is narrow, or a 2% wobble looks like a crash.</p>
+
+<h2>Pie charts: share of one whole</h2>
+<p>A pie works when the slices add up to 100% of one thing and there are about five slices or fewer, such as revenue by channel: Online 46%, Wholesale 31%, Markets 15%, Other 8%. Order the slices largest first and label them with percentages (<strong>Chart Elements &gt; Data Labels &gt; More Options &gt; Percentage</strong>).</p>
+<p><strong>How it misleads:</strong> people judge angles poorly, so 31% and 27% look the same. Two pies side by side are hard to compare, and 3-D pies make front slices look bigger. For precise comparisons, use a sorted bar chart.</p>
+
+<h2>Combo charts: two units on one chart</h2>
+<p>Revenue is in dollars and margin is a percentage. Put both on one axis and the margin line sits flat at the bottom, because 0.43 is tiny next to 24,100. A combo chart fixes that:</p>
+<ol>
+<li>Select A1:B7, hold Ctrl and select D1:D7.</li>
+<li>Choose <strong>Insert &gt; Combo Chart &gt; Create Custom Combo Chart</strong>.</li>
+<li>Set Revenue to <strong>Clustered Column</strong>, Margin % to <strong>Line</strong>, and tick <strong>Secondary Axis</strong> for Margin %.</li>
+</ol>
+<p>Now the columns show revenue rising to 24,100 and the line shows margin climbing from 38.2% to 43.2%. <strong>How it misleads:</strong> two axes can be scaled to make any two series look related, so add axis titles and do not stretch the secondary axis.</p>
+
+<h2>Scatter charts: is there a relationship?</h2>
+<p>A scatter (XY) chart plots one number against another, for example monthly ad spend (X) against sales (Y):</p>
+<table>
+<thead><tr><th>Ad spend</th><th>500</th><th>800</th><th>650</th><th>1,200</th><th>950</th><th>1,500</th><th>300</th><th>1,100</th></tr></thead>
+<tbody><tr><td>Sales</td><td>6,100</td><td>7,400</td><td>7,900</td><td>10,100</td><td>8,300</td><td>12,900</td><td>5,600</td><td>9,400</td></tr></tbody></table>
+<p>Choose <strong>Insert &gt; Scatter</strong>, then add a linear trendline with <strong>Display R-squared</strong>. For these eight points <code>=CORREL(spend,sales)</code> returns about <strong>0.97</strong>, R-squared is about 0.94, and the trendline is roughly <code>y = 5.78x + 3,405</code>. Use a scatter, not a line chart, when X is a measured number: a line chart spaces 300 and 1,500 evenly as if they were labels.</p>
+<p><strong>How it misleads:</strong> correlation is not proof that spend caused sales; busy months may simply attract both. The <a href="../tools/marketing-roi-calculator.html">marketing ROI calculator</a> is a better place to judge whether the spend paid off.</p>
+
+<h2>Formatting in five steps</h2>
+<ol>
+<li><strong>Title that states the point:</strong> "Revenue up 32% since January" beats "Revenue". (24,100 / 18,200 − 1 is 32.4%.)</li>
+<li><strong>Delete clutter:</strong> extra gridlines, a one-series legend, 3-D effects.</li>
+<li><strong>Label directly:</strong> data labels beat a legend.</li>
+<li><strong>One highlight colour:</strong> grey for context, one strong colour for the series that matters.</li>
+<li><strong>Number formats:</strong> <code>$#,##0,"k"</code> shows 24,100 as $24k.</li>
+</ol>
+
+<h2>Charts that grow: use a Table</h2>
+<p>A chart built on A1:C7 ignores July when you type it in row 8. The simplest fix is to click inside the data and press <strong>Ctrl+T</strong> before inserting the chart. The chart then points at the Table, and any row typed directly below it joins the Table and appears on the chart. Our <a href="excel-tables-ctrl-t-structured-references.html">Excel Tables guide</a> explains why this works and the other things Tables expand for you.</p>
+<p>For a rolling window, such as always the last 6 months, use a named range. In <strong>Formulas &gt; Name Manager</strong>, create <code>Last6Rev</code> referring to:</p>
+<pre><code>=OFFSET(Sheet1!$B$2,COUNT(Sheet1!$B:$B)-6,0,6,1)</code></pre>
+<p>With 12 months in B2:B13, COUNT returns 12 (the header is text, so it is not counted), and the range becomes B8:B13. Create <code>Last6Month</code> the same way from column A, then in <strong>Select Data &gt; Edit</strong> set the series values to <code>=Sheet1!Last6Rev</code> and the axis labels to <code>=Sheet1!Last6Month</code>. Add a 13th month and the chart slides forward.</p>
+
+<h2>Dashboard tips</h2>
+<ul>
+<li>Lead with 3 to 5 headline numbers, charts below, and keep colours consistent: this year dark, last year grey.</li>
+<li>Keep raw data on its own sheet and feed charts from a pivot table or SUMIFS summary; the <a href="excel-pivot-table-beginners-summarise-data.html">pivot table guide</a> covers that step.</li>
+<li>Hold Alt while dragging a chart to snap it to cell edges.</li>
+</ul>
+<p>Version note: Combo charts and the steps above apply to Excel 2013 and later, Microsoft 365 and Excel for the web, though menu wording varies slightly between versions and on Mac.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the best Excel chart for comparing months?</h3>
+<p>A line chart if you care about the trend, a column chart if you care about each month's size. Both keep time running left to right. Avoid pie charts for time: slices cannot show order.</p>
+<h3>When should I use a pie chart in Excel?</h3>
+<p>Only for parts of one whole that add up to 100%, with about five slices or fewer and clearly different sizes. For anything else, a sorted bar chart is easier to read.</p>
+<h3>How do I make an Excel chart update automatically when I add data?</h3>
+<p>Convert the data to a Table with Ctrl+T before you insert the chart. New rows typed directly below the Table become part of it, and the chart picks them up. For a rolling window such as the last 6 months, use a named range built with OFFSET or INDEX.</p>
+<h3>How do I put a percentage and a dollar amount on the same chart?</h3>
+<p>Use a combo chart: Insert &gt; Combo, show the amounts as clustered columns, the percentage as a line, and tick Secondary Axis for the line. Label both axes so readers know which scale is which.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>A this-year-versus-last-year view is the most useful chart most small businesses can add, and the <a href="excel-kpi-dashboard-this-year-vs-last-year.html">KPI dashboard tutorial</a> builds one step by step. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/mdxsm">Small Business KPI Scorecard</a> tracks targets against actuals with charts already set up. It is in the JH Labs store; everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="excel-kpi-dashboard-this-year-vs-last-year.html">KPI dashboard: this year vs last year</a>, <a href="excel-tables-ctrl-t-structured-references.html">Excel Tables and structured references</a>, <a href="excel-pivot-table-beginners-summarise-data.html">pivot tables for beginners</a>, <a href="gantt-chart-excel-conditional-formatting.html">Gantt chart in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

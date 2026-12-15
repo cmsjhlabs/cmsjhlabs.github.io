@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Rounding: ROUND, ROUNDUP, MROUND, CEILING, INT and TRUNC</title>
+<meta name="description" content="Excel rounding with worked results: ROUND, ROUNDUP, MROUND, CEILING.MATH, INT and TRUNC, prices ending in .99, nearest 0.05, and floating-point surprises.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-rounding-round-roundup-mround-ceiling.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel Rounding Functions: ROUND, ROUNDUP, ROUNDDOWN, MROUND, CEILING.MATH, FLOOR.MATH, INT and TRUNC | JH Labs">
+<meta property="og:description" content="Excel rounding with worked results: ROUND, ROUNDUP, MROUND, CEILING.MATH, INT and TRUNC, prices ending in .99, nearest 0.05, and floating-point surprises.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-rounding-round-roundup-mround-ceiling.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel Rounding Functions: ROUND, ROUNDUP, ROUNDDOWN, MROUND, CEILING.MATH, FLOOR.MATH, INT and TRUNC",
+ "description": "Excel rounding with worked results: ROUND, ROUNDUP, MROUND, CEILING.MATH, INT and TRUNC, prices ending in .99, nearest 0.05, and floating-point surprises.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-rounding-round-roundup-mround-ceiling.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Excel ROUND use banker's rounding?",
+   "acceptedAnswer": {"@type": "Answer", "text": "No. Excel's ROUND rounds a half away from zero, so =ROUND(2.5,0) is 3 and =ROUND(-2.5,0) is -3. VBA's Round function, Power Query's Number.Round default and Python's round() use banker's rounding instead, which sends 2.5 to 2."}
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between INT and TRUNC in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "For positive numbers they agree: both turn 4.7 into 4. For negatives, INT rounds down to the next lower integer (-4.3 becomes -5) while TRUNC just removes the decimals (-4.3 becomes -4). TRUNC can also keep decimals: =TRUNC(4.789,1) is 4.7."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I round to the nearest 0.05 in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use =MROUND(A2,0.05) for the nearest 5 cents, =CEILING.MATH(A2,0.05) to always round up, or =FLOOR.MATH(A2,0.05) to always round down. For 12.43 they return 12.45, 12.45 and 12.40."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my total not match the numbers shown in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Number formatting changes what you see, not what is stored. Two cells holding 1.004 display as 1.00, but their total 2.008 displays as 2.01. Round each line with =ROUND(value,2) so the stored values match what is printed."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel Rounding Functions: ROUND, ROUNDUP, ROUNDDOWN, MROUND, CEILING.MATH, FLOOR.MATH, INT and TRUNC</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Excel has eight common ways to round a number, and they disagree in exactly the cases that matter: halves, negatives and prices. This guide shows each one with worked results, then covers the practical jobs: prices ending in .99, cash rounding to the nearest 5 cents, rounding time to 15 minutes, and why a total can be off by a cent from the numbers on screen. Results were checked in Python using decimal arithmetic with round-half-up, because Python's own <code>round()</code> uses a different rule from Excel.</p>
+
+<h2>The quick reference</h2>
+<p>Every function applied to 3.14159 (2 decimal places where the function takes digits) and to -4.3 (whole numbers):</p>
+<table>
+<thead><tr><th>Function</th><th>3.14159</th><th>-4.3</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td><code>ROUND(x,2)</code> / <code>ROUND(x,0)</code></td><td>3.14</td><td>-4</td><td>Nearest; halves away from zero</td></tr>
+<tr><td><code>ROUNDUP(x,2)</code> / <code>ROUNDUP(x,0)</code></td><td>3.15</td><td>-5</td><td>Away from zero</td></tr>
+<tr><td><code>ROUNDDOWN(x,2)</code> / <code>ROUNDDOWN(x,0)</code></td><td>3.14</td><td>-4</td><td>Toward zero</td></tr>
+<tr><td><code>CEILING.MATH(x)</code></td><td>4</td><td>-4</td><td>Up, toward +infinity</td></tr>
+<tr><td><code>FLOOR.MATH(x)</code></td><td>3</td><td>-5</td><td>Down, toward -infinity</td></tr>
+<tr><td><code>INT(x)</code></td><td>3</td><td>-5</td><td>Down to an integer</td></tr>
+<tr><td><code>TRUNC(x)</code></td><td>3</td><td>-4</td><td>Chops the decimals</td></tr>
+<tr><td><code>MROUND(x,1)</code></td><td>3</td><td>#NUM!</td><td>Nearest multiple; signs must match</td></tr>
+</tbody></table>
+<p>The surprise for most people is that "up" means different things. ROUNDUP moves away from zero, so -4.3 becomes -5. CEILING.MATH moves toward positive infinity, so -4.3 becomes -4. Add a non-zero third argument (mode) and CEILING.MATH rounds negatives away from zero instead: <code>=CEILING.MATH(-4.3,1,1)</code> is -5. FLOOR.MATH's mode flips the other way: <code>=FLOOR.MATH(-4.3,1,1)</code> is -4. MROUND returns #NUM! when the number and the multiple have different signs, so use <code>=MROUND(-4.3,-1)</code>, which gives -4.</p>
+
+<h2>ROUND, ROUNDUP and ROUNDDOWN</h2>
+<p>All three take a number and a count of digits: <code>=ROUND(number,num_digits)</code>.</p>
+<ul>
+<li><code>=ROUND(3.14159,2)</code> returns 3.14; <code>=ROUND(3.14159,0)</code> returns 3.</li>
+<li><code>=ROUND(2.5,0)</code> returns 3, <code>=ROUND(3.5,0)</code> returns 4 and <code>=ROUND(-2.5,0)</code> returns -3. Halves always go away from zero.</li>
+<li>Negative digits round to the left of the decimal point: <code>=ROUND(1234.5,-2)</code> is 1200, <code>=ROUND(1250,-2)</code> is 1300, and <code>=ROUNDUP(1201,-2)</code> is 1300.</li>
+</ul>
+<p>That half-away-from-zero rule is not universal. VBA's <code>Round</code> function, Power Query's <code>Number.Round</code> (by default) and Python's <code>round()</code> use banker's rounding, which sends halves to the nearest even number: 2.5 becomes 2 and 3.5 becomes 4. If a macro or a query and a worksheet formula disagree by one on a half, that is why.</p>
+<p>ROUNDUP is the one to use whenever you cannot buy a fraction: 37 items in boxes of 12 need <code>=ROUNDUP(37/12,0)</code> = <strong>4</strong> boxes, and <code>=CEILING.MATH(37,12)</code> = 48 is the number of items those boxes hold.</p>
+
+<h2>INT and TRUNC</h2>
+<p>For positive numbers they are the same: <code>=INT(4.7)</code> and <code>=TRUNC(4.7)</code> are both 4. For negatives, INT goes down (-4.3 becomes -5) and TRUNC simply drops the decimals (-4.3 becomes -4). TRUNC also takes digits like ROUNDDOWN: <code>=TRUNC(4.789,1)</code> is 4.7. A common use of INT is splitting a date-time into its date, <code>=INT(A2)</code>, because Excel stores times as the fractional part of a day.</p>
+
+<h2>MROUND, CEILING.MATH and FLOOR.MATH: round to a multiple</h2>
+<p>These round to a step size rather than a number of decimals. With a price of 12.43:</p>
+<table>
+<thead><tr><th>Formula</th><th>12.43</th><th>12.42</th></tr></thead>
+<tbody>
+<tr><td><code>=MROUND(A2,0.05)</code> (nearest)</td><td>12.45</td><td>12.40</td></tr>
+<tr><td><code>=CEILING.MATH(A2,0.05)</code> (up)</td><td>12.45</td><td>12.45</td></tr>
+<tr><td><code>=FLOOR.MATH(A2,0.05)</code> (down)</td><td>12.40</td><td>12.40</td></tr>
+</tbody></table>
+<p>Nearest 0.05 is how cash rounding works in Australia and New Zealand after 1- and 2-cent coins were withdrawn. Other steps work the same way: <code>=MROUND(A2,0.25)</code> for quarters, <code>=CEILING.MATH(A2,10)</code> to quote in whole tens.</p>
+<p>MROUND also handles time. To round clock-in times to the nearest 15 minutes, use <code>=MROUND(A2,"0:15")</code>: 8:07 becomes 8:00 and 8:53 becomes 9:00. Format the result as time. Our <a href="how-to-calculate-hours-worked-time-card.html">hours worked guide</a> shows the full time-card set-up.</p>
+<p>Version note: CEILING.MATH and FLOOR.MATH need Excel 2013 or later. Older files use <code>CEILING(x,significance)</code> and <code>FLOOR(x,significance)</code>, which still work for positive numbers but handle negatives differently. MROUND has been built in since Excel 2007.</p>
+
+<h2>Prices ending in .99</h2>
+<p>Three formulas, three different behaviours, shown for four starting prices:</p>
+<table>
+<thead><tr><th>Price in A2</th><th><code>=INT(A2)+0.99</code></th><th><code>=CEILING.MATH(A2)-0.01</code></th><th><code>=ROUND(A2,0)-0.01</code></th></tr></thead>
+<tbody>
+<tr><td>23.00</td><td>23.99</td><td>22.99</td><td>22.99</td></tr>
+<tr><td>23.40</td><td>23.99</td><td>23.99</td><td>22.99</td></tr>
+<tr><td>23.60</td><td>23.99</td><td>23.99</td><td>23.99</td></tr>
+<tr><td>23.99</td><td>23.99</td><td>23.99</td><td>23.99</td></tr>
+</tbody></table>
+<ul>
+<li><code>=INT(A2)+0.99</code> always moves up to .99 within the same dollar. It never lowers a price, which suits cost-plus pricing.</li>
+<li><code>=CEILING.MATH(A2)-0.01</code> looks similar but drops a whole-dollar price: 23.00 becomes 22.99. That is a cent below your calculated price.</li>
+<li><code>=ROUND(A2,0)-0.01</code> goes to the <em>nearest</em> .99, which can be below the calculated price (23.40 becomes 22.99).</li>
+</ul>
+<p>Pick the one that matches your rule, and round the price before working out margin, not after. The <a href="how-to-price-handmade-products-formula.html">handmade pricing guide</a> and the <a href="../tools/handmade-product-pricing-calculator.html">pricing calculator</a> show the cost build-up that comes before this step.</p>
+
+<h2>Display versus stored value</h2>
+<p>Formatting a cell to 2 decimal places changes what you see, not what Excel stores. Put 1.004 in A2 and A3, format both to 2 decimals, and the sheet shows:</p>
+<table>
+<thead><tr><th></th><th>Displayed</th><th>Stored</th></tr></thead>
+<tbody>
+<tr><td>A2</td><td>1.00</td><td>1.004</td></tr>
+<tr><td>A3</td><td>1.00</td><td>1.004</td></tr>
+<tr><td><code>=SUM(A2:A3)</code></td><td>2.01</td><td>2.008</td></tr>
+</tbody></table>
+<p>1.00 plus 1.00 appears to equal 2.01. On an invoice, where tax is worked out per line, this is the classic cent-out error. The fix is to round where the value is created: <code>=ROUND(B2*C2,2)</code> on each line, then the total is 2.00 and matches what is printed. The <a href="how-to-calculate-gst-vat-add-remove.html">GST and VAT guide</a> covers per-line versus per-invoice tax rounding. Excel's <strong>Set precision as displayed</strong> option (File &gt; Options &gt; Advanced) forces stored values to match the display, but it permanently changes the numbers in the whole workbook, so avoid it.</p>
+
+<h2>Floating-point surprises</h2>
+<p>Excel stores numbers in binary, and most decimal fractions, such as 0.1, cannot be stored exactly. Usually Excel hides the tiny leftover, but not always. Microsoft's own example: <code>=1*(0.5-0.4-0.1)</code> returns about <strong>-2.78E-17</strong> instead of 0. The result is correct to 15 digits, but a test such as <code>=IF(A2=0,...)</code> or a lookup on that value can fail.</p>
+<ul>
+<li>Round before comparing: <code>=ROUND(A2,2)=0</code>.</li>
+<li>Or compare with a tolerance: <code>=ABS(A2-B2)&lt;0.000001</code>.</li>
+<li>Round calculated keys before using them in MATCH or XLOOKUP.</li>
+<li>At exact halves, such as 12.425 to the nearest 0.05, the result can depend on these tiny errors, so test the edge cases your data will actually hit.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Does Excel ROUND use banker's rounding?</h3>
+<p>No. Excel's ROUND rounds a half away from zero, so =ROUND(2.5,0) is 3 and =ROUND(-2.5,0) is -3. VBA's Round function, Power Query's Number.Round default and Python's round() use banker's rounding instead, which sends 2.5 to 2.</p>
+<h3>What is the difference between INT and TRUNC in Excel?</h3>
+<p>For positive numbers they agree: both turn 4.7 into 4. For negatives, INT rounds down to the next lower integer (-4.3 becomes -5) while TRUNC just removes the decimals (-4.3 becomes -4). TRUNC can also keep decimals: =TRUNC(4.789,1) is 4.7.</p>
+<h3>How do I round to the nearest 0.05 in Excel?</h3>
+<p>Use =MROUND(A2,0.05) for the nearest 5 cents, =CEILING.MATH(A2,0.05) to always round up, or =FLOOR.MATH(A2,0.05) to always round down. For 12.43 they return 12.45, 12.45 and 12.40.</p>
+<h3>Why does my total not match the numbers shown in Excel?</h3>
+<p>Number formatting changes what you see, not what is stored. Two cells holding 1.004 display as 1.00, but their total 2.008 displays as 2.01. Round each line with =ROUND(value,2) so the stored values match what is printed.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>Rounding mistakes usually surface on invoices, where line totals, tax and the grand total have to agree to the cent. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/cncor">Freelancer Invoice &amp; Time Tracker</a> keeps hours, line amounts and invoice totals in one workbook; it is in the JH Labs store. You can also try the free <a href="../tools/gst-vat-calculator.html">GST and VAT calculator</a>. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-gst-vat-add-remove.html">how to add or remove GST and VAT</a>, <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="how-to-calculate-hours-worked-time-card.html">calculate hours worked on a time card</a>, <a href="excel-percentage-formulas-increase-of-total.html">Excel percentage formulas</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

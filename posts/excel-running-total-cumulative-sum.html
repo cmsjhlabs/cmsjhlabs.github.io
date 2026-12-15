@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Total in Excel: Cumulative Sum, by Category and Balance</title>
+<meta name="description" content="Running totals in Excel with worked results: =SUM($C$2:C2), Table and SCAN versions, by category with SUMIFS, running balances and a Pareto cumulative %.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-running-total-cumulative-sum.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Running Total in Excel: Cumulative Sum, Running Total by Category, Running Balance and Cumulative % | JH Labs">
+<meta property="og:description" content="Running totals in Excel with worked results: =SUM($C$2:C2), Table and SCAN versions, by category with SUMIFS, running balances and a Pareto cumulative %.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-running-total-cumulative-sum.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Running Total in Excel: Cumulative Sum, Running Total by Category, Running Balance and Cumulative %",
+ "description": "Running totals in Excel with worked results: =SUM($C$2:C2), Table and SCAN versions, by category with SUMIFS, running balances and a Pareto cumulative %.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-running-total-cumulative-sum.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for a running total in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "With amounts in C2:C9, put =SUM($C$2:C2) in D2 and fill down. The first reference is locked with $ signs and the second is not, so the range grows by one row each time."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make a running total in an Excel Table?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use =SUM(INDEX([Amount],1):[@Amount]). INDEX([Amount],1) is the first cell of the column and [@Amount] is the current row, so the range runs from the top of the Table to this row and fills new rows automatically."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I do a running total by category in Excel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use SUMIFS with expanding ranges: =SUMIFS($C$2:C2,$B$2:B2,B2). It adds only the amounts above and including this row whose category matches this row's category."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my running total slow on a big sheet?",
+   "acceptedAnswer": {"@type": "Answer", "text": "=SUM($C$2:C2) re-adds every row above, so 10,000 rows mean about 50 million additions. Use =N(D1)+C2 instead, which adds only the previous total and the current amount, as long as the data is sorted before you add it."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Running Total in Excel: Cumulative Sum, Running Total by Category, Running Balance and Cumulative %</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A running total (cumulative sum) shows how a number builds up row by row: sales so far this month, a bank balance after each transaction, or how close you are to a savings goal. Excel has no RUNNINGTOTAL function, but one formula pattern covers almost everything. This guide shows the basic version, versions that work inside Tables and Microsoft 365, running totals by category, running balances with debits and credits, cumulative percentages for a Pareto chart, and how to keep it fast on big sheets. Every result was checked in Python.</p>
+
+<h2>The example data</h2>
+<p>Eight sales with Date in A, Region in B and Amount in C:</p>
+<table>
+<thead><tr><th>Row</th><th>A: Date</th><th>B: Region</th><th>C: Amount</th><th>D: Running total</th><th>E: By region</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>1 Jul</td><td>North</td><td>420</td><td>420</td><td>420</td></tr>
+<tr><td>3</td><td>2 Jul</td><td>South</td><td>310</td><td>730</td><td>310</td></tr>
+<tr><td>4</td><td>3 Jul</td><td>North</td><td>515</td><td>1,245</td><td>935</td></tr>
+<tr><td>5</td><td>4 Jul</td><td>West</td><td>280</td><td>1,525</td><td>280</td></tr>
+<tr><td>6</td><td>5 Jul</td><td>South</td><td>600</td><td>2,125</td><td>910</td></tr>
+<tr><td>7</td><td>6 Jul</td><td>North</td><td>350</td><td>2,475</td><td>1,285</td></tr>
+<tr><td>8</td><td>7 Jul</td><td>West</td><td>190</td><td>2,665</td><td>470</td></tr>
+<tr><td>9</td><td>8 Jul</td><td>South</td><td>455</td><td>3,120</td><td>1,365</td></tr>
+</tbody></table>
+<p>Columns D and E are the formulas below. The last running total, 3,120, equals <code>=SUM(C2:C9)</code>, which is a quick check that nothing was skipped.</p>
+
+<h2>The basic running total: =SUM($C$2:C2)</h2>
+<p>In D2, type and fill down to D9:</p>
+<pre><code>=SUM($C$2:C2)</code></pre>
+<p>The trick is the mixed anchoring. <code>$C$2</code> is locked, so the range always starts at the first row. <code>C2</code> is relative, so in D3 it becomes C3, in D4 it becomes C4, and so on. D4 therefore reads <code>=SUM($C$2:C4)</code> = 420 + 310 + 515 = <strong>1,245</strong>. If the dollar signs are missing, both ends move and you get a sliding two-row sum instead.</p>
+<p>An equally common version adds the row above to the current amount:</p>
+<pre><code>D2: =C2      D3: =D2+C3   (fill D3 down)</code></pre>
+<p>It gives the same results. A neater one-formula form is <code>=N(D1)+C2</code> in D2, filled down: N turns the header text in D1 into 0, so the first row needs no special case.</p>
+
+<h2>Running total in an Excel Table</h2>
+<p>If the data is a Table (Ctrl+T) named <code>Sales</code>, use a calculated column so new rows get the formula automatically:</p>
+<pre><code>=SUM(INDEX([Amount],1):[@Amount])</code></pre>
+<p><code>INDEX([Amount],1)</code> is the first Amount cell and <code>[@Amount]</code> is this row's Amount, so the range runs from the top of the Table to the current row. The results match column D. Avoid <code>=[@Amount]+OFFSET(...)</code> style formulas in Tables: OFFSET is volatile and recalculates on every change. Our <a href="excel-tables-ctrl-t-structured-references.html">Excel Tables guide</a> explains calculated columns and structured references.</p>
+
+<h2>Microsoft 365: one formula with SCAN</h2>
+<p>In Microsoft 365 and Excel 2024, SCAN returns the whole running total as a spilled array from one cell:</p>
+<pre><code>=SCAN(0,C2:C9,LAMBDA(total,amount,total+amount))</code></pre>
+<p>It spills 420, 730, 1,245 ... 3,120 down eight rows. SCAN starts at 0, adds each amount in turn and returns every intermediate total. It cannot spill inside a Table, so put it in a normal range. In older versions it shows <code>#NAME?</code>.</p>
+
+<h2>Running total by category with SUMIFS</h2>
+<p>Column E restarts the count for each region. In E2, fill down:</p>
+<pre><code>=SUMIFS($C$2:C2,$B$2:B2,B2)</code></pre>
+<p>Both ranges grow together, and the criterion is the current row's region. In E7 (North) the formula adds the North rows from 2 to 7: 420 + 515 + 350 = <strong>1,285</strong>. In E9 (South): 310 + 600 + 455 = <strong>1,365</strong>. Add a date test to the same pattern for a month-to-date running total, or see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with multiple criteria guide</a> for more criteria.</p>
+<p>For a dashboard rather than a column, a pivot table does this too: put Date in Rows and Amount in Values, then <strong>Value Field Settings &gt; Show Values As &gt; Running Total In</strong> and choose Date.</p>
+
+<h2>Running balance with debits and credits</h2>
+<p>A bank register or cash book has money out and money in in separate columns. Put the opening balance in E2, then in E3:</p>
+<pre><code>=E2+D3-C3</code></pre>
+<table>
+<thead><tr><th>Row</th><th>B: Description</th><th>C: Debit (out)</th><th>D: Credit (in)</th><th>E: Balance</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Opening balance</td><td></td><td></td><td>1,000</td></tr>
+<tr><td>3</td><td>Customer payment</td><td></td><td>1,500</td><td>2,500</td></tr>
+<tr><td>4</td><td>Rent</td><td>250</td><td></td><td>2,250</td></tr>
+<tr><td>5</td><td>Market stall sales</td><td></td><td>320</td><td>2,570</td></tr>
+<tr><td>6</td><td>Packaging</td><td>80</td><td></td><td>2,490</td></tr>
+<tr><td>7</td><td>Refund received</td><td></td><td>45</td><td>2,535</td></tr>
+<tr><td>8</td><td>Stock order</td><td>1,200</td><td></td><td>1,335</td></tr>
+</tbody></table>
+<p>Blank cells count as 0, so each row only needs one of the two columns filled. To check the final balance independently: <code>=E2+SUM(D3:D8)-SUM(C3:C8)</code> = 1,000 + 1,865 − 1,530 = <strong>1,335</strong>. If the formula is filled further down than the data, the balance repeats on empty rows; hide it with <code>=IF(COUNT(C3:D3)=0,"",E2+D3-C3)</code>, and fill in rows without leaving gaps. The <a href="monthly-budget-excel-track-spending.html">monthly budget tutorial</a> and the <a href="cash-flow-forecast-13-week-excel.html">13-week cash flow forecast</a> use the same carry-forward idea.</p>
+
+<h2>Cumulative percentage for a Pareto chart</h2>
+<p>Sort products by sales, largest first, with sales in B2:B7. In C2, fill down and format as a percentage:</p>
+<pre><code>=SUM($B$2:B2)/SUM($B$2:$B$7)</code></pre>
+<table>
+<thead><tr><th>Product</th><th>Sales</th><th>Cumulative</th><th>Cumulative %</th></tr></thead>
+<tbody>
+<tr><td>Hoodies</td><td>4,200</td><td>4,200</td><td>42.0%</td></tr>
+<tr><td>Tees</td><td>3,100</td><td>7,300</td><td>73.0%</td></tr>
+<tr><td>Caps</td><td>1,250</td><td>8,550</td><td>85.5%</td></tr>
+<tr><td>Socks</td><td>800</td><td>9,350</td><td>93.5%</td></tr>
+<tr><td>Bags</td><td>450</td><td>9,800</td><td>98.0%</td></tr>
+<tr><td>Stickers</td><td>200</td><td>10,000</td><td>100.0%</td></tr>
+</tbody></table>
+<p>Two of six products make 73% of sales, and three make 85.5%: that is the "80/20" pattern a Pareto chart shows. Plot Sales as columns and Cumulative % as a line on a secondary axis (a combo chart; see <a href="excel-charts-which-chart-to-use.html">which Excel chart to use</a>), or in Excel 2016 and later use <strong>Insert &gt; Statistic Chart &gt; Pareto</strong> on the unsorted data. The percentage formula only makes sense after sorting, so sort first.</p>
+
+<h2>Performance and other gotchas</h2>
+<ul>
+<li><strong>Big sheets:</strong> <code>=SUM($C$2:C2)</code> re-adds every row above. On 10,000 rows that is 50,005,000 cell additions in total, and SUMIFS by category is heavier still. The previous-plus-current form <code>=N(D1)+C2</code> needs only 10,000. For most sheets under a few thousand rows the difference is not noticeable.</li>
+<li><strong>Sorting:</strong> a running total depends on row order. Sort by date before reading it, and if you sort a range that includes the formulas, check the last value still equals the column total.</li>
+<li><strong>Inserting rows:</strong> the <code>=D1+C2</code> form breaks if a row is inserted without copying the formula into it; the expanding-SUM and Table versions are more forgiving.</li>
+<li><strong>Text in the amount column:</strong> SUM ignores numbers stored as text, so the running total silently stays flat. Check with <code>=COUNT(C2:C9)</code>.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for a running total in Excel?</h3>
+<p>With amounts in C2:C9, put =SUM($C$2:C2) in D2 and fill down. The first reference is locked with $ signs and the second is not, so the range grows by one row each time.</p>
+<h3>How do I make a running total in an Excel Table?</h3>
+<p>Use =SUM(INDEX([Amount],1):[@Amount]). INDEX([Amount],1) is the first cell of the column and [@Amount] is the current row, so the range runs from the top of the Table to this row and fills new rows automatically.</p>
+<h3>How do I do a running total by category in Excel?</h3>
+<p>Use SUMIFS with expanding ranges: =SUMIFS($C$2:C2,$B$2:B2,B2). It adds only the amounts above and including this row whose category matches this row's category.</p>
+<h3>Why is my running total slow on a big sheet?</h3>
+<p>=SUM($C$2:C2) re-adds every row above, so 10,000 rows mean about 50 million additions. Use =N(D1)+C2 instead, which adds only the previous total and the current amount, as long as the data is sorted before you add it.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>Running balances are the heart of any budget or cash forecast. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/ltldcd">Personal Budget &amp; Expense Tracker</a> and the <a href="https://jhlabs.gumroad.com/l/odgoaa">13-Week Cash Flow Forecast</a> are Excel templates in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="monthly-budget-excel-track-spending.html">monthly budget in Excel</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with multiple criteria</a>, <a href="cash-flow-forecast-13-week-excel.html">13-week cash flow forecast</a>, <a href="excel-tables-ctrl-t-structured-references.html">Excel Tables and structured references</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
