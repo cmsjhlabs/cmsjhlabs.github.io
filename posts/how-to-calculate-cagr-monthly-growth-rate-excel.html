@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate CAGR and Monthly Growth Rate in Excel</title>
+<meta name="description" content="Calculate CAGR and monthly growth rates by hand and in Excel: =(end/start)^(1/n)-1, RRI, monthly to annual growth and projections, with worked examples.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-cagr-monthly-growth-rate-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate CAGR and Monthly Growth Rate (with Excel Formulas) | JH Labs">
+<meta property="og:description" content="Calculate CAGR and monthly growth rates by hand and in Excel: =(end/start)^(1/n)-1, RRI, monthly to annual growth and projections, with worked examples.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-cagr-monthly-growth-rate-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate CAGR and Monthly Growth Rate (with Excel Formulas)",
+ "description": "Calculate CAGR and monthly growth rates by hand and in Excel: =(end/start)^(1/n)-1, RRI, monthly to annual growth and projections, with worked examples.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-cagr-monthly-growth-rate-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for CAGR?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "CAGR = (end value / start value)^(1 / number of years) - 1. Revenue that grew from 50,000 to 80,000 over 5 years has a CAGR of 1.6^(1/5) - 1 = 9.86% a year."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate CAGR in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the start value in B1, the end value in B2 and the years in B3, use =(B2/B1)^(1/B3)-1 or =RRI(B3,B1,B2). =RATE(B3,0,-B1,B2) gives the same answer. All three return 9.86% for 50,000 to 80,000 over 5 years."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is CAGR lower than the average growth rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because growth compounds. 60% total growth over 5 years averages 12% a year, but 50,000 growing at 12% a year would reach 88,117, not 80,000. The steady compound rate that lands exactly on 80,000 is 9.86%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I turn monthly growth into annual growth?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use (1 + monthly rate)^12 - 1. 2% a month is 26.82% a year and 5% a month is 79.59% a year. Going the other way, 12% a year is (1.12)^(1/12) - 1 = 0.95% a month."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate CAGR and Monthly Growth Rate (with Excel Formulas)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>"Sales grew 60% in five years" sounds impressive, but it does not tell you how fast the business grew each year, and you cannot compare it with a competitor that grew 35% in three. The compound annual growth rate, or CAGR, turns any growth between two points into one steady yearly rate. This guide shows the formula, works through an example by hand, explains why the simple average gives the wrong answer, converts monthly growth to annual and back, and gives the Excel formulas for each step. The figures are illustrative examples, checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/cagr-calculator.html">CAGR and Growth Rate Calculator</a> takes a start value, an end value and the number of years, quarters or months, and shows the CAGR, the annualised rate and the matching Excel formula. It also converts monthly growth to annual and projects a value forward.</p></aside>
+
+<h2>The CAGR formula</h2>
+<pre><code>CAGR = (end value / start value) ^ (1 / periods) - 1</code></pre>
+<p>"Periods" is the number of years between the two values. If you measure in quarters or months, the result is a rate per quarter or per month, which you can then annualise (see below).</p>
+
+<h2>A worked example</h2>
+<p>A business had revenue of 50,000 in 2021 and 80,000 in 2026. That is 5 years of growth:</p>
+<pre><code>ratio   = 80,000 / 50,000 = 1.6
+1.6 ^ (1/5)               = 1.0986
+CAGR    = 1.0986 - 1      = 0.0986 = 9.86% a year</code></pre>
+<p>You can check the answer by growing 50,000 at 9.86% a year:</p>
+<table>
+<thead><tr><th>Year</th><th>Value at 9.86% a year</th></tr></thead>
+<tbody>
+<tr><td>2021 (start)</td><td>50,000.00</td></tr>
+<tr><td>2022</td><td>54,928.03</td></tr>
+<tr><td>2023</td><td>60,341.76</td></tr>
+<tr><td>2024</td><td>66,289.08</td></tr>
+<tr><td>2025</td><td>72,822.57</td></tr>
+<tr><td>2026</td><td>80,000.00</td></tr>
+</tbody></table>
+<p>The real revenue probably jumped around from year to year. CAGR ignores the path and gives the one smooth rate that connects the start and the end, which is exactly what makes it useful for comparisons.</p>
+
+<h2>Why not just divide the total growth by the years?</h2>
+<p>The total growth is 80,000 / 50,000 - 1 = 60%. Dividing by 5 gives 12% a year, but that is too high, because each year's growth builds on the year before:</p>
+<pre><code>50,000 x 1.12 ^ 5    = 88,117.08   (overshoots)
+50,000 x 1.0986 ^ 5  = 80,000.00   (correct)</code></pre>
+<p>The simple average always overstates the steady rate when something grows, and the gap widens as the growth gets bigger or the period longer.</p>
+
+<h2>Count the periods, not the data points</h2>
+<p>The most common mistake is counting the years in the list instead of the gaps between them. Revenue figures for 2021, 2022, 2023, 2024, 2025 and 2026 are six values but only five years of growth. Use the end year minus the start year. For exact dates, use the fraction of years between them: 18 months is 1.5 periods.</p>
+
+<h2>CAGR in Excel</h2>
+<p>Put the start value in B1, the end value in B2 and the number of years in B3. Any of these returns 9.86% (format the cell as a percentage):</p>
+<pre><code>=(B2/B1)^(1/B3)-1
+=RRI(B3,B1,B2)
+=RATE(B3,0,-B1,B2)</code></pre>
+<p><code>RRI</code> was built for exactly this job: the equivalent interest rate for an investment to grow from a present value to a future value. <code>RATE</code> needs the start value as a negative number because Excel treats it as money paid out. If you have the two dates instead of a year count, replace B3 with <code>YEARFRAC(A1,A2)</code>.</p>
+
+<h2>Monthly growth rate</h2>
+<p>Month-over-month growth is simply this month divided by last month, minus 1. Revenue of 10,400 after 10,000 is 4% growth. Over several months, use the same CAGR formula with months as the periods. Monthly recurring revenue that went from 8,000 to 10,000 over 6 months grew at:</p>
+<pre><code>(10,000 / 8,000) ^ (1/6) - 1 = 1.25 ^ (1/6) - 1 = 3.79% a month</code></pre>
+<p>In Excel, <code>=(B2/B1)^(1/6)-1</code> or <code>=RRI(6,B1,B2)</code> gives the same answer.</p>
+
+<h2>Converting monthly growth to annual (and back)</h2>
+<p>A monthly rate compounds 12 times in a year, so multiplying by 12 understates it:</p>
+<pre><code>annual  = (1 + monthly) ^ 12 - 1
+monthly = (1 + annual) ^ (1/12) - 1</code></pre>
+<table>
+<thead><tr><th>Growth per month</th><th>Compounds to a year</th><th>Monthly x 12</th></tr></thead>
+<tbody>
+<tr><td>1%</td><td>12.68%</td><td>12%</td></tr>
+<tr><td>2%</td><td>26.82%</td><td>24%</td></tr>
+<tr><td>3%</td><td>42.58%</td><td>36%</td></tr>
+<tr><td>5%</td><td>79.59%</td><td>60%</td></tr>
+<tr><td>10%</td><td>213.84%</td><td>120%</td></tr>
+</tbody></table>
+<p>The 3.79% a month in the example above is (1.0379)^12 - 1 = 56.25% a year. Going the other way, a 12% yearly target needs 0.95% a month, and 20% a year needs 1.53% a month. In Excel: <code>=(1+B1)^12-1</code> and <code>=(1+B1)^(1/12)-1</code>.</p>
+<p>The same idea works for quarters: revenue that grew from 100,000 to 121,000 over 2 quarters grew 10% a quarter, which is 1.1^4 - 1 = 46.41% a year.</p>
+
+<h2>Projecting a value forward</h2>
+<p>Once you have a rate, the same formula runs forward:</p>
+<pre><code>future value = value today x (1 + rate) ^ periods
+10,000 x 1.08 ^ 10 = 21,589.25</code></pre>
+<p>In Excel use <code>=B1*(1+B2)^B3</code> or <code>=FV(B2,B3,0,-B1)</code>. A quick sanity check is the rule of 72: divide 72 by the rate in percent to get the years to double. 72 / 8 = 9 years, and the exact answer is 9.01. Remember that a projection only shows what happens if the rate holds; it is a scenario, not a forecast of what will happen.</p>
+
+<h2>When CAGR does not work</h2>
+<ul>
+<li><strong>Falling values</strong> work fine and give a negative rate. 80,000 down to 50,000 over 5 years is a CAGR of -8.97%.</li>
+<li><strong>A start value of zero or below</strong> cannot be used. You cannot compound from zero, and moving from a loss to a profit has no meaningful growth rate; report the change in amount instead.</li>
+<li><strong>Uneven paths</strong> are hidden. A business that doubled and then halved has a CAGR of 0%. Look at the yearly figures too.</li>
+<li><strong>Money added along the way</strong> (new investment, acquisitions) inflates the end value. CAGR measures the change in the value, not the return on the money put in.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for CAGR?</h3>
+<p>CAGR = (end value / start value)^(1 / number of years) - 1. Revenue that grew from 50,000 to 80,000 over 5 years has a CAGR of 1.6^(1/5) - 1 = 9.86% a year.</p>
+<h3>How do I calculate CAGR in Excel?</h3>
+<p>With the start value in B1, the end value in B2 and the years in B3, use =(B2/B1)^(1/B3)-1 or =RRI(B3,B1,B2). =RATE(B3,0,-B1,B2) gives the same answer. All three return 9.86% for 50,000 to 80,000 over 5 years.</p>
+<h3>Why is CAGR lower than the average growth rate?</h3>
+<p>Because growth compounds. 60% total growth over 5 years averages 12% a year, but 50,000 growing at 12% a year would reach 88,117, not 80,000. The steady compound rate that lands exactly on 80,000 is 9.86%.</p>
+<h3>How do I turn monthly growth into annual growth?</h3>
+<p>Use (1 + monthly rate)^12 - 1. 2% a month is 26.82% a year and 5% a month is 79.59% a year. Going the other way, 12% a year is (1.12)^(1/12) - 1 = 0.95% a month.</p>
+
+<h2>Work out your own growth rate</h2>
+<p>To check your own numbers in seconds, use the free <a href="../tools/cagr-calculator.html">CAGR and Growth Rate Calculator</a>; it shows the Excel formula alongside the answer. For a single change between two numbers, the <a href="../tools/percentage-change-calculator.html">Percentage Change Calculator</a> is quicker. To turn a growth rate into a month-by-month sales plan, the <a href="https://jhlabs.gumroad.com/" data-product="forecast">Sales Forecast Template 2027</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, not financial or investment advice. The figures are illustrative examples in no particular currency.</p>
+
+<aside class="note"><p>Related: <a href="percentage-change-formula-increase-decrease.html">the percentage change formula</a>, <a href="compound-interest-formula-monthly-contributions.html">the compound interest formula</a>, <a href="cash-flow-forecast-13-week-excel.html">a 13-week cash flow forecast in Excel</a>, <a href="excel-kpi-dashboard-this-year-vs-last-year.html">a KPI dashboard (this year vs last year)</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAGR Calculator: Growth Rate, Monthly to Annual, Projections</title>
+<meta name="description" content="Free CAGR calculator: compound annual growth rate from a start and end value, monthly growth to annual, and a value projected forward, with the Excel formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/cagr-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="CAGR Calculator: Growth Rate, Monthly to Annual, Projections (Free) | JH Labs">
+<meta property="og:description" content="Free CAGR calculator: compound annual growth rate from a start and end value, monthly growth to annual, and a value projected forward, with the Excel formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/cagr-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "CAGR and Growth Rate Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/cagr-calculator.html",
+ "description": "Free CAGR calculator: compound annual growth rate from a start and end value, monthly growth to annual, and a value projected forward, with the Excel formulas.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate CAGR?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the end value by the start value, raise it to the power of 1 divided by the number of years, and subtract 1. Growth from 50,000 to 80,000 over 5 years is (80,000 / 50,000)^(1/5) - 1 = 1.6^0.2 - 1 = 9.86% a year. The total growth is 60%, and the simple average of 12% a year overstates the compound rate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for CAGR?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the start value in B1, the end value in B2 and the number of years in B3, use =(B2/B1)^(1/B3)-1, or the built-in =RRI(B3,B1,B2). Both return 9.86% for 50,000 growing to 80,000 over 5 years. Format the cell as a percentage."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I convert a monthly growth rate to an annual rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Compound it: annual rate = (1 + monthly rate)^12 - 1. Growth of 2% a month is 1.02^12 - 1 = 26.82% a year, not 24%. The reverse is (1 + annual rate)^(1/12) - 1, so 12% a year is 0.95% a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I project a value forward at a growth rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the value by (1 + rate) raised to the number of periods. 10,000 growing at 8% a year for 10 years is 10,000 x 1.08^10 = 21,589.25. In Excel use =10000*(1+8%)^10 or =FV(8%,10,0,-10000)."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>CAGR and Growth Rate Calculator</h1>
+<p>How fast did it really grow? Enter a start value, an end value and the number of years, quarters or months between them, and the calculator gives the compound annual growth rate (CAGR), the total growth and the Excel formula that returns the same answer. It also turns a monthly growth rate into the annual rate it compounds to, and projects a value forward at any rate with a period-by-period table.</p>
+<section class="tool" aria-label="CAGR and growth rate calculator">
+<h3>1. Growth rate between two values (CAGR)</h3>
+<div class="grid2">
+<div><label for="start">Start value</label><input id="start" type="number" min="0" step="any" inputmode="decimal" value="50000"></div>
+<div><label for="end">End value</label><input id="end" type="number" min="0" step="any" inputmode="decimal" value="80000"></div>
+<div><label for="periods">Number of periods between them</label><input id="periods" type="number" min="0" step="any" inputmode="decimal" value="5"></div>
+<div><label for="unit">Each period is a</label><select id="unit"><option value="year" selected>year</option><option value="quarter">quarter</option><option value="month">month</option></select></div>
+</div>
+<div class="out" aria-live="polite">
+<div><b id="oRate">-</b><span id="lRate">CAGR per year</span></div>
+<div><b id="oAnnual">-</b><span>Annualised rate</span></div>
+<div><b id="oTotal">-</b><span>Total growth</span></div>
+<div><b id="oSimple">-</b><span id="lSimple">Simple average per year</span></div>
+<div><b id="oMonthEq">-</b><span>Monthly equivalent</span></div>
+<div><b id="oDouble">-</b><span id="lDouble">Years to double</span></div>
+</div>
+<p id="formula"><code>-</code></p>
+<h3>2. Monthly growth rate to annual</h3>
+<div class="grid2">
+<div><label for="monthly">Growth per month (%)</label><input id="monthly" type="number" step="any" inputmode="decimal" value="2"></div>
+</div>
+<div class="out" aria-live="polite">
+<div><b id="oMAnnual">-</b><span>Compounds to a year</span></div>
+<div><b id="oMNaive">-</b><span>Monthly rate &times; 12 (too low)</span></div>
+</div>
+<h3>3. Project a value forward</h3>
+<div class="grid2">
+<div><label for="projStart">Value today</label><input id="projStart" type="number" min="0" step="any" inputmode="decimal" value="10000"></div>
+<div><label for="projRate">Growth rate per period (%)</label><input id="projRate" type="number" step="any" inputmode="decimal" value="8"></div>
+<div><label for="projPeriods">Number of periods (1 to 100)</label><input id="projPeriods" type="number" min="1" max="100" step="1" inputmode="numeric" value="10"></div>
+</div>
+<button type="button" id="useCagr">Project at the CAGR above</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oFinal">-</b><span id="lFinal">Value after 10 periods</span></div>
+<div><b id="oGain">-</b><span>Growth in value</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Period</th><th>Value</th><th>Change</th></tr></thead><tbody></tbody></table></div>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>CAGR</strong> = (end value &divide; start value)<sup>1 &divide; periods</sup> &minus; 1. It is the single steady rate that turns the start value into the end value, whatever happened in between. In Excel: <code>=(End/Start)^(1/Periods)-1</code> or <code>=RRI(Periods,Start,End)</code>.</li>
+<li><strong>Annualised rate.</strong> If the periods are quarters or months, the rate per period is compounded to a year: (1 + rate)<sup>4</sup> &minus; 1 for quarters, (1 + rate)<sup>12</sup> &minus; 1 for months.</li>
+<li><strong>Monthly equivalent</strong> = (1 + annual rate)<sup>1/12</sup> &minus; 1, the steady monthly rate that gives the same yearly growth.</li>
+<li><strong>Total growth</strong> = end &divide; start &minus; 1. The <strong>simple average</strong> divides it by the periods, which ignores compounding and always overstates the steady rate when values grow.</li>
+<li><strong>Doubling time</strong> = ln(2) &divide; ln(1 + rate) periods. The rule of 72 (72 &divide; rate %) is a quick approximation.</li>
+<li><strong>Projection</strong> = value &times; (1 + rate)<sup>periods</sup>, shown period by period. In Excel: <code>=Value*(1+Rate)^Periods</code> or <code>=FV(Rate,Periods,0,-Value)</code>.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Revenue grew from 50,000 to 80,000 over 5 years. 80,000 &divide; 50,000 = 1.6, and 1.6<sup>1/5</sup> = 1.0986, so the CAGR is <strong>9.86%</strong> a year. The total growth is 60%, but the simple average of 12% a year is too high: 50,000 &times; 1.12<sup>5</sup> would be 88,117, not 80,000. At 9.86% a value doubles in about 7.4 years. Growth of <strong>2% a month</strong> compounds to 1.02<sup>12</sup> &minus; 1 = <strong>26.82%</strong> a year, not 24%. And 10,000 growing at 8% a year for 10 years reaches 10,000 &times; 1.08<sup>10</sup> = <strong>21,589.25</strong>.</p>
+<p class="meta">General information only, not financial or investment advice. A CAGR describes past growth between two points and says nothing about the path in between or about future growth; a projection simply assumes the rate holds. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method step by step, with Excel formulas? Read <a href="../posts/how-to-calculate-cagr-monthly-growth-rate-excel.html">how to calculate CAGR and monthly growth rate</a>. For a one-off change between two numbers, use the <a href="percentage-change-calculator.html">percentage change calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate CAGR?</h3>
+<p>Divide the end value by the start value, raise it to the power of 1 divided by the number of years, and subtract 1. Growth from 50,000 to 80,000 over 5 years is (80,000 / 50,000)^(1/5) - 1 = 1.6^0.2 - 1 = 9.86% a year. The total growth is 60%, and the simple average of 12% a year overstates the compound rate.</p>
+<h3>What is the Excel formula for CAGR?</h3>
+<p>With the start value in B1, the end value in B2 and the number of years in B3, use =(B2/B1)^(1/B3)-1, or the built-in =RRI(B3,B1,B2). Both return 9.86% for 50,000 growing to 80,000 over 5 years. Format the cell as a percentage.</p>
+<h3>How do I convert a monthly growth rate to an annual rate?</h3>
+<p>Compound it: annual rate = (1 + monthly rate)^12 - 1. Growth of 2% a month is 1.02^12 - 1 = 26.82% a year, not 24%. The reverse is (1 + annual rate)^(1/12) - 1, so 12% a year is 0.95% a month.</p>
+<h3>How do I project a value forward at a growth rate?</h3>
+<p>Multiply the value by (1 + rate) raised to the number of periods. 10,000 growing at 8% a year for 10 years is 10,000 x 1.08^10 = 21,589.25. In Excel use =10000*(1+8%)^10 or =FV(8%,10,0,-10000).</p>
+<p>To turn a growth rate into a month-by-month sales plan, the <a href="https://jhlabs.gumroad.com/" data-product="forecast">Sales Forecast Template 2027</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-cagr-monthly-growth-rate-excel.html">how to calculate CAGR and monthly growth rate</a>, <a href="../posts/percentage-change-formula-increase-decrease.html">the percentage change formula</a>, the <a href="percentage-change-calculator.html">percentage change calculator</a>, the <a href="compound-interest-calculator.html">compound interest calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="cagr-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=CagrCalc,D=C.DEFAULTS,IDS=Object.keys(D),G1=['oRate','oAnnual','oTotal','oSimple','oMonthEq','oDouble'],G2=['oMAnnual','oMNaive'],G3=['oFinal','oGain'];
+var LBL={start:'the start value (above 0)',end:'the end value (0 or more)',periods:'the number of periods (above 0)',monthly:'the monthly growth (above -100%)',projStart:'the value today',projRate:'the growth rate (above -100%)',projPeriods:'the number of periods (a whole number from 1 to 100)'};
+var UN={year:['year','years'],quarter:['quarter','quarters'],month:['month','months']};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(x){return x==null||!isFinite(x)?'-':f(x*100)+'%'}
+function dash(a){a.forEach(function(i){$(i).textContent='-'})}
+function update(){var o={};IDS.forEach(function(i){o[i]=$(i).value});var r=C.calculate(o),tb=$('tbl').tBodies[0];tb.innerHTML='';
+$('msg').textContent=r.valid?'':'Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';
+var g=r.growth,u=UN[r.unit];$('lRate').textContent=r.unit==='year'?'CAGR per year':'Growth per '+u[0];$('lSimple').textContent='Simple average per '+u[0];$('lDouble').textContent=u[1].charAt(0).toUpperCase()+u[1].slice(1)+' to double';
+if(g){[p(g.rate),p(g.annual),p(g.totalGrowth),p(g.simpleAverage),p(g.monthlyEquivalent),g.doubling==null?'-':f(g.doubling)].forEach(function(v,i){$(G1[i]).textContent=v});
+$('formula').firstChild.textContent=g.formula+' = '+p(g.rate)+'   '+g.rri+' = '+p(g.rate)}else{dash(G1);$('formula').firstChild.textContent='-'}
+var m=r.monthly;if(m){$('oMAnnual').textContent=p(m.annual);$('oMNaive').textContent=p(m.naive)}else dash(G2);
+var j=r.projection;if(j){$('lFinal').textContent='Value after '+j.periods+' period'+(j.periods===1?'':'s');$('oFinal').textContent=f(j.final);$('oGain').textContent=f(j.gain);
+j.rows.forEach(function(x){var tr=document.createElement('tr');[String(x.period),f(x.value),f(x.change)].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)})}else dash(G3)}
+function set(v){IDS.forEach(function(i){if(i in v)$(i).value=v[i]});update()}
+$('reset').onclick=function(){set(D)};
+$('useCagr').onclick=function(){var o={};IDS.forEach(function(i){o[i]=$(i).value});var g=C.calculate(o).growth;if(g)set({projStart:g.end,projRate:Math.round(g.rate*1e6)/1e4})};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

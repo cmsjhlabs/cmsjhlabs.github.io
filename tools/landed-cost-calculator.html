@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landed Cost Calculator: Per Unit with Freight, Duty and Fees</title>
+<meta name="description" content="Free landed cost calculator: product cost, freight, insurance, duty and fees as a total and per unit, with shared freight split across up to 10 products.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/landed-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Landed Cost Calculator: Per Unit with Freight, Duty and Fees (Free) | JH Labs">
+<meta property="og:description" content="Free landed cost calculator: product cost, freight, insurance, duty and fees as a total and per unit, with shared freight split across up to 10 products.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/landed-cost-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Landed Cost Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/landed-cost-calculator.html",
+ "description": "Free landed cost calculator: product cost, freight, insurance, duty and fees as a total and per unit, with shared freight split across up to 10 products.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate landed cost per unit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the product cost, freight, insurance, duty and fees for the shipment, then divide by the number of units. 500 units at 12 (6,000) plus 1,200 freight, 60 insurance, 300 duty (5% of 6,000), 250 brokerage and 90 other fees is 7,900, or 15.80 per unit. That is 131.67% of the product cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is import duty charged on the goods value or on goods plus freight?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the country. Some charge duty on the value of the goods alone, others on the CIF value: goods plus freight and insurance. In the example, 5% of the CIF value of 7,260 is 363 instead of 300, so the landed cost rises to 7,963, or 15.93 per unit. Check the rate and basis with your customs authority or broker."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I allocate shared freight by value or by quantity?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick the basis closest to what drives the cost. Take 300 lamps at 20, 400 bulbs at 5 and 40 shades at 50 sharing 1,600 of freight, insurance and fees, with 5% duty. By value, a bulb lands at 6.05 and a shade at 60.50. By quantity, the bulb rises to 7.41 and the shade falls to 54.66, because every unit carries the same share."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What costs are included in landed cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Everything you pay to get the goods to your door: the product cost, international and local freight, insurance, import duty, customs brokerage, port and handling charges, and payment or currency fees. Import VAT or GST that you can claim back is usually left out, because it is not a cost to the business."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Landed Cost Calculator</h1>
+<p>What does each unit really cost once it reaches you? Enter the products in a shipment with their unit cost and quantity, then the freight, insurance, import duty rate, customs brokerage and other fees. The calculator gives the total landed cost, the landed cost per unit and how much the extras add to the product cost. With several products in one shipment it splits the shared costs across up to 10 lines by value or by quantity.</p>
+<section class="tool" aria-label="Landed cost calculator">
+<h3>Products in the shipment</h3>
+<div class="rows"><table id="lines"><thead><tr><th>Product</th><th>Unit cost</th><th>Quantity</th></tr></thead><tbody></tbody></table></div>
+<h3>Shipment costs</h3>
+<div class="grid2">
+<div><label for="freight">Freight (total)</label><input id="freight" type="number" min="0" step="any" inputmode="decimal" value="1200"></div>
+<div><label for="insurance">Insurance (total)</label><input id="insurance" type="number" min="0" step="any" inputmode="decimal" value="60"></div>
+<div><label for="dutyPct">Import duty rate (%)</label><input id="dutyPct" type="number" min="0" step="any" inputmode="decimal" value="5"></div>
+<div><label for="dutyBase">Duty is charged on</label><select id="dutyBase"><option value="goods" selected>goods value only</option><option value="cif">goods + freight + insurance (CIF)</option></select></div>
+<div><label for="brokerage">Customs brokerage and clearance fees</label><input id="brokerage" type="number" min="0" step="any" inputmode="decimal" value="250"></div>
+<div><label for="other">Other (port, handling, bank fees)</label><input id="other" type="number" min="0" step="any" inputmode="decimal" value="90"></div>
+<div><label for="alloc">Split shared costs across products by</label><select id="alloc"><option value="value" selected>value (unit cost &times; quantity)</option><option value="qty">quantity (units)</option></select></div>
+</div>
+<button type="button" id="ex3">Three-product example</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTotal">-</b><span>Total landed cost</span></div>
+<div><b id="oUnit">-</b><span id="lUnit">Landed cost per unit</span></div>
+<div><b id="oPct">-</b><span>Landed cost as % of product cost</span></div>
+<div><b id="oExtra">-</b><span id="lExtra">Freight, duty and fees</span></div>
+<div><b id="oDuty">-</b><span>Duty</span></div>
+<div><b id="oGoods">-</b><span>Product cost</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Product</th><th>Units</th><th>Product cost</th><th>Shared costs</th><th>Duty</th><th>Landed cost</th><th>Per unit</th><th>Uplift</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Product cost</strong> = unit cost &times; quantity for each line, added up for the shipment.</li>
+<li><strong>Shared costs</strong> = freight + insurance + brokerage + other fees. Each product gets a share, either in proportion to its product cost (<em>by value</em>) or to its number of units (<em>by quantity</em>).</li>
+<li><strong>Duty</strong> = duty rate &times; the dutiable value. That is the goods value, or the goods value plus freight and insurance (the CIF value), depending on the rules where you import. Duty is worked out per product on its own value.</li>
+<li><strong>Landed cost</strong> = product cost + shared costs + duty. <strong>Per unit</strong> divides by the units; <strong>as % of product cost</strong> divides by the product cost.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> 500 units at 12 cost <strong>6,000</strong>. Freight 1,200, insurance 60, brokerage 250 and other fees 90 add 1,600. Duty at 5% of the 6,000 goods value is <strong>300</strong>. The landed cost is <strong>7,900</strong>, or <strong>15.80</strong> per unit, which is 131.67% of the product cost: the extras add 3.80 to every 12.00 unit. If duty were charged on the CIF value of 7,260 instead, it would be 363 and the landed cost 15.93 per unit.</p>
+<p class="meta">General information only, not customs, tax or accounting advice. Duty rates, the dutiable value, de minimis thresholds and import taxes differ by country and by product; check them with your customs authority or a licensed broker. Figures are in whatever currency you enter. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method step by step, with Excel formulas? Read <a href="../posts/how-to-calculate-landed-cost-per-unit.html">how to calculate landed cost per unit</a>. To turn the landed cost into a selling price, use the <a href="profit-margin-calculator.html">profit margin calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate landed cost per unit?</h3>
+<p>Add the product cost, freight, insurance, duty and fees for the shipment, then divide by the number of units. 500 units at 12 (6,000) plus 1,200 freight, 60 insurance, 300 duty (5% of 6,000), 250 brokerage and 90 other fees is 7,900, or 15.80 per unit. That is 131.67% of the product cost.</p>
+<h3>Is import duty charged on the goods value or on goods plus freight?</h3>
+<p>It depends on the country. Some charge duty on the value of the goods alone, others on the CIF value: goods plus freight and insurance. In the example, 5% of the CIF value of 7,260 is 363 instead of 300, so the landed cost rises to 7,963, or 15.93 per unit. Check the rate and basis with your customs authority or broker.</p>
+<h3>Should I allocate shared freight by value or by quantity?</h3>
+<p>Pick the basis closest to what drives the cost. Take 300 lamps at 20, 400 bulbs at 5 and 40 shades at 50 sharing 1,600 of freight, insurance and fees, with 5% duty. By value, a bulb lands at 6.05 and a shade at 60.50. By quantity, the bulb rises to 7.41 and the shade falls to 54.66, because every unit carries the same share.</p>
+<h3>What costs are included in landed cost?</h3>
+<p>Everything you pay to get the goods to your door: the product cost, international and local freight, insurance, import duty, customs brokerage, port and handling charges, and payment or currency fees. Import VAT or GST that you can claim back is usually left out, because it is not a cost to the business.</p>
+<p>To raise purchase orders and track what has been ordered, shipped and received, the <a href="https://jhlabs.gumroad.com/" data-product="po">Purchase Order Tracker &amp; PO Generator</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-landed-cost-per-unit.html">how to calculate landed cost per unit</a>, <a href="../posts/markup-vs-margin-difference-formula.html">markup vs margin explained</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, the <a href="reorder-point-calculator.html">reorder point calculator</a>, the <a href="gst-vat-calculator.html">GST / VAT calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="landed-cost-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=LandedCostCalc,D=C.DEFAULTS,IDS=['freight','insurance','dutyPct','dutyBase','brokerage','other','alloc'],OUT=['oTotal','oUnit','oPct','oExtra','oDuty','oGoods'];
+var LBL={freight:'freight',insurance:'insurance',dutyPct:'the duty rate',brokerage:'brokerage',other:'other fees',lines:'the products (enter at least one unit cost and quantity)',alloc:'the split: with no product cost, split by quantity'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','Product '+(i+1)+' name'],['c','number','Product '+(i+1)+' unit cost'],['q','number','Product '+(i+1)+' quantity']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label',x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={lines:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.lines.push({name:$('n'+i).value,cost:$('c'+i).value,qty:$('q'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^line/.test(e)?'product line '+e.slice(4)+' (unit cost 0 or more and a quantity above 0)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var n=r.qty.toLocaleString();
+$('lUnit').textContent='Landed cost per unit ('+n+' unit'+(r.qty===1?'':'s')+')';$('lExtra').textContent='Freight, duty and fees ('+f(r.extraCosts/r.qty)+' per unit)';
+[f(r.total),f(r.perUnit),r.pctOfProduct==null?'-':f(r.pctOfProduct)+'%',f(r.extraCosts),f(r.duty),f(r.goods)].forEach(function(v,i){$(OUT[i]).textContent=v});
+r.lines.forEach(function(l){var tr=document.createElement('tr');[l.name,l.qty.toLocaleString(),f(l.value),f(l.shared),f(l.duty),f(l.landed),f(l.perUnit),l.upliftPct==null?'-':Math.round(l.upliftPct*10)/10+'%'].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)});
+$('note').textContent='Shared costs '+f(r.sharedCosts)+' split by '+(r.alloc==='qty'?'quantity':'value')+'. Duty '+f(r.duty)+' on a dutiable value of '+f(r.dutiable)+(r.dutyBase==='cif'?' (goods + freight + insurance).':' (goods only).')}
+function set(v){IDS.forEach(function(k){if(k in v)$(k).value=v[k]});if(v.lines)for(var i=0;i<C.MAX;i++){var l=v.lines[i]||{};$('n'+i).value=l.name||'';$('c'+i).value=l.cost==null?'':l.cost;$('q'+i).value=l.qty==null?'':l.qty}update()}
+$('ex3').onclick=function(){set(C.EXAMPLE3)};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

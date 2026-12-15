@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Landed Cost Per Unit (Freight, Duty and Fees)</title>
+<meta name="description" content="Work out landed cost per unit: product cost, freight, insurance, import duty and fees, shared freight split by value or quantity, with an Excel layout.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-landed-cost-per-unit.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Landed Cost Per Unit (Freight, Duty and Fees) | JH Labs">
+<meta property="og:description" content="Work out landed cost per unit: product cost, freight, insurance, import duty and fees, shared freight split by value or quantity, with an Excel layout.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-landed-cost-per-unit.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Landed Cost Per Unit (Freight, Duty and Fees)",
+ "description": "Work out landed cost per unit: product cost, freight, insurance, import duty and fees, shared freight split by value or quantity, with an Excel layout.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-landed-cost-per-unit.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the landed cost formula?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Landed cost = product cost + freight + insurance + import duty + brokerage and other fees. Per unit, divide by the units shipped. 500 units at 12 with 1,200 freight, 60 insurance, 300 duty, 250 brokerage and 90 other fees land at 7,900, or 15.80 per unit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is import VAT or GST part of landed cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually not, if your business is registered and can claim it back, because it is refunded or offset later. If you cannot reclaim it, it is a real cost and belongs in the landed cost like duty."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I split freight between several products?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Allocate it by each product's share of the shipment value, its share of the units, or its share of the weight or volume. For 300 lamps at 20, 400 bulbs at 5 and 40 shades at 50 sharing 1,600 of costs with 5% duty, a bulb lands at 6.05 by value but 7.41 by quantity."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does landed cost matter for pricing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because margin should be measured on what the product really costs. Selling at 30 an item that costs 12 from the supplier looks like a 60% margin, but on the landed cost of 15.80 the margin is 47.33%."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Landed Cost Per Unit (Freight, Duty and Fees)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>The price on the supplier's invoice is not what a product costs you. By the time it reaches your shelf you have paid for shipping, insurance, import duty, a customs broker and a handful of smaller fees. Together these are the landed cost, and on small, cheap or heavy items they can add a third or more to the product price. This guide gives the formula, works through a single-product shipment, shows how to split shared freight across several products and sets the whole thing up in Excel. The figures are illustrative, checked with the code behind our free calculator; duty rules differ by country, so use your own rates.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/landed-cost-calculator.html">Landed Cost Calculator</a> takes up to 10 products with their unit cost and quantity, plus freight, insurance, duty and fees, and gives the total landed cost, the cost per unit and the split by product.</p></aside>
+
+<h2>The formula</h2>
+<pre><code>Landed cost = product cost
+            + freight + insurance
+            + import duty
+            + customs brokerage + other fees
+
+Landed cost per unit = landed cost / units</code></pre>
+<p>It also helps to express the result against the product cost: landed cost / product cost x 100. A figure of 132% means every 1.00 you pay the supplier really costs 1.32.</p>
+
+<h2>Step 1: the product cost</h2>
+<p>Start with unit cost x quantity from the supplier's invoice. Check what the price includes. A price quoted "ex works" leaves you to pay for collection and export handling at origin; a price quoted "free on board" (FOB) includes getting the goods onto the ship. Whatever the supplier does not pay for, you add as freight or fees below.</p>
+<p>Our example: 500 units at 12.00 each, so the product cost is <strong>6,000</strong>.</p>
+
+<h2>Step 2: freight and insurance</h2>
+<p>Freight is the cost of moving the goods to your door: the international leg by sea, air or courier, plus local delivery from the port or airport. Insurance is often a small percentage of the goods value. In the example, freight is <strong>1,200</strong> and insurance <strong>60</strong> (1% of the goods).</p>
+
+<h2>Step 3: import duty</h2>
+<p>Duty is a percentage of a "dutiable value", and both parts depend on where you import:</p>
+<ul>
+<li><strong>The rate</strong> depends on the product's tariff classification (its HS code), the country it comes from and any trade agreement. It can be zero.</li>
+<li><strong>The dutiable value</strong> is the goods value in some countries and the CIF value (cost + insurance + freight) in others.</li>
+<li><strong>Low-value thresholds</strong> mean small shipments may pay no duty at all.</li>
+</ul>
+<pre><code>Duty on goods value:  6,000 x 5%                    = 300
+Duty on CIF value:   (6,000 + 1,200 + 60) x 5%      = 363</code></pre>
+<p>The example uses 5% on the goods value: <strong>300</strong>. Import VAT or GST is normally left out of landed cost if your business can claim it back; if it cannot, add it here as well.</p>
+
+<h2>Step 4: brokerage and other fees</h2>
+<p>A customs broker charges for preparing the import entry, and there are often port, terminal, handling, storage and bank or currency conversion fees. In the example, brokerage is <strong>250</strong> and other fees <strong>90</strong>.</p>
+
+<h2>Putting it together</h2>
+<table>
+<thead><tr><th>Cost</th><th>Amount</th><th>Per unit</th></tr></thead>
+<tbody>
+<tr><td>Product cost (500 x 12)</td><td>6,000.00</td><td>12.00</td></tr>
+<tr><td>Freight</td><td>1,200.00</td><td>2.40</td></tr>
+<tr><td>Insurance</td><td>60.00</td><td>0.12</td></tr>
+<tr><td>Duty (5% of goods)</td><td>300.00</td><td>0.60</td></tr>
+<tr><td>Brokerage</td><td>250.00</td><td>0.50</td></tr>
+<tr><td>Other fees</td><td>90.00</td><td>0.18</td></tr>
+<tr><td><strong>Landed cost</strong></td><td><strong>7,900.00</strong></td><td><strong>15.80</strong></td></tr>
+</tbody></table>
+<p>The landed cost is 131.67% of the product cost: the extras add 3.80 to every 12.00 unit. Freight alone adds 2.40, which is why it pays to compare shipping quotes and to ship fuller loads. If duty were charged on the CIF value, the total would be 7,963, or 15.93 per unit.</p>
+
+<h2>Several products in one shipment</h2>
+<p>When one shipment carries several products, the freight, insurance and fees are shared costs and must be split. Take three products sharing the same 1,600 of freight, insurance, brokerage and fees, with 5% duty on each product's own value:</p>
+<table>
+<thead><tr><th>Product</th><th>Units x cost</th><th>Value</th><th>Per unit, split by value</th><th>Per unit, split by quantity</th></tr></thead>
+<tbody>
+<tr><td>Lamp</td><td>300 x 20</td><td>6,000</td><td>24.20 (+21%)</td><td>23.16 (+15.8%)</td></tr>
+<tr><td>Bulb</td><td>400 x 5</td><td>2,000</td><td>6.05 (+21%)</td><td>7.41 (+48.2%)</td></tr>
+<tr><td>Shade</td><td>40 x 50</td><td>2,000</td><td>60.50 (+21%)</td><td>54.66 (+9.3%)</td></tr>
+</tbody></table>
+<p>Either way the shipment lands at 12,100 in total; only the split changes. <strong>By value</strong>, every product gets the same 21% uplift, which suits goods of similar size and weight. <strong>By quantity</strong>, every unit carries the same 2.16 of shared costs, which loads cheap items heavily: the bulb's landed cost jumps 48%. If freight is charged on weight or volume and your products differ a lot, splitting by weight or volume is the most accurate; enter the weights as the "units" in a spreadsheet to do this.</p>
+
+<h2>The Excel version</h2>
+<p>List the products in rows 2 to 4: name in A, unit cost in B, quantity in C. Put the total shared costs (freight + insurance + brokerage + other) in K1 and the duty rate in K2. Then fill these down:</p>
+<pre><code>D2  Value:        =B2*C2
+E2  Share:        =D2/SUM(D$2:D$4)      (by quantity: =C2/SUM(C$2:C$4))
+F2  Shared costs: =E2*$K$1
+G2  Duty:         =D2*$K$2
+H2  Landed cost:  =D2+F2+G2
+I2  Per unit:     =H2/C2</code></pre>
+<p>For duty on the CIF value, use <code>=(D2+E2*(freight+insurance))*$K$2</code> with the freight and insurance totals in their own cells. Check that <code>=SUM(H2:H4)</code> equals the product cost plus all the shipment costs; if it does not, a share is wrong.</p>
+
+<h2>Using landed cost in your prices</h2>
+<p>Margin should be worked out on the landed cost, not the supplier price. An item sold at 30.00 looks like it makes a 60% margin on its 12.00 price, but on its 15.80 landed cost the margin is (30 - 15.80) / 30 = 47.33%. Use the landed cost per unit as the cost in your pricing, inventory value and reorder decisions.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out the small fees.</strong> Brokerage, port and bank charges look minor but add up on every shipment.</li>
+<li><strong>Using last year's freight rate.</strong> Freight prices move; use the quote or invoice for this shipment.</li>
+<li><strong>Splitting everything by quantity</strong> when products differ hugely in value or size.</li>
+<li><strong>Guessing the duty rate.</strong> Confirm the classification and rate with your customs authority or broker.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the landed cost formula?</h3>
+<p>Landed cost = product cost + freight + insurance + import duty + brokerage and other fees. Per unit, divide by the units shipped. 500 units at 12 with 1,200 freight, 60 insurance, 300 duty, 250 brokerage and 90 other fees land at 7,900, or 15.80 per unit.</p>
+<h3>Is import VAT or GST part of landed cost?</h3>
+<p>Usually not, if your business is registered and can claim it back, because it is refunded or offset later. If you cannot reclaim it, it is a real cost and belongs in the landed cost like duty.</p>
+<h3>How do I split freight between several products?</h3>
+<p>Allocate it by each product's share of the shipment value, its share of the units, or its share of the weight or volume. For 300 lamps at 20, 400 bulbs at 5 and 40 shades at 50 sharing 1,600 of costs with 5% duty, a bulb lands at 6.05 by value but 7.41 by quantity.</p>
+<h3>Why does landed cost matter for pricing?</h3>
+<p>Because margin should be measured on what the product really costs. Selling at 30 an item that costs 12 from the supplier looks like a 60% margin, but on the landed cost of 15.80 the margin is 47.33%.</p>
+
+<h2>Work out your own landed cost</h2>
+<p>To run your own shipment, with up to 10 products and either split, use the free <a href="../tools/landed-cost-calculator.html">Landed Cost Calculator</a>. To set a price on the result, the <a href="../tools/profit-margin-calculator.html">Profit Margin Calculator</a> is the next step. To raise purchase orders and track what has been ordered, shipped and received, the <a href="https://jhlabs.gumroad.com/" data-product="po">Purchase Order Tracker &amp; PO Generator</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, not customs, tax or accounting advice. Duty rates and rules differ by country and product. The figures are illustrative examples in no particular currency.</p>
+
+<aside class="note"><p>Related: <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="reorder-point-safety-stock-formula.html">the reorder point and safety stock formula</a>, <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking in Excel</a>, <a href="how-to-calculate-gst-vat-add-remove.html">adding and removing GST/VAT</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

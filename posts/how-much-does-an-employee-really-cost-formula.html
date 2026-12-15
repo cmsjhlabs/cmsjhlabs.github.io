@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Does an Employee Really Cost? A Simple Formula</title>
+<meta name="description" content="Work out the true cost of an employee: pay, payroll taxes, retirement, benefits, equipment, training and hiring, per year and per productive hour, with Excel.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-much-does-an-employee-really-cost-formula.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How Much Does an Employee Really Cost? A Simple Formula | JH Labs">
+<meta property="og:description" content="Work out the true cost of an employee: pay, payroll taxes, retirement, benefits, equipment, training and hiring, per year and per productive hour, with Excel.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-much-does-an-employee-really-cost-formula.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How Much Does an Employee Really Cost? A Simple Formula",
+ "description": "Work out the true cost of an employee: pay, payroll taxes, retirement, benefits, equipment, training and hiring, per year and per productive hour, with Excel.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-much-does-an-employee-really-cost-formula.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for the true cost of an employee?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total cost = base pay x (1 + payroll tax % + retirement %) + benefits + equipment and software + training + recruiting cost / expected years. For a 60,000 salary at 5% and 10%, with 4,000, 2,500, 1,000 and 6,000 over 3 years: 60,000 x 1.15 + 9,500 = 78,500 a year."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate an employee's cost per hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the total yearly cost by productive hours: paid hours minus paid leave. 40 x 52 = 2,080 paid hours, less 25 days x 8 hours = 200, leaves 1,880. 78,500 / 1,880 = 41.76 an hour, against base pay of 28.85 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much more than salary does an employee cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the country and the benefits, so calculate it. In the worked example the total is 1.31 times the salary, and per productive hour it is 1.45 times base pay. Countries with high employer taxes or generous benefits can be well above that."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should paid leave be added to the cost of an employee?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is already in the salary, so do not add it again. Instead, take leave out of the hours: the same 78,500 spread over 1,880 working hours instead of 2,080 raises the hourly cost from 37.74 to 41.76."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How Much Does an Employee Really Cost? A Simple Formula</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>When a small business hires, the salary is the number everyone talks about. The cost to the business is higher: employer payroll taxes, retirement or pension contributions, benefits, a laptop and software, training and the cost of hiring in the first place. And because paid leave and public holidays are paid but not worked, each productive hour costs more again. This guide gives a simple formula for the true yearly cost, turns it into a cost per productive hour, and sets it up in Excel. The rates differ in every country, so the examples use round illustrative percentages; replace them with the ones that apply to you.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/employee-cost-calculator.html">True Cost of an Employee Calculator</a> takes a salary or hourly wage, your employer percentages, benefits, equipment, training, hiring cost and leave days, and gives the yearly total, the multiplier over pay and the cost per productive hour.</p></aside>
+
+<h2>The formula</h2>
+<pre><code>Total yearly cost = base pay
+                  + base pay x employer payroll tax %
+                  + base pay x employer retirement %
+                  + benefits + equipment and software + training
+                  + recruiting cost / expected years in the job
+
+Multiplier = total yearly cost / base pay</code></pre>
+<p>And for the hourly view:</p>
+<pre><code>productive hours = hours per week x 52 - paid leave days x hours per day
+cost per productive hour = total yearly cost / productive hours</code></pre>
+
+<h2>Step 1: base pay</h2>
+<p>For a salaried employee, base pay is the yearly salary. For an hourly employee, multiply the rate by the paid hours in a year: hourly rate x hours per week x 52. Use all 52 weeks, because paid leave is still paid. Our main example is a salary of <strong>60,000</strong> for a 40-hour week.</p>
+
+<h2>Step 2: employer payroll taxes and retirement</h2>
+<p>Most countries charge the employer something on top of wages: social security, payroll tax, national insurance or similar, plus compulsory or agreed retirement contributions (superannuation, pension, 401(k) match). These are the employer's share only, not the tax withheld from the employee's pay. Some have caps or thresholds, so check how yours work.</p>
+<pre><code>payroll taxes at 5%   = 60,000 x 5%  = 3,000
+retirement at 10%     = 60,000 x 10% = 6,000</code></pre>
+
+<h2>Step 3: benefits, equipment and training</h2>
+<p>Add the yearly cost of health cover, insurance and other benefits (4,000 in the example), equipment and software such as a laptop spread over its life, a phone and per-seat subscriptions (2,500), and courses, conferences or certifications (1,000).</p>
+
+<h2>Step 4: the cost of hiring</h2>
+<p>Recruiting is a one-off: advertising, agency fees, interview time and onboarding. Spread it over how long you expect the person to stay. A 6,000 hiring cost over 3 years is <strong>2,000</strong> a year. High staff turnover raises this line quickly: the same cost over 1 year is 6,000 a year.</p>
+
+<h2>Putting it together</h2>
+<table>
+<thead><tr><th>Cost</th><th>Per year</th><th>Share</th></tr></thead>
+<tbody>
+<tr><td>Salary</td><td>60,000</td><td>76%</td></tr>
+<tr><td>Payroll taxes (5%)</td><td>3,000</td><td>4%</td></tr>
+<tr><td>Retirement (10%)</td><td>6,000</td><td>8%</td></tr>
+<tr><td>Benefits</td><td>4,000</td><td>5%</td></tr>
+<tr><td>Equipment and software</td><td>2,500</td><td>3%</td></tr>
+<tr><td>Training</td><td>1,000</td><td>1%</td></tr>
+<tr><td>Recruiting (6,000 / 3 years)</td><td>2,000</td><td>3%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>78,500</strong></td><td></td></tr>
+</tbody></table>
+<p>That is 6,541.67 a month and <strong>1.31 times</strong> the salary. The 18,500 on top of pay is the number to budget for, not just the 60,000 on the job advert.</p>
+
+<h2>Cost per productive hour</h2>
+<p>A 40-hour week for 52 weeks is 2,080 paid hours. But not all of them are worked. With 25 days of paid leave and public holidays at 8 hours a day, 200 hours are paid but not worked:</p>
+<pre><code>productive hours  = 2,080 - 25 x 8     = 1,880
+cost per hour     = 78,500 / 1,880     = 41.76
+base pay per hour = 60,000 / 2,080     = 28.85</code></pre>
+<p>So each productive hour costs 41.76, which is <strong>1.45 times</strong> the base hourly rate. Spread over all 2,080 paid hours, the cost would be 37.74; taking leave out adds about 4 an hour. The leave itself is worth 200 x 28.85 = 5,769 of the salary, which is why it pays to track leave balances properly.</p>
+<p>If the person's time is billed to clients, go one step further. If only 75% of productive hours are billable, that is 1,410 hours, and every billable hour needs to cover 78,500 / 1,410 = 55.67 before any overhead or profit.</p>
+
+<h2>An hourly employee</h2>
+<p>For someone paid 30 an hour for 40 hours a week, base pay is 30 x 40 x 52 = 62,400. With the same percentages and the same 9,500 of benefits, equipment, training and recruiting:</p>
+<pre><code>62,400 + 3,120 + 6,240 + 9,500 = 81,260
+81,260 / 1,880 hours           = 43.22 per productive hour</code></pre>
+
+<h2>The Excel version</h2>
+<p>Put the inputs in column B: salary in B1, payroll tax % in B2, retirement % in B3, benefits in B4, equipment in B5, training in B6, recruiting in B7, expected years in B8, hours per week in B9, days per week in B10 and leave days in B11. Then:</p>
+<pre><code>Total cost:         =B1*(1+B2+B3)+B4+B5+B6+B7/B8
+Multiplier:         =B13/B1
+Productive hours:   =B9*52-B11*B9/B10
+Cost per hour:      =B13/B15</code></pre>
+<p>Here B13 holds the total and B15 the productive hours. For the example, the total is 78,500, the multiplier 1.31 and the cost per hour 41.76. For an hourly employee, replace B1 with <code>=rate*B9*52</code>. Put each role in its own column to compare hires side by side.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Adding paid leave as an extra cost.</strong> It is already in the salary. Take it out of the hours instead.</li>
+<li><strong>Forgetting the hiring cost,</strong> or spreading it over an unrealistically long stay.</li>
+<li><strong>Using someone else's multiplier.</strong> Rules of thumb travel badly between countries and industries; work out your own.</li>
+<li><strong>Counting the employee's own tax.</strong> Income tax withheld from pay is part of the salary, not an extra employer cost.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for the true cost of an employee?</h3>
+<p>Total cost = base pay x (1 + payroll tax % + retirement %) + benefits + equipment and software + training + recruiting cost / expected years. For a 60,000 salary at 5% and 10%, with 4,000, 2,500, 1,000 and 6,000 over 3 years: 60,000 x 1.15 + 9,500 = 78,500 a year.</p>
+<h3>How do I calculate an employee's cost per hour?</h3>
+<p>Divide the total yearly cost by productive hours: paid hours minus paid leave. 40 x 52 = 2,080 paid hours, less 25 days x 8 hours = 200, leaves 1,880. 78,500 / 1,880 = 41.76 an hour, against base pay of 28.85 an hour.</p>
+<h3>How much more than salary does an employee cost?</h3>
+<p>It depends on the country and the benefits, so calculate it. In the worked example the total is 1.31 times the salary, and per productive hour it is 1.45 times base pay. Countries with high employer taxes or generous benefits can be well above that.</p>
+<h3>Should paid leave be added to the cost of an employee?</h3>
+<p>It is already in the salary, so do not add it again. Instead, take leave out of the hours: the same 78,500 spread over 1,880 working hours instead of 2,080 raises the hourly cost from 37.74 to 41.76.</p>
+
+<h2>Work out your own numbers</h2>
+<p>To run your own figures, salaried or hourly, use the free <a href="../tools/employee-cost-calculator.html">True Cost of an Employee Calculator</a>. To convert between hourly pay and salary first, the <a href="../tools/hourly-to-salary-calculator.html">Hourly to Salary Calculator</a> helps. To keep track of the leave days that drive the cost per hour, the <a href="https://jhlabs.gumroad.com/l/xdctf" data-product="leave">Employee Leave &amp; PTO Tracker 2027</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, not tax, payroll or legal advice. Employer taxes, retirement contributions and leave rules differ by country and employer. The figures are illustrative examples in no particular currency.</p>
+
+<aside class="note"><p>Related: <a href="hourly-to-salary-conversion-formula.html">converting hourly pay to salary</a>, <a href="how-to-calculate-overtime-pay.html">how to calculate overtime pay</a>, <a href="employee-shift-schedule-excel-overnight-hours-labour-cost.html">shift schedules and labour cost</a>, <a href="employee-leave-tracker-excel-working-days-balances.html">an employee leave tracker in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
