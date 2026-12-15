@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make a Simple Profit and Loss Statement in Excel</title>
+<meta name="description" content="Make a simple profit and loss statement in Excel: SUMIFS by category and month, gross, operating and net profit, margins and a variance column on last month.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/simple-profit-and-loss-statement-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Simple Profit and Loss Statement in Excel | JH Labs">
+<meta property="og:description" content="Make a simple profit and loss statement in Excel: SUMIFS by category and month, gross, operating and net profit, margins and a variance column on last month.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/simple-profit-and-loss-statement-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Simple Profit and Loss Statement in Excel",
+ "description": "Make a simple profit and loss statement in Excel: SUMIFS by category and month, gross, operating and net profit, margins and a variance column on last month.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/simple-profit-and-loss-statement-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for net profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Net profit = revenue - cost of sales - operating expenses + other income - other expenses. With 50,000 revenue, 23,500 cost of sales, 16,000 operating expenses, 50 interest received and 400 loan interest, net profit is 10,150, a net margin of 20.3%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total each category by month in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use SUMIFS with a category and a date range: =SUMIFS(Tx[Amount],Tx[Category],$A5,Tx[Date],\">=\"&C$3,Tx[Date],\"<\"&EDATE(C$3,1)), where C3 holds the first day of the month. Fill it across the months and down the categories."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between gross profit and net profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gross profit only takes off the cost of sales: 50,000 revenue less 23,500 is 26,500, a 53% gross margin. Net profit also takes off operating expenses and other income and costs such as loan interest, leaving 10,150, or 20.3% of revenue."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the change from last month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract last month from this month and divide by the absolute value of last month: =IF(D22=0,\"\",(C22-D22)/ABS(D22)). Net profit going from 8,270 to 10,150 is +1,880, or +22.73%."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Simple Profit and Loss Statement in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>A profit and loss statement (P&amp;L, or income statement) answers the most basic business question: did we make money this month, and where did it go? You do not need accounting software to produce a useful one. A list of transactions with a category on each, a few <code>SUMIFS</code> formulas and a fixed layout will give you revenue, gross profit, operating profit and net profit with their margins, and a comparison with last month. This guide builds that sheet and works through an example. It is a general bookkeeping aid, not accounting or tax advice; the figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/profit-and-loss-calculator.html">Profit and Loss Calculator</a> takes up to 15 lines, sets them out as a statement with margins and compares them with a prior period.</p></aside>
+
+<h2>The structure of a P&amp;L</h2>
+<pre><code>Revenue
+- Cost of sales
+= Gross profit                (gross margin = gross profit / revenue)
+- Operating expenses
+= Operating profit            (operating margin = operating profit / revenue)
++ Other income - other expenses
+= Net profit                  (net margin = net profit / revenue)</code></pre>
+<p>Each level tells you something different. <strong>Gross profit</strong> shows whether you sell things for enough more than they cost you. <strong>Operating profit</strong> shows whether that gross profit covers the cost of running the business. <strong>Net profit</strong> adds the items that are not part of day-to-day trading, such as interest received on savings and interest paid on loans. Income tax is often shown as a last line below net profit before tax.</p>
+
+<h2>What goes where</h2>
+<ul>
+<li><strong>Revenue</strong>: sales of products and services, net of refunds and discounts. If you are registered for GST or VAT, leave out the tax you collect: it belongs to the tax office.</li>
+<li><strong>Cost of sales</strong> (cost of goods sold): the costs that rise and fall with each sale, such as stock sold, materials, packaging, shipping to customers, payment processing fees and direct labour on jobs.</li>
+<li><strong>Operating expenses</strong>: the costs of running the business whatever you sell, such as rent, office and admin wages, marketing, software, insurance, phone and accounting fees.</li>
+<li><strong>Other income and expenses</strong>: interest received, interest on loans, one-off gains or losses.</li>
+</ul>
+
+<h2>Step 1: a transactions table</h2>
+<p>Keep every income and expense in one table with four columns: Date, Description, Category and Amount, with amounts entered as positive numbers. Press <strong>Ctrl+T</strong> to make it an Excel Table and name it <code>Tx</code>; new rows are then picked up by the formulas automatically. Use a data validation drop-down on the Category column so that "Marketing" is never typed as "Advertising" one week and "marketing " the next.</p>
+
+<h2>Step 2: the statement sheet</h2>
+<p>On a second sheet, put the first day of each month across row 3 (for example C3 = 1 Nov 2026, D3 = 1 Dec 2026) and the categories down column A, grouped by section. Each cell adds up one category for one month:</p>
+<pre><code>=SUMIFS(Tx[Amount],Tx[Category],$A5,Tx[Date],"&gt;="&amp;C$3,Tx[Date],"&lt;"&amp;EDATE(C$3,1))</code></pre>
+<p>The <code>$A5</code> locks the column so the category stays fixed as you fill right; <code>C$3</code> locks the row so the month stays fixed as you fill down. <code>EDATE(C$3,1)</code> is the first day of the next month, so the date test catches every day of the month without worrying about 28, 30 or 31 days.</p>
+<p>Then add the subtotal rows. With revenue lines in rows 5 and 6, cost of sales in 8 and 9, operating expenses in 12 to 16, other income in 20 and other expenses in 21:</p>
+<pre><code>C7   Total revenue          =SUM(C5:C6)
+C10  Total cost of sales    =SUM(C8:C9)
+C11  Gross profit           =C7-C10
+C17  Total operating exp.   =SUM(C12:C16)
+C18  Operating profit       =C11-C17
+C22  Net profit             =C18+C20-C21</code></pre>
+<p>Put the margins in a small block underneath, for example gross margin in row 24, operating margin in row 25 and net margin in row 26:</p>
+<pre><code>C24  Gross margin       =IF(C$7=0,"",C11/C$7)
+C25  Operating margin   =IF(C$7=0,"",C18/C$7)
+C26  Net margin         =IF(C$7=0,"",C22/C$7)</code></pre>
+<p>Format them as percentages. The <code>IF(C$7=0,"",...)</code> wrapper keeps a month with no sales from showing <code>#DIV/0!</code>.</p>
+
+<h2>Worked example</h2>
+<table>
+<thead><tr><th>Line</th><th>This month</th><th>Last month</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>Product sales</td><td>42,000</td><td>38,000</td><td>+4,000</td></tr>
+<tr><td>Service income</td><td>8,000</td><td>7,000</td><td>+1,000</td></tr>
+<tr><td><strong>Total revenue</strong></td><td><strong>50,000</strong></td><td><strong>45,000</strong></td><td>+5,000 (+11.11%)</td></tr>
+<tr><td>Cost of goods sold</td><td>21,000</td><td>19,500</td><td>+1,500</td></tr>
+<tr><td>Shipping and packaging</td><td>2,500</td><td>2,200</td><td>+300</td></tr>
+<tr><td><strong>Gross profit</strong></td><td><strong>26,500</strong> (53.00%)</td><td><strong>23,300</strong> (51.78%)</td><td>+3,200 (+13.73%)</td></tr>
+<tr><td>Wages, rent, marketing, software, other</td><td>16,000</td><td>14,650</td><td>+1,350</td></tr>
+<tr><td><strong>Operating profit</strong></td><td><strong>10,500</strong> (21.00%)</td><td><strong>8,650</strong> (19.22%)</td><td>+1,850 (+21.39%)</td></tr>
+<tr><td>Interest received</td><td>50</td><td>40</td><td>+10</td></tr>
+<tr><td>Loan interest</td><td>400</td><td>420</td><td>-20</td></tr>
+<tr><td><strong>Net profit</strong></td><td><strong>10,150</strong> (20.30%)</td><td><strong>8,270</strong> (18.38%)</td><td>+1,880 (+22.73%)</td></tr>
+</tbody></table>
+<p>Revenue grew 11.11% but net profit grew 22.73%, because most operating costs did not grow with sales: rent stayed at 3,000 and wages rose only 500. The gross margin also improved from 51.78% to 53.00%. The one cost line that jumped is marketing, from 1,500 to 2,200 (+46.67%); whether that was worth it depends on how much of the extra 5,000 in sales it brought in.</p>
+
+<h2>Step 3: the comparison columns</h2>
+<p>With last month in column D, add a change and a change % column:</p>
+<pre><code>E22  Change      =C22-D22
+F22  Change %    =IF(D22=0,"",(C22-D22)/ABS(D22))
+E26  Net margin change, in percentage points   =(C26-D26)*100</code></pre>
+<p><code>ABS</code> in the % formula keeps the sign meaningful when last month was a loss: going from &minus;2,000 to +1,000 shows as +150%, not &minus;150%. Remember that for cost lines an increase is bad news, so a "+9.22%" on operating expenses is unfavourable while the same figure on revenue is favourable. Many people colour the change column with conditional formatting, using separate rules for the income and cost rows.</p>
+
+<h2>Step 4: check that it adds up</h2>
+<p>Add one check cell that compares the statement with the raw data: total income minus total costs in the transactions table should equal net profit. If the categories are spelled exactly as in the drop-down, <code>=SUMIFS(Tx[Amount],Tx[Category],"Product sales")</code> and friends will all be caught; a category missing from the statement is the usual cause of a difference. A quick <code>COUNTIF</code> of each category, or a pivot table of the transactions by category, shows any that have slipped through.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Loan repayments as an expense.</strong> Only the interest is an expense; the principal repaid reduces the loan.</li>
+<li><strong>Owner drawings as wages.</strong> Money a sole trader takes out for themselves is not a business expense.</li>
+<li><strong>Equipment as a one-month cost.</strong> A laptop or vehicle is usually spread over its life as depreciation.</li>
+<li><strong>Sales tax in revenue.</strong> GST or VAT collected is not your income if you are registered.</li>
+<li><strong>Mixing timing.</strong> A cash-based sheet records items when paid; an accrual-based one when earned or incurred. Pick one and stick to it, especially for big annual bills such as insurance.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for net profit?</h3>
+<p>Net profit = revenue - cost of sales - operating expenses + other income - other expenses. With 50,000 revenue, 23,500 cost of sales, 16,000 operating expenses, 50 interest received and 400 loan interest, net profit is 10,150, a net margin of 20.3%.</p>
+<h3>How do I total each category by month in Excel?</h3>
+<p>Use SUMIFS with a category and a date range: =SUMIFS(Tx[Amount],Tx[Category],$A5,Tx[Date],&quot;&gt;=&quot;&amp;C$3,Tx[Date],&quot;&lt;&quot;&amp;EDATE(C$3,1)), where C3 holds the first day of the month. Fill it across the months and down the categories.</p>
+<h3>What is the difference between gross profit and net profit?</h3>
+<p>Gross profit only takes off the cost of sales: 50,000 revenue less 23,500 is 26,500, a 53% gross margin. Net profit also takes off operating expenses and other income and costs such as loan interest, leaving 10,150, or 20.3% of revenue.</p>
+<h3>How do I calculate the change from last month?</h3>
+<p>Subtract last month from this month and divide by the absolute value of last month: =IF(D22=0,&quot;&quot;,(C22-D22)/ABS(D22)). Net profit going from 8,270 to 10,150 is +1,880, or +22.73%.</p>
+
+<h2>Build your own statement</h2>
+<p>To set out your own figures as a statement with margins and a prior-period comparison, use the free <a href="../tools/profit-and-loss-calculator.html">Profit and Loss Calculator</a>. To compare actual results with a budget rather than last month, see <a href="budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual variance analysis</a>. To keep a profit and loss statement month by month with a year-to-date total, the <a href="https://jhlabs.gumroad.com/" data-product="pnl">Monthly Profit &amp; Loss Statement</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General bookkeeping information only, not accounting or tax advice. Statements for tax returns, lenders or investors follow accounting rules that differ by country; check with your accountant. The figures are illustrative examples in no particular currency.</p>
+
+<aside class="note"><p>Related: <a href="budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual variance analysis</a>, <a href="three-statement-financial-model-excel-startup-projections.html">a three-statement financial model in Excel</a>, <a href="online-shop-profit-tracker-excel-fees-cogs-net-profit.html">an online shop profit tracker</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="cash-flow-forecast-13-week-excel.html">a 13-week cash flow forecast</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

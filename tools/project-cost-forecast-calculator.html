@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Cost Forecast Calculator: Estimate at Completion (EAC)</title>
+<meta name="description" content="Free project cost forecast calculator: estimate at completion two ways from budget, actual cost and % complete, with CPI, variance and contingency left.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/project-cost-forecast-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Project Cost Forecast Calculator: Estimate at Completion (EAC) (Free) | JH Labs">
+<meta property="og:description" content="Free project cost forecast calculator: estimate at completion two ways from budget, actual cost and % complete, with CPI, variance and contingency left.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/project-cost-forecast-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Project Cost Forecast (EAC) Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/project-cost-forecast-calculator.html",
+ "description": "Free project cost forecast calculator: estimate at completion two ways from budget, actual cost and % complete, with CPI, variance and contingency left.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate estimate at completion (EAC)?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Two common formulas use the budget (BAC), the actual cost to date (AC) and the earned value (EV = BAC x % complete). If the remaining work will cost what was budgeted, EAC = AC + (BAC - EV). If it will run at the same cost efficiency as so far, EAC = BAC / CPI, where CPI = EV / AC. A 200,000 project 40% complete with 90,000 spent has EV 80,000, so EAC is 210,000 by the first method and 225,000 by the second."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the cost performance index (CPI)?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "CPI = earned value / actual cost. It shows how much budgeted work you get for each 1.00 spent. With 80,000 of work earned for 90,000 spent, CPI is 0.89: every 1.00 has delivered 0.89 of planned work. Below 1 means over budget so far; above 1 means under budget."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which EAC method should I use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use AC + (BAC - EV) when the overspend so far was a one-off that will not repeat, and BAC / CPI when the cause is still there, such as higher rates or lower productivity. Many teams report both as a range: in the example, 210,000 to 225,000 against a 200,000 budget."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much contingency is left?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Contingency used is the forecast overrun on the base budget, up to the contingency held. With a 20,000 contingency, an EAC of 210,000 uses 10,000 and leaves 10,000. An EAC of 225,000 uses all 20,000 and is still 5,000 over the total of budget plus contingency."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Project Cost Forecast (EAC) Calculator</h1>
+<p>Will the project finish on budget? Enter the budget, the actual cost so far, the costs already committed (orders placed but not yet invoiced), how complete the work is and any contingency held. The calculator gives the estimate at completion (EAC) by two standard earned value methods, the variance at completion, the cost performance index and how much contingency the forecast uses and leaves.</p>
+<section class="tool" aria-label="Project cost forecast calculator">
+<div class="grid2">
+<div><label for="budget">Budget at completion (BAC), excluding contingency</label><input id="budget" type="number" min="0" step="any" inputmode="decimal" value="200000"></div>
+<div><label for="contingency">Contingency held (optional)</label><input id="contingency" type="number" min="0" step="any" inputmode="decimal" value="20000"></div>
+<div><label for="actual">Actual cost to date (AC)</label><input id="actual" type="number" min="0" step="any" inputmode="decimal" value="90000"></div>
+<div><label for="committed">Committed, not yet spent (optional)</label><input id="committed" type="number" min="0" step="any" inputmode="decimal" value="30000"></div>
+<div><label for="pctComplete">Work complete (%)</label><input id="pctComplete" type="number" min="0" max="100" step="any" inputmode="decimal" value="40"></div>
+</div>
+<button type="button" id="exUnder">Under-budget example</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oEac1">-</b><span>EAC, remaining work at budget rate</span></div>
+<div><b id="oEac2">-</b><span>EAC, remaining work at CPI</span></div>
+<div><b id="oVac">-</b><span id="lVac">Variance at completion</span></div>
+<div><b id="oCpi">-</b><span id="lCpi">Cost performance index (CPI)</span></div>
+<div><b id="oEv">-</b><span id="lEv">Earned value</span></div>
+<div><b id="oCont">-</b><span id="lCont">Contingency left</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Forecast</th><th>Budget-rate method</th><th>CPI method</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Earned value (EV)</strong> = budget &times; % complete: the budgeted cost of the work done so far.</li>
+<li><strong>Cost performance index (CPI)</strong> = EV / actual cost. Below 1.00 means the work done has cost more than planned. <strong>Cost variance</strong> = EV &minus; actual cost.</li>
+<li><strong>EAC, budget-rate method</strong> = actual cost + (budget &minus; EV). The overspend so far stays, but the rest costs what was planned.</li>
+<li><strong>EAC, CPI method</strong> = budget / CPI. The rest of the work runs at the same cost efficiency as so far.</li>
+<li><strong>Variance at completion (VAC)</strong> = budget &minus; EAC; negative is an overrun. <strong>Contingency used</strong> is the overrun, up to the contingency held; what is left can go negative if the forecast exceeds budget plus contingency.</li>
+<li><strong>Committed costs</strong> are part of the cost still to come: EAC &minus; actual &minus; committed is the forecast spend not yet committed. If it is negative, the forecast is lower than what is already spent or ordered, so it is too low.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A 200,000 project is 40% complete with 90,000 spent, so the earned value is <strong>80,000</strong> and the CPI is 80,000 / 90,000 = <strong>0.89</strong>. At the budget rate, EAC = 90,000 + (200,000 &minus; 80,000) = <strong>210,000</strong>, a 10,000 overrun that takes half of the 20,000 contingency. At the CPI, EAC = 200,000 / 0.8889 = <strong>225,000</strong>: a 25,000 overrun that uses all the contingency and is 5,000 over the 220,000 total. With 90,000 spent and 30,000 committed, 90,000 to 105,000 of the forecast is not yet committed.</p>
+<p class="meta">A forecasting aid that gives estimates from the figures you enter, not a guarantee of the final cost. The % complete is the input that matters most: base it on work actually done (measured quantities or finished milestones), not on money or time spent. Figures are in whatever currency you enter. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method step by step, with Excel formulas? Read <a href="../posts/forecast-project-cost-at-completion-eac-excel.html">how to forecast project cost at completion (EAC) in Excel</a>. To compare budget and actual line by line, try the <a href="budget-variance-calculator.html">budget vs actual variance calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate estimate at completion (EAC)?</h3>
+<p>Two common formulas use the budget (BAC), the actual cost to date (AC) and the earned value (EV = BAC x % complete). If the remaining work will cost what was budgeted, EAC = AC + (BAC - EV). If it will run at the same cost efficiency as so far, EAC = BAC / CPI, where CPI = EV / AC. A 200,000 project 40% complete with 90,000 spent has EV 80,000, so EAC is 210,000 by the first method and 225,000 by the second.</p>
+<h3>What is the cost performance index (CPI)?</h3>
+<p>CPI = earned value / actual cost. It shows how much budgeted work you get for each 1.00 spent. With 80,000 of work earned for 90,000 spent, CPI is 0.89: every 1.00 has delivered 0.89 of planned work. Below 1 means over budget so far; above 1 means under budget.</p>
+<h3>Which EAC method should I use?</h3>
+<p>Use AC + (BAC - EV) when the overspend so far was a one-off that will not repeat, and BAC / CPI when the cause is still there, such as higher rates or lower productivity. Many teams report both as a range: in the example, 210,000 to 225,000 against a 200,000 budget.</p>
+<h3>How much contingency is left?</h3>
+<p>Contingency used is the forecast overrun on the base budget, up to the contingency held. With a 20,000 contingency, an EAC of 210,000 uses 10,000 and leaves 10,000. An EAC of 225,000 uses all 20,000 and is still 5,000 over the total of budget plus contingency.</p>
+<p>To track a project's budget, actuals, commitments and forecast by cost line, the <a href="https://jhlabs.gumroad.com/" data-product="projbudget">Project Budget &amp; Cost Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/forecast-project-cost-at-completion-eac-excel.html">forecasting project cost at completion in Excel</a>, <a href="../posts/home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a renovation budget with contingency</a>, the <a href="budget-variance-calculator.html">budget vs actual variance calculator</a>, the <a href="risk-matrix-calculator.html">risk matrix calculator</a>, the <a href="working-days-calculator.html">working days calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="project-eac-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=ProjectEacCalc,D=C.DEFAULTS,IDS=['budget','contingency','actual','committed','pctComplete'],OUT=['oEac1','oEac2','oVac','oCpi','oEv','oCont'];
+var LBL={budget:'the budget (above 0)',contingency:'the contingency (0 or more)',actual:'the actual cost to date (0 or more)',committed:'the committed costs (0 or more)',pctComplete:'the % complete (0 to 100)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function sg(n){return n==null||!isFinite(n)?'-':(n>0?'+':'')+f(n)}
+function update(){var o={};IDS.forEach(function(k){o[k]=$(k).value});var r=C.calculate(o),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var a=r.budgetRate,b=r.cpiMethod,worst=b&&b.eac>a.eac?b:a;
+$('lVac').textContent='Variance at completion ('+(b?'range':'budget-rate method')+(worst.vac<0?', negative = overrun':'')+')';
+$('lCpi').textContent='Cost performance index (CPI)'+(r.cpi==null?'':r.cpi<1?': over budget so far':r.cpi>1?': under budget so far':': on budget');
+$('lEv').textContent='Earned value (cost variance '+sg(r.costVariance)+')';
+$('lCont').textContent=r.contingency?'Contingency left, of '+f(r.contingency)+(b?' (higher EAC)':''):'Contingency left (none entered)';
+[f(a.eac),b?f(b.eac):'-',b&&Math.abs(b.vac-a.vac)>0.005?sg(Math.min(a.vac,b.vac))+' to '+sg(Math.max(a.vac,b.vac)):sg(a.vac),r.cpi==null?'-':r.cpi.toFixed(2),f(r.earned),r.contingency?sg(worst.contingencyLeft):'-'].forEach(function(v,i){$(OUT[i]).textContent=v});
+[['Estimate at completion (EAC)','eac',f],['Variance at completion (VAC)','vac',sg],['VAC as % of budget','vacPct',function(n){return sg(n)+'%'}],['Still to spend (EAC - actual)','toSpend',f],['Not yet committed','uncommitted',f],['Contingency used','contingencyUsed',f],['Contingency left','contingencyLeft',sg],['Over budget + contingency by','overTotal',f]].forEach(function(row){var tr=document.createElement('tr');
+[row[0],row[2](a[row[1]]),b?row[2](b[row[1]]):'-'].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)});
+var w=[];if(r.pctComplete===0)w.push('At 0% complete there is no earned value, so the CPI method cannot be used yet.');else if(r.actual===0)w.push('With no actual cost yet, the CPI cannot be worked out.');
+if(a.belowCommitted||(b&&b.belowCommitted))w.push('A forecast is below the '+f(r.exposure)+' already spent or committed: check the % complete.');
+$('note').textContent=f(r.actual)+' spent is '+f(r.spentPct)+'% of the budget for '+r.pctComplete+'% of the work. Spent plus committed: '+f(r.exposure)+'. '+w.join(' ')}
+function set(v){IDS.forEach(function(k){if(k in v)$(k).value=String(v[k])});update()}
+$('exUnder').onclick=function(){set(C.EXAMPLE_UNDER)};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

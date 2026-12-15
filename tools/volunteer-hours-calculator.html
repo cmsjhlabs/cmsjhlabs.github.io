@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer Hours Value Calculator: Totals, Value and Fill Rate</title>
+<meta name="description" content="Free volunteer hours calculator: total hours for up to 15 volunteers, estimated value at your own hourly rate, average per volunteer and shift fill rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/volunteer-hours-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Volunteer Hours Value Calculator: Totals, Value and Fill Rate (Free) | JH Labs">
+<meta property="og:description" content="Free volunteer hours calculator: total hours for up to 15 volunteers, estimated value at your own hourly rate, average per volunteer and shift fill rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/volunteer-hours-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Volunteer Hours Value Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/volunteer-hours-calculator.html",
+ "description": "Free volunteer hours calculator: total hours for up to 15 volunteers, estimated value at your own hourly rate, average per volunteer and shift fill rate.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the value of volunteer hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the total hours by a value per hour that you choose and can explain, such as a published estimate for your country or the local wage for similar work. Five volunteers with 12.5, 8, 20, 4.5 and 15 hours give 60 hours; at 25 an hour that is an estimated 1,500. This calculator has no built-in official rate, so enter the one your organisation uses."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the average number of hours per volunteer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the total hours by the number of volunteers who logged hours in the period. 60 hours across 5 volunteers is 12 hours each on average, or 300 at 25 an hour. Leave people with no hours out of the count if you only want active volunteers, or enter 0 for them if you want everyone included."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the shift fill rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the shifts filled by the shifts you needed covered and multiply by 100. With 24 of 30 shifts filled, the fill rate is 24 / 30 x 100 = 80%, leaving 6 shifts open. If more people sign up than you need, the rate goes above 100% and the extra shifts are shown separately."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do volunteer hour milestones work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A milestone is a total of hours you recognise, for example 15, 50 or 100 hours. Enter it and every volunteer at or above it is marked as reached, with the hours still to go shown for everyone else. With a 15-hour milestone, Cara (20 hours) and Eve (exactly 15) have reached it and Ana needs 2.5 more."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Volunteer Hours Value Calculator</h1>
+<p>Add up the hours your volunteers gave, put an estimated value on them and see how well your shifts were covered. Enter up to 15 volunteers with their hours for the period, the value per hour you want to use, an optional milestone (such as 15 or 50 hours) and the shifts you needed and filled. The calculator gives the total hours, the estimated value, the average per volunteer, each person's share and the shift fill rate, ready for a report, a grant application or a thank-you note.</p>
+<section class="tool" aria-label="Volunteer hours value calculator">
+<div class="grid2">
+<div><label for="rate">Value per volunteer hour (your own figure)</label><input id="rate" type="number" min="0" step="any" inputmode="decimal" value="25"></div>
+<div><label for="milestone">Milestone in hours (optional)</label><input id="milestone" type="number" min="0" step="any" inputmode="decimal" value="15"></div>
+<div><label for="shiftsNeeded">Shifts needed (optional)</label><input id="shiftsNeeded" type="number" min="1" step="1" inputmode="numeric" value="30"></div>
+<div><label for="shiftsFilled">Shifts filled (optional)</label><input id="shiftsFilled" type="number" min="0" step="1" inputmode="numeric" value="24"></div>
+</div>
+<h3>Volunteers</h3>
+<div class="rows"><table id="vols"><thead><tr><th>Name</th><th>Hours in the period</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTotal">-</b><span id="lTotal">Total volunteer hours</span></div>
+<div><b id="oValue">-</b><span id="lValue">Estimated value</span></div>
+<div><b id="oAvg">-</b><span id="lAvg">Average hours per volunteer</span></div>
+<div><b id="oFill">-</b><span id="lFill">Shift fill rate</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Volunteer</th><th>Hours</th><th>Share of hours</th><th>Estimated value</th><th>Milestone</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Total hours</strong> = the sum of every volunteer's hours. <strong>Average</strong> = total hours / the number of volunteers with hours entered.</li>
+<li><strong>Estimated value</strong> = total hours &times; your value per hour. There is no built-in official rate: use a figure your organisation can explain, such as a published estimate for your country or the local wage for similar work, and say which one you used.</li>
+<li><strong>Share of hours</strong> = a volunteer's hours / total hours &times; 100.</li>
+<li><strong>Milestone</strong> (optional): reached when a volunteer's hours are at or above it; otherwise the hours still to go are shown.</li>
+<li><strong>Shift fill rate</strong> = shifts filled / shifts needed &times; 100. <strong>Open shifts</strong> = needed &minus; filled.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Ana 12.5 hours, Ben 8, Cara 20, Dan 4.5 and Eve 15 make <strong>60 hours</strong>. At 25 an hour the estimated value is 60 &times; 25 = <strong>1,500</strong>, and the average is 60 / 5 = <strong>12 hours</strong> (300) per volunteer. Cara gave a third of the hours. With a 15-hour milestone, Cara and Eve have reached it. 24 of 30 shifts were filled: an <strong>80%</strong> fill rate with 6 shifts open.</p>
+<p class="meta">The value of volunteer time is an estimate, not money received. Whether and how it can be reported, for example in accounts, grant applications or tax returns, depends on your funder, regulator and country: check their rules before using the figure. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want to keep a running log with totals, milestones and value in Excel? Read <a href="../posts/track-volunteer-hours-excel-totals-milestones-value.html">how to track volunteer hours in Excel</a>. For donor numbers, try the <a href="fundraising-goal-calculator.html">fundraising goal and donor retention calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the value of volunteer hours?</h3>
+<p>Multiply the total hours by a value per hour that you choose and can explain, such as a published estimate for your country or the local wage for similar work. Five volunteers with 12.5, 8, 20, 4.5 and 15 hours give 60 hours; at 25 an hour that is an estimated 1,500. This calculator has no built-in official rate, so enter the one your organisation uses.</p>
+<h3>What is the average number of hours per volunteer?</h3>
+<p>Divide the total hours by the number of volunteers who logged hours in the period. 60 hours across 5 volunteers is 12 hours each on average, or 300 at 25 an hour. Leave people with no hours out of the count if you only want active volunteers, or enter 0 for them if you want everyone included.</p>
+<h3>How do I work out the shift fill rate?</h3>
+<p>Divide the shifts filled by the shifts you needed covered and multiply by 100. With 24 of 30 shifts filled, the fill rate is 24 / 30 x 100 = 80%, leaving 6 shifts open. If more people sign up than you need, the rate goes above 100% and the extra shifts are shown separately.</p>
+<h3>How do volunteer hour milestones work?</h3>
+<p>A milestone is a total of hours you recognise, for example 15, 50 or 100 hours. Enter it and every volunteer at or above it is marked as reached, with the hours still to go shown for everyone else. With a 15-hour milestone, Cara (20 hours) and Eve (exactly 15) have reached it and Ana needs 2.5 more.</p>
+<p>To log every shift, keep a roster and see each volunteer's running total and milestones through the year, the <a href="https://jhlabs.gumroad.com/" data-product="volunteers">Volunteer Hours &amp; Roster Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/track-volunteer-hours-excel-totals-milestones-value.html">tracking volunteer hours in Excel</a>, <a href="../posts/how-to-calculate-donor-retention-rate.html">how to calculate donor retention rate</a>, the <a href="fundraising-goal-calculator.html">fundraising goal calculator</a>, the <a href="attendance-percentage-calculator.html">attendance percentage calculator</a>, the <a href="time-card-calculator.html">time card calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="volunteer-hours-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=VolunteerHoursCalc,D=C.DEFAULTS,IDS=['rate','milestone','shiftsNeeded','shiftsFilled'],OUT=['oTotal','oValue','oAvg','oFill'];
+var LBL={rate:'the value per hour (0 or more)',milestone:'the milestone (above 0 hours)',shiftsNeeded:'the shifts needed (a whole number above 0)',shiftsFilled:'the shifts filled (a whole number, 0 or more)',volunteers:'the volunteers (enter hours for at least one)'};
+function m(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function h(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function p(n){return n==null||!isFinite(n)?'-':(Math.round(n*10)/10).toFixed(1)+'%'}
+var vb=$('vols').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','Volunteer '+(i+1)+' name'],['h','number','Volunteer '+(i+1)+' hours']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label',x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});vb.appendChild(tr)}
+function read(){var o={volunteers:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.volunteers.push({name:$('n'+i).value,hours:$('h'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^vol\d/.test(e)?'row '+e.slice(3)+' (hours 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oTotal').textContent=h(r.totalHours)+' h';$('lTotal').textContent='Total volunteer hours ('+r.count+' volunteer'+(r.count===1?'':'s')+')';
+$('oValue').textContent=m(r.value);$('lValue').textContent=r.rate==null?'Estimated value (enter a value per hour)':'Estimated value at '+m(r.rate)+' an hour';
+$('oAvg').textContent=h(r.average)+' h';$('lAvg').textContent=r.averageValue==null?'Average hours per volunteer':'Average per volunteer ('+m(r.averageValue)+')';
+$('oFill').textContent=p(r.fillRate);$('lFill').textContent=r.fillRate==null?'Shift fill rate (enter shifts needed and filled)':'Shift fill rate ('+r.shiftsFilled+' of '+r.shiftsNeeded+' shifts, '+(r.extraShifts?r.extraShifts+' extra':r.openShifts+' open')+')';
+r.rows.forEach(function(x){var tr=document.createElement('tr');[x.name,h(x.hours),p(x.share),m(x.value),r.milestone==null?'':(x.milestone?'Reached':h(x.toMilestone)+' h to go')].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)});
+$('note').textContent='Most hours: '+r.top.name+' ('+h(r.top.hours)+' h).'+(r.milestone==null?'':(r.reachedCount?' Reached the '+h(r.milestone)+'-hour milestone: '+r.reached.join(', ')+'.':' Nobody has reached the '+h(r.milestone)+'-hour milestone yet.'))}
+function set(v){IDS.forEach(function(k){if(k in v)$(k).value=v[k]});if(v.volunteers)for(var i=0;i<C.MAX;i++){var x=v.volunteers[i]||{};$('n'+i).value=x.name||'';$('h'+i).value=x.hours==null?'':x.hours}update()}
+$('clear').onclick=function(){set({volunteers:[]})};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

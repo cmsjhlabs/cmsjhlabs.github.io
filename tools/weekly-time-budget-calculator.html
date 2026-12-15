@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Time Budget Calculator: Plan Your 168 Hours</title>
+<meta name="description" content="Free weekly time budget calculator: turn hours per day or week into a 168-hour plan with free time, % of the week, bars and planned vs target hours.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/weekly-time-budget-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Weekly Time Budget Calculator: Plan Your 168 Hours (Free) | JH Labs">
+<meta property="og:description" content="Free weekly time budget calculator: turn hours per day or week into a 168-hour plan with free time, % of the week, bars and planned vs target hours.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/weekly-time-budget-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Weekly Time Budget Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/weekly-time-budget-calculator.html",
+ "description": "Free weekly time budget calculator: turn hours per day or week into a 168-hour plan with free time, % of the week, bars and planned vs target hours.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How many hours are in a week?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "168: 7 days x 24 hours. Every plan has to fit inside that number, so a time budget starts with the big fixed blocks. Sleeping 8 hours a night uses 56 hours, a third of the week, and a 40-hour work week uses another 40, leaving 72 hours for everything else."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out my free time per week?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Turn every activity into hours per week and subtract the total from 168. Daily activities are hours x 7, weekday activities are hours x 5. In the example, 56 sleep + 40 work + 5 commute + 7 chores + 10.5 meals and personal care + 3 exercise + 14 family and friends = 135.5 hours, leaving 168 - 135.5 = 32.5 free hours, about 4.6 a day."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the target column do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enter the hours a week you would like to spend on something and the calculator compares it with what you planned. Exercise planned at 3 hours against a 5-hour target is 2 hours short; chores at 1 hour a day (7 a week) against a 5-hour target is 2 hours over. Moving those 2 hours closes both gaps."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if my week adds up to more than 168 hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Then the plan is over-booked and the free time shows as a negative number. Something has to give: check the daily items first, because every extra hour a day costs 7 a week. Cutting a 1.5-hour daily item to 1 hour frees 3.5 hours a week. This is a planning estimate: real weeks vary, so leave some slack."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Weekly Time Budget Calculator</h1>
+<p>Every week has 168 hours. This calculator shows where they go. List your blocks of time, such as sleep, work, commute, chores, exercise and family, enter the hours per day, per weekday or per week, and add an optional target for each. You get the hours each category takes, its share of the week as a bar, how much free time is left and how your plan compares with your targets. It is a quick first step before you colour in a time-blocking planner.</p>
+<section class="tool" aria-label="Weekly time budget calculator">
+<h3>Your week</h3>
+<div class="rows"><table id="cats"><thead><tr><th>Category</th><th>Hours</th><th>Per</th><th>Target hours a week (optional)</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oPlanned">-</b><span id="lPlanned">Planned hours a week</span></div>
+<div><b id="oFree">-</b><span id="lFree">Free hours a week</span></div>
+<div><b id="oFreeDay">-</b><span>Free hours per day on average</span></div>
+<div><b id="oLargest">-</b><span id="lLargest">Largest block</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Category</th><th>Hours a week</th><th>Per day</th><th>% of week</th><th>Share of 168 hours</th><th>Target</th><th>vs target</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Hours a week</strong> = hours &times; 7 for per day, &times; 5 for per weekday (Monday to Friday), or as entered for per week.</li>
+<li><strong>% of week</strong> = hours a week / 168 &times; 100. The bars are drawn to the same scale, so a full-width bar would be the whole week.</li>
+<li><strong>Free hours</strong> = 168 &minus; all planned hours. A negative number means the plan is over-booked. <strong>Per day</strong> = hours a week / 7.</li>
+<li><strong>vs target</strong> = planned hours a week &minus; target. Positive is more than the target, negative is less.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Sleep 8 hours a day (56 a week), work 8 hours a weekday (40), commute 1 hour a weekday (5), chores 1 hour a day (7), meals and personal care 1.5 hours a day (10.5), exercise 3 hours a week and family and friends 14 hours a week. That is <strong>135.5 hours</strong>, 80.7% of the week, leaving <strong>32.5 free hours</strong> (19.3%), about <strong>4.6 a day</strong>. Against the targets, chores run 2 hours over while exercise is 2 hours short and family and friends 6 hours short.</p>
+<p class="meta">A planning aid that gives estimates: real weeks vary, so leave some slack for travel, illness and the unexpected. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Ready to turn the numbers into a colour-coded week? Read <a href="../posts/time-blocking-excel-plan-your-week-colour-coded.html">time blocking in Excel: plan your week in colour-coded blocks</a>. To add up hours actually worked, use the <a href="time-card-calculator.html">time card calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How many hours are in a week?</h3>
+<p>168: 7 days x 24 hours. Every plan has to fit inside that number, so a time budget starts with the big fixed blocks. Sleeping 8 hours a night uses 56 hours, a third of the week, and a 40-hour work week uses another 40, leaving 72 hours for everything else.</p>
+<h3>How do I work out my free time per week?</h3>
+<p>Turn every activity into hours per week and subtract the total from 168. Daily activities are hours x 7, weekday activities are hours x 5. In the example, 56 sleep + 40 work + 5 commute + 7 chores + 10.5 meals and personal care + 3 exercise + 14 family and friends = 135.5 hours, leaving 168 - 135.5 = 32.5 free hours, about 4.6 a day.</p>
+<h3>What does the target column do?</h3>
+<p>Enter the hours a week you would like to spend on something and the calculator compares it with what you planned. Exercise planned at 3 hours against a 5-hour target is 2 hours short; chores at 1 hour a day (7 a week) against a 5-hour target is 2 hours over. Moving those 2 hours closes both gaps.</p>
+<h3>What if my week adds up to more than 168 hours?</h3>
+<p>Then the plan is over-booked and the free time shows as a negative number. Something has to give: check the daily items first, because every extra hour a day costs 7 a week. Cutting a 1.5-hour daily item to 1 hour frees 3.5 hours a week. This is a planning estimate: real weeks vary, so leave some slack.</p>
+<p>To plan each week in 30-minute colour-coded blocks with category totals that add up for you, the <a href="https://jhlabs.gumroad.com/" data-product="weekplan">Weekly Time-Blocking Planner</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/time-blocking-excel-plan-your-week-colour-coded.html">time blocking in Excel</a>, <a href="../posts/habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, the <a href="time-card-calculator.html">time card calculator</a>, the <a href="working-days-calculator.html">working days calculator</a>, the <a href="hourly-to-salary-calculator.html">hourly to salary calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="time-budget-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=TimeBudgetCalc,D=C.DEFAULTS,OUT=['oPlanned','oFree','oFreeDay','oLargest'],PER={day:'per day',weekday:'per weekday (Mon-Fri)',week:'per week'};
+function h(x){return x==null||!isFinite(x)?'-':x.toLocaleString(undefined,{maximumFractionDigits:2})}
+function d1(x){return x==null||!isFinite(x)?'-':(Math.round(x*10)/10).toFixed(1)}
+function p(x){return d1(x)+'%'}
+function sg(x){return x==null?'':Math.abs(x)<1e-9?'on target':(x>0?'+':'')+h(x)+' h'}
+var cb=$('cats').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['c','text','Category '+(i+1)+' name'],['h','number','Category '+(i+1)+' hours'],['p','select','Category '+(i+1)+' hours per'],['t','number','Category '+(i+1)+' target hours a week']].forEach(function(x){var td=document.createElement('td'),el;
+if(x[1]==='select'){el=document.createElement('select');Object.keys(PER).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=PER[k];el.appendChild(o)});el.value='week'}else{el=document.createElement('input');el.type=x[1];if(x[1]==='number'){el.min='0';el.step='any';el.inputMode='decimal'}}
+el.id=x[0]+i;el.setAttribute('aria-label',x[2]);td.appendChild(el);tr.appendChild(td)});cb.appendChild(tr)}
+function read(){var o={categories:[]};for(var i=0;i<C.MAX;i++)o.categories.push({name:$('c'+i).value,hours:$('h'+i).value,per:$('p'+i).value,target:$('t'+i).value});return o}
+function bar(pct,free){var s=document.createElement('span');s.style.display='inline-block';s.style.height='.8rem';s.style.borderRadius='3px';s.style.background=free?'var(--muted)':'var(--accent)';s.style.width=Math.max(0,Math.min(100,pct)).toFixed(2)+'%';s.setAttribute('aria-hidden','true');var w=document.createElement('div');w.style.width='10rem';w.style.background='var(--bg)';w.style.border='1px solid var(--border)';w.appendChild(s);return w}
+function row(tb,cells,pct,free){var tr=document.createElement('tr');cells.forEach(function(t,i){var td=document.createElement('td');if(i===4)td.appendChild(bar(pct,free));else td.textContent=t;tr.appendChild(td)});tb.appendChild(tr);return tr}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^cat\d/.test(e)?'row '+e.slice(3)+' (hours 0 or more: at most 24 a day or 168 a week; target 0 to 168)':'the categories (enter hours for at least one)'}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oPlanned').textContent=h(r.totalPlanned)+' h';$('lPlanned').textContent='Planned hours a week ('+p(r.plannedPct)+' of 168)';
+$('oFree').textContent=h(r.free)+' h';$('oFree').className=r.overBooked?'warn':'';$('lFree').textContent=r.overBooked?'Over-booked: more than 168 hours planned':'Free hours a week ('+p(r.freePct)+')';
+$('oFreeDay').textContent=d1(r.freePerDay)+' h';$('oLargest').textContent=r.largest.name;$('lLargest').textContent='Largest block ('+h(r.largest.weekly)+' h, '+p(r.largest.pct)+')';
+r.rows.forEach(function(x){var tr=row(tb,[x.name,h(x.weekly),d1(x.perDay),p(x.pct),'',x.target==null?'':h(x.target),sg(x.diff)],x.pct,false);if(x.diff!=null&&x.diff<-1e-9)tr.cells[6].className='warn'});
+var fr=row(tb,['Free time',h(r.free),d1(r.freePerDay),p(r.freePct),'','',''],r.freePct,true);fr.style.fontWeight='700';if(r.overBooked)fr.cells[1].className='warn';
+$('note').textContent=((r.overBooked?'Over-booked by '+h(-r.free)+' hours a week: trim a daily item first, since each hour a day is 7 a week.':'')+(r.over.length?' More than target: '+r.over.join(', ')+'.':'')+(r.under.length?' Less than target: '+r.under.join(', ')+'.':'')).trim()}
+function set(v){if(v.categories)for(var i=0;i<C.MAX;i++){var x=v.categories[i]||{};$('c'+i).value=x.name||'';$('h'+i).value=x.hours==null?'':x.hours;$('p'+i).value=x.per||'week';$('t'+i).value=x.target==null?'':x.target}update()}
+$('clear').onclick=function(){set({categories:[]})};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

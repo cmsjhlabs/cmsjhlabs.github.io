@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Forecast Project Cost at Completion (EAC) in Excel</title>
+<meta name="description" content="Forecast project cost at completion in Excel: earned value, CPI, EAC by the budget-rate and CPI methods, variance at completion, commitments and contingency.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/forecast-project-cost-at-completion-eac-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Forecast Project Cost at Completion (EAC) in Excel | JH Labs">
+<meta property="og:description" content="Forecast project cost at completion in Excel: earned value, CPI, EAC by the budget-rate and CPI methods, variance at completion, commitments and contingency.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/forecast-project-cost-at-completion-eac-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Forecast Project Cost at Completion (EAC) in Excel",
+ "description": "Forecast project cost at completion in Excel: earned value, CPI, EAC by the budget-rate and CPI methods, variance at completion, commitments and contingency.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/forecast-project-cost-at-completion-eac-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for estimate at completion?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Two common versions: EAC = AC + (BAC - EV), which assumes the remaining work costs what was budgeted, and EAC = BAC / CPI, which assumes it runs at the cost efficiency so far. For a 200,000 budget, 40% complete with 90,000 spent, EV is 80,000 and EAC is 210,000 or 225,000."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate CPI in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Earned value divided by actual cost: =IF(C2=0,\"\",F2/C2), with earned value =B2*E2 (budget x % complete). 80,000 of earned value for 90,000 spent gives a CPI of 0.89."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is variance at completion?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "VAC = budget - EAC. A negative figure is a forecast overrun. With a 200,000 budget, an EAC of 210,000 gives a VAC of -10,000 (-5%) and an EAC of 225,000 a VAC of -25,000 (-12.5%)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is TCPI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The to-complete performance index, (BAC - EV) / (BAC - AC), is the cost efficiency the remaining work needs to finish on budget. In the example it is 120,000 / 110,000 = 1.09, against a CPI of 0.89 so far, which signals that the budget is unlikely to hold."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Forecast Project Cost at Completion (EAC) in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Halfway through a project, "how much have we spent?" is the easy question. The one that matters is "what will it cost by the end?" That figure is the <strong>estimate at completion</strong> (EAC). Earned value management gives two standard ways to calculate it from three numbers you should already have: the budget, the actual cost to date and how much of the work is done. This guide explains both methods, shows how committed costs and contingency fit in, and builds a cost-line sheet in Excel. The worked figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/project-cost-forecast-calculator.html">Project Cost Forecast (EAC) Calculator</a> gives both EAC figures, the CPI, the variance at completion and the contingency used and left.</p></aside>
+
+<h2>The terms</h2>
+<ul>
+<li><strong>BAC</strong> (budget at completion): the approved budget for the work, excluding contingency.</li>
+<li><strong>AC</strong> (actual cost): what has been spent to date.</li>
+<li><strong>EV</strong> (earned value): the budgeted cost of the work actually done, BAC x % complete.</li>
+<li><strong>CPI</strong> (cost performance index): EV / AC. Below 1.00 means each 1.00 spent has bought less than 1.00 of planned work.</li>
+</ul>
+<pre><code>EV          = BAC x % complete
+CPI         = EV / AC
+EAC (1)     = AC + (BAC - EV)        remaining work at the budget rate
+EAC (2)     = BAC / CPI              remaining work at the CPI so far
+VAC         = BAC - EAC              negative = overrun</code></pre>
+
+<h2>Worked example</h2>
+<p>A project has a budget of 200,000 plus 20,000 of contingency. It is 40% complete, 90,000 has been spent and another 30,000 is committed in purchase orders and contracts that have not been invoiced yet.</p>
+<ul>
+<li>Earned value = 200,000 x 40% = <strong>80,000</strong>. The work done was budgeted at 80,000 but cost 90,000, a cost variance of &minus;10,000.</li>
+<li>CPI = 80,000 / 90,000 = <strong>0.89</strong>.</li>
+<li><strong>Method 1</strong>: EAC = 90,000 + (200,000 &minus; 80,000) = <strong>210,000</strong>. The 10,000 overspend stays, but the remaining 120,000 of work costs what was planned.</li>
+<li><strong>Method 2</strong>: EAC = 200,000 / 0.8889 = <strong>225,000</strong>. The rest of the work overruns at the same rate as so far.</li>
+<li>Variance at completion is &minus;10,000 (&minus;5%) by method 1 and &minus;25,000 (&minus;12.5%) by method 2.</li>
+</ul>
+
+<h2>Which method to use</h2>
+<p>Method 1 assumes the overspend was a one-off: a design change that is now settled, a price spike on materials already bought, a delay that has passed. Method 2 assumes whatever caused the overspend is still there: labour rates are higher than budgeted, productivity is lower, or the scope was underestimated across the board. Method 2 is usually the more realistic of the two once a project is 20% to 30% through, because early cost performance tends to persist.</p>
+<p>A common and honest way to report is as a range, here <strong>210,000 to 225,000</strong> against a 200,000 budget, with a sentence on which end you expect and why. When the range is wide, the cause of the overspend is the thing to investigate.</p>
+
+<h2>Committed costs</h2>
+<p>Committed costs are orders already placed. They are not in the actual cost yet, but they will be, so they are a floor for the forecast: the EAC cannot sensibly be lower than actual plus committed (120,000 here). A useful check is the forecast spend not yet committed:</p>
+<pre><code>Not yet committed = EAC - AC - committed
+                  = 210,000 - 90,000 - 30,000 = 90,000     (method 1)
+                  = 225,000 - 90,000 - 30,000 = 105,000    (method 2)</code></pre>
+<p>If that figure comes out negative, the % complete is almost certainly overstated. Some teams also build a bottom-up EAC (actual + committed + an estimate for each uncommitted item) and compare it with the two formula methods.</p>
+
+<h2>Contingency used and left</h2>
+<p>Contingency is held for risks, outside the base budget. A simple way to track it is to treat any forecast overrun on the base budget as drawn from contingency:</p>
+<pre><code>Contingency used = MIN(contingency, MAX(0, EAC - BAC))
+Contingency left = contingency - MAX(0, EAC - BAC)</code></pre>
+<p>By method 1 the 10,000 overrun uses half of the 20,000 contingency and leaves 10,000. By method 2 the 25,000 overrun uses all of it and is still 5,000 over the 220,000 total. That is the point at which a project manager should raise the forecast with the sponsor, rather than at the end.</p>
+
+<h2>The to-complete performance index</h2>
+<p>One more figure is worth adding: how efficient the rest of the work must be to finish within budget.</p>
+<pre><code>TCPI = (BAC - EV) / (BAC - AC) = 120,000 / 110,000 = 1.09</code></pre>
+<p>The remaining work would have to be done at 1.09, against 0.89 achieved so far. A gap that big is rarely closed without a change in scope, method or price, which is a useful thing to say plainly.</p>
+
+<h2>The Excel version, by cost line</h2>
+<p>Forecasting by cost line shows where the overrun is coming from. Put each line in a row with the budget in B, actual in C, committed in D and % complete in E, then fill these down:</p>
+<pre><code>F2  Earned value:          =B2*E2
+G2  CPI:                   =IF(C2=0,"",F2/C2)
+H2  EAC, budget rate:      =C2+(B2-F2)
+I2  EAC, CPI:              =IF(OR(G2="",G2=0),"",B2/G2)
+J2  VAC (budget rate):     =B2-H2
+K2  Not yet committed:     =H2-C2-D2</code></pre>
+<p>For the project as a whole, total the budget, actual, committed and earned value columns, and work out the overall CPI from the totals, <code>=SUM(F2:F4)/SUM(C2:C4)</code>, not as an average of the line CPIs. The overall % complete is <code>=SUM(F2:F4)/SUM(B2:B4)</code>.</p>
+<table>
+<thead><tr><th>Line</th><th>Budget</th><th>Actual</th><th>Committed</th><th>% done</th><th>EV</th><th>CPI</th><th>EAC (1)</th><th>EAC (2)</th></tr></thead>
+<tbody>
+<tr><td>Design</td><td>30,000</td><td>33,000</td><td>0</td><td>100%</td><td>30,000</td><td>0.91</td><td>33,000</td><td>33,000</td></tr>
+<tr><td>Materials</td><td>90,000</td><td>40,000</td><td>30,000</td><td>40%</td><td>36,000</td><td>0.90</td><td>94,000</td><td>100,000</td></tr>
+<tr><td>Labour</td><td>80,000</td><td>17,000</td><td>0</td><td>17.5%</td><td>14,000</td><td>0.82</td><td>83,000</td><td>97,142.86</td></tr>
+<tr><td><strong>Total</strong></td><td>200,000</td><td>90,000</td><td>30,000</td><td>40%</td><td>80,000</td><td>0.89</td><td>210,000</td><td>see below</td></tr>
+</tbody></table>
+<p>The method 1 forecasts add up line by line to the same 210,000. The method 2 forecasts do not: they total 230,142.86, more than the project-level 225,000, because labour, the line with the weakest CPI, also has the most work still to do. Line-level forecasts are usually the better guide, and the gap is a prompt to look hard at the labour estimate.</p>
+
+<h2>Getting % complete right</h2>
+<p>Everything above depends on the % complete, so measure it from the work, not the money. Spending 45% of the budget does not mean the job is 45% done; using spend as progress makes the CPI exactly 1 and hides every overrun. Better measures are physical quantities (metres laid, rooms finished, units built), completed milestones, or a simple rule such as 0% until a task starts, 50% once it starts and 100% when it is signed off.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Including contingency in the BAC</strong> and then also counting it as a reserve.</li>
+<li><strong>Leaving out committed costs</strong>, so the forecast looks fine until the invoices arrive.</li>
+<li><strong>Averaging line CPIs</strong> instead of dividing total EV by total AC.</li>
+<li><strong>Reporting one number</strong> when the two methods differ widely.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for estimate at completion?</h3>
+<p>Two common versions: EAC = AC + (BAC - EV), which assumes the remaining work costs what was budgeted, and EAC = BAC / CPI, which assumes it runs at the cost efficiency so far. For a 200,000 budget, 40% complete with 90,000 spent, EV is 80,000 and EAC is 210,000 or 225,000.</p>
+<h3>How do I calculate CPI in Excel?</h3>
+<p>Earned value divided by actual cost: =IF(C2=0,&quot;&quot;,F2/C2), with earned value =B2*E2 (budget x % complete). 80,000 of earned value for 90,000 spent gives a CPI of 0.89.</p>
+<h3>What is variance at completion?</h3>
+<p>VAC = budget - EAC. A negative figure is a forecast overrun. With a 200,000 budget, an EAC of 210,000 gives a VAC of -10,000 (-5%) and an EAC of 225,000 a VAC of -25,000 (-12.5%).</p>
+<h3>What is TCPI?</h3>
+<p>The to-complete performance index, (BAC - EV) / (BAC - AC), is the cost efficiency the remaining work needs to finish on budget. In the example it is 120,000 / 110,000 = 1.09, against a CPI of 0.89 so far, which signals that the budget is unlikely to hold.</p>
+
+<h2>Forecast your own project</h2>
+<p>To run the figures for your own project, use the free <a href="../tools/project-cost-forecast-calculator.html">Project Cost Forecast (EAC) Calculator</a>. To compare budget and actual line by line, see <a href="budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual variance analysis</a>. To track a project's budget, actuals, commitments and forecast by cost line, the <a href="https://jhlabs.gumroad.com/" data-product="projbudget">Project Budget &amp; Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The figures are illustrative examples in no particular currency. EAC figures are estimates that depend on the % complete and the costs you enter.</p>
+
+<aside class="note"><p>Related: <a href="budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual variance analysis</a>, <a href="home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a renovation budget with contingency</a>, <a href="gantt-chart-excel-conditional-formatting.html">a Gantt chart in Excel</a>, <a href="project-task-tracker-excel-kanban-board.html">a project task tracker in Excel</a>, <a href="purchase-order-excel-po-numbering-tracking.html">purchase orders in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

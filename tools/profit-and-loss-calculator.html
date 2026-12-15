@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profit and Loss Calculator: Gross, Operating and Net Profit</title>
+<meta name="description" content="Free profit and loss calculator: revenue, cost of sales and expenses give gross, operating and net profit with margins, plus variance on a prior period.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/profit-and-loss-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Profit and Loss Calculator: Gross, Operating and Net Profit (Free) | JH Labs">
+<meta property="og:description" content="Free profit and loss calculator: revenue, cost of sales and expenses give gross, operating and net profit with margins, plus variance on a prior period.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/profit-and-loss-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Profit and Loss Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/profit-and-loss-calculator.html",
+ "description": "Free profit and loss calculator: revenue, cost of sales and expenses give gross, operating and net profit with margins, plus variance on a prior period.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate gross, operating and net profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gross profit is revenue minus cost of sales, operating profit is gross profit minus operating expenses, and net profit is operating profit plus other income minus other expenses such as loan interest. Revenue of 50,000 with 23,500 cost of sales gives 26,500 gross profit; less 16,000 of expenses is 10,500 operating profit; plus 50 interest received and less 400 loan interest is 10,150 net profit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out profit margins?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide each profit by revenue. In the example the gross margin is 26,500 / 50,000 = 53%, the operating margin 10,500 / 50,000 = 21% and the net margin 10,150 / 50,000 = 20.3%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What goes in cost of sales and what goes in operating expenses?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cost of sales holds the costs that rise and fall with each sale: the goods you sell, materials, packaging, shipping to customers and direct labour on jobs. Operating expenses are the costs of running the business whatever you sell, such as rent, office wages, marketing, software and insurance."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare this month with last month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enter last month's figures in the prior column. The variance is this period minus the prior one, and the % is that divided by the prior figure. Net profit rising from 8,270 to 10,150 is +1,880, or +22.73%, while the net margin rose from 18.38% to 20.30%, a gain of 1.92 percentage points."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Profit and Loss Calculator</h1>
+<p>Turn a month, quarter or year of figures into a simple profit and loss statement. Enter up to 15 lines of revenue, cost of sales, operating expenses and other income or expenses, as positive amounts. The calculator sets them out as a statement with gross profit, operating profit and net profit and their margins. Add the prior period's figures to see the change on every line and whether it helped or hurt profit.</p>
+<section class="tool" aria-label="Profit and loss calculator">
+<div class="rows"><table id="lines"><thead><tr><th>Line</th><th>Type</th><th>This period</th><th>Prior period (optional)</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="noPrior">Clear prior period</button> <button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oRev">-</b><span>Revenue</span></div>
+<div><b id="oGP">-</b><span id="lGP">Gross profit</span></div>
+<div><b id="oOP">-</b><span id="lOP">Operating profit</span></div>
+<div><b id="oNP">-</b><span id="lNP">Net profit</span></div>
+<div><b id="oNM">-</b><span>Net profit margin</span></div>
+<div><b id="oChg">-</b><span id="lChg">Net profit vs prior period</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Statement</th><th>This period</th><th>% of revenue</th><th>Prior period</th><th>Change</th><th>Change %</th><th>Effect on profit</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Gross profit</strong> = revenue &minus; cost of sales. <strong>Gross margin</strong> = gross profit / revenue &times; 100.</li>
+<li><strong>Operating profit</strong> = gross profit &minus; operating expenses. <strong>Operating margin</strong> = operating profit / revenue &times; 100.</li>
+<li><strong>Net profit</strong> = operating profit + other income &minus; other expenses (such as loan interest). <strong>Net margin</strong> = net profit / revenue &times; 100. Add income tax as an other expense if you want profit after tax.</li>
+<li><strong>Change</strong> = this period &minus; prior period; <strong>change %</strong> = change / prior period &times; 100. A rise in revenue or profit is favourable; a rise in a cost is unfavourable. Margin changes are shown in percentage points.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Revenue of 42,000 product sales and 8,000 service income is <strong>50,000</strong>. Cost of sales (21,000 goods and 2,500 shipping) is 23,500, leaving <strong>26,500</strong> gross profit, a 53% gross margin. Operating expenses of 16,000 leave <strong>10,500</strong> operating profit (21%). Adding 50 interest received and taking off 400 loan interest gives <strong>10,150</strong> net profit, a 20.3% net margin. Against the prior period's 8,270, net profit is up 1,880 (+22.73%).</p>
+<p class="meta">A general bookkeeping aid, not accounting or tax advice. Statements prepared for tax returns, lenders or investors follow accounting rules (accruals, depreciation, inventory changes) that this simple layout does not apply; check with your accountant. Figures are in whatever currency you enter. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want to set this up in a spreadsheet? Read <a href="../posts/simple-profit-and-loss-statement-excel.html">how to make a simple profit and loss statement in Excel</a>. To see how many sales cover your costs, try the <a href="break-even-calculator.html">break-even calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate gross, operating and net profit?</h3>
+<p>Gross profit is revenue minus cost of sales, operating profit is gross profit minus operating expenses, and net profit is operating profit plus other income minus other expenses such as loan interest. Revenue of 50,000 with 23,500 cost of sales gives 26,500 gross profit; less 16,000 of expenses is 10,500 operating profit; plus 50 interest received and less 400 loan interest is 10,150 net profit.</p>
+<h3>How do I work out profit margins?</h3>
+<p>Divide each profit by revenue. In the example the gross margin is 26,500 / 50,000 = 53%, the operating margin 10,500 / 50,000 = 21% and the net margin 10,150 / 50,000 = 20.3%.</p>
+<h3>What goes in cost of sales and what goes in operating expenses?</h3>
+<p>Cost of sales holds the costs that rise and fall with each sale: the goods you sell, materials, packaging, shipping to customers and direct labour on jobs. Operating expenses are the costs of running the business whatever you sell, such as rent, office wages, marketing, software and insurance.</p>
+<h3>How do I compare this month with last month?</h3>
+<p>Enter last month's figures in the prior column. The variance is this period minus the prior one, and the % is that divided by the prior figure. Net profit rising from 8,270 to 10,150 is +1,880, or +22.73%, while the net margin rose from 18.38% to 20.30%, a gain of 1.92 percentage points.</p>
+<p>To keep a profit and loss statement month by month with a year-to-date total, the <a href="https://jhlabs.gumroad.com/" data-product="pnl">Monthly Profit &amp; Loss Statement</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/simple-profit-and-loss-statement-excel.html">a simple profit and loss statement in Excel</a>, <a href="../posts/budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual variance analysis</a>, the <a href="budget-variance-calculator.html">budget vs actual variance calculator</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="pnl-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=PnlCalc,D=C.DEFAULTS,OUT=['oRev','oGP','oOP','oNP','oNM','oChg'];
+var TY=[['revenue','Revenue'],['cos','Cost of sales'],['opex','Operating expense'],['otherIncome','Other income'],['otherExpense','Other expense']];
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function sg(n){return n==null||!isFinite(n)?'-':(n>0?'+':'')+f(n)}
+function pc(n){return n==null?'-':f(n)+'%'}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','Line '+(i+1)+' name'],['t','select','Line '+(i+1)+' type'],['a','number','Line '+(i+1)+' amount this period'],['p','number','Line '+(i+1)+' amount prior period']].forEach(function(x){var td=document.createElement('td'),el=document.createElement(x[1]==='select'?'select':'input');el.id=x[0]+i;el.setAttribute('aria-label',x[2]);
+if(x[1]==='select')TY.forEach(function(t){var o=document.createElement('option');o.value=t[0];o.textContent=t[1];el.appendChild(o)});else{el.type=x[1];if(x[1]==='number'){el.min='0';el.step='any';el.inputMode='decimal'}}
+td.appendChild(el);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={lines:[]};for(var i=0;i<C.MAX;i++)o.lines.push({name:$('n'+i).value,type:$('t'+i).value,amount:$('a'+i).value,prior:$('p'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^line\d/.test(e)?'line '+e.slice(4)+' (amounts 0 or more; enter costs as positive numbers)':'the lines (enter at least one amount)'}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var c=r.current,p=r.prior;
+$('lGP').textContent='Gross profit ('+pc(c.grossMargin)+' margin)';$('lOP').textContent='Operating profit ('+pc(c.operatingMargin)+' margin)';$('lNP').textContent='Net profit'+(c.netProfit<0?' (a loss)':'');
+$('lChg').textContent=p?'Net profit vs prior period ('+(r.variance.netProfit.pct==null?'-':sg(r.variance.netProfit.pct)+'%')+')':'Net profit vs prior period (add prior figures)';
+[f(c.revenue),f(c.grossProfit),f(c.operatingProfit),f(c.netProfit),pc(c.netMargin),p?sg(r.variance.netProfit.change):'-'].forEach(function(v,i){$(OUT[i]).textContent=v});
+r.statement.forEach(function(x){var tr=document.createElement('tr'),share=c.revenue?x.current/c.revenue*100:null;
+[x.label,f(x.current),pc(share),p?f(x.prior):'-',p?sg(x.change):'-',p&&x.prior?sg(x.change/Math.abs(x.prior)*100)+'%':'-',p?(x.favourable==null?'none':x.favourable?'favourable':'unfavourable'):'-'].forEach(function(t,j){var td=document.createElement('td');if(x.kind==='subtotal'){var s=document.createElement('strong');s.textContent=t;td.appendChild(s)}else td.textContent=(j===0?'  ':'')+t;tr.appendChild(td)});tb.appendChild(tr)});
+$('note').textContent='Cost of sales is '+pc(c.cosPct)+' and operating expenses '+pc(c.opexPct)+' of revenue.'+(p?' Margins vs the prior period: gross '+(r.variance.grossMargin==null?'-':sg(r.variance.grossMargin)+' pts')+', operating '+(r.variance.operatingMargin==null?'-':sg(r.variance.operatingMargin)+' pts')+', net '+(r.variance.netMargin==null?'-':sg(r.variance.netMargin)+' pts')+'.':'')}
+function set(v){for(var i=0;i<C.MAX;i++){var l=v.lines[i]||{};$('n'+i).value=l.name||'';$('t'+i).value=l.type||'opex';$('a'+i).value=l.amount==null?'':l.amount;$('p'+i).value=l.prior==null?'':l.prior}update()}
+$('noPrior').onclick=function(){for(var i=0;i<C.MAX;i++)$('p'+i).value='';update()};$('clear').onclick=function(){set({lines:[]})};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Compare Unit Prices in Excel (and Find the Cheapest Pack)</title>
+<meta name="description" content="Compare unit prices in Excel: convert g, kg, ml and L to one unit, price per kg or litre, flag the cheapest pack and show how much more each other one costs.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-compare-unit-prices-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Compare Unit Prices in Excel (and Find the Cheapest Pack) | JH Labs">
+<meta property="og:description" content="Compare unit prices in Excel: convert g, kg, ml and L to one unit, price per kg or litre, flag the cheapest pack and show how much more each other one costs.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-compare-unit-prices-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Compare Unit Prices in Excel (and Find the Cheapest Pack)",
+ "description": "Compare unit prices in Excel: convert g, kg, ml and L to one unit, price per kg or litre, flag the cheapest pack and show how much more each other one costs.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-compare-unit-prices-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the price per kg?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Convert the pack size to kilograms and divide the price by it. A 500 g bag is 0.5 kg, so at 2.50 it costs 2.50 / 0.5 = 5.00 per kg. A 2 kg bag at 7.60 costs 3.80 per kg."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for the cheapest item?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the unit prices in a column and use =INDEX(A2:A11,MATCH(MIN(G2:G11),G2:G11,0)) to return the name of the option with the lowest unit price, or =XLOOKUP(MIN(G2:G11),G2:G11,A2:A11) in Excel 2021 and 365."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare a multipack with a single bottle?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the size by the number of packs first. Six 330 ml cans hold 1,980 ml, or 1.98 L, so at 5.40 they cost 2.73 per litre, against 1.75 per litre for a 2 L bottle at 3.50. The cans cost 55.84% more per litre."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show how much more each pack costs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide each unit price by the lowest unit price and subtract 1: =G2/MIN($G$2:$G$11)-1, formatted as a percentage. The 500 g bag at 5.00 per kg against the cheapest at 3.80 per kg is 31.58% more."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Compare Unit Prices in Excel (and Find the Cheapest Pack)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Shelves and online shops are full of the same product in different sizes: a 500 g bag, a 1 kg bag, a 2 kg bag and a "value" sack, or a 6-pack of cans next to a 2 litre bottle. The only fair comparison is the price per unit: per kilogram, per litre or per item. Some shelf labels show it, but not always, not in the same unit, and never across different shops. This guide shows how to work it out by hand, how to handle grams versus kilograms and multipacks, and how to build a small Excel sheet that converts the sizes, flags the cheapest pack and shows how much more every other option costs. The figures are illustrative and were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/unit-price-calculator.html">Unit Price Calculator</a> compares up to 10 items in g, kg, ml, L or single items, with multipacks, and highlights the cheapest.</p></aside>
+
+<h2>The formula</h2>
+<pre><code>Total size  = pack size x number of packs
+Unit price  = price / total size in a common unit
+% more than cheapest = unit price / cheapest unit price - 1</code></pre>
+<p>The common unit is what makes the comparison work. Weights go to kilograms (divide grams by 1,000), volumes to litres (divide millilitres by 1,000), and things you count, such as eggs, nappies, tablets or dishwasher pods, stay as a price per item. Many shelf labels quote the price per 100 g or 100 ml instead; that is simply the price per kg or litre divided by 10.</p>
+
+<h2>Worked example: rice in four sizes</h2>
+<table>
+<thead><tr><th>Pack</th><th>Price</th><th>Size in kg</th><th>Price per kg</th><th>More than cheapest</th></tr></thead>
+<tbody>
+<tr><td>500 g bag</td><td>2.50</td><td>0.5</td><td>5.00</td><td>+31.58%</td></tr>
+<tr><td>1 kg bag</td><td>4.20</td><td>1</td><td>4.20</td><td>+10.53%</td></tr>
+<tr><td><strong>2 kg bag</strong></td><td>7.60</td><td>2</td><td><strong>3.80</strong></td><td>cheapest</td></tr>
+<tr><td>5 kg sack</td><td>20.50</td><td>5</td><td>4.10</td><td>+7.89%</td></tr>
+</tbody></table>
+<p>The 2 kg bag is the cheapest at 3.80 per kg. The 500 g bag costs 5.00 / 3.80 &minus; 1 = 31.58% more, which is 1.20 extra on every kilogram. Notice that the biggest pack is <em>not</em> the cheapest: the 5 kg sack works out at 4.10 per kg. That happens more often than people expect, especially when the mid-size pack is on special.</p>
+
+<h2>Multipacks and mixed units</h2>
+<p>Drinks are a good test because they come in cans, small bottles, big bottles and slabs:</p>
+<table>
+<thead><tr><th>Option</th><th>Price</th><th>Total volume</th><th>Price per litre</th><th>More than cheapest</th></tr></thead>
+<tbody>
+<tr><td>6 x 330 ml cans</td><td>5.40</td><td>1.98 L</td><td>2.73</td><td>+55.84%</td></tr>
+<tr><td>1.25 L bottle</td><td>2.80</td><td>1.25 L</td><td>2.24</td><td>+28.00%</td></tr>
+<tr><td><strong>2 L bottle</strong></td><td>3.50</td><td>2 L</td><td><strong>1.75</strong></td><td>cheapest</td></tr>
+<tr><td>24 x 375 ml cans</td><td>19.00</td><td>9 L</td><td>2.11</td><td>+20.63%</td></tr>
+</tbody></table>
+<p>For a multipack, multiply the size by the number of packs before dividing: 6 x 330 ml = 1,980 ml = 1.98 L, and 5.40 / 1.98 = 2.73 per litre. Only compare like with like. A price per kilogram cannot be set against a price per litre, and a price per item only makes sense if the items are the same size: twelve 60 g eggs are not the same as twelve 50 g eggs.</p>
+
+<h2>Setting it up in Excel</h2>
+<p>Put one option per row from row 2 down: the name in A, the price in B, the pack size in C, the unit in D (g, kg, ml, L or each) and the number of packs in E. Leave E as 1 for a single pack. Then add these formulas and fill them down:</p>
+<pre><code>F2  Size in kg, L or each:  =C2*E2*IF(OR(D2="g",D2="ml"),1/1000,1)
+G2  Unit price:             =B2/F2
+H2  Per 100 g or 100 ml:    =IF(D2="each","",G2/10)
+I2  More than cheapest:     =G2/MIN($G$2:$G$11)-1
+J2  Rank (1 = cheapest):    =RANK.EQ(G2,$G$2:$G$11,1)</code></pre>
+<p>Format column I as a percentage. The <code>$</code> signs lock the range to the whole list, so every row compares itself with the same minimum. <code>RANK.EQ</code> with a final argument of 1 ranks in ascending order, so the lowest unit price gets rank 1, and two options with the same unit price share a rank.</p>
+<p>To show the name of the cheapest option in a summary cell, look up the minimum:</p>
+<pre><code>=INDEX(A2:A11,MATCH(MIN(G2:G11),G2:G11,0))
+=XLOOKUP(MIN(G2:G11),G2:G11,A2:A11)        (Excel 2021 and 365)</code></pre>
+<p>If some rows are empty, <code>MIN</code> ignores blank cells but the unit price formula would show <code>#DIV/0!</code> for them. Wrap it as <code>=IF(F2=0,"",B2/F2)</code> so unused rows stay blank.</p>
+
+<h3>Highlight the cheapest row</h3>
+<p>Select A2:J11, choose <strong>Conditional Formatting &gt; New Rule &gt; Use a formula</strong> and enter <code>=AND($G2&lt;&gt;"",$G2=MIN($G$2:$G$11))</code> with a green fill. The column is locked with <code>$G</code> but the row is not, so each row checks its own unit price. If two packs tie, both turn green.</p>
+
+<h3>Catch mixed units</h3>
+<p>Add a helper column K with the kind of unit, <code>=IF(D2="","",IF(OR(D2="g",D2="kg"),"weight",IF(OR(D2="ml",D2="L"),"volume","count")))</code>, and a check cell such as <code>=IF(COUNTIF(K2:K11,K2)=COUNTA(D2:D11),"OK","Mixed units")</code>. A data validation drop-down on column D with the list <code>g,kg,ml,L,each</code> stops typos like "gm" or "ltr" that the formulas would not recognise.</p>
+
+<h2>Specials, multi-buys and cost per use</h2>
+<ul>
+<li><strong>Multi-buy offers.</strong> "3 for 10.00" on 400 g tins is 10.00 for 1.2 kg, or 8.33 per kg. Enter the offer as one row with 3 packs and the total price.</li>
+<li><strong>Buy 2, get 1 free.</strong> Enter the price of two and a pack count of three.</li>
+<li><strong>Concentrates.</strong> For laundry liquid or cordial, the useful unit is often the number of washes or servings on the label. Enter that as the size with the unit "each" to get the price per wash.</li>
+<li><strong>Drained weight.</strong> For tinned fruit, vegetables and fish, the drained weight is a fairer size than the net weight.</li>
+</ul>
+
+<h2>When the cheapest pack is not the best buy</h2>
+<p>A lower unit price only saves money if you use what you buy. A 5 kg sack that goes stale, or a large tub of yoghurt that is half thrown away, costs more per kilogram eaten than a smaller pack. Storage space, cash flow and how often you shop also matter. Use the unit price as the starting point and then ask whether you will use it all in time. It is also worth comparing the same product across shops over a few weeks, because the cheapest size often changes with specials.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Comparing a per-100 g label with a per-kg label.</strong> Multiply the per-100 g figure by 10 first.</li>
+<li><strong>Forgetting the pack count</strong> on multipacks, which makes them look six or 24 times dearer.</li>
+<li><strong>Typing 1.5 for 1,500 g</strong> while the unit says g. Keep the size and its unit together.</li>
+<li><strong>Assuming bulk is always cheaper.</strong> The rice example shows it is not.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the price per kg?</h3>
+<p>Convert the pack size to kilograms and divide the price by it. A 500 g bag is 0.5 kg, so at 2.50 it costs 2.50 / 0.5 = 5.00 per kg. A 2 kg bag at 7.60 costs 3.80 per kg.</p>
+<h3>What is the Excel formula for the cheapest item?</h3>
+<p>Put the unit prices in a column and use =INDEX(A2:A11,MATCH(MIN(G2:G11),G2:G11,0)) to return the name of the option with the lowest unit price, or =XLOOKUP(MIN(G2:G11),G2:G11,A2:A11) in Excel 2021 and 365.</p>
+<h3>How do I compare a multipack with a single bottle?</h3>
+<p>Multiply the size by the number of packs first. Six 330 ml cans hold 1,980 ml, or 1.98 L, so at 5.40 they cost 2.73 per litre, against 1.75 per litre for a 2 L bottle at 3.50. The cans cost 55.84% more per litre.</p>
+<h3>How do I show how much more each pack costs?</h3>
+<p>Divide each unit price by the lowest unit price and subtract 1: =G2/MIN($G$2:$G$11)-1, formatted as a percentage. The 500 g bag at 5.00 per kg against the cheapest at 3.80 per kg is 31.58% more.</p>
+
+<h2>Compare your own shopping</h2>
+<p>To run your own comparison, with up to 10 items, multipacks and automatic conversion between grams, kilograms, millilitres and litres, use the free <a href="../tools/unit-price-calculator.html">Unit Price Calculator</a>. To cost a recipe from the pack prices you pay, see <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>. To log what you pay for your regular items at different shops and watch prices over time, the <a href="https://jhlabs.gumroad.com/" data-product="grocery">Grocery Budget &amp; Price Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The figures are illustrative examples in no particular currency. Unit prices are estimates from the price and size you enter; check the size on the pack.</p>
+
+<aside class="note"><p>Related: <a href="monthly-budget-excel-track-spending.html">a monthly budget in Excel</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting formula rules</a>, <a href="excel-percentage-formulas-increase-of-total.html">Excel percentage formulas</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists with data validation</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

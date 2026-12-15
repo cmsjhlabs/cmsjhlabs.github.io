@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Price Calculator: Compare Price per kg, Litre or Item</title>
+<meta name="description" content="Free unit price calculator: compare up to 10 pack sizes by price per kg, litre or item, find the cheapest and see how much more each other pack costs.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/unit-price-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Unit Price Calculator: Compare Price per kg, Litre or Item (Free) | JH Labs">
+<meta property="og:description" content="Free unit price calculator: compare up to 10 pack sizes by price per kg, litre or item, find the cheapest and see how much more each other pack costs.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/unit-price-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Unit Price Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/unit-price-calculator.html",
+ "description": "Free unit price calculator: compare up to 10 pack sizes by price per kg, litre or item, find the cheapest and see how much more each other pack costs.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the unit price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the price by the size in a common unit. A 500 g bag at 2.50 is 0.5 kg, so it costs 2.50 / 0.5 = 5.00 per kg. A 2 kg bag at 7.60 costs 7.60 / 2 = 3.80 per kg, so the bigger bag is cheaper per kilogram even though it costs more at the till."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare grams with kilograms, or millilitres with litres?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Convert everything to the same unit first: divide grams by 1,000 to get kilograms and millilitres by 1,000 to get litres. A 6-pack of 330 ml cans holds 6 x 330 = 1,980 ml, or 1.98 L, so at 5.40 it costs 2.73 per litre. A 2 L bottle at 3.50 is 1.75 per litre."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much more does a pack cost than the cheapest one?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide its unit price by the cheapest unit price and subtract 1. The 500 g bag at 5.00 per kg against the 2 kg bag at 3.80 per kg is 5.00 / 3.80 - 1 = 31.58% more, or 1.20 more for every kilogram you buy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the biggest pack always the cheapest?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. In the default example the 5 kg sack works out at 4.10 per kg, more than the 2 kg bag at 3.80. Multipacks and special offers often break the pattern, so compare unit prices rather than assume. A bigger pack also only saves money if you use it before it spoils."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Unit Price Calculator</h1>
+<p>Which pack is really the best value? Enter up to 10 items or pack sizes with their price and size in grams, kilograms, millilitres, litres or single items, plus the number of packs for a multipack. The calculator converts them to a price per kg, per litre or per item, highlights the cheapest and shows how much more every other option costs.</p>
+<section class="tool" aria-label="Unit price calculator">
+<div class="rows"><table id="items"><thead><tr><th>Item or pack</th><th>Price</th><th>Size</th><th>Unit</th><th>Packs (multipack)</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="exDrinks">Drinks example (litres)</button> <button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oBest">-</b><span>Cheapest per unit</span></div>
+<div><b id="oUnit">-</b><span id="lUnit">Cheapest price per kg</span></div>
+<div><b id="oSpread">-</b><span id="lSpread">Dearest costs more per unit</span></div>
+<div><b id="oSaving">-</b><span>Saving per unit, cheapest vs dearest</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Rank</th><th>Item</th><th>Price</th><th>Total size</th><th id="hUnit">Per kg</th><th id="h100">Per 100 g</th><th>More than cheapest</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Total size</strong> = size &times; packs. Six 330 ml cans are 1,980 ml. Leave packs blank for a single pack.</li>
+<li><strong>Converted size</strong>: grams and millilitres are divided by 1,000, so every weight is in kg and every volume in litres. Items counted singly (eggs, nappies, tablets) use <em>each</em>.</li>
+<li><strong>Unit price</strong> = price / converted size: the price per kg, per litre or per item. The price per 100 g or 100 ml is that figure divided by 10.</li>
+<li><strong>More than cheapest</strong> = (unit price / cheapest unit price &minus; 1) &times; 100. The cheapest shows 0%.</li>
+<li>Weights can only be compared with weights and volumes with volumes, so all the items in one comparison need the same kind of unit.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Rice in four sizes: 500 g for 2.50, 1 kg for 4.20, 2 kg for 7.60 and a 5 kg sack for 20.50. Per kilogram that is <strong>5.00</strong>, <strong>4.20</strong>, <strong>3.80</strong> and <strong>4.10</strong>. The 2 kg bag is the cheapest; the 5 kg sack costs 7.89% more per kg, the 1 kg bag 10.53% more and the 500 g bag 31.58% more. Buying the 2 kg bag instead of the 500 g bags saves 1.20 on every kilogram, a 24% saving.</p>
+<p class="meta">An estimate to help you compare, based on the prices and sizes you enter. Check the size on the pack, since some products quote drained or dry weight. Figures are in whatever currency you enter. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want to do the same in a spreadsheet? Read <a href="../posts/how-to-compare-unit-prices-excel.html">how to compare unit prices in Excel (and find the cheapest pack)</a>. To cost a recipe from the packs you buy, try the <a href="food-cost-calculator.html">food cost calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the unit price?</h3>
+<p>Divide the price by the size in a common unit. A 500 g bag at 2.50 is 0.5 kg, so it costs 2.50 / 0.5 = 5.00 per kg. A 2 kg bag at 7.60 costs 7.60 / 2 = 3.80 per kg, so the bigger bag is cheaper per kilogram even though it costs more at the till.</p>
+<h3>How do I compare grams with kilograms, or millilitres with litres?</h3>
+<p>Convert everything to the same unit first: divide grams by 1,000 to get kilograms and millilitres by 1,000 to get litres. A 6-pack of 330 ml cans holds 6 x 330 = 1,980 ml, or 1.98 L, so at 5.40 it costs 2.73 per litre. A 2 L bottle at 3.50 is 1.75 per litre.</p>
+<h3>How much more does a pack cost than the cheapest one?</h3>
+<p>Divide its unit price by the cheapest unit price and subtract 1. The 500 g bag at 5.00 per kg against the 2 kg bag at 3.80 per kg is 5.00 / 3.80 - 1 = 31.58% more, or 1.20 more for every kilogram you buy.</p>
+<h3>Is the biggest pack always the cheapest?</h3>
+<p>No. In the default example the 5 kg sack works out at 4.10 per kg, more than the 2 kg bag at 3.80. Multipacks and special offers often break the pattern, so compare unit prices rather than assume. A bigger pack also only saves money if you use it before it spoils.</p>
+<p>To log what you pay for your regular items at different shops and see price changes over time, the <a href="https://jhlabs.gumroad.com/" data-product="grocery">Grocery Budget &amp; Price Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-compare-unit-prices-excel.html">how to compare unit prices in Excel</a>, <a href="../posts/monthly-budget-excel-track-spending.html">a monthly budget in Excel</a>, the <a href="food-cost-calculator.html">food cost calculator</a>, the <a href="monthly-bills-calculator.html">monthly bills calculator</a>, the <a href="percentage-change-calculator.html">percentage change calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="unit-price-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=UnitPriceCalc,D=C.DEFAULTS,OUT=['oBest','oUnit','oSpread','oSaving'],UN=['g','kg','ml','L','each'];
+var LBL={items:'the items (enter at least one price and size)',mixed:'the units: compare weights with weights (g, kg), volumes with volumes (ml, L) or items with items (each)'};
+function f(n,d){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:d||2})}
+function sz(n){return n.toLocaleString(undefined,{maximumFractionDigits:3})}
+var ib=$('items').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','Item '+(i+1)+' name'],['p','number','Item '+(i+1)+' price'],['q','number','Item '+(i+1)+' size'],['u','select','Item '+(i+1)+' unit'],['k','number','Item '+(i+1)+' number of packs']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement(x[1]==='select'?'select':'input');inp.id=x[0]+i;inp.setAttribute('aria-label',x[2]);
+if(x[1]==='select'){UN.forEach(function(u){var o=document.createElement('option');o.value=u;o.textContent=u;inp.appendChild(o)})}else{inp.type=x[1];if(x[1]==='number'){inp.min=x[0]==='k'?'1':'0';inp.step=x[0]==='k'?'1':'any';inp.inputMode=x[0]==='k'?'numeric':'decimal'}}
+td.appendChild(inp);tr.appendChild(td)});ib.appendChild(tr)}
+function read(){var o={items:[]};for(var i=0;i<C.MAX;i++)o.items.push({name:$('n'+i).value,price:$('p'+i).value,qty:$('q'+i).value,unit:$('u'+i).value,packs:$('k'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^item\d/.test(e)?'row '+e.slice(4)+' (a price and a size above 0, packs a whole number)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var b=r.base,per=b==='each'?'item':b,small=b==='kg'?'100 g':b==='L'?'100 ml':null;
+$('lUnit').textContent='Cheapest price per '+per;$('hUnit').textContent='Per '+per;$('h100').textContent=small?'Per '+small:'-';
+$('oBest').textContent=r.cheapest.map(function(x){return x.name}).join(', ');$('oUnit').textContent=f(r.minUnitPrice);
+$('lSpread').textContent=r.count>1?'Dearest ('+r.dearest.name+') costs more per '+per:'Add another item to compare';$('oSpread').textContent=r.count>1?f(r.spreadPct)+'%':'-';$('oSaving').textContent=r.count>1?f(r.savingPct)+'%':'-';
+r.items.slice().sort(function(a,b){return a.rank-b.rank||a.row-b.row}).forEach(function(x){var tr=document.createElement('tr');[x.cheapest?x.rank+' Cheapest':String(x.rank),x.name,f(x.price),sz(x.size)+' '+(b==='each'?'items':b),f(x.unitPrice),small?f(x.per100,3):'-',x.cheapest?'-':'+'+f(x.pctMore)+'%'].forEach(function(t,j){var td=document.createElement('td');if(x.cheapest&&j<2){var s=document.createElement('strong');s.textContent=t;td.appendChild(s)}else td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)});
+$('note').textContent=r.count>1?'Buying '+r.best.name+' instead of '+r.dearest.name+' saves '+f(r.maxUnitPrice-r.minUnitPrice)+' per '+per+'.':''}
+function set(v){for(var i=0;i<C.MAX;i++){var l=v.items[i]||{};$('n'+i).value=l.name||'';$('p'+i).value=l.price==null?'':l.price;$('q'+i).value=l.qty==null?'':l.qty;$('u'+i).value=l.unit||(i&&v.items[0]?v.items[0].unit:'g');$('k'+i).value=l.packs==null?'':l.packs}update()}
+$('exDrinks').onclick=function(){set(C.EXAMPLE_DRINKS)};$('clear').onclick=function(){set({items:[]})};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

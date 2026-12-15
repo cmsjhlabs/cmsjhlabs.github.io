@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Comparison Calculator: Weighted House Hunting Scorecard</title>
+<meta name="description" content="Free home comparison calculator: score up to 5 houses on weighted criteria for a score out of 100, price per m2 or sq ft, best value and a budget check.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/home-comparison-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Home Comparison Calculator: Weighted House Hunting Scorecard (Free) | JH Labs">
+<meta property="og:description" content="Free home comparison calculator: score up to 5 houses on weighted criteria for a score out of 100, price per m2 or sq ft, best value and a budget check.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/home-comparison-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Home Comparison Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/home-comparison-calculator.html",
+ "description": "Free home comparison calculator: score up to 5 houses on weighted criteria for a score out of 100, price per m2 or sq ft, best value and a budget check.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I score houses to compare them?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick the things that matter to you, give each a weight for how much it matters, and score every home 1 to 5 on each. Multiply each score by its weight, add them up and divide by the most a home could get (the total weight x 5). With weights adding to 20, a home scoring 4, 3, 4, 3, 4 and 3 gets 70 of 100 points."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I choose the weights?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use bigger numbers for what you would least like to compromise on. The defaults are location 5, commute 4, size and layout 3, condition 3, outdoor space 2 and quiet 3. If two people are buying together, agree the weights before you view, so a favourite house does not quietly change them. A weight of 0 leaves a criterion out."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does best value mean here?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Best value is the highest score per 100,000 of price among the homes within your budget. Elm Street scores 70 for 450,000 (15.56 points per 100,000) and Park Avenue 62 for 390,000 (15.90), so Park Avenue gives the most score for the money even though Hill Road has the top score of 83 at 520,000, which is over a 500,000 budget."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I compare price per square metre or per square foot?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either, as long as every home uses the same unit. Divide the price by the floor area: 450,000 / 120 m2 = 3,750 per m2. Price per area is a useful check on whether a bigger home is really dearer, but it ignores land, condition and location, which is why the scorecard sits alongside it. This is a comparison aid, not financial or property advice."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Home Comparison Calculator</h1>
+<p>After a few viewings, houses blur together. This scorecard keeps the comparison honest: score up to 5 homes from 1 to 5 on location, commute, size and layout, condition, outdoor space and quiet, give each criterion a weight for how much it matters to you, and the calculator turns it into a weighted score out of 100. It also shows the price per square metre or square foot, flags homes over your budget and highlights the best value: the most score for the money among the homes you can afford. Rename the criteria or change the weights to suit you.</p>
+<section class="tool" aria-label="Home comparison calculator">
+<div class="grid2">
+<div><label for="budget">Budget (optional)</label><input id="budget" type="number" min="0" step="any" inputmode="decimal" value="500000"></div>
+<div><label for="unit">Floor area unit</label><select id="unit"><option value="m2" selected>square metres (m&sup2;)</option><option value="sqft">square feet (sq ft)</option></select></div>
+</div>
+<h3>Criteria and weights</h3>
+<div class="rows"><table id="crit"><thead><tr><th>Criterion</th><th>Weight (0 = ignore)</th></tr></thead><tbody></tbody></table></div>
+<h3>Homes (score each criterion 1 = poor to 5 = excellent)</h3>
+<div class="rows"><table id="homes"><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear homes</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTop">-</b><span id="lTop">Highest score out of 100</span></div>
+<div><b id="oBest">-</b><span id="lBest">Best value</span></div>
+<div><b id="oArea">-</b><span id="lArea">Lowest price per area</span></div>
+<div><b id="oOver">-</b><span id="lOver">Over budget</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Rank</th><th>Home</th><th>Score / 100</th><th>Price</th><th id="hArea">Price per m&sup2;</th><th>Points per 100,000</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Weighted score out of 100</strong> = sum of (weight &times; score) / (total weight &times; 5) &times; 100. A home scoring 5 on everything gets 100; 1 on everything gets 20.</li>
+<li><strong>Price per area</strong> = price / floor area, in whichever unit you choose. Leave the size blank to skip it.</li>
+<li><strong>Points per 100,000</strong> = score / price &times; 100,000: how much score each 100,000 of price buys.</li>
+<li><strong>Best value</strong> = the highest points per 100,000 among homes within budget (or among all homes if there is no budget or none fits it). <strong>Over budget</strong> when the price is above the budget.</li>
+<li>Ties on score are ranked by the lower price first.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Weights 5, 4, 3, 3, 2 and 3 add up to 20, so the maximum is 20 &times; 5 = 100 points. Elm Street scores 4, 3, 4, 3, 4, 3: 20 + 12 + 12 + 9 + 8 + 9 = <strong>70</strong>. Hill Road scores <strong>83</strong> and Park Avenue <strong>62</strong>. Hill Road has the top score but at 520,000 it is over the 500,000 budget. Of the two within budget, Park Avenue gives 62 / 390,000 &times; 100,000 = <strong>15.90 points per 100,000</strong> against Elm Street's 15.56, so it is the best value, while of those two Elm Street has the lower price per m&sup2; (3,750 against 4,105.26).</p>
+<p class="meta">A comparison aid for your own priorities, not financial, legal or property advice. Scores are only as good as the viewings, inspections and checks behind them: get a building inspection and check the costs of buying, borrowing and owning before you commit. Figures are in whatever currency you enter. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want to build the scorecard in a spreadsheet with your own criteria? Read <a href="../posts/how-to-compare-houses-weighted-scorecard.html">how to compare houses with a weighted scorecard</a>. To estimate a price range first, try the <a href="mortgage-affordability-calculator.html">mortgage affordability calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I score houses to compare them?</h3>
+<p>Pick the things that matter to you, give each a weight for how much it matters, and score every home 1 to 5 on each. Multiply each score by its weight, add them up and divide by the most a home could get (the total weight x 5). With weights adding to 20, a home scoring 4, 3, 4, 3, 4 and 3 gets 70 of 100 points.</p>
+<h3>How do I choose the weights?</h3>
+<p>Use bigger numbers for what you would least like to compromise on. The defaults are location 5, commute 4, size and layout 3, condition 3, outdoor space 2 and quiet 3. If two people are buying together, agree the weights before you view, so a favourite house does not quietly change them. A weight of 0 leaves a criterion out.</p>
+<h3>What does best value mean here?</h3>
+<p>Best value is the highest score per 100,000 of price among the homes within your budget. Elm Street scores 70 for 450,000 (15.56 points per 100,000) and Park Avenue 62 for 390,000 (15.90), so Park Avenue gives the most score for the money even though Hill Road has the top score of 83 at 520,000, which is over a 500,000 budget.</p>
+<h3>Should I compare price per square metre or per square foot?</h3>
+<p>Either, as long as every home uses the same unit. Divide the price by the floor area: 450,000 / 120 m2 = 3,750 per m2. Price per area is a useful check on whether a bigger home is really dearer, but it ignores land, condition and location, which is why the scorecard sits alongside it. This is a comparison aid, not financial or property advice.</p>
+<p>To keep every viewing, its photos and notes, costs and scores side by side through a whole search, the <a href="https://jhlabs.gumroad.com/" data-product="house">House Hunting Comparison &amp; Scorecard</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-compare-houses-weighted-scorecard.html">comparing houses with a weighted scorecard</a>, <a href="../posts/how-much-mortgage-can-i-afford-formula.html">how much mortgage can I afford</a>, the <a href="mortgage-affordability-calculator.html">mortgage affordability calculator</a>, the <a href="loan-payment-calculator.html">loan payment calculator</a>, the <a href="risk-matrix-calculator.html">risk matrix calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="home-compare-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=HomeCompareCalc,D=C.DEFAULTS,NC=C.CRITERIA.length,NH=C.MAXH,OUT=['oTop','oBest','oArea','oOver'];
+function n(x,d){return x==null||!isFinite(x)?'-':x.toLocaleString(undefined,{minimumFractionDigits:d||0,maximumFractionDigits:d==null?2:d})}
+function inp(id,type,label,attrs){var i=document.createElement('input');i.id=id;i.type=type;i.setAttribute('aria-label',label);for(var k in attrs)i.setAttribute(k,attrs[k]);return i}
+function cell(tr,tag,child){var c=document.createElement(tag);if(typeof child==='string')c.textContent=child;else if(child)c.appendChild(child);tr.appendChild(c);return c}
+var cb=$('crit').tBodies[0],hh=$('homes').tHead.rows[0],hb=$('homes').tBodies[0];
+for(var j=0;j<NC;j++){var tr=document.createElement('tr');cell(tr,'td',inp('cn'+j,'text','Criterion '+(j+1)+' name'));cell(tr,'td',inp('cw'+j,'number','Criterion '+(j+1)+' weight',{min:'0',max:'100',step:'any',inputmode:'decimal'}));cb.appendChild(tr)}
+for(var i=0;i<NH;i++)cell(hh,'th','Home '+(i+1));
+[['hn','Name','text',{}],['hp','Price','number',{min:'0',step:'any',inputmode:'decimal'}],['hz','Floor area','number',{min:'0',step:'any',inputmode:'decimal'}]].concat(C.CRITERIA.map(function(c,j){return['s'+j+'_','','number',{min:'1',max:'5',step:'1',inputmode:'numeric'}]})).forEach(function(row,j){
+var tr=document.createElement('tr'),th=cell(tr,'th',row[1]);if(j>2)th.id='cr'+(j-3);if(j===2)th.id='szh';for(var i=0;i<NH;i++)cell(tr,'td',inp(row[0]+i,row[2],'Home '+(i+1)+' '+(j>2?'score '+(j-2):row[1].toLowerCase()),row[3]));hb.appendChild(tr)});
+function read(){var o={budget:$('budget').value,unit:$('unit').value,criteria:[],homes:[]};for(var j=0;j<NC;j++)o.criteria.push({name:$('cn'+j).value,weight:$('cw'+j).value});
+for(var i=0;i<NH;i++){var s=[];for(var j=0;j<NC;j++)s.push($('s'+j+'_'+i).value);o.homes.push({name:$('hn'+i).value,price:$('hp'+i).value,size:$('hz'+i).value,scores:s})}return o}
+function update(){var o=read(),r=C.calculate(o),tb=$('tbl').tBodies[0],u=o.unit==='sqft'?'sq ft':'m²';tb.innerHTML='';
+for(var j=0;j<NC;j++){var cr=$('cr'+j);cr.textContent=($('cn'+j).value.trim()||'Criterion '+(j+1))+' (1-5)';for(var i=0;i<NH;i++)$('s'+j+'_'+i).setAttribute('aria-label','Home '+(i+1)+' '+cr.textContent)}
+$('szh').textContent='Floor area ('+u+')';$('hArea').textContent='Price per '+u;
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^home\d/.test(e)?'home '+e.slice(4)+' (a price above 0 and a score of 1 to 5 for each weighted criterion)':/^weight\d/.test(e)?'weight '+e.slice(6)+' (0 to 100)':{budget:'the budget (above 0)',weights:'the weights (at least one above 0)',homes:'the homes (enter at least one with a price and scores)'}[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oTop').textContent=n(r.top.score,1);$('lTop').textContent='Highest score out of 100 ('+r.top.name+')';
+$('oBest').textContent=r.best.name;$('lBest').textContent='Best value'+(r.budget!=null&&r.withinBudgetCount?' within budget':'')+' ('+n(r.best.value,2)+' points per 100,000)';
+var ar=r.rows.filter(function(x){return x.perArea!=null});if(ar.length){var lo=ar.reduce(function(a,b){return b.perArea<a.perArea?b:a});$('oArea').textContent=n(lo.perArea,2);$('lArea').textContent='Lowest price per '+u+' ('+lo.name+')'}else{$('oArea').textContent='-';$('lArea').textContent='Lowest price per '+u+' (enter floor areas)'}
+$('oOver').textContent=r.budget==null?'-':r.overBudget.length+' of '+r.rows.length;$('lOver').textContent=r.budget==null?'Over budget (enter a budget)':'Over the '+n(r.budget)+' budget';
+r.ranked.forEach(function(x){var tr=document.createElement('tr'),notes=[];if(x.topScore)notes.push('Top score');if(x.bestValue)notes.push('Best value');if(x.overBudget)notes.push('Over budget');
+[String(x.rank),x.name,n(x.score,1),n(x.price),n(x.perArea,2),n(x.value,2),notes.join(', ')].forEach(function(t){cell(tr,'td',t)});if(x.overBudget)tr.cells[6].className='warn';if(x.bestValue)tr.style.fontWeight='700';tb.appendChild(tr)});
+$('note').textContent='Weights add up to '+n(r.weightSum)+': a home can get at most '+n(r.weightSum)+' x 5 = '+n(r.maxPoints)+' points, shown as a score out of 100.'+(r.overBudget.length?' Over budget: '+r.overBudget.join(', ')+'.':'')+(r.budget!=null&&!r.withinBudgetCount?' No home is within budget, so best value is across all homes.':'')}
+function set(v){if('budget' in v)$('budget').value=v.budget;if(v.unit)$('unit').value=v.unit;if(v.criteria)for(var j=0;j<NC;j++){var c=v.criteria[j]||{};$('cn'+j).value=c.name||'';$('cw'+j).value=c.weight==null?'':c.weight}
+if(v.homes)for(var i=0;i<NH;i++){var h=v.homes[i]||{},s=h.scores||[];$('hn'+i).value=h.name||'';$('hp'+i).value=h.price==null?'':h.price;$('hz'+i).value=h.size==null?'':h.size;for(var j=0;j<NC;j++)$('s'+j+'_'+i).value=s[j]==null?'':s[j]}update()}
+$('clear').onclick=function(){set({homes:[]})};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

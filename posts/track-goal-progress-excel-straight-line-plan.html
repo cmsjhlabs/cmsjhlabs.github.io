@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Goal Progress in Excel with a Straight-Line Plan</title>
+<meta name="description" content="Track goal progress in Excel: % complete, a straight-line plan for today, on track or behind, and the amount needed per week to hit the deadline.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/track-goal-progress-excel-straight-line-plan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Goal Progress in Excel with a Straight-Line Plan | JH Labs">
+<meta property="og:description" content="Track goal progress in Excel: % complete, a straight-line plan for today, on track or behind, and the amount needed per week to hit the deadline.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/track-goal-progress-excel-straight-line-plan.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Goal Progress in Excel with a Straight-Line Plan",
+ "description": "Track goal progress in Excel: % complete, a straight-line plan for today, on track or behind, and the amount needed per week to hit the deadline.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/track-goal-progress-excel-straight-line-plan.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate goal progress as a percentage in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the progress so far by the full distance from start to target: =(B3-B1)/(B2-B1), formatted as a percentage, with the start in B1, the target in B2 and the current value in B3. Saving 1,200 towards 6,000 from 0 is 20%. The same formula works for a debt falling from 12,000 to 0: 9,000 left is 25% complete."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know if I am on track?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Compare your % complete with the share of the time gone. With the start date in B4, the deadline in B5 and today in B6, the plan is =MIN(1,MAX(0,(B6-B4)/(B5-B4))). 91 days into a 364-day goal the plan is 25%, so 20% complete is behind and 25% or more is on track."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much do I need per week to reach my goal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide what is left by the weeks left: =ABS(B2-B3)/((B5-B6)/7). With 4,800 to go and 273 days left (39 weeks) that is 123.08 a week. For a monthly figure use the average month of 30.4375 days: 4,800 / (273 / 30.4375) = 535.16."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a straight-line plan realistic?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is a simple yardstick, not a forecast. Many goals move unevenly: savings jump on paydays, sales follow seasons and new habits start slowly. The plan line tells you early whether you are drifting, and the amount needed per week tells you what it takes to recover. Treat both as estimates and review them each week or month."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Goal Progress in Excel with a Straight-Line Plan</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Most goals are set with energy and checked with guesswork. A straight-line plan fixes that with one simple idea: if the goal runs from a start date to a deadline, then by any day in between you should have covered the same share of the distance as the share of the time that has gone. With the new year coming, this is a good moment to set one up. This guide builds a goal tracker in Excel that shows the % complete, where the plan says you should be today, whether you are on track and how much you need per week or month to finish on time. It works for goals that go up, like savings or books read, and goals that go down, like a debt balance. The figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the numbers?</strong> The free <a href="../tools/goal-progress-calculator.html">Goal Progress Calculator</a> takes a start value, target, current value, start date and deadline and gives the % complete, the plan for today, on track or behind, and the amount needed per week and month.</p></aside>
+
+<h2>The formulas</h2>
+<pre><code>% complete     = (current - start) / (target - start)
+Plan for today = (today - start date) / (deadline - start date)
+On track       = % complete &gt;= plan for today
+Needed a week  = what is left / (days left / 7)</code></pre>
+<p>Dividing by the full distance, target minus start, is what makes the same formula work in both directions. For a debt going from 12,000 to 0, both the top and bottom of the fraction are negative and the result is still a positive share.</p>
+
+<h2>Step 1: set up the inputs</h2>
+<p>Put the six inputs in column B of a sheet, with labels in column A:</p>
+<pre><code>B1  Start value:   0
+B2  Target:        6000
+B3  Current:       1200
+B4  Start date:    16/09/2026
+B5  Deadline:      15/09/2027
+B6  Today:         =TODAY()</code></pre>
+<p>This is the example: a savings goal of 6,000 over 364 days, checked 91 days in with 1,200 saved. For a 2027 goal you would enter 1 January 2027 and 31 December 2027 as the dates. <code>TODAY()</code> updates by itself, so the tracker is always current when you open it.</p>
+
+<h2>Step 2: % complete</h2>
+<pre><code>B8  % complete:  =(B3-B1)/(B2-B1)          20%</code></pre>
+<p>Format it as a percentage. 1,200 / 6,000 = <strong>20%</strong>. If you go past the target the result is above 100%, and if you slip backwards it can drop below 0, which is honest: it shows the real position.</p>
+
+<h2>Step 3: the straight-line plan</h2>
+<pre><code>B9   Plan %:      =MIN(1,MAX(0,(B6-B4)/(B5-B4)))     25%
+B10  Plan value:  =B1+(B2-B1)*B9                   1,500</code></pre>
+<p>Dates in Excel are day numbers, so subtracting them gives days: 91 of 364 is <strong>25%</strong> of the time, and 25% of the way from 0 to 6,000 is <strong>1,500</strong>. MIN and MAX keep the plan between 0% before the start date and 100% after the deadline.</p>
+
+<h2>Step 4: on track or behind</h2>
+<pre><code>B11  Status:  =IF(B8&gt;=1,"Reached",IF(B6&gt;=B5,"Overdue",IF(B8&gt;=B9,"On track","Behind")))
+B12  Gap:     =(B3-B10)*SIGN(B2-B1)              -300</code></pre>
+<p>At 20% against a 25% plan, the example is <strong>behind</strong> by 300, five percentage points. Multiplying by SIGN(target &minus; start) makes the gap positive when you are ahead and negative when you are behind, whichever way the goal runs. Add conditional formatting to B11, green for On track and red for Behind, and the status is visible at a glance.</p>
+
+<h2>Step 5: what it takes to finish</h2>
+<pre><code>B13  Still to go:  =MAX(0,(B2-B3)*SIGN(B2-B1))                4,800
+B14  Per week:     =IF(B6&lt;B5,B13/((B5-B6)/7),"")           123.08
+B15  Per month:    =IF(B6&lt;B5,B13/((B5-B6)/30.4375),"")      535.16</code></pre>
+<p>There are 273 days left, which is 39 weeks, so the 4,800 still to go needs <strong>123.08 a week</strong>. A month is taken as the average of 30.4375 days (365.25 / 12), giving <strong>535.16 a month</strong>. That is the number to plan around: it already includes catching up on the 300 shortfall.</p>
+
+<h2>Step 6: pace so far and a projected date</h2>
+<p>The other useful question is: if I keep going as I have, when will I finish?</p>
+<pre><code>B16  Pace per week:   =(B3-B1)*SIGN(B2-B1)/((B6-B4)/7)       92.31
+B17  Projected date:  =IF(B16&gt;0,B6+ROUNDUP(B13/(B16/7),0),"")</code></pre>
+<p>1,200 in 13 weeks is 92.31 a week. At that pace the 4,800 left takes 364 more days, finishing 91 days after the deadline. Format B17 as a date. Comparing 92.31 with the 123.08 needed shows exactly how much to step up.</p>
+
+<h2>A goal that goes down: paying off a debt</h2>
+<p>Enter a starting balance of 12,000 in B1, a target of 0 in B2 and the current balance of 9,000 in B3, with the same dates. Then:</p>
+<pre><code>% complete:  (9,000 - 12,000) / (0 - 12,000) = 25%
+Plan:        91 / 364                        = 25%   -&gt; on track
+Per week:    9,000 / 39                      = 230.77</code></pre>
+<p>Nothing in the formulas changes. Interest is not included, so for a loan the real amount needed is a little higher; a debt payoff schedule handles that properly.</p>
+
+<h2>A weekly log and a chart</h2>
+<p>A single snapshot tells you where you are; a log shows the trend. Add a small table with a date in column A and the actual value in column B each week, and the plan value in column C:</p>
+<pre><code>C20  Plan:  =$B$1+($B$2-$B$1)*MIN(1,MAX(0,(A20-$B$4)/($B$5-$B$4)))</code></pre>
+<p>Select the table and insert a line chart. The plan is a straight line from start to target, and the actual line shows at a glance whether you are above or below it and whether the gap is growing or closing.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Measuring from zero</strong> when the goal did not start at zero. Going from 40 to 50 books a year is 10 books, not 50.</li>
+<li><strong>Dates typed as text</strong>, which makes the day arithmetic fail. Check that they align right in the cell.</li>
+<li><strong>Treating the plan as a promise.</strong> It is a yardstick. Uneven goals, like seasonal sales, may need a stepped plan instead.</li>
+<li><strong>Too many goals.</strong> Three tracked goals beat ten forgotten ones.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate goal progress as a percentage in Excel?</h3>
+<p>Divide the progress so far by the full distance from start to target: =(B3-B1)/(B2-B1), formatted as a percentage, with the start in B1, the target in B2 and the current value in B3. Saving 1,200 towards 6,000 from 0 is 20%. The same formula works for a debt falling from 12,000 to 0: 9,000 left is 25% complete.</p>
+<h3>How do I know if I am on track?</h3>
+<p>Compare your % complete with the share of the time gone. With the start date in B4, the deadline in B5 and today in B6, the plan is =MIN(1,MAX(0,(B6-B4)/(B5-B4))). 91 days into a 364-day goal the plan is 25%, so 20% complete is behind and 25% or more is on track.</p>
+<h3>How much do I need per week to reach my goal?</h3>
+<p>Divide what is left by the weeks left: =ABS(B2-B3)/((B5-B6)/7). With 4,800 to go and 273 days left (39 weeks) that is 123.08 a week. For a monthly figure use the average month of 30.4375 days: 4,800 / (273 / 30.4375) = 535.16.</p>
+<h3>Is a straight-line plan realistic?</h3>
+<p>It is a simple yardstick, not a forecast. Many goals move unevenly: savings jump on paydays, sales follow seasons and new habits start slowly. The plan line tells you early whether you are drifting, and the amount needed per week tells you what it takes to recover. Treat both as estimates and review them each week or month.</p>
+
+<h2>Check your own goal</h2>
+<p>To check a goal without building the sheet, use the free <a href="../tools/goal-progress-calculator.html">Goal Progress Calculator</a>. To plan a whole year of goals with milestones, monthly check-ins and progress bars, the <a href="https://jhlabs.gumroad.com/" data-product="goals">Goal Planner 2027</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">A planning aid that gives estimates, not financial advice. The figures are illustrative examples.</p>
+
+<aside class="note"><p>Related: <a href="okr-examples-small-business-how-to-score.html">OKR examples and how to score them</a>, <a href="reading-log-excel-reading-goal-pace.html">a reading log with goal pace</a>, <a href="how-long-to-save-for-a-goal-formula.html">how long to save for a goal</a>, <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted Decision Matrix Calculator: Score and Rank Options</title>
+<meta name="description" content="Free weighted decision matrix: up to 8 weighted criteria and 6 options scored 1 to 5, with price auto-scored, giving weighted totals, % and a ranking.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/decision-matrix-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Weighted Decision Matrix Calculator: Score and Rank Options (Free) | JH Labs">
+<meta property="og:description" content="Free weighted decision matrix: up to 8 weighted criteria and 6 options scored 1 to 5, with price auto-scored, giving weighted totals, % and a ranking.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/decision-matrix-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Weighted Decision Matrix Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/decision-matrix-calculator.html",
+ "description": "Free weighted decision matrix: up to 8 weighted criteria and 6 options scored 1 to 5, with price auto-scored, giving weighted totals, % and a ranking.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How does a weighted decision matrix work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each criterion a weight, score every option on each criterion, multiply each score by its weight and add the results. With weights of 40% price, 30% quality, 20% delivery and 10% support, Supplier C scores 0.4 x 4.55 + 0.3 x 5 + 0.2 x 3 + 0.1 x 3 = 4.22 out of 5, or 84.36%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I score price so that the cheapest quote wins?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Score it in proportion to the lowest price: score = 5 x lowest price / this price. With quotes of 12,000, 10,000 and 11,000, the 10,000 quote scores 5, the 11,000 quote 5 x 10,000 / 11,000 = 4.55 and the 12,000 quote 4.17. A quote twice the cheapest scores 2.5."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do the weights have to add up to 100?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The calculator divides each weight by the total, so weights of 4, 3, 2 and 1 give the same result as 40%, 30%, 20% and 10%. Keeping them to 100 makes the sheet easier to read and to explain."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why did the cheapest quote not come first?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because price is only part of the weighting. In the example Supplier B is cheapest and gets the full 2.00 of the 40% price weight, but its lower quality and support scores leave it at 3.90. Supplier C costs 10% more yet totals 4.22 thanks to a quality score of 5."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Weighted Decision Matrix Calculator</h1>
+<p>Compare suppliers, quotes, candidates or any set of options in a fair, explainable way. List up to 6 options and up to 8 criteria, give each criterion a weight, then score each option from 1 (poor) to 5 (excellent). For price, lead time or anything else you can measure, enter the amounts instead and the calculator scores them for you: the lowest (or highest) amount gets 5 and the others score in proportion. You get a weighted total for each option, its percentage of the maximum and a ranking.</p>
+<section class="tool" aria-label="Weighted decision matrix calculator">
+<div class="rows"><table id="grid"><thead><tr><th>Criterion</th><th>Weight</th><th>Scoring</th></tr></thead><tbody></tbody></table></div>
+<p class="meta">Scores 1 to 5 by hand, or enter amounts for a criterion scored automatically. Rows with no weight are left out; columns with no name and no values are left out.</p>
+<button type="button" id="exDays">Lead time and warranty example</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oBest">-</b><span>Top-ranked option</span></div>
+<div><b id="oScore">-</b><span>Its weighted score (out of 5)</span></div>
+<div><b id="oPct">-</b><span>Its % of the maximum score</span></div>
+<div><b id="oLead">-</b><span id="lLead">Lead over the next option</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Weight share</strong> = each criterion's weight / the total of all weights, so the weights always add up to 100%.</li>
+<li><strong>Scores 1 to 5</strong>: your own judgement, ideally against a short written scale (for example 5 = meets every requirement, 3 = acceptable, 1 = poor).</li>
+<li><strong>Lower amount is better</strong> (price, lead time): score = 5 &times; lowest amount / this amount. The lowest gets 5; an amount twice the lowest gets 2.5.</li>
+<li><strong>Higher amount is better</strong> (warranty years, capacity): score = 5 &times; this amount / highest amount.</li>
+<li><strong>Weighted score</strong> = the sum of weight share &times; score, on the same 0 to 5 scale. <strong>% of maximum</strong> = weighted score / 5 &times; 100. Rank 1 is the highest; equal scores share a rank.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Three supplier quotes are compared on price (40%), quality (30%), delivery time (20%) and support (10%). The quotes are 12,000, 10,000 and 11,000, so price scores 4.17, 5 and 4.55. Supplier A totals 0.4 &times; 4.17 + 0.3 &times; 4 + 0.2 &times; 3 + 0.1 &times; 5 = <strong>3.97</strong> (79.33%), Supplier B 2.00 + 0.90 + 0.80 + 0.20 = <strong>3.90</strong> (78%) and Supplier C 1.82 + 1.50 + 0.60 + 0.30 = <strong>4.22</strong> (84.36%). Supplier C ranks first, 0.25 ahead of A, even though B is the cheapest.</p>
+<p class="meta">A structured way to record and compare judgements, not a guarantee of the right choice: the result is only as good as the weights and scores you enter. Figures are in whatever currency you enter. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want to build the same matrix in a spreadsheet? Read <a href="../posts/weighted-scoring-matrix-excel-compare-quotes.html">how to make a weighted scoring matrix in Excel to compare quotes</a>. To rate risks rather than options, try the <a href="risk-matrix-calculator.html">risk matrix calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How does a weighted decision matrix work?</h3>
+<p>Give each criterion a weight, score every option on each criterion, multiply each score by its weight and add the results. With weights of 40% price, 30% quality, 20% delivery and 10% support, Supplier C scores 0.4 x 4.55 + 0.3 x 5 + 0.2 x 3 + 0.1 x 3 = 4.22 out of 5, or 84.36%.</p>
+<h3>How do I score price so that the cheapest quote wins?</h3>
+<p>Score it in proportion to the lowest price: score = 5 x lowest price / this price. With quotes of 12,000, 10,000 and 11,000, the 10,000 quote scores 5, the 11,000 quote 5 x 10,000 / 11,000 = 4.55 and the 12,000 quote 4.17. A quote twice the cheapest scores 2.5.</p>
+<h3>Do the weights have to add up to 100?</h3>
+<p>No. The calculator divides each weight by the total, so weights of 4, 3, 2 and 1 give the same result as 40%, 30%, 20% and 10%. Keeping them to 100 makes the sheet easier to read and to explain.</p>
+<h3>Why did the cheapest quote not come first?</h3>
+<p>Because price is only part of the weighting. In the example Supplier B is cheapest and gets the full 2.00 of the 40% price weight, but its lower quality and support scores leave it at 3.90. Supplier C costs 10% more yet totals 4.22 thanks to a quality score of 5.</p>
+<p>To collect supplier quotes side by side, score them and keep a record of why one was chosen, the <a href="https://jhlabs.gumroad.com/" data-product="vendors">Vendor &amp; Quote Comparison</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/weighted-scoring-matrix-excel-compare-quotes.html">a weighted scoring matrix in Excel</a>, <a href="../posts/excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT and weighted averages</a>, the <a href="risk-matrix-calculator.html">risk matrix calculator</a>, the <a href="landed-cost-calculator.html">landed cost calculator</a>, the <a href="weighted-grade-calculator.html">weighted grade calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="decision-matrix-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=DecisionMatrixCalc,D=C.DEFAULTS,OUT=['oBest','oScore','oPct','oLead'];
+var LBL={criteria:'the criteria (give at least one a weight)',options:'the options (name at least one column)',weights:'the weights (at least one above 0)'};
+var TY=[['score','score 1 to 5'],['low','lower amount is better'],['high','higher amount is better']];
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+var g=$('grid'),hr=g.tHead.rows[0];
+for(var o=0;o<C.MAXO;o++){var th=document.createElement('th'),inp=document.createElement('input');inp.id='o'+o;inp.type='text';inp.setAttribute('aria-label','Option '+(o+1)+' name');inp.placeholder='Option '+(o+1);th.appendChild(inp);hr.appendChild(th)}
+for(var c=0;c<C.MAXC;c++){var tr=document.createElement('tr'),cells=[['cn'+c,'text','Criterion '+(c+1)+' name'],['cw'+c,'number','Criterion '+(c+1)+' weight'],['ct'+c,'select','Criterion '+(c+1)+' scoring']];
+for(o=0;o<C.MAXO;o++)cells.push(['v'+c+'_'+o,'number','Criterion '+(c+1)+', option '+(o+1)+' score or amount']);
+cells.forEach(function(x){var td=document.createElement('td'),el=document.createElement(x[1]==='select'?'select':'input');el.id=x[0];el.setAttribute('aria-label',x[2]);
+if(x[1]==='select')TY.forEach(function(t){var op=document.createElement('option');op.value=t[0];op.textContent=t[1];el.appendChild(op)});else{el.type=x[1];if(x[1]==='number'){el.min='0';el.step='any';el.inputMode='decimal'}}
+td.appendChild(el);tr.appendChild(td)});g.tBodies[0].appendChild(tr)}
+function read(){var r={options:[],criteria:[]};for(var o=0;o<C.MAXO;o++)r.options.push($('o'+o).value);
+for(var c=0;c<C.MAXC;c++){var v=[];for(o=0;o<C.MAXO;o++)v.push($('v'+c+'_'+o).value);r.criteria.push({name:$('cn'+c).value,weight:$('cw'+c).value,type:$('ct'+c).value,values:v})}return r}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],th=$('tbl').tHead.rows[0];tb.innerHTML='';th.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){var m=/^cell(\d+)_(\d+)$/.exec(e);if(m)return 'criterion '+m[1]+', option '+m[2]+' (a score from 1 to 5, or an amount above 0)';if(/^weight\d/.test(e))return 'the weight of criterion '+e.slice(6)+' (0 or more)';return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oBest').textContent=r.winners.map(function(x){return x.name}).join(' and ')+(r.winners.length>1?' (tie)':'');$('oScore').textContent=f(r.best.total);$('oPct').textContent=f(r.best.pct)+'%';
+$('lLead').textContent=r.second&&r.winners.length===1?'Lead over '+r.second.name:'Lead over the next option';$('oLead').textContent=r.second&&r.winners.length===1?f(r.lead)+' points':'-';
+['Rank','Option','Weighted score','% of max'].concat(r.criteria.map(function(c){return c.name+' ('+Math.round(c.share*1000)/10+'%)'})).forEach(function(t){var x=document.createElement('th');x.textContent=t;th.appendChild(x)});
+r.ranked.forEach(function(x){var tr=document.createElement('tr');[String(x.rank),x.name,f(x.total),f(x.pct)+'%'].concat(x.scores.map(f)).forEach(function(t,j){var td=document.createElement('td');if(x.rank===1&&j<3){var s=document.createElement('strong');s.textContent=t;td.appendChild(s)}else td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)});
+var auto=r.criteria.filter(function(c){return c.type!=='score'});
+$('note').textContent='Criterion columns show each option\'s score out of 5. Weights total '+r.weightTotal.toLocaleString()+' and are scaled to 100%.'+(auto.length?' Auto-scored from amounts: '+auto.map(function(c){return c.name+' ('+(c.type==='low'?'lowest':'highest')+' = 5)'}).join(', ')+'.':'')}
+function set(v){for(var o=0;o<C.MAXO;o++)$('o'+o).value=v.options[o]||'';
+for(var c=0;c<C.MAXC;c++){var k=v.criteria[c]||{};$('cn'+c).value=k.name||'';$('cw'+c).value=k.weight==null?'':k.weight;$('ct'+c).value=k.type||'score';for(o=0;o<C.MAXO;o++){var x=(k.values||[])[o];$('v'+c+'_'+o).value=x==null?'':x}}update()}
+$('exDays').onclick=function(){set(C.EXAMPLE_DAYS)};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

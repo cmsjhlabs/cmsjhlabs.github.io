@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Blocking in Excel: Plan Your Week in Colour-Coded Blocks</title>
+<meta name="description" content="Time blocking in Excel: budget the 168 hours in a week, build a 30-minute grid with drop-downs, colour it with conditional formatting and total the hours.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/time-blocking-excel-plan-your-week-colour-coded.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Time Blocking in Excel: Plan Your Week in Colour-Coded Blocks | JH Labs">
+<meta property="og:description" content="Time blocking in Excel: budget the 168 hours in a week, build a 30-minute grid with drop-downs, colour it with conditional formatting and total the hours.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/time-blocking-excel-plan-your-week-colour-coded.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Time Blocking in Excel: Plan Your Week in Colour-Coded Blocks",
+ "description": "Time blocking in Excel: budget the 168 hours in a week, build a 30-minute grid with drop-downs, colour it with conditional formatting and total the hours.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/time-blocking-excel-plan-your-week-colour-coded.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is time blocking?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Time blocking means giving every part of your day a job in advance: a block for focused work, a block for email, a block for exercise, a block for family. Instead of a to-do list that competes for whatever time is left, each task gets a slot in the calendar, so you can see before the week starts whether it all fits."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make a time-blocking template in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put times down column A in 30-minute steps (=TIME(6,0,0), then =A3+TIME(0,30,0) filled down) and days across row 2. Add a drop-down list of categories to the grid with Data Validation, then one conditional formatting rule per category, such as =B3=\"Work\" with a blue fill, so each block colours itself."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total the hours per category?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count the cells with that category and multiply by the length of a block. With 30-minute blocks in B3:H34 and the category name in J3, =COUNTIF($B$3:$H$34,J3)*0.5 gives the hours per week. 80 Work cells are 40 hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many free hours does a typical week have?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends entirely on your commitments, which is why it is worth working out. In the example, 8 hours of sleep a night, a 40-hour work week, 5 hours of commuting, 7 of chores, 10.5 of meals and personal care, 3 of exercise and 14 with family and friends add up to 135.5 hours, leaving 168 - 135.5 = 32.5 free hours, about 4.6 a day."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Time Blocking in Excel: Plan Your Week in Colour-Coded Blocks</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>A to-do list tells you what to do; a time-blocked week tells you when. Time blocking means giving each part of the week a job in advance and colouring it in, so you can see at a glance whether everything fits and where the free time really is. Excel is a good place to do it: a grid of half-hour cells, a drop-down list of categories, conditional formatting for the colours and COUNTIF to total the hours. This guide builds that planner step by step, starting with a simple budget of the 168 hours in a week. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the numbers first?</strong> The free <a href="../tools/weekly-time-budget-calculator.html">Weekly Time Budget Calculator</a> turns hours per day, per weekday or per week into a 168-hour plan with free time, the share of the week for each category and planned vs target hours.</p></aside>
+
+<h2>Step 1: budget the 168 hours</h2>
+<p>Before drawing blocks, check that the week adds up. Every week has 7 x 24 = 168 hours. Turn each commitment into hours per week: daily items x 7, weekday items x 5.</p>
+<table>
+<thead><tr><th>Category</th><th>Entered as</th><th>Hours a week</th><th>% of week</th><th>Target</th></tr></thead>
+<tbody>
+<tr><td>Sleep</td><td>8 a day</td><td>56</td><td>33.3%</td><td>56</td></tr>
+<tr><td>Work</td><td>8 a weekday</td><td>40</td><td>23.8%</td><td>40</td></tr>
+<tr><td>Commute</td><td>1 a weekday</td><td>5</td><td>3.0%</td><td></td></tr>
+<tr><td>Chores and errands</td><td>1 a day</td><td>7</td><td>4.2%</td><td>5</td></tr>
+<tr><td>Meals and personal care</td><td>1.5 a day</td><td>10.5</td><td>6.3%</td><td></td></tr>
+<tr><td>Exercise</td><td>3 a week</td><td>3</td><td>1.8%</td><td>5</td></tr>
+<tr><td>Family and friends</td><td>14 a week</td><td>14</td><td>8.3%</td><td>20</td></tr>
+<tr><td><strong>Free time</strong></td><td></td><td><strong>32.5</strong></td><td>19.3%</td><td></td></tr>
+</tbody></table>
+<p>The planned total is 135.5 hours, leaving <strong>168 &minus; 135.5 = 32.5 free hours</strong>, about 4.6 a day. The targets column is where you would like to be: chores run 2 hours over, exercise is 2 short and family time 6 short. Moving the 2 chore hours to exercise closes two gaps at once. In a sheet, with the hours in B, a multiplier of 7, 5 or 1 in C and the target in E:</p>
+<pre><code>D2  Hours a week:  =B2*C2
+F2  vs target:     =IF(E2="","",D2-E2)
+Free hours:        =168-SUM(D2:D8)</code></pre>
+
+<h2>Step 2: build the grid</h2>
+<p>On a new sheet, put the days Monday to Sunday across B2:H2. Down column A, list the times in 30-minute steps from 6:00 to 22:00:</p>
+<pre><code>A3  =TIME(6,0,0)
+A4  =A3+TIME(0,30,0)      fill down to A34 (21:30)</code></pre>
+<p>Format column A as <code>h:mm</code>. That gives 32 half-hour rows a day, 16 hours from 6:00 to 22:00, or 112 cells a week. Sleep sits outside the grid, which keeps it compact; add it to the totals separately, or extend the grid to 24 hours if your sleep varies a lot.</p>
+
+<h2>Step 3: a drop-down list of categories</h2>
+<p>List your categories in a small table, say J3:J9: Work, Commute, Chores, Meals, Exercise, Family, Free. Select the grid B3:H34, choose Data, Data Validation, Allow: List, and set the source to <code>=$J$3:$J$9</code>. Every cell now offers the same names, so totals are not thrown off by "work" in one place and "Work " in another.</p>
+
+<h2>Step 4: colour-code the blocks</h2>
+<p>With B3:H34 still selected, choose Conditional Formatting, New Rule, "Use a formula to determine which cells to format", and add one rule per category:</p>
+<pre><code>=B3="Work"       blue fill
+=B3="Exercise"   green fill
+=B3="Family"     orange fill
+=B3="Chores"     grey fill</code></pre>
+<p>B3 is written without dollar signs so that each cell checks itself. Use soft colours with dark text so the names stay readable, and keep the same colour for a category everywhere, including any chart. Now planning is a matter of picking from a list and watching the week fill with colour.</p>
+
+<h2>Step 5: total the hours</h2>
+<p>Next to the category list, count the cells and convert them to hours:</p>
+<pre><code>K3  Hours a week:   =COUNTIF($B$3:$H$34,J3)*0.5
+L3  Target:         5
+M3  vs target:      =K3-L3
+Unassigned hours:   =COUNTBLANK($B$3:$H$34)*0.5</code></pre>
+<p>Each cell is half an hour, so 80 cells of Work are 40 hours. COUNTBLANK shows the hours in the grid you have not planned yet; those are your real free time, before any slack for the unexpected. To total one day, point COUNTIF at a single column, such as <code>=COUNTIF(B$3:B$34,$J3)*0.5</code> for Monday.</p>
+
+<h2>Step 6: plan, then review</h2>
+<p>Time blocking works best as a short weekly habit rather than a perfect schedule:</p>
+<ul>
+<li><strong>Block the fixed things first</strong>: work hours, commute, school runs, then the things you keep postponing, such as exercise.</li>
+<li><strong>Leave buffer blocks.</strong> Days rarely run to plan; an empty half hour between meetings or after lunch absorbs overruns.</li>
+<li><strong>Group small tasks</strong> like email and errands into one or two blocks instead of scattering them.</li>
+<li><strong>Review on Friday or Sunday.</strong> Copy the sheet for next week, compare planned with what actually happened and adjust the targets.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Planning every minute.</strong> A week with no free cells is a week that will break on Tuesday.</li>
+<li><strong>Forgetting the daily multiplier.</strong> An extra hour a day is 7 hours a week, which is why small daily habits matter.</li>
+<li><strong>Too many categories.</strong> Six to eight colours are readable; fifteen are not.</li>
+<li><strong>Typing instead of picking</strong>, so a misspelt category is neither coloured nor counted.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is time blocking?</h3>
+<p>Time blocking means giving every part of your day a job in advance: a block for focused work, a block for email, a block for exercise, a block for family. Instead of a to-do list that competes for whatever time is left, each task gets a slot in the calendar, so you can see before the week starts whether it all fits.</p>
+<h3>How do I make a time-blocking template in Excel?</h3>
+<p>Put times down column A in 30-minute steps (=TIME(6,0,0), then =A3+TIME(0,30,0) filled down) and days across row 2. Add a drop-down list of categories to the grid with Data Validation, then one conditional formatting rule per category, such as =B3="Work" with a blue fill, so each block colours itself.</p>
+<h3>How do I total the hours per category?</h3>
+<p>Count the cells with that category and multiply by the length of a block. With 30-minute blocks in B3:H34 and the category name in J3, =COUNTIF($B$3:$H$34,J3)*0.5 gives the hours per week. 80 Work cells are 40 hours.</p>
+<h3>How many free hours does a typical week have?</h3>
+<p>It depends entirely on your commitments, which is why it is worth working out. In the example, 8 hours of sleep a night, a 40-hour work week, 5 hours of commuting, 7 of chores, 10.5 of meals and personal care, 3 of exercise and 14 with family and friends add up to 135.5 hours, leaving 168 - 135.5 = 32.5 free hours, about 4.6 a day.</p>
+
+<h2>Plan your own week</h2>
+<p>To check how your hours add up before you start colouring, use the free <a href="../tools/weekly-time-budget-calculator.html">Weekly Time Budget Calculator</a>. To plan each week in colour-coded 30-minute blocks with the category totals already set up, the <a href="https://jhlabs.gumroad.com/" data-product="weekplan">Weekly Time-Blocking Planner</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">A planning aid that gives estimates: real weeks vary. The categories and hours are illustrative examples.</p>
+
+<aside class="note"><p>Related: <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists in Excel</a>, <a href="project-task-tracker-excel-kanban-board.html">a project task tracker and kanban board</a>, <a href="how-to-calculate-hours-worked-time-card.html">calculating hours worked</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Compare Houses: A Weighted Scorecard for House Hunting</title>
+<meta name="description" content="Compare houses with a weighted scorecard in Excel: score homes 1 to 5 on what matters, weight it, add price per area, a budget check and best value.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-compare-houses-weighted-scorecard.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Compare Houses: A Weighted Scorecard for House Hunting | JH Labs">
+<meta property="og:description" content="Compare houses with a weighted scorecard in Excel: score homes 1 to 5 on what matters, weight it, add price per area, a budget check and best value.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-compare-houses-weighted-scorecard.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Compare Houses: A Weighted Scorecard for House Hunting",
+ "description": "Compare houses with a weighted scorecard in Excel: score homes 1 to 5 on what matters, weight it, add price per area, a budget check and best value.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-compare-houses-weighted-scorecard.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a weighted scorecard for house hunting?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A table that scores each home 1 to 5 on the things that matter to you, multiplies each score by a weight for how much that thing matters, and adds them up. Dividing by the most a home could score turns it into a score out of 100, so homes can be compared on one number instead of a vague overall impression."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the weighted score in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the weights in B3:B8 and a home's scores in C3:C8, use =SUMPRODUCT($B$3:$B$8,C3:C8)/(SUM($B$3:$B$8)*5)*100. With weights 5, 4, 3, 3, 2 and 3 (20 in total) and scores 4, 3, 4, 3, 4 and 3, that is 70 / 100 x 100 = 70."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the best value house?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide each score by its price to get points per 100,000: =C12/C10*100000. Then pick the highest among homes within budget. In the example Park Avenue gets 62 / 390,000 x 100,000 = 15.90 and Elm Street 15.56, so Park Avenue is the best value, while Hill Road's top score of 83 comes at 520,000, over the 500,000 budget."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if two people score the houses differently?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Let each person score separately on their own copy, then average the two scores per criterion before applying the weights. Where the scores differ by 2 or more, talk about it: that is usually where the real disagreement is. Agree the weights before the viewings so they cannot drift towards a favourite."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Compare Houses: A Weighted Scorecard for House Hunting</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>After the fourth or fifth viewing, houses start to blur. The one with the lovely kitchen had the long commute; or was that the other one? A weighted scorecard turns a pile of impressions into a comparison you can check and explain: you decide what matters and how much before you fall for a house, then score every home the same way. This guide sets one up in Excel with six common criteria, weights, a score out of 100, price per square metre or foot, a budget check and a best-value pick. The worked example compares three homes and was checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the scores?</strong> The free <a href="../tools/home-comparison-calculator.html">Home Comparison Calculator</a> scores up to 5 homes on weighted criteria and gives the score out of 100, price per area, best value and a budget flag.</p></aside>
+
+<h2>The formula</h2>
+<pre><code>Weighted score = sum of (weight x score) / (sum of weights x 5) x 100
+Price per area = price / floor area
+Value          = score / price x 100,000</code></pre>
+<p>Scores run from 1 (poor) to 5 (excellent). A home that scores 5 on everything gets 100, and one that scores 1 on everything gets 20.</p>
+
+<h2>Step 1: deal-breakers first</h2>
+<p>Some things are not a matter of degree. If you need three bedrooms, a two-bedroom home should not be rescued by a great garden. List your deal-breakers, such as bedrooms, a maximum commute or a school zone, and check them as pass or fail before scoring. Only the homes that pass go on the scorecard.</p>
+
+<h2>Step 2: choose the criteria and weights</h2>
+<p>Pick five to eight criteria that genuinely separate the homes you are looking at. A common starting set, with weights from 1 (nice to have) to 5 (matters most):</p>
+<table>
+<thead><tr><th>Criterion</th><th>Weight</th><th>What a 5 looks like</th></tr></thead>
+<tbody>
+<tr><td>Location</td><td>5</td><td>The street and area you most want</td></tr>
+<tr><td>Commute</td><td>4</td><td>Short and reliable to work or school</td></tr>
+<tr><td>Size and layout</td><td>3</td><td>Rooms that fit how you live</td></tr>
+<tr><td>Condition</td><td>3</td><td>Nothing to fix in the next few years</td></tr>
+<tr><td>Outdoor space</td><td>2</td><td>The garden or balcony you want</td></tr>
+<tr><td>Quiet / noise</td><td>3</td><td>No traffic, flight path or late-night noise</td></tr>
+</tbody></table>
+<p>These weights add up to 20, which is handy: the most a home can score is 20 x 5 = 100 points, so the points are already the score out of 100. Write down what a 1, a 3 and a 5 mean for each criterion before the viewings; it keeps your scoring consistent from the first house to the last.</p>
+
+<h2>Step 3: lay out the scorecard in Excel</h2>
+<p>Put the budget in B1, the criteria in A3:A8 and the weights in B3:B8. Each home gets a column from C onwards, with its name in row 2, its scores in rows 3 to 8 and its details below:</p>
+<pre><code>Row 2   Home name
+Rows 3-8  Scores 1-5
+Row 10  Price
+Row 11  Floor area (m2 or sq ft)
+Row 12  Score:          =SUMPRODUCT($B$3:$B$8,C3:C8)/(SUM($B$3:$B$8)*5)*100
+Row 13  Price per area: =C10/C11
+Row 14  Value:          =C12/C10*100000
+Row 15  Budget:         =IF(C10&gt;$B$1,"Over budget","")</code></pre>
+<p>Fill rows 12 to 15 across to the other homes. <code>SUMPRODUCT</code> multiplies each weight by the matching score and adds the results in one go; the dollar signs keep the weights fixed as you fill right. Add data validation to rows 3 to 8 allowing whole numbers from 1 to 5, so a stray 7 cannot creep in.</p>
+
+<h2>Step 4: the worked example</h2>
+<p>Three homes with a budget of 500,000:</p>
+<table>
+<thead><tr><th></th><th>Elm Street</th><th>Hill Road</th><th>Park Avenue</th></tr></thead>
+<tbody>
+<tr><td>Scores (location to quiet)</td><td>4, 3, 4, 3, 4, 3</td><td>5, 4, 4, 4, 3, 4</td><td>3, 4, 2, 4, 2, 3</td></tr>
+<tr><td>Price</td><td>450,000</td><td>520,000</td><td>390,000</td></tr>
+<tr><td>Floor area</td><td>120 m2</td><td>140 m2</td><td>95 m2</td></tr>
+<tr><td>Score / 100</td><td>70</td><td>83</td><td>62</td></tr>
+<tr><td>Price per m2</td><td>3,750.00</td><td>3,714.29</td><td>4,105.26</td></tr>
+<tr><td>Points per 100,000</td><td>15.56</td><td>15.96</td><td>15.90</td></tr>
+<tr><td>Budget</td><td></td><td>Over budget</td><td></td></tr>
+</tbody></table>
+<p>Elm Street: 4x5 + 3x4 + 4x3 + 3x3 + 4x2 + 3x3 = 20 + 12 + 12 + 9 + 8 + 9 = <strong>70</strong>. Hill Road scores highest at <strong>83</strong> and is even slightly cheaper per square metre, but it is 20,000 over budget. Between the two that fit, Elm Street has the higher score, while Park Avenue gives slightly more score for the money: <strong>15.90</strong> points per 100,000 against 15.56.</p>
+
+<h2>Step 5: pick the best value within budget</h2>
+<p>To name the best-value home automatically, find the highest value among homes within budget and look up its name (MAXIFS needs Excel 2019 or Microsoft 365):</p>
+<pre><code>=INDEX(C2:E2,MATCH(MAXIFS(C14:E14,C10:E10,"&lt;="&amp;B1),C14:E14,0))</code></pre>
+<p>That returns Park Avenue. Treat it as a prompt, not a verdict: a few points per 100,000 is a small difference, and Elm Street's 8 extra points may be worth 60,000 to you. The scorecard's job is to make that trade-off visible.</p>
+
+<h2>Step 6: test how sensitive the result is</h2>
+<p>Before you decide, change the weights a little and see whether the order changes. If raising commute from 4 to 5 swaps the top two homes, the decision really hinges on how much the commute matters, which is a good conversation to have before an offer rather than after. If the order holds whatever you try, you can be more confident in it.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Setting the weights after the viewings</strong>, which tends to tilt them towards the favourite.</li>
+<li><strong>Scoring price as a criterion</strong> as well as using price per area and value, which counts it twice.</li>
+<li><strong>Mixing square metres and square feet</strong> between listings. Convert first: 1 m2 is about 10.764 sq ft.</li>
+<li><strong>Ignoring running costs.</strong> Rates, strata or HOA fees, insurance and repairs can matter as much as the price gap.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a weighted scorecard for house hunting?</h3>
+<p>A table that scores each home 1 to 5 on the things that matter to you, multiplies each score by a weight for how much that thing matters, and adds them up. Dividing by the most a home could score turns it into a score out of 100, so homes can be compared on one number instead of a vague overall impression.</p>
+<h3>How do I calculate the weighted score in Excel?</h3>
+<p>With the weights in B3:B8 and a home's scores in C3:C8, use =SUMPRODUCT($B$3:$B$8,C3:C8)/(SUM($B$3:$B$8)*5)*100. With weights 5, 4, 3, 3, 2 and 3 (20 in total) and scores 4, 3, 4, 3, 4 and 3, that is 70 / 100 x 100 = 70.</p>
+<h3>How do I find the best value house?</h3>
+<p>Divide each score by its price to get points per 100,000: =C12/C10*100000. Then pick the highest among homes within budget. In the example Park Avenue gets 62 / 390,000 x 100,000 = 15.90 and Elm Street 15.56, so Park Avenue is the best value, while Hill Road's top score of 83 comes at 520,000, over the 500,000 budget.</p>
+<h3>What if two people score the houses differently?</h3>
+<p>Let each person score separately on their own copy, then average the two scores per criterion before applying the weights. Where the scores differ by 2 or more, talk about it: that is usually where the real disagreement is. Agree the weights before the viewings so they cannot drift towards a favourite.</p>
+
+<h2>Score your own shortlist</h2>
+<p>To compare homes without building the sheet, use the free <a href="../tools/home-comparison-calculator.html">Home Comparison Calculator</a>. To keep every viewing, its notes, costs and scores side by side through a whole search, the <a href="https://jhlabs.gumroad.com/" data-product="house">House Hunting Comparison &amp; Scorecard</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">A comparison aid, not financial, legal or property advice. Get a building inspection and independent advice before you buy. The homes and figures are illustrative examples.</p>
+
+<aside class="note"><p>Related: <a href="how-much-mortgage-can-i-afford-formula.html">how much mortgage can I afford</a>, <a href="moving-house-checklist-timeline-excel.html">a moving house checklist and timeline</a>, <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT for weighted averages</a>, <a href="home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a home renovation budget</a>, <a href="employee-performance-bonus-calculator-excel-weighted-scorecard.html">another weighted scorecard in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

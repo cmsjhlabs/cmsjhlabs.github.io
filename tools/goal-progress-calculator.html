@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal Progress Calculator: Are You On Track for Your Deadline?</title>
+<meta name="description" content="Free goal progress calculator: % complete, a straight-line plan for today, on track or behind, and the amount needed per week and month to finish on time.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/goal-progress-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Goal Progress Calculator: Are You On Track for Your Deadline? (Free) | JH Labs">
+<meta property="og:description" content="Free goal progress calculator: % complete, a straight-line plan for today, on track or behind, and the amount needed per week and month to finish on time.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/goal-progress-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Goal Progress Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/goal-progress-calculator.html",
+ "description": "Free goal progress calculator: % complete, a straight-line plan for today, on track or behind, and the amount needed per week and month to finish on time.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the percentage of a goal completed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the progress so far by the full distance from start to target: (current - start) / (target - start) x 100. Saving towards 6,000 from 0 with 1,200 saved is 1,200 / 6,000 = 20% complete. Paying a debt down from 12,000 to 0 with 9,000 left is (9,000 - 12,000) / (0 - 12,000) = 25% complete."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a straight-line plan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It assumes the goal moves forward by the same amount every day between the start date and the deadline, so by today you should be the share of the time gone. 91 days into a 364-day goal is 25% of the time, so a 6,000 goal should be at 1,500. Being at 1,200 is 20%, five points behind the plan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much do I need per week to finish on time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide what is still to go by the weeks left. With 4,800 to go and 273 days (39 weeks) to the deadline, that is 4,800 / 39 = 123.08 a week. Per month uses the average month of 30.44 days: 4,800 / (273 / 30.4375) = 535.16 a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it for a goal that goes down, like paying off debt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Enter the starting balance as the start value and the balance you want to reach, often 0, as the target. A 12,000 debt with 9,000 left after 91 of 364 days is 25% complete and exactly on the straight-line plan; it needs 9,000 / 39 = 230.77 a week to be cleared by the deadline. This is a planning estimate, not financial advice."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Goal Progress Calculator</h1>
+<p>See how far along a goal is, where a straight-line plan says you should be by today and what it takes to finish on time. Enter where you started, your target, where you are now, the start date and the deadline. It works for goals that go up, such as savings, sales or books read, and goals that go down, such as a debt balance. If you are setting goals for 2027, enter 1 January as the start date and come back to check progress each week or month.</p>
+<section class="tool" aria-label="Goal progress calculator">
+<div class="grid2">
+<div><label for="start">Start value</label><input id="start" type="number" step="any" inputmode="decimal" value="0"></div>
+<div><label for="target">Target value</label><input id="target" type="number" step="any" inputmode="decimal" value="6000"></div>
+<div><label for="current">Current value</label><input id="current" type="number" step="any" inputmode="decimal" value="1200"></div>
+<div><label for="startDate">Start date</label><input id="startDate" type="date" value=""></div>
+<div><label for="deadline">Deadline</label><input id="deadline" type="date" value=""></div>
+<div><label for="today">Today's date</label><input id="today" type="date" value=""></div>
+</div>
+<button type="button" id="exDebt">Debt payoff example</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oPct">-</b><span id="lPct">Complete</span></div>
+<div><b id="oPlan">-</b><span id="lPlan">Straight-line plan for today</span></div>
+<div><b id="oStatus">-</b><span id="lStatus">Status</span></div>
+<div><b id="oWeek">-</b><span id="lWeek">Needed per week to finish</span></div>
+<div><b id="oMonth">-</b><span id="lMonth">Needed per month to finish</span></div>
+</div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>% complete</strong> = (current &minus; start) / (target &minus; start) &times; 100. Because it divides by the full distance, the same formula works for goals that go up and goals that go down.</li>
+<li><strong>Straight-line plan for today</strong> = days since the start date / days from start date to deadline &times; 100, kept between 0% and 100%. The planned value = start + (target &minus; start) &times; plan %.</li>
+<li><strong>On track</strong> when % complete is at or above the plan %; otherwise <strong>behind</strong>. Past the deadline and not reached is <strong>overdue</strong>.</li>
+<li><strong>Needed per week</strong> = still to go / (days left / 7). <strong>Per month</strong> = still to go / (days left / 30.4375), the average month.</li>
+<li><strong>Pace so far</strong> = progress / weeks since the start date. The projected finish date assumes that pace carries on unchanged.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A savings goal of 0 to <strong>6,000</strong> over 364 days, with 1,200 saved after 91 days. That is 1,200 / 6,000 = <strong>20%</strong> complete, while the straight-line plan says 91 / 364 = <strong>25%</strong>, or 1,500, so the goal is <strong>behind</strong> by 300. The 4,800 still to go over the last 273 days (39 weeks) needs <strong>123.08 a week</strong> or <strong>535.16 a month</strong>. At the pace so far, 1,200 / 13 weeks = 92.31 a week, it would finish 91 days after the deadline. The dates in the calculator move with today's date so the example always shows the same position.</p>
+<p class="meta">A planning aid that gives estimates, not financial advice. Real progress is rarely a straight line: savings, sales and habits often move in steps or seasons. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the same tracker in a spreadsheet, with a chart of actual vs plan? Read <a href="../posts/track-goal-progress-excel-straight-line-plan.html">how to track goal progress in Excel with a straight-line plan</a>. For a savings target with interest, try the <a href="savings-goal-calculator.html">savings goal calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the percentage of a goal completed?</h3>
+<p>Divide the progress so far by the full distance from start to target: (current - start) / (target - start) x 100. Saving towards 6,000 from 0 with 1,200 saved is 1,200 / 6,000 = 20% complete. Paying a debt down from 12,000 to 0 with 9,000 left is (9,000 - 12,000) / (0 - 12,000) = 25% complete.</p>
+<h3>What is a straight-line plan?</h3>
+<p>It assumes the goal moves forward by the same amount every day between the start date and the deadline, so by today you should be the share of the time gone. 91 days into a 364-day goal is 25% of the time, so a 6,000 goal should be at 1,500. Being at 1,200 is 20%, five points behind the plan.</p>
+<h3>How much do I need per week to finish on time?</h3>
+<p>Divide what is still to go by the weeks left. With 4,800 to go and 273 days (39 weeks) to the deadline, that is 4,800 / 39 = 123.08 a week. Per month uses the average month of 30.44 days: 4,800 / (273 / 30.4375) = 535.16 a month.</p>
+<h3>Can I use it for a goal that goes down, like paying off debt?</h3>
+<p>Yes. Enter the starting balance as the start value and the balance you want to reach, often 0, as the target. A 12,000 debt with 9,000 left after 91 of 364 days is 25% complete and exactly on the straight-line plan; it needs 9,000 / 39 = 230.77 a week to be cleared by the deadline. This is a planning estimate, not financial advice.</p>
+<p>To plan a whole year of goals with milestones, monthly check-ins and progress bars, the <a href="https://jhlabs.gumroad.com/" data-product="goals">Goal Planner 2027</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/track-goal-progress-excel-straight-line-plan.html">tracking goal progress in Excel</a>, <a href="../posts/okr-examples-small-business-how-to-score.html">OKR examples and how to score them</a>, the <a href="savings-goal-calculator.html">savings goal calculator</a>, the <a href="debt-snowball-calculator.html">debt snowball calculator</a>, the <a href="weight-loss-goal-calculator.html">weight loss goal calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="goal-progress-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=GoalProgressCalc,D=C.DEFAULTS,IDS=['start','target','current','startDate','deadline','today'],OUT=['oPct','oPlan','oStatus','oWeek','oMonth'];
+var LBL={start:'the start value',target:'the target (different from the start value)',current:'the current value',startDate:'the start date',deadline:'the deadline (after the start date)',today:"today's date"};
+function n(x){return x==null||!isFinite(x)?'-':x.toLocaleString(undefined,{maximumFractionDigits:2})}
+function m(x){return x==null||!isFinite(x)?'-':x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(x){return x==null||!isFinite(x)?'-':(Math.round(x*10)/10).toFixed(1)+'%'}
+function ds(s){var q=s.split('-');return new Date(Date.UTC(+q[0],+q[1]-1,+q[2])).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}
+function localToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function update(){var o={};IDS.forEach(function(k){o[k]=$(k).value});var r=C.calculate(o);
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var dn=r.direction==='down';
+$('oPct').textContent=p(r.pctComplete);$('lPct').textContent='Complete ('+n(r.current)+' now, '+(r.status==='reached'?'target reached':n(r.toGo)+' to go')+')';
+$('oPlan').textContent=p(r.planPct);$('lPlan').textContent='Straight-line plan for today ('+n(r.planValue)+' by now, day '+Math.max(0,Math.min(r.elapsedDays,r.totalDays))+' of '+r.totalDays+')';
+var st={reached:'Reached','overdue':'Overdue','on track':'On track',behind:'Behind'}[r.status];$('oStatus').textContent=st;$('oStatus').className=r.status==='behind'||r.status==='overdue'?'warn':'';
+$('lStatus').textContent=r.status==='reached'?'Target reached':r.status==='overdue'?'Past the deadline, '+n(r.toGo)+' still to go':Math.abs(r.aheadBy)<1e-9?'Exactly on the plan':(r.aheadBy>0?'Ahead of':'Behind')+' the plan by '+n(Math.abs(r.aheadBy))+' ('+(Math.round(Math.abs(r.pointsVsPlan)*10)/10).toFixed(1)+' points)';
+$('oWeek').textContent=m(r.perWeek);$('lWeek').textContent=r.perWeek==null?'Needed per week (nothing left or no time left)':'Needed per week to finish ('+r.daysLeft+' days left)';
+$('oMonth').textContent=m(r.perMonth);$('lMonth').textContent='Needed per month to finish';
+$('note').textContent=r.status==='reached'?'Goal reached. Set the next target!':r.pacePerWeek==null?'Pace so far: not started yet.':r.pacePerWeek<=0?'Pace so far: no progress '+(dn?'down':'up')+' towards the target yet, so there is no projected finish date.':'At your pace so far ('+m(r.pacePerWeek)+' a week'+(dn?' down':'')+') you would finish on '+ds(r.projectedDate)+(r.projectedVsDeadline===0?', on the deadline.':', '+Math.abs(r.projectedVsDeadline)+' days '+(r.projectedVsDeadline>0?'after':'before')+' the deadline.')}
+function set(v){IDS.forEach(function(k){if(k in v)$(k).value=v[k]});update()}
+function defaults(){var t=localToday();return Object.assign({},D,{today:t,startDate:C.addDays(t,-91),deadline:C.addDays(t,273)})}
+$('exDebt').onclick=function(){set(C.EXAMPLE_DEBT)};$('reset').onclick=function(){set(defaults())};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(defaults());
+})();
+</script>
+</body>
+</html>

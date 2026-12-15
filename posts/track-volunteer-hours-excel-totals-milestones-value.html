@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Volunteer Hours in Excel (Totals, Milestones, Value)</title>
+<meta name="description" content="Track volunteer hours in Excel: a shift log, totals per volunteer with SUMIFS, milestones, an estimated value at your own rate and the shift fill rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/track-volunteer-hours-excel-totals-milestones-value.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Volunteer Hours in Excel (Totals, Milestones, Value) | JH Labs">
+<meta property="og:description" content="Track volunteer hours in Excel: a shift log, totals per volunteer with SUMIFS, milestones, an estimated value at your own rate and the shift fill rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/track-volunteer-hours-excel-totals-milestones-value.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Volunteer Hours in Excel (Totals, Milestones, Value)",
+ "description": "Track volunteer hours in Excel: a shift log, totals per volunteer with SUMIFS, milestones, an estimated value at your own rate and the shift fill rate.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/track-volunteer-hours-excel-totals-milestones-value.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I total volunteer hours per person in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep one row per shift in a log, then use SUMIFS on the hours column for each name: =SUMIFS(Log[Hours],Log[Volunteer],A2). Add date conditions to total a month or a year: =SUMIFS(Log[Hours],Log[Volunteer],A2,Log[Date],\">=\"&$H$1,Log[Date],\"<=\"&$H$2)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What hourly rate should I use to value volunteer time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use a figure you can explain and apply consistently, such as a published estimate for volunteer time in your country or the local wage for similar work, and state the source next to the total. Keep it in one cell so it can be updated. 60 hours at 25 an hour is an estimated 1,500; the hours themselves are the firmer figure."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show which volunteers reached a milestone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the milestone in a cell, for example 15 hours in H3, and compare each total with it: =IF(B2>=$H$3,\"Reached\",$H$3-B2&\" h to go\"). For several levels use LOOKUP: =LOOKUP(B2,{0,15,50,100},{\"-\",\"15+\",\"50+\",\"100+\"})."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the shift fill rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the shifts filled by the shifts needed. With a roster of 30 shifts in which 24 have a name, =COUNTIF(Roster[Volunteer],\"?*\")/ROWS(Roster[Volunteer]) gives 24 / 30 = 80%, and =ROWS(Roster[Volunteer])-COUNTIF(Roster[Volunteer],\"?*\") gives the 6 open shifts."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Volunteer Hours in Excel (Totals, Milestones, Value)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Volunteer hours are the clearest measure of what volunteers give, and the numbers come up again and again: in annual reports, grant applications, thank-you events and when you plan next season's roster. A spreadsheet that records every shift once and then totals, recognises and values the hours saves a scramble at the end of the year. This guide sets one up in Excel: a shift log, totals per volunteer with SUMIFS, milestones, an estimated value of the time and a shift fill rate. The worked example uses five volunteers and was checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the numbers?</strong> The free <a href="../tools/volunteer-hours-calculator.html">Volunteer Hours Value Calculator</a> takes up to 15 volunteers with their hours, your value per hour, a milestone and the shifts needed and filled, and gives the totals, the estimated value, the average and the fill rate.</p></aside>
+
+<h2>The formulas</h2>
+<pre><code>Total hours          = sum of every shift's hours
+Average per volunteer = total hours / volunteers with hours
+Estimated value      = total hours x value per hour
+Shift fill rate      = shifts filled / shifts needed x 100</code></pre>
+<p>None of these is hard. The work is in recording the hours so the totals can be trusted.</p>
+
+<h2>Step 1: log shifts, not totals</h2>
+<p>Resist the urge to keep one row per volunteer and type over their total each week. Keep a log with one row per shift instead, and let formulas do the adding. Select the headers and press Ctrl+T to make it a table called Log:</p>
+<table>
+<thead><tr><th>Date</th><th>Volunteer</th><th>Role</th><th>Start</th><th>End</th><th>Hours</th></tr></thead>
+<tbody>
+<tr><td>04/01/2027</td><td>Ana</td><td>Food bank</td><td>09:00</td><td>12:30</td><td>3.5</td></tr>
+<tr><td>04/01/2027</td><td>Cara</td><td>Food bank</td><td>09:00</td><td>13:00</td><td>4</td></tr>
+<tr><td>05/01/2027</td><td>Dan</td><td>Driving</td><td>14:00</td><td>16:30</td><td>2.5</td></tr>
+</tbody></table>
+<p>Excel stores times as fractions of a day, so the hours column multiplies by 24:</p>
+<pre><code>F2  Hours:  =MOD([@End]-[@Start],1)*24</code></pre>
+<p>MOD handles a shift that runs past midnight, such as 22:00 to 02:00, which would otherwise come out negative. Use a drop-down list of names on the Volunteer column so "Ana" and "Ana " do not become two people.</p>
+
+<h2>Step 2: total hours per volunteer</h2>
+<p>On a summary sheet, list each volunteer once in column A and total their shifts with SUMIFS:</p>
+<pre><code>B2  Hours:  =SUMIFS(Log[Hours],Log[Volunteer],A2)</code></pre>
+<p>For a month, a quarter or a financial year, put the first and last date in H1 and H2 and add two conditions:</p>
+<pre><code>=SUMIFS(Log[Hours],Log[Volunteer],A2,Log[Date],"&gt;="&amp;$H$1,Log[Date],"&lt;="&amp;$H$2)</code></pre>
+<p>Here is the example period for five volunteers:</p>
+<table>
+<thead><tr><th>Volunteer</th><th>Hours</th><th>Share</th><th>Value at 25</th><th>15-hour milestone</th></tr></thead>
+<tbody>
+<tr><td>Ana</td><td>12.5</td><td>20.8%</td><td>312.50</td><td>2.5 h to go</td></tr>
+<tr><td>Ben</td><td>8</td><td>13.3%</td><td>200.00</td><td>7 h to go</td></tr>
+<tr><td>Cara</td><td>20</td><td>33.3%</td><td>500.00</td><td>Reached</td></tr>
+<tr><td>Dan</td><td>4.5</td><td>7.5%</td><td>112.50</td><td>10.5 h to go</td></tr>
+<tr><td>Eve</td><td>15</td><td>25.0%</td><td>375.00</td><td>Reached</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>60</strong></td><td>100%</td><td><strong>1,500.00</strong></td><td>2 reached</td></tr>
+</tbody></table>
+<p>The summary row and the share column are:</p>
+<pre><code>Total hours:        =SUM(B2:B6)                 60
+Active volunteers:  =COUNTIF(B2:B6,"&gt;0")         5
+Average per person: =B7/COUNTIF(B2:B6,"&gt;0")      12
+C2  Share:          =B2/$B$7                    20.8%</code></pre>
+<p>Counting only people with hours above 0 keeps volunteers who signed up but did not come from pulling the average down. If you want everyone on the books in the average, use COUNTA on the names instead and say so.</p>
+
+<h2>Step 3: milestones</h2>
+<p>Recognising milestones, such as 15, 50 or 100 hours, is one of the simplest ways to thank people. Put the milestone in H3 and compare:</p>
+<pre><code>E2  Milestone:  =IF(B2&gt;=$H$3,"Reached",$H$3-B2&amp;" h to go")</code></pre>
+<p>Cara (20) and Eve (exactly 15) have reached 15 hours; Ana needs 2.5 more. If you run several levels, LOOKUP returns the highest one reached:</p>
+<pre><code>=LOOKUP(B2,{0,15,50,100},{"-","15+","50+","100+"})</code></pre>
+<p>Add conditional formatting with the rule <code>=$E2="Reached"</code> to colour those rows, and the list for the next thank-you event is already done.</p>
+
+<h2>Step 4: an estimated value of the time</h2>
+<p>Funders and boards often ask what volunteer time is worth. Multiply the hours by a value per hour kept in its own cell, H4:</p>
+<pre><code>D2  Value:  =B2*$H$4
+Total:      =B7*$H$4          60 x 25 = 1,500</code></pre>
+<p>The figure is only as good as the rate behind it. Choose one you can explain, such as a published estimate for volunteer time in your country or the local wage for the kind of work, write the source next to the total, and use the same rate from year to year so the trend means something. Report the hours alongside the value: the hours are what you actually measured. If skilled roles are valued differently, give each role its own rate in a small table and use <code>SUMPRODUCT</code> to add hours x rate by role.</p>
+
+<h2>Step 5: the shift fill rate</h2>
+<p>Hours tell you what was given; the fill rate tells you whether it was enough. Keep a roster table with one row per shift you need covered and the volunteer's name when someone signs up:</p>
+<pre><code>Shifts needed:  =ROWS(Roster[Volunteer])                       30
+Shifts filled:  =COUNTIF(Roster[Volunteer],"?*")               24
+Fill rate:      =COUNTIF(Roster[Volunteer],"?*")/ROWS(Roster[Volunteer])   80%
+Open shifts:    =ROWS(Roster[Volunteer])-COUNTIF(Roster[Volunteer],"?*")    6</code></pre>
+<p>The pattern <code>"?*"</code> counts cells with at least one character, so empty cells and formulas returning "" are not counted as filled. Track the fill rate by month and by role to see where you are short before it becomes a problem.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Typing over totals</strong> instead of logging shifts, which leaves no way to check or split the figures later.</li>
+<li><strong>Times that do not add up</strong> because a cell holds the text "3:30" rather than a time, or the 24 was left off.</li>
+<li><strong>Different spellings of a name</strong> splitting one person's hours across two rows. A drop-down list fixes it.</li>
+<li><strong>A value with no stated rate.</strong> "1,500 of volunteer time" means little without the hours and the rate beside it.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I total volunteer hours per person in Excel?</h3>
+<p>Keep one row per shift in a log, then use SUMIFS on the hours column for each name: =SUMIFS(Log[Hours],Log[Volunteer],A2). Add date conditions to total a month or a year: =SUMIFS(Log[Hours],Log[Volunteer],A2,Log[Date],"&gt;="&amp;$H$1,Log[Date],"&lt;="&amp;$H$2).</p>
+<h3>What hourly rate should I use to value volunteer time?</h3>
+<p>Use a figure you can explain and apply consistently, such as a published estimate for volunteer time in your country or the local wage for similar work, and state the source next to the total. Keep it in one cell so it can be updated. 60 hours at 25 an hour is an estimated 1,500; the hours themselves are the firmer figure.</p>
+<h3>How do I show which volunteers reached a milestone?</h3>
+<p>Put the milestone in a cell, for example 15 hours in H3, and compare each total with it: =IF(B2&gt;=$H$3,"Reached",$H$3-B2&amp;" h to go"). For several levels use LOOKUP: =LOOKUP(B2,{0,15,50,100},{"-","15+","50+","100+"}).</p>
+<h3>How do I calculate the shift fill rate?</h3>
+<p>Divide the shifts filled by the shifts needed. With a roster of 30 shifts in which 24 have a name, =COUNTIF(Roster[Volunteer],"?*")/ROWS(Roster[Volunteer]) gives 24 / 30 = 80%, and =ROWS(Roster[Volunteer])-COUNTIF(Roster[Volunteer],"?*") gives the 6 open shifts.</p>
+
+<h2>Check your own numbers</h2>
+<p>To total a period without building the workbook, use the free <a href="../tools/volunteer-hours-calculator.html">Volunteer Hours Value Calculator</a>. To log every shift, keep a roster and see each volunteer's running total and milestones through the year, the <a href="https://jhlabs.gumroad.com/" data-product="volunteers">Volunteer Hours &amp; Roster Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The value of volunteer time is an estimate, not income. Whether it can be reported in accounts, grant applications or tax returns depends on your funder, regulator and country, so check their rules. Names and figures are illustrative examples.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-donor-retention-rate.html">how to calculate donor retention rate</a>, <a href="event-budget-excel-break-even-attendees.html">an event budget with break-even attendees</a>, <a href="how-to-calculate-hours-worked-time-card.html">calculating hours worked from a time card</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
