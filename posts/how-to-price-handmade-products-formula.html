@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Handmade Products: Formula and Worked Example</title>
+<meta name="description" content="How to price handmade products: cost build-up, wholesale and retail formulas, margin vs markup, channel fees and a worked example with Excel formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-handmade-products-formula.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Handmade Products: Cost, Wholesale and Retail Formulas, Margin vs Markup and Fees | JH Labs">
+<meta property="og:description" content="How to price handmade products: cost build-up, wholesale and retail formulas, margin vs markup, channel fees and a worked example with Excel formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-handmade-products-formula.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Handmade Products: Cost, Wholesale and Retail Formulas, Margin vs Markup and Fees",
+ "description": "How to price handmade products: cost build-up, wholesale and retail formulas, margin vs markup, channel fees and a worked example with Excel formulas.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-handmade-products-formula.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for pricing handmade items?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Cost = materials + labour + packaging + overhead. Wholesale = cost x 2 and retail = wholesale x 2. Or, for a target margin, price = cost / (1 - margin)."}
+  },
+  {
+   "@type": "Question",
+   "name": "Is a 50% markup the same as a 50% margin?",
+   "acceptedAnswer": {"@type": "Answer", "text": "No. A 50% markup on a cost of 12.00 gives a price of 18.00 and a margin of only 33.3%. A 50% margin needs a price of 24.00, which is a 100% markup."}
+  },
+  {
+   "@type": "Question",
+   "name": "What hourly rate should I use for my own time?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use the rate you would have to pay someone else to make the item, or at least what you could earn doing similar work. It must be a real wage, not whatever is left after costs."}
+  },
+  {
+   "@type": "Question",
+   "name": "Should I charge the same price on every channel?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Many makers keep one retail price everywhere and accept that profit varies by channel. If fees on one channel push your margin below target, raise the price there or steer buyers to cheaper channels."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Handmade Products: Cost, Wholesale and Retail Formulas, Margin vs Markup and Fees</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Most makers underprice: after fees, packaging and their own hours there is almost nothing left. Pricing handmade work properly comes down to three steps: work out the full cost of one item, choose a price with a formula rather than a feeling, and check what each sales channel leaves you. This guide walks through all three with one worked example, a pair of beaded earrings. Every figure was checked in Python and again in JavaScript.</p>
+
+<h2>Step 1: build up the full cost of one item</h2>
+<p>The cost of one item has four parts:</p>
+<pre><code>Cost = materials + labour + packaging + overhead</code></pre>
+<p><strong>Materials</strong> are costed from what you pay for the pack, not a guess per item. For each material, divide the pack cost by the pack quantity and multiply by the amount one item uses:</p>
+<pre><code>Material line = pack cost / pack quantity &times; quantity used</code></pre>
+<table>
+<thead><tr><th>Material</th><th>Pack cost</th><th>Pack qty</th><th>Used</th><th>Line cost</th></tr></thead>
+<tbody>
+<tr><td>Silver ear wires</td><td>18.00</td><td>20</td><td>2</td><td>1.80</td></tr>
+<tr><td>Glass beads</td><td>12.50</td><td>50</td><td>6</td><td>1.50</td></tr>
+<tr><td>Jump rings</td><td>4.00</td><td>100</td><td>2</td><td>0.08</td></tr>
+<tr><td><strong>Materials</strong></td><td></td><td></td><td></td><td>3.38</td></tr>
+</tbody></table>
+<p><strong>Labour</strong> is your time at a real hourly rate: <code>minutes / 60 &times; hourly rate</code>. The earrings take 20 minutes, and at 21.00 an hour that is 7.00. Time a whole batch and divide by the number made.</p>
+<p><strong>Packaging</strong> for one order (card, bag, sticker) is 0.62 here. <strong>Overhead</strong> is a month of tools, software, stall fees and spoiled pieces divided by items sold in a month: 120 / 120 = 1.00 each.</p>
+<p>The full cost of one pair is <code>3.38 + 7.00 + 0.62 + 1.00 = 12.00</code>. That is the floor: any price below it loses money, even before selling fees.</p>
+
+<h2>Step 2: wholesale and retail formulas</h2>
+<p>The traditional maker formula doubles twice:</p>
+<pre><code>Wholesale = cost &times; 2
+Retail    = wholesale &times; 2</code></pre>
+<p>For the earrings that gives a wholesale price of 24.00 and a retail price of 48.00. A shop buying at wholesale needs to roughly double the price to cover its own costs, so if retail is not about twice wholesale, you cannot sell to shops without undercutting yourself.</p>
+
+<h2>Step 3: price for a target margin</h2>
+<p>Another approach is to decide what share of the price you want to keep as profit (the margin) and work backwards:</p>
+<pre><code>Price = cost / (1 - target margin)</code></pre>
+<p>For a 60% margin, <code>12.00 / (1 - 0.60) = 30.00</code>. Check it: profit is 18.00, and 18.00 / 30.00 = 60%. A 0% margin gives a price equal to cost, so you only break even. A 100% margin divides by zero (the item would have to cost nothing), so block margins of 100% or more.</p>
+
+<h2>Margin vs markup: the costly mix-up</h2>
+<p>Markup is profit as a share of <em>cost</em>. Margin is profit as a share of <em>price</em>. They are different numbers for the same sale:</p>
+<pre><code>Markup = (price - cost) / cost
+Margin = (price - cost) / price</code></pre>
+<p>At retail, the earrings have a markup of <code>(48 - 12) / 12 = 300%</code> but a margin of <code>(48 - 12) / 48 = 75%</code>. At wholesale, markup is 100% and margin is 50%.</p>
+<p>The mistake is adding a "60% markup" when you meant a 60% margin. <code>12.00 &times; 1.6 = 19.20</code>, which is a margin of only 37.5%, far below the 30.00 you needed. For a full explanation and a conversion table, read <a href="markup-vs-margin-difference-formula.html">markup vs margin: the difference and the formulas</a>, or convert any figure with the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>.</p>
+
+<h2>Step 4: channel fees eat into margin</h2>
+<p>Every channel takes a cut, and percentage fees come off the whole price, not off your profit. Suppose a channel charges a 6.5% fee, 3% for payment processing and 0.20 per order:</p>
+<pre><code>Fees       = price &times; (fee % + payment %) + fixed fee
+Net profit = price - fees - cost</code></pre>
+<table>
+<thead><tr><th>Sale price</th><th>Fees</th><th>Net profit</th><th>Net margin</th></tr></thead>
+<tbody>
+<tr><td>24.00 (wholesale)</td><td>2.48</td><td>9.52</td><td>39.7%</td></tr>
+<tr><td>30.00 (60% margin)</td><td>3.05</td><td>14.95</td><td>49.8%</td></tr>
+<tr><td>48.00 (retail)</td><td>4.76</td><td>31.24</td><td>65.1%</td></tr>
+</tbody></table>
+<p>The 30.00 price planned for a 60% margin only keeps 49.8% after fees. To keep the full margin after fees, put the fees into the formula:</p>
+<pre><code>Price = (cost + fixed fee) / (1 - fee % - payment % - target margin)</code></pre>
+<p>Here that is <code>(12.00 + 0.20) / (1 - 0.065 - 0.03 - 0.60) = 12.20 / 0.305 = 40.00</code>. If the fee percentages plus the margin reach 100%, no price works and the target has to come down. The break-even price on this channel, where profit is zero, is <code>12.20 / 0.905 = 13.48</code>.</p>
+<p>The free <a href="../tools/handmade-product-pricing-calculator.html">handmade product pricing calculator</a> does all of this at once: material lines, labour, packaging, overhead, margin, wholesale, retail and net profit after a channel's fees.</p>
+
+<h2>Setting it up in Excel</h2>
+<p>On a Materials sheet, put pack cost in B, pack quantity in C and quantity used in D:</p>
+<pre><code>Line cost (E2):  =IF(C2&gt;0,B2/C2*D2,0)
+Materials total: =SUM(E2:E20)</code></pre>
+<p>On a Pricing sheet, keep each input in its own cell: materials in B1, minutes in B2, hourly rate in B3, packaging in B4, overhead in B5, target margin in B6, fee % in B7, payment % in B8 and fixed fee in B9.</p>
+<pre><code>Labour (B10):   =B2/60*B3
+Cost (B11):     =B1+B10+B4+B5
+Margin price:   =IF(B6&gt;=1,"Margin must be below 100%",B11/(1-B6))
+Wholesale:      =B11*2
+Retail:         =B11*2*2
+Fees at retail: =B11*4*(B7+B8)+B9
+Net profit:     =B11*4-(B11*4*(B7+B8)+B9)-B11
+Price after fees for target margin:
+                =IF(B6+B7+B8&gt;=1,"Not reachable",(B11+B9)/(1-B7-B8-B6))</code></pre>
+<p>Format percentage cells as percentages (60% is stored as 0.6). Add a row per product to price a whole range side by side.</p>
+
+<p>This guide is general information, not financial or tax advice. Fee rates differ between platforms and change over time, so check the current rates for the channels you sell on.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for pricing handmade items?</h3>
+<p>Cost = materials + labour + packaging + overhead. Wholesale = cost x 2 and retail = wholesale x 2. Or, for a target margin, price = cost / (1 - margin).</p>
+<h3>Is a 50% markup the same as a 50% margin?</h3>
+<p>No. A 50% markup on a cost of 12.00 gives a price of 18.00 and a margin of only 33.3%. A 50% margin needs a price of 24.00, which is a 100% markup.</p>
+<h3>What hourly rate should I use for my own time?</h3>
+<p>Use the rate you would have to pay someone else to make the item, or at least what you could earn doing similar work. It must be a real wage, not whatever is left after costs.</p>
+<h3>Should I charge the same price on every channel?</h3>
+<p>Many makers keep one retail price everywhere and accept that profit varies by channel. If fees on one channel push your margin below target, raise the price there or steer buyers to cheaper channels.</p>
+
+<h2>Price your own range</h2>
+<p>Try your numbers in the free <a href="../tools/handmade-product-pricing-calculator.html">handmade product pricing calculator</a> and the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>. For a finished workbook that prices your whole range with material costs, labour, channel fees, wholesale and retail built in, the <a href="https://jhlabs.gumroad.com/" data-product="pricing">Product Pricing Calculator for Makers &amp; Small Shops</a> (an Excel template, US$9) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="markup-vs-margin-difference-formula.html">markup vs margin explained</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="startup-costs-list-runway-calculation.html">startup costs and runway</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

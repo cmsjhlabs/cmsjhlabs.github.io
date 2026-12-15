@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handmade Product Pricing Calculator: Cost, Wholesale, Retail</title>
+<meta name="description" content="Free handmade product pricing calculator: materials, labour, packaging and overhead to unit cost, margin, wholesale and retail prices, and profit after fees.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/handmade-product-pricing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Handmade Product Pricing Calculator: Cost, Margin, Wholesale, Retail and Profit After Fees (Free) | JH Labs">
+<meta property="og:description" content="Free handmade product pricing calculator: materials, labour, packaging and overhead to unit cost, margin, wholesale and retail prices, and profit after fees.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/handmade-product-pricing-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Handmade Product Pricing Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/handmade-product-pricing-calculator.html",
+ "description": "Free handmade product pricing calculator: materials, labour, packaging and overhead to unit cost, margin, wholesale and retail prices, and profit after fees.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price a handmade product?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the full cost of one item: materials, your time at an hourly rate, packaging and a share of overhead. Then either set a price for a target margin with cost / (1 - margin), or use the maker formula: wholesale = cost x 2 and retail = wholesale x 2."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why should I pay myself for labour in the cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If your time is not in the cost, the profit figure is really your wage, and the price cannot support hiring help or selling wholesale later. Pay yourself a realistic hourly rate in the cost, then add margin on top."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can the margin not be 100%?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Margin is profit as a share of the price, so a 100% margin would mean the item cost nothing. The formula cost / (1 - margin) divides by zero at 100%, so the calculator accepts margins from 0% up to just under 100%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do selling fees change my profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Percentage fees are taken from the whole price, not from your profit, so a 9.5% total fee on a 30.00 sale costs 2.85 plus any fixed fee per order. Enter your channel's fees to see the net profit per sale and the price that keeps your target margin after fees."
+   }
+  }
+ ]
+}
+</script>
+<style>
+#mats td.c{text-align:right;white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Handmade Product Pricing Calculator</h1>
+<p>Work out what one handmade item really costs, then price it three ways: for a target margin, at wholesale and at retail. Enter each material from what you pay for the pack, add your time, packaging and a share of overhead, then pick a sales channel to see the profit left after its fees.</p>
+
+<section class="tool" aria-labelledby="h-a">
+<h2 id="h-a">1. Materials per item</h2>
+<div class="rows"><table id="mats" aria-label="Materials"><thead><tr><th scope="col">Material</th><th scope="col">Pack cost</th><th scope="col">Pack quantity</th><th scope="col">Quantity used per item</th><th scope="col">Line cost</th><th scope="col"><span class="meta">Remove</span></th></tr></thead><tbody></tbody><tfoot><tr><th scope="row" colspan="4">Materials total</th><td id="fMat" class="c"></td><td></td></tr></tfoot></table></div>
+<button type="button" id="add">Add material</button> <button type="button" id="reset">Reset example</button>
+<h2 id="h-b">2. Time, packaging and overhead</h2>
+<div class="grid2">
+<div><label for="minutes">Making time per item (minutes)</label><input id="minutes" type="number" min="0" step="any" inputmode="decimal" value="12"></div>
+<div><label for="rate">Your hourly rate</label><input id="rate" type="number" min="0" step="any" inputmode="decimal" value="24"></div>
+<div><label for="packaging">Packaging per item</label><input id="packaging" type="number" min="0" step="any" inputmode="decimal" value="1.20"></div>
+<div><label for="overhead">Overhead per item</label><input id="overhead" type="number" min="0" step="any" inputmode="decimal" value="0.80"></div>
+</div>
+<h2 id="h-c">3. Pricing</h2>
+<div class="grid2">
+<div><label for="margin">Target margin (%)</label><input id="margin" type="number" min="0" max="99.9" step="any" inputmode="decimal" value="60"></div>
+<div><label for="mult">Wholesale multiplier (&times; cost)</label><input id="mult" type="number" min="0" step="any" inputmode="decimal" value="2"></div>
+<div><label for="rmult">Retail multiplier (&times; wholesale)</label><input id="rmult" type="number" min="0" step="any" inputmode="decimal" value="2"></div>
+</div>
+<h2 id="h-d">4. Sales channel</h2>
+<div class="grid2">
+<div><label for="channel">Channel</label><select id="channel"><option value="market" selected>Online marketplace (example rates)</option><option value="website">Own website shop (example rates)</option><option value="stall">Craft fair or market stall (card reader)</option><option value="none">No fees (cash or direct)</option><option value="custom">Custom fees</option></select></div>
+<div><label for="sale">Sale price (blank = retail price)</label><input id="sale" type="number" min="0" step="any" inputmode="decimal" placeholder="retail"></div>
+<div><label for="fee">Channel fee (% of price)</label><input id="fee" type="number" min="0" max="99" step="any" inputmode="decimal" value="6.5"></div>
+<div><label for="fixed">Fixed fee per sale</label><input id="fixed" type="number" min="0" step="any" inputmode="decimal" value="0.20"></div>
+<div><label for="pay">Payment processing (%)</label><input id="pay" type="number" min="0" max="99" step="any" inputmode="decimal" value="3"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<h2 id="h-e">Results</h2>
+<div class="out" aria-live="polite">
+<div><b id="oCost">-</b><span>Total cost per item</span></div>
+<div><b id="oMargin">-</b><span id="lMargin">Price for target margin</span></div>
+<div><b id="oWh">-</b><span>Wholesale price</span></div>
+<div><b id="oRt">-</b><span>Retail price</span></div>
+<div><b id="oFees">-</b><span>Channel fees per sale</span></div>
+<div><b id="oNet">-</b><span>Net profit per sale</span></div>
+<div><b id="oNm">-</b><span>Net margin after fees</span></div>
+<div><b id="oKeep">-</b><span>Price to keep target margin after fees</span></div>
+</div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Material line cost</strong> = <code>pack cost / pack quantity &times; quantity used</code>. Use the same unit for the pack and the amount used (grams and grams, millilitres and millilitres, or pieces and pieces).</li>
+<li><strong>Labour</strong> = <code>minutes / 60 &times; hourly rate</code>.</li>
+<li><strong>Total cost</strong> = <code>materials + labour + packaging + overhead</code>.</li>
+<li><strong>Price for a target margin</strong> = <code>cost / (1 - margin)</code>. A 0% margin gives a price equal to cost; the margin must stay below 100%.</li>
+<li><strong>Wholesale</strong> = <code>cost &times; wholesale multiplier</code> (2 by default) and <strong>retail</strong> = <code>wholesale &times; retail multiplier</code> (2 by default).</li>
+<li><strong>Channel fees</strong> = <code>price &times; (fee % + payment %) + fixed fee</code>, and <strong>net profit</strong> = <code>price - fees - cost</code>.</li>
+<li><strong>Price to keep the target margin after fees</strong> = <code>(cost + fixed fee) / (1 - fee % - payment % - margin)</code>. If the fees and the margin add up to 100% or more, no price can reach it.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A hand-poured candle uses 200 g of a 2,500 g bag of wax costing 32.00 (2.56), 15 ml of a 500 ml bottle of fragrance costing 24.00 (0.72), one wick from a pack of 100 for 9.00 (0.09), one jar from a box of 12 for 30.00 (2.50) and one label from 50 for 7.50 (0.15): 6.02 of materials. Twelve minutes at 24.00 an hour is 4.80 of labour, and with 1.20 of packaging and 0.80 of overhead the candle costs 12.82. A 60% margin needs a price of 12.82 / 0.4 = 32.05. Wholesale is 25.64 and retail 51.28. Sold at retail on a channel taking 6.5% + 3% + 0.20, the fees are 5.07 and the net profit is 33.39, a 65.1% margin after fees. To keep a 60% margin after those fees, the price must be at least 42.69.</p>
+<p class="meta">The channel rates in the list are round example figures, not any company's actual fees: check your own platform and payment provider and type in their rates. General information only, not financial or tax advice. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>For the full method with margin vs markup and a worked example, read <a href="../posts/how-to-price-handmade-products-formula.html">how to price handmade products</a>. To convert between the two, use the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I price a handmade product?</h3>
+<p>Add up the full cost of one item: materials, your time at an hourly rate, packaging and a share of overhead. Then either set a price for a target margin with cost / (1 - margin), or use the maker formula: wholesale = cost x 2 and retail = wholesale x 2.</p>
+<h3>Why should I pay myself for labour in the cost?</h3>
+<p>If your time is not in the cost, the profit figure is really your wage, and the price cannot support hiring help or selling wholesale later. Pay yourself a realistic hourly rate in the cost, then add margin on top.</p>
+<h3>Why can the margin not be 100%?</h3>
+<p>Margin is profit as a share of the price, so a 100% margin would mean the item cost nothing. The formula cost / (1 - margin) divides by zero at 100%, so the calculator accepts margins from 0% up to just under 100%.</p>
+<h3>How do selling fees change my profit?</h3>
+<p>Percentage fees are taken from the whole price, not from your profit, so a 9.5% total fee on a 30.00 sale costs 2.85 plus any fixed fee per order. Enter your channel's fees to see the net profit per sale and the price that keeps your target margin after fees.</p>
+<p>To price a whole product range in one workbook, with material costs, labour, channel fees and wholesale and retail prices for every item, the <a href="https://jhlabs.gumroad.com/" data-product="pricing">Product Pricing Calculator for Makers &amp; Small Shops</a> (an Excel template, US$9) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="../posts/markup-vs-margin-difference-formula.html">markup vs margin explained</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="handmade-pricing-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},tb=document.querySelector('#mats tbody'),H=HandmadePricing,MAX=25,OUT=['oCost','oMargin','oWh','oRt','oFees','oNet','oNm','oKeep'];
+var LBL={materials:'the material lines (pack quantity above zero, no negative numbers)',minutes:'making time',hourlyRate:'hourly rate',packaging:'packaging',overhead:'overhead',margin:'target margin (0 up to just under 100%)',multiplier:'wholesale multiplier (above zero)',retailMultiplier:'retail multiplier (above zero)',salePrice:'sale price',feePct:'channel fee %',fixedFee:'fixed fee',paymentPct:'payment %',fees:'the fees (they add up to 100% or more)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null||!isFinite(n)?'-':(Math.round(n*10)/10)+'%'}
+function addRow(m){if(tb.rows.length>=MAX)return;var tr=document.createElement('tr');
+tr.innerHTML='<td><input class="nm"></td><td><input class="pc" type="number" step="any" min="0"></td><td><input class="pq" type="number" step="any" min="0"></td><td><input class="qu" type="number" step="any" min="0"></td><td class="c"></td><td><button type="button" class="x">&times;</button></td>';
+if(m){tr.querySelector('.nm').value=m.name;tr.querySelector('.pc').value=m.packCost;tr.querySelector('.pq').value=m.packQty;tr.querySelector('.qu').value=m.qtyUsed}
+tr.querySelector('.x').onclick=function(){tr.remove();label();update()};tb.appendChild(tr);label()}
+function label(){Array.prototype.forEach.call(tb.rows,function(r,i){var n='material '+(i+1);[['nm','Name'],['pc','Pack cost'],['pq','Pack quantity'],['qu','Quantity used']].forEach(function(a){r.querySelector('.'+a[0]).setAttribute('aria-label',a[1]+', '+n)});r.querySelector('.x').setAttribute('aria-label','Remove '+n)});$('add').disabled=tb.rows.length>=MAX}
+function fill(){tb.innerHTML='';H.DEFAULTS.forEach(addRow)}
+function setChannel(){var c=H.CHANNELS[$('channel').value];if(!c)return;$('fee').value=c.feePct;$('fixed').value=c.fixedFee.toFixed(2);$('pay').value=c.paymentPct}
+function clear(){OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent=''}
+function update(){var mats=Array.prototype.map.call(tb.rows,function(r){return{packCost:r.querySelector('.pc').value,packQty:r.querySelector('.pq').value,qtyUsed:r.querySelector('.qu').value}});
+var r=H.calculate({materials:mats,minutes:$('minutes').value,hourlyRate:$('rate').value,packaging:$('packaging').value,overhead:$('overhead').value,marginPct:$('margin').value,multiplier:$('mult').value,retailMultiplier:$('rmult').value,salePrice:$('sale').value,feePct:$('fee').value,fixedFee:$('fixed').value,paymentPct:$('pay').value});
+var k=0;Array.prototype.forEach.call(tb.rows,function(row,i){var e=mats[i],empty=!e.packCost.trim()&&!e.packQty.trim()&&!e.qtyUsed.trim();row.querySelector('.c').textContent=empty?'':(r.lines[k]&&r.lines[k].ok?f(r.lines[k].cost):'check');if(!empty)k++});
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';$('fMat').textContent='-';clear();return}
+$('msg').textContent='';if(r.empty){$('fMat').textContent='-';clear();return}
+$('fMat').textContent=f(r.materials);
+var mg=$('margin').value.trim();$('lMargin').textContent='Price for '+(mg?p(parseFloat(mg)):'target')+' margin';
+[f(r.cost),f(r.marginPrice),f(r.wholesale),f(r.retail),f(r.fees),f(r.net),p(r.netMarginPct),r.marginUnreachable?'Not reachable':f(r.priceForMarginAfterFees)].forEach(function(v,i){$(OUT[i]).textContent=v});
+$('note').textContent='Sale price used: '+f(r.salePrice)+(r.markupPct==null?'':' (markup '+p(r.markupPct)+' on cost)')+'. Labour '+f(r.labour)+', packaging '+f(r.packaging)+', overhead '+f(r.overhead)+'. Break-even price on this channel: '+f(r.breakEvenPrice)+'.'+(r.net<0?' This price loses money after fees.':'')}
+$('add').onclick=function(){addRow();update();tb.rows[tb.rows.length-1].querySelector('.nm').focus()};$('reset').onclick=function(){fill();update()};
+$('channel').addEventListener('change',function(){setChannel();update()});
+['fee','fixed','pay'].forEach(function(i){$(i).addEventListener('input',function(){$('channel').value='custom'})});
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);fill();update();
+})();
+</script>
+</body>
+</html>
