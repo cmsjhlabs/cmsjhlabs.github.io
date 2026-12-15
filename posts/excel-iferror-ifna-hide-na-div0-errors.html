@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel IFERROR vs IFNA: Hide #N/A and #DIV/0! the Right Way</title>
+<meta name="description" content="IFERROR vs IFNA in Excel with tested examples: VLOOKUP and XLOOKUP not-found results, #DIV/0!, summing past errors, and how IFERROR can hide real mistakes.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-iferror-ifna-hide-na-div0-errors.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel IFERROR and IFNA: Hide #N/A and #DIV/0! Without Hiding Real Mistakes | JH Labs">
+<meta property="og:description" content="IFERROR vs IFNA in Excel with tested examples: VLOOKUP and XLOOKUP not-found results, #DIV/0!, summing past errors, and how IFERROR can hide real mistakes.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-iferror-ifna-hide-na-div0-errors.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel IFERROR and IFNA: Hide #N/A and #DIV/0! Without Hiding Real Mistakes",
+ "description": "IFERROR vs IFNA in Excel with tested examples: VLOOKUP and XLOOKUP not-found results, #DIV/0!, summing past errors, and how IFERROR can hide real mistakes.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-iferror-ifna-hide-na-div0-errors.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the difference between IFERROR and IFNA?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "IFERROR replaces any error: #N/A, #DIV/0!, #VALUE!, #REF!, #NAME? and the rest. IFNA replaces only #N/A, the error a lookup returns when it cannot find a value. Use IFNA around lookups so that other errors, such as a wrong column number, still show."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I hide #N/A in VLOOKUP?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wrap the lookup in IFNA: =IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"Not found\"). Codes that exist return their price and missing codes show Not found. In Excel 2013 and later IFNA is the better choice; IFERROR also works but hides every other error too."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does XLOOKUP need IFERROR?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually not. XLOOKUP has its own if_not_found argument: =XLOOKUP(A2,$F$2:$F$5,$G$2:$G$5,\"Not found\"). It replaces only the not-found result, so a genuine mistake such as ranges of different sizes still shows an error instead of being hidden."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I sum a column that contains #N/A errors?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =AGGREGATE(9,6,C2:C6). Function 9 is SUM and option 6 ignores errors. In the example SUM returns #N/A while AGGREGATE returns 23.75. Better still, fix the errors at the source with IFNA so the column can be summed normally."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel IFERROR and IFNA: Hide #N/A and #DIV/0! Without Hiding Real Mistakes</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Error values make a spreadsheet look broken, so the usual reflex is to wrap everything in IFERROR. That works, but it is a blunt tool: IFERROR hides <em>every</em> error, including the ones that point to a real mistake in your formula. This guide shows when to use IFERROR, when IFNA is the safer choice, how XLOOKUP's built-in "not found" argument fits in, and what to return instead of an error. Every result was checked by entering the formulas in a real .xlsx file and recalculating it in LibreOffice; where LibreOffice and Excel show a different error code, that is noted.</p>
+
+<h2>IFERROR and IFNA in one minute</h2>
+<pre><code>=IFERROR(value, value_if_error)
+=IFNA(value, value_if_na)</code></pre>
+<table>
+<thead><tr><th></th><th>IFERROR</th><th>IFNA</th></tr></thead>
+<tbody>
+<tr><td>Catches</td><td>Every error: #N/A, #DIV/0!, #VALUE!, #REF!, #NAME?, #NUM!, #NULL! (and #SPILL!, #CALC! in Microsoft 365)</td><td>Only #N/A</td></tr>
+<tr><td>Typical use</td><td>A calculation that can legitimately fail in more than one way</td><td>Lookups: VLOOKUP, HLOOKUP, MATCH, INDEX/MATCH</td></tr>
+<tr><td>Available in</td><td>Excel 2007 and later</td><td>Excel 2013 and later</td></tr>
+</tbody></table>
+<p>The rule of thumb: <strong>catch the error you expect, and let the others through</strong>. A lookup that cannot find a code is expected, so it gets IFNA. A wrong column number or a deleted range is a bug, and you want to see it.</p>
+
+<h2>The example: a price lookup</h2>
+<p>An order list with Code in A and Qty in B, and a price list in F2:G5:</p>
+<table>
+<thead><tr><th>Row</th><th>A: Code</th><th>B: Qty</th><th></th><th>F: Code</th><th>G: Price</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>A100</td><td>10</td><td></td><td>A100</td><td>4.50</td></tr>
+<tr><td>3</td><td>B300</td><td>4</td><td></td><td>A200</td><td>12.00</td></tr>
+<tr><td>4</td><td>Z999</td><td>2</td><td></td><td>B300</td><td>7.25</td></tr>
+<tr><td>5</td><td>C400&#9251;</td><td>1</td><td></td><td>C400</td><td>20.00</td></tr>
+<tr><td>6</td><td>A200</td><td>5</td><td></td><td></td><td></td></tr>
+</tbody></table>
+<p>Z999 is a discontinued code that is not in the price list. Row 5 is the sneaky one: it was pasted from another system with a trailing space ("C400 ", shown as &#9251;), so it does not match C400 either.</p>
+<p>The plain lookup in C2, copied down:</p>
+<pre><code>=VLOOKUP(A2,$F$2:$G$5,2,FALSE)</code></pre>
+<p>returns 4.50, 7.25, <strong>#N/A</strong>, <strong>#N/A</strong>, 12.00. The two #N/A results are expected (or at least explainable), so replace them with IFNA:</p>
+<pre><code>=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),"Not found")</code></pre>
+<p>Now column D shows 4.50, 7.25, Not found, Not found, 12.00, and <code>=COUNTIF(D2:D6,"Not found")</code> returns 2, which tells you how many codes need attention.</p>
+<p>"Not found" is a signal, not a fix. Row 5 is a real product with a data problem. Cleaning the code inside the lookup finds it: <code>=XLOOKUP(TRIM(A5),$F$2:$F$5,$G$2:$G$5,"Not found")</code> returns <strong>20</strong>. Our <a href="excel-text-functions-left-mid-right-split.html">text functions guide</a> covers TRIM and CLEAN.</p>
+
+<h2>How IFERROR hides real mistakes</h2>
+<p>Suppose someone types the wrong column number, 3 instead of 2. The price list only has two columns, so the lookup is broken for every row:</p>
+<pre><code>=IFERROR(VLOOKUP(A2,$F$2:$G$5,3,FALSE),"Not found")</code></pre>
+<p>This returns <strong>Not found</strong> on all five rows, including A100, A200 and B300, which are right there in the price list. Nothing looks wrong; the orders just appear to be for unknown products. The IFNA version:</p>
+<pre><code>=IFNA(VLOOKUP(A2,$F$2:$G$5,3,FALSE),"Not found")</code></pre>
+<p>shows an error on every row, so the mistake is obvious at once. In Excel it is #REF!, because column 3 is outside the table. (LibreOffice, which we used to check these formulas, reports #VALUE! for the same mistake. Either way IFNA lets it through.) The same applies to a deleted sheet, a misspelled function name (#NAME?) or text in a number column (#VALUE!): those are bugs, and IFERROR hides them.</p>
+
+<h2>XLOOKUP has its own "if not found"</h2>
+<p>In Microsoft 365 and Excel 2021 or later, XLOOKUP's fourth argument does the job of IFNA:</p>
+<pre><code>=XLOOKUP(A2,$F$2:$F$5,$G$2:$G$5,"Not found")</code></pre>
+<p>It returns 4.50, 7.25, Not found, Not found, 12.00, the same as the IFNA version. Like IFNA, it only covers the not-found case. If the ranges are different sizes, for example <code>$G$1:$G$5</code> by mistake, <code>=XLOOKUP(A2,$F$2:$F$5,$G$1:$G$5,"Not found")</code> returns #VALUE! on every row, which is what you want. Wrapping it as <code>=IFERROR(XLOOKUP(A2,$F$2:$F$5,$G$1:$G$5),"Not found")</code> hides that mistake and shows Not found on every row. Leave the fourth argument out and a missing code returns #N/A. For a comparison of the lookup functions, see <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP vs INDEX MATCH</a>.</p>
+<p>The same pattern works with INDEX and MATCH: <code>=IFNA(INDEX($G$2:$G$5,MATCH(A4,$F$2:$F$5,0)),"Not found")</code>. In Excel 2010 and earlier, which have no IFNA, use <code>=IF(ISNA(MATCH(A4,$F$2:$F$5,0)),"Not found",INDEX($G$2:$G$5,MATCH(A4,$F$2:$F$5,0)))</code>. For Z999 in A4 it returns Not found.</p>
+
+<h2>#DIV/0!: test the divisor instead</h2>
+<p>A cost-per-unit table, with Cost in Q and Units in R. February's batch failed and produced no units:</p>
+<table>
+<thead><tr><th>Batch</th><th>Q: Cost</th><th>R: Units</th><th>=Q/R</th><th>=IFERROR(Q/R,"")</th><th>=IF(R=0,"",Q/R)</th></tr></thead>
+<tbody>
+<tr><td>Jan</td><td>480</td><td>120</td><td>4.00</td><td>4.00</td><td>4.00</td></tr>
+<tr><td>Feb</td><td>510</td><td>0</td><td>#DIV/0!</td><td>(blank)</td><td>(blank)</td></tr>
+<tr><td>Mar</td><td>455</td><td>130</td><td>3.50</td><td>3.50</td><td>3.50</td></tr>
+<tr><td>Apr</td><td>300</td><td>"ten"</td><td>#VALUE!</td><td>(blank)</td><td>#VALUE!</td></tr>
+</tbody></table>
+<p>Both fixes blank out February. The difference shows in April, where someone typed the word "ten" instead of 10. IFERROR silently blanks it, as if nothing had happened. <code>=IF(R5=0,"",Q5/R5)</code> only handles the case you planned for, a zero, and leaves the #VALUE! visible so someone fixes the typo. When you know which error to expect, test for its cause.</p>
+<p>IFNA will not help here: <code>=IFNA(510/0,"x")</code> still returns #DIV/0!, because the error is not #N/A.</p>
+
+<h2>What to return: blank, zero or text?</h2>
+<p>The replacement value feeds every formula downstream, so choose it on purpose:</p>
+<ul>
+<li><strong>A blank ("")</strong> keeps the row out of averages. <code>=AVERAGE(T2:T4)</code> over the IFERROR column above returns <strong>3.75</strong>, the average of January and March.</li>
+<li><strong>A zero</strong> is counted as a real value. With <code>=IFERROR(Q3/R3,0)</code>, the same average drops to <strong>2.50</strong>, because February now counts as a unit cost of 0. Use 0 only when zero is genuinely the answer.</li>
+<li><strong>Text such as "Not found"</strong> is ignored by SUM and AVERAGE but breaks arithmetic. <code>=B4*D4</code> with "Not found" in D4 returns #VALUE!. Guard the line total with <code>=IF(ISNUMBER(D2),B2*D2,"")</code>, which returns 45, 29, blank, blank, 60, totalling <strong>134</strong>.</li>
+</ul>
+<p>Note that a blank from <code>""</code> is text, not an empty cell, so ISBLANK returns FALSE for it and COUNTA still counts it.</p>
+
+<h2>Summing past errors without hiding them</h2>
+<p>Sometimes you want to keep the errors visible in the column but still get a total. <code>=SUM(C2:C6)</code> over the plain VLOOKUP column returns #N/A, because SUM stops at the first error. AGGREGATE can skip them:</p>
+<ul>
+<li><code>=AGGREGATE(9,6,C2:C6)</code> returns <strong>23.75</strong>: function 9 is SUM, option 6 ignores errors.</li>
+<li><code>=AGGREGATE(1,6,C2:C6)</code> returns 7.92: function 1 is AVERAGE.</li>
+<li><code>=SUMPRODUCT(--ISNA(C2:C6))</code> returns <strong>2</strong>, the number of codes not found.</li>
+</ul>
+<p>Put the count next to the total, so nobody mistakes a partial total for a complete one.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Wrapping a whole sheet in IFERROR</strong> before the formulas are tested. Build and check the formula first; add error handling last.</li>
+<li><strong>Using IFERROR around lookups</strong> in Excel 2013 or later, where IFNA is available and safer.</li>
+<li><strong>Returning 0 by default.</strong> It turns "we don't know" into "nothing", and it skews averages.</li>
+<li><strong>Treating "Not found" as the end of the job.</strong> Count them, and fix the codes or the price list.</li>
+<li><strong>Repeating the calculation:</strong> older formulas such as <code>=IF(ISERROR(x),"",x)</code> calculate x twice. IFERROR and IFNA do it once.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between IFERROR and IFNA?</h3>
+<p>IFERROR replaces any error: #N/A, #DIV/0!, #VALUE!, #REF!, #NAME? and the rest. IFNA replaces only #N/A, the error a lookup returns when it cannot find a value. Use IFNA around lookups so that other errors, such as a wrong column number, still show.</p>
+<h3>How do I hide #N/A in VLOOKUP?</h3>
+<p>Wrap the lookup in IFNA: =IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),"Not found"). Codes that exist return their price and missing codes show Not found. In Excel 2013 and later IFNA is the better choice; IFERROR also works but hides every other error too.</p>
+<h3>Does XLOOKUP need IFERROR?</h3>
+<p>Usually not. XLOOKUP has its own if_not_found argument: =XLOOKUP(A2,$F$2:$F$5,$G$2:$G$5,"Not found"). It replaces only the not-found result, so a genuine mistake such as ranges of different sizes still shows an error instead of being hidden.</p>
+<h3>How do I sum a column that contains #N/A errors?</h3>
+<p>Use =AGGREGATE(9,6,C2:C6). Function 9 is SUM and option 6 ignores errors. In the example SUM returns #N/A while AGGREGATE returns 23.75. Better still, fix the errors at the source with IFNA so the column can be summed normally.</p>
+
+<h2>Put it to work</h2>
+<p>Price lookups like the one above are the core of a stock list. Our <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking tutorial</a> builds one with reorder points, and the <a href="https://jhlabs.gumroad.com/l/fxsxjc" data-product="inventory">Small Business Inventory &amp; Stock Tracker</a> (an Excel template) is available in the JH Labs store if you would rather start from a finished layout. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP vs INDEX MATCH</a>, <a href="index-match-multiple-criteria-excel.html">INDEX MATCH with multiple criteria</a>, <a href="excel-if-ifs-nested-if-and-or-examples.html">IF, IFS and nested IF examples</a>, <a href="excel-filter-sort-unique-alternatives-excel-2016-2019.html">FILTER, SORT and UNIQUE alternatives</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

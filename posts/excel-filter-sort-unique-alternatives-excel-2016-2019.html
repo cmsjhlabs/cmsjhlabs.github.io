@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FILTER, SORT and UNIQUE Alternatives for Excel 2016 and 2019</title>
+<meta name="description" content="FILTER, SORT and UNIQUE need Excel 2021 or 365. Tested INDEX and AGGREGATE formulas that do the same job in Excel 2016, 2019 and Mac 2016.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-filter-sort-unique-alternatives-excel-2016-2019.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel FILTER, SORT and UNIQUE Alternatives for Excel 2016 and 2019 | JH Labs">
+<meta property="og:description" content="FILTER, SORT and UNIQUE need Excel 2021 or 365. Tested INDEX and AGGREGATE formulas that do the same job in Excel 2016, 2019 and Mac 2016.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-filter-sort-unique-alternatives-excel-2016-2019.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel FILTER, SORT and UNIQUE Alternatives for Excel 2016 and 2019",
+ "description": "FILTER, SORT and UNIQUE need Excel 2021 or 365. Tested INDEX and AGGREGATE formulas that do the same job in Excel 2016, 2019 and Mac 2016.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-filter-sort-unique-alternatives-excel-2016-2019.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Excel 2019 have the FILTER function?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. FILTER, SORT, SORTBY and UNIQUE are in Excel for Microsoft 365, Excel 2021, Excel 2024 and Excel for the web, but not in Excel 2019, 2016 or earlier. In those versions use INDEX with AGGREGATE, which works in Excel 2010 and later on Windows and Excel 2011 and later on Mac."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I filter with a formula in Excel 2016?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the criterion in F1 and enter =IFERROR(INDEX($A$2:$A$9,AGGREGATE(15,6,(ROW($A$2:$A$9)-ROW($A$2)+1)/($B$2:$B$9=$F$1),ROWS($1:1))),\"\") in F2, then copy it down. Each copy returns the next matching row: Ava, Cal and Eve for North in the example, then blanks."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I get a unique list without the UNIQUE function?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =IFERROR(INDEX($B$2:$B$9,MATCH(0,INDEX(COUNTIF($K$1:K1,$B$2:$B$9),0),0)),\"\") in K2 and copy it down. It returns each value the first time it appears. In the example it lists North, South, East and West. Data > Remove Duplicates or Advanced Filter with Unique records only also work if you do not need a live formula."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if I open a FILTER formula in Excel 2019?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Excel 2019 does not know the function. The formula appears with an _xlfn. prefix, and once the sheet recalculates it returns #NAME?. If the file must work in older versions, use the INDEX and AGGREGATE formulas instead."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel FILTER, SORT and UNIQUE Alternatives for Excel 2016 and 2019</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>FILTER, SORT and UNIQUE are three of the most useful functions Excel has added in years. One formula returns every matching row, a sorted copy of a list, or each value once, and the result spills down the sheet by itself. The catch is the version. They work in Excel for Microsoft 365, Excel 2021, Excel 2024 and Excel for the web. They do <strong>not</strong> exist in Excel 2019, Excel 2016 or Excel 2016 for Mac, and many offices still run those. This guide shows each dynamic array formula next to an older formula that returns the same result, so you can build a file that works for everyone. Every result below was checked by entering the formulas in a real .xlsx file and recalculating it in LibreOffice.</p>
+
+<h2>Which version has which function</h2>
+<table>
+<thead><tr><th>Function</th><th>Available in</th></tr></thead>
+<tbody>
+<tr><td>FILTER, SORT, SORTBY, UNIQUE</td><td>Microsoft 365 (Windows and Mac), Excel 2021, Excel 2024, Excel for the web</td></tr>
+<tr><td>AGGREGATE</td><td>Excel 2010 and later on Windows, Excel 2011 and later on Mac</td></tr>
+<tr><td>IFERROR, COUNTIFS</td><td>Excel 2007 and later</td></tr>
+<tr><td>INDEX, MATCH, SMALL, LARGE, COUNTIF</td><td>Every version</td></tr>
+</tbody></table>
+<p>If you open a FILTER formula in Excel 2019, the formula shows with an <code>_xlfn.</code> prefix and returns <strong>#NAME?</strong> as soon as the sheet recalculates. To check your own version, go to File &gt; Account (on Mac, Excel &gt; About Excel).</p>
+
+<h2>The example data</h2>
+<p>A small sales list, with Rep in A, Region in B and Sales in C. Cell F1 holds the region to filter on, <strong>North</strong>.</p>
+<table>
+<thead><tr><th>Row</th><th>A: Rep</th><th>B: Region</th><th>C: Sales</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Ava</td><td>North</td><td>1,200</td></tr>
+<tr><td>3</td><td>Ben</td><td>South</td><td>850</td></tr>
+<tr><td>4</td><td>Cal</td><td>North</td><td>640</td></tr>
+<tr><td>5</td><td>Dee</td><td>East</td><td>410</td></tr>
+<tr><td>6</td><td>Eve</td><td>North</td><td>980</td></tr>
+<tr><td>7</td><td>Fin</td><td>South</td><td>720</td></tr>
+<tr><td>8</td><td>Gus</td><td>East</td><td>980</td></tr>
+<tr><td>9</td><td>Hal</td><td>West</td><td>300</td></tr>
+</tbody></table>
+<p>Eve and Gus both have 980. That tie matters later, because it is where most home-made sort formulas go wrong.</p>
+
+<h2>FILTER: every row that matches</h2>
+<h3>In Microsoft 365 and Excel 2021</h3>
+<pre><code>=FILTER(A2:C9,B2:B9=F1,"None")</code></pre>
+<p>Returns three rows: Ava, North, 1,200; Cal, North, 640; Eve, North, 980. The third argument is what to show when nothing matches: with "Central" in F1 the result is <strong>None</strong>. Multiply conditions for AND: <code>=FILTER(A2:C9,(B2:B9="North")*(C2:C9&gt;=700))</code> returns Ava and Eve.</p>
+<h3>In Excel 2016, 2019 and Mac 2016</h3>
+<p>The older approach is one formula per cell, copied down far enough to hold the longest possible result. In F2:</p>
+<pre><code>=IFERROR(INDEX($A$2:$A$9,AGGREGATE(15,6,(ROW($A$2:$A$9)-ROW($A$2)+1)/($B$2:$B$9=$F$1),ROWS($1:1))),"")</code></pre>
+<p>Copied down, it returns <strong>Ava</strong>, <strong>Cal</strong>, <strong>Eve</strong> and then blanks. For the Sales column, change only the first range: <code>INDEX($C$2:$C$9,...)</code> returns 1,200, 640 and 980.</p>
+<p>How it works, from the inside out:</p>
+<ul>
+<li><code>ROW($A$2:$A$9)-ROW($A$2)+1</code> numbers the rows 1 to 8.</li>
+<li>Dividing by <code>($B$2:$B$9=$F$1)</code> divides by 1 where the region matches and by 0 where it does not, so non-matching rows become #DIV/0! errors. The list becomes 1, error, 3, error, 5, error, error, error.</li>
+<li><code>AGGREGATE(15,6,...,k)</code> is SMALL (function 15) that ignores errors (option 6). With k = 1, 2, 3 it returns positions 1, 3 and 5.</li>
+<li><code>ROWS($1:1)</code> is 1 in the first cell and becomes 2, 3 and so on as you copy down.</li>
+<li>INDEX fetches the name at that position, and IFERROR shows a blank once the matches run out.</li>
+</ul>
+<p>AGGREGATE handles the array internally, so you press Enter as normal. For two conditions, multiply them in the divisor: <code>/(($B$2:$B$9="North")*($C$2:$C$9&gt;=700))</code> returns Ava and Eve, the same as the FILTER version. To know how many rows to expect, <code>=COUNTIF(B2:B9,F1)</code> returns 3.</p>
+<p>In Excel 2007, which has no AGGREGATE, the classic version is <code>=IFERROR(INDEX($A$2:$A$9,SMALL(IF($B$2:$B$9=$F$1,ROW($A$2:$A$9)-ROW($A$2)+1),ROWS($1:1))),"")</code>. It returns the same Ava, Cal and Eve, but it must be confirmed with Ctrl+Shift+Enter in every cell, which is easy to forget.</p>
+
+<h2>SORT: a sorted copy of the list</h2>
+<h3>In Microsoft 365 and Excel 2021</h3>
+<pre><code>=SORT(A2:C9,3,-1)</code></pre>
+<p>Sorts by the third column, largest first: Ava 1,200, Eve 980, Gus 980, Ben 850, Fin 720, Cal 640, Dee 410, Hal 300. SORTBY sorts by several keys: <code>=SORTBY(A2:C9,B2:B9,1,C2:C9,-1)</code> sorts by region A to Z, then sales high to low, giving Gus and Dee (East) first, then Ava, Eve, Cal (North), Ben, Fin (South) and Hal (West). FILTER and SORT combine: <code>=SORT(FILTER(A2:C9,B2:B9=F1),3,-1)</code> returns the North reps ranked Ava, Eve, Cal.</p>
+<h3>In Excel 2016 and 2019</h3>
+<p>First pull the sorted values, then look up who they belong to. In H2, copied down eight rows:</p>
+<pre><code>=AGGREGATE(14,6,$C$2:$C$9,ROWS($1:1))</code></pre>
+<p>Function 14 is LARGE, so this returns 1,200, 980, 980, 850, 720, 640, 410, 300. <code>=LARGE($C$2:$C$9,ROWS($1:1))</code> gives the same numbers if the column has no errors. Now the names. The obvious formula, <code>=INDEX($A$2:$A$9,MATCH(H2,$C$2:$C$9,0))</code>, returns Ava, <strong>Eve, Eve</strong>, Ben and so on: MATCH always finds the first 980, so Gus disappears. The tie-safe version counts how many times this value has appeared so far and takes that occurrence:</p>
+<pre><code>=INDEX($A$2:$A$9,AGGREGATE(15,6,(ROW($C$2:$C$9)-ROW($C$2)+1)/($C$2:$C$9=H2),COUNTIF(H$2:H2,H2)))</code></pre>
+<p>In I2, copied down, it returns <strong>Ava, Eve, Gus, Ben, Fin, Cal, Dee, Hal</strong>, matching SORT exactly.</p>
+<p>If you prefer a helper column, put a unique rank in D2 and copy it down: <code>=RANK(C2,$C$2:$C$9)+COUNTIF($C$2:C2,C2)-1</code>. It returns 1, 4, 6, 7, 2, 5, 3, 8, with the tie broken by row order. Then <code>=INDEX($A$2:$A$9,MATCH(ROWS($1:1),$D$2:$D$9,0))</code> copied down lists the reps in order. This is easier to read and to check, which counts for a lot in a shared file.</p>
+
+<h2>UNIQUE: each value once</h2>
+<h3>In Microsoft 365 and Excel 2021</h3>
+<p><code>=UNIQUE(B2:B9)</code> returns North, South, East, West, in order of first appearance. <code>=SORT(UNIQUE(B2:B9))</code> returns them A to Z: East, North, South, West. To count them, <code>=COUNTA(UNIQUE(B2:B9))</code>.</p>
+<h3>In Excel 2016 and 2019</h3>
+<p>Give the output column a header in K1 (any text that is not one of the regions, such as "Region list"), then in K2, copied down:</p>
+<pre><code>=IFERROR(INDEX($B$2:$B$9,MATCH(0,INDEX(COUNTIF($K$1:K1,$B$2:$B$9),0),0)),"")</code></pre>
+<p>It returns <strong>North, South, East, West</strong> and then blanks. COUNTIF checks which regions are already listed above the current cell, and MATCH(0, ...) finds the first one that is not. The inner <code>INDEX(...,0)</code> is what lets it work with a plain Enter; without it, older Excel needs Ctrl+Shift+Enter. To count distinct values without listing them, <code>=SUMPRODUCT(1/COUNTIF(B2:B9,B2:B9))</code> returns 4. It returns #DIV/0! if the range has blank cells, so keep the range tight. Our <a href="excel-remove-duplicates-highlight-count.html">duplicates guide</a> covers more ways to count and highlight repeats.</p>
+
+<h2>No formula needed: the built-in tools</h2>
+<p>If the list does not need to update by itself, the menu tools work in every version, on Windows and Mac:</p>
+<ul>
+<li><strong>Data &gt; Filter</strong> adds filter arrows to the header row. Quick, but it hides rows in place rather than making a copy.</li>
+<li><strong>Data &gt; Sort</strong> sorts the range in place, by up to 64 levels.</li>
+<li><strong>Data &gt; Advanced</strong> (Advanced Filter) can copy matching rows to another location, and its <strong>Unique records only</strong> box gives a one-off unique list.</li>
+<li><strong>Data &gt; Remove Duplicates</strong> deletes repeats from the range itself, so work on a copy.</li>
+<li>On Windows, Excel 2016 and later also include Power Query (Data &gt; Get &amp; Transform), which can filter, sort and de-duplicate and refreshes with one click.</li>
+</ul>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> is another option when what you really want is a total per region rather than the rows themselves.</p>
+
+<h2>Tips for older-version formulas</h2>
+<ul>
+<li><strong>Copy down far enough.</strong> Unlike FILTER, the old formulas do not spill. Fill them down as many rows as the longest possible result. IFERROR keeps the spare rows blank.</li>
+<li><strong>Lock the ranges.</strong> Every range needs dollar signs, and only the counter (<code>ROWS($1:1)</code>, <code>K1</code>, <code>H2</code>) should move.</li>
+<li><strong>Mind the size.</strong> AGGREGATE formulas recalculate the whole range in every cell. A few thousand rows is fine; tens of thousands copied down hundreds of rows will slow the file. Use exact ranges or an <a href="excel-tables-ctrl-t-structured-references.html">Excel Table</a>, never whole columns.</li>
+<li><strong>Decide who opens the file.</strong> If everyone has Microsoft 365, use FILTER, SORT and UNIQUE: they are shorter, faster and easier to audit. Use the older formulas only when someone on Excel 2016 or 2019 needs the file to work.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Does Excel 2019 have the FILTER function?</h3>
+<p>No. FILTER, SORT, SORTBY and UNIQUE are in Excel for Microsoft 365, Excel 2021, Excel 2024 and Excel for the web, but not in Excel 2019, 2016 or earlier. In those versions use INDEX with AGGREGATE, which works in Excel 2010 and later on Windows and Excel 2011 and later on Mac.</p>
+<h3>How do I filter with a formula in Excel 2016?</h3>
+<p>Put the criterion in F1 and enter =IFERROR(INDEX($A$2:$A$9,AGGREGATE(15,6,(ROW($A$2:$A$9)-ROW($A$2)+1)/($B$2:$B$9=$F$1),ROWS($1:1))),"") in F2, then copy it down. Each copy returns the next matching row: Ava, Cal and Eve for North in the example, then blanks.</p>
+<h3>How do I get a unique list without the UNIQUE function?</h3>
+<p>Use =IFERROR(INDEX($B$2:$B$9,MATCH(0,INDEX(COUNTIF($K$1:K1,$B$2:$B$9),0),0)),"") in K2 and copy it down. It returns each value the first time it appears. In the example it lists North, South, East and West. Data &gt; Remove Duplicates or Advanced Filter with Unique records only also work if you do not need a live formula.</p>
+<h3>What happens if I open a FILTER formula in Excel 2019?</h3>
+<p>Excel 2019 does not know the function. The formula appears with an _xlfn. prefix, and once the sheet recalculates it returns #NAME?. If the file must work in older versions, use the INDEX and AGGREGATE formulas instead.</p>
+
+<aside class="note"><p>Related: <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP vs INDEX MATCH</a>, <a href="index-match-multiple-criteria-excel.html">INDEX MATCH with multiple criteria</a>, <a href="excel-iferror-ifna-hide-na-div0-errors.html">IFERROR and IFNA</a>, <a href="excel-remove-duplicates-highlight-count.html">removing and counting duplicates</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

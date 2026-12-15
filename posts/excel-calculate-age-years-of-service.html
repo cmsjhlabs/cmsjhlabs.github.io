@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Age and Years of Service in Excel</title>
+<meta name="description" content="Calculate age and years of service in Excel with tested results: DATEDIF, the &quot;md&quot; trap, YEARFRAC on birthdays, leap-day birthdays and next anniversaries.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-calculate-age-years-of-service.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Age and Years of Service in Excel (DATEDIF, YEARFRAC and Anniversaries) | JH Labs">
+<meta property="og:description" content="Calculate age and years of service in Excel with tested results: DATEDIF, the &quot;md&quot; trap, YEARFRAC on birthdays, leap-day birthdays and next anniversaries.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-calculate-age-years-of-service.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Age and Years of Service in Excel (DATEDIF, YEARFRAC and Anniversaries)",
+ "description": "Calculate age and years of service in Excel with tested results: DATEDIF, the \"md\" trap, YEARFRAC on birthdays, leap-day birthdays and next anniversaries.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-calculate-age-years-of-service.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate age in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =DATEDIF(B2,TODAY(),\"y\") with the date of birth in B2. It returns completed years. For age on a specific date, such as the end of the financial year, replace TODAY() with that date or a cell holding it, for example =DATEDIF(B2,DATE(2026,6,30),\"y\")."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate years and months of service in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =DATEDIF(C2,H1,\"y\")&\" years, \"&DATEDIF(C2,H1,\"ym\")&\" months\", where C2 is the hire date and H1 the date to measure to. For a hire date of 1 Jul 2019 measured to 15 Dec 2026 it returns 7 years, 5 months."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is INT(YEARFRAC()) wrong on a birthday?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "YEARFRAC with basis 1 divides the days by the average length of the years involved, so on a birthday it can come out just under a whole number. Born 15 Dec 2000, on 15 Dec 2026 it gives 25.998, and INT returns 25. DATEDIF returns the correct 26."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use the DATEDIF \"md\" unit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Avoid it. Microsoft warns that \"md\" can return a negative number, zero or an inaccurate result, and in our test 31 Jan to 1 Mar 2026 returned -2. For days left over after whole months, use =H1-EDATE(C2,DATEDIF(C2,H1,\"m\")) instead."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Age and Years of Service in Excel (DATEDIF, YEARFRAC and Anniversaries)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Age and length of service come up constantly in HR spreadsheets: probation reviews, long-service leave, service awards, retirement planning and payroll rules that change at a certain age. Excel has no AGE function, so this guide shows the formulas that do the job, the edge cases that trip people up (birthdays falling on the report date, 29 February, month-end hire dates), and how to find each person's next birthday or work anniversary. Our <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas guide</a> introduces DATEDIF, NETWORKDAYS and EDATE; this one goes deeper on age and service. Every result below was checked by building the table in a real .xlsx file and recalculating it in LibreOffice, with the YEARFRAC edge case also recomputed by hand in Python.</p>
+
+<h2>The example staff list</h2>
+<p>Names in A, date of birth in B, hire date in C. Instead of TODAY(), the "as at" date sits in <strong>H1: 15 Dec 2026</strong>, so the results do not change tomorrow and you can run a report for any date, such as the end of a financial year. In your own file you can type <code>=TODAY()</code> into H1.</p>
+<table>
+<thead><tr><th>Row</th><th>A: Name</th><th>B: Born</th><th>C: Hired</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Ana</td><td>14 Mar 1990</td><td>1 Jul 2019</td></tr>
+<tr><td>3</td><td>Ben</td><td>29 Feb 1988</td><td>31 Jan 2020</td></tr>
+<tr><td>4</td><td>Chloe</td><td>15 Dec 2000</td><td>16 Dec 2021</td></tr>
+<tr><td>5</td><td>Dev</td><td>2 Jan 1975</td><td>3 Mar 2008</td></tr>
+<tr><td>6</td><td>Eli</td><td>31 Aug 1996</td><td>30 Nov 2026</td></tr>
+</tbody></table>
+<p>Each person tests something: Chloe's birthday is on the report date and her fifth anniversary is the day after, Ben was born on 29 February and hired on 31 January, and Eli started two weeks ago.</p>
+
+<h2>Age in completed years</h2>
+<pre><code>=DATEDIF(B2,$H$1,"y")</code></pre>
+<p>Copied down, it returns <strong>36, 38, 26, 51, 30</strong>. DATEDIF counts complete years, which is how age is normally stated: Chloe turns 26 on the report date and is counted as 26. DATEDIF is a hidden function, so Excel will not suggest it as you type; enter it in full. The start date must come first. If it is later than the end date, Excel returns #NUM! (LibreOffice shows #VALUE!).</p>
+<p><strong>Age at a given date.</strong> Replace H1 with any date. For age at the end of the Australian financial year, <code>=DATEDIF(B2,DATE(2026,6,30),"y")</code> returns 36, 38, 25, 51, 29: Chloe and Eli had not yet had their 2026 birthdays on 30 June. The average age, <code>=AVERAGE(D2:D6)</code> over the age column, is 36.2.</p>
+
+<h3>Why not INT(YEARFRAC())?</h3>
+<p>A common alternative is <code>=INT(YEARFRAC(B2,$H$1,1))</code>. It agrees with DATEDIF for Ana, Ben, Dev and Eli, but for Chloe it returns <strong>25</strong> on her 26th birthday. YEARFRAC with basis 1 (actual/actual) divides the days between the dates by the average length of the calendar years involved. From 15 Dec 2000 to 15 Dec 2026 is 9,496 days, and the 27 calendar years 2000 to 2026 average 365.259 days, so the result is 25.998, which INT rounds down to 25. For whole years of age or service, use DATEDIF.</p>
+
+<h3>Born on 29 February</h3>
+<p>For Ben, <code>=DATEDIF(B3,DATE(2026,2,28),"y")</code> returns 37 and <code>=DATEDIF(B3,DATE(2026,3,1),"y")</code> returns 38, so in a non-leap year DATEDIF counts the new year from 1 March. EDATE disagrees: <code>=EDATE(B3,12*38)</code> lands on <strong>28 Feb 2026</strong>, because it moves to the last day of the month. Which day counts legally depends on your country and the rule involved, so if it matters (an age-based pay rate, for example) check the rule and use one method consistently.</p>
+
+<h2>Years and months of service</h2>
+<table>
+<thead><tr><th>Question</th><th>Formula (row 2)</th><th>Ana, Ben, Chloe, Dev, Eli</th></tr></thead>
+<tbody>
+<tr><td>Completed years</td><td><code>=DATEDIF(C2,$H$1,"y")</code></td><td>7, 6, 4, 18, 0</td></tr>
+<tr><td>Months after the years</td><td><code>=DATEDIF(C2,$H$1,"ym")</code></td><td>5, 10, 11, 9, 0</td></tr>
+<tr><td>Total completed months</td><td><code>=DATEDIF(C2,$H$1,"m")</code></td><td>89, 82, 59, 225, 0</td></tr>
+<tr><td>Days after the months</td><td><code>=$H$1-EDATE(C2,DATEDIF(C2,$H$1,"m"))</code></td><td>14, 15, 29, 12, 15</td></tr>
+</tbody></table>
+<p>Join them into a readable label:</p>
+<pre><code>=DATEDIF(C2,$H$1,"y")&amp;" years, "&amp;DATEDIF(C2,$H$1,"ym")&amp;" months"</code></pre>
+<p>That shows <strong>7 years, 5 months</strong> for Ana and 18 years, 9 months for Dev. To count staff with five or more years, put the completed years in column E and use <code>=COUNTIF(E2:E6,"&gt;=5")</code>, which returns 3 (Ana, Ben and Dev). Chloe is not included: she reaches five years tomorrow. For a new hire whose start date is in the future, guard the formula with <code>=IF(C2&gt;$H$1,"",DATEDIF(C2,$H$1,"y"))</code>.</p>
+
+<h3>The "md" unit and leftover days</h3>
+<p>DATEDIF also has an <code>"md"</code> unit for days left over after whole months. Microsoft's documentation warns that it can return a negative number, zero or an inaccurate result, and it is not hard to find a case. For a start on 31 Jan 2026 and an end on 1 Mar 2026, <code>=DATEDIF(DATE(2026,1,31),DATE(2026,3,1),"md")</code> returned <strong>-2</strong> in our LibreOffice test, alongside 1 whole month. Results for month-end dates have also differed between Excel versions, so do not rely on "md" in anything that pays people.</p>
+<p>The EDATE formula in the table above is the safer replacement. It moves the hire date forward by the completed months and subtracts. For the 31 January example, EDATE moves to 28 Feb 2026 (the last day of February) and the result is <strong>1</strong> month and 1 day. For our staff list, "md" returned 14, 14, 29, 12, 15 in LibreOffice: it agrees with EDATE except for Ben, hired on 31 January, where EDATE says 15 days (30 Nov to 15 Dec) and "md" says 14. Month-end hire dates are exactly where the two conventions part ways, and EDATE's is the one you can explain to an employee.</p>
+
+<h2>Service as a decimal: YEARFRAC</h2>
+<p>For pro-rata calculations, such as leave entitlement after part of a year, you want years as a decimal:</p>
+<pre><code>=YEARFRAC(C2,$H$1,1)</code></pre>
+<p>Rounded to two places, that returns 7.46, 6.87, 5.00, 18.78, 0.04. The basis argument sets the day count: 1 uses actual days, 0 (the default if you leave it out) uses the US 30/360 convention, which treats every month as 30 days. Basis 0 gives 6.88 for Ben instead of 6.87; the rest are the same at two decimals. Use basis 1 for HR work so the fraction follows the calendar.</p>
+<p>Watch Chloe's 5.00. She has 4 years, 11 months and 29 days of service, and rounding turns it into five. Never use a rounded YEARFRAC to decide whether someone has reached a service milestone; use DATEDIF's completed years for the test and YEARFRAC only for the pro-rata amount.</p>
+
+<h2>Next birthday and next work anniversary</h2>
+<pre><code>=EDATE(B2,12*(DATEDIF(B2,$H$1-1,"y")+1))</code></pre>
+<p>This counts completed years up to the day before the report date, adds one, and moves the birth date forward that many years. Subtracting H1 one day first means a birthday that falls on the report date shows as today rather than next year. Format the cell as a date. Swap B for C to get the next work anniversary.</p>
+<table>
+<thead><tr><th>Name</th><th>Next birthday</th><th>Days until</th><th>Next anniversary</th><th>Days until</th><th>Years at anniversary</th></tr></thead>
+<tbody>
+<tr><td>Ana</td><td>14 Mar 2027</td><td>89</td><td>1 Jul 2027</td><td>198</td><td>8</td></tr>
+<tr><td>Ben</td><td>28 Feb 2027</td><td>75</td><td>31 Jan 2027</td><td>47</td><td>7</td></tr>
+<tr><td>Chloe</td><td>15 Dec 2026</td><td>0</td><td>16 Dec 2026</td><td>1</td><td>5</td></tr>
+<tr><td>Dev</td><td>2 Jan 2027</td><td>18</td><td>3 Mar 2027</td><td>78</td><td>19</td></tr>
+<tr><td>Eli</td><td>31 Aug 2027</td><td>259</td><td>30 Nov 2027</td><td>350</td><td>1</td></tr>
+</tbody></table>
+<p>"Days until" is simply the date minus H1, formatted as a number. "Years at anniversary" is <code>=DATEDIF(C2,N2,"y")</code>, where N2 holds the next anniversary; it is better than adding 1 to the current years, which gives the wrong answer on the anniversary itself. Ben's next birthday shows as 28 Feb 2027 because of EDATE's month-end rule, even though DATEDIF will only count him as 39 from 1 March.</p>
+<p>To list anniversaries due in the next 30 days, with the days-until figures in O2:O6, <code>=SUMPRODUCT((O2:O6&lt;=30)*1)</code> returns 1 (Chloe), and a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$O2&lt;=30</code> highlights the row. Add a test such as <code>MOD(P2,5)=0</code> on the years-at-anniversary column to flag 5, 10 and 15-year milestones: Chloe's fifth, tomorrow, is the one to plan for.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Dividing days by 365.</strong> <code>=(H1-B2)/365</code> drifts by a day every four years and gets birthdays wrong. Use DATEDIF.</li>
+<li><strong>Dates stored as text.</strong> If DATEDIF returns #VALUE!, the date is probably text. Our <a href="fix-mixed-date-formats-spreadsheet.html">mixed date formats guide</a> shows how to convert it.</li>
+<li><strong>TODAY() in a report you will keep.</strong> The values change every day. Put the as-at date in a cell instead.</li>
+<li><strong>Using "md" or rounded YEARFRAC for entitlements.</strong> Both can be a day or a year out on edge dates, as shown above.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate age in Excel?</h3>
+<p>Use =DATEDIF(B2,TODAY(),"y") with the date of birth in B2. It returns completed years. For age on a specific date, such as the end of the financial year, replace TODAY() with that date or a cell holding it, for example =DATEDIF(B2,DATE(2026,6,30),"y").</p>
+<h3>How do I calculate years and months of service in Excel?</h3>
+<p>Use =DATEDIF(C2,H1,"y")&amp;" years, "&amp;DATEDIF(C2,H1,"ym")&amp;" months", where C2 is the hire date and H1 the date to measure to. For a hire date of 1 Jul 2019 measured to 15 Dec 2026 it returns 7 years, 5 months.</p>
+<h3>Why is INT(YEARFRAC()) wrong on a birthday?</h3>
+<p>YEARFRAC with basis 1 divides the days by the average length of the years involved, so on a birthday it can come out just under a whole number. Born 15 Dec 2000, on 15 Dec 2026 it gives 25.998, and INT returns 25. DATEDIF returns the correct 26.</p>
+<h3>Should I use the DATEDIF "md" unit?</h3>
+<p>Avoid it. Microsoft warns that "md" can return a negative number, zero or an inaccurate result, and in our test 31 Jan to 1 Mar 2026 returned -2. For days left over after whole months, use =H1-EDATE(C2,DATEDIF(C2,H1,"m")) instead.</p>
+
+<h2>Use it for leave and HR records</h2>
+<p>Years of service often drive leave: extra days after five years, long-service leave after ten, or accrual rates that step up with tenure. Our <a href="employee-leave-tracker-excel-working-days-balances.html">employee leave tracker tutorial</a> builds balances with working-day formulas, and the free <a href="../tools/pto-accrual-calculator.html">PTO accrual calculator</a> works out an entitlement in your browser. If you would rather start from a finished layout with balances for six leave types and a year planner, the <a href="https://jhlabs.gumroad.com/l/xdctf" data-product="leave">Employee Leave &amp; PTO Tracker 2027</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas: DATEDIF, NETWORKDAYS and EDATE</a>, <a href="how-to-count-working-days-between-two-dates-excel.html">counting working days between two dates</a>, <a href="employee-leave-tracker-excel-working-days-balances.html">an employee leave tracker</a>, <a href="excel-iferror-ifna-hide-na-div0-errors.html">IFERROR and IFNA</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
