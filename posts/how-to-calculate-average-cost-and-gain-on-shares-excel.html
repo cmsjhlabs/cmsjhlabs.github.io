@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Average Cost and Gain on Shares in Excel</title>
+<meta name="description" content="Average cost per share, cost basis after a partial sale, unrealized and realized gain, total return with dividends and an annualized return in Excel.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-average-cost-and-gain-on-shares-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Average Cost and Gain on Shares in Excel | JH Labs">
+<meta property="og:description" content="Average cost per share, cost basis after a partial sale, unrealized and realized gain, total return with dividends and an annualized return in Excel.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-average-cost-and-gain-on-shares-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Average Cost and Gain on Shares in Excel",
+ "description": "Average cost per share, cost basis after a partial sale, unrealized and realized gain, total return with dividends and an annualized return in Excel.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-average-cost-and-gain-on-shares-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do brokerage fees go into the average cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually yes: the fee on a buy is part of what the shares cost you, so add it to the cost basis. 100 shares at 20 with a 10 fee have a cost basis of 2,010, or 20.10 a share. Fees on a sale reduce the proceeds instead. Check how the tax rules where you live treat fees."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does selling shares change my average cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not under the average cost method. The shares sold leave at the average cost, so the remaining shares keep the same average. Selling 40 of 150 shares averaging 22.13 removes 885.33 of cost basis and leaves 110 shares at 22.13."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should total return include dividends?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Dividends are part of what the investment has earned, whether you took them as cash or reinvested them. In the example, 880 of unrealized gain plus 120 of dividends is a total return of 1,000, or 30.12% of the 3,320 invested, instead of 26.51% on price alone. Reinvested dividends that bought more shares are entered as buys."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between average cost and FIFO?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Average cost gives every share the same cost. First in, first out (FIFO) treats the oldest shares as sold first. Selling 40 shares at 30 with a 10 fee gives a realized gain of 304.67 on average cost but 386 on FIFO, because FIFO sells shares that cost 20.10 each. The total gain over the life of the holding is the same; only the timing differs."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Average Cost and Gain on Shares in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Once you have bought the same share or fund more than once, at different prices and with fees, "am I up or down?" stops being obvious. It depends on your average cost, what you have sold and the dividends collected. This guide works through one holding from the first buy to a partial sale, gives the formula for each number and then sets the whole thing up in Excel so the figures update when the price moves. The figures are illustrative and were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/investment-return-calculator.html">Investment Return Calculator</a> takes up to 10 buys and sells, today's price, dividends and the years held, and gives the average cost, unrealized gain, total return and an annualized estimate.</p></aside>
+
+<h2>The numbers you need</h2>
+<ul>
+<li><strong>Cost basis</strong>: what the shares you still hold cost you, fees included.</li>
+<li><strong>Average cost per share</strong>: cost basis / shares held.</li>
+<li><strong>Unrealized gain</strong>: what the shares are worth today minus their cost basis. It is a "paper" gain until you sell.</li>
+<li><strong>Realized gain</strong>: the profit or loss you locked in on shares already sold.</li>
+<li><strong>Total return</strong>: unrealized gain + realized gains + dividends.</li>
+</ul>
+
+<h2>Step 1: average cost from two buys</h2>
+<p>Say you bought 100 shares at 20.00 with a 10.00 brokerage fee, and later 50 more at 26.00, again with a 10.00 fee.</p>
+<pre><code>Buy 1:  100 x 20.00 + 10.00 = 2,010.00
+Buy 2:   50 x 26.00 + 10.00 = 1,310.00
+Total:  150 shares            3,320.00
+
+Average cost = 3,320.00 / 150 = 22.13 per share</code></pre>
+<p>Note that the average is weighted by the number of shares, not a simple average of the two prices. Averaging 20 and 26 gives 23, which is wrong because you bought twice as many shares at the lower price.</p>
+
+<h2>Step 2: unrealized gain</h2>
+<p>If the share now trades at 28.00, the holding is worth 150 x 28.00 = 4,200.00.</p>
+<pre><code>Unrealized gain   = 4,200.00 - 3,320.00 = 880.00
+Unrealized gain % = 880.00 / 3,320.00   = 26.51%</code></pre>
+
+<h2>Step 3: add the dividends</h2>
+<p>Over the years held, the company paid dividends totalling 120.00. They belong in the return: leaving them out understates how the investment has done, especially for income-paying shares and funds.</p>
+<pre><code>Total return   = 880.00 + 120.00   = 1,000.00
+Total return % = 1,000.00 / 3,320.00 = 30.12%</code></pre>
+
+<h2>Step 4: a partial sale</h2>
+<p>Now say you sell 40 shares at 30.00 with a 10.00 fee. Under the average cost method, the shares sold take the average cost with them:</p>
+<pre><code>Proceeds        = 40 x 30.00 - 10.00 = 1,190.00
+Cost of shares  = 40 x 22.13         =   885.33
+Realized gain   = 1,190.00 - 885.33  =   304.67
+
+Shares left     = 150 - 40           = 110
+Cost basis left = 3,320.00 - 885.33  = 2,434.67  (still 22.13 a share)</code></pre>
+<p>The average cost does not change when you sell; only the number of shares and the cost basis fall. At 28.00, the 110 shares left are worth 3,080.00, an unrealized gain of 645.33. The total return is now 645.33 + 304.67 + 120.00 = <strong>1,070.00</strong>, or 32.23% of the 3,320.00 you put in. It is higher than before because the 40 shares were sold at 30, above today's price.</p>
+
+<h2>Average cost vs first in, first out</h2>
+<p>Average cost is not the only way to decide which shares you sold. Under first in, first out (FIFO), the oldest shares go first. The 40 shares sold then come from the first buy at 20.10 each (2,010 / 100):</p>
+<table>
+<thead><tr><th>Method</th><th>Cost of 40 shares sold</th><th>Realized gain</th><th>Cost basis left (110 shares)</th></tr></thead>
+<tbody>
+<tr><td>Average cost</td><td>885.33</td><td>304.67</td><td>2,434.67 (22.13 each)</td></tr>
+<tr><td>FIFO</td><td>804.00</td><td>386.00</td><td>2,516.00 (22.87 each)</td></tr>
+</tbody></table>
+<p>The total gain over the life of the holding is the same either way; only the timing differs. Which method applies to you for tax depends on where you live and on the type of account, so check before you rely on either figure for a tax return.</p>
+
+<h2>The Excel version</h2>
+<p>List each transaction in its own row, oldest first: date in A, "Buy" or "Sell" in B, shares in C, price in D and fees in E. Rows 2 to 4 hold the two buys and the sale. Then add running columns and fill them down:</p>
+<pre><code>F2  Shares held:   =N(F1)+IF(B2="Buy",C2,-C2)
+G2  Cost basis:    =IF(B2="Buy",N(G1)+C2*D2+E2,N(G1)-C2*G1/F1)
+H2  Realized gain: =IF(B2="Sell",C2*D2-E2-C2*G1/F1,"")
+I2  Average cost:  =IF(F2>0,G2/F2,"")</code></pre>
+<p><code>N()</code> turns the header text in row 1 into 0, so the same formula works in the first row. <code>G1/F1</code> is the average cost just before the sale. With the example, the columns show 100, 150 and 110 shares; a cost basis of 2,010.00, 3,320.00 and 2,434.67; a realized gain of 304.67 on the sale; and an average cost of 20.10, then 22.13 and 22.13.</p>
+<p>Put the current price in L1, the dividends in L2 and the years held in L3, then build a small summary below them:</p>
+<pre><code>L5   Market value:    =F4*L1                                         3,080.00
+L6   Unrealized gain: =L5-G4                                           645.33
+L7   Total bought:    =SUMPRODUCT((B2:B4="Buy")*(C2:C4*D2:D4+E2:E4))  3,320.00
+L8   Total return:    =L6+SUM(H2:H4)+L2                              1,070.00
+L9   Total return %:  =L8/L7                                           32.23%
+L10  Annualized:      =(1+L9)^(1/L3)-1                                  9.76%</code></pre>
+<p>When you add transactions, extend the ranges and point L5 and L6 at the last row, or turn the list into an Excel Table so the ranges grow by themselves.</p>
+
+<h2>Annualized return: what it can and cannot tell you</h2>
+<p>A 32.23% total return means more over 2 years than over 10. The annualized figure converts it to a yearly rate: <code>(1 + 32.23%)^(1/3) - 1 = 9.76%</code> a year over 3 years. Before the sale, the same formula gives (4,320 / 3,320)<sup>1/3</sup> &minus; 1 = 9.17%.</p>
+<p>This simple version assumes all the money went in on day one, so with buys spread out it understates the yearly rate. For a closer answer, list buys as negative amounts and sales, dividends and today's value as positive amounts, each with its date, and use <code>=XIRR(amounts,dates)</code>. Either way, past returns are no promise of future ones.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Averaging the prices instead of weighting by shares.</strong> Always divide total cost by total shares.</li>
+<li><strong>Forgetting the fees.</strong> On small, frequent buys they can be a noticeable part of the cost.</li>
+<li><strong>Ignoring dividends</strong>, which makes income investments look worse than they are.</li>
+<li><strong>Mixing currencies.</strong> If you buy in a foreign currency, convert each transaction at its own exchange rate before averaging.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Do brokerage fees go into the average cost?</h3>
+<p>Usually yes: the fee on a buy is part of what the shares cost you, so add it to the cost basis. 100 shares at 20 with a 10 fee have a cost basis of 2,010, or 20.10 a share. Fees on a sale reduce the proceeds instead. Check how the tax rules where you live treat fees.</p>
+<h3>Does selling shares change my average cost?</h3>
+<p>Not under the average cost method. The shares sold leave at the average cost, so the remaining shares keep the same average. Selling 40 of 150 shares averaging 22.13 removes 885.33 of cost basis and leaves 110 shares at 22.13.</p>
+<h3>Should total return include dividends?</h3>
+<p>Yes. Dividends are part of what the investment has earned, whether you took them as cash or reinvested them. In the example, 880 of unrealized gain plus 120 of dividends is a total return of 1,000, or 30.12% of the 3,320 invested, instead of 26.51% on price alone. Reinvested dividends that bought more shares are entered as buys.</p>
+<h3>What is the difference between average cost and FIFO?</h3>
+<p>Average cost gives every share the same cost. First in, first out (FIFO) treats the oldest shares as sold first. Selling 40 shares at 30 with a 10 fee gives a realized gain of 304.67 on average cost but 386 on FIFO, because FIFO sells shares that cost 20.10 each. The total gain over the life of the holding is the same; only the timing differs.</p>
+
+<h2>Work out your own holding</h2>
+<p>To run your own buys, sells and dividends without building the sheet, use the free <a href="../tools/investment-return-calculator.html">Investment Return Calculator</a>. To compare growth over different periods, the <a href="../tools/cagr-calculator.html">CAGR calculator</a> turns a start and end value into a yearly rate. To track every holding, buy, sale and dividend in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="portfolio">Investment Portfolio Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, not financial, investment or tax advice. Cost basis methods and the tax treatment of fees, dividends and gains differ by country and account type. The figures are illustrative examples in no particular currency.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-cagr-monthly-growth-rate-excel.html">how to calculate CAGR in Excel</a>, <a href="compound-interest-formula-monthly-contributions.html">the compound interest formula</a>, <a href="net-worth-tracker-excel-monthly-balances-carry-forward.html">a net worth tracker in Excel</a>, <a href="excel-running-total-cumulative-sum.html">running totals in Excel</a>, <a href="percentage-change-formula-increase-decrease.html">the percentage change formula</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

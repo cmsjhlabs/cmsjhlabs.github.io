@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Matrix Calculator: 5x5 Risk Score and Rating</title>
+<meta name="description" content="Free 5x5 risk matrix calculator: likelihood x impact scores for up to 15 risks, Low to Critical ratings with editable thresholds, and a matrix grid.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/risk-matrix-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Risk Matrix Calculator: 5x5 Risk Score and Rating (Free) | JH Labs">
+<meta property="og:description" content="Free 5x5 risk matrix calculator: likelihood x impact scores for up to 15 risks, Low to Critical ratings with editable thresholds, and a matrix grid.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/risk-matrix-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<style>.rm td{text-align:center;font-weight:600}.rm td.Low{background:rgba(46,160,67,.2)}.rm td.Medium{background:rgba(212,167,44,.28)}.rm td.High{background:rgba(219,109,40,.32)}.rm td.Critical{background:rgba(207,34,46,.35)}.rm th[scope=row]{text-align:left}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Risk Matrix Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/risk-matrix-calculator.html",
+ "description": "Free 5x5 risk matrix calculator: likelihood x impact scores for up to 15 risks, Low to Critical ratings with editable thresholds, and a matrix grid.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you calculate a risk score?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the likelihood by the impact, each rated from 1 (lowest) to 5 (highest). A supplier that is likely to deliver late (likelihood 4) with a moderate effect on the project (impact 3) scores 4 x 3 = 12. Scores run from 1 to 25, and a higher score means the risk needs attention sooner."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What score counts as low, medium, high or critical?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is your choice, as long as you set the bands before rating anything and use them consistently. This calculator starts Medium at 5, High at 10 and Critical at 15, so 1-4 is Low, 5-9 Medium, 10-14 High and 15-25 Critical. With those bands the eight example risks are 2 Low, 3 Medium, 2 High and 1 Critical; tighten them to 4, 8 and 12 and it becomes 1 Low, 2 Medium, 2 High and 3 Critical."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does a 1 x 5 risk score lower than a 3 x 3?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the score is a product: a data loss rated likelihood 1, impact 5 scores 5, while bad weather at 3 x 3 scores 9. Rare but severe risks can be under-ranked this way, so many teams treat any risk with impact 5 as at least High, whatever its score, or review those separately."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I read a 5x5 risk matrix?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Likelihood runs up the side and impact along the bottom, so each of the 25 cells is one combination. The number in each cell is how many risks sit there. Cells towards the top right are the most serious; a cluster there means the project needs action plans now, while risks in the bottom left can usually just be monitored."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Risk Matrix Calculator: 5x5 Risk Scores and Ratings</h1>
+<p>List up to 15 risks and rate each one's likelihood and impact from 1 to 5. The calculator gives each risk a score (likelihood &times; impact), rates it Low, Medium, High or Critical using thresholds you can change, ranks the list from most to least serious and plots the count of risks in each cell of a 5&times;5 risk matrix.</p>
+<section class="tool" aria-label="Risk matrix calculator">
+<h3>Risks</h3>
+<p class="meta">Likelihood: 1 rare, 2 unlikely, 3 possible, 4 likely, 5 almost certain. Impact: 1 negligible, 2 minor, 3 moderate, 4 major, 5 severe.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Risk</th><th>Likelihood (1-5)</th><th>Impact (1-5)</th></tr></thead><tbody></tbody></table></div>
+<h3>Rating thresholds (score at which each rating starts)</h3>
+<div class="grid2">
+<div><label for="medium">Medium from</label><input id="medium" type="number" min="2" max="25" step="1" inputmode="numeric" value="5"></div>
+<div><label for="high">High from</label><input id="high" type="number" min="2" max="25" step="1" inputmode="numeric" value="10"></div>
+<div><label for="critical">Critical from</label><input id="critical" type="number" min="2" max="25" step="1" inputmode="numeric" value="15"></div>
+</div>
+<button type="button" id="reset">Reset example</button> <button type="button" id="clear">Clear risks</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oCrit">-</b><span id="lCrit">Critical</span></div>
+<div><b id="oHigh">-</b><span id="lHigh">High</span></div>
+<div><b id="oMed">-</b><span id="lMed">Medium</span></div>
+<div><b id="oLow">-</b><span id="lLow">Low</span></div>
+<div><b id="oAvg">-</b><span id="lAvg">Average score</span></div>
+</div>
+<h3>5&times;5 matrix: number of risks in each cell</h3>
+<div class="rows"><table id="grid" class="rm"><thead><tr><th>Likelihood \ Impact</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody></tbody></table></div>
+<h3>Risks ranked by score</h3>
+<div class="rows"><table id="tbl"><thead><tr><th>#</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Score</th><th>Rating</th></tr></thead><tbody></tbody></table></div>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Score</strong> = likelihood &times; impact, each from 1 to 5, so 1 to 25 (Excel: <code>=B2*C2</code>).</li>
+<li><strong>Rating</strong>: Low below the Medium threshold, then Medium, High and Critical from each threshold you set. The defaults (5, 10, 15) give Low 1-4, Medium 5-9, High 10-14 and Critical 15-25.</li>
+<li><strong>Matrix</strong>: each cell counts the risks with that likelihood and impact, shaded by the rating of the cell's score.</li>
+<li><strong>Ranking</strong>: highest score first; on a tie, the higher impact first.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Eight project risks: scope creep from change requests (4 &times; 4 = <strong>16</strong>, Critical), a late supplier (4 &times; 3 = 12) and a budget overrun (3 &times; 4 = 12), both High, bad weather (3 &times; 3 = 9), a key team member leaving (2 &times; 4 = 8) and data loss (1 &times; 5 = 5), all Medium, and new regulation (2 &times; 2 = 4) and a licence price rise (3 &times; 1 = 3), both Low. That is <strong>1 Critical, 2 High, 3 Medium and 2 Low</strong>, with an average score of 69 / 8 = 8.63.</p>
+<p class="meta">A scoring aid only: ratings are as good as the judgements behind them. Your list stays in your browser: nothing is saved or sent anywhere.</p>
+<p>Want to build this in a spreadsheet with a coloured matrix? Read <a href="../posts/how-to-build-5x5-risk-matrix-excel.html">how to build a 5x5 risk matrix in Excel</a>. To count the working days left in a project schedule, use the <a href="working-days-calculator.html">working days calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you calculate a risk score?</h3>
+<p>Multiply the likelihood by the impact, each rated from 1 (lowest) to 5 (highest). A supplier that is likely to deliver late (likelihood 4) with a moderate effect on the project (impact 3) scores 4 x 3 = 12. Scores run from 1 to 25, and a higher score means the risk needs attention sooner.</p>
+<h3>What score counts as low, medium, high or critical?</h3>
+<p>It is your choice, as long as you set the bands before rating anything and use them consistently. This calculator starts Medium at 5, High at 10 and Critical at 15, so 1-4 is Low, 5-9 Medium, 10-14 High and 15-25 Critical. With those bands the eight example risks are 2 Low, 3 Medium, 2 High and 1 Critical; tighten them to 4, 8 and 12 and it becomes 1 Low, 2 Medium, 2 High and 3 Critical.</p>
+<h3>Why does a 1 x 5 risk score lower than a 3 x 3?</h3>
+<p>Because the score is a product: a data loss rated likelihood 1, impact 5 scores 5, while bad weather at 3 x 3 scores 9. Rare but severe risks can be under-ranked this way, so many teams treat any risk with impact 5 as at least High, whatever its score, or review those separately.</p>
+<h3>How do I read a 5x5 risk matrix?</h3>
+<p>Likelihood runs up the side and impact along the bottom, so each of the 25 cells is one combination. The number in each cell is how many risks sit there. Cells towards the top right are the most serious; a cluster there means the project needs action plans now, while risks in the bottom left can usually just be monitored.</p>
+<p>To keep a full risk register with owners, actions, due dates and an issue log, the <a href="https://jhlabs.gumroad.com/" data-product="risk">Project Risk Register &amp; Issue Log</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-build-5x5-risk-matrix-excel.html">how to build a 5x5 risk matrix in Excel</a>, <a href="../posts/project-task-tracker-excel-kanban-board.html">a project task tracker in Excel</a>, <a href="../posts/gantt-chart-excel-conditional-formatting.html">a Gantt chart with conditional formatting</a>, the <a href="working-days-calculator.html">working days calculator</a>, the <a href="budget-variance-calculator.html">budget vs actual variance calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="risk-matrix-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=RiskMatrixCalc,D=C.DEFAULTS,IDS=['medium','high','critical'],R=['Critical','High','Medium','Low'],OUT={Critical:'oCrit',High:'oHigh',Medium:'oMed',Low:'oLow'};
+var LBL={medium:'the Medium threshold (a whole number 2 to 25)',high:'the High threshold (a whole number 2 to 25)',critical:'the Critical threshold (a whole number 2 to 25)',order:'the thresholds (Medium, then High, then Critical, each higher than the last)',risks:'the risks (enter at least one with a likelihood and impact)'};
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','Risk '+(i+1)+' description'],['l','number','Risk '+(i+1)+' likelihood'],['m','number','Risk '+(i+1)+' impact']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label',x[2]);if(x[1]==='number'){inp.min='1';inp.max='5';inp.step='1';inp.inputMode='numeric'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t,c){var td=document.createElement('td');td.textContent=t;if(c)td.className=c;tr.appendChild(td);return td}
+function read(){var o={risks:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.risks.push({name:$('n'+i).value,likelihood:$('l'+i).value,impact:$('m'+i).value});return o}
+function update(){var r=C.calculate(read()),gb=$('grid').tBodies[0],tb=$('tbl').tBodies[0];gb.innerHTML='';tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^risk\d/.test(e)?'risk '+e.slice(4)+' (likelihood and impact must be whole numbers 1 to 5)':LBL[e]}).join(', ')+'.';R.forEach(function(k){$(OUT[k]).textContent='-'});$('oAvg').textContent='-';return}
+$('msg').textContent='';var t=r.thresholds;
+R.forEach(function(k){$(OUT[k]).textContent=String(r.counts[k])});
+$('lCrit').textContent='Critical (score '+t.critical+'-25)';$('lHigh').textContent='High (score '+t.high+'-'+(t.critical-1)+')';$('lMed').textContent='Medium (score '+t.medium+'-'+(t.high-1)+')';$('lLow').textContent='Low (score 1-'+(t.medium-1)+')';
+$('oAvg').textContent=(Math.round(r.average*100)/100).toFixed(2);$('lAvg').textContent='Average score ('+r.count+' risk'+(r.count===1?'':'s')+', highest '+r.top.score+')';
+for(var l=5;l>=1;l--){var tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=String(l);tr.appendChild(th);for(var m=1;m<=5;m++){var n=r.grid[l-1][m-1],td=cell(tr,n?String(n):'',r.cellRatings[l-1][m-1]);td.title='Likelihood '+l+' x impact '+m+' = '+(l*m)+', '+r.cellRatings[l-1][m-1]+': '+n+' risk'+(n===1?'':'s')}gb.appendChild(tr)}
+r.ranked.forEach(function(x,i){var tr=document.createElement('tr');cell(tr,String(i+1));cell(tr,x.name);cell(tr,String(x.likelihood));cell(tr,String(x.impact));cell(tr,String(x.score));cell(tr,x.rating);tb.appendChild(tr)})}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]});for(var i=0;i<C.MAX;i++){var x=(v.risks||[])[i]||{};$('n'+i).value=x.name||'';$('l'+i).value=x.likelihood==null?'':x.likelihood;$('m'+i).value=x.impact==null?'':x.impact}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({risks:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

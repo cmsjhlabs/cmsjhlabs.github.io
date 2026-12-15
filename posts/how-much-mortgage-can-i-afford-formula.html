@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Mortgage Can I Afford? The Formula Explained</title>
+<meta name="description" content="How much mortgage can you afford? The housing and total-debt limits, turning a payment into a loan with PV, a worked example and Excel formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-much-mortgage-can-i-afford-formula.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How Much Mortgage Can I Afford? The Formula Explained | JH Labs">
+<meta property="og:description" content="How much mortgage can you afford? The housing and total-debt limits, turning a payment into a loan with PV, a worked example and Excel formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-much-mortgage-can-i-afford-formula.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How Much Mortgage Can I Afford? The Formula Explained",
+ "description": "How much mortgage can you afford? The housing and total-debt limits, turning a payment into a loan with PV, a worked example and Excel formulas.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-much-mortgage-can-i-afford-formula.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for how much mortgage I can afford?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the lower of two limits: gross monthly income x the housing % and gross monthly income x the total-debt % less other debt payments. Subtract property tax, insurance and fees to get the payment for principal and interest, then convert it to a loan with the present value formula, =PV(rate/12, years*12, -payment) in Excel. Add your deposit for the price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much house can I afford on 120,000 a year?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With limits of 28% and 36%, 500 a month of other debts, 400 a month of property tax and insurance, a 6.5% rate over 30 years and a 60,000 deposit, the estimate is a loan of about 379,706 and a price of about 439,706. Change any input and the answer moves, and a lender may say something different."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the 28/36 rule what banks use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is a widely quoted guideline, not a universal rule. Lenders set their own debt-to-income limits, often check your actual living expenses, and many test whether you could still pay at a rate a few points above the real one. Treat 28/36 as a starting point for your own budget, then ask a lender what they would approve."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a longer loan term mean I can borrow more?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, because the same monthly payment is spread over more months. 2,400 a month at 6.5% supports about 355,446 over 25 years and about 379,706 over 30 years. The cost is much more interest over the life of the loan: about 484,294 on the 30-year loan."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How Much Mortgage Can I Afford? The Formula Explained</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>"How much can I borrow?" is usually the first question in buying a home, and the honest answer is: it depends on the lender. But the arithmetic every lender starts from is simple, and knowing it lets you work out a realistic budget before you talk to anyone, and see which levers (debts, deposit, rate, term) change the answer most. This guide explains the formula step by step with one worked example and shows how to set it up in Excel. The figures are illustrative estimates in no particular currency and match our free calculator.</p>
+
+<aside class="note"><p><strong>Just need an estimate?</strong> The free <a href="../tools/mortgage-affordability-calculator.html">Mortgage Affordability Calculator</a> takes your income, debts, limits, rate, term and deposit and estimates the maximum payment, loan and price.</p></aside>
+
+<h2>The idea: two limits on your income</h2>
+<p>Affordability rules of thumb cap your payments as a share of <strong>gross</strong> (before-tax) income, in two ways:</p>
+<ul>
+<li><strong>Housing limit</strong> (the "front-end" ratio): the mortgage payment plus property tax, insurance and fees should not exceed a set share of income. A widely quoted figure is 28%.</li>
+<li><strong>Total-debt limit</strong> (the "back-end" ratio): housing costs <em>plus</em> every other debt payment (car loans, personal loans, student loans, card minimums) should not exceed a larger share. A widely quoted figure is 36%.</li>
+</ul>
+<p>Whichever limit leaves the smaller housing payment is the one that applies. These percentages are guidelines, not law; different lenders and countries use different limits, so pick figures you are comfortable with and change them to see the effect.</p>
+
+<h2>The example</h2>
+<ul>
+<li>Gross household income <strong>120,000</strong> a year (10,000 a month).</li>
+<li>Other debt payments <strong>500</strong> a month (a car loan).</li>
+<li>Limits of <strong>28%</strong> for housing and <strong>36%</strong> for all debts.</li>
+<li>Property tax, insurance and fees of <strong>400</strong> a month.</li>
+<li>Interest rate <strong>6.5%</strong> a year over <strong>30 years</strong>, and a deposit of <strong>60,000</strong> left after buying costs.</li>
+</ul>
+
+<h2>Step 1: the two limits</h2>
+<pre><code>Monthly income     120,000 / 12              = 10,000
+Housing limit      10,000 x 28%              =  2,800
+Total-debt limit   10,000 x 36% - 500        =  3,100
+Maximum housing payment = lower of the two   =  2,800</code></pre>
+<p>Here the housing limit is the tighter one. If the other debts were 1,200 a month, the total-debt limit would be 3,600 - 1,200 = 2,400 and that would apply instead. This is why paying off a car loan before applying can raise what you can borrow more than a pay rise of the same amount.</p>
+
+<h2>Step 2: the payment left for the loan</h2>
+<p>The housing limit covers everything you pay to own the home, so take out the costs that are not loan repayments:</p>
+<pre><code>Principal and interest = 2,800 - 400 = 2,400 a month</code></pre>
+<p>Include property taxes or council rates, home insurance, strata or HOA fees and, if it applies to you, mortgage insurance. Leaving them out makes the loan look larger than you can really carry.</p>
+
+<h2>Step 3: turn the payment into a loan</h2>
+<p>A loan's payment comes from its size, rate and term. Run the formula backwards and the payment gives you the loan, the present value of all the payments:</p>
+<pre><code>Loan = payment x (1 - (1 + r)^-n) / r
+r = 6.5% / 12 = 0.0054167 a month,  n = 30 x 12 = 360 months
+Loan = 2,400 x (1 - 1.0054167^-360) / 0.0054167 = about 379,706</code></pre>
+<p>As a check, the payment on 379,706 at 6.5% over 30 years is 2,400 a month. Over the full term you would pay about 864,000 in total, of which about 484,294 is interest.</p>
+
+<h2>Step 4: add the deposit</h2>
+<pre><code>Maximum price = loan + deposit = 379,706 + 60,000 = about 439,706</code></pre>
+<p>The loan is 86.35% of that price, which matters because many lenders charge mortgage insurance or a higher rate above a certain loan-to-value ratio (often 80%), and some will not lend above a set share at all. If you need the loan below 80%, the deposit, not your income, limits the price: 60,000 / 20% = 300,000.</p>
+
+<h2>What changes the answer most</h2>
+<table>
+<thead><tr><th>Change from the example</th><th>Maximum loan</th><th>Maximum price</th></tr></thead>
+<tbody>
+<tr><td>None (the example)</td><td>379,706</td><td>439,706</td></tr>
+<tr><td>Rate 5.5% instead of 6.5%</td><td>422,692</td><td>482,692</td></tr>
+<tr><td>Rate 8.5% instead of 6.5%</td><td>312,129</td><td>372,129</td></tr>
+<tr><td>Other debts 1,200 a month</td><td>316,422</td><td>376,422</td></tr>
+<tr><td>25-year term instead of 30</td><td>355,446</td><td>415,446</td></tr>
+</tbody></table>
+<p>The interest rate has the biggest effect: two points either way moves the loan by tens of thousands. That is also why many lenders test your application at a rate above the real one, which lowers what they will lend compared with this calculation.</p>
+
+<h2>The Excel version</h2>
+<p>Put annual income in B1, other monthly debts B2, housing % B3, total-debt % B4, monthly property costs B5, rate B6, years B7 and deposit B8 (percentages entered as 28%, 36% and 6.5%). Then:</p>
+<pre><code>B10 Monthly income:        =B1/12
+B11 Housing limit:         =B10*B3
+B12 Total-debt limit:      =B10*B4-B2
+B13 Max housing payment:   =MAX(0,MIN(B11,B12))
+B14 Principal + interest:  =MAX(0,B13-B5)
+B15 Max loan:              =PV(B6/12,B7*12,-B14)
+B16 Max price:             =B15+B8
+B17 Loan to value:         =B15/B16</code></pre>
+<p>With the example inputs B15 shows 379,706 and B16 439,706. <code>PV</code> returns a negative number unless the payment is entered as negative, hence the minus sign in front of B14.</p>
+
+<h2>What lenders look at that this does not</h2>
+<ul>
+<li><strong>Their own limits and stress rate</strong>, which can be stricter or looser than 28/36.</li>
+<li><strong>Living expenses</strong>: many lenders estimate or ask for your actual spending, not only your debts.</li>
+<li><strong>Credit history, job stability and the type of income</strong>, such as self-employed or overtime income.</li>
+<li><strong>The property</strong>: its valuation, type and location can limit the loan.</li>
+<li><strong>Credit card limits</strong>, which some lenders count as debt even if the balance is zero.</li>
+</ul>
+<p>The amount a lender approves is a ceiling, not a target. A payment that fits on paper can still be tight once childcare, repairs or a rate rise arrive, so test your budget at a higher rate before you commit.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for how much mortgage I can afford?</h3>
+<p>Take the lower of two limits: gross monthly income x the housing % and gross monthly income x the total-debt % less other debt payments. Subtract property tax, insurance and fees to get the payment for principal and interest, then convert it to a loan with the present value formula, =PV(rate/12, years*12, -payment) in Excel. Add your deposit for the price.</p>
+<h3>How much house can I afford on 120,000 a year?</h3>
+<p>With limits of 28% and 36%, 500 a month of other debts, 400 a month of property tax and insurance, a 6.5% rate over 30 years and a 60,000 deposit, the estimate is a loan of about 379,706 and a price of about 439,706. Change any input and the answer moves, and a lender may say something different.</p>
+<h3>Is the 28/36 rule what banks use?</h3>
+<p>It is a widely quoted guideline, not a universal rule. Lenders set their own debt-to-income limits, often check your actual living expenses, and many test whether you could still pay at a rate a few points above the real one. Treat 28/36 as a starting point for your own budget, then ask a lender what they would approve.</p>
+<h3>Does a longer loan term mean I can borrow more?</h3>
+<p>Yes, because the same monthly payment is spread over more months. 2,400 a month at 6.5% supports about 355,446 over 25 years and about 379,706 over 30 years. The cost is much more interest over the life of the loan: about 484,294 on the 30-year loan.</p>
+
+<h2>Work out your own number</h2>
+<p>To try your own income, debts and rate, use the free <a href="../tools/mortgage-affordability-calculator.html">Mortgage Affordability Calculator</a>. To check the repayments on a specific loan, use the <a href="../tools/loan-payment-calculator.html">loan payment calculator</a>, and to see how extra payments shorten it, the <a href="../tools/loan-payoff-calculator.html">loan payoff calculator</a>. To compare loans and plan extra repayments with a full amortization schedule, the <a href="https://jhlabs.gumroad.com/" data-product="mortgage">Mortgage Calculator &amp; Extra Payments Planner</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, an estimate and not a loan offer or financial advice. Lenders use their own rules; ask a lender or broker what you could borrow. The figures are illustrative examples in no particular currency.</p>
+
+<aside class="note"><p>Related: <a href="loan-repayment-formula-pmt-extra-payments.html">the loan repayment formula and extra repayments</a>, <a href="loan-amortization-schedule-excel-extra-payments.html">loan amortization schedules in Excel</a>, <a href="excel-pmt-ipmt-ppmt-loan-payment-formulas.html">PMT, IPMT and PPMT in Excel</a>, <a href="how-to-calculate-cap-rate-cash-on-cash-return.html">cap rate and cash-on-cash return</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

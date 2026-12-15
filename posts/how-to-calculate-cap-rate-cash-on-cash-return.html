@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Cap Rate and Cash-on-Cash Return (with Excel)</title>
+<meta name="description" content="Calculate a rental property&#x27;s NOI, cap rate, cash flow, cash-on-cash return and DSCR step by step, with a worked example and Excel formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-cap-rate-cash-on-cash-return.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Cap Rate and Cash-on-Cash Return (with Excel) | JH Labs">
+<meta property="og:description" content="Calculate a rental property&#x27;s NOI, cap rate, cash flow, cash-on-cash return and DSCR step by step, with a worked example and Excel formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-cap-rate-cash-on-cash-return.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Cap Rate and Cash-on-Cash Return (with Excel)",
+ "description": "Calculate a rental property's NOI, cap rate, cash flow, cash-on-cash return and DSCR step by step, with a worked example and Excel formulas.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-cap-rate-cash-on-cash-return.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the difference between cap rate and cash-on-cash return?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cap rate measures the property: NOI divided by the price, as if you paid cash. Cash-on-cash return measures your money: the cash flow left after loan payments divided by the cash you put in. In the example the cap rate is 6.32% but the cash-on-cash return is only 1.10%, because the loan at 6.5% costs more than the property earns on the borrowed part."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does cap rate include the mortgage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Net operating income is worked out before loan payments, so the cap rate is the same however the purchase is financed. That makes it useful for comparing properties, and it is why you also need cash flow and cash-on-cash return to see what a specific loan does to the result."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What vacancy rate should I use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use what is normal for the area and type of property, plus an allowance for rent you never collect. Many investors use 5% to 8% for long-term rentals as a starting point. In the example, moving from 5% to 10% vacancy cuts NOI from 18,960 to 17,520 and turns a small positive cash flow into a loss of 683.56 a year."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the cap rate use the price or the total cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The usual convention is the purchase price, which makes properties easy to compare with each other and with market cap rates. Dividing by the price plus closing costs and any upfront repairs gives a return on your all-in cost, which is a little lower: 18,960 / 309,000 = 6.14% in the example."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Cap Rate and Cash-on-Cash Return (with Excel)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Two numbers come up in almost every conversation about a rental property: the cap rate and the cash-on-cash return. They sound similar and are often confused, but they answer different questions. The cap rate tells you what the property earns compared with its price. The cash-on-cash return tells you what <em>your</em> cash earns once the loan has been paid. This guide works through both on one example, shows the Excel formulas and explains why a property can look fine on one measure and poor on the other. The figures are illustrative, in no particular currency, and match our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the numbers?</strong> The free <a href="../tools/rental-property-calculator.html">Rental Property Calculator</a> takes the price, loan, rent, vacancy and expenses and gives the NOI, cap rate, cash flow, cash-on-cash return and DSCR.</p></aside>
+
+<h2>The example property</h2>
+<ul>
+<li>Purchase price <strong>300,000</strong>, plus <strong>9,000</strong> of closing and buying costs.</li>
+<li>Loan of <strong>80%</strong> of the price (240,000) at <strong>6.5%</strong> a year over <strong>30 years</strong>; the 60,000 down payment and the closing costs come from your own cash.</li>
+<li>Rent of <strong>2,400</strong> a month, a <strong>5%</strong> allowance for vacancy and unpaid rent, and <strong>700</strong> a month of operating expenses (property taxes, insurance, repairs, management and a reserve for big items).</li>
+</ul>
+
+<h2>Step 1: net operating income (NOI)</h2>
+<p>NOI is the income the property produces after its running costs but before any loan payments, depreciation or income tax. Start from the full-year rent, take off the vacancy allowance and then the operating expenses:</p>
+<pre><code>Gross rent         2,400 x 12           = 28,800
+Vacancy (5%)       28,800 x 5%          = -1,440
+Effective income                         = 27,360
+Operating expenses 700 x 12             = -8,400
+NOI                                      = 18,960</code></pre>
+<p>Be honest about expenses. Leaving out maintenance or a management fee because you plan to do the work yourself makes the NOI look better than the property really is, and it makes comparisons with other properties meaningless.</p>
+
+<h2>Step 2: cap rate</h2>
+<pre><code>Cap rate = NOI / purchase price x 100
+         = 18,960 / 300,000 x 100 = 6.32%</code></pre>
+<p>The cap rate ignores the loan completely, so it is the same whether you pay cash or borrow 90%. That is its strength: it lets you compare a 300,000 house with a 1.2 million block of units, or one suburb with another, on the same footing. A higher cap rate means more income for each unit of price, though it often comes with more risk, older buildings or weaker rental demand. Some investors divide by the total cost (price plus closing costs and any upfront repairs) instead; here that is 18,960 / 309,000 = 6.14%.</p>
+
+<h2>Step 3: the loan payment</h2>
+<p>The monthly payment on 240,000 at 6.5% over 30 years comes from the standard loan formula:</p>
+<pre><code>Payment = loan x r / (1 - (1 + r)^-n)
+r = 6.5% / 12 = 0.0054167,  n = 30 x 12 = 360
+Payment = 240,000 x 0.0054167 / (1 - 1.0054167^-360) = 1,516.96 a month
+Yearly loan payments (debt service) = 1,516.96 x 12 = 18,203.56</code></pre>
+
+<h2>Step 4: cash flow</h2>
+<pre><code>Cash flow = NOI - loan payments
+          = 18,960 - 18,203.56 = 756.44 a year (63.04 a month)</code></pre>
+<p>This is the cash the property leaves you each year, before income tax. Note that part of every loan payment repays principal, so your equity grows even when the cash flow is small; cash flow is about the money in your pocket, not your total gain.</p>
+
+<h2>Step 5: cash-on-cash return</h2>
+<pre><code>Cash invested = down payment + closing costs = 60,000 + 9,000 = 69,000
+Cash-on-cash  = cash flow / cash invested x 100
+              = 756.44 / 69,000 x 100 = 1.10%</code></pre>
+<p>Here is the gap: the property earns 6.32% on its price, but your cash earns only 1.10%. The reason is the loan. Borrowed money costs 6.5% a year, more than the 6.32% the property earns, so every unit borrowed slightly reduces the return on the rest. When the loan rate is below the cap rate, borrowing works the other way: at a 5% rate the payment falls to 1,288.37, cash flow rises to 3,499.54 a year and the cash-on-cash return to 5.07%.</p>
+
+<h2>DSCR: can the rent carry the loan?</h2>
+<p>Lenders for investment property often look at the debt service coverage ratio:</p>
+<pre><code>DSCR = NOI / yearly loan payments = 18,960 / 18,203.56 = 1.04</code></pre>
+<p>Above 1.00, the NOI covers the loan. At 1.04 there is very little room: if vacancy rose to 10%, NOI would drop to 17,520, the DSCR to 0.96 and the property would cost 683.56 a year to hold. Many lenders that use the ratio want somewhere around 1.2 or more, but each sets its own minimum. A related check is the <strong>break-even occupancy</strong>: (operating expenses + loan payments) / full-year rent = (8,400 + 18,203.56) / 28,800 = 92.37%. The property needs to be let more than 92% of the time just to cover its costs.</p>
+
+<h2>The same thing in Excel</h2>
+<p>Put the inputs in column B: price in B1, closing costs B2, loan % B3, rate B4, years B5, monthly rent B6, vacancy % B7 and monthly expenses B8 (percentages as 80%, 6.5% and 5%). Then:</p>
+<pre><code>B10 Loan:              =B1*B3
+B11 Monthly payment:   =PMT(B4/12,B5*12,-B10)
+B12 NOI:               =B6*12*(1-B7)-B8*12
+B13 Cap rate:          =B12/B1
+B14 Cash flow (year):  =B12-B11*12
+B15 Cash invested:     =B1-B10+B2
+B16 Cash-on-cash:      =B14/B15
+B17 DSCR:              =IF(B11=0,"no loan",B12/(B11*12))</code></pre>
+<p>Format B13 and B16 as percentages. With the example inputs you should see 1,516.96, 18,960, 6.32%, 756.44, 69,000, 1.10% and 1.04. To compare several properties, put each one in its own column and copy the formulas across.</p>
+
+<h2>What these numbers leave out</h2>
+<ul>
+<li><strong>Growth in value and rent.</strong> Cap rate and cash-on-cash are one-year snapshots. They ignore price growth, rent rises and the principal you repay, which is where much of the long-run return usually comes from (and where the risk is, too).</li>
+<li><strong>Income tax.</strong> Interest, depreciation and expenses may be deductible where you live; the figures above are before tax.</li>
+<li><strong>Big one-off costs.</strong> A roof or a hot water system can wipe out years of thin cash flow, which is why a repair reserve belongs in the expenses.</li>
+<li><strong>Rate changes.</strong> On a variable loan, a rise of one or two points can turn positive cash flow negative.</li>
+</ul>
+<p>Use the measures together: the cap rate to compare properties, cash flow to see whether you can carry the property month to month, and cash-on-cash to compare it with other uses of your money.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between cap rate and cash-on-cash return?</h3>
+<p>Cap rate measures the property: NOI divided by the price, as if you paid cash. Cash-on-cash return measures your money: the cash flow left after loan payments divided by the cash you put in. In the example the cap rate is 6.32% but the cash-on-cash return is only 1.10%, because the loan at 6.5% costs more than the property earns on the borrowed part.</p>
+<h3>Does cap rate include the mortgage?</h3>
+<p>No. Net operating income is worked out before loan payments, so the cap rate is the same however the purchase is financed. That makes it useful for comparing properties, and it is why you also need cash flow and cash-on-cash return to see what a specific loan does to the result.</p>
+<h3>What vacancy rate should I use?</h3>
+<p>Use what is normal for the area and type of property, plus an allowance for rent you never collect. Many investors use 5% to 8% for long-term rentals as a starting point. In the example, moving from 5% to 10% vacancy cuts NOI from 18,960 to 17,520 and turns a small positive cash flow into a loss of 683.56 a year.</p>
+<h3>Should the cap rate use the price or the total cost?</h3>
+<p>The usual convention is the purchase price, which makes properties easy to compare with each other and with market cap rates. Dividing by the price plus closing costs and any upfront repairs gives a return on your all-in cost, which is a little lower: 18,960 / 309,000 = 6.14% in the example.</p>
+
+<h2>Run your own numbers</h2>
+<p>To try different prices, rents and loan terms, use the free <a href="../tools/rental-property-calculator.html">Rental Property Calculator</a>; the <a href="../tools/loan-payment-calculator.html">loan payment calculator</a> shows the full repayment schedule. To analyse several properties side by side with a 10-year projection, the <a href="https://jhlabs.gumroad.com/" data-product="rentalpa">Rental Property Analyzer</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, not financial, tax or investment advice. The figures are illustrative estimates in no particular currency.</p>
+
+<aside class="note"><p>Related: <a href="rental-property-income-expenses-excel-rent-arrears-yield.html">tracking rental income, expenses and yield in Excel</a>, <a href="loan-repayment-formula-pmt-extra-payments.html">the loan repayment (PMT) formula</a>, <a href="excel-pmt-ipmt-ppmt-loan-payment-formulas.html">PMT, IPMT and PPMT in Excel</a>, <a href="how-much-mortgage-can-i-afford-formula.html">how much mortgage you can afford</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

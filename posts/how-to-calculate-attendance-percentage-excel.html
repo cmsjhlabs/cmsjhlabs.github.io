@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Attendance Percentage in Excel (Staff, Students)</title>
+<meta name="description" content="Calculate attendance percentage in Excel from a P/A/L register with COUNTIF: each person's %, below-threshold flags, days to recover and the team average.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-attendance-percentage-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Attendance Percentage in Excel (Staff, Students) | JH Labs">
+<meta property="og:description" content="Calculate attendance percentage in Excel from a P/A/L register with COUNTIF: each person's %, below-threshold flags, days to recover and the team average.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-attendance-percentage-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Attendance Percentage in Excel (Staff, Students)",
+ "description": "Calculate attendance percentage in Excel from a P/A/L register with COUNTIF: each person's %, below-threshold flags, days to recover and the team average.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-attendance-percentage-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for attendance percentage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Attendance % = days present / days scheduled x 100. In Excel, with the days present in B2 and the days scheduled in C2, use =B2/C2 and format the cell as a percentage. 17 days present out of 20 gives 85%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should holidays and approved leave count as scheduled days?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually not: count only the days the person was expected to attend. Mark holidays and closures with a code such as H and leave them out of the scheduled count. Whether approved leave or excused absence counts as absent depends on your school's or employer's policy, so give it its own code and decide."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many days does a student need to get back to 90%?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If they attend every day from now on, the days needed are (0.9 x scheduled - present) / (1 - 0.9), rounded up. For 17 of 20 that is (18 - 17) / 0.1 = 10 days, because 27 of 30 is exactly 90%. In Excel: =ROUNDUP((0.9*C2-B2)/(1-0.9),0)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I average the percentages or total the days?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They answer different questions. AVERAGE of the percentages treats every person equally. SUM of days present / SUM of days scheduled weights people by their scheduled days. For the five-person example, the average is 91.78% and the overall rate is 90 / 98 = 91.84%. Say which one you report."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Attendance Percentage in Excel (Staff, Students)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Attendance percentage is one of the simplest numbers to calculate and one of the easiest to get subtly wrong. Which days count as scheduled? Does a late arrival count? Should a team figure average the people or total the days? This guide gives the formula, works through a five-person example and builds a register in Excel that turns daily P, A and L marks into each person's percentage, flags anyone below a threshold and shows how many days they need to recover. It works the same for a class of students or a team of staff. The figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the numbers?</strong> The free <a href="../tools/attendance-percentage-calculator.html">Attendance Percentage Calculator</a> takes up to 20 people with days scheduled, present and late, and gives each person's %, the below-threshold flags, days to recover and the team average.</p></aside>
+
+<h2>The formula</h2>
+<pre><code>Attendance % = days present / days scheduled x 100
+Absence %    = 100 - attendance %</code></pre>
+<p>Someone present on 17 of 20 scheduled days has 17 / 20 x 100 = <strong>85%</strong> attendance and 15% absence. You can use sessions or lessons instead of days, as long as both numbers use the same unit.</p>
+
+<h2>Step 1: decide what counts as scheduled</h2>
+<p>The denominator matters more than the formula. Count only the days the person was expected to attend:</p>
+<ul>
+<li><strong>Leave out</strong> public holidays, closures and days before someone started or after they left.</li>
+<li><strong>Decide on</strong> approved leave, sick days and excused absences. Some schools and employers count them as absent; others leave them out of the scheduled days. Follow your own policy and apply it the same way to everyone.</li>
+</ul>
+
+<h2>Step 2: a worked example</h2>
+<p>Five people over a four-week period, with a 90% attendance threshold:</p>
+<table>
+<thead><tr><th>Name</th><th>Scheduled</th><th>Present</th><th>Late</th><th>Attendance</th><th>Status</th><th>Days to reach 90%</th></tr></thead>
+<tbody>
+<tr><td>Ava</td><td>20</td><td>19</td><td>1</td><td>95.00%</td><td>OK</td><td></td></tr>
+<tr><td>Ben</td><td>20</td><td>17</td><td>3</td><td>85.00%</td><td>Below</td><td>10</td></tr>
+<tr><td>Chloe</td><td>20</td><td>20</td><td>0</td><td>100.00%</td><td>OK</td><td></td></tr>
+<tr><td>Dev</td><td>18</td><td>16</td><td>2</td><td>88.89%</td><td>Below</td><td>2</td></tr>
+<tr><td>Ella</td><td>20</td><td>18</td><td>0</td><td>90.00%</td><td>OK</td><td></td></tr>
+</tbody></table>
+<p>Ella sits exactly on 90%, which meets the threshold. Dev had two fewer scheduled days because he started later; using 20 would wrongly give him 80%.</p>
+
+<h2>Step 3: days needed to get back to the threshold</h2>
+<p>If someone attends every day from now on, how many days until they are back at the threshold T? Solve (present + x) / (scheduled + x) &ge; T for x:</p>
+<pre><code>x = (T x scheduled - present) / (1 - T), rounded up
+
+Ben: (0.9 x 20 - 17) / 0.1 = 10 days   -> 27 of 30 = 90%
+Dev: (0.9 x 18 - 16) / 0.1 =  2 days   -> 18 of 20 = 90%</code></pre>
+<p>The higher the threshold, the slower the recovery. At a 95% threshold Ben would need (19 &minus; 17) / 0.05 = 40 days, and at 100% a missed day can never be made up.</p>
+
+<h2>Step 4: the team figure</h2>
+<p>There are two honest ways to summarise a group, and they differ slightly:</p>
+<pre><code>Average of the percentages = (95 + 85 + 100 + 88.89 + 90) / 5 = 91.78%
+Overall rate = total present / total scheduled = 90 / 98       = 91.84%</code></pre>
+<p>The average treats every person equally; the overall rate weights people with more scheduled days more heavily. Either is fine, as long as you say which one you are reporting and use it consistently from month to month.</p>
+
+<h2>Late arrivals</h2>
+<p>Some policies count a number of late arrivals as one absence, for example every 3 lates = 1 absence. Then the days counted as present are present &minus; INT(lates / 3). Ben's 3 lates turn his 17 days into 16: 80% attendance, and now 20 days to recover. Ava's single late and Dev's two do not reach the rule, so they are unchanged.</p>
+
+<h2>The Excel version</h2>
+<p>Lay out a register with one row per person and one column per day: names in A2:A6, then days in columns B to U. Mark each cell P (present), A (absent), L (late, but present) or H (holiday or not scheduled). Then add the summary columns, starting in row 2, and put the threshold (90%) in AC1:</p>
+<pre><code>V2  Scheduled:   =COUNTIF(B2:U2,"P")+COUNTIF(B2:U2,"A")+COUNTIF(B2:U2,"L")
+W2  Present:     =COUNTIF(B2:U2,"P")+COUNTIF(B2:U2,"L")
+X2  Late:        =COUNTIF(B2:U2,"L")
+Y2  Attendance:  =IF(V2=0,"",W2/V2)
+Z2  Status:      =IF(Y2="","",IF(Y2&lt;$AC$1,"Below","OK"))
+AA2 Days needed: =IF(Z2="Below",ROUNDUP(($AC$1*V2-W2)/(1-$AC$1),0),"")</code></pre>
+<p>Format Y as a percentage and fill the row down. Counting P, A and L separately means H and blank cells never count as scheduled, so the register can include holidays and future days. If you use a late rule, replace W2 in Y2 with <code>W2-INT(X2/3)</code>.</p>
+<p>For the team, below the last person:</p>
+<pre><code>Average of the %:   =AVERAGE(Y2:Y6)              91.78%
+Overall rate:       =SUM(W2:W6)/SUM(V2:V6)       91.84%
+Number below:       =COUNTIF(Z2:Z6,"Below")      2</code></pre>
+
+<h2>Highlight the people below the threshold</h2>
+<p>Select A2:AA6, choose Conditional Formatting, New Rule, "Use a formula to determine which cells to format", and enter <code>=$Y2&lt;$AC$1</code> with a light red fill. The dollar sign before Y keeps every cell in the row looking at the attendance column, so the whole row lights up. Add a second rule, <code>=$B2="A"</code> applied to B2:U6, to colour each absence in the register itself.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the same scheduled days for everyone</strong> when people joined late, left early or work part time.</li>
+<li><strong>Counting holidays as absences</strong> because the cells were left blank and the formula used <code>COUNTA</code>.</li>
+<li><strong>Mixing up 89.6% and 90%.</strong> If the cell shows 90% but the value is 89.6%, the flag will still say Below. Round on purpose with <code>ROUND</code>, or compare the raw value.</li>
+<li><strong>Averaging monthly percentages</strong> to get a year figure when the months have different numbers of school or working days. Total the days instead.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for attendance percentage?</h3>
+<p>Attendance % = days present / days scheduled x 100. In Excel, with the days present in B2 and the days scheduled in C2, use =B2/C2 and format the cell as a percentage. 17 days present out of 20 gives 85%.</p>
+<h3>Should holidays and approved leave count as scheduled days?</h3>
+<p>Usually not: count only the days the person was expected to attend. Mark holidays and closures with a code such as H and leave them out of the scheduled count. Whether approved leave or excused absence counts as absent depends on your school's or employer's policy, so give it its own code and decide.</p>
+<h3>How many days does a student need to get back to 90%?</h3>
+<p>If they attend every day from now on, the days needed are (0.9 x scheduled - present) / (1 - 0.9), rounded up. For 17 of 20 that is (18 - 17) / 0.1 = 10 days, because 27 of 30 is exactly 90%. In Excel: =ROUNDUP((0.9*C2-B2)/(1-0.9),0).</p>
+<h3>Should I average the percentages or total the days?</h3>
+<p>They answer different questions. AVERAGE of the percentages treats every person equally. SUM of days present / SUM of days scheduled weights people by their scheduled days. For the five-person example, the average is 91.78% and the overall rate is 90 / 98 = 91.84%. Say which one you report.</p>
+
+<h2>Check your own group</h2>
+<p>To run your own class or team without building the register, use the free <a href="../tools/attendance-percentage-calculator.html">Attendance Percentage Calculator</a>. To count the working or school days in a period first, the <a href="../tools/working-days-calculator.html">Working Days Calculator</a> handles weekends and holidays. To log attendance day by day for a whole class or team, with monthly totals and the percentages filled in, the <a href="https://jhlabs.gumroad.com/" data-product="attendance">Attendance Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">Attendance rules, including which absences are authorised and how lates are treated, differ between schools, employers and regions. Follow your own policy. The names and figures are illustrative examples.</p>
+
+<aside class="note"><p>Related: <a href="excel-gradebook-weighted-grades-missing-work-attendance.html">an Excel gradebook with attendance</a>, <a href="employee-leave-tracker-excel-working-days-balances.html">an employee leave tracker in Excel</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="how-to-count-working-days-between-two-dates-excel.html">counting working days in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

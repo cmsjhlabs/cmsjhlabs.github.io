@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Weight Loss with a 7-Day Moving Average in Excel</title>
+<meta name="description" content="Track weight in Excel with a 7-day moving average: smooth daily swings, weekly change, trend with SLOPE, progress to goal and a projected date, with formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/track-weight-loss-7-day-moving-average-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Weight Loss with a 7-Day Moving Average in Excel | JH Labs">
+<meta property="og:description" content="Track weight in Excel with a 7-day moving average: smooth daily swings, weekly change, trend with SLOPE, progress to goal and a projected date, with formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/track-weight-loss-7-day-moving-average-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Weight Loss with a 7-Day Moving Average in Excel",
+ "description": "Track weight in Excel with a 7-day moving average: smooth daily swings, weekly change, trend with SLOPE, progress to goal and a projected date, with formulas.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/track-weight-loss-7-day-moving-average-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a 7-day moving average of weight?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The average of the last seven daily readings, recalculated each day. In the example, days 1 to 7 average 87.79 kg and days 8 to 14 average 87.09 kg, a fall of 0.70 kg in a week, even though the daily readings bounced up and down by as much as 0.7 kg."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate a 7-day moving average in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With dates in column A and weights in column B from row 2, enter =AVERAGE(B2:B8) in C8 and fill it down; each row then averages itself and the six rows above. To skip missed days, use =AVERAGEIFS(B:B,A:A,\">\"&A8-7,A:A,\"<=\"&A8), which averages whatever readings fall in the last seven calendar days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out my weekly rate of loss in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either compare the moving average with its value seven days earlier, =C15-C8, or fit a trend line through the last two weeks with =SLOPE(B2:B15,A2:A15)*7. For the example, the first gives -0.70 kg a week and the second -0.69 kg a week."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I weigh myself?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is a personal choice, and a doctor or other health professional can advise on what suits you. For a moving average, daily readings at the same time and in the same conditions work best; if you weigh less often, average over 14 or 28 days instead so each average has enough readings."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Weight Loss with a 7-Day Moving Average in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Anyone who weighs themselves daily knows the frustration: down half a kilo one morning, up most of a kilo the next, with nothing obvious to explain it. Daily weight moves with water, salt, food still being digested and the time of day, and those swings are often bigger than a week's real change. A 7-day moving average smooths the noise so the trend shows through. This guide builds a simple weight log in Excel with a moving average, a weekly rate, progress towards a goal and a projected date. It is about tracking numbers in a spreadsheet, not about what weight or pace is right for you: for that, talk to a doctor or other health professional.</p>
+
+<aside class="note"><p><strong>Just want the goal maths?</strong> The free <a href="../tools/weight-loss-goal-calculator.html">Weight Loss Goal Calculator</a> takes your current and goal weight in kg or lb and gives the weekly rate a goal date needs, the date a steady pace reaches it, and your progress so far.</p></aside>
+
+<h2>Why a moving average</h2>
+<p>A single reading is one noisy measurement. An average of the last seven readings uses a whole week of information, and because each week contains every day of the week, weekend habits do not bias it. Each new day, the oldest reading drops off and the newest is added, so the average moves gradually. When it falls week after week, the trend is real; when one day jumps, the average barely notices.</p>
+
+<h2>A worked example</h2>
+<p>Two weeks of morning readings in kilograms, with the 7-day average from day 7:</p>
+<table>
+<thead><tr><th>Day</th><th>Weight</th><th>7-day average</th><th>Day</th><th>Weight</th><th>7-day average</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>88.0</td><td></td><td>8</td><td>87.2</td><td>87.67</td></tr>
+<tr><td>2</td><td>87.6</td><td></td><td>9</td><td>87.7</td><td>87.69</td></tr>
+<tr><td>3</td><td>88.3</td><td></td><td>10</td><td>87.0</td><td>87.50</td></tr>
+<tr><td>4</td><td>87.9</td><td></td><td>11</td><td>86.9</td><td>87.36</td></tr>
+<tr><td>5</td><td>87.4</td><td></td><td>12</td><td>87.4</td><td>87.36</td></tr>
+<tr><td>6</td><td>87.8</td><td></td><td>13</td><td>86.8</td><td>87.21</td></tr>
+<tr><td>7</td><td>87.5</td><td>87.79</td><td>14</td><td>86.6</td><td>87.09</td></tr>
+</tbody></table>
+<p>Look at the daily column and the story is confusing: day 3 was 0.7 kg up on day 2, and day 12 was 0.5 kg up on day 11. The average column tells a steadier story: from 87.79 on day 7 to 87.09 on day 14, a fall of <strong>0.70 kg</strong> over the week, and it rose only once, by less than 0.02.</p>
+
+<h2>The Excel version</h2>
+<p>Put dates in column A and weights in column B, starting in row 2, with headers in row 1. In C8, the first row with seven readings, enter the average and fill it down:</p>
+<pre><code>C8   7-day average:  =AVERAGE(B2:B8)</code></pre>
+<p>Because the range is relative, C9 becomes <code>=AVERAGE(B3:B9)</code>, C10 <code>=AVERAGE(B4:B10)</code> and so on. For a tidier sheet that you can fill from row 2, hide the result until there are seven readings:</p>
+<pre><code>C2   =IF(COUNT(B$2:B2)&lt;7,"",AVERAGE(OFFSET(B2,-6,0,7,1)))</code></pre>
+<p>OFFSET is fine for a personal log; if you prefer to avoid it, simply start the plain AVERAGE in row 8.</p>
+
+<h3>Missed days</h3>
+<p>If you skip a day, a fixed seven-row range stretches over eight or more calendar days. To average whatever readings fall in the last seven calendar days instead, use AVERAGEIFS on the dates:</p>
+<pre><code>C8   =AVERAGEIFS(B:B,A:A,"&gt;"&amp;A8-7,A:A,"&lt;="&amp;A8)</code></pre>
+<p>Leave the missed day out of the log altogether rather than entering 0, which would drag the average down.</p>
+
+<h2>The weekly rate</h2>
+<p>There are two simple ways to measure the pace of change:</p>
+<pre><code>Change in the average over 7 days:  =C15-C8                    -0.70 kg
+Trend over the last 14 days:        =SLOPE(B2:B15,A2:A15)*7     -0.69 kg a week</code></pre>
+<p><code>SLOPE</code> fits a straight line through the readings against their dates and returns the change per day; multiplying by 7 gives a weekly figure. It uses every reading in the range, so it is less sensitive to an unusual first or last day than a simple difference.</p>
+
+<h2>Progress towards a goal</h2>
+<p>Put your starting weight in F1 (92), your goal in F2 (80), the latest moving average in F3 (here <code>=C15</code>, which is 87.09) and the weekly trend in F4. Then:</p>
+<pre><code>F4  Weekly rate:     =SLOPE(B2:B15,A2:A15)*7         -0.69 kg
+F5  Lost so far:     =F1-F3                           4.91 kg
+F6  Still to go:     =F3-F2                           7.09 kg
+F7  Progress:        =(F1-F3)/(F1-F2)                 40.95%
+F8  Projected date:  =TODAY()+F6/ABS(F4)*7            about 72 days from today</code></pre>
+<p>Format F7 as a percentage and F8 as a date. Using the moving average rather than today's reading means one heavy or light morning does not swing your progress figure by several percent. Treat the projected date as a rough guide: real progress is rarely a straight line, and plateaus are common.</p>
+
+<h2>Chart it</h2>
+<p>Select the dates, the daily weights and the moving average, insert a Line chart and format the daily series as markers only (no line) in a light colour, with the moving average as a solid line. The dots show the noise; the line shows the trend. Set the vertical axis minimum close to your range, for example 85 to 89, so the trend is visible rather than a flat line near the top of the chart.</p>
+
+<h2>Tips for cleaner data</h2>
+<ul>
+<li><strong>Same time, same conditions.</strong> Weigh at the same time of day, ideally on waking, on the same scale on a hard floor.</li>
+<li><strong>One unit.</strong> Do not mix kg and lb in one column. To convert, multiply kg by 2.20462 or divide lb by it.</li>
+<li><strong>Do not delete "bad" days.</strong> A surprising reading is part of the noise the average is there to absorb.</li>
+<li><strong>Compare averages, not days.</strong> Judge a week by the change in the average, not by Monday against Sunday.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a 7-day moving average of weight?</h3>
+<p>The average of the last seven daily readings, recalculated each day. In the example, days 1 to 7 average 87.79 kg and days 8 to 14 average 87.09 kg, a fall of 0.70 kg in a week, even though the daily readings bounced up and down by as much as 0.7 kg.</p>
+<h3>How do I calculate a 7-day moving average in Excel?</h3>
+<p>With dates in column A and weights in column B from row 2, enter =AVERAGE(B2:B8) in C8 and fill it down; each row then averages itself and the six rows above. To skip missed days, use =AVERAGEIFS(B:B,A:A,"&gt;"&amp;A8-7,A:A,"&lt;="&amp;A8), which averages whatever readings fall in the last seven calendar days.</p>
+<h3>How do I work out my weekly rate of loss in Excel?</h3>
+<p>Either compare the moving average with its value seven days earlier, =C15-C8, or fit a trend line through the last two weeks with =SLOPE(B2:B15,A2:A15)*7. For the example, the first gives -0.70 kg a week and the second -0.69 kg a week.</p>
+<h3>How often should I weigh myself?</h3>
+<p>That is a personal choice, and a doctor or other health professional can advise on what suits you. For a moving average, daily readings at the same time and in the same conditions work best; if you weigh less often, average over 14 or 28 days instead so each average has enough readings.</p>
+
+<h2>Plan your own goal</h2>
+<p>To see the weekly rate a goal date would need, or when a steady pace would get you there, use the free <a href="../tools/weight-loss-goal-calculator.html">Weight Loss Goal Calculator</a>. To log your weight, a 7-day average, measurements and workouts with charts, the <a href="https://jhlabs.gumroad.com/" data-product="weightloss">Weight Loss &amp; Fitness Progress Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information about tracking numbers in a spreadsheet, not medical advice. Before starting or changing a weight loss plan, talk to a doctor, dietitian or other qualified health professional. The figures are an illustrative example.</p>
+
+<aside class="note"><p>Related: <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker in Excel</a>, <a href="one-rep-max-formulas-epley-brzycki.html">one rep max formulas</a>, <a href="excel-charts-which-chart-to-use.html">which Excel chart to use</a>, <a href="excel-running-total-cumulative-sum.html">running totals in Excel</a>, <a href="percentage-change-formula-increase-decrease.html">the percentage change formula</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

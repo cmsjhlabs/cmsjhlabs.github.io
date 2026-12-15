@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depreciation Calculator: Straight-Line and Declining Balance</title>
+<meta name="description" content="Free depreciation calculator: straight-line or declining balance with a part first year, giving a year-by-year schedule of depreciation and book value.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/depreciation-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Depreciation Calculator: Straight-Line and Declining Balance (Free) | JH Labs">
+<meta property="og:description" content="Free depreciation calculator: straight-line or declining balance with a part first year, giving a year-by-year schedule of depreciation and book value.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/depreciation-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Depreciation Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/depreciation-calculator.html",
+ "description": "Free depreciation calculator: straight-line or declining balance with a part first year, giving a year-by-year schedule of depreciation and book value.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate straight-line depreciation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the salvage value from the cost and divide by the useful life in years. An asset costing 10,000 with a salvage value of 1,000 and a 5-year life depreciates by (10,000 - 1,000) / 5 = 1,800 a year, so its book value falls 8,200, 6,400, 4,600, 2,800 and 1,000."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does double declining balance work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each year's depreciation is a fixed rate times the book value at the start of the year. The double declining rate is 2 / life, so 40% for 5 years. The 10,000 asset loses 4,000, then 2,400, 1,440 and 864, and in year 5 only 296, because depreciation stops at the 1,000 salvage value."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the asset was bought part way through the year?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enter the months it was held in the first year. With 6 months, straight-line gives 900 in year 1, 1,800 in years 2 to 5 and the last 900 in year 6. Double declining balance gives 2,000 in year 1 (40% x 6/12 of 10,000), then 3,200, 1,920, 1,152, 691.20 and 36.80."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why switch from declining balance to straight-line?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A declining balance never quite reaches the salvage value on its own, so it is usual to switch to straight-line on what is left once that gives a bigger charge. At a 30% rate the 10,000 asset loses 3,000, 2,100 and 1,470, then switches in year 4 to (3,430 - 1,000) / 2 = 1,215 in each of the last two years, ending at 1,000."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Depreciation Calculator</h1>
+<p>Spread the cost of an asset, such as a vehicle, a machine, computers or furniture, over the years you use it. Enter the cost, the salvage (residual) value and the useful life, choose straight-line or declining balance, and say how many months you held it in the first year. The calculator builds a year-by-year schedule of depreciation, accumulated depreciation and book value that you can copy into your books.</p>
+<section class="tool" aria-label="Depreciation calculator">
+<div class="grid2">
+<div><label for="cost">Asset cost</label><input id="cost" type="number" min="0" step="any" inputmode="decimal" value="10000"></div>
+<div><label for="salvage">Salvage value at the end (optional)</label><input id="salvage" type="number" min="0" step="any" inputmode="decimal" value="1000"></div>
+<div><label for="life">Useful life (years)</label><input id="life" type="number" min="1" max="100" step="1" inputmode="numeric" value="5"></div>
+<div><label for="months">Months held in the first year (1 to 12)</label><input id="months" type="number" min="1" max="12" step="1" inputmode="numeric" value="12"></div>
+<div><label for="method">Method</label><select id="method"><option value="sl" selected>straight-line</option><option value="db">declining balance</option></select></div>
+<div><label for="rate">Declining balance rate (%, blank = 2 / life)</label><input id="rate" type="number" min="0" max="100" step="any" inputmode="decimal" value=""></div>
+<div><label for="switchSL">At the end of a declining balance</label><select id="switchSL"><option value="true" selected>switch to straight-line when larger</option><option value="false">stay on declining balance</option></select></div>
+</div>
+<button type="button" id="exDB">Double declining example</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oFirst">-</b><span id="lFirst">Year 1 depreciation</span></div>
+<div><b id="oAnnual">-</b><span>Straight-line per full year</span></div>
+<div><b id="oTotal">-</b><span>Total depreciation</span></div>
+<div><b id="oEnd">-</b><span id="lEnd">Book value at the end</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Year</th><th>Book value at start</th><th>Depreciation</th><th>Accumulated</th><th>Book value at end</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Depreciable amount</strong> = cost &minus; salvage value. This is the total that is spread over the life.</li>
+<li><strong>Straight-line</strong>: depreciable amount / life each full year. A part first year takes months / 12 of that, and the balance falls in an extra final year.</li>
+<li><strong>Declining balance</strong>: book value at the start of the year &times; rate (&times; months / 12 in a part year). Leave the rate blank for double declining balance, 2 / life (40% for 5 years); enter 150 / life for 150% declining balance.</li>
+<li><strong>Switch to straight-line</strong>: each year uses the larger of the declining balance charge and (book value &minus; salvage) / remaining life, like Excel's VDB function, so the asset reaches its salvage value at the end of its life.</li>
+<li>Depreciation never takes the book value below the salvage value.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A 10,000 asset with a 1,000 salvage value and a 5-year life has <strong>9,000</strong> to depreciate. Straight-line gives <strong>1,800</strong> a year, and the book value steps down 8,200, 6,400, 4,600, 2,800 and <strong>1,000</strong>. With double declining balance (40%) the charges are 4,000, 2,400, 1,440, 864 and 296: the same 9,000 in total, but front-loaded.</p>
+<p class="meta">A general bookkeeping aid, not tax or accounting advice. Tax depreciation often follows its own rules, rates, asset classes and first-year conventions, which can differ from the figures here; check with your accountant or tax authority. Figures are in whatever currency you enter. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method step by step, with Excel formulas? Read <a href="../posts/straight-line-vs-declining-balance-depreciation-excel.html">straight-line vs declining balance depreciation in Excel</a>. For what a vehicle costs to own, depreciation included, try the <a href="car-cost-of-ownership-calculator.html">car cost of ownership calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate straight-line depreciation?</h3>
+<p>Subtract the salvage value from the cost and divide by the useful life in years. An asset costing 10,000 with a salvage value of 1,000 and a 5-year life depreciates by (10,000 - 1,000) / 5 = 1,800 a year, so its book value falls 8,200, 6,400, 4,600, 2,800 and 1,000.</p>
+<h3>How does double declining balance work?</h3>
+<p>Each year's depreciation is a fixed rate times the book value at the start of the year. The double declining rate is 2 / life, so 40% for 5 years. The 10,000 asset loses 4,000, then 2,400, 1,440 and 864, and in year 5 only 296, because depreciation stops at the 1,000 salvage value.</p>
+<h3>What if the asset was bought part way through the year?</h3>
+<p>Enter the months it was held in the first year. With 6 months, straight-line gives 900 in year 1, 1,800 in years 2 to 5 and the last 900 in year 6. Double declining balance gives 2,000 in year 1 (40% x 6/12 of 10,000), then 3,200, 1,920, 1,152, 691.20 and 36.80.</p>
+<h3>Why switch from declining balance to straight-line?</h3>
+<p>A declining balance never quite reaches the salvage value on its own, so it is usual to switch to straight-line on what is left once that gives a bigger charge. At a 30% rate the 10,000 asset loses 3,000, 2,100 and 1,470, then switches in year 4 to (3,430 - 1,000) / 2 = 1,215 in each of the last two years, ending at 1,000.</p>
+<p>To keep every asset, its cost, method and running book value in one place, the <a href="https://jhlabs.gumroad.com/" data-product="fixedassets">Fixed Asset Register &amp; Depreciation Schedule</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/straight-line-vs-declining-balance-depreciation-excel.html">straight-line vs declining balance depreciation in Excel</a>, <a href="../posts/how-much-does-it-cost-to-own-a-car-formula.html">the true cost of owning a car</a>, the <a href="car-cost-of-ownership-calculator.html">car cost of ownership calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, the <a href="loan-payment-calculator.html">loan payment calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="depreciation-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=DepreciationCalc,D=C.DEFAULTS,IDS=['cost','salvage','life','months','method','rate','switchSL'],OUT=['oFirst','oAnnual','oTotal','oEnd'];
+var LBL={cost:'the cost (above 0)',salvage:'the salvage value (0 or more, less than the cost)',life:'the life (a whole number of years, 1 to 100)',months:'the months in the first year (a whole number, 1 to 12)',rate:'the rate (above 0, up to 100%)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function update(){var o={};IDS.forEach(function(k){o[k]=$(k).value});o.switchSL=o.switchSL==='true';var r=C.calculate(o),tb=$('tbl').tBodies[0],db=o.method==='db';tb.innerHTML='';
+$('rate').disabled=!db;$('switchSL').disabled=!db;
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';$('lFirst').textContent='Year 1 depreciation'+(r.months<12?' ('+r.months+' months)':'');$('lEnd').textContent='Book value after '+r.rows.length+' rows (salvage '+f(r.salvage)+')';
+[f(r.firstYear),f(r.annualSL),f(r.totalDepreciation),f(r.endBookValue)].forEach(function(v,i){$(OUT[i]).textContent=v});
+r.rows.forEach(function(x){var tr=document.createElement('tr');[x.year+(x.fraction<1?' ('+Math.round(x.fraction*12)+' mo)':'')+(x.straightLine?' SL':''),f(x.start),f(x.depreciation),f(x.accumulated),f(x.bookValue)].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)});
+$('note').textContent=r.method==='sl'?'Straight-line: '+f(r.depreciable)+' spread evenly over '+r.life+' years.':'Declining balance at '+(Math.round(r.rate*10000)/100)+'% a year'+(r.switchSL?(r.switchYear?', switching to straight-line in year '+r.switchYear+' (marked SL).':'; straight-line never gave a larger charge.'):', with no switch to straight-line.')+(r.endBookValue>r.salvage+0.005?' The book value is still above salvage at the end of the schedule.':'')}
+function set(v){IDS.forEach(function(k){if(k in v)$(k).value=String(v[k])});update()}
+$('exDB').onclick=function(){set({method:'db',rate:'',switchSL:true})};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

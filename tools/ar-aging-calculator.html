@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts Receivable Aging Calculator: Buckets, Totals and DSO</title>
+<meta name="description" content="Free AR aging calculator: sort up to 20 invoices into current, 1-30, 31-60, 61-90 and 90+ day buckets with totals and %, and work out DSO.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/ar-aging-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Accounts Receivable Aging Calculator: Buckets, Totals and DSO (Free) | JH Labs">
+<meta property="og:description" content="Free AR aging calculator: sort up to 20 invoices into current, 1-30, 31-60, 61-90 and 90+ day buckets with totals and %, and work out DSO.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/ar-aging-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Accounts Receivable Aging and DSO Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/ar-aging-calculator.html",
+ "description": "Free AR aging calculator: sort up to 20 invoices into current, 1-30, 31-60, 61-90 and 90+ day buckets with totals and %, and work out DSO.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out which aging bucket an invoice is in?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the due date from the report date to get the days past due, then group: 0 or less is current, 1 to 30, 31 to 60, 61 to 90 and over 90 days. On a 31 December report, an invoice due 10 December is 21 days past due (1-30), one due 20 November is 41 days (31-60) and one due 31 August is 122 days (over 90)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate DSO?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "DSO (days sales outstanding) = accounts receivable / credit sales for the period x days in the period. With 15,730 owed and 45,000 of credit sales over the last 90 days, DSO is 15,730 / 45,000 x 90 = 31.46 days: on average customers take about a month to pay. With 180,000 of credit sales over 365 days it would be 31.90 days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should aging be based on the invoice date or the due date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either works if you label it clearly. Aging by due date (days past due) shows what is actually late, which suits collections. Aging by invoice date (days since invoicing) is common when everyone has the same terms. This calculator uses the due date, so an invoice not yet due is current however old it is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What percentage of receivables over 90 days is too high?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no single rule; it depends on your terms and customers. In the example 1,250 of 15,730 (7.95%) is over 90 days and 61.54% of the balance is overdue. Watch the trend from month to month, and follow up anything over 60 days, because the longer an invoice is unpaid, the less likely it is to be collected in full."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Accounts Receivable Aging and DSO Calculator</h1>
+<p>Who owes you money, and how late is it? Enter up to 20 open invoices with the amount and due date, plus the date of the report. The calculator sorts each invoice into the standard aging buckets (current, 1-30, 31-60, 61-90 and over 90 days past due), totals each bucket with its share of the balance and works out days sales outstanding (DSO) from your credit sales.</p>
+<section class="tool" aria-label="Accounts receivable aging calculator">
+<div class="grid2">
+<div><label for="reportDate">Report date (age invoices as at)</label><input id="reportDate" type="date" value="2026-12-31"></div>
+</div>
+<h3>Open invoices</h3>
+<div class="rows"><table id="lines"><thead><tr><th>Customer or invoice</th><th>Amount owed</th><th>Due date</th></tr></thead><tbody></tbody></table></div>
+<h3>DSO (optional)</h3>
+<div class="grid2">
+<div><label for="creditSales">Credit sales in the period</label><input id="creditSales" type="number" min="0" step="any" inputmode="decimal" value="45000"></div>
+<div><label for="periodDays">Days in the period</label><input id="periodDays" type="number" min="1" step="any" inputmode="decimal" value="90"></div>
+<div><label for="arBalance">Receivables balance (blank = invoice total)</label><input id="arBalance" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button> <button type="button" id="clear">Clear invoices</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTotal">-</b><span id="lTotal">Total outstanding</span></div>
+<div><b id="oOverdue">-</b><span id="lOverdue">Overdue</span></div>
+<div><b id="oOver60">-</b><span id="lOver60">More than 60 days overdue</span></div>
+<div><b id="oDSO">-</b><span id="lDSO">Days sales outstanding (DSO)</span></div>
+<div><b id="oAvg">-</b><span>Average days overdue (overdue invoices, by amount)</span></div>
+</div>
+<div class="rows"><table id="bk"><thead><tr><th>Bucket (days past due)</th><th>Invoices</th><th>Amount</th><th>% of total</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="tbl"><thead><tr><th>Customer or invoice</th><th>Amount</th><th>Due date</th><th>Days past due</th><th>Bucket</th></tr></thead><tbody></tbody></table></div>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Days past due</strong> = report date &minus; due date (Excel: <code>=$B$1-C2</code>). Zero or less means the invoice is not yet due and counts as <em>current</em>.</li>
+<li><strong>Buckets</strong>: current, 1-30, 31-60, 61-90 and over 90 days past due. Each bucket's total is divided by the total outstanding for its %.</li>
+<li><strong>DSO</strong> = receivables / credit sales in the period &times; days in the period. It uses the invoice total unless you enter a different receivables balance, such as the figure from your accounts.</li>
+<li><strong>Average days overdue</strong> weights each overdue invoice's days past due by its amount, so one large late invoice counts for more than a small one.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Seven invoices totalling <strong>15,730</strong> are aged at 31 December. Two (6,050) are not yet due. Cedar Studio's 2,600, due 10 December, is 21 days late (1-30). Delta Foods (3,150, 41 days) and Echo Print (980, 56 days) make 4,130 in 31-60. Fern Health's 1,700 is 77 days late (61-90) and Grove Media's 1,250, due 31 August, is 122 days late (over 90). That is 38.46% current, 16.53%, 26.26%, 10.81% and 7.95%: <strong>9,680</strong> (61.54%) is overdue. With 45,000 of credit sales over 90 days, DSO is 15,730 / 45,000 &times; 90 = <strong>31.46 days</strong>.</p>
+<p class="meta">General information only, not accounting advice. Figures are in whatever currency you enter. Your invoices stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want to build the report in a spreadsheet? Read <a href="../posts/accounts-receivable-aging-report-excel.html">how to make an accounts receivable aging report in Excel</a>. To create the invoices themselves, use the free <a href="invoice-generator.html">invoice generator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out which aging bucket an invoice is in?</h3>
+<p>Subtract the due date from the report date to get the days past due, then group: 0 or less is current, 1 to 30, 31 to 60, 61 to 90 and over 90 days. On a 31 December report, an invoice due 10 December is 21 days past due (1-30), one due 20 November is 41 days (31-60) and one due 31 August is 122 days (over 90).</p>
+<h3>How do I calculate DSO?</h3>
+<p>DSO (days sales outstanding) = accounts receivable / credit sales for the period x days in the period. With 15,730 owed and 45,000 of credit sales over the last 90 days, DSO is 15,730 / 45,000 x 90 = 31.46 days: on average customers take about a month to pay. With 180,000 of credit sales over 365 days it would be 31.90 days.</p>
+<h3>Should aging be based on the invoice date or the due date?</h3>
+<p>Either works if you label it clearly. Aging by due date (days past due) shows what is actually late, which suits collections. Aging by invoice date (days since invoicing) is common when everyone has the same terms. This calculator uses the due date, so an invoice not yet due is current however old it is.</p>
+<h3>What percentage of receivables over 90 days is too high?</h3>
+<p>There is no single rule; it depends on your terms and customers. In the example 1,250 of 15,730 (7.95%) is over 90 days and 61.54% of the balance is overdue. Watch the trend from month to month, and follow up anything over 60 days, because the longer an invoice is unpaid, the less likely it is to be collected in full.</p>
+<p>To log invoices and payments and keep the aging report up to date automatically, the <a href="https://jhlabs.gumroad.com/" data-product="araging">Accounts Receivable &amp; Invoice Aging Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/accounts-receivable-aging-report-excel.html">accounts receivable aging reports in Excel</a>, <a href="../posts/cash-flow-forecast-13-week-excel.html">a 13-week cash flow forecast in Excel</a>, <a href="../posts/track-freelance-hours-invoice-excel.html">tracking freelance hours and invoices</a>, the <a href="invoice-generator.html">invoice generator</a>, the <a href="working-days-calculator.html">working days calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="ar-aging-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=ArAgingCalc,D=C.DEFAULTS,IDS=['reportDate','creditSales','periodDays','arBalance'],OUT=['oTotal','oOverdue','oOver60','oDSO','oAvg'];
+var LBL={reportDate:'the report date',creditSales:'credit sales (above 0, or blank)',periodDays:'the days in the period',arBalance:'the receivables balance',invoices:'the invoices (enter at least one amount and due date)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return (Math.round(n*100)/100).toFixed(2)+'%'}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','Invoice '+(i+1)+' customer'],['a','number','Invoice '+(i+1)+' amount'],['u','date','Invoice '+(i+1)+' due date']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label',x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={invoices:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.invoices.push({customer:$('n'+i).value,amount:$('a'+i).value,due:$('u'+i).value});return o}
+function update(){var r=C.calculate(read()),bb=$('bk').tBodies[0],bf=$('bk').tFoot,tb=$('tbl').tBodies[0];bb.innerHTML='';bf.innerHTML='';tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^inv/.test(e)?'invoice line '+e.slice(3)+' (an amount above 0 and a due date)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});return}
+$('msg').textContent='';
+[f(r.total),f(r.overdue),f(r.over60),r.dso==null?'-':f(r.dso)+' days',(Math.round(r.avgDaysOverdue*10)/10)+' days'].forEach(function(v,i){$(OUT[i]).textContent=v});
+$('lTotal').textContent='Total outstanding ('+r.count+' invoice'+(r.count===1?'':'s')+')';$('lOverdue').textContent='Overdue ('+p(r.overduePct)+' of the total)';
+$('lOver60').textContent='More than 60 days overdue ('+p(r.total>0?r.over60/r.total*100:0)+')';
+$('lDSO').textContent=r.dso==null?'Days sales outstanding (enter credit sales)':'Days sales outstanding ('+f(r.arBalance)+' / '+f(r.creditSales)+' x '+r.periodDays+' days)';
+r.buckets.forEach(function(b){var tr=document.createElement('tr');[b.label,String(b.count),f(b.amount),p(b.pct)].forEach(function(t){cell(tr,t)});bb.appendChild(tr)});
+var tr=document.createElement('tr');['Total',String(r.count),f(r.total),r.total>0?'100.00%':'-'].forEach(function(t){cell(tr,t)});bf.appendChild(tr);
+r.invoices.slice().sort(function(a,b){return b.daysPastDue-a.daysPastDue||a.row-b.row}).forEach(function(x){var tr=document.createElement('tr');[x.customer,f(x.amount),x.due,x.daysPastDue>0?String(x.daysPastDue):'not yet due',x.bucketLabel].forEach(function(t){cell(tr,t)});tb.appendChild(tr)})}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.invoices||[])[i]||{};$('n'+i).value=x.customer||'';$('a'+i).value=x.amount==null?'':x.amount;$('u'+i).value=x.due||''}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({invoices:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

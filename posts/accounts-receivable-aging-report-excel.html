@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make an Accounts Receivable Aging Report in Excel</title>
+<meta name="description" content="Build an AR aging report in Excel: days past due, IFS aging buckets, SUMIFS totals and percentages, and DSO, with a worked example of seven invoices.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/accounts-receivable-aging-report-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make an Accounts Receivable Aging Report in Excel | JH Labs">
+<meta property="og:description" content="Build an AR aging report in Excel: days past due, IFS aging buckets, SUMIFS totals and percentages, and DSO, with a worked example of seven invoices.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/accounts-receivable-aging-report-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make an Accounts Receivable Aging Report in Excel",
+ "description": "Build an AR aging report in Excel: days past due, IFS aging buckets, SUMIFS totals and percentages, and DSO, with a worked example of seven invoices.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/accounts-receivable-aging-report-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is an accounts receivable aging report?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A list of the money customers owe you, grouped by how long each invoice has been unpaid: usually current, 1-30, 31-60, 61-90 and over 90 days past due. It shows at a glance how much is late, who is late and which invoices need chasing first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What formula gives the days past due in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the due date from the report date: =$B$1-C2 with the report date in B1 and the due date in C2, formatted as a number. A negative or zero result means the invoice is not yet due. Use =MAX(0,$B$1-C2) if you want late days only."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I put invoices into aging buckets in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use IFS or nested IF on the days past due, for example =IFS(D2<=0,\"Current\",D2<=30,\"1-30\",D2<=60,\"31-60\",D2<=90,\"61-90\",TRUE,\"90+\"). Then total each bucket with SUMIFS on that column, and divide by the total for the percentage."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is DSO calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "DSO = accounts receivable / credit sales for the period x days in the period. With 15,730 outstanding and 45,000 of credit sales over 90 days, DSO is 31.46 days. Compare it with your payment terms: on 30-day terms, a DSO near 31 is close to on time, while 45 or more means customers are paying late."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make an Accounts Receivable Aging Report in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>If you sell on credit, the most useful report you can run is not your sales figure but the list of who still owes you and for how long. An accounts receivable (AR) aging report groups unpaid invoices by how overdue they are, so you can see at a glance how much money is late and which customers to call first. This guide builds one in Excel from a simple invoice list, adds the bucket totals and percentages, and works out days sales outstanding (DSO). The example uses invoices in no particular currency and matches our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the report?</strong> The free <a href="../tools/ar-aging-calculator.html">Accounts Receivable Aging Calculator</a> takes up to 20 invoices with amounts and due dates and gives the bucket totals, percentages and DSO in your browser.</p></aside>
+
+<h2>The example invoices</h2>
+<p>Seven open invoices, aged as at <strong>31 December 2026</strong>:</p>
+<table>
+<thead><tr><th>Customer</th><th>Amount</th><th>Due date</th><th>Days past due</th><th>Bucket</th></tr></thead>
+<tbody>
+<tr><td>Acme Ltd</td><td>4,200</td><td>15 Jan 2027</td><td>-15</td><td>Current</td></tr>
+<tr><td>Birch &amp; Co</td><td>1,850</td><td>31 Dec 2026</td><td>0</td><td>Current</td></tr>
+<tr><td>Cedar Studio</td><td>2,600</td><td>10 Dec 2026</td><td>21</td><td>1-30</td></tr>
+<tr><td>Delta Foods</td><td>3,150</td><td>20 Nov 2026</td><td>41</td><td>31-60</td></tr>
+<tr><td>Echo Print</td><td>980</td><td>5 Nov 2026</td><td>56</td><td>31-60</td></tr>
+<tr><td>Fern Health</td><td>1,700</td><td>15 Oct 2026</td><td>77</td><td>61-90</td></tr>
+<tr><td>Grove Media</td><td>1,250</td><td>31 Aug 2026</td><td>122</td><td>Over 90</td></tr>
+</tbody></table>
+
+<h2>Step 1: set up the invoice list</h2>
+<p>Put the report date in <strong>B1</strong>. From row 4 down, list one open invoice per row: customer in column A, amount owed in B and due date in C. Keep it as a list of <em>open</em> invoices: when a customer pays, either delete the row or, better, add a "paid" column and filter paid invoices out. If a customer has part-paid an invoice, enter the balance still owed, not the original amount.</p>
+<p>Make sure the due dates are real dates, not text. A quick test is <code>=ISNUMBER(C4)</code>, which should return TRUE. Dates pasted from other systems often arrive as text; fix them before going further, or every formula below will return errors.</p>
+
+<h2>Step 2: days past due</h2>
+<p>In D4, subtract the due date from the report date and fill down:</p>
+<pre><code>D4  Days past due:  =$B$1-C4</code></pre>
+<p>Format the column as a number, not a date. A result of zero or less means the invoice is not yet due. Anchoring the report date with <code>$B$1</code> means you can re-run the whole report for a different date by changing one cell. Using <code>=TODAY()</code> in B1 keeps it live, but a fixed date is better for a month-end report you want to keep.</p>
+<p>Should you age by due date or by invoice date? Aging by <strong>due date</strong> (days past due) shows what is actually late and suits collections. Aging by <strong>invoice date</strong> (days since invoicing) is common when every customer has the same terms. Either is fine as long as the report says which.</p>
+
+<h2>Step 3: the aging bucket</h2>
+<p>In E4, turn the days into a bucket label:</p>
+<pre><code>E4  Bucket:  =IFS(D4&lt;=0,"Current",D4&lt;=30,"1-30",D4&lt;=60,"31-60",D4&lt;=90,"61-90",TRUE,"90+")</code></pre>
+<p>In versions of Excel without IFS, nest IF instead: <code>=IF(D4&lt;=0,"Current",IF(D4&lt;=30,"1-30",IF(D4&lt;=60,"31-60",IF(D4&lt;=90,"61-90","90+"))))</code>. The order of the tests matters: each one only runs if the previous one was false, so "D4&lt;=60" really means 31 to 60.</p>
+
+<h2>Step 4: bucket totals and percentages</h2>
+<p>Build a summary to the right, with the bucket labels in G4:G8 (Current, 1-30, 31-60, 61-90, 90+):</p>
+<pre><code>H4  Amount:      =SUMIFS($B$4:$B$30,$E$4:$E$30,G4)
+I4  Invoices:    =COUNTIFS($E$4:$E$30,G4)
+J4  % of total:  =H4/SUM($H$4:$H$8)</code></pre>
+<p>Fill down to row 8 and add a total row. The example gives:</p>
+<table>
+<thead><tr><th>Bucket</th><th>Invoices</th><th>Amount</th><th>% of total</th></tr></thead>
+<tbody>
+<tr><td>Current</td><td>2</td><td>6,050</td><td>38.46%</td></tr>
+<tr><td>1-30 days</td><td>1</td><td>2,600</td><td>16.53%</td></tr>
+<tr><td>31-60 days</td><td>2</td><td>4,130</td><td>26.26%</td></tr>
+<tr><td>61-90 days</td><td>1</td><td>1,700</td><td>10.81%</td></tr>
+<tr><td>Over 90 days</td><td>1</td><td>1,250</td><td>7.95%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>7</strong></td><td><strong>15,730</strong></td><td><strong>100%</strong></td></tr>
+</tbody></table>
+<p>So <strong>9,680</strong>, or 61.54% of what customers owe, is overdue, and 2,950 (18.75%) is more than 60 days late. Check that the bucket total equals <code>=SUM(B4:B30)</code>; if it does not, a due date is probably text or blank.</p>
+<p>For a report by customer, which is what you need when several invoices belong to the same client, use a pivot table with Customer in rows, Bucket in columns and Amount as the value. It updates with one click when you add invoices.</p>
+
+<h2>Step 5: days sales outstanding (DSO)</h2>
+<p>The aging report shows where the late money is. DSO sums up how quickly customers pay overall:</p>
+<pre><code>DSO = accounts receivable / credit sales in the period x days in the period
+    = 15,730 / 45,000 x 90 = 31.46 days</code></pre>
+<p>Here credit sales were 45,000 over the last 90 days. Use the same period consistently: a month, a quarter or a year (180,000 over 365 days would give 31.90 days). Compare DSO with your terms. On 30-day terms, 31 days means customers are paying roughly on time on average, even though some individual invoices are very late. A DSO that creeps up month after month is an early warning that cash will get tight.</p>
+
+<h2>Make the report easy to act on</h2>
+<ul>
+<li><strong>Sort by days past due</strong>, largest first, so the oldest debts are at the top of the call list.</li>
+<li><strong>Use conditional formatting</strong> to shade column D: amber above 30 days and red above 60, with a formula rule such as <code>=$D4&gt;60</code>.</li>
+<li><strong>Add a "last contact" column</strong> with the date and what was agreed, so nobody chases the same customer twice in a day.</li>
+<li><strong>Keep each month-end copy.</strong> Comparing this month's buckets with last month's shows whether things are getting better or worse.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Dates stored as text</strong>, which break the subtraction. Check with ISNUMBER.</li>
+<li><strong>Leaving paid invoices in the list</strong>, which overstates what is owed.</li>
+<li><strong>Ignoring credit notes and part payments.</strong> Enter the balance actually owed.</li>
+<li><strong>Using TODAY() for a report you file away</strong>: reopen it next month and every number has changed.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is an accounts receivable aging report?</h3>
+<p>A list of the money customers owe you, grouped by how long each invoice has been unpaid: usually current, 1-30, 31-60, 61-90 and over 90 days past due. It shows at a glance how much is late, who is late and which invoices need chasing first.</p>
+<h3>What formula gives the days past due in Excel?</h3>
+<p>Subtract the due date from the report date: =$B$1-C2 with the report date in B1 and the due date in C2, formatted as a number. A negative or zero result means the invoice is not yet due. Use =MAX(0,$B$1-C2) if you want late days only.</p>
+<h3>How do I put invoices into aging buckets in Excel?</h3>
+<p>Use IFS or nested IF on the days past due, for example =IFS(D2&lt;=0,"Current",D2&lt;=30,"1-30",D2&lt;=60,"31-60",D2&lt;=90,"61-90",TRUE,"90+"). Then total each bucket with SUMIFS on that column, and divide by the total for the percentage.</p>
+<h3>How is DSO calculated?</h3>
+<p>DSO = accounts receivable / credit sales for the period x days in the period. With 15,730 outstanding and 45,000 of credit sales over 90 days, DSO is 31.46 days. Compare it with your payment terms: on 30-day terms, a DSO near 31 is close to on time, while 45 or more means customers are paying late.</p>
+
+<h2>Age your own invoices</h2>
+<p>To age up to 20 invoices without building the sheet, use the free <a href="../tools/ar-aging-calculator.html">Accounts Receivable Aging Calculator</a>; to create the invoices in the first place, try the free <a href="../tools/invoice-generator.html">invoice generator</a>. To log invoices and payments and keep the aging report up to date automatically, the <a href="https://jhlabs.gumroad.com/" data-product="araging">Accounts Receivable &amp; Invoice Aging Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, not accounting advice. The figures are illustrative examples in no particular currency.</p>
+
+<aside class="note"><p>Related: <a href="cash-flow-forecast-13-week-excel.html">a 13-week cash flow forecast in Excel</a>, <a href="track-freelance-hours-invoice-excel.html">tracking freelance hours and invoices</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with multiple criteria</a>, <a href="excel-if-ifs-nested-if-and-or-examples.html">IF, nested IF and IFS</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

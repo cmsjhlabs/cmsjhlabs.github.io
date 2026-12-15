@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Straight-Line vs Declining Balance Depreciation in Excel</title>
+<meta name="description" content="Straight-line and declining balance depreciation compared on one asset, with part first years, the switch to straight-line and Excel SLN, DDB, DB and VDB.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/straight-line-vs-declining-balance-depreciation-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Straight-Line vs Declining Balance Depreciation in Excel | JH Labs">
+<meta property="og:description" content="Straight-line and declining balance depreciation compared on one asset, with part first years, the switch to straight-line and Excel SLN, DDB, DB and VDB.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/straight-line-vs-declining-balance-depreciation-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Straight-Line vs Declining Balance Depreciation in Excel",
+ "description": "Straight-line and declining balance depreciation compared on one asset, with part first years, the switch to straight-line and Excel SLN, DDB, DB and VDB.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/straight-line-vs-declining-balance-depreciation-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Which is better, straight-line or declining balance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Neither is better in general; they spread the same total differently. Straight-line suits assets that wear evenly, such as furniture or buildings. Declining balance suits assets that lose most of their value early, such as vehicles and computers. On a 10,000 asset with a 1,000 salvage value over 5 years, both depreciate 9,000 in total, but year 1 is 1,800 straight-line and 4,000 double declining."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the double declining balance rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Twice the straight-line rate: 2 / useful life. For a 5-year life the straight-line rate is 20% a year, so double declining balance is 40% of the book value each year. The 150% declining balance method uses 1.5 / life, or 30% for 5 years."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do Excel's DB and DDB functions give different answers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "DDB uses a rate of factor / life (2 / life by default). DB works out its own fixed rate so that the asset lands near salvage: 1 - (salvage / cost) ^ (1 / life), rounded to three decimals. For the 10,000 asset that is 36.9%, so DB gives 3,690 in year 1 while DDB gives 4,000."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is book depreciation the same as tax depreciation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Often not. Tax authorities set their own rates, asset classes, first-year rules and write-offs, which can differ from the method you use in your accounts. Use your accountant's or tax authority's figures for a tax return; the schedules here are a general bookkeeping aid."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Straight-Line vs Declining Balance Depreciation in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>When a business buys a van, a machine or a set of laptops, the cost is not an expense all at once: it is spread over the years the asset is used. That spreading is depreciation, and the two methods you will meet most are straight-line and declining balance. Both write off the same total; they differ in how much falls in each year. This guide runs both methods on one asset, covers assets bought part way through a year and builds the schedule in Excel with SLN, DDB, DB and VDB. It is a bookkeeping explainer, not tax advice. The figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the schedule?</strong> The free <a href="../tools/depreciation-calculator.html">Depreciation Calculator</a> takes the cost, salvage value, life, method and months held in the first year, and gives a year-by-year table of depreciation, accumulated depreciation and book value.</p></aside>
+
+<h2>Three inputs</h2>
+<ul>
+<li><strong>Cost</strong>: what the asset cost to buy and get ready for use, such as delivery and installation.</li>
+<li><strong>Salvage (residual) value</strong>: what you expect it to be worth at the end of its useful life. It can be zero.</li>
+<li><strong>Useful life</strong>: how many years you expect to use it.</li>
+</ul>
+<p>The example throughout: an asset costing <strong>10,000</strong> with a salvage value of <strong>1,000</strong> and a useful life of <strong>5 years</strong>. The depreciable amount is 10,000 &minus; 1,000 = 9,000.</p>
+
+<h2>Straight-line depreciation</h2>
+<pre><code>Annual depreciation = (cost - salvage) / life
+                    = (10,000 - 1,000) / 5 = 1,800</code></pre>
+<p>The same 1,800 every year. The book value (cost less accumulated depreciation) falls in equal steps: 8,200, 6,400, 4,600, 2,800 and finally 1,000, the salvage value. It is simple, easy to explain and suits assets that wear out evenly, such as furniture, fit-outs and buildings.</p>
+
+<h2>Declining balance depreciation</h2>
+<p>Declining balance applies a fixed rate to the <em>book value at the start of each year</em>, so the charge shrinks as the book value falls. The common version is double declining balance, with a rate of 2 / life: 40% for a 5-year asset.</p>
+<pre><code>Year 1: 10,000 x 40% = 4,000   book value 6,000
+Year 2:  6,000 x 40% = 2,400   book value 3,600
+Year 3:  3,600 x 40% = 1,440   book value 2,160
+Year 4:  2,160 x 40% =   864   book value 1,296
+Year 5:  1,296 x 40% =   518.40, capped at 296   book value 1,000</code></pre>
+<p>Depreciation never takes the book value below salvage, so year 5 only takes the 296 that is left. Declining balance suits assets that lose most of their value early, such as vehicles, computers and phones.</p>
+
+<h2>Side by side</h2>
+<table>
+<thead><tr><th>Year</th><th>Straight-line</th><th>Book value</th><th>Double declining</th><th>Book value</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1,800</td><td>8,200</td><td>4,000</td><td>6,000</td></tr>
+<tr><td>2</td><td>1,800</td><td>6,400</td><td>2,400</td><td>3,600</td></tr>
+<tr><td>3</td><td>1,800</td><td>4,600</td><td>1,440</td><td>2,160</td></tr>
+<tr><td>4</td><td>1,800</td><td>2,800</td><td>864</td><td>1,296</td></tr>
+<tr><td>5</td><td>1,800</td><td>1,000</td><td>296</td><td>1,000</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>9,000</strong></td><td></td><td><strong>9,000</strong></td><td></td></tr>
+</tbody></table>
+<p>Same total, very different timing: after two years, straight-line has written off 3,600 and double declining 6,400. Higher depreciation early means lower reported profit early and higher profit later.</p>
+
+<h2>The switch to straight-line</h2>
+<p>With a lower rate, a declining balance can leave too much undepreciated at the end. The usual fix is to switch to straight-line on what is left once that gives a bigger charge. At 30% (150% declining balance over 5 years):</p>
+<pre><code>Year 1: 10,000 x 30% = 3,000         book value 7,000
+Year 2:  7,000 x 30% = 2,100         book value 4,900
+Year 3:  4,900 x 30% = 1,470         book value 3,430
+Year 4:  3,430 x 30% = 1,029,  but (3,430 - 1,000) / 2 years = 1,215  -> switch
+Year 5:  1,215                       book value 1,000</code></pre>
+
+<h2>Assets bought part way through the year</h2>
+<p>If the asset was in use for only 6 months of the first year, take 6/12 of a year's charge in year 1 and carry the rest into an extra, sixth year:</p>
+<ul>
+<li><strong>Straight-line</strong>: 900 in year 1, 1,800 in years 2 to 5 and the last 900 in year 6.</li>
+<li><strong>Double declining</strong>: 10,000 x 40% x 6/12 = 2,000 in year 1, then 3,200, 1,920, 1,152, 691.20 and 36.80, ending at 1,000.</li>
+</ul>
+<p>Some businesses and tax systems use other conventions, such as a half year for every asset bought in the year, or depreciating by days held. Follow the rule your accountant uses.</p>
+
+<h2>The Excel version</h2>
+<p>Excel has a function for each method. With the cost in B1, salvage in B2 and life in B3:</p>
+<pre><code>=SLN(B1,B2,B3)              straight-line per year      1,800
+=DDB(B1,B2,B3,1)            double declining, year 1    4,000
+=DDB(B1,B2,B3,5)            double declining, year 5      296
+=VDB(B1,B2,B3,3,4,1.5)      150% with switch, year 4    1,215
+=DB(B1,B2,B3,1)             fixed declining, year 1     3,690
+=DB(B1,B2,B3,1,6)           same, 6 months in year 1    1,845</code></pre>
+<p><code>DDB</code> takes an optional fifth argument for the factor (2 by default, 1.5 for 150%). <code>VDB</code> gives the depreciation between any two points in the life and switches to straight-line automatically. <code>DB</code> is different: it works out its own rate, 1 &minus; (salvage / cost)<sup>1/life</sup> rounded to three decimals, which is 36.9% here, and its optional last argument is the months in the first year.</p>
+<p>To build the full schedule, put the years 1 to 5 in A6:A10 and fill these formulas down from row 6:</p>
+<pre><code>B6  Book value at start:  =IF(A6=1,$B$1,E5)
+C6  Depreciation:         =DDB($B$1,$B$2,$B$3,A6)     (or =SLN($B$1,$B$2,$B$3))
+D6  Accumulated:          =SUM($C$6:C6)
+E6  Book value at end:    =B6-C6</code></pre>
+<p>Check that the last accumulated figure equals cost &minus; salvage (9,000) and the last book value equals the salvage value (1,000). If either is off, a formula has not been filled down or a reference has slipped.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Applying the declining rate to the original cost</strong> every year. That is straight-line at a higher rate, not declining balance.</li>
+<li><strong>Taking the declining rate off cost minus salvage</strong>. The rate applies to the full book value; salvage is only a floor.</li>
+<li><strong>Depreciating below salvage</strong> in the last year.</li>
+<li><strong>Depreciating land</strong>. Land is usually not depreciated, so split it out from a building's cost.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Which is better, straight-line or declining balance?</h3>
+<p>Neither is better in general; they spread the same total differently. Straight-line suits assets that wear evenly, such as furniture or buildings. Declining balance suits assets that lose most of their value early, such as vehicles and computers. On a 10,000 asset with a 1,000 salvage value over 5 years, both depreciate 9,000 in total, but year 1 is 1,800 straight-line and 4,000 double declining.</p>
+<h3>What is the double declining balance rate?</h3>
+<p>Twice the straight-line rate: 2 / useful life. For a 5-year life the straight-line rate is 20% a year, so double declining balance is 40% of the book value each year. The 150% declining balance method uses 1.5 / life, or 30% for 5 years.</p>
+<h3>Why do Excel's DB and DDB functions give different answers?</h3>
+<p>DDB uses a rate of factor / life (2 / life by default). DB works out its own fixed rate so that the asset lands near salvage: 1 - (salvage / cost) ^ (1 / life), rounded to three decimals. For the 10,000 asset that is 36.9%, so DB gives 3,690 in year 1 while DDB gives 4,000.</p>
+<h3>Is book depreciation the same as tax depreciation?</h3>
+<p>Often not. Tax authorities set their own rates, asset classes, first-year rules and write-offs, which can differ from the method you use in your accounts. Use your accountant's or tax authority's figures for a tax return; the schedules here are a general bookkeeping aid.</p>
+
+<h2>Build your own schedule</h2>
+<p>To get a schedule for your own asset, with either method and a part first year, use the free <a href="../tools/depreciation-calculator.html">Depreciation Calculator</a>. For the full cost of running a vehicle, depreciation included, see <a href="how-much-does-it-cost-to-own-a-car-formula.html">how much it really costs to own a car</a>. To keep every asset, its cost, method and running book value in one place, the <a href="https://jhlabs.gumroad.com/" data-product="fixedassets">Fixed Asset Register &amp; Depreciation Schedule</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General bookkeeping information only, not tax or accounting advice. Depreciation rules for tax differ by country and asset type; check with your accountant or tax authority. The figures are illustrative examples in no particular currency.</p>
+
+<aside class="note"><p>Related: <a href="how-much-does-it-cost-to-own-a-car-formula.html">the true cost of owning a car</a>, <a href="startup-costs-list-runway-calculation.html">startup costs and runway</a>, <a href="three-statement-financial-model-excel-startup-projections.html">a three-statement financial model in Excel</a>, <a href="loan-amortization-schedule-excel-extra-payments.html">a loan amortization schedule in Excel</a>, <a href="excel-running-total-cumulative-sum.html">running totals in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

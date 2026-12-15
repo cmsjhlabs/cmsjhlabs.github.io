@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investment Return Calculator: Average Cost, Gain and Dividends</title>
+<meta name="description" content="Free investment return calculator: average cost per share, cost basis, unrealized gain, total return with dividends and sells, and an annualized estimate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/investment-return-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Investment Return Calculator: Average Cost, Gain and Dividends (Free) | JH Labs">
+<meta property="og:description" content="Free investment return calculator: average cost per share, cost basis, unrealized gain, total return with dividends and sells, and an annualized estimate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/investment-return-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Investment Return Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/investment-return-calculator.html",
+ "description": "Free investment return calculator: average cost per share, cost basis, unrealized gain, total return with dividends and sells, and an annualized estimate.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the average cost per share?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up what you paid for every buy, including fees, and divide by the shares you hold. 100 shares at 20 plus 10 in fees cost 2,010, and 50 more at 26 plus 10 in fees cost 1,310. That is 3,320 for 150 shares, an average cost of 22.13 per share."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between unrealized gain and total return?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Unrealized gain is the paper profit on the shares you still hold: market value minus cost basis. Total return adds the gains you have already taken by selling and the dividends received. At a price of 28, the 150 shares are worth 4,200, an unrealized gain of 880 (26.51%). With 120 of dividends the total return is 1,000, or 30.12% of the 3,320 invested."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does selling some shares change the average cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Under the average cost method it does not: the shares sold take the average cost with them. Selling 40 of the 150 shares at 30 with a 10 fee brings in 1,190 against a cost of 40 x 22.13 = 885.33, a realized gain of 304.67. The 110 shares left keep the 22.13 average, and the total return becomes 645.33 + 304.67 + 120 = 1,070."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the annualized return worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the yearly rate that turns the money invested into the money invested plus the total return over the years held: (4,320 / 3,320) ^ (1 / 3) - 1 = 9.17% a year for the example. It treats all the money as invested at the start, so it is an estimate; with buys spread over time, Excel's XIRR on dated cash flows is more accurate."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Investment Return Calculator</h1>
+<p>How is one of your holdings really doing? Enter each buy (and any sell) with the number of shares or units, the price and the fees, then today's price and the dividends or distributions received. The calculator gives the average cost per share, the cost basis, the unrealized gain, the realized gain on anything sold, the total return including dividends and an annualized estimate for the years held. It works the same for shares, funds or ETF units in any currency.</p>
+<section class="tool" aria-label="Investment return calculator">
+<h3>Buys and sells, oldest first</h3>
+<div class="rows"><table id="lots"><thead><tr><th>Type</th><th>Shares or units</th><th>Price each</th><th>Fees</th></tr></thead><tbody></tbody></table></div>
+<h3>Today</h3>
+<div class="grid2">
+<div><label for="currentPrice">Current price per share</label><input id="currentPrice" type="number" min="0" step="any" inputmode="decimal" value="28"></div>
+<div><label for="dividends">Dividends received (total, optional)</label><input id="dividends" type="number" min="0" step="any" inputmode="decimal" value="120"></div>
+<div><label for="years">Years held (optional, for the annualized return)</label><input id="years" type="number" min="0" step="any" inputmode="decimal" value="3"></div>
+</div>
+<button type="button" id="exSell">Example with a sell</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oAvg">-</b><span id="lAvg">Average cost per share</span></div>
+<div><b id="oBasis">-</b><span>Cost basis of shares held</span></div>
+<div><b id="oValue">-</b><span>Market value now</span></div>
+<div><b id="oUnreal">-</b><span id="lUnreal">Unrealized gain</span></div>
+<div><b id="oTotal">-</b><span id="lTotal">Total return incl. dividends</span></div>
+<div><b id="oAnnual">-</b><span>Annualized return (estimate)</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>#</th><th>Type</th><th>Shares</th><th>Cost or proceeds</th><th>Realized gain</th><th>Shares held</th><th>Cost basis</th><th>Average cost</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Buy</strong>: the cost is shares &times; price + fees. It adds to the shares held and to the cost basis.</li>
+<li><strong>Average cost</strong> = cost basis / shares held, fees included.</li>
+<li><strong>Sell</strong>: the shares sold leave at the average cost. <strong>Realized gain</strong> = shares &times; sale price &minus; fees &minus; shares &times; average cost.</li>
+<li><strong>Unrealized gain</strong> = shares held &times; current price &minus; cost basis; as a % of the cost basis.</li>
+<li><strong>Total return</strong> = unrealized gain + realized gains + dividends; as a % of everything you paid for the buys.</li>
+<li><strong>Annualized return</strong> = ((total paid + total return) / total paid)<sup>1 / years</sup> &minus; 1. This is a simple estimate that treats all the money as invested on day one.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> 100 shares at 20 with a 10 fee cost <strong>2,010</strong>; 50 more at 26 with a 10 fee cost <strong>1,310</strong>. That is 150 shares for 3,320, an average cost of <strong>22.13</strong>. At 28 they are worth <strong>4,200</strong>, an unrealized gain of <strong>880</strong> (26.51%). With 120 of dividends the total return is <strong>1,000</strong>, or 30.12% of the 3,320 invested. Over 3 years that is about <strong>9.17%</strong> a year: (4,320 / 3,320)<sup>1/3</sup> &minus; 1.</p>
+<p class="meta">General information only, not financial, investment or tax advice. The average cost method is one of several ways to work out cost basis; tax rules where you live may require another method (such as first in, first out) or treat fees and dividends differently. Past returns say nothing certain about future returns. Figures are in whatever currency you enter. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method step by step, with Excel formulas? Read <a href="../posts/how-to-calculate-average-cost-and-gain-on-shares-excel.html">how to calculate average cost and gain on shares in Excel</a>. To compare growth rates over different periods, use the <a href="cagr-calculator.html">CAGR calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the average cost per share?</h3>
+<p>Add up what you paid for every buy, including fees, and divide by the shares you hold. 100 shares at 20 plus 10 in fees cost 2,010, and 50 more at 26 plus 10 in fees cost 1,310. That is 3,320 for 150 shares, an average cost of 22.13 per share.</p>
+<h3>What is the difference between unrealized gain and total return?</h3>
+<p>Unrealized gain is the paper profit on the shares you still hold: market value minus cost basis. Total return adds the gains you have already taken by selling and the dividends received. At a price of 28, the 150 shares are worth 4,200, an unrealized gain of 880 (26.51%). With 120 of dividends the total return is 1,000, or 30.12% of the 3,320 invested.</p>
+<h3>How does selling some shares change the average cost?</h3>
+<p>Under the average cost method it does not: the shares sold take the average cost with them. Selling 40 of the 150 shares at 30 with a 10 fee brings in 1,190 against a cost of 40 x 22.13 = 885.33, a realized gain of 304.67. The 110 shares left keep the 22.13 average, and the total return becomes 645.33 + 304.67 + 120 = 1,070.</p>
+<h3>How is the annualized return worked out?</h3>
+<p>It is the yearly rate that turns the money invested into the money invested plus the total return over the years held: (4,320 / 3,320) ^ (1 / 3) - 1 = 9.17% a year for the example. It treats all the money as invested at the start, so it is an estimate; with buys spread over time, Excel's XIRR on dated cash flows is more accurate.</p>
+<p>To track every holding, buy, sale and dividend in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="portfolio">Investment Portfolio Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-average-cost-and-gain-on-shares-excel.html">average cost and gain on shares in Excel</a>, <a href="../posts/how-to-calculate-cagr-monthly-growth-rate-excel.html">how to calculate CAGR</a>, the <a href="cagr-calculator.html">CAGR calculator</a>, the <a href="compound-interest-calculator.html">compound interest calculator</a>, the <a href="net-worth-calculator.html">net worth calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="investment-return-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=InvestmentReturnCalc,D=C.DEFAULTS,IDS=['currentPrice','dividends','years'],OUT=['oAvg','oBasis','oValue','oUnreal','oTotal','oAnnual'];
+var LBL={currentPrice:'the current price (0 or more)',dividends:'dividends (0 or more)',years:'the years held (above 0, up to 100)',lots:'the buys (enter at least one buy with shares and a price)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function s(n){return n==null||!isFinite(n)?'-':(n>0.0049?'+':'')+f(n)}
+function p(n){return n==null||!isFinite(n)?'-':(n>0.0049?'+':'')+n.toFixed(2)+'%'}
+var lb=$('lots').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr'),td=document.createElement('td'),sel=document.createElement('select');sel.id='t'+i;sel.setAttribute('aria-label','Transaction '+(i+1)+' type');sel.innerHTML='<option value="buy">Buy</option><option value="sell">Sell</option>';td.appendChild(sel);tr.appendChild(td);
+[['q','Transaction '+(i+1)+' shares'],['p','Transaction '+(i+1)+' price'],['f','Transaction '+(i+1)+' fees']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type='number';inp.min='0';inp.step='any';inp.inputMode='decimal';inp.setAttribute('aria-label',x[1]);td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={lots:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.lots.push({type:$('t'+i).value,qty:$('q'+i).value,price:$('p'+i).value,fees:$('f'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^lot/.test(e)?'row '+e.slice(3)+' (shares above 0, a price and fees of 0 or more)':/^sell/.test(e)?'row '+e.slice(4)+' (it sells more shares than are held at that point)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';$('lAvg').textContent='Average cost per share ('+r.held.toLocaleString()+' held)';$('lUnreal').textContent='Unrealized gain ('+p(r.unrealizedPct)+')';$('lTotal').textContent='Total return incl. dividends ('+p(r.totalReturnPct)+')';
+[f(r.avgCost),f(r.costBasis),f(r.marketValue),s(r.unrealized),s(r.totalReturn),r.annualizedPct==null?'-':p(r.annualizedPct)].forEach(function(v,i){$(OUT[i]).textContent=v});
+r.rows.forEach(function(x){var tr=document.createElement('tr');[x.row,x.type==='buy'?'Buy':'Sell',x.qty.toLocaleString(),f(x.amount),x.gain==null?'':s(x.gain),x.held.toLocaleString(),f(x.basis),f(x.avgCost)].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)});
+$('note').textContent='Total paid for buys '+f(r.totalBought)+'. Realized gain '+s(r.realized)+', dividends '+f(r.dividends)+'. Holding value plus sale proceeds and dividends: '+f(r.endValue)+'.'+(r.annualizedPct==null?' Enter the years held for an annualized estimate.':'')}
+function set(v){IDS.forEach(function(k){if(k in v)$(k).value=v[k]});if(v.lots)for(var i=0;i<C.MAX;i++){var l=v.lots[i]||{};$('t'+i).value=l.type||'buy';$('q'+i).value=l.qty==null?'':l.qty;$('p'+i).value=l.price==null?'':l.price;$('f'+i).value=l.fees==null?'':l.fees}update()}
+$('exSell').onclick=function(){set(C.EXAMPLE_SELL)};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

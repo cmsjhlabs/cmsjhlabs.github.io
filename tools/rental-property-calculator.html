@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental Property Calculator: Cash Flow, Cap Rate and Cash-on-Cash</title>
+<meta name="description" content="Free rental property calculator: NOI, cap rate, monthly and yearly cash flow, cash-on-cash return and DSCR from price, loan, rent, vacancy and expenses.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/rental-property-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Rental Property Calculator: Cash Flow, Cap Rate and Cash-on-Cash (Free) | JH Labs">
+<meta property="og:description" content="Free rental property calculator: NOI, cap rate, monthly and yearly cash flow, cash-on-cash return and DSCR from price, loan, rent, vacancy and expenses.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/rental-property-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Rental Property Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/rental-property-calculator.html",
+ "description": "Free rental property calculator: NOI, cap rate, monthly and yearly cash flow, cash-on-cash return and DSCR from price, loan, rent, vacancy and expenses.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate cap rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cap rate = net operating income (NOI) / purchase price x 100. NOI is the rent you expect to collect after vacancy, less operating expenses, before any loan payments. A 300,000 property renting at 2,400 a month with 5% vacancy and 700 a month of expenses has NOI of 27,360 - 8,400 = 18,960, so the cap rate is 6.32%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is cash-on-cash return?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cash-on-cash return = yearly cash flow after loan payments / the cash you put in x 100. With 80% borrowed at 6.5% over 30 years the payment is 1,516.96 a month, so cash flow is 18,960 - 18,203.56 = 756.44 a year. On 69,000 of cash (60,000 down plus 9,000 closing costs) that is 1.10%. Bought outright for 309,000 the same property returns 18,960 / 309,000 = 6.14%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is DSCR and what is a good one?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "DSCR (debt service coverage ratio) = NOI / yearly loan payments. Above 1.00 the rent covers the loan; lenders that use it for investment loans often look for about 1.2 or more, but each sets its own minimum. The example's 1.04 is thin: at 10% vacancy NOI falls to 17,520, the DSCR drops to 0.96 and the property costs 683.56 a year to hold."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is cash flow low when the cap rate looks fine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the cap rate ignores financing. When the loan rate is close to or above the cap rate, the loan payments use up most of the income. At 6.5% interest against a 6.32% cap rate the example makes 63.04 a month; at a 5% rate the payment falls to 1,288.37 and cash flow rises to 291.63 a month, a 5.07% cash-on-cash return."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Rental Property Calculator: Cash Flow and Cap Rate</h1>
+<p>Will a rental property pay for itself? Enter the price, closing costs, how much you borrow and at what rate, the rent, a vacancy allowance and the running costs. The calculator estimates the net operating income (NOI), cap rate, monthly and yearly cash flow after the loan, cash-on-cash return and debt service coverage ratio (DSCR), plus the occupancy you need to break even.</p>
+<section class="tool" aria-label="Rental property calculator">
+<h3>Purchase and loan</h3>
+<div class="grid2">
+<div><label for="price">Purchase price</label><input id="price" type="number" min="0" step="any" inputmode="decimal" value="300000"></div>
+<div><label for="closing">Closing and buying costs</label><input id="closing" type="number" min="0" step="any" inputmode="decimal" value="9000"></div>
+<div><label for="loanPct">Loan (% of price)</label><input id="loanPct" type="number" min="0" max="100" step="any" inputmode="decimal" value="80"></div>
+<div><label for="rate">Interest rate (% a year)</label><input id="rate" type="number" min="0" step="any" inputmode="decimal" value="6.5"></div>
+<div><label for="term">Loan term (years)</label><input id="term" type="number" min="1" step="any" inputmode="decimal" value="30"></div>
+</div>
+<h3>Income and running costs</h3>
+<div class="grid2">
+<div><label for="rent">Rent (per month)</label><input id="rent" type="number" min="0" step="any" inputmode="decimal" value="2400"></div>
+<div><label for="vacancyPct">Vacancy and bad debt (% of rent)</label><input id="vacancyPct" type="number" min="0" max="100" step="any" inputmode="decimal" value="5"></div>
+<div><label for="expenses">Operating expenses (per month)</label><input id="expenses" type="number" min="0" step="any" inputmode="decimal" value="700"></div>
+</div>
+<p class="meta">Operating expenses: property taxes, insurance, repairs and maintenance, management, strata or HOA fees, utilities you pay and a reserve for big repairs. Leave out loan payments and depreciation.</p>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oCF">-</b><span id="lCF">Cash flow per month</span></div>
+<div><b id="oCap">-</b><span>Cap rate</span></div>
+<div><b id="oCoC">-</b><span id="lCoC">Cash-on-cash return</span></div>
+<div><b id="oDSCR">-</b><span>DSCR (NOI / loan payments)</span></div>
+<div><b id="oNOI">-</b><span id="lNOI">Net operating income (yearly)</span></div>
+<div><b id="oPmt">-</b><span id="lPmt">Loan payment per month</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Yearly figures</th><th>Per year</th><th>Per month</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Effective income</strong> = rent &times; 12 &minus; the vacancy allowance. <strong>NOI</strong> = effective income &minus; operating expenses &times; 12. NOI leaves out loan payments, depreciation and income tax.</li>
+<li><strong>Cap rate</strong> = NOI / purchase price &times; 100. It compares properties as if bought with cash.</li>
+<li><strong>Loan payment</strong> = loan &times; r / (1 &minus; (1 + r)<sup>&minus;n</sup>), with r the yearly rate / 12 and n the term in months (Excel: <code>=PMT(rate/12, years*12, -loan)</code>).</li>
+<li><strong>Cash flow</strong> = NOI &minus; loan payments. <strong>Cash-on-cash return</strong> = yearly cash flow / cash invested (down payment + closing costs) &times; 100.</li>
+<li><strong>DSCR</strong> = NOI / yearly loan payments. <strong>Break-even occupancy</strong> = (operating expenses + loan payments) / full-year rent.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A 300,000 property with 9,000 of closing costs, 80% borrowed (240,000) at 6.5% over 30 years: the payment is <strong>1,516.96</strong> a month, or 18,203.56 a year. Rent of 2,400 a month is 28,800 a year; 5% vacancy leaves 27,360, and 700 a month of expenses (8,400) leaves an NOI of <strong>18,960</strong>. The cap rate is 18,960 / 300,000 = <strong>6.32%</strong>. Cash flow is 18,960 &minus; 18,203.56 = <strong>756.44</strong> a year, or 63.04 a month, which is a <strong>1.10%</strong> cash-on-cash return on the 69,000 put in. The DSCR is <strong>1.04</strong> and the property breaks even at 92.37% occupancy.</p>
+<p class="meta">General information only, an estimate before income tax, not financial or investment advice. Real figures depend on your loan terms, rent, vacancies, repairs and local taxes. Figures are in whatever currency you enter. Your numbers stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the formulas step by step, with Excel? Read <a href="../posts/how-to-calculate-cap-rate-cash-on-cash-return.html">how to calculate cap rate and cash-on-cash return</a>. To see the full repayment schedule for the loan, use the <a href="loan-payment-calculator.html">loan payment calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate cap rate?</h3>
+<p>Cap rate = net operating income (NOI) / purchase price x 100. NOI is the rent you expect to collect after vacancy, less operating expenses, before any loan payments. A 300,000 property renting at 2,400 a month with 5% vacancy and 700 a month of expenses has NOI of 27,360 - 8,400 = 18,960, so the cap rate is 6.32%.</p>
+<h3>What is cash-on-cash return?</h3>
+<p>Cash-on-cash return = yearly cash flow after loan payments / the cash you put in x 100. With 80% borrowed at 6.5% over 30 years the payment is 1,516.96 a month, so cash flow is 18,960 - 18,203.56 = 756.44 a year. On 69,000 of cash (60,000 down plus 9,000 closing costs) that is 1.10%. Bought outright for 309,000 the same property returns 18,960 / 309,000 = 6.14%.</p>
+<h3>What is DSCR and what is a good one?</h3>
+<p>DSCR (debt service coverage ratio) = NOI / yearly loan payments. Above 1.00 the rent covers the loan; lenders that use it for investment loans often look for about 1.2 or more, but each sets its own minimum. The example's 1.04 is thin: at 10% vacancy NOI falls to 17,520, the DSCR drops to 0.96 and the property costs 683.56 a year to hold.</p>
+<h3>Why is cash flow low when the cap rate looks fine?</h3>
+<p>Because the cap rate ignores financing. When the loan rate is close to or above the cap rate, the loan payments use up most of the income. At 6.5% interest against a 6.32% cap rate the example makes 63.04 a month; at a 5% rate the payment falls to 1,288.37 and cash flow rises to 291.63 a month, a 5.07% cash-on-cash return.</p>
+<p>To analyse several properties side by side with a 10-year projection, the <a href="https://jhlabs.gumroad.com/" data-product="rentalpa">Rental Property Analyzer</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-cap-rate-cash-on-cash-return.html">how to calculate cap rate and cash-on-cash return</a>, <a href="../posts/rental-property-income-expenses-excel-rent-arrears-yield.html">tracking rental income, expenses and yield in Excel</a>, the <a href="rental-occupancy-calculator.html">rental occupancy calculator</a>, the <a href="mortgage-affordability-calculator.html">mortgage affordability calculator</a>, the <a href="loan-payment-calculator.html">loan payment calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="rental-property-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=RentalPropertyCalc,D=C.DEFAULTS,IDS=Object.keys(D),OUT=['oCF','oCap','oCoC','oDSCR','oNOI','oPmt'];
+var LBL={price:'the purchase price (above 0)',closing:'closing costs',loanPct:'the loan % (0 to 100)',rate:'the interest rate (0 to 50%)',term:'the loan term (above 0, up to 50 years)',rent:'the rent',vacancyPct:'the vacancy % (0 to 100)',expenses:'operating expenses'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null?'-':f(n)+'%'}
+function update(){var o={};IDS.forEach(function(k){o[k]=$(k).value});var r=C.calculate(o),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+[f(r.cashFlowMonthly),p(r.capRate),p(r.cashOnCash),r.dscr==null?'no loan':f(r.dscr),f(r.noi),f(r.payment)].forEach(function(v,i){$(OUT[i]).textContent=v});
+$('lCF').textContent='Cash flow per month ('+f(r.cashFlow)+' a year)';$('lCoC').textContent='Cash-on-cash return (on '+f(r.invested)+' invested)';
+$('lNOI').textContent='Net operating income (yearly, '+f(r.noiMonthly)+' a month)';$('lPmt').textContent='Loan payment per month (loan '+f(r.loan)+')';
+[['Rent at full occupancy',r.grossRent],['Less vacancy and bad debt',-r.vacancyLoss],['Effective rental income',r.effectiveIncome],['Less operating expenses',-r.opex],['Net operating income (NOI)',r.noi],['Less loan payments',-r.debtService],['Cash flow',r.cashFlow]].forEach(function(x){var tr=document.createElement('tr');[x[0],f(x[1]),f(x[1]/12)].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)});
+$('note').textContent='Break-even occupancy '+p(r.breakEvenOccupancy)+'. Expense ratio '+p(r.expenseRatio)+' of effective income. Gross rent multiplier '+(r.grm==null?'-':f(r.grm))+'. Down payment '+f(r.down)+' plus closing costs. '+(r.cashFlow<0?'Negative cash flow: the rent does not cover the expenses and loan payments.':'')}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

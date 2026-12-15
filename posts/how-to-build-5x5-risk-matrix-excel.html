@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build a 5x5 Risk Matrix in Excel (Scores and Ratings)</title>
+<meta name="description" content="Build a 5x5 risk matrix in Excel: likelihood x impact scores, ratings from editable thresholds, a COUNTIFS grid with colours and a ranked risk list.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-build-5x5-risk-matrix-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Build a 5x5 Risk Matrix in Excel (Scores and Ratings) | JH Labs">
+<meta property="og:description" content="Build a 5x5 risk matrix in Excel: likelihood x impact scores, ratings from editable thresholds, a COUNTIFS grid with colours and a ranked risk list.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-build-5x5-risk-matrix-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Build a 5x5 Risk Matrix in Excel (Scores and Ratings)",
+ "description": "Build a 5x5 risk matrix in Excel: likelihood x impact scores, ratings from editable thresholds, a COUNTIFS grid with colours and a ranked risk list.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-build-5x5-risk-matrix-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a 5x5 risk matrix?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A grid with likelihood (1 to 5) on one axis and impact (1 to 5) on the other. Each risk is placed in the cell for its two ratings, and the cell's score, likelihood x impact, decides whether it is Low, Medium, High or Critical. It turns a long risk list into a picture of where the serious risks are."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the risk score in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the two ratings: =C2*D2 with likelihood in C2 and impact in D2. Then turn the score into a rating with IFS, for example =IFS(E2>=15,\"Critical\",E2>=10,\"High\",E2>=5,\"Medium\",TRUE,\"Low\"), keeping the thresholds in cells so you can change them later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count risks in each cell of the matrix?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use COUNTIFS with the likelihood and impact of the cell: =COUNTIFS($C$2:$C$16,$H3,$D$2:$D$16,I$2) with likelihood values down column H and impact values across row 2. Fill it across five columns and down five rows to fill the whole grid."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What thresholds should a risk matrix use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no standard; pick bands that suit how much risk your project or organisation will accept, and write them down. A common split is Low 1-4, Medium 5-9, High 10-14 and Critical 15-25. With those bands the example's eight risks are 1 Critical, 2 High, 3 Medium and 2 Low."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Build a 5x5 Risk Matrix in Excel (Scores and Ratings)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>A risk matrix is the simplest way to turn a list of "what could go wrong" into a ranked plan. You rate each risk for how likely it is and how bad it would be, multiply the two, and the result tells you which risks to deal with now and which to keep an eye on. This guide builds a 5x5 risk matrix in Excel step by step: a risk list with scores and ratings, a coloured grid that counts the risks in each cell, and a few checks that keep the scoring honest. The worked example is a small project with eight risks and matches our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the scores?</strong> The free <a href="../tools/risk-matrix-calculator.html">Risk Matrix Calculator</a> scores up to 15 risks, rates them with thresholds you can change and draws the 5x5 grid in your browser.</p></aside>
+
+<h2>Step 1: agree the scales</h2>
+<p>Before you rate anything, write down what each number means. Without this, one person's "likely" is another person's "possible", and the scores cannot be compared.</p>
+<table>
+<thead><tr><th>Rating</th><th>Likelihood</th><th>Impact</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Rare: may happen only in unusual circumstances</td><td>Negligible: absorbed in normal work</td></tr>
+<tr><td>2</td><td>Unlikely: could happen but not expected</td><td>Minor: small delay or cost, easily recovered</td></tr>
+<tr><td>3</td><td>Possible: might well happen</td><td>Moderate: noticeable delay, cost or quality problem</td></tr>
+<tr><td>4</td><td>Likely: will probably happen</td><td>Major: a milestone, budget line or client relationship is at risk</td></tr>
+<tr><td>5</td><td>Almost certain: expected to happen</td><td>Severe: the project or a key objective fails</td></tr>
+</tbody></table>
+<p>Many teams make the impact scale concrete, for example "3 = a delay of one to four weeks or a cost overrun of 5% to 10%". Concrete definitions are what make the scores defensible when someone asks why a risk was rated a 4.</p>
+
+<h2>Step 2: the risk list and scores</h2>
+<p>Set up a table with the risk in column B, likelihood in C and impact in D, starting in row 2. Then add the score in E:</p>
+<pre><code>E2  Score:  =C2*D2</code></pre>
+<p>Scores run from 1 (1 x 1) to 25 (5 x 5). The example risks:</p>
+<table>
+<thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Score</th><th>Rating</th></tr></thead>
+<tbody>
+<tr><td>Scope creep from change requests</td><td>4</td><td>4</td><td>16</td><td>Critical</td></tr>
+<tr><td>Budget overrun</td><td>3</td><td>4</td><td>12</td><td>High</td></tr>
+<tr><td>Key supplier delivers late</td><td>4</td><td>3</td><td>12</td><td>High</td></tr>
+<tr><td>Bad weather delays site work</td><td>3</td><td>3</td><td>9</td><td>Medium</td></tr>
+<tr><td>Key team member leaves</td><td>2</td><td>4</td><td>8</td><td>Medium</td></tr>
+<tr><td>Data loss from an IT failure</td><td>1</td><td>5</td><td>5</td><td>Medium</td></tr>
+<tr><td>New regulation changes the requirements</td><td>2</td><td>2</td><td>4</td><td>Low</td></tr>
+<tr><td>Software licence price rise</td><td>3</td><td>1</td><td>3</td><td>Low</td></tr>
+</tbody></table>
+<p>To stop typing errors, restrict columns C and D to whole numbers from 1 to 5 with Data &gt; Data Validation &gt; Whole number, between 1 and 5.</p>
+
+<h2>Step 3: ratings from thresholds</h2>
+<p>Keep the thresholds in cells rather than inside the formula, so you can change them in one place. Put the score at which each rating starts in K2:K4: Medium 5, High 10, Critical 15. Then:</p>
+<pre><code>F2  Rating:  =IFS(E2&gt;=$K$4,"Critical",E2&gt;=$K$3,"High",E2&gt;=$K$2,"Medium",TRUE,"Low")</code></pre>
+<p>With these thresholds, Low is 1-4, Medium 5-9, High 10-14 and Critical 15-25. The example has <strong>1 Critical, 2 High, 3 Medium and 2 Low</strong>; count them with <code>=COUNTIF($F$2:$F$16,"High")</code> and so on. The average score is 69 / 8 = 8.63. Lower the thresholds to 4, 8 and 12 and the same list becomes 1 Low, 2 Medium, 2 High and 3 Critical, which shows how much the bands matter. Choose them once, before scoring, and do not move them to make a list look better.</p>
+
+<h2>Step 4: the 5x5 grid</h2>
+<p>Lay out the grid with impact 1 to 5 across I2:M2 and likelihood 5 down to 1 in H3:H7, so the most likely risks are at the top. In each cell, count the risks with that pair of ratings:</p>
+<pre><code>I3  Count:  =COUNTIFS($C$2:$C$16,$H3,$D$2:$D$16,I$2)</code></pre>
+<p>Fill it across to M and down to row 7. The mixed references matter: <code>$H3</code> always reads the likelihood from column H, and <code>I$2</code> always reads the impact from row 2. To hide the zeros, use a custom number format of <code>0;;;</code>.</p>
+<p>The example grid puts one risk in each of eight cells, with the scope creep risk at likelihood 4, impact 4 in the highest-scoring cell in use.</p>
+
+<h2>Step 5: colour the grid</h2>
+<p>Colour each cell by the rating of its own score (likelihood x impact), not by the count. Select I3:M7 and add four conditional formatting rules using formulas, from the top rule down:</p>
+<pre><code>Critical (red):    =$H3*I$2&gt;=$K$4
+High (orange):     =$H3*I$2&gt;=$K$3
+Medium (amber):    =$H3*I$2&gt;=$K$2
+Low (green):       =$H3*I$2&lt;$K$2</code></pre>
+<p>Tick "Stop if true" on each rule, or order them so the first match wins. Because the rules read the threshold cells, the colours move automatically if you change the bands.</p>
+
+<h2>Step 6: rank and act</h2>
+<p>Sort the list by score, largest first, and by impact on a tie, so a 4 x 3 supplier risk and a 3 x 4 budget risk are listed with the more severe one first. In Excel 365, <code>=SORTBY(B2:F16,E2:E16,-1,D2:D16,-1)</code> returns a ranked copy that updates on its own. Then add the columns that turn a list into a plan: an owner, the response (avoid, reduce, transfer or accept), the next action and a review date.</p>
+
+<h2>The weak spots of a risk matrix</h2>
+<ul>
+<li><strong>Rare, severe risks score low.</strong> Data loss at 1 x 5 scores 5, below bad weather at 3 x 3. Many teams treat any impact of 5 as at least High, whatever the score.</li>
+<li><strong>Scores are ordinal, not measurements.</strong> A 12 is not exactly twice as bad as a 6, so use the scores to sort and group, not to add up a "total risk".</li>
+<li><strong>Ratings drift.</strong> Re-score at every review; a risk that was "possible" a month ago may now be "likely".</li>
+<li><strong>The matrix is not the plan.</strong> A risk with no owner and no action is only a worry written down.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a 5x5 risk matrix?</h3>
+<p>A grid with likelihood (1 to 5) on one axis and impact (1 to 5) on the other. Each risk is placed in the cell for its two ratings, and the cell's score, likelihood x impact, decides whether it is Low, Medium, High or Critical. It turns a long risk list into a picture of where the serious risks are.</p>
+<h3>How do I calculate the risk score in Excel?</h3>
+<p>Multiply the two ratings: =C2*D2 with likelihood in C2 and impact in D2. Then turn the score into a rating with IFS, for example =IFS(E2&gt;=15,"Critical",E2&gt;=10,"High",E2&gt;=5,"Medium",TRUE,"Low"), keeping the thresholds in cells so you can change them later.</p>
+<h3>How do I count risks in each cell of the matrix?</h3>
+<p>Use COUNTIFS with the likelihood and impact of the cell: =COUNTIFS($C$2:$C$16,$H3,$D$2:$D$16,I$2) with likelihood values down column H and impact values across row 2. Fill it across five columns and down five rows to fill the whole grid.</p>
+<h3>What thresholds should a risk matrix use?</h3>
+<p>There is no standard; pick bands that suit how much risk your project or organisation will accept, and write them down. A common split is Low 1-4, Medium 5-9, High 10-14 and Critical 15-25. With those bands the example's eight risks are 1 Critical, 2 High, 3 Medium and 2 Low.</p>
+
+<h2>Score your own risks</h2>
+<p>To score and plot up to 15 risks without building the sheet, use the free <a href="../tools/risk-matrix-calculator.html">Risk Matrix Calculator</a>. To keep a full risk register with owners, actions, due dates and an issue log, the <a href="https://jhlabs.gumroad.com/" data-product="risk">Project Risk Register &amp; Issue Log</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only. Risk ratings are judgements; the example risks and scores are illustrative.</p>
+
+<aside class="note"><p>Related: <a href="project-task-tracker-excel-kanban-board.html">a project task tracker with a kanban view</a>, <a href="gantt-chart-excel-conditional-formatting.html">a Gantt chart with conditional formatting</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="excel-if-ifs-nested-if-and-or-examples.html">IF, nested IF and IFS</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

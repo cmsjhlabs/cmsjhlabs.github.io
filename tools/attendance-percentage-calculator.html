@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance Percentage Calculator for Staff or Students</title>
+<meta name="description" content="Free attendance percentage calculator for up to 20 staff or students: each person's %, who is below your threshold, days needed to recover and the team average.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/attendance-percentage-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Attendance Percentage Calculator for Staff or Students (Free) | JH Labs">
+<meta property="og:description" content="Free attendance percentage calculator for up to 20 staff or students: each person's %, who is below your threshold, days needed to recover and the team average.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/attendance-percentage-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Attendance Percentage Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/attendance-percentage-calculator.html",
+ "description": "Free attendance percentage calculator for up to 20 staff or students: each person's %, who is below your threshold, days needed to recover and the team average.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate attendance percentage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the days present by the days scheduled and multiply by 100. Someone present on 17 of 20 scheduled days has 17 / 20 x 100 = 85% attendance. Count only the days the person was expected to attend: leave out holidays, closures and approved leave if your policy excludes them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many days does someone need to get back above the threshold?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If they attend every day from now on, they need the smallest whole number of days x with (present + x) / (scheduled + x) at or above the threshold, which is x = (threshold x scheduled - present) / (1 - threshold), rounded up. At 17 of 20 and a 90% threshold that is (18 - 17) / 0.1 = 10 days: 27 of 30 is exactly 90%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between the team average and the overall rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The team average is the mean of each person's percentage, so everyone counts equally. The overall rate is total days present divided by total days scheduled, so people with more scheduled days count for more. For the example of five people, the average is 91.78% and the overall rate is 90 / 98 = 91.84%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can late arrivals count towards absence?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some schools and workplaces count a number of late arrivals as one absence. Enter that number as the late rule and each person's attendance is reduced accordingly. With 3 lates counted as one absence, Ben's 17 days present with 3 lates count as 16, so his attendance falls from 85% to 80% and he needs 20 full days to reach 90%."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Attendance Percentage Calculator</h1>
+<p>Work out the attendance percentage for a class, a team or a shift roster in one go. Enter up to 20 people with their scheduled days (or sessions) and the days they were present, plus late arrivals if you track them. Set your threshold, such as 90%, and the calculator shows each person's attendance, flags anyone below it, gives the number of full days they would need to get back to it, and works out the team average.</p>
+<section class="tool" aria-label="Attendance percentage calculator">
+<div class="grid2">
+<div><label for="threshold">Attendance threshold (%)</label><input id="threshold" type="number" min="0" max="100" step="any" inputmode="decimal" value="90"></div>
+<div><label for="lateRule">Late arrivals that count as one absence (optional)</label><input id="lateRule" type="number" min="1" step="1" inputmode="numeric" value=""></div>
+</div>
+<h3>People</h3>
+<div class="rows"><table id="people"><thead><tr><th>Name</th><th>Days scheduled</th><th>Days present</th><th>Times late</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oAvg">-</b><span id="lAvg">Team average attendance</span></div>
+<div><b id="oOverall">-</b><span id="lOverall">Overall attendance rate</span></div>
+<div><b id="oBelow">-</b><span id="lBelow">Below the threshold</span></div>
+<div><b id="oLow">-</b><span id="lLow">Lowest attendance</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Name</th><th>Present / scheduled</th><th>Absent</th><th>Late</th><th>Attendance</th><th>Status</th><th>Full days to reach threshold</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Attendance %</strong> = days present / days scheduled &times; 100. <strong>Days absent</strong> = scheduled &minus; present.</li>
+<li><strong>Late rule</strong> (optional): every N late arrivals count as one absence, so the days counted as present = present &minus; whole number of (lates / N).</li>
+<li><strong>Below threshold</strong> when the attendance % is under the threshold. Exactly on the threshold counts as meeting it.</li>
+<li><strong>Days to reach the threshold</strong>, if every following day is attended = (threshold &times; scheduled &minus; present) / (1 &minus; threshold), rounded up. At a 100% threshold, any absence can never be made up.</li>
+<li><strong>Team average</strong> = the mean of each person's %. <strong>Overall rate</strong> = all days present / all days scheduled.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Ava 19 of 20 (95%), Ben 17 of 20 (85%), Chloe 20 of 20 (100%), Dev 16 of 18 (88.89%) and Ella 18 of 20 (90%), with a 90% threshold. Ben and Dev are below it; Ella is exactly on it. Ben needs <strong>10</strong> full days to recover (27 of 30) and Dev <strong>2</strong> (18 of 20). The team average is <strong>91.78%</strong> and the overall rate is 90 of 98 days, <strong>91.84%</strong>.</p>
+<p class="meta">Attendance rules differ between schools, employers and regions, including which days count as scheduled and how authorised absences are treated: follow your own policy. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method step by step, with Excel formulas? Read <a href="../posts/how-to-calculate-attendance-percentage-excel.html">how to calculate attendance percentage in Excel</a>. To count the working days in a period first, use the <a href="working-days-calculator.html">working days calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate attendance percentage?</h3>
+<p>Divide the days present by the days scheduled and multiply by 100. Someone present on 17 of 20 scheduled days has 17 / 20 x 100 = 85% attendance. Count only the days the person was expected to attend: leave out holidays, closures and approved leave if your policy excludes them.</p>
+<h3>How many days does someone need to get back above the threshold?</h3>
+<p>If they attend every day from now on, they need the smallest whole number of days x with (present + x) / (scheduled + x) at or above the threshold, which is x = (threshold x scheduled - present) / (1 - threshold), rounded up. At 17 of 20 and a 90% threshold that is (18 - 17) / 0.1 = 10 days: 27 of 30 is exactly 90%.</p>
+<h3>What is the difference between the team average and the overall rate?</h3>
+<p>The team average is the mean of each person's percentage, so everyone counts equally. The overall rate is total days present divided by total days scheduled, so people with more scheduled days count for more. For the example of five people, the average is 91.78% and the overall rate is 90 / 98 = 91.84%.</p>
+<h3>Can late arrivals count towards absence?</h3>
+<p>Some schools and workplaces count a number of late arrivals as one absence. Enter that number as the late rule and each person's attendance is reduced accordingly. With 3 lates counted as one absence, Ben's 17 days present with 3 lates count as 16, so his attendance falls from 85% to 80% and he needs 20 full days to reach 90%.</p>
+<p>To log attendance day by day for a whole class or team, with monthly totals and the percentages filled in, the <a href="https://jhlabs.gumroad.com/" data-product="attendance">Attendance Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-attendance-percentage-excel.html">attendance percentage in Excel</a>, <a href="../posts/excel-gradebook-weighted-grades-missing-work-attendance.html">an Excel gradebook with attendance</a>, the <a href="working-days-calculator.html">working days calculator</a>, the <a href="pto-accrual-calculator.html">PTO accrual calculator</a>, the <a href="weighted-grade-calculator.html">weighted grade calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="attendance-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=AttendanceCalc,D=C.DEFAULTS,IDS=['threshold','lateRule'],OUT=['oAvg','oOverall','oBelow','oLow'];
+var LBL={threshold:'the threshold (0 to 100%)',lateRule:'the late rule (a whole number, 1 or more)',people:'the people (enter at least one with days scheduled and present)'};
+function p(n){return n==null||!isFinite(n)?'-':(Math.round(n*100)/100).toFixed(2)+'%'}
+var pb=$('people').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','Person '+(i+1)+' name'],['s','number','Person '+(i+1)+' days scheduled'],['p','number','Person '+(i+1)+' days present'],['l','number','Person '+(i+1)+' times late']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label',x[2]);if(x[1]==='number'){inp.min='0';inp.step='1';inp.inputMode='numeric'}td.appendChild(inp);tr.appendChild(td)});pb.appendChild(tr)}
+function read(){var o={people:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.people.push({name:$('n'+i).value,scheduled:$('s'+i).value,present:$('p'+i).value,late:$('l'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^person/.test(e)?'row '+e.slice(6)+' (whole days, scheduled above 0, present no more than scheduled, lates no more than present)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';$('lAvg').textContent='Team average attendance ('+r.count+' '+(r.count===1?'person':'people')+')';$('lOverall').textContent='Overall attendance rate ('+r.totalCounted+' of '+r.totalScheduled+' days)';
+$('lBelow').textContent='Below the '+r.threshold+'% threshold';$('lLow').textContent='Lowest attendance ('+r.lowest.name+')';
+[p(r.average),p(r.overall),r.belowCount+' of '+r.count,p(r.lowest.pct)].forEach(function(v,i){$(OUT[i]).textContent=v});
+r.rows.forEach(function(x){var tr=document.createElement('tr');[x.name,x.present+' / '+x.scheduled,x.absent,x.late+(x.lateAbsences?' (= '+x.lateAbsences+' absent)':''),p(x.pct),x.below?'Below':'OK',x.below?(x.daysNeeded==null?'not possible':x.daysNeeded):''].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});if(x.below)tr.cells[5].className='warn';tb.appendChild(tr)});
+$('note').textContent=(r.belowCount?'Below '+r.threshold+'%: '+r.below.join(', ')+'.':'Everyone is at or above '+r.threshold+'%.')+(r.lateRule?' Every '+r.lateRule+' late arrival'+(r.lateRule===1?'':'s')+' count as one absence.':'')}
+function set(v){IDS.forEach(function(k){if(k in v)$(k).value=v[k]});if(v.people)for(var i=0;i<C.MAX;i++){var x=v.people[i]||{};$('n'+i).value=x.name||'';$('s'+i).value=x.scheduled==null?'':x.scheduled;$('p'+i).value=x.present==null?'':x.present;$('l'+i).value=x.late==null?'':x.late}update()}
+$('clear').onclick=function(){set({people:[]})};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>
