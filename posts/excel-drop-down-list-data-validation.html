@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Drop-Down List: Data Validation, Dependent Lists, Fixes</title>
+<meta name="description" content="Make an Excel drop-down list from a range, typed list or table, build dependent drop-downs with INDIRECT, set error alerts, and fix lists that break.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-drop-down-list-data-validation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Drop-Down List in Excel: Data Validation, Dependent Lists and Fixes | JH Labs">
+<meta property="og:description" content="Make an Excel drop-down list from a range, typed list or table, build dependent drop-downs with INDIRECT, set error alerts, and fix lists that break.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-drop-down-list-data-validation.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Drop-Down List in Excel: Data Validation, Dependent Lists and Fixes",
+ "description": "Make an Excel drop-down list from a range, typed list or table, build dependent drop-downs with INDIRECT, set error alerts, and fix lists that break.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-drop-down-list-data-validation.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can a drop-down list use values from another sheet?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes. Click into the Source box, switch to the other sheet and select the range, or type a reference such as =Lists!$A$2:$A$6. A named range works too and is easier to read."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why can people still enter values that are not in my list?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Either the error alert style is Warning or Information instead of Stop, or the value was pasted in. Pasting replaces the validation rule along with the value. Use Circle Invalid Data or a COUNTIF check to find them."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make the drop-down list longer automatically?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Keep the options in an Excel table and point the list at a named range that refers to the table column. New rows added to the table then appear in the drop-down."}
+  },
+  {
+   "@type": "Question",
+   "name": "Do dependent drop-downs work without INDIRECT?",
+   "acceptedAnswer": {"@type": "Answer", "text": "In Microsoft 365 and Excel 2021 or later you can use FILTER in a helper cell and point the list at the spill range with the # operator. In older versions INDIRECT with named ranges is the usual method."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Drop-Down List in Excel: Data Validation, Dependent Lists and Fixes</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A drop-down list is the cheapest way to keep a spreadsheet clean. When a status column can only hold "To do", "Doing" or "Done", every <code>COUNTIF</code>, <code>SUMIFS</code> and pivot table built on it gives the right answer, because nobody types "done " with a trailing space or "Compelted". This guide covers the three ways to build a list, dependent drop-downs, error alerts, and why lists stop working. The steps are the same in Excel 2016, 2019, 2021, 2024 and Microsoft 365 on Windows; Excel for Mac and the web use the same Data Validation dialog with slightly different menus.</p>
+
+<h2>Method 1: a list typed into the rule</h2>
+<p>For a short list that rarely changes:</p>
+<ol>
+<li>Select the cells that should get the drop-down, for example D2:D200.</li>
+<li>Go to <strong>Data &gt; Data Validation</strong> (the icon in the Data Tools group).</li>
+<li>Under <strong>Allow</strong>, choose <strong>List</strong>.</li>
+<li>In <strong>Source</strong>, type the options separated by commas: <code>To do,Doing,Review,Done</code></li>
+<li>Leave <strong>In-cell dropdown</strong> ticked and click OK.</li>
+</ol>
+<p>The separator follows your regional list separator, so in some locales it is a semicolon. A typed list is limited to 255 characters, and changing it means editing the rule on every range that uses it, so move to a range once the list grows.</p>
+
+<h2>Method 2: a list from a range</h2>
+<p>Put the options on their own sheet, say a sheet called Lists, in A2:A6. In the Source box, type <code>=Lists!$A$2:$A$6</code> or click into the box and select the cells. Now editing a cell on the Lists sheet changes the drop-down everywhere.</p>
+<p>Better still, give the range a name. Select A2:A6, type <code>StatusList</code> in the Name Box (left of the formula bar) and press Enter. The Source then becomes <code>=StatusList</code>, which is easier to read and survives the Lists sheet being renamed.</p>
+
+<h2>Method 3: a list that grows (from a table)</h2>
+<p>A fixed range does not grow: add a sixth option in A7 and it will not appear. Turn the options into an Excel table instead (select them, <strong>Insert &gt; Table</strong>), name the table <code>tblStatus</code>, then define a name through <strong>Formulas &gt; Name Manager &gt; New</strong> with <code>Refers to: =tblStatus[Status]</code>. Point the drop-down at <code>=StatusList</code>. Many versions of Excel reject a table reference typed straight into the Source box, which is why the named range sits in between. New rows typed under the table now show up in the list automatically.</p>
+
+<h2>Dependent drop-downs with INDIRECT</h2>
+<p>A dependent list changes with another cell: pick a category in column B and column C only offers items from that category. The classic method uses one named range per category:</p>
+<table>
+<thead><tr><th>Name</th><th>Items</th></tr></thead>
+<tbody>
+<tr><td>Stationery</td><td>Notebook, Gel pens, Stapler</td></tr>
+<tr><td>Furniture</td><td>Desk, Chair, Shelf</td></tr>
+<tr><td>Tech</td><td>Monitor, Keyboard, Webcam</td></tr>
+</tbody></table>
+<ol>
+<li>On the Lists sheet, put each category's items in its own column with the category as the header.</li>
+<li>Select all three columns and use <strong>Formulas &gt; Create from Selection &gt; Top row</strong>. That creates the three names at once.</li>
+<li>Give column B a normal list of the three categories.</li>
+<li>Select C2:C200 and set its list Source to <code>=INDIRECT(B2)</code> (relative row, so each row reads its own category).</li>
+</ol>
+<p>Pick "Furniture" in B2 and C2 offers Desk, Chair and Shelf. Caveats worth knowing before you rely on it:</p>
+<ul>
+<li><strong>Names cannot contain spaces.</strong> "Office Supplies" becomes the name <code>Office_Supplies</code>, so use <code>=INDIRECT(SUBSTITUTE(B2," ","_"))</code>.</li>
+<li><strong>Changing the category does not clear the item.</strong> Switch B2 from Furniture to Tech and C2 still says "Desk". Flag mismatches with a helper column: <code>=IF(C2="","",COUNTIF(INDIRECT(SUBSTITUTE(B2," ","_")),C2)=0)</code> returns TRUE for a stale item.</li>
+<li><strong>INDIRECT is volatile</strong> and recalculates on every change. On a few hundred rows that is fine; on tens of thousands it can slow a workbook down.</li>
+<li><strong>Renaming a category</strong> means renaming its range too, or the second list goes blank.</li>
+</ul>
+<p>In Microsoft 365 and Excel 2021 or later there is a tidier way: keep one two-column table of Category and Item, put <code>=FILTER(tblItems[Item],tblItems[Category]=B2)</code> in a helper cell (say H2), and set the list Source to <code>=$H$2#</code>. The <code>#</code> refers to the whole spilled result. This works for one active row at a time, so INDIRECT is still the practical choice for a long column of dependent lists.</p>
+
+<h2>Error alerts and input messages</h2>
+<p>The <strong>Error Alert</strong> tab decides what happens when someone types a value that is not in the list:</p>
+<ul>
+<li><strong>Stop</strong> (the default) refuses the entry.</li>
+<li><strong>Warning</strong> asks "Continue?" and accepts it if they click Yes.</li>
+<li><strong>Information</strong> shows a note and accepts it anyway.</li>
+</ul>
+<p>Only Stop actually keeps the data clean. Write a short message such as "Choose a status from the list", which helps more than the default text. The <strong>Input Message</strong> tab shows a tooltip when the cell is selected, which is handy for shared sheets.</p>
+
+<h2>Finding bad values that got in anyway</h2>
+<p>Validation only checks typing. Values pasted over the cells, and values that were there before the rule was added, are not checked. Use <strong>Data &gt; Data Validation &gt; Circle Invalid Data</strong> to see them, or count them with a formula:</p>
+<pre><code>=SUMPRODUCT(--(D2:D11&lt;&gt;""),--(COUNTIF(StatusList,D2:D11)=0))</code></pre>
+<p>With the list To do, Doing, Review, Done and a column containing "Done", "done ", "Doing", "Compelted" and six valid entries, the formula returns 2: "done " (trailing space) and "Compelted". COUNTIF ignores case, so "done" alone would pass. Our guide to <a href="remove-duplicate-rows-csv.html">removing duplicate rows</a> also deals with values that differ only by case or stray spaces.</p>
+
+<h2>Copying and removing drop-downs</h2>
+<ul>
+<li><strong>Copy just the rule:</strong> copy a cell with the list, select the target cells, then <strong>Paste Special &gt; Validation</strong>. The values are left alone.</li>
+<li><strong>Find every cell with a rule:</strong> <strong>Home &gt; Find &amp; Select &gt; Data Validation</strong>.</li>
+<li><strong>Remove it:</strong> select the cells, open Data Validation and click <strong>Clear All</strong>. The values already chosen stay in the cells.</li>
+</ul>
+
+<h2>Why drop-down lists break</h2>
+<ul>
+<li><strong>The source rows were deleted</strong>, so the reference turns into <code>#REF!</code> and the list is empty. Check the Source box.</li>
+<li><strong>New options are outside the range.</strong> Use the table method so the range grows.</li>
+<li><strong>Blank entries at the bottom</strong> of the list come from a source range that includes empty cells. Trim the range or use a table.</li>
+<li><strong>The arrow is missing</strong> because In-cell dropdown was unticked, or the sheet is protected with the cells locked.</li>
+<li><strong>Values were pasted over the cells</strong>, which removes the rule. Teach people to use Paste Special &gt; Values, or reapply the rule.</li>
+<li><strong>Dependent list empty:</strong> the category text does not exactly match a range name, often because of a space or a renamed category.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Can a drop-down list use values from another sheet?</h3>
+<p>Yes. Click into the Source box, switch to the other sheet and select the range, or type a reference such as <code>=Lists!$A$2:$A$6</code>. A named range works too and is easier to read.</p>
+<h3>Why can people still enter values that are not in my list?</h3>
+<p>Either the error alert style is Warning or Information instead of Stop, or the value was pasted in. Pasting replaces the validation rule along with the value. Use Circle Invalid Data or a COUNTIF check to find them.</p>
+<h3>How do I make the drop-down list longer automatically?</h3>
+<p>Keep the options in an Excel table and point the list at a named range that refers to the table column. New rows added to the table then appear in the drop-down.</p>
+<h3>Do dependent drop-downs work without INDIRECT?</h3>
+<p>In Microsoft 365 and Excel 2021 or later you can use FILTER in a helper cell and point the list at the spill range with the # operator. In older versions INDIRECT with named ranges is the usual method.</p>
+
+<h2>See drop-downs in a working tracker</h2>
+<p>Status and category drop-downs are what make trackers like a <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">simple CRM pipeline</a> or an <a href="simple-inventory-tracking-excel-reorder-points.html">inventory list</a> reliable. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/phrkuz" data-product="crm">Simple CRM &amp; Sales Pipeline Tracker</a> (US$19) and the <a href="https://jhlabs.gumroad.com/l/fxsxjc" data-product="inventory">Small Business Inventory &amp; Stock Tracker</a> (both Excel templates) are available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">a simple CRM and sales pipeline</a>, <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking with reorder points</a>, <a href="project-task-tracker-excel-kanban-board.html">a project task tracker with a kanban board</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

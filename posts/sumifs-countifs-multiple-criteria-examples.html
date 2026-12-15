@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUMIFS and COUNTIFS with Multiple Criteria: Worked Examples</title>
+<meta name="description" content="SUMIFS and COUNTIFS with multiple criteria: dates between two days, wildcards, OR logic with SUM of SUMIFS, criteria in cells and common mistakes, tested.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/sumifs-countifs-multiple-criteria-examples.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="SUMIFS and COUNTIFS with Multiple Criteria: Dates, Wildcards, OR Logic and Common Mistakes | JH Labs">
+<meta property="og:description" content="SUMIFS and COUNTIFS with multiple criteria: dates between two days, wildcards, OR logic with SUM of SUMIFS, criteria in cells and common mistakes, tested.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/sumifs-countifs-multiple-criteria-examples.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "SUMIFS and COUNTIFS with Multiple Criteria: Dates, Wildcards, OR Logic and Common Mistakes",
+ "description": "SUMIFS and COUNTIFS with multiple criteria: dates between two days, wildcards, OR logic with SUM of SUMIFS, criteria in cells and common mistakes, tested.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/sumifs-countifs-multiple-criteria-examples.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the difference between SUMIF and SUMIFS?",
+   "acceptedAnswer": {"@type": "Answer", "text": "SUMIF takes one condition and puts the sum range last. SUMIFS takes one or more conditions and puts the sum range first. SUMIFS with a single condition does everything SUMIF does, so it is simpler to use SUMIFS everywhere."}
+  },
+  {
+   "@type": "Question",
+   "name": "How many criteria can SUMIFS have?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Up to 127 range and criteria pairs. In practice, more than four or five usually means a helper column or a pivot table would be clearer."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why does SUMIFS return 0 when I can see matching rows?",
+   "acceptedAnswer": {"@type": "Answer", "text": "The usual causes are numbers or dates stored as text, extra spaces in the data, or a comparison operator written without quotes. Check with ISTEXT and LEN on a matching row."}
+  },
+  {
+   "@type": "Question",
+   "name": "Does SUMIFS work in older Excel versions?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes. SUMIFS and COUNTIFS have been in Excel since 2007. Typing an array constant inside SUM of SUMIFS also works as a normal formula in every version."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>SUMIFS and COUNTIFS with Multiple Criteria: Dates, Wildcards, OR Logic and Common Mistakes</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p><code>SUMIFS</code> adds up the rows that meet every condition you give it, and <code>COUNTIFS</code> counts them. Between them they answer most "how much" and "how many" questions in a sales log, budget or timesheet without a pivot table. This guide runs every common case against one ten-row table, and every total below was checked in Python. Both functions work in Excel 2007 and later, including Microsoft 365.</p>
+
+<h2>The example data</h2>
+<p>A sales log with Date in A, Region in B, Rep in C, Product in D and Amount in E, rows 2 to 11:</p>
+<table>
+<thead><tr><th>A: Date</th><th>B: Region</th><th>C: Rep</th><th>D: Product</th><th>E: Amount</th></tr></thead>
+<tbody>
+<tr><td>4 Jan 2027</td><td>North</td><td>Ava</td><td>Widget</td><td>1,200</td></tr>
+<tr><td>9 Jan 2027</td><td>South</td><td>Ben</td><td>Gadget Pro</td><td>850</td></tr>
+<tr><td>15 Jan 2027</td><td>North</td><td>Cal</td><td>Widget</td><td>640</td></tr>
+<tr><td>22 Jan 2027</td><td>East</td><td>Ava</td><td>Gadget</td><td>410</td></tr>
+<tr><td>3 Feb 2027</td><td>North</td><td>Ava</td><td>Gadget Pro</td><td>980</td></tr>
+<tr><td>11 Feb 2027</td><td>South</td><td>Ben</td><td>Widget</td><td>720</td></tr>
+<tr><td>18 Feb 2027</td><td>East</td><td>Cal</td><td>Widget</td><td>530</td></tr>
+<tr><td>25 Feb 2027</td><td>North</td><td>Ben</td><td>Gadget</td><td>300</td></tr>
+<tr><td>2 Mar 2027</td><td>South</td><td>Ava</td><td>Widget</td><td>1,100</td></tr>
+<tr><td>10 Mar 2027</td><td>East</td><td>Ben</td><td>Gadget Pro</td><td>760</td></tr>
+</tbody></table>
+<p>Total sales are 7,490.</p>
+
+<h2>The syntax</h2>
+<pre><code>=SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)
+=COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], ...)</code></pre>
+<p>The sum range comes <strong>first</strong> in SUMIFS. That is the opposite of the older <code>SUMIF</code>, where it comes last, and it is the most common reason a formula copied from one to the other goes wrong. Every condition must be true for a row to count, so multiple criteria mean AND.</p>
+
+<h2>Two conditions: region and product</h2>
+<pre><code>=SUMIFS($E$2:$E$11,$B$2:$B$11,"North",$D$2:$D$11,"Widget")
+=COUNTIFS($B$2:$B$11,"North",$D$2:$D$11,"Widget")</code></pre>
+<p>Two rows match (1,200 and 640), so the sum is <strong>1,840</strong> and the count is <strong>2</strong>. Text criteria are not case-sensitive: "north" works too.</p>
+
+<h2>Put the criteria in cells</h2>
+<p>Typing "North" into the formula works once, but a summary table is easier when the criteria come from cells. With reps down H2:H4 (Ava, Ben, Cal) and regions across I1:K1 (North, South, East), one formula in I2 fills the whole grid:</p>
+<pre><code>=SUMIFS($E$2:$E$11,$C$2:$C$11,$H2,$B$2:$B$11,I$1)</code></pre>
+<table>
+<thead><tr><th>Rep</th><th>North</th><th>South</th><th>East</th></tr></thead>
+<tbody>
+<tr><td>Ava</td><td>2,180</td><td>1,100</td><td>410</td></tr>
+<tr><td>Ben</td><td>300</td><td>1,570</td><td>760</td></tr>
+<tr><td>Cal</td><td>640</td><td>0</td><td>530</td></tr>
+</tbody></table>
+<p>The grid adds back up to 7,490, which is a quick check that no row was missed. The <code>$</code> signs matter: <code>$H2</code> keeps the column fixed as you fill right, and <code>I$1</code> keeps the row fixed as you fill down.</p>
+
+<h2>Dates between two days</h2>
+<p>Use two conditions on the same date column, one for the start and one for the end. With 1 Feb 2027 in G1 and 28 Feb 2027 in G2:</p>
+<pre><code>=SUMIFS($E$2:$E$11,$A$2:$A$11,"&gt;="&amp;$G$1,$A$2:$A$11,"&lt;="&amp;$G$2)
+=COUNTIFS($A$2:$A$11,"&gt;="&amp;$G$1,$A$2:$A$11,"&lt;="&amp;$G$2)</code></pre>
+<p>February sales are <strong>2,530</strong> from <strong>4</strong> sales. Add a third pair, <code>$C$2:$C$11,"Ben"</code>, and the answer drops to 1,020 (720 + 300). The operator goes inside quotes and the cell is joined on with <code>&amp;</code>. Writing <code>"&gt;=G1"</code> compares against the text "G1" and returns 0.</p>
+<p>For a whole month, a tidy pattern is a start date in G1 and <code>"&lt;="&amp;EOMONTH($G$1,0)</code> for the end. If your dates include times, use <code>"&lt;"&amp;$G$2+1</code> for the end so sales late on the last day are not dropped.</p>
+
+<h2>Wildcards for partial matches</h2>
+<p><code>*</code> matches any number of characters and <code>?</code> matches exactly one:</p>
+<pre><code>Starts with Gadget: =SUMIFS($E$2:$E$11,$D$2:$D$11,"Gadget*")
+Ends with Pro:      =SUMIFS($E$2:$E$11,$D$2:$D$11,"*Pro")
+Exactly Gadget:     =SUMIFS($E$2:$E$11,$D$2:$D$11,"Gadget")</code></pre>
+<p>These return <strong>3,300</strong> (both Gadget and Gadget Pro), <strong>2,590</strong> (Gadget Pro only) and <strong>710</strong>. With the text in a cell, use <code>"*"&amp;G3&amp;"*"</code> for "contains". To match a real asterisk or question mark, put a tilde in front: <code>"~*"</code>.</p>
+
+<h2>OR logic: SUM of SUMIFS</h2>
+<p>SUMIFS only does AND. For "North <em>or</em> South", give it an array of criteria and wrap it in <code>SUM</code>:</p>
+<pre><code>=SUM(SUMIFS($E$2:$E$11,$B$2:$B$11,{"North","South"}))</code></pre>
+<p>SUMIFS runs once for each region (3,120 and 2,670) and SUM adds them: <strong>5,790</strong>. Combine it with an AND condition too. Ava's sales in North or South:</p>
+<pre><code>=SUM(SUMIFS($E$2:$E$11,$C$2:$C$11,"Ava",$B$2:$B$11,{"North","South"}))</code></pre>
+<p>That gives <strong>3,280</strong>. The same trick works with COUNTIFS. For "everything except East", a not-equal criterion is shorter: <code>=SUMIFS($E$2:$E$11,$B$2:$B$11,"&lt;&gt;East")</code> also gives 5,790.</p>
+<p>Be careful when the OR is across <strong>different columns</strong>. "Widget or an amount of 900 or more" with two SUMIFS added together gives 7,470, but the right answer is 5,170, because the two Widget sales over 900 (1,200 and 1,100) are counted twice. Use SUMPRODUCT instead, which tests each row once:</p>
+<pre><code>=SUMPRODUCT($E$2:$E$11*((($D$2:$D$11="Widget")+($E$2:$E$11&gt;=900))&gt;0))</code></pre>
+
+<h2>Number comparisons</h2>
+<pre><code>=SUMIFS($E$2:$E$11,$E$2:$E$11,"&gt;=750")
+=COUNTIFS($E$2:$E$11,"&gt;=750")</code></pre>
+<p>Five sales are 750 or more, worth <strong>4,890</strong>. The sum range can also be a criteria range, as here. <code>AVERAGEIFS</code> takes the same arguments: the average North sale is 780.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Ranges of different sizes.</strong> <code>E2:E11</code> with <code>B2:B10</code> returns <code>#VALUE!</code>. Whole-column references (<code>E:E</code>) or table columns avoid this.</li>
+<li><strong>Unquoted operators.</strong> <code>&gt;=750</code> must be written <code>"&gt;=750"</code>, and a cell reference must be joined with <code>&amp;</code>.</li>
+<li><strong>Numbers or dates stored as text</strong>, often from a CSV import. They look right but never match a numeric condition. <code>=ISTEXT(A2)</code> tells you; our guide to <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a> shows how to convert them.</li>
+<li><strong>Trailing spaces.</strong> "North " is not "North". Clean the data with <code>TRIM</code>.</li>
+<li><strong>Blank criteria cells.</strong> Excel treats a reference to an empty criteria cell as 0, so against a text column it matches nothing and the summary shows 0 when someone clears a filter cell. Use <code>IF($H$1="","*",$H$1)</code> as the criterion to mean "any text" when the cell is blank.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between SUMIF and SUMIFS?</h3>
+<p>SUMIF takes one condition and puts the sum range last. SUMIFS takes one or more conditions and puts the sum range first. SUMIFS with a single condition does everything SUMIF does, so it is simpler to use SUMIFS everywhere.</p>
+<h3>How many criteria can SUMIFS have?</h3>
+<p>Up to 127 range and criteria pairs. In practice, more than four or five usually means a helper column or a pivot table would be clearer.</p>
+<h3>Why does SUMIFS return 0 when I can see matching rows?</h3>
+<p>The usual causes are numbers or dates stored as text, extra spaces in the data, or a comparison operator written without quotes. Check with ISTEXT and LEN on a matching row.</p>
+<h3>Does SUMIFS work in older Excel versions?</h3>
+<p>Yes. SUMIFS and COUNTIFS have been in Excel since 2007. Typing an array constant inside SUM of SUMIFS also works as a normal formula in every version.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>Budget-versus-actual by category and expenses by month are SUMIFS at heart, as the <a href="monthly-budget-excel-track-spending.html">monthly budget tutorial</a> shows. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/ltldcd">Personal Budget &amp; Expense Tracker</a> and the <a href="https://jhlabs.gumroad.com/l/vtmvfb" data-product="expense">Business Expense &amp; Mileage Tracker</a> (US$15) are Excel templates in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="monthly-budget-excel-track-spending.html">a monthly budget in Excel</a>, <a href="excel-kpi-dashboard-this-year-vs-last-year.html">a KPI dashboard with SUMIFS</a>, the <a href="../tools/profit-margin-calculator.html">profit margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XLOOKUP vs VLOOKUP vs INDEX MATCH: Which to Use (Examples)</title>
+<meta name="description" content="XLOOKUP vs VLOOKUP vs INDEX MATCH with worked examples: syntax, exact and approximate match, left lookups, #N/A with IFNA, and which Excel versions work.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/xlookup-vs-vlookup-index-match.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="XLOOKUP vs VLOOKUP vs INDEX MATCH: Which to Use, with Worked Examples | JH Labs">
+<meta property="og:description" content="XLOOKUP vs VLOOKUP vs INDEX MATCH with worked examples: syntax, exact and approximate match, left lookups, #N/A with IFNA, and which Excel versions work.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/xlookup-vs-vlookup-index-match.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "XLOOKUP vs VLOOKUP vs INDEX MATCH: Which to Use, with Worked Examples",
+ "description": "XLOOKUP vs VLOOKUP vs INDEX MATCH with worked examples: syntax, exact and approximate match, left lookups, #N/A with IFNA, and which Excel versions work.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/xlookup-vs-vlookup-index-match.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Which Excel versions have XLOOKUP?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Microsoft 365, Excel 2021, Excel 2024 and Excel for the web. Excel 2019, 2016 and earlier do not have it; use INDEX and MATCH there."}
+  },
+  {
+   "@type": "Question",
+   "name": "Is INDEX MATCH faster than VLOOKUP?",
+   "acceptedAnswer": {"@type": "Answer", "text": "On normal-sized sheets the difference is too small to notice. Choose by flexibility and compatibility, not speed. For very large exact-match lookups, sorting the data and using an approximate or binary search is what really saves time."}
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my VLOOKUP return the wrong value?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Usually because the last argument was left out, so VLOOKUP did an approximate match on unsorted data. Add FALSE as the fourth argument for an exact match."}
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use IFNA or IFERROR around a lookup?",
+   "acceptedAnswer": {"@type": "Answer", "text": "IFNA. It only catches the not-found error, so typos in the formula such as #REF! or #NAME? still show up instead of being hidden."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>XLOOKUP vs VLOOKUP vs INDEX MATCH: Which to Use, with Worked Examples</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Excel has three common ways to look up a value in a table: <code>VLOOKUP</code>, the <code>INDEX</code> and <code>MATCH</code> pair, and the newer <code>XLOOKUP</code>. All three can answer "what is the price of product P-104?", but they behave differently when the answer is to the left, when nothing matches, or when the file is opened in an older version of Excel. This guide runs the same small table through each one. Every result below was checked in Python.</p>
+
+<h2>The example table</h2>
+<p>A product list on a sheet with SKU in A, product in B, category in C and price in D, rows 2 to 6:</p>
+<table>
+<thead><tr><th>Row</th><th>A: SKU</th><th>B: Product</th><th>C: Category</th><th>D: Price</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>P-101</td><td>Notebook</td><td>Stationery</td><td>4.50</td></tr>
+<tr><td>3</td><td>P-102</td><td>Desk lamp</td><td>Office</td><td>32.00</td></tr>
+<tr><td>4</td><td>P-103</td><td>Stapler</td><td>Office</td><td>12.00</td></tr>
+<tr><td>5</td><td>P-104</td><td>Gel pens (10)</td><td>Stationery</td><td>6.75</td></tr>
+<tr><td>6</td><td>P-105</td><td>Monitor stand</td><td>Office</td><td>45.00</td></tr>
+</tbody></table>
+<p>The SKU to look up is typed in F2. In every example F2 holds <code>P-104</code> and the right answer is 6.75.</p>
+
+<h2>The syntax side by side</h2>
+<pre><code>VLOOKUP: =VLOOKUP(F2,$A$2:$D$6,4,FALSE)
+INDEX/MATCH: =INDEX($D$2:$D$6,MATCH(F2,$A$2:$A$6,0))
+XLOOKUP: =XLOOKUP(F2,$A$2:$A$6,$D$2:$D$6)</code></pre>
+<p>All three return 6.75. The differences are in the details:</p>
+<ul>
+<li><strong>VLOOKUP</strong> takes the whole table and a column number (4 = the fourth column). Its last argument defaults to TRUE, an approximate match, so you must type <code>FALSE</code> for an exact match.</li>
+<li><strong>MATCH</strong> finds the position of P-104 in column A (4th row of the range) and <strong>INDEX</strong> returns the 4th value of column D. The <code>0</code> in MATCH means exact; leaving it out also defaults to approximate.</li>
+<li><strong>XLOOKUP</strong> takes the column to search and the column to return as two separate ranges, and defaults to an exact match.</li>
+</ul>
+<p>The column number is VLOOKUP's weak spot. Insert a "Supplier" column between B and C and the price moves to column E, but the formula still asks for column 4, so it quietly returns the category instead. INDEX/MATCH and XLOOKUP point at the price column itself, so they adjust when columns move.</p>
+
+<h2>Left lookups</h2>
+<p>Now go the other way: you know the product name, "Desk lamp", and want its SKU. The SKU is to the left of the name, which VLOOKUP cannot do, because it always searches the first column of the table and returns something to the right.</p>
+<pre><code>INDEX/MATCH: =INDEX($A$2:$A$6,MATCH("Desk lamp",$B$2:$B$6,0))
+XLOOKUP: =XLOOKUP("Desk lamp",$B$2:$B$6,$A$2:$A$6)</code></pre>
+<p>Both return P-102. This is the main reason INDEX/MATCH became the standard advice before XLOOKUP existed.</p>
+
+<h2>Approximate match for tiers and bands</h2>
+<p>Approximate match is for bands such as discount tiers, tax brackets or grade boundaries. Put the lower limit of each band in a small table (H2:I5):</p>
+<table>
+<thead><tr><th>H: Order from</th><th>I: Discount</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0%</td></tr>
+<tr><td>100</td><td>5%</td></tr>
+<tr><td>250</td><td>8%</td></tr>
+<tr><td>500</td><td>10%</td></tr>
+</tbody></table>
+<p>For an order of 320 in K2:</p>
+<pre><code>VLOOKUP: =VLOOKUP(K2,$H$2:$I$5,2,TRUE)
+INDEX/MATCH: =INDEX($I$2:$I$5,MATCH(K2,$H$2:$H$5,1))
+XLOOKUP: =XLOOKUP(K2,$H$2:$H$5,$I$2:$I$5,,-1)</code></pre>
+<p>Each finds the largest limit that is not more than 320, which is 250, and returns 8%: a discount of 25.60. An order of exactly 250 also gets 8%, 99.99 gets 0% and 1,200 gets 10%. VLOOKUP with TRUE and MATCH with 1 need the limits sorted smallest to largest, or they return wrong answers with no error. XLOOKUP's match mode <code>-1</code> (exact or next smaller) works on unsorted data too.</p>
+
+<h2>Handling #N/A with IFNA and IFERROR</h2>
+<p>Look up a SKU that is not in the list, such as P-109, and all three return <code>#N/A</code>. That error is useful (it tells you something is missing) but it looks bad on a report and breaks any <code>SUM</code> that includes it. Wrap the lookup to show something clearer:</p>
+<pre><code>=IFNA(VLOOKUP(F2,$A$2:$D$6,4,FALSE),"Not found")
+=IFNA(INDEX($D$2:$D$6,MATCH(F2,$A$2:$A$6,0)),"Not found")
+=XLOOKUP(F2,$A$2:$A$6,$D$2:$D$6,"Not found")</code></pre>
+<p>XLOOKUP has the fallback built in as its fourth argument. Prefer <code>IFNA</code> to <code>IFERROR</code>: IFERROR also hides <code>#REF!</code> and <code>#NAME?</code>, which usually mean the formula itself is broken. If a lookup returns #N/A for a value you can see in the list, check for a trailing space or a number stored as text; <code>=LEN(A5)</code> or <code>=ISTEXT(A5)</code> will show it.</p>
+
+<h2>First or last match</h2>
+<p>When a value appears more than once, all three return the first match. For an order log where Kim ordered on 1, 8 and 15 March (120, 210 and 95), a lookup of "Kim" returns 120. To get the latest order instead, XLOOKUP can search from the bottom with search mode <code>-1</code>:</p>
+<pre><code>=XLOOKUP("Kim",$B$2:$B$6,$C$2:$C$6,,0,-1)</code></pre>
+<p>That returns 95. In older versions, <code>=LOOKUP(2,1/($B$2:$B$6="Kim"),$C$2:$C$6)</code> does the same job as a normal formula.</p>
+
+<h2>Compatibility: which version do you have?</h2>
+<p>XLOOKUP is available in Microsoft 365, Excel 2021, Excel 2024 and Excel for the web. It is not in Excel 2019, 2016 or earlier. If you send a workbook that uses XLOOKUP to someone on Excel 2019, the formula appears with an <code>_xlfn.</code> prefix and returns <code>#NAME?</code> once it recalculates. VLOOKUP and INDEX/MATCH work in every version.</p>
+
+<h2>Which one should you use?</h2>
+<ul>
+<li><strong>Everyone has Excel 2021 or Microsoft 365:</strong> use XLOOKUP. It is shorter, exact by default, looks left, has a built-in fallback and can search from the bottom.</li>
+<li><strong>The file goes to people on older versions:</strong> use INDEX/MATCH. It does everything above except the built-in fallback, which IFNA covers.</li>
+<li><strong>Quick one-off lookup in a fixed table:</strong> VLOOKUP is fine, as long as you always type <code>FALSE</code> and the answer is to the right.</li>
+</ul>
+<p>For more formulas in the same style, the <a href="excel-formulas-small-business-cheat-sheet.html">Excel formulas cheat sheet</a> covers SUMIFS, EOMONTH, NETWORKDAYS and more, and the <a href="track-freelance-hours-invoice-excel.html">freelance invoice tutorial</a> uses INDEX/MATCH to pull rates into invoice line items.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Which Excel versions have XLOOKUP?</h3>
+<p>Microsoft 365, Excel 2021, Excel 2024 and Excel for the web. Excel 2019, 2016 and earlier do not have it; use INDEX and MATCH there.</p>
+<h3>Is INDEX MATCH faster than VLOOKUP?</h3>
+<p>On normal-sized sheets the difference is too small to notice. Choose by flexibility and compatibility, not speed. For very large exact-match lookups, sorting the data and using an approximate or binary search is what really saves time.</p>
+<h3>Why does my VLOOKUP return the wrong value?</h3>
+<p>Usually because the last argument was left out, so VLOOKUP did an approximate match on unsorted data. Add FALSE as the fourth argument for an exact match.</p>
+<h3>Should I use IFNA or IFERROR around a lookup?</h3>
+<p>IFNA. It only catches the not-found error, so typos in the formula such as #REF! or #NAME? still show up instead of being hidden.</p>
+
+<h2>Put lookups to work</h2>
+<p>Lookups are what join a price list to an invoice or a target to a monthly result. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/cncor">Freelancer Invoice &amp; Time Tracker</a> and the <a href="https://jhlabs.gumroad.com/l/mdxsm">Small Business KPI Scorecard</a> (both Excel templates) are available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="excel-formulas-small-business-cheat-sheet.html">Excel formulas every small business needs</a>, <a href="track-freelance-hours-invoice-excel.html">freelance hours and invoices in Excel</a>, the <a href="../tools/invoice-generator.html">free invoice generator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

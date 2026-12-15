@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Conditional Formatting with Formulas: Rules That Work</title>
+<meta name="description" content="Excel conditional formatting with formulas: $ anchoring, overdue dates, whole-row highlights, top N, duplicates, icon sets vs formulas and rule order.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-conditional-formatting-formula-rules.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel Conditional Formatting with Formulas: Overdue Dates, Whole Rows, Top N and Duplicates | JH Labs">
+<meta property="og:description" content="Excel conditional formatting with formulas: $ anchoring, overdue dates, whole-row highlights, top N, duplicates, icon sets vs formulas and rule order.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-conditional-formatting-formula-rules.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel Conditional Formatting with Formulas: Overdue Dates, Whole Rows, Top N and Duplicates",
+ "description": "Excel conditional formatting with formulas: $ anchoring, overdue dates, whole-row highlights, top N, duplicates, icon sets vs formulas and rule order.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-conditional-formatting-formula-rules.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does my conditional formatting formula highlight the wrong rows?",
+   "acceptedAnswer": {"@type": "Answer", "text": "The formula is written for the top-left cell of the Applies to range. If the range starts at row 2 but the formula refers to row 1, or the column is not locked with a dollar sign, every cell checks the wrong place."}
+  },
+  {
+   "@type": "Question",
+   "name": "Can a conditional formatting rule refer to another sheet?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Yes, in Excel 2010 and later you can refer to another sheet directly. A named range also works and keeps the rule easier to read."}
+  },
+  {
+   "@type": "Question",
+   "name": "Does conditional formatting slow Excel down?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Many overlapping rules on large ranges can. Copying and pasting rows often splits one rule into dozens of fragments, so check Manage Rules now and then and merge them back into one rule per range."}
+  },
+  {
+   "@type": "Question",
+   "name": "How do I highlight dates in the next 7 days?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Use a formula rule such as =AND($C2>=TODAY(),$C2<=TODAY()+7) on the rows you want to colour, and add a status check so finished items are not highlighted."}
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel Conditional Formatting with Formulas: Overdue Dates, Whole Rows, Top N and Duplicates</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>The built-in conditional formatting presets (greater than, top 10, duplicate values) only look at the cell being formatted. A <strong>formula rule</strong> can look anywhere: colour a whole row when its due date has passed, flag a task only if it is not finished, or highlight the top three by a different column. Once you understand how the <code>$</code> signs work in those formulas, every rule below takes a minute. Formula rules work in every version since Excel 2010, including Microsoft 365, and the results below were checked in Python.</p>
+
+<h2>The example table</h2>
+<p>A task list with Task in A, Owner in B, Due date in C, Status in D and Hours in E, rows 2 to 9. Today's date goes in <code>$H$1</code> with <code>=TODAY()</code>; for the example it is fixed at Monday 15 March 2027.</p>
+<table>
+<thead><tr><th>Row</th><th>A: Task</th><th>B: Owner</th><th>C: Due</th><th>D: Status</th><th>E: Hours</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Quote for Lee</td><td>Ana</td><td>10 Mar</td><td>Done</td><td>3</td></tr>
+<tr><td>3</td><td>Order stock</td><td>Ben</td><td>12 Mar</td><td>Doing</td><td>5</td></tr>
+<tr><td>4</td><td>Update website</td><td>Cara</td><td>14 Mar</td><td>To do</td><td>8</td></tr>
+<tr><td>5</td><td>Payroll</td><td>Ana</td><td>15 Mar</td><td>To do</td><td>2</td></tr>
+<tr><td>6</td><td>Order stock</td><td>Cara</td><td>18 Mar</td><td>To do</td><td>4</td></tr>
+<tr><td>7</td><td>Tax return</td><td>Ben</td><td>21 Mar</td><td>Doing</td><td>12</td></tr>
+<tr><td>8</td><td>Client call</td><td>Ana</td><td>22 Mar</td><td>To do</td><td>1</td></tr>
+<tr><td>9</td><td>Stocktake</td><td>Cara</td><td>31 Mar</td><td>To do</td><td>6</td></tr>
+</tbody></table>
+
+<h2>How to add a formula rule</h2>
+<ol>
+<li>Select the range to format, starting from the top-left cell. For whole rows, select A2:E9.</li>
+<li>Go to <strong>Home &gt; Conditional Formatting &gt; New Rule</strong>.</li>
+<li>Choose <strong>Use a formula to determine which cells to format</strong>.</li>
+<li>Type a formula that returns TRUE or FALSE <em>for the top-left cell</em> (A2 here), click <strong>Format</strong>, pick a fill and click OK.</li>
+</ol>
+<p>Excel then applies the formula to every other cell in the range as if you had copied it there, adjusting any reference that is not locked with <code>$</code>.</p>
+
+<h2>Anchoring with $: the one thing to get right</h2>
+<p>The formula is written for A2 but copied to A2:E9, so think about which part should move:</p>
+<table>
+<thead><tr><th>Reference</th><th>Across columns</th><th>Down rows</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td><code>$C2</code></td><td>stays C</td><td>moves</td><td>whole-row rules based on one column</td></tr>
+<tr><td><code>C2</code></td><td>moves</td><td>moves</td><td>formatting each cell by its own value</td></tr>
+<tr><td><code>$H$1</code></td><td>stays</td><td>stays</td><td>a single input such as today's date</td></tr>
+<tr><td><code>C$2</code></td><td>moves</td><td>stays</td><td>rules driven by a header row, as in a Gantt chart</td></tr>
+</tbody></table>
+<p>The two classic mistakes: writing <code>=C2&lt;$H$1</code> for a whole-row rule, so cell B2 checks D2, C2 checks E2 and so on, and cells in the same row disagree, and writing <code>=$C$2&lt;$H$1</code>, which makes every row follow row 2. Lock the column, leave the row free.</p>
+
+<h2>Highlight overdue tasks (whole row)</h2>
+<p>A task is overdue when its due date is before today and it is not done:</p>
+<pre><code>=AND($C2&lt;$H$1,$D2&lt;&gt;"Done")</code></pre>
+<p>Apply it to A2:E9 with a light red fill. Rows 3 (Order stock, due 12 March) and 4 (Update website, 14 March) turn red. Row 2 is past due as well but is Done, so it stays plain. Without the status check, finished work would stay red forever.</p>
+
+<h2>Due in the next 7 days</h2>
+<pre><code>=AND($D2&lt;&gt;"Done",$C2&gt;=$H$1,$C2&lt;=$H$1+7)</code></pre>
+<p>With an amber fill, this marks rows 5 to 8: Payroll (due today), Order stock (18 March), Tax return (21 March) and Client call (22 March, exactly seven days out). Stocktake on 31 March is outside the window. Because the overdue rule uses <code>&lt;</code> today and this one uses <code>&gt;=</code> today, no row can be both. You can type <code>TODAY()</code> into the rule instead of <code>$H$1</code>; a cell is easier to test, because you can change the date and watch the colours move.</p>
+
+<h2>Top N by a value</h2>
+<p>The built-in <strong>Top 10 Items</strong> preset only formats the cells it is applied to. To colour the whole row of the three biggest tasks by hours:</p>
+<pre><code>=$E2&gt;=LARGE($E$2:$E$9,3)</code></pre>
+<p>The third-largest value is 6, so rows 7 (12 hours), 4 (8 hours) and 9 (6 hours) are highlighted. Put N in a cell, say <code>$H$2</code>, and use <code>LARGE($E$2:$E$9,$H$2)</code> to change it on the fly. If two tasks tie for third place, both are highlighted, so "top 3" can show four rows. For the bottom N, use <code>SMALL</code> and <code>&lt;=</code>.</p>
+
+<h2>Duplicates</h2>
+<p><strong>Highlight Cells Rules &gt; Duplicate Values</strong> works for a single column. A formula gives more control:</p>
+<pre><code>Every copy:          =COUNTIF($A$2:$A$9,$A2)&gt;1
+Only repeat entries: =COUNTIF($A$2:$A2,$A2)&gt;1</code></pre>
+<p>The first marks both "Order stock" rows (3 and 6). The second uses a range that grows as it goes down (<code>$A$2:$A2</code>), so only row 6, the second occurrence, is flagged; that is the one you would usually delete. COUNTIF is not case-sensitive and treats "Order stock " with a trailing space as different. To check duplicates across two columns, such as the same task for the same owner, use <code>=COUNTIFS($A$2:$A$9,$A2,$B$2:$B$9,$B2)&gt;1</code>, which flags nothing here because the two Order stock tasks have different owners.</p>
+
+<h2>Icon sets vs formula rules</h2>
+<p>Icon sets, data bars and colour scales are drawn from the cell's own number. You cannot give an icon set a TRUE/FALSE formula the way you can a fill rule. When the icon should depend on other columns, add a helper column that turns the logic into a number, then put the icon set on that column:</p>
+<pre><code>=IF(AND($C2&lt;$H$1,$D2&lt;&gt;"Done"),1,IF(AND($D2&lt;&gt;"Done",$C2&lt;=$H$1+7),2,3))</code></pre>
+<p>Use a three-icon set with "Reverse Icon Order" so 1 is red and 3 is green, and tick <strong>Show Icon Only</strong>. For a straight numeric scale (hours, % complete, sales) the icon set or data bar on its own is the quicker choice. For anything with "and" or "unless" in it, use a formula.</p>
+
+<h2>Rule order and conflicts</h2>
+<p>Open <strong>Home &gt; Conditional Formatting &gt; Manage Rules</strong> and set "Show formatting rules for" to <strong>This Worksheet</strong> to see every rule. Rules are checked top to bottom, and when two rules set the same property, such as fill colour, the higher one wins. Row 4 is both overdue and in the top 3 by hours: if the overdue rule sits above the top-3 rule, it shows red. Formats that do not clash, such as a red fill from one rule and bold text from another, both apply. Ticking <strong>Stop If True</strong> on a rule (Windows) stops lower rules from being checked for cells where it is true.</p>
+<p>Check the <strong>Applies to</strong> column too. Inserting and pasting rows often splits one rule into many fragments such as <code>=$A$2:$E$5,$A$7:$E$9</code>. Delete the extras and set one range for each rule.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why does my conditional formatting formula highlight the wrong rows?</h3>
+<p>The formula is written for the top-left cell of the Applies to range. If the range starts at row 2 but the formula refers to row 1, or the column is not locked with a dollar sign, every cell checks the wrong place.</p>
+<h3>Can a conditional formatting rule refer to another sheet?</h3>
+<p>Yes, in Excel 2010 and later you can refer to another sheet directly. A named range also works and keeps the rule easier to read.</p>
+<h3>Does conditional formatting slow Excel down?</h3>
+<p>Many overlapping rules on large ranges can. Copying and pasting rows often splits one rule into dozens of fragments, so check Manage Rules now and then and merge them back into one rule per range.</p>
+<h3>How do I highlight dates in the next 7 days?</h3>
+<p>Use a formula rule such as <code>=AND($C2&gt;=TODAY(),$C2&lt;=TODAY()+7)</code> on the rows you want to colour, and add a status check so finished items are not highlighted.</p>
+
+<h2>See the rules in a finished workbook</h2>
+<p>The same techniques draw the bars in a <a href="gantt-chart-excel-conditional-formatting.html">Gantt chart</a> and the ticks in a <a href="habit-tracker-excel-streaks-conditional-formatting.html">habit tracker</a>. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/uviysk">Project Planner with Gantt Chart</a> and the <a href="https://jhlabs.gumroad.com/l/vluav" data-product="habit">Habit &amp; Goal Tracker 2027</a> (US$9) are Excel templates in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="gantt-chart-excel-conditional-formatting.html">a Gantt chart with conditional formatting</a>, <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, <a href="project-task-tracker-excel-kanban-board.html">a project task tracker with a kanban board</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
