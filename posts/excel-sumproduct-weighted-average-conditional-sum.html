@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel SUMPRODUCT: Weighted Averages and Conditional Sums</title>
+<meta name="description" content="Excel SUMPRODUCT explained with tested results: weighted averages and grades, units x price totals, conditional sums with AND and OR, and counts.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-sumproduct-weighted-average-conditional-sum.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Excel SUMPRODUCT Explained: Weighted Averages, Conditional Sums and Counts | JH Labs">
+<meta property="og:description" content="Excel SUMPRODUCT explained with tested results: weighted averages and grades, units x price totals, conditional sums with AND and OR, and counts.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-sumproduct-weighted-average-conditional-sum.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Excel SUMPRODUCT Explained: Weighted Averages, Conditional Sums and Counts",
+ "description": "Excel SUMPRODUCT explained with tested results: weighted averages and grades, units x price totals, conditional sums with AND and OR, and counts.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-sumproduct-weighted-average-conditional-sum.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate a weighted average in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =SUMPRODUCT(weights,values)/SUM(weights). With weights of 20%, 15%, 25% and 40% and scores of 85, 92, 74 and 81, =SUMPRODUCT(B2:B5,C2:C5)/SUM(B2:B5) returns 81.7, while a simple average would give 83."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I sum with conditions using SUMPRODUCT?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply each condition, in brackets, by the values: =SUMPRODUCT((B2:B9=\"North\")*D2:D9*E2:E9) returns North revenue of 174 in the example. Multiplying conditions means AND; adding them and testing >0 means OR."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between SUMPRODUCT and SUMIFS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "SUMIFS adds one column of values for rows that meet criteria and is faster. SUMPRODUCT can multiply columns, such as units by price, and can test a calculated value such as MONTH(A2:A9)=11, which SUMIFS cannot."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does SUMPRODUCT return #VALUE!?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually the ranges are different sizes, or a range multiplied with * contains text such as a header. Make every range the same size, and use commas between plain ranges so text is treated as zero."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Excel SUMPRODUCT Explained: Weighted Averages, Conditional Sums and Counts</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>SUMPRODUCT multiplies ranges together row by row and adds up the results. That one idea covers three everyday jobs: weighted averages (grades, average price paid), totals that need a multiplication first (units &times; price), and conditional sums and counts that SUMIFS cannot handle, such as "month is November" or "North <em>or</em> Widget". This guide works through each with two small tables and gives the result of every formula. All of them were entered in a real .xlsx file and recalculated in LibreOffice to confirm the numbers. SUMPRODUCT works in every Excel version, on Windows and Mac, with no Ctrl+Shift+Enter.</p>
+
+<h2>How it works</h2>
+<pre><code>=SUMPRODUCT(array1, [array2], ...)</code></pre>
+<p>With two ranges, SUMPRODUCT multiplies the first item of each, then the second item of each, and so on, and returns the sum. <code>=SUMPRODUCT(B2:B5,C2:C5)</code> is the same as <code>=B2*C2+B3*C3+B4*C4+B5*C5</code>, but it does not get longer as the list grows. The ranges must be the same size and shape, or the result is #VALUE!.</p>
+
+<h2>Weighted average: a course grade</h2>
+<p>A grade where each component counts for a different share:</p>
+<table>
+<thead><tr><th>Row</th><th>A: Component</th><th>B: Weight</th><th>C: Score</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Assignments</td><td>20%</td><td>85</td></tr>
+<tr><td>3</td><td>Quizzes</td><td>15%</td><td>92</td></tr>
+<tr><td>4</td><td>Midterm</td><td>25%</td><td>74</td></tr>
+<tr><td>5</td><td>Final exam</td><td>40%</td><td>81</td></tr>
+</tbody></table>
+<pre><code>=SUMPRODUCT(B2:B5,C2:C5)</code></pre>
+<p>That is 0.20 &times; 85 + 0.15 &times; 92 + 0.25 &times; 74 + 0.40 &times; 81 = 17 + 13.8 + 18.5 + 32.4 = <strong>81.7</strong>. A plain <code>=AVERAGE(C2:C5)</code> gives 83, because it treats the low midterm the same as the quizzes. The general weighted average formula divides by the total weight:</p>
+<pre><code>=SUMPRODUCT(B2:B5,C2:C5)/SUM(B2:B5)</code></pre>
+<p>Here the weights add up to 100%, so dividing changes nothing and the result is still 81.7. Dividing matters when the weights do not total 100%: before the final exam is sat, <code>=SUMPRODUCT(B2:B4,C2:C4)/SUM(B2:B4)</code> = 49.3 / 0.6 = <strong>82.17</strong> is the grade so far. Without the division you would get 49.3, which looks like a fail. To skip any component that has no score yet, without editing ranges, test for blanks inside the formula:</p>
+<pre><code>=SUMPRODUCT((C2:C5&lt;&gt;"")*B2:B5,C2:C5)/SUMPRODUCT((C2:C5&lt;&gt;"")*B2:B5)</code></pre>
+<p>With every score filled in it returns 81.7, and with the final exam left blank it returns 82.17. Weights can be whole numbers too (20, 15, 25, 40) as long as you divide by their sum. For the full set of grade scenarios, such as what you need on the final, see the <a href="weighted-grade-calculator-formula-final-exam.html">weighted grade formula guide</a> or try the free <a href="../tools/weighted-grade-calculator.html">weighted grade calculator</a>.</p>
+
+<h2>Totals that need a multiplication: units &times; price</h2>
+<p>The second table is a sales list with Date in A, Region in B, Product in C, Units in D and Price in E:</p>
+<table>
+<thead><tr><th>Row</th><th>A: Date</th><th>B: Region</th><th>C: Product</th><th>D: Units</th><th>E: Price</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>14 Oct 2026</td><td>North</td><td>Widget</td><td>10</td><td>4.50</td></tr>
+<tr><td>3</td><td>21 Oct 2026</td><td>South</td><td>Gadget</td><td>4</td><td>12.00</td></tr>
+<tr><td>4</td><td>3 Nov 2026</td><td>North</td><td>Gadget</td><td>6</td><td>11.50</td></tr>
+<tr><td>5</td><td>10 Nov 2026</td><td>West</td><td>Widget</td><td>25</td><td>4.20</td></tr>
+<tr><td>6</td><td>18 Nov 2026</td><td>South</td><td>Widget</td><td>8</td><td>4.50</td></tr>
+<tr><td>7</td><td>25 Nov 2026</td><td>North</td><td>Gizmo</td><td>3</td><td>20.00</td></tr>
+<tr><td>8</td><td>2 Dec 2026</td><td>West</td><td>Gadget</td><td>5</td><td>12.00</td></tr>
+<tr><td>9</td><td>9 Dec 2026</td><td>South</td><td>Gizmo</td><td>2</td><td>21.00</td></tr>
+</tbody></table>
+<p>Total revenue with no helper column: <code>=SUMPRODUCT(D2:D9,E2:E9)</code> returns <strong>465</strong>.</p>
+<p>The average price actually paid per unit is a weighted average too, weighted by units: <code>=SUMPRODUCT(D2:D9,E2:E9)/SUM(D2:D9)</code> = 465 / 63 = <strong>7.38</strong>. The simple <code>=AVERAGE(E2:E9)</code> returns 11.21, which overstates it because the cheap Widgets sold in the largest numbers.</p>
+
+<h2>Conditional sums: TRUE and FALSE as 1 and 0</h2>
+<p>A comparison such as <code>C2:C9="Widget"</code> returns a list of TRUE and FALSE values. Multiplying turns them into 1 and 0, so rows that fail the test become zero and drop out of the sum:</p>
+<table>
+<thead><tr><th>Question</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Widget revenue</td><td><code>=SUMPRODUCT((C2:C9="Widget")*D2:D9*E2:E9)</code></td><td>186</td></tr>
+<tr><td>North revenue</td><td><code>=SUMPRODUCT((B2:B9="North")*D2:D9*E2:E9)</code></td><td>174</td></tr>
+<tr><td>North AND Gadget</td><td><code>=SUMPRODUCT((B2:B9="North")*(C2:C9="Gadget")*D2:D9*E2:E9)</code></td><td>69</td></tr>
+<tr><td>November revenue</td><td><code>=SUMPRODUCT((MONTH(A2:A9)=11)*D2:D9*E2:E9)</code></td><td>270</td></tr>
+<tr><td>November units</td><td><code>=SUMPRODUCT((MONTH(A2:A9)=11)*D2:D9)</code></td><td>42</td></tr>
+</tbody></table>
+<p>Each condition in its own brackets, multiplied, means AND. The November row shows the main advantage over SUMIFS: SUMPRODUCT can apply a function such as MONTH, YEAR or LEFT to a whole column before testing it. SUMIFS can only compare cells as they are, and has no way to multiply units by price without a helper column. (MONTH ignores the year, so add <code>*(YEAR(A2:A9)=2026)</code> if the data spans several years.) For straightforward totals of one column, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> is faster and easier to read.</p>
+
+<h2>Conditional weighted average</h2>
+<p>Combine the two ideas to get the average price paid for one product:</p>
+<pre><code>=SUMPRODUCT((C2:C9="Widget")*D2:D9*E2:E9)/SUMIF(C2:C9,"Widget",D2:D9)</code></pre>
+<p>Widget revenue 186 divided by 43 Widget units is <strong>4.33</strong>. The same pattern gives 11.80 for Gadgets and 20.40 for Gizmos.</p>
+
+<h2>OR conditions: add, then test above zero</h2>
+<p>Adding conditions means OR. For two values in the same column the rows can never match both, so a plain plus works:</p>
+<pre><code>=SUMPRODUCT(((B2:B9="North")+(B2:B9="South")&gt;0)*D2:D9*E2:E9)</code></pre>
+<p>That returns <strong>300</strong>: North 174 plus South 126. For conditions on different columns, the <code>&gt;0</code> matters. "North or Widget":</p>
+<pre><code>=SUMPRODUCT(((B2:B9="North")+(C2:C9="Widget")&gt;0)*D2:D9*E2:E9)</code></pre>
+<p>returns <strong>315</strong>. Without <code>&gt;0</code> the formula returns 360, because row 2 (a North Widget) scores 2 and its 45 is counted twice.</p>
+
+<h2>Counting rows with SUMPRODUCT</h2>
+<p>With only conditions and nothing else to multiply, SUMPRODUCT counts:</p>
+<ul>
+<li><code>=SUMPRODUCT(--(B2:B9="South"))</code> returns 3. The double minus turns TRUE and FALSE into 1 and 0 when there is a single condition.</li>
+<li><code>=SUMPRODUCT((B2:B9="South")*(D2:D9&gt;5))</code> returns 1: only row 6 is South with more than 5 units.</li>
+<li><code>=SUMPRODUCT(--(D2:D9*E2:E9&gt;50))</code> returns 4: lines worth more than 50, a test COUNTIFS cannot do because the line value is not in a column. Their total, <code>=SUMPRODUCT((D2:D9*E2:E9&gt;50)*D2:D9*E2:E9)</code>, is 294.</li>
+</ul>
+<p>Our <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS guide</a> covers the simpler counts.</p>
+
+<h2>Commas or asterisks?</h2>
+<p><code>=SUMPRODUCT(D2:D9,E2:E9)</code> and <code>=SUMPRODUCT(D2:D9*E2:E9)</code> both return 465. The difference shows up with text. Include the header row and the comma form, <code>=SUMPRODUCT(D1:D9,E1:E9)</code>, still returns 465 because SUMPRODUCT treats text as zero. The asterisk form, <code>=SUMPRODUCT(D1:D9*E1:E9)</code>, returns <strong>#VALUE!</strong>, because multiplying the text "Units" by "Price" is an error. Conditions need either the asterisk or <code>--</code>: <code>=SUMPRODUCT(--(B2:B9="North"),D2:D9,E2:E9)</code> also returns 174.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Ranges of different sizes.</strong> <code>=SUMPRODUCT(D2:D9,E2:E8)</code> returns #VALUE!. Array constants need the right shape too: against a column, use semicolons, <code>{20;15;25;40}</code>. With commas, <code>{20,15,25,40}</code> is a row and returns #VALUE!.</li>
+<li><strong>Forgetting to divide by the total weight</strong> when the weights do not add up to 1 or 100%.</li>
+<li><strong>Whole-column references</strong> such as D:D make SUMPRODUCT multiply a million rows. Use exact ranges or an Excel Table; see our <a href="excel-tables-ctrl-t-structured-references.html">Tables guide</a>.</li>
+<li><strong>Numbers stored as text</strong> count as zero in the comma form. Convert them first.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate a weighted average in Excel?</h3>
+<p>Use =SUMPRODUCT(weights,values)/SUM(weights). With weights of 20%, 15%, 25% and 40% and scores of 85, 92, 74 and 81, =SUMPRODUCT(B2:B5,C2:C5)/SUM(B2:B5) returns 81.7, while a simple average would give 83.</p>
+<h3>How do I sum with conditions using SUMPRODUCT?</h3>
+<p>Multiply each condition, in brackets, by the values: =SUMPRODUCT((B2:B9="North")*D2:D9*E2:E9) returns North revenue of 174 in the example. Multiplying conditions means AND; adding them and testing &gt;0 means OR.</p>
+<h3>What is the difference between SUMPRODUCT and SUMIFS?</h3>
+<p>SUMIFS adds one column of values for rows that meet criteria and is faster. SUMPRODUCT can multiply columns, such as units by price, and can test a calculated value such as MONTH(A2:A9)=11, which SUMIFS cannot.</p>
+<h3>Why does SUMPRODUCT return #VALUE!?</h3>
+<p>Usually the ranges are different sizes, or a range multiplied with * contains text such as a header. Make every range the same size, and use commas between plain ranges so text is treated as zero.</p>
+
+<h2>Use it on your own numbers</h2>
+<p>Weighted grades are the classic SUMPRODUCT job. If you grade a whole class, our tutorial on <a href="excel-gradebook-weighted-grades-missing-work-attendance.html">building a weighted gradebook in Excel</a> applies these formulas to every student, and the <a href="https://jhlabs.gumroad.com/" data-product="grades">Teacher Gradebook &amp; Attendance Tracker</a> (an Excel template) is available in the JH Labs store if you would rather start from a finished layout. The free <a href="../tools/weighted-grade-calculator.html">weighted grade calculator</a> works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="weighted-grade-calculator-formula-final-exam.html">the weighted grade formula</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with multiple criteria</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS criteria examples</a>, <a href="excel-percentage-formulas-increase-of-total.html">Excel percentage formulas</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

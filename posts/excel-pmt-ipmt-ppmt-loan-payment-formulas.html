@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMT, IPMT and PPMT in Excel: Loan Payment Formulas</title>
+<meta name="description" content="PMT, IPMT and PPMT in Excel with tested results: the monthly payment, the interest and principal in any payment, balloon loans, payments in advance and signs.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-pmt-ipmt-ppmt-loan-payment-formulas.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="PMT, IPMT and PPMT in Excel: Loan Payment Formulas with Worked Examples | JH Labs">
+<meta property="og:description" content="PMT, IPMT and PPMT in Excel with tested results: the monthly payment, the interest and principal in any payment, balloon loans, payments in advance and signs.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-pmt-ipmt-ppmt-loan-payment-formulas.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "PMT, IPMT and PPMT in Excel: Loan Payment Formulas with Worked Examples",
+ "description": "PMT, IPMT and PPMT in Excel with tested results: the monthly payment, the interest and principal in any payment, balloon loans, payments in advance and signs.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-pmt-ipmt-ppmt-loan-payment-formulas.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for a monthly loan payment in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =PMT(annual rate/12, years*12, -loan amount). For 30,000 at 7.5% over 5 years, =PMT(7.5%/12,60,-30000) returns 601.14 a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does PMT return a negative number?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Excel's financial functions treat money paid out as negative. A positive loan amount gives a negative payment. Enter the loan amount as negative, for example -B1, to get a positive payment."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between IPMT and PPMT?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "IPMT returns the interest part of one payment and PPMT returns the principal part. For payment 1 of the example loan they return 187.50 and 413.64, which add up to the full payment of 601.14."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate a car loan with a balloon payment in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the balloon in the fv argument: =PMT(rate/12, months, -loan, balloon). For 30,000 at 7.5% over 60 months with a 10,000 balloon, =PMT(7.5%/12,60,-30000,10000) returns 463.26 a month."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>PMT, IPMT and PPMT in Excel: Loan Payment Formulas with Worked Examples</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Excel's PMT function returns the fixed repayment on a loan, and its two companions split any single payment into its parts: IPMT gives the interest and PPMT the principal. This guide works through one car loan with all three, then covers the optional arguments most guides skip: a balloon (residual) payment, payments at the start of each period, and saving toward a target. It also explains the minus signs, which cause most of the confusion. Every figure was calculated in a real .xlsx file recalculated in LibreOffice, whose financial functions use the same formulas as Excel's.</p>
+
+<h2>The example loan</h2>
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>B1</td><td>Loan amount</td><td>30,000</td></tr>
+<tr><td>B2</td><td>Annual interest rate</td><td>7.5%</td></tr>
+<tr><td>B3</td><td>Years</td><td>5</td></tr>
+<tr><td>B4</td><td>Payments per year</td><td>12</td></tr>
+</tbody></table>
+<p>All three functions need the rate <em>per payment</em> and the total <em>number of payments</em>, so every formula below uses <code>B2/B4</code> (0.625% a month) and <code>B3*B4</code> (60 payments).</p>
+
+<h2>PMT: the regular payment</h2>
+<pre><code>=PMT(rate, nper, pv, [fv], [type])
+=PMT(B2/B4, B3*B4, -B1)</code></pre>
+<p>The result is <strong>601.14</strong> a month (601.1385 before rounding). Wrap it in ROUND if the figure feeds other calculations: <code>=ROUND(PMT(B2/B4,B3*B4,-B1),2)</code>.</p>
+<p><strong>Why the minus sign?</strong> Excel's financial functions follow cash flow: money you receive is positive and money you pay out is negative. You receive the 30,000, so a positive <code>pv</code> returns a negative payment, <code>=PMT(B2/B4,B3*B4,B1)</code> gives -601.14. Putting the minus on the loan amount, as above, gives a positive payment, which is easier to read. Either is correct as long as you are consistent.</p>
+<p><strong>The most common mistake</strong> is forgetting to divide the rate. <code>=PMT(B2,B3*B4,-B1)</code> treats 7.5% as a monthly rate and returns 2,279.74, nearly four times too much. If the answer looks wrong, check that the rate and the number of payments use the same period.</p>
+<p>Total paid over the loan is 60 &times; 601.1385 = 36,068.31, so the total interest is <code>=PMT(B2/B4,B3*B4,-B1)*B3*B4-B1</code> = <strong>6,068.31</strong>. With a 0% rate PMT simply divides: <code>=PMT(0,60,-30000)</code> is 500.</p>
+
+<h2>IPMT and PPMT: what each payment is made of</h2>
+<p>IPMT and PPMT take the same arguments as PMT plus the payment number, <code>per</code>, in second place:</p>
+<pre><code>=IPMT(rate, per, nper, pv, [fv], [type])
+=PPMT(rate, per, nper, pv, [fv], [type])</code></pre>
+<table>
+<thead><tr><th>Payment</th><th><code>=IPMT(B2/B4,n,B3*B4,-B1)</code></th><th><code>=PPMT(B2/B4,n,B3*B4,-B1)</code></th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>187.50</td><td>413.64</td><td>601.14</td></tr>
+<tr><td>30</td><td>105.58</td><td>495.55</td><td>601.14</td></tr>
+<tr><td>60</td><td>3.73</td><td>597.40</td><td>601.14</td></tr>
+</tbody></table>
+<p>The interest in payment 1 is simply the balance times the monthly rate: 30,000 &times; 0.625% = 187.50. The rest of the payment, 413.64, reduces the balance, so the next month's interest is a little lower and the principal share a little higher. IPMT plus PPMT always equals PMT, which is a quick check that the arguments match. Put the payment number in a cell (say D1) and use <code>=IPMT(B2/B4,D1,B3*B4,-B1)</code> to look up any month without building a schedule.</p>
+
+<h2>A year at a time: CUMIPMT and CUMPRINC</h2>
+<p>To total interest or principal over a range of payments, use the cumulative versions. Their arguments are rate, nper, pv, first payment, last payment and type, and the type is required:</p>
+<pre><code>=CUMIPMT(B2/B4, B3*B4, B1, 1, 12, 0)    returns -2,075.77
+=CUMPRINC(B2/B4, B3*B4, B1, 1, 12, 0)   returns -5,137.89</code></pre>
+<p>In the first year you pay 2,075.77 of interest and 5,137.89 of principal, which together make 12 payments of 601.14. These two functions return negative results with a positive loan amount and return an error if <code>pv</code> is entered as a negative number, so wrap them in <code>-</code> or <code>ABS()</code> for display. Over all 60 payments, CUMIPMT returns -6,068.31, matching the total interest above.</p>
+<p>The balance after 12 payments is <code>=B1+CUMPRINC(B2/B4,B3*B4,B1,1,12,0)</code> = <strong>24,862.11</strong>. FV gives the same answer from the payment: <code>=FV(B2/B4,12,PMT(B2/B4,B3*B4,-B1),-B1)</code> also returns 24,862.11.</p>
+
+<h2>A balloon (residual) payment: the fv argument</h2>
+<p>Many car loans and leases leave a lump sum owing at the end. Put it in <code>fv</code>, the fourth argument, as a positive number (you will pay it, and the loan amount is already negative):</p>
+<pre><code>=PMT(B2/B4, B3*B4, -B1, 10000)</code></pre>
+<p>With a 10,000 balloon the monthly payment drops to <strong>463.26</strong>. The catch is the cost: total interest is <code>=PMT(B2/B4,B3*B4,-B1,10000)*B3*B4+10000-B1</code> = <strong>7,795.54</strong>, about 1,727 more than the fully repaid loan, because the 10,000 attracts interest for all five years. The first month's interest is still 187.50: <code>=IPMT(B2/B4,1,B3*B4,-B1,10000)</code>.</p>
+
+<h2>Payments at the start of each period: the type argument</h2>
+<p>The fifth argument, <code>type</code>, is 0 (or omitted) for payments at the end of each period, as most loans work, and 1 for payments at the start, as with most leases and rent:</p>
+<pre><code>=PMT(B2/B4, B3*B4, -B1, 0, 1)    returns 597.40</code></pre>
+<p>Paying in advance makes the payment slightly smaller. The first payment is all principal, <code>=IPMT(B2/B4,1,B3*B4,-B1,0,1)</code> returns 0 and PPMT returns 597.40, because no interest has built up yet. Interest starts with payment 2: 183.77.</p>
+
+<h2>Saving toward a target</h2>
+<p>PMT also works in reverse. To have 20,000 in three years in an account paying 4% a year, compounded monthly, start from 0 and set the target as <code>fv</code>:</p>
+<pre><code>=PMT(0.04/12, 36, 0, -20000)    returns 523.81</code></pre>
+<p>Save 523.81 a month. The target is negative here because it is money you will receive from the account, so the deposits come out positive. Our <a href="sinking-fund-calculator-how-much-to-save-per-month.html">sinking fund guide</a> covers this in more depth.</p>
+
+<h2>The other direction: NPER and RATE</h2>
+<ul>
+<li>How long at 700 a month? <code>=NPER(B2/B4,-700,B1)</code> returns 50.04, so 51 payments, the last one small.</li>
+<li>What rate does a quoted payment imply? <code>=RATE(60,-601.14,30000)*12</code> returns 7.50%. RATE returns the rate per period, so multiply by 12 for the annual rate.</li>
+</ul>
+
+<h2>Weekly and fortnightly payments</h2>
+<p>Change B4. With 26 payments a year, <code>=PMT(B2/26,B3*26,-B1)</code> returns 277.07; with 52, <code>=PMT(B2/52,B3*52,-B1)</code> returns 138.45. These assume interest is charged at the same per-period rate as payments are made. Lenders that calculate interest daily will differ by a few cents. Our <a href="loan-repayment-formula-pmt-extra-payments.html">loan repayment formula guide</a> shows the math behind PMT and what extra repayments save.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Annual rate with monthly payments.</strong> Divide the rate by the payments per year and multiply the years.</li>
+<li><strong>Typing the rate as 7.5 instead of 7.5% or 0.075.</strong> 7.5 means 750%.</li>
+<li><strong>A negative result.</strong> Not an error: it is Excel's sign convention. Use <code>-B1</code> for the loan amount.</li>
+<li><strong>A <code>per</code> outside 1 to nper</strong> in IPMT or PPMT returns an error.</li>
+<li><strong>Fees and insurance.</strong> PMT covers principal and interest only. Add account fees separately.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for a monthly loan payment in Excel?</h3>
+<p>Use =PMT(annual rate/12, years*12, -loan amount). For 30,000 at 7.5% over 5 years, =PMT(7.5%/12,60,-30000) returns 601.14 a month.</p>
+<h3>Why does PMT return a negative number?</h3>
+<p>Excel's financial functions treat money paid out as negative. A positive loan amount gives a negative payment. Enter the loan amount as negative, for example -B1, to get a positive payment.</p>
+<h3>What is the difference between IPMT and PPMT?</h3>
+<p>IPMT returns the interest part of one payment and PPMT returns the principal part. For payment 1 of the example loan they return 187.50 and 413.64, which add up to the full payment of 601.14.</p>
+<h3>How do I calculate a car loan with a balloon payment in Excel?</h3>
+<p>Put the balloon in the fv argument: =PMT(rate/12, months, -loan, balloon). For 30,000 at 7.5% over 60 months with a 10,000 balloon, =PMT(7.5%/12,60,-30000,10000) returns 463.26 a month.</p>
+
+<h2>Work out your own loan</h2>
+<p>For a quick answer without a spreadsheet, the free <a href="../tools/loan-payment-calculator.html">Loan Payment Calculator</a> returns the repayment and total interest for monthly, fortnightly or weekly payments. To build the full month-by-month table from these functions, follow the <a href="loan-amortization-schedule-excel-extra-payments.html">loan amortization schedule tutorial</a>. If you would rather start from a finished workbook with extra payments and three loans compared side by side, the <a href="https://jhlabs.gumroad.com/" data-product="loan">Loan &amp; Mortgage Amortization Calculator with Extra Payments</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="loan-amortization-schedule-excel-extra-payments.html">loan amortization schedules in Excel</a>, <a href="loan-repayment-formula-pmt-extra-payments.html">the loan repayment formula and extra payments</a>, the free <a href="../tools/loan-payment-calculator.html">loan payment calculator</a>, <a href="debt-snowball-avalanche-excel-payoff-schedule.html">debt snowball and avalanche in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependent Drop-Down Lists in Excel: INDIRECT and OFFSET</title>
+<meta name="description" content="Build dependent (cascading) drop-down lists in Excel with INDIRECT and named ranges, or OFFSET/MATCH without names. Works in Excel 2016, Mac and Microsoft 365.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-dependent-drop-down-list-indirect.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Dependent (Cascading) Drop-Down Lists in Excel with INDIRECT, Named Ranges and OFFSET/MATCH | JH Labs">
+<meta property="og:description" content="Build dependent (cascading) drop-down lists in Excel with INDIRECT and named ranges, or OFFSET/MATCH without names. Works in Excel 2016, Mac and Microsoft 365.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-dependent-drop-down-list-indirect.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Dependent (Cascading) Drop-Down Lists in Excel with INDIRECT, Named Ranges and OFFSET/MATCH",
+ "description": "Build dependent (cascading) drop-down lists in Excel with INDIRECT and named ranges, or OFFSET/MATCH without names. Works in Excel 2016, Mac and Microsoft 365.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-dependent-drop-down-list-indirect.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I make a dependent drop-down list in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Name each sub-list after its category (Formulas > Create from Selection > Top row), give the first column a list of the categories, then give the second column a List rule with the source =INDIRECT(B2). Each row then offers only the items for the category chosen in column B."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I make a dependent drop-down without INDIRECT?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. With categories as headers in Lists!A1:C1, use the source =OFFSET(Lists!$A$2,0,MATCH(B2,Lists!$A$1:$C$1,0)-1,COUNTA(INDEX(Lists!$A$2:$C$20,0,MATCH(B2,Lists!$A$1:$C$1,0))),1). It finds the category's column with MATCH and sizes the list with COUNTA, so no named ranges are needed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do dependent drop-down lists work in Excel 2016 and on a Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The INDIRECT, OFFSET/MATCH and INDEX methods all work in Excel 2016 and later on Windows and Mac. Only the FILTER and spilled-range method needs Microsoft 365 or Excel 2021 or later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does Excel say the source currently evaluates to an error?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The category cell is still empty, so INDIRECT has nothing to refer to. Click Yes to keep the rule; the list works as soon as a category is chosen."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Dependent (Cascading) Drop-Down Lists in Excel with INDIRECT, Named Ranges and OFFSET/MATCH</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A dependent drop-down list changes with another cell: choose <em>Travel</em> in the Category column and the Item column offers only Flights, Taxi, Hotel and Parking; choose <em>Office</em> and it offers Paper, Ink and the rest. This guide builds one step by step with the classic INDIRECT and named-range method, then shows two alternatives with OFFSET/MATCH (and a non-volatile INDEX version) that need no named ranges at all. All of them work in Excel 2016 and later on Windows and Mac. Each list formula was checked in a real .xlsx file recalculated in LibreOffice, by joining the list it returns into one cell. If you have never made a plain drop-down, start with our <a href="excel-drop-down-list-data-validation.html">drop-down list basics</a>.</p>
+
+<h2>The example: an expense log</h2>
+<p>On a sheet called <strong>Lists</strong>, put each category in row 1 and its items underneath. The lists can be different lengths:</p>
+<table>
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Travel</td><td>Meals</td><td>Office</td></tr>
+<tr><td>2</td><td>Flights</td><td>Client lunch</td><td>Paper</td></tr>
+<tr><td>3</td><td>Taxi</td><td>Team dinner</td><td>Ink</td></tr>
+<tr><td>4</td><td>Hotel</td><td>Coffee</td><td>Postage</td></tr>
+<tr><td>5</td><td>Parking</td><td></td><td>Software</td></tr>
+<tr><td>6</td><td></td><td></td><td>Furniture</td></tr>
+</tbody></table>
+<p>The entry sheet has Date in column A, Category in column B and Item in column C, starting in row 2.</p>
+
+<h2>Method 1: INDIRECT with named ranges</h2>
+<ol>
+<li><strong>Name each list.</strong> On the Lists sheet select A1:C6. To leave out the empty cells under the shorter lists, press Ctrl+G (F5 on Windows), click <strong>Special</strong>, choose <strong>Constants</strong> and click OK. Then choose <strong>Formulas &gt; Create from Selection</strong>, tick <strong>Top row</strong> only, and click OK. Excel creates three names from the headers: <code>Travel</code> (A2:A5), <code>Meals</code> (B2:B4) and <code>Office</code> (C2:C6). Check them in <strong>Formulas &gt; Name Manager</strong>.</li>
+<li><strong>Make the first drop-down.</strong> Select B2:B200 on the entry sheet, then <strong>Data &gt; Data Validation</strong>, Allow: <strong>List</strong>, Source: <code>=Lists!$A$1:$C$1</code>. That offers Travel, Meals and Office.</li>
+<li><strong>Make the dependent drop-down.</strong> Select C2:C200 with C2 as the active cell, open Data Validation again, Allow: <strong>List</strong>, Source:
+<pre><code>=INDIRECT(B2)</code></pre></li>
+</ol>
+<p>INDIRECT turns the text in B2 into a reference. When B2 says Office, <code>INDIRECT(B2)</code> becomes the range named Office, so C2 offers Paper, Ink, Postage, Software and Furniture. When B3 says Meals, C3 offers Client lunch, Team dinner and Coffee. The reference is relative (B2, not $B$2), so each row reads its own category.</p>
+<p>If B2 is empty when you click OK, Excel warns that "The Source currently evaluates to an error". That is expected: there is no category yet. Click <strong>Yes</strong> and the list works as soon as a category is chosen.</p>
+
+<h3>Names with spaces or symbols</h3>
+<p>Range names cannot contain spaces and cannot start with a number, so a header like "Office Supplies" becomes the name <code>Office_Supplies</code> when you use Create from Selection. Make the formula match by swapping spaces for underscores:</p>
+<pre><code>=INDIRECT(SUBSTITUTE(B2," ","_"))</code></pre>
+<p>Keep category labels simple (letters, numbers after the first character, no symbols such as &amp; or -) and you avoid most naming problems.</p>
+
+<h3>Three levels: category, item, detail</h3>
+<p>The same idea chains. If column D should depend on the item in C, create a named range for each item (for example <code>Hotel</code> listing hotel chains) and give D2 the source <code>=INDIRECT(C2)</code>. Every value in the second list then needs its own name, which is manageable for small lists and tedious for large ones.</p>
+
+<h2>Method 2: OFFSET and MATCH, no named ranges</h2>
+<p>If you would rather not maintain names, let the formula find the right column itself. Use this as the Source for C2:C200:</p>
+<pre><code>=OFFSET(Lists!$A$2,0,MATCH(B2,Lists!$A$1:$C$1,0)-1,COUNTA(INDEX(Lists!$A$2:$C$20,0,MATCH(B2,Lists!$A$1:$C$1,0))),1)</code></pre>
+<p>Read it in three parts:</p>
+<ul>
+<li><code>MATCH(B2,Lists!$A$1:$C$1,0)</code> finds which column holds the category. For Office it returns 3.</li>
+<li><code>INDEX(Lists!$A$2:$C$20,0,3)</code> is that whole column, and COUNTA counts its items: 5 for Office. Leave room for growth (row 20 here) and keep each column free of gaps.</li>
+<li><code>OFFSET(Lists!$A$2,0,3-1,5,1)</code> starts at A2, moves two columns right and returns a block 5 rows tall: C2:C6, the Office items.</li>
+</ul>
+<p>The result is the same list as Method 1: Paper, Ink, Postage, Software, Furniture for Office, and Client lunch, Team dinner, Coffee for Meals. Adding a new item under a header makes it appear immediately, because COUNTA picks it up; with named ranges you would have to extend the name. Adding a new category means extending <code>$A$1:$C$1</code> and <code>$C$20</code> to more columns.</p>
+
+<h2>Method 3: a two-column list</h2>
+<p>Many people keep categories as a two-column table rather than side-by-side columns. On a sheet called <strong>Map</strong>, put Category in column A and Item in column B, one row per item, <strong>sorted by category</strong> so each category's rows are together (Travel in rows 2 to 5, Meals in 6 to 8, Office in 9 to 13). The Source becomes:</p>
+<pre><code>=OFFSET(Map!$B$1,MATCH(B2,Map!$A:$A,0)-1,0,COUNTIF(Map!$A:$A,B2),1)</code></pre>
+<p>MATCH finds the first row of the category (row 9 for Office), COUNTIF counts its rows (5), and OFFSET returns B9:B13. For Travel it returns Flights, Taxi, Hotel, Parking.</p>
+<p>OFFSET and INDIRECT are both volatile: they recalculate after every edit anywhere in the workbook. That is unnoticeable on a few hundred rows but can slow a big file. This version uses INDEX instead and is not volatile:</p>
+<pre><code>=INDEX(Map!$B:$B,MATCH(B2,Map!$A:$A,0)):INDEX(Map!$B:$B,MATCH(B2,Map!$A:$A,0)+COUNTIF(Map!$A:$A,B2)-1)</code></pre>
+<p>Two INDEX calls joined by a colon return the range from the first to the last matching row. For Meals it returns Client lunch, Team dinner, Coffee. If the table is not sorted, all three formulas return the wrong items, so sort it whenever you add rows.</p>
+
+<h2>Excel version and Mac compatibility</h2>
+<ul>
+<li><strong>Excel 2016, 2019, 2021, 2024 and Microsoft 365, Windows and Mac:</strong> all three methods work. On a Mac, Create from Selection, Name Manager and Data Validation are on the same Formulas and Data tabs. Older Mac versions (Excel 2011) put names under <strong>Insert &gt; Name</strong>.</li>
+<li><strong>Lists on another sheet:</strong> fine in Excel 2010 and later, as above.</li>
+<li><strong>Tables:</strong> the Data Validation Source box does not accept structured references such as <code>tblItems[Item]</code> directly. Wrap the text in INDIRECT, <code>=INDIRECT("tblItems[Item]")</code>, or point a named range at the Table column. Our <a href="excel-tables-ctrl-t-structured-references.html">Excel Tables guide</a> explains structured references.</li>
+<li><strong>FILTER and spilled lists</strong> (<code>=FILTER(...)</code> in a helper cell and a Source of <code>=$H$2#</code>) need Microsoft 365 or Excel 2021 or later. In Excel 2016 they show #NAME?, so use the methods above for files that are shared with older versions.</li>
+<li><strong>Excel for the web</strong> shows and uses drop-downs created on the desktop, including INDIRECT ones.</li>
+</ul>
+
+<h2>Catch stale choices</h2>
+<p>Changing the category does not clear the item. Switch B3 from Travel to Meals and C3 can still say Taxi, which is not a Meals item. Data validation only checks a value when it is typed, so flag mismatches with a conditional formatting rule on C2:C200 (Use a formula to determine which cells to format):</p>
+<pre><code>=AND(C2&lt;&gt;"",COUNTIF(INDIRECT(B2),C2)=0)</code></pre>
+<p>It returns TRUE (fill the cell red) for Meals with Taxi and FALSE for Office with Ink. Our <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas guide</a> covers the rule dialog. Clearing the item automatically when the category changes needs a short VBA macro, which does not run in Excel for the web.</p>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>The list is empty or shows one item:</strong> check the name exists and its range is correct in Name Manager, and that the category text exactly matches the name (no trailing spaces).</li>
+<li><strong>Every row shows the first row's list:</strong> the Source was written with <code>$B$2</code>. Edit it to <code>B2</code> with C2 as the active cell.</li>
+<li><strong>The list includes blanks:</strong> a named range or OFFSET height is larger than the list. Select only the filled cells (Go To Special &gt; Constants) before Create from Selection, or use the COUNTA/COUNTIF heights shown above.</li>
+<li><strong>The arrow is missing:</strong> tick <strong>In-cell dropdown</strong> in the Data Validation dialog.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>How do I make a dependent drop-down list in Excel?</h3>
+<p>Name each sub-list after its category (Formulas &gt; Create from Selection &gt; Top row), give the first column a list of the categories, then give the second column a List rule with the source =INDIRECT(B2). Each row then offers only the items for the category chosen in column B.</p>
+<h3>Can I make a dependent drop-down without INDIRECT?</h3>
+<p>Yes. With categories as headers in Lists!A1:C1, use the source =OFFSET(Lists!$A$2,0,MATCH(B2,Lists!$A$1:$C$1,0)-1,COUNTA(INDEX(Lists!$A$2:$C$20,0,MATCH(B2,Lists!$A$1:$C$1,0))),1). It finds the category's column with MATCH and sizes the list with COUNTA, so no named ranges are needed.</p>
+<h3>Do dependent drop-down lists work in Excel 2016 and on a Mac?</h3>
+<p>Yes. The INDIRECT, OFFSET/MATCH and INDEX methods all work in Excel 2016 and later on Windows and Mac. Only the FILTER and spilled-range method needs Microsoft 365 or Excel 2021 or later.</p>
+<h3>Why does Excel say the source currently evaluates to an error?</h3>
+<p>The category cell is still empty, so INDIRECT has nothing to refer to. Click Yes to keep the rule; the list works as soon as a category is chosen.</p>
+
+<h2>See it in a working tracker</h2>
+<p>Category and sub-category drop-downs are exactly what an expense log needs, so claims are coded the same way every time and totals by category stay accurate. If you would rather start from a finished workbook, the <a href="https://jhlabs.gumroad.com/l/vtmvfb" data-product="expense">Business Expense &amp; Mileage Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="excel-drop-down-list-data-validation.html">drop-down list basics with data validation</a>, <a href="excel-tables-ctrl-t-structured-references.html">Excel Tables and structured references</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS criteria examples</a>, <a href="business-expense-mileage-tracker-excel-tax-time.html">a business expense and mileage tracker</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

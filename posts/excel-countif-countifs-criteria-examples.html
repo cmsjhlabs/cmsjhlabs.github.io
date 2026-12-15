@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COUNTIF and COUNTIFS in Excel: Criteria Examples That Work</title>
+<meta name="description" content="COUNTIF and COUNTIFS with tested results: text, wildcards, numbers, dates between two days, blank and not blank, and OR logic with SUM(COUNTIFS({...})).">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/excel-countif-countifs-criteria-examples.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="COUNTIF and COUNTIFS in Excel: Text, Wildcards, Dates, Blanks and OR Criteria | JH Labs">
+<meta property="og:description" content="COUNTIF and COUNTIFS with tested results: text, wildcards, numbers, dates between two days, blank and not blank, and OR logic with SUM(COUNTIFS({...})).">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/excel-countif-countifs-criteria-examples.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "COUNTIF and COUNTIFS in Excel: Text, Wildcards, Dates, Blanks and OR Criteria",
+ "description": "COUNTIF and COUNTIFS with tested results: text, wildcards, numbers, dates between two days, blank and not blank, and OR logic with SUM(COUNTIFS({...})).",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/excel-countif-countifs-criteria-examples.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I count cells that are not blank with COUNTIF?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =COUNTIF(range,\"<>\"). In the example, =COUNTIF(F2:F13,\"<>\") returns 5, the same as COUNTA. Inside COUNTIFS it can be combined with other conditions, for example =COUNTIFS(D2:D13,\"Paid\",F2:F13,\"<>\") for paid orders that have a note."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count dates between two dates in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use COUNTIFS with two conditions on the date column: =COUNTIFS(A2:A13,\">=\"&J2,A2:A13,\"<=\"&J3), where J2 and J3 hold the start and end dates. With 1 Nov and 30 Nov 2026 the example returns 8."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I use OR in COUNTIFS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give COUNTIFS an array of criteria and wrap it in SUM: =SUM(COUNTIFS(D2:D13,{\"Paid\",\"Shipped\"})) counts Paid plus Shipped rows, 9 in the example. It only works correctly when the options cannot both be true for the same row."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is COUNTIF case-sensitive?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. =COUNTIF(D2:D13,\"paid\") and =COUNTIF(D2:D13,\"Paid\") both return 6. For a case-sensitive count use SUMPRODUCT with EXACT, for example =SUMPRODUCT(--EXACT(D2:D13,\"Paid\"))."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>COUNTIF and COUNTIFS in Excel: Text, Wildcards, Dates, Blanks and OR Criteria</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>COUNTIF counts the cells that meet one condition; COUNTIFS counts the rows that meet several at once. Most problems with them come from writing the criteria: where the quotes go, how to join an operator to a cell, how to say "not blank", and how to get OR instead of AND. This guide uses one small order list and shows the result of every formula. Each formula was entered in a real .xlsx file and recalculated in LibreOffice to confirm the numbers.</p>
+
+<h2>The example data</h2>
+<p>Twelve orders, with headers in row 1 and data in rows 2 to 13:</p>
+<table>
+<thead><tr><th>Row</th><th>A: Date</th><th>B: Region</th><th>C: Product</th><th>D: Status</th><th>E: Amount</th><th>F: Notes</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>28 Oct 2026</td><td>North</td><td>T-Shirt</td><td>Paid</td><td>45</td><td></td></tr>
+<tr><td>3</td><td>2 Nov 2026</td><td>South</td><td>Hoodie</td><td>Paid</td><td>120</td><td>Gift wrap</td></tr>
+<tr><td>4</td><td>5 Nov 2026</td><td>North</td><td>Sweatshirt</td><td>Pending</td><td>95</td><td></td></tr>
+<tr><td>5</td><td>9 Nov 2026</td><td>West</td><td>Cap</td><td>Shipped</td><td>30</td><td>Rush</td></tr>
+<tr><td>6</td><td>12 Nov 2026</td><td>North</td><td>Hoodie</td><td>Refunded</td><td>120</td><td></td></tr>
+<tr><td>7</td><td>15 Nov 2026</td><td>South</td><td>T-Shirt</td><td>Shipped</td><td>45</td><td></td></tr>
+<tr><td>8</td><td>20 Nov 2026</td><td>West</td><td>Hoodie</td><td>Paid</td><td>240</td><td>2 units</td></tr>
+<tr><td>9</td><td>24 Nov 2026</td><td>North</td><td>Cap</td><td>Pending</td><td>30</td><td></td></tr>
+<tr><td>10</td><td>30 Nov 2026</td><td>South</td><td>Sweatshirt</td><td>Paid</td><td>190</td><td>2 units</td></tr>
+<tr><td>11</td><td>1 Dec 2026</td><td>West</td><td>T-Shirt</td><td>Paid</td><td>90</td><td></td></tr>
+<tr><td>12</td><td>3 Dec 2026</td><td>North</td><td>Hoodie</td><td>Shipped</td><td>120</td><td>Rush</td></tr>
+<tr><td>13</td><td>8 Dec 2026</td><td>South</td><td>Cap</td><td>Paid</td><td>60</td><td></td></tr>
+</tbody></table>
+<p>A few criteria live in cells so they can be changed without editing formulas: J1 holds 100, J2 holds 1 Nov 2026, J3 holds 30 Nov 2026 and J4 holds the text Hoodie.</p>
+
+<h2>The syntax</h2>
+<pre><code>=COUNTIF(range, criteria)
+=COUNTIFS(range1, criteria1, range2, criteria2, ...)</code></pre>
+<p>COUNTIFS joins its conditions with AND: a row is counted only if every pair matches. All ranges in a COUNTIFS must be the same size. <code>=COUNTIFS(B2:B13,"North",D2:D12,"Paid")</code> returns <strong>#VALUE!</strong> because the second range is one row short. COUNTIF and COUNTIFS have been in Excel since 2007 and work the same on Windows, Mac and Excel for the web.</p>
+
+<h2>Text criteria</h2>
+<table>
+<thead><tr><th>Formula</th><th>Result</th><th>What it counts</th></tr></thead>
+<tbody>
+<tr><td><code>=COUNTIF(D2:D13,"Paid")</code></td><td>6</td><td>Status is exactly Paid</td></tr>
+<tr><td><code>=COUNTIF(D2:D13,"paid")</code></td><td>6</td><td>Same: matching ignores case</td></tr>
+<tr><td><code>=COUNTIF(D2:D13,"&lt;&gt;Paid")</code></td><td>6</td><td>Everything except Paid</td></tr>
+<tr><td><code>=COUNTIF(C2:C13,J4)</code></td><td>4</td><td>Product equals the text in J4 (Hoodie)</td></tr>
+</tbody></table>
+<p>Text matching is not case-sensitive, so Paid, PAID and paid all count. It is fussy about spaces, though: "Paid " with a trailing space is a different value. If a count looks low, clean the column with TRIM first (our <a href="excel-text-functions-left-mid-right-split.html">text functions guide</a> shows how).</p>
+
+<h2>Wildcards: partial matches</h2>
+<p>An asterisk <code>*</code> stands for any number of characters and a question mark <code>?</code> for exactly one:</p>
+<table>
+<thead><tr><th>Formula</th><th>Result</th><th>Matches</th></tr></thead>
+<tbody>
+<tr><td><code>=COUNTIF(C2:C13,"*shirt*")</code></td><td>5</td><td>T-Shirt (3) and Sweatshirt (2)</td></tr>
+<tr><td><code>=COUNTIF(C2:C13,"T-*")</code></td><td>3</td><td>Starts with T-</td></tr>
+<tr><td><code>=COUNTIF(B2:B13,"?????")</code></td><td>9</td><td>Exactly five characters: North and South, not West</td></tr>
+<tr><td><code>=COUNTIF(F2:F13,"*units*")</code></td><td>2</td><td>Notes that mention units</td></tr>
+</tbody></table>
+<p>To combine a wildcard with a cell, join them with <code>&amp;</code>: <code>=COUNTIF(C2:C13,"*"&amp;J4&amp;"*")</code> counts products containing whatever is typed in J4. To count a literal asterisk or question mark, put a tilde in front of it: <code>"~*"</code>. Wildcards work on text only; they do not match numbers.</p>
+
+<h2>Numbers and comparisons</h2>
+<table>
+<thead><tr><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>=COUNTIF(E2:E13,120)</code></td><td>3</td></tr>
+<tr><td><code>=COUNTIF(E2:E13,"&gt;=100")</code></td><td>5</td></tr>
+<tr><td><code>=COUNTIF(E2:E13,"&gt;="&amp;J1)</code></td><td>5</td></tr>
+<tr><td><code>=COUNTIF(E2:E13,"&gt;=J1")</code></td><td>0 (wrong)</td></tr>
+</tbody></table>
+<p>The operator goes inside quotes, and a cell reference is joined on with <code>&amp;</code>. The last row is the most common COUNTIF mistake: with J1 inside the quotes, Excel looks for amounts of at least the text "J1" and finds none. The five orders of 100 or more are the four Hoodie orders (120, 120, 240 and 120) and the Sweatshirt order of 190.</p>
+
+<h2>Dates between two days</h2>
+<p>Use two conditions on the same date column, one for each end:</p>
+<pre><code>=COUNTIFS(A2:A13,"&gt;="&amp;J2,A2:A13,"&lt;="&amp;J3)</code></pre>
+<p>With 1 Nov in J2 and 30 Nov in J3 the result is <strong>8</strong>: rows 3 to 10. If you would rather not use cells, build the dates with DATE so they work in every regional date format:</p>
+<pre><code>=COUNTIFS(A2:A13,"&gt;="&amp;DATE(2026,11,1),A2:A13,"&lt;"&amp;DATE(2026,12,1))</code></pre>
+<p>It also returns 8. The "less than the first of next month" form is safer when the dates include times, because 30 Nov at 3 pm is later than 30 Nov at midnight and would be missed by <code>"&lt;="&amp;DATE(2026,11,30)</code>. For orders from December onward, <code>=COUNTIF(A2:A13,"&gt;="&amp;DATE(2026,12,1))</code> returns 3. Typing a date straight into the criteria, such as <code>"&gt;=1/11/2026"</code>, depends on the computer's regional settings, so a file built in Australia can count differently in the US. See our <a href="excel-date-formulas-datedif-networkdays-edate.html">date formulas guide</a> for EOMONTH, which gives the last day of any month.</p>
+
+<h2>Blank and not blank</h2>
+<table>
+<thead><tr><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>=COUNTIF(F2:F13,"&lt;&gt;")</code></td><td>5 (not blank)</td></tr>
+<tr><td><code>=COUNTIF(F2:F13,"")</code></td><td>7 (blank)</td></tr>
+<tr><td><code>=COUNTA(F2:F13)</code></td><td>5</td></tr>
+<tr><td><code>=COUNTBLANK(F2:F13)</code></td><td>7</td></tr>
+</tbody></table>
+<p><code>"&lt;&gt;"</code> on its own means "not equal to nothing", in other words not blank. The real value of the COUNTIF form is inside COUNTIFS, where COUNTA cannot go: <code>=COUNTIFS(D2:D13,"Paid",F2:F13,"&lt;&gt;")</code> counts paid orders that have a note. One catch: a formula that returns <code>""</code> looks empty but is not, so COUNTA and <code>"&lt;&gt;"</code> may count it. Test on your own sheet if column F is calculated rather than typed.</p>
+
+<h2>Several conditions with COUNTIFS (AND)</h2>
+<table>
+<thead><tr><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>=COUNTIFS(B2:B13,"North",D2:D13,"Paid")</code></td><td>1</td></tr>
+<tr><td><code>=COUNTIFS(B2:B13,"North",E2:E13,"&gt;=100")</code></td><td>2</td></tr>
+<tr><td><code>=COUNTIFS(C2:C13,"Hoodie",D2:D13,"&lt;&gt;Refunded",A2:A13,"&gt;="&amp;J2,A2:A13,"&lt;="&amp;J3)</code></td><td>2</td></tr>
+</tbody></table>
+<p>The last formula counts November Hoodie orders that were not refunded: rows 3 and 8. Row 6 is refunded and row 12 is in December. Divide two counts for a rate: <code>=COUNTIFS(D2:D13,"Paid",E2:E13,"&gt;="&amp;J1)/COUNTIF(D2:D13,"Paid")</code> returns 0.5, so half of paid orders were 100 or more.</p>
+
+<h2>OR logic: SUM(COUNTIFS({...}))</h2>
+<p>COUNTIFS cannot say "Paid or Shipped" in one condition. Give it an array of criteria and add up the counts it returns:</p>
+<pre><code>=SUM(COUNTIFS(D2:D13,{"Paid","Shipped"}))</code></pre>
+<p>COUNTIFS returns two counts, {6,3}, and SUM adds them to <strong>9</strong>. That is the same as <code>=COUNTIF(D2:D13,"Paid")+COUNTIF(D2:D13,"Shipped")</code>, but shorter when the list grows. It combines with ordinary AND conditions:</p>
+<pre><code>=SUM(COUNTIFS(B2:B13,"North",D2:D13,{"Paid","Shipped"}))</code></pre>
+<p>That returns <strong>2</strong>: North orders that are Paid (row 2) or Shipped (row 12). For OR on two different columns at once, use a comma in one array and a semicolon in the other so they cross rather than pair up:</p>
+<pre><code>=SUM(COUNTIFS(B2:B13,{"North";"South"},C2:C13,{"Hoodie","Cap"}))</code></pre>
+<p>This counts all four region-and-product combinations: North Hoodie 2, North Cap 1, South Hoodie 1 and South Cap 1, for <strong>5</strong>. One warning: only use the OR trick when the options cannot overlap, or a row matching both is counted twice. Array constants work without Ctrl+Shift+Enter in every version from Excel 2007.</p>
+
+<h2>When COUNTIFS cannot do it</h2>
+<p>COUNTIFS only compares each cell with a criterion. It cannot apply a function to the range first, so a test like "month is November, in any year" needs SUMPRODUCT: <code>=SUMPRODUCT(--(MONTH(A2:A13)=11))</code> returns 8. Our <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT guide</a> covers this style of formula. For adding up amounts instead of counting rows, the same criteria rules apply to SUMIFS; see <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with multiple criteria</a>. To count duplicates, <code>=COUNTIF($C$2:$C$13,C2)&gt;1</code> flags repeated values, which the <a href="excel-remove-duplicates-highlight-count.html">duplicates guide</a> builds on.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Numbers stored as text.</strong> Codes imported from a CSV may be text that looks like numbers. Comparison criteria such as <code>"&gt;100"</code> skip text values, so those rows are silently left out. Convert the column with Data &gt; Text to Columns &gt; Finish.</li>
+<li><strong>The cell reference inside the quotes</strong>, as in <code>"&gt;=J1"</code>. Use <code>"&gt;="&amp;J1</code>.</li>
+<li><strong>Ranges of different sizes in COUNTIFS</strong>, which returns #VALUE!.</li>
+<li><strong>Strings longer than 255 characters</strong> give wrong results, a documented limit. Match a shorter part with a wildcard instead.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>How do I count cells that are not blank with COUNTIF?</h3>
+<p>Use =COUNTIF(range,"&lt;&gt;"). In the example, =COUNTIF(F2:F13,"&lt;&gt;") returns 5, the same as COUNTA. Inside COUNTIFS it can be combined with other conditions, for example =COUNTIFS(D2:D13,"Paid",F2:F13,"&lt;&gt;") for paid orders that have a note.</p>
+<h3>How do I count dates between two dates in Excel?</h3>
+<p>Use COUNTIFS with two conditions on the date column: =COUNTIFS(A2:A13,"&gt;="&amp;J2,A2:A13,"&lt;="&amp;J3), where J2 and J3 hold the start and end dates. With 1 Nov and 30 Nov 2026 the example returns 8.</p>
+<h3>How do I use OR in COUNTIFS?</h3>
+<p>Give COUNTIFS an array of criteria and wrap it in SUM: =SUM(COUNTIFS(D2:D13,{"Paid","Shipped"})) counts Paid plus Shipped rows, 9 in the example. It only works correctly when the options cannot both be true for the same row.</p>
+<h3>Is COUNTIF case-sensitive?</h3>
+<p>No. =COUNTIF(D2:D13,"paid") and =COUNTIF(D2:D13,"Paid") both return 6. For a case-sensitive count use SUMPRODUCT with EXACT, for example =SUMPRODUCT(--EXACT(D2:D13,"Paid")).</p>
+
+<h2>Use it on your own data</h2>
+<p>Counting by status and stage is the core of most trackers: deals per pipeline stage, open versus won, orders per week. If you would rather start from a finished layout, the <a href="https://jhlabs.gumroad.com/l/phrkuz" data-product="crm">Simple CRM &amp; Sales Pipeline Tracker</a> (an Excel template) is available in the JH Labs store and counts deals by stage with formulas like these. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with multiple criteria</a>, <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT for weighted averages and conditional sums</a>, <a href="excel-remove-duplicates-highlight-count.html">remove, highlight and count duplicates</a>, <a href="excel-if-ifs-nested-if-and-or-examples.html">IF, IFS, AND and OR</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
