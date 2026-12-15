@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overtime Pay Calculator: Time and a Half and Double Time</title>
+<meta name="description" content="Free overtime pay calculator: hourly rate, hours worked and a 40 or 38-hour threshold, with time and a half and optional double time, pay split by tier.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/overtime-pay-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Overtime Pay Calculator: Time and a Half and Double Time (Free) | JH Labs">
+<meta property="og:description" content="Free overtime pay calculator: hourly rate, hours worked and a 40 or 38-hour threshold, with time and a half and optional double time, pay split by tier.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/overtime-pay-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Overtime Pay Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/overtime-pay-calculator.html",
+ "description": "Free overtime pay calculator: hourly rate, hours worked and a 40 or 38-hour threshold, with time and a half and optional double time, pay split by tier.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate time and a half?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the hourly rate by 1.5 to get the overtime rate, then multiply by the overtime hours. At 24.00 an hour the overtime rate is 36.00, so 10 overtime hours pay 360.00 on top of the regular hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is overtime pay worked out for a 45-hour week?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With overtime after 40 hours, 40 hours are paid at the regular rate and 5 at time and a half. At 25.00 an hour that is 40 x 25 = 1,000.00 plus 5 x 37.50 = 187.50, so 1,187.50 for the week."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate overtime on a 38-hour week with double time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Set the overtime threshold to 38 and the double-time threshold to 40 if the first 2 overtime hours are at time and a half. For 44 hours at 30.00: 38 x 30 = 1,140.00, 2 x 45 = 90.00 and 4 x 60 = 240.00, so 1,470.00 in total."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the overtime premium?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the extra pay above straight time. 52 hours at 24.00 is 1,248.00 at the plain rate; with time and a half after 40 and double time after 50 the week pays 1,416.00, so the premium is 168.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Overtime Pay Calculator</h1>
+<p>Enter your hourly rate and the hours you worked in the week. Hours above the overtime threshold are paid at time and a half (or any multiple you set), and if you add a double-time threshold, hours above that are paid at double time. The calculator shows the hours and pay in each tier, the total and your effective hourly rate.</p>
+<section class="tool" aria-label="Overtime pay calculator">
+<div class="grid2">
+<div><label for="rate">Regular hourly rate</label><input id="rate" type="number" min="0" step="any" inputmode="decimal" value="24"></div>
+<div><label for="hours">Hours worked this week</label><input id="hours" type="number" min="0" max="168" step="any" inputmode="decimal" value="52"></div>
+<div><label for="otAfter">Overtime after (hours a week, blank = none)</label><input id="otAfter" type="number" min="0" step="any" inputmode="decimal" value="40"></div>
+<div><label for="otMult">Overtime multiple</label><input id="otMult" type="number" min="1" step="any" inputmode="decimal" value="1.5"></div>
+<div><label for="dtAfter">Double time after (hours a week, blank = none)</label><input id="dtAfter" type="number" min="0" step="any" inputmode="decimal" value="50"></div>
+<div><label for="dtMult">Double-time multiple</label><input id="dtMult" type="number" min="1" step="any" inputmode="decimal" value="2"></div>
+</div>
+<button type="button" id="std">40-hour week, 1.5x only</button> <button type="button" id="au">38-hour week, 1.5x then 2x after 2 hours</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTotal">-</b><span>Total pay for the week</span></div>
+<div><b id="oReg">-</b><span id="lReg">Regular pay</span></div>
+<div><b id="oOt">-</b><span id="lOt">Overtime pay</span></div>
+<div><b id="oDt">-</b><span id="lDt">Double-time pay</span></div>
+<div><b id="oExtra">-</b><span>Extra from overtime premiums</span></div>
+<div><b id="oEff">-</b><span>Effective hourly rate</span></div>
+</div>
+<h3>Formula used</h3>
+<p id="formula"><code>-</code></p>
+</section>
+<h2>How it's calculated</h2>
+<p>The week's hours are split into up to three tiers, and each tier is paid at its own rate:</p>
+<ul>
+<li><strong>Regular hours</strong> = the hours up to the overtime threshold, paid at <code>rate</code>.</li>
+<li><strong>Overtime hours</strong> = the hours between the overtime threshold and the double-time threshold, paid at <code>rate &times; overtime multiple</code> (1.5 for time and a half).</li>
+<li><strong>Double-time hours</strong> = the hours above the double-time threshold, paid at <code>rate &times; double-time multiple</code>.</li>
+<li><strong>Total pay</strong> = regular pay + overtime pay + double-time pay. The <strong>premium</strong> is the extra over paying every hour at the regular rate, and the <strong>effective rate</strong> is total pay divided by hours.</li>
+</ul>
+<p>Both thresholds are total hours for the week. A rule like "the first 2 overtime hours at time and a half, then double time" on a 38-hour week is an overtime threshold of 38 and a double-time threshold of 40. Leave the double-time box blank if you only have one overtime rate.</p>
+<p><strong>Worked example (the defaults).</strong> 52 hours at 24.00 an hour, with overtime after 40 hours at 1.5 times and double time after 50 hours: 40 regular hours pay 40 &times; 24 = 960.00, 10 overtime hours pay 10 &times; 36 = 360.00 and 2 double-time hours pay 2 &times; 48 = 96.00. The week pays <strong>1,416.00</strong>, which is 168.00 more than 52 hours at the plain rate (1,248.00), an effective 27.23 an hour.</p>
+<p class="meta">General information only, not payroll, tax or legal advice. Overtime rules (weekly or daily thresholds, double time, weekend and night penalty rates, who is exempt) differ by country, state, award and contract, and pay before tax is not take-home pay. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method step by step, with Excel formulas? Read <a href="../posts/how-to-calculate-overtime-pay.html">how to calculate overtime pay</a>. To add up the hours from start and end times first, use the <a href="time-card-calculator.html">time card calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate time and a half?</h3>
+<p>Multiply the hourly rate by 1.5 to get the overtime rate, then multiply by the overtime hours. At 24.00 an hour the overtime rate is 36.00, so 10 overtime hours pay 360.00 on top of the regular hours.</p>
+<h3>How is overtime pay worked out for a 45-hour week?</h3>
+<p>With overtime after 40 hours, 40 hours are paid at the regular rate and 5 at time and a half. At 25.00 an hour that is 40 x 25 = 1,000.00 plus 5 x 37.50 = 187.50, so 1,187.50 for the week.</p>
+<h3>How do I calculate overtime on a 38-hour week with double time?</h3>
+<p>Set the overtime threshold to 38 and the double-time threshold to 40 if the first 2 overtime hours are at time and a half. For 44 hours at 30.00: 38 x 30 = 1,140.00, 2 x 45 = 90.00 and 4 x 60 = 240.00, so 1,470.00 in total.</p>
+<h3>What is the overtime premium?</h3>
+<p>It is the extra pay above straight time. 52 hours at 24.00 is 1,248.00 at the plain rate; with time and a half after 40 and double time after 50 the week pays 1,416.00, so the premium is 168.00.</p>
+<p>If you track hours and overtime for several people or projects every week, the <a href="https://jhlabs.gumroad.com/" data-product="timesheet">Timesheet &amp; Project Hours Tracker</a> (an Excel template, US$12) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-overtime-pay.html">how to calculate overtime pay</a>, <a href="../posts/how-to-calculate-hours-worked-time-card.html">how to calculate hours worked on a time card</a>, the <a href="time-card-calculator.html">time card calculator</a>, the <a href="hourly-to-salary-calculator.html">hourly to salary calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="overtime-pay-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=OvertimePayCalc,IDS=['rate','hours','otAfter','otMult','dtAfter','dtMult'],OUT=['oTotal','oReg','oOt','oDt','oExtra','oEff'];
+var LBL={rate:'the hourly rate (zero or more)',hours:'hours worked (0 to 168)',otAfter:'the overtime threshold (zero or more, or blank)',otMult:'the overtime multiple (1 or more)',dtAfter:'the double-time threshold (at or above the overtime threshold, or blank)',dtMult:'the double-time multiple (1 or more)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function h(n){return (Math.round(n*100)/100).toString()}
+function update(){var o={};IDS.forEach(function(i){o[i]=$(i).value});var r=C.calculate(o);
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('formula').firstChild.textContent='-';return}
+$('msg').textContent='';
+$('lReg').textContent='Regular pay ('+h(r.regularHours)+' h at '+f(r.rate)+')';$('lOt').textContent='Overtime pay ('+h(r.otHours)+' h at '+f(r.otRate)+')';$('lDt').textContent=r.dtAfter===null?'Double-time pay (not used)':'Double-time pay ('+h(r.dtHours)+' h at '+f(r.dtRate)+')';
+[r.total,r.regularPay,r.otPay,r.dtPay,r.premium,r.effectiveRate].forEach(function(v,i){$(OUT[i]).textContent=f(v)});
+var parts=[h(r.regularHours)+' x '+f(r.rate)];if(r.otHours>0)parts.push(h(r.otHours)+' x '+f(r.otRate));if(r.dtHours>0)parts.push(h(r.dtHours)+' x '+f(r.dtRate));
+$('formula').firstChild.textContent=parts.join(' + ')+' = '+f(r.total)}
+function preset(v){IDS.forEach(function(i,k){$(i).value=v[k]});update()}
+$('std').onclick=function(){preset([$('rate').value,$('hours').value,'40','1.5','','2'])};
+$('au').onclick=function(){preset([$('rate').value,$('hours').value,'38','1.5','40','2'])};
+document.querySelector('.tool').addEventListener('input',update);update();
+})();
+</script>
+</body>
+</html>

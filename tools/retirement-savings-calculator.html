@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retirement Savings Calculator: Nest Egg in Today's Money</title>
+<meta name="description" content="Free retirement savings calculator: age, balance, yearly saving, return and inflation give your nest egg at retirement in future and today&#x27;s money.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/retirement-savings-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Retirement Savings Calculator: Balance at Retirement in Today's Money (Free) | JH Labs">
+<meta property="og:description" content="Free retirement savings calculator: age, balance, yearly saving, return and inflation give your nest egg at retirement in future and today&#x27;s money.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/retirement-savings-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Retirement Savings Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/retirement-savings-calculator.html",
+ "description": "Free retirement savings calculator: age, balance, yearly saving, return and inflation give your nest egg at retirement in future and today's money.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does balance in today's money mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the future balance divided by the growth in prices. With 2.5% inflation, prices rise by 1.025^30 = 2.098 times over 30 years, so 1,077,756 in 30 years buys about what 513,812 buys today."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much will 10,000 a year grow to in 30 years?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At a 6% yearly return with each 10,000 added at the end of the year, the total is 10,000 x (1.06^30 - 1) / 0.06 = 790,581.86, of which 300,000 is your own money and 490,581.86 is growth."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the 4% rule?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is a rule of thumb that withdrawing about 4% of a nest egg in the first year, then the same amount adjusted for inflation, lasted around 30 years in most periods of historical US market data. A balance of 513,812 in today's money gives about 20,552 a year. It is a starting point, not a promise."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What return should I use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use a cautious long-run average after fees, and try a few. On the default example, a 5% return instead of 6% gives 880,486 at 65 (419,765 in today's money), about 18% less, which shows how sensitive the result is."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Retirement Savings Calculator</h1>
+<p>See roughly what your retirement savings could grow to. Enter your age, the age you plan to retire, what you have saved and what you add each year, plus an assumed return and inflation rate. You get the balance at retirement in future money and in today's money, a rough yearly income from it, and a year-by-year table.</p>
+<section class="tool" aria-label="Retirement savings calculator">
+<div class="grid2">
+<div><label for="age">Current age</label><input id="age" type="number" min="0" max="119" step="1" inputmode="numeric" value="35"></div>
+<div><label for="retireAge">Retirement age</label><input id="retireAge" type="number" min="1" max="120" step="1" inputmode="numeric" value="65"></div>
+<div><label for="balance">Current retirement savings</label><input id="balance" type="number" min="0" step="any" inputmode="decimal" value="50000"></div>
+<div><label for="contribution">Amount you add each year</label><input id="contribution" type="number" min="0" step="any" inputmode="decimal" value="10000"></div>
+<div><label for="returnPct">Expected return per year (%)</label><input id="returnPct" type="number" step="any" inputmode="decimal" value="6"></div>
+<div><label for="inflationPct">Inflation per year (%)</label><input id="inflationPct" type="number" step="any" inputmode="decimal" value="2.5"></div>
+<div><label for="contribGrowthPct">Increase your yearly amount by (% a year)</label><input id="contribGrowthPct" type="number" step="any" inputmode="decimal" value="0"></div>
+<div><label for="withdrawalPct">Withdrawal rate for the income estimate (%)</label><input id="withdrawalPct" type="number" min="0" max="100" step="any" inputmode="decimal" value="4"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oBal">-</b><span>Balance at retirement (future money)</span></div>
+<div><b id="oReal">-</b><span>Balance in today's money</span></div>
+<div><b id="oIn">-</b><span>Total you put in (incl. today's balance)</span></div>
+<div><b id="oGrowth">-</b><span>Investment growth</span></div>
+<div><b id="oInc">-</b><span>Yearly income at the withdrawal rate (today's money)</span></div>
+<div><b id="oYears">-</b><span>Years until retirement</span></div>
+</div>
+<p id="note" class="meta"></p>
+<div class="rows"><table id="tbl"><caption>Year by year (contributions added at the end of each year)</caption><thead><tr><th scope="col">Year</th><th scope="col">Age</th><th scope="col">Added</th><th scope="col">Growth</th><th scope="col">Balance</th><th scope="col">In today's money</th></tr></thead><tbody></tbody></table></div>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Each year</strong>: <code>balance = balance &times; (1 + return) + that year's contribution</code>. Contributions are added at the end of the year, which is slightly cautious compared with saving every month.</li>
+<li><strong>Rising contributions</strong>: if you enter an increase, each year's amount is the previous year's &times; (1 + increase). Setting it equal to inflation keeps your saving level in today's money.</li>
+<li><strong>Today's money</strong> = <code>future balance / (1 + inflation)<sup>years</sup></code>. It answers "what would that buy at today's prices?"</li>
+<li><strong>Income estimate</strong> = balance in today's money &times; withdrawal rate. 4% is a common rule-of-thumb starting point, not a guarantee.</li>
+<li>Returns are a steady average. Real returns vary year to year, and fees and taxes reduce them, so treat the result as a rough guide and try a lower return too.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Aged 35 with 50,000 saved, adding 10,000 a year until 65 at a 6% return: 50,000 &times; 1.06<sup>30</sup> = 287,174.56 from today's balance plus 10,000 &times; (1.06<sup>30</sup> - 1) / 0.06 = 790,581.86 from the yearly saving, so <strong>1,077,756.42</strong> at 65. With 2.5% inflation that is 1,077,756.42 / 1.025<sup>30</sup> = <strong>513,812.49 in today's money</strong>, and 4% of it is about 20,552 a year. You put in 350,000; the other 727,756.42 is growth.</p>
+<p class="meta">Educational estimate only, not financial advice. It ignores fees, taxes, employer or government contributions and pension rules, which differ by country. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To work out the size of nest egg you need in the first place, read <a href="../posts/how-much-do-i-need-to-retire-nest-egg-formula.html">how much do I need to retire? A simple nest egg formula</a>. For growth with monthly deposits, use the <a href="compound-interest-calculator.html">compound interest calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What does balance in today's money mean?</h3>
+<p>It is the future balance divided by the growth in prices. With 2.5% inflation, prices rise by 1.025^30 = 2.098 times over 30 years, so 1,077,756 in 30 years buys about what 513,812 buys today.</p>
+<h3>How much will 10,000 a year grow to in 30 years?</h3>
+<p>At a 6% yearly return with each 10,000 added at the end of the year, the total is 10,000 x (1.06^30 - 1) / 0.06 = 790,581.86, of which 300,000 is your own money and 490,581.86 is growth.</p>
+<h3>What is the 4% rule?</h3>
+<p>It is a rule of thumb that withdrawing about 4% of a nest egg in the first year, then the same amount adjusted for inflation, lasted around 30 years in most periods of historical US market data. A balance of 513,812 in today's money gives about 20,552 a year. It is a starting point, not a promise.</p>
+<h3>What return should I use?</h3>
+<p>Use a cautious long-run average after fees, and try a few. On the default example, a 5% return instead of 6% gives 880,486 at 65 (419,765 in today's money), about 18% less, which shows how sensitive the result is.</p>
+<p>To plan your retirement savings in one workbook, with contributions, a year-by-year projection and your target nest egg side by side, the <a href="https://jhlabs.gumroad.com/" data-product="retirement">Retirement Savings Planner</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-much-do-i-need-to-retire-nest-egg-formula.html">how much do I need to retire?</a>, <a href="../posts/compound-interest-formula-monthly-contributions.html">the compound interest formula with monthly contributions</a>, the <a href="compound-interest-calculator.html">compound interest calculator</a>, the <a href="net-worth-calculator.html">net worth calculator</a>, the <a href="savings-goal-calculator.html">savings goal calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="retirement-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=RetirementCalc,IDS=['age','retireAge','balance','contribution','returnPct','inflationPct','contribGrowthPct','withdrawalPct'],OUT=['oBal','oReal','oIn','oGrowth','oInc','oYears'],tb=$('tbl').tBodies[0];
+var LBL={age:'current age (a whole number)',retireAge:'retirement age (a whole number above your current age, up to 120)',balance:'current savings',contribution:'yearly amount',returnPct:'expected return (-99 to 50%)',inflationPct:'inflation (-99 to 50%)',contribGrowthPct:'yearly increase (-99 to 50%)',withdrawalPct:'withdrawal rate (0 to 100%)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function f0(n){return n==null||!isFinite(n)?'-':Math.round(n).toLocaleString()}
+function update(){var o={};IDS.forEach(function(i){o[i]=$(i).value});var r=C.calculate(o);tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';[f(r.balance),f(r.real),f(r.totalIn),f(r.growth),f(r.realIncome),String(r.years)].forEach(function(v,i){$(OUT[i]).textContent=v});
+$('note').textContent='Real return after inflation: '+(Math.round(r.realReturnPct*100)/100)+'% a year. In future money the '+r.withdrawalPct+'% income would be '+f(r.income)+' a year.';
+var frag=document.createDocumentFragment();r.rows.forEach(function(x){var tr=document.createElement('tr');[x.year,x.age,f0(x.contribution),f0(x.growth),f0(x.balance),f0(x.real)].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});frag.appendChild(tr)});tb.appendChild(frag)}
+document.querySelector('.tool').addEventListener('input',update);update();
+})();
+</script>
+</body>
+</html>

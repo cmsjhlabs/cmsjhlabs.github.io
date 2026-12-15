@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Do I Need to Retire? A Simple Nest Egg Formula</title>
+<meta name="description" content="A simple nest egg formula: yearly spending, other income, the 4% rule, inflation and real returns, and how much to save each year, with Excel formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-much-do-i-need-to-retire-nest-egg-formula.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How Much Do I Need to Retire? A Simple Nest Egg Formula with Worked Examples | JH Labs">
+<meta property="og:description" content="A simple nest egg formula: yearly spending, other income, the 4% rule, inflation and real returns, and how much to save each year, with Excel formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-much-do-i-need-to-retire-nest-egg-formula.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How Much Do I Need to Retire? A Simple Nest Egg Formula",
+ "description": "A simple nest egg formula: yearly spending, other income, the 4% rule, inflation and real returns, and how much to save each year, with Excel formulas.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-much-do-i-need-to-retire-nest-egg-formula.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much do I need to retire using the 4% rule?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the yearly income you need from savings by 25. If you expect to spend 40,000 a year and other income covers 15,000, savings must provide 25,000, so the nest egg is 25,000 x 25 = 625,000 in today's money."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a real return?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the return after inflation: (1 + return) / (1 + inflation) - 1. A 6% return with 2.5% inflation is 1.06 / 1.025 - 1 = 3.41% a year. Using a real return keeps all figures in today's money."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I save each year for retirement?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =PMT(rate, years, current savings, -target) in Excel. To reach 625,000 in 30 years at a 3.5% real return with 50,000 already saved, the answer is about 9,389 a year, rising with inflation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the 4% rule safe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is a rule of thumb from historical US market data, where 4% lasted about 30 years in most periods. Longer retirements, high fees or a poor run of returns can break it, so many people plan with 3 to 3.5%. At 3.5% the 25,000 example needs 714,286."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How Much Do I Need to Retire? A Simple Nest Egg Formula</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>"How much do I need to retire?" has no single right answer, but it does have a simple formula that gets you a sensible first estimate in five minutes. You need three numbers: what you expect to spend each year, what other income you will have, and a withdrawal rate. This guide walks through the formula with one worked example, shows how inflation and returns change the answer, and how to turn the target into a yearly savings amount. It is educational, not financial advice, and it works the same whatever your country or currency. All figures were checked with the code behind our free calculator and a separate Python calculation.</p>
+
+<aside class="note"><p><strong>Want to see where your savings are heading?</strong> The free <a href="../tools/retirement-savings-calculator.html">Retirement Savings Calculator</a> projects your balance at retirement from your age, savings, yearly contributions, return and inflation, in future money and in today's money, with a year-by-year table.</p></aside>
+
+<h2>The nest egg formula</h2>
+<pre><code>nest egg = (yearly spending in retirement - other yearly income) / withdrawal rate</code></pre>
+<p>With a 4% withdrawal rate, dividing by 0.04 is the same as multiplying by 25, which is why you often see "25 times your yearly spending". Work everything in <strong>today's money</strong>, meaning at today's prices. That keeps the numbers easy to picture; inflation is handled later through the return you assume.</p>
+
+<h2>Step 1: estimate your yearly spending in retirement</h2>
+<p>Start from what you spend now and adjust: a paid-off home lowers costs, while travel, health care and hobbies may raise them. Some people use 70 to 80% of their current spending as a first guess, but your own budget is better. For the example, take <strong>40,000 a year</strong>.</p>
+
+<h2>Step 2: subtract other income</h2>
+<p>Take off any income you will have without touching your savings: a state pension or social security, a workplace pension paying a fixed amount, rent from a property, or part-time work. Suppose that adds up to 15,000 a year. Your savings need to cover the gap:</p>
+<pre><code>40,000 - 15,000 = 25,000 a year from savings</code></pre>
+
+<h2>Step 3: divide by a withdrawal rate</h2>
+<pre><code>25,000 / 0.04  = 625,000   (4% rule)
+25,000 / 0.035 = 714,286   (more cautious 3.5%)</code></pre>
+<p>The 4% rule comes from studies of historical US market returns, which found that taking 4% of a portfolio in the first year, then the same amount rising with inflation, lasted about 30 years in most periods. Retiring early, wanting a bigger safety margin or expecting lower returns all point to a lower rate such as 3 or 3.5%, which means a bigger nest egg. Treat 4% as a starting point, not a guarantee.</p>
+
+<h2>Step 4: check what your current savings will grow to</h2>
+<p>Because the target is in today's money, grow your savings at a <strong>real return</strong>, the return after inflation:</p>
+<pre><code>real return = (1 + return) / (1 + inflation) - 1
+            = 1.06 / 1.025 - 1 = 3.41%</code></pre>
+<p>Subtracting (6% - 2.5% = 3.5%) is close enough for planning, so the example uses 3.5%. A 35-year-old with 50,000 saved who retires at 65 has 30 years of growth:</p>
+<pre><code>50,000 x 1.035^30 = 140,340 in today's money</code></pre>
+<p>That leaves 625,000 - 140,340 = 484,660 to build from new saving.</p>
+
+<h2>Step 5: work out how much to save each year</h2>
+<p>The level yearly amount that grows today's balance to the target is:</p>
+<pre><code>saving = (target - balance x (1 + r)^n) x r / ((1 + r)^n - 1)
+       = (625,000 - 140,340) x 0.035 / (1.035^30 - 1)
+       = 9,389 a year</code></pre>
+<p>This is in today's money, so the amount should rise with inflation each year to keep pace: about 782 a month at first. Starting later makes a big difference. Here is the yearly saving needed to reach 625,000 starting from nothing, at a 3.5% real return:</p>
+<table>
+<thead><tr><th>Years until retirement</th><th>Saving per year</th><th>Per month</th></tr></thead>
+<tbody>
+<tr><td>40</td><td>7,392</td><td>616</td></tr>
+<tr><td>30</td><td>12,107</td><td>1,009</td></tr>
+<tr><td>20</td><td>22,101</td><td>1,842</td></tr>
+<tr><td>10</td><td>53,276</td><td>4,440</td></tr>
+</tbody></table>
+<p>Halving the time from 40 to 20 years roughly triples the yearly saving, because the money has less time to compound.</p>
+
+<h2>The same thing in Excel</h2>
+<p>Excel's finance functions do the work. With a real return of 3.5%, 30 years, 50,000 saved and a 625,000 target:</p>
+<pre><code>Nest egg:             =(40000-15000)/4%                  625,000
+Today's savings grown: =FV(3.5%,30,0,-50000)              140,340
+Saving per year:       =PMT(3.5%,30,50000,-625000)          9,389
+Check:                 =FV(3.5%,30,-9388.52,-50000)       625,000</code></pre>
+<p>PMT and FV treat money you pay in as negative and money you get back as positive, which is why the signs alternate. For a monthly figure, use <code>=PMT(3.5%/12,360,50000,-625000)</code>; it comes out slightly lower than the yearly amount divided by 12 because each deposit starts growing sooner. If you prefer to work in future money instead, use the full return (6%), grow the target by inflation first, and keep the contribution fixed; that is what the calculator shows as "future money".</p>
+
+<h2>What the simple formula leaves out</h2>
+<ul>
+<li><strong>Fees and taxes.</strong> A 1% yearly fee cuts a 3.5% real return to 2.5%; use the return after costs.</li>
+<li><strong>Uneven returns.</strong> Markets do not grow at a steady rate. A bad run of years just before or after retiring hurts most, which is why a lower withdrawal rate gives a buffer.</li>
+<li><strong>Lump sums.</strong> Add one-off costs, such as a new car or paying off a mortgage at retirement, to the target.</li>
+<li><strong>Retirement length.</strong> The 4% rule assumed about 30 years. Retiring at 50 may mean 40 years or more.</li>
+<li><strong>Local rules.</strong> Pension access ages, tax relief and employer contributions differ widely between countries. They change the plan but not the arithmetic.</li>
+</ul>
+<p>The point of the formula is a ballpark you can act on, then revisit every year or two as your income, savings and plans change. For decisions about specific products or tax rules where you live, talk to a licensed adviser.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How much do I need to retire using the 4% rule?</h3>
+<p>Multiply the yearly income you need from savings by 25. If you expect to spend 40,000 a year and other income covers 15,000, savings must provide 25,000, so the nest egg is 25,000 x 25 = 625,000 in today's money.</p>
+<h3>What is a real return?</h3>
+<p>It is the return after inflation: (1 + return) / (1 + inflation) - 1. A 6% return with 2.5% inflation is 1.06 / 1.025 - 1 = 3.41% a year. Using a real return keeps all figures in today's money.</p>
+<h3>How much should I save each year for retirement?</h3>
+<p>Use =PMT(rate, years, current savings, -target) in Excel. To reach 625,000 in 30 years at a 3.5% real return with 50,000 already saved, the answer is about 9,389 a year, rising with inflation.</p>
+<h3>Is the 4% rule safe?</h3>
+<p>It is a rule of thumb from historical US market data, where 4% lasted about 30 years in most periods. Longer retirements, high fees or a poor run of returns can break it, so many people plan with 3 to 3.5%. At 3.5% the 25,000 example needs 714,286.</p>
+
+<h2>Run your own numbers</h2>
+<p>To see what your current saving rate leads to, use the free <a href="../tools/retirement-savings-calculator.html">Retirement Savings Calculator</a>, and compare its "today's money" result with the nest egg from step 3. For a plan you can update each year, the <a href="https://jhlabs.gumroad.com/" data-product="retirement">Retirement Savings Planner</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="compound-interest-formula-monthly-contributions.html">the compound interest formula with monthly contributions</a>, <a href="how-to-calculate-net-worth.html">how to calculate your net worth</a>, <a href="sinking-fund-calculator-how-much-to-save-per-month.html">how much to save per month for a goal</a>, the <a href="../tools/compound-interest-calculator.html">compound interest calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

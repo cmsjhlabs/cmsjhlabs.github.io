@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Overtime Pay (Time and a Half, Double Time)</title>
+<meta name="description" content="Calculate overtime pay step by step: time and a half, double time, 40 and 38-hour weeks, daily overtime, the half-time premium method and Excel formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-overtime-pay.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Overtime Pay: Time and a Half, Double Time and Excel Formulas | JH Labs">
+<meta property="og:description" content="Calculate overtime pay step by step: time and a half, double time, 40 and 38-hour weeks, daily overtime, the half-time premium method and Excel formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-overtime-pay.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Overtime Pay: Time and a Half, Double Time and Excel Formulas",
+ "description": "Calculate overtime pay step by step: time and a half, double time, 40 and 38-hour weeks, daily overtime, the half-time premium method and Excel formulas.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-overtime-pay.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you calculate time and a half?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the hourly rate by 1.5 and pay that rate for the overtime hours only. At 22.50 an hour the overtime rate is 33.75, so 6 overtime hours pay 202.50 on top of 40 regular hours at 22.50 (900.00), 1,102.50 in total."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is double time pay?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Double time is twice the regular rate, usually paid after a second threshold or on certain days. At 24.00 an hour double time is 48.00, so 2 hours above a 50-hour double-time threshold pay 96.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is overtime calculated per day or per week?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the rules that apply to you. A 42-hour week with a 10-hour and a 9.5-hour day has 2 overtime hours under a 40-hour weekly rule but 3.5 under an 8-hour daily rule. At 20.00 an hour that is 860.00 vs 875.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate overtime pay in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With total hours in B2, use =MIN(B2,40) for regular hours, =MAX(0,B2-40) for overtime hours and =rate*(regular+1.5*overtime) for pay. 46 hours at 22.50 gives 40 + 6 hours and 1,102.50."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Overtime Pay: Time and a Half, Double Time and Excel Formulas</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Overtime pay is simple once you split the week into tiers: the hours paid at the normal rate, the hours paid at time and a half, and, where it applies, the hours paid at double time. Most payslip mistakes come from skipping that split, multiplying the whole week by 1.5, or applying a weekly rule to each day. This guide works through the method with real numbers, covers 40 and 38-hour weeks and daily overtime, and gives Excel formulas you can copy. Every figure was checked with the code behind our free calculator and a separate Python calculation.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/overtime-pay-calculator.html">Overtime Pay Calculator</a> takes your rate, hours, overtime threshold and an optional double-time threshold, and shows the pay in each tier, the total and your effective hourly rate.</p></aside>
+
+<h2>Step 1: find your overtime rate</h2>
+<p>The overtime rate is your regular hourly rate times the overtime multiple. Time and a half means 1.5 times, double time means 2 times:</p>
+<pre><code>time and a half:  22.50 x 1.5 = 33.75 an hour
+double time:      22.50 x 2   = 45.00 an hour</code></pre>
+
+<h2>Step 2: split the week into regular and overtime hours</h2>
+<p>With overtime after 40 hours a week, the first 40 hours are regular and everything above is overtime. For a 46-hour week:</p>
+<pre><code>regular hours  = MIN(46, 40)    = 40
+overtime hours = MAX(0, 46 - 40) = 6</code></pre>
+
+<h2>Step 3: multiply each tier by its rate and add them up</h2>
+<pre><code>regular:   40 x 22.50 =   900.00
+overtime:   6 x 33.75 =   202.50
+total pay             = 1,102.50</code></pre>
+<p>A common mistake is paying all 46 hours at 33.75 (1,552.50) or paying only the extra 0.5 on the overtime hours and forgetting the base. Overtime is time and a <em>half</em> for the overtime hours only.</p>
+
+<h2>The half-time premium method</h2>
+<p>Payroll systems often calculate the same thing another way: pay every hour at the regular rate, then add a premium of half the rate for each overtime hour.</p>
+<pre><code>straight time: 46 x 22.50 = 1,035.00
+premium:        6 x 11.25 =    67.50
+total pay                 = 1,102.50</code></pre>
+<p>Both methods give the same total. The premium view is useful because it shows what the overtime actually cost on top of the normal wage: 67.50 here.</p>
+
+<h2>Double time: a second tier</h2>
+<p>Some contracts pay double time after a second threshold, for example after 50 hours in a week. Then there are three tiers. At 24.00 an hour for 52 hours:</p>
+<table>
+<thead><tr><th>Tier</th><th>Hours</th><th>Rate</th><th>Pay</th></tr></thead>
+<tbody>
+<tr><td>Regular (0 to 40)</td><td>40</td><td>24.00</td><td>960.00</td></tr>
+<tr><td>Time and a half (40 to 50)</td><td>10</td><td>36.00</td><td>360.00</td></tr>
+<tr><td>Double time (above 50)</td><td>2</td><td>48.00</td><td>96.00</td></tr>
+<tr><td><strong>Total</strong></td><td>52</td><td></td><td><strong>1,416.00</strong></td></tr>
+</tbody></table>
+<p>At the plain rate, 52 hours would pay 1,248.00, so the overtime premium is 168.00 and the effective rate for the week is 1,416 / 52 = 27.23 an hour.</p>
+
+<h2>A 38-hour week where the first 2 overtime hours are time and a half</h2>
+<p>Some rules pay the first two or three overtime hours at time and a half and the rest at double time. Treat that as two thresholds on the week's total: overtime after 38 hours and double time after 40. For 44 hours at 30.00:</p>
+<pre><code>regular:      38 x 30.00 = 1,140.00
+1.5x (38-40):  2 x 45.00 =    90.00
+2x (above 40): 4 x 60.00 =   240.00
+total pay                = 1,470.00</code></pre>
+<p>Where the rule counts the first hours <em>per day</em> rather than per week, apply the same split to each day's overtime and add the days up.</p>
+
+<h2>Daily vs weekly overtime</h2>
+<p>Some places and agreements count overtime per day, for example any hours over 8 in a day. The same week can produce different overtime under each rule. Here is a 42-hour week at 20.00 an hour:</p>
+<table>
+<thead><tr><th>Day</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Week</th></tr></thead>
+<tbody>
+<tr><td>Hours</td><td>10</td><td>8</td><td>9.5</td><td>8</td><td>6.5</td><td>42</td></tr>
+<tr><td>Over 8 in the day</td><td>2</td><td>0</td><td>1.5</td><td>0</td><td>0</td><td>3.5</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Weekly rule (over 40):</strong> 2 overtime hours, so <code>40 x 20 + 2 x 30 = 860.00</code>.</li>
+<li><strong>Daily rule (over 8):</strong> 3.5 overtime hours, so <code>38.5 x 20 + 3.5 x 30 = 875.00</code>.</li>
+</ul>
+<p>Where both a daily and a weekly rule apply, an hour is normally paid as overtime only once, and the rule that gives more overtime usually wins. Check the rules that cover you before relying on either number.</p>
+
+<h2>The Excel formulas</h2>
+<p>Put the week's total hours in B2 and the hourly rate in C2. With overtime after 40 and double time after 50:</p>
+<pre><code>Regular hours:      =MIN(B2,40)
+Overtime hours:     =MAX(0,MIN(B2,50)-40)
+Double-time hours:  =MAX(0,B2-50)
+Total pay:          =C2*(D2+1.5*E2+2*F2)
+Effective rate:     =IF(B2>0,G2/B2,0)</code></pre>
+<p>For 52 hours at 24.00 these give 40, 10 and 2 hours and <code>24 x (40 + 15 + 4) = 1,416.00</code>. If there is no double time, use <code>=MAX(0,B2-40)</code> for overtime and drop the third tier. Keep the thresholds in their own cells (say J1 and J2) and refer to them as <code>$J$1</code> so a 38-hour week is a one-cell change.</p>
+<p>For daily overtime, put each day's hours in its own row and add a column <code>=MAX(0,B2-8)</code>; the week's overtime is the SUM of that column. If your hours start as clock times, convert them to decimal first: 7 hours 45 minutes is 7.75, not 7.45. Our guide to <a href="how-to-calculate-hours-worked-time-card.html">calculating hours worked on a time card</a> covers that, including night shifts.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Multiplying the whole week by 1.5.</strong> Only the hours above the threshold get the higher rate.</li>
+<li><strong>Using h:mm as decimal.</strong> 6 hours 30 minutes of overtime is 6.5 hours, not 6.3.</li>
+<li><strong>Applying a weekly threshold to each day,</strong> or the other way round. Use the rule that applies to you.</li>
+<li><strong>Forgetting penalty rates.</strong> Weekend, public holiday or night rates may sit on top of, or replace, overtime rates.</li>
+</ul>
+<p>This guide is general information only, not payroll or legal advice. Who is entitled to overtime, the thresholds and the multiples depend on your country, state, award or contract.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do you calculate time and a half?</h3>
+<p>Multiply the hourly rate by 1.5 and pay that rate for the overtime hours only. At 22.50 an hour the overtime rate is 33.75, so 6 overtime hours pay 202.50 on top of 40 regular hours at 22.50 (900.00), 1,102.50 in total.</p>
+<h3>What is double time pay?</h3>
+<p>Double time is twice the regular rate, usually paid after a second threshold or on certain days. At 24.00 an hour double time is 48.00, so 2 hours above a 50-hour double-time threshold pay 96.00.</p>
+<h3>Is overtime calculated per day or per week?</h3>
+<p>It depends on the rules that apply to you. A 42-hour week with a 10-hour and a 9.5-hour day has 2 overtime hours under a 40-hour weekly rule but 3.5 under an 8-hour daily rule. At 20.00 an hour that is 860.00 vs 875.00.</p>
+<h3>How do I calculate overtime pay in Excel?</h3>
+<p>With total hours in B2, use =MIN(B2,40) for regular hours, =MAX(0,B2-40) for overtime hours and =rate*(regular+1.5*overtime) for pay. 46 hours at 22.50 gives 40 + 6 hours and 1,102.50.</p>
+
+<h2>Work out your own overtime</h2>
+<p>To check a week in seconds, including a double-time tier, use the free <a href="../tools/overtime-pay-calculator.html">Overtime Pay Calculator</a>. To add up the hours from start and end times first, the <a href="../tools/time-card-calculator.html">Time Card Calculator</a> handles breaks and overnight shifts. If you track hours for several people or projects every week, the <a href="https://jhlabs.gumroad.com/" data-product="timesheet">Timesheet &amp; Project Hours Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-hours-worked-time-card.html">how to calculate hours worked on a time card</a>, <a href="hourly-to-salary-conversion-formula.html">converting hourly pay to salary</a>, <a href="employee-shift-schedule-excel-overnight-hours-labour-cost.html">shift schedules and labour cost in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

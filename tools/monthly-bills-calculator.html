@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly Bills Calculator: Bill Totals and Due Dates</title>
+<meta name="description" content="Free monthly bills calculator: list weekly, fortnightly, monthly, quarterly and yearly bills to get the monthly and yearly total and the bills due next.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/monthly-bills-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Monthly Bills Calculator: Monthly and Yearly Bill Totals with Due Dates (Free) | JH Labs">
+<meta property="og:description" content="Free monthly bills calculator: list weekly, fortnightly, monthly, quarterly and yearly bills to get the monthly and yearly total and the bills due next.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/monthly-bills-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Monthly Bills Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/monthly-bills-calculator.html",
+ "description": "Free monthly bills calculator: list weekly, fortnightly, monthly, quarterly and yearly bills to get the monthly and yearly total and the bills due next.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I convert a weekly bill to monthly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply by 52 and divide by 12, which is the same as multiplying by 4.333. Rent of 450 a week is 450 x 52 / 12 = 1,950 a month. Multiplying by 4 gives 1,800 and leaves you 150 short each month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I convert a fortnightly amount to monthly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply by 26 and divide by 12, or multiply by 2.167. A gym membership of 28 a fortnight is 28 x 26 / 12 = 60.67 a month, not 56."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I budget for quarterly and yearly bills?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide a quarterly bill by 3 and a yearly bill by 12 to get the monthly amount to set aside. A 330 quarterly electricity bill needs 110 a month, and an 800 yearly registration needs 66.67 a month, so the money is there when the bill arrives."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I set aside each payday for bills?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up every bill as a yearly total and divide by your number of paydays. Bills of 30,108 a year need 30,108 / 26 = 1,158 a fortnight or 30,108 / 52 = 579 a week."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Monthly Bills Calculator</h1>
+<p>List your bills with how much each one is and how often it comes. The calculator turns every bill into a monthly equivalent, adds them up for the month and the year, shows how much to set aside each week or fortnight, and, if you add a due date, lists the bills due in the next 30 days.</p>
+<section class="tool" aria-label="Monthly bills calculator">
+<div class="rows"><table id="bills" aria-label="Bills"><thead><tr><th scope="col">Bill</th><th scope="col">Amount</th><th scope="col">How often</th><th scope="col">A due date (optional)</th><th scope="col">Per month</th><th scope="col">Next due</th><th scope="col"><span class="meta">Remove</span></th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="add">Add bill</button> <button type="button" id="reset">Reset example</button> <button type="button" id="clear">Clear all</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oMonth">-</b><span>Bills per month</span></div>
+<div><b id="oYear">-</b><span>Bills per year</span></div>
+<div><b id="oWeek">-</b><span>Set aside per week</span></div>
+<div><b id="oFn">-</b><span>Set aside per fortnight</span></div>
+<div><b id="oDue">-</b><span>Due in the next 30 days</span></div>
+<div><b id="oBig">-</b><span id="lBig">Biggest bill</span></div>
+</div>
+<div class="rows"><table id="up"><caption>Due in the next 30 days (from bills with a due date)</caption><thead><tr><th scope="col">Date</th><th scope="col">Bill</th><th scope="col">Amount</th></tr></thead><tbody></tbody></table></div>
+</section>
+<h2>How it's calculated</h2>
+<p>Each bill is first turned into a yearly cost, <code>amount &times; payments per year</code>, then divided by 12:</p>
+<table>
+<thead><tr><th>How often</th><th>Payments a year</th><th>Monthly equivalent</th></tr></thead>
+<tbody>
+<tr><td>Weekly</td><td>52</td><td>amount &times; 52 / 12 (&times; 4.333)</td></tr>
+<tr><td>Fortnightly</td><td>26</td><td>amount &times; 26 / 12 (&times; 2.167)</td></tr>
+<tr><td>Every 4 weeks</td><td>13</td><td>amount &times; 13 / 12</td></tr>
+<tr><td>Monthly</td><td>12</td><td>amount</td></tr>
+<tr><td>Every 2 months</td><td>6</td><td>amount / 2</td></tr>
+<tr><td>Quarterly</td><td>4</td><td>amount / 3</td></tr>
+<tr><td>Every 6 months</td><td>2</td><td>amount / 6</td></tr>
+<tr><td>Yearly</td><td>1</td><td>amount / 12</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Set aside per week</strong> = yearly total / 52, and <strong>per fortnight</strong> = yearly total / 26. Putting that much away every payday covers the large quarterly and yearly bills when they land.</li>
+<li><strong>Due dates:</strong> enter any one past or future due date. The next due date rolls forward by the bill's frequency. Monthly, quarterly and yearly bills keep the same day of the month; on the 29th to 31st, shorter months use their last day.</li>
+<li>Weekly bills use 52 payments a year. A calendar year has 52 weeks and one or two days, so a year with 53 rent days costs one extra week.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Rent of 450 a week is 450 &times; 52 = 23,400 a year, or 1,950 a month. Electricity of 330 a quarter is 1,320 a year (110 a month), water of 260 a quarter 1,040 (86.67), internet 75 and phone 45 a month, car insurance of 690 every 6 months 1,380 (115), the gym at 28 a fortnight 728 (60.67) and car registration 800 a year (66.67). The bills total <strong>30,108 a year, or 2,509 a month</strong>, and setting aside 579 a week or 1,158 a fortnight covers all of them.</p>
+<p class="meta">Your bills stay in your browser: nothing is saved or sent anywhere, and the list resets when you leave the page. General information only, not financial advice.</p>
+<p>For the method by hand and in Excel, read <a href="../posts/how-to-calculate-monthly-bills-total-weekly-fortnightly.html">how to calculate your monthly bills total</a>. For streaming and software plans, the <a href="subscription-cost-calculator.html">subscription cost calculator</a> also shows the 5-year cost.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I convert a weekly bill to monthly?</h3>
+<p>Multiply by 52 and divide by 12, which is the same as multiplying by 4.333. Rent of 450 a week is 450 x 52 / 12 = 1,950 a month. Multiplying by 4 gives 1,800 and leaves you 150 short each month.</p>
+<h3>How do I convert a fortnightly amount to monthly?</h3>
+<p>Multiply by 26 and divide by 12, or multiply by 2.167. A gym membership of 28 a fortnight is 28 x 26 / 12 = 60.67 a month, not 56.</p>
+<h3>How do I budget for quarterly and yearly bills?</h3>
+<p>Divide a quarterly bill by 3 and a yearly bill by 12 to get the monthly amount to set aside. A 330 quarterly electricity bill needs 110 a month, and an 800 yearly registration needs 66.67 a month, so the money is there when the bill arrives.</p>
+<h3>How much should I set aside each payday for bills?</h3>
+<p>Add up every bill as a yearly total and divide by your number of paydays. Bills of 30,108 a year need 30,108 / 26 = 1,158 a fortnight or 30,108 / 52 = 579 a week.</p>
+<p>To track every bill through the year, with due dates, paid and unpaid status and monthly totals in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="bills2">Bill Payment Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-monthly-bills-total-weekly-fortnightly.html">how to calculate your monthly bills total</a>, <a href="../posts/track-subscriptions-excel-next-due-date-edate.html">tracking subscriptions and next due dates in Excel</a>, <a href="../posts/split-bills-with-housemates-fairly.html">splitting bills with housemates</a>, the <a href="subscription-cost-calculator.html">subscription cost calculator</a>, the <a href="sinking-fund-calculator.html">sinking fund calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="bills-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=BillsCalc,tb=document.querySelector('#bills tbody'),ub=document.querySelector('#up tbody'),MAX=40,OUT=['oMonth','oYear','oWeek','oFn','oDue','oBig'];
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dfmt(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+var OPTS=Object.keys(C.FREQ).map(function(k){return '<option value="'+k+'">'+C.FREQ[k].label+'</option>'}).join('');
+function addRow(b){if(tb.rows.length>=MAX)return;var tr=document.createElement('tr');
+tr.innerHTML='<td><input class="nm"></td><td><input class="am" type="number" step="any" min="0" inputmode="decimal"></td><td><select class="fq">'+OPTS+'</select></td><td><input class="du" type="date"></td><td class="c"></td><td class="nx"></td><td><button type="button" class="x">&times;</button></td>';
+tr.querySelector('.fq').value='monthly';if(b){tr.querySelector('.nm').value=b.name;tr.querySelector('.am').value=b.amount;tr.querySelector('.fq').value=b.freq;tr.querySelector('.du').value=b.due||''}
+tr.querySelector('.x').onclick=function(){tr.remove();label();update()};tb.appendChild(tr);label()}
+function label(){Array.prototype.forEach.call(tb.rows,function(r,i){var n='bill '+(i+1);[['nm','Name'],['am','Amount'],['fq','How often'],['du','A due date']].forEach(function(a){r.querySelector('.'+a[0]).setAttribute('aria-label',a[1]+', '+n)});r.querySelector('.x').setAttribute('aria-label','Remove '+n)});$('add').disabled=tb.rows.length>=MAX}
+function fill(){tb.innerHTML='';C.DEFAULTS.forEach(addRow)}
+function update(){var bills=Array.prototype.map.call(tb.rows,function(r){return{name:r.querySelector('.nm').value,amount:r.querySelector('.am').value,freq:r.querySelector('.fq').value,due:r.querySelector('.du').value}});
+var r=C.calculate({bills:bills,today:today()}),byIdx={};r.rows.forEach(function(x){byIdx[x.index]=x});
+Array.prototype.forEach.call(tb.rows,function(row,i){var x=byIdx[i];row.querySelector('.c').textContent=!x?'':x.ok?f(x.monthly):'check';row.querySelector('.nx').textContent=x&&x.ok&&x.next?(x.daysUntil===0?'Today':dfmt(x.next)):''});
+$('msg').textContent=r.errors.length?'Check the amount (zero or more) and the due date on: '+r.errors.filter(function(e){return e.index!==null}).map(function(e){return bills[e.index].name||'bill '+(e.index+1)}).join(', ')+'. Those rows are left out of the totals.':'';
+if(!r.count){OUT.forEach(function(i){$(i).textContent='-'});$('lBig').textContent='Biggest bill';ub.innerHTML='';return}
+[f(r.monthly),f(r.yearly),f(r.weekly),f(r.fortnightly),f(r.upcomingTotal)].forEach(function(v,i){$(OUT[i]).textContent=v});
+$('oBig').textContent=Math.round(r.biggest.share)+'%';$('lBig').textContent='Biggest bill: '+r.biggest.name+' ('+f(r.biggest.monthly)+' a month)';
+ub.innerHTML='';if(!r.upcoming.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No dated bills due in the next 30 days.';tr.appendChild(td);ub.appendChild(tr)}
+r.upcoming.forEach(function(u){var tr=document.createElement('tr');[dfmt(u.date),u.name,f(u.amount)].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});ub.appendChild(tr)})}
+$('add').onclick=function(){addRow();update();tb.rows[tb.rows.length-1].querySelector('.nm').focus()};$('reset').onclick=function(){fill();update()};$('clear').onclick=function(){tb.innerHTML='';addRow();update()};
+document.querySelector('.tool').addEventListener('input',update);document.querySelector('.tool').addEventListener('change',update);fill();update();
+})();
+</script>
+</body>
+</html>
