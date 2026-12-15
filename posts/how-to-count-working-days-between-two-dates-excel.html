@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Count Working Days Between Two Dates (and in Excel)</title>
+<meta name="description" content="Count working days between two dates by hand and in Excel: NETWORKDAYS, holidays, holidays on weekends, NETWORKDAYS.INTL for other weekends and WORKDAY.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-count-working-days-between-two-dates-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Count Working Days Between Two Dates (and in Excel) | JH Labs">
+<meta property="og:description" content="Count working days between two dates by hand and in Excel: NETWORKDAYS, holidays, holidays on weekends, NETWORKDAYS.INTL for other weekends and WORKDAY.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-count-working-days-between-two-dates-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Count Working Days Between Two Dates (and in Excel)",
+ "description": "Count working days between two dates by hand and in Excel: NETWORKDAYS, holidays, holidays on weekends, NETWORKDAYS.INTL for other weekends and WORKDAY.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-count-working-days-between-two-dates-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does NETWORKDAYS include the start date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. NETWORKDAYS counts both the start and the end date when they are working days. =NETWORKDAYS(\"2026-12-07\",\"2026-12-11\") returns 5 for Monday to Friday, not 4."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many working days are left this month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =NETWORKDAYS(TODAY(),EOMONTH(TODAY(),0),Holidays). On Tuesday 15 December 2026, with 25 and 28 December as holidays, it returns 11, counting today."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between NETWORKDAYS and WORKDAY?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "NETWORKDAYS counts the working days between two dates, including both ends. WORKDAY goes the other way: it returns the date a number of working days after a start date, not counting the start. =WORKDAY(\"2026-12-18\",10,Holidays) with 25 Dec, 28 Dec and 1 Jan as holidays returns 6 January 2027."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count working days with a Friday and Saturday weekend?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use NETWORKDAYS.INTL with weekend code 7 or the string \"0000110\" (Monday to Sunday, 1 = weekend). December 2026 has 23 working days with a Friday and Saturday weekend, and 22 if 28 December is a holiday."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Count Working Days Between Two Dates (and in Excel)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Counting working days sounds easy until you hit the details: does the first day count, what happens when a public holiday falls on a Saturday, and what if your weekend is not Saturday and Sunday? This guide gives a quick method you can do by hand, then the Excel formulas (NETWORKDAYS, NETWORKDAYS.INTL and WORKDAY) with the exact rules they follow. Every number below was checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/working-days-calculator.html">Working Days Calculator</a> counts the business days between two dates with your own weekend days and holiday list, and adds a number of working days to a date. It follows the same rules as Excel.</p></aside>
+
+<h2>The rule: both ends count</h2>
+<p>A working day is any date that is not a weekend day and not a holiday. When people say "working days from Monday to Friday" they almost always mean 5, so the standard convention, and the one Excel uses, is to count <strong>both the start date and the end date</strong> when they are working days.</p>
+<pre><code>Mon 7 Dec to Fri 11 Dec 2026  = 5 working days
+Fri 4 Dec to Mon 7 Dec 2026   = 2 working days (Friday and Monday)
+Sat 5 Dec to Sun 6 Dec 2026   = 0 working days</code></pre>
+<p>This is different from the number of days <em>between</em> two dates. Subtracting one date from the other (7 Dec minus 4 Dec = 3) leaves out the start day and includes the weekend.</p>
+
+<h2>Counting by hand: full weeks plus the leftover days</h2>
+<p>With a Saturday and Sunday weekend, every full 7-day week contains exactly 5 working days. So:</p>
+<ol>
+<li>Count the calendar days, including both ends.</li>
+<li>Divide by 7: each full week gives 5 working days.</li>
+<li>Look at the leftover days one by one and count the weekdays.</li>
+<li>Subtract any holidays that fall on a weekday inside the range.</li>
+</ol>
+<p>December 2026 runs from Tuesday 1 to Thursday 31: 31 calendar days, which is 4 full weeks (28 days, 20 working days) plus 3 leftover days (Tuesday 29, Wednesday 30 and Thursday 31), all weekdays. That makes <strong>23 working days</strong>.</p>
+
+<h2>Holidays, including the ones on a weekend</h2>
+<p>Now take out public holidays. Suppose your holidays in December 2026 are Christmas Day (Friday 25 December), Boxing Day (Saturday 26 December) and a substitute Boxing Day holiday (Monday 28 December).</p>
+<table>
+<thead><tr><th>Holiday</th><th>Day</th><th>Already a weekend day?</th><th>Subtract?</th></tr></thead>
+<tbody>
+<tr><td>25 Dec 2026</td><td>Friday</td><td>No</td><td>Yes</td></tr>
+<tr><td>26 Dec 2026</td><td>Saturday</td><td>Yes</td><td>No</td></tr>
+<tr><td>28 Dec 2026</td><td>Monday</td><td>No</td><td>Yes</td></tr>
+</tbody></table>
+<p>So December 2026 has 23 &minus; 2 = <strong>21 working days</strong>. The key point: a holiday on a weekend is not subtracted again, because that day was never counted. Excel behaves the same way, and it also ignores a holiday that is listed twice. When a holiday is moved to a weekday (a "substitute" or "observed" day), list the weekday date, because that is the day people are off.</p>
+
+<h2>In Excel: NETWORKDAYS</h2>
+<p>Put the start date in A2, the end date in B2 and your holiday dates in a range, ideally a named range or a Table column called Holidays. Then:</p>
+<pre><code>=NETWORKDAYS(A2,B2)            -&gt; 23   (1 Dec to 31 Dec 2026)
+=NETWORKDAYS(A2,B2,Holidays)   -&gt; 21   (25, 26 and 28 Dec listed)</code></pre>
+<p>NETWORKDAYS counts both ends, skips Saturdays and Sundays and skips any date in Holidays that falls on a weekday. If the start date is after the end date, the result is negative: <code>=NETWORKDAYS("2026-12-31","2026-12-01")</code> gives &minus;23. The holiday cells must hold real dates, not text that looks like a date; if a holiday seems to be ignored, check it with <code>=ISNUMBER(D2)</code>.</p>
+<p>Two useful variations:</p>
+<pre><code>Working days left this month (counting today):
+=NETWORKDAYS(TODAY(),EOMONTH(TODAY(),0),Holidays)
+
+Working days in the month of the date in A2:
+=NETWORKDAYS(EOMONTH(A2,-1)+1,EOMONTH(A2,0),Holidays)</code></pre>
+<p>On 15 December 2026 the first formula returns 11: 15 to 18 December (4), 21 to 24 December (4) and 29 to 31 December (3). Our guide to <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a> covers EOMONTH, EDATE and DATEDIF in more detail.</p>
+
+<h2>Other weekends: NETWORKDAYS.INTL</h2>
+<p>If your weekend is not Saturday and Sunday (a Friday and Saturday weekend, or a six-day week with only Sunday off), use NETWORKDAYS.INTL. Its third argument is the weekend, either a code or a 7-character string that runs from Monday to Sunday with 1 for a weekend day:</p>
+<table>
+<thead><tr><th>Weekend</th><th>String</th><th>Code</th></tr></thead>
+<tbody>
+<tr><td>Saturday and Sunday</td><td>"0000011"</td><td>1</td></tr>
+<tr><td>Friday and Saturday</td><td>"0000110"</td><td>7</td></tr>
+<tr><td>Sunday only</td><td>"0000001"</td><td>11</td></tr>
+<tr><td>Saturday only</td><td>"0000010"</td><td>17</td></tr>
+</tbody></table>
+<pre><code>=NETWORKDAYS.INTL(A2,B2,"0000110")            -&gt; 23
+=NETWORKDAYS.INTL(A2,B2,"0000110",Holidays)   -&gt; 22</code></pre>
+<p>With a Friday and Saturday weekend, December 2026 still has 23 working days, but the holidays change: 25 December is now a Friday, which is a weekend day, so only 28 December comes off and the answer is 22. The string form is easier to read and lets you set any combination, such as "0010011" for a Wednesday, Saturday and Sunday off.</p>
+
+<h2>Adding working days: WORKDAY</h2>
+<p>The opposite question, "what date is 10 working days from now?", is answered by WORKDAY. It does <strong>not</strong> count the start date: 1 working day after a Friday is the Monday.</p>
+<pre><code>=WORKDAY("2026-12-18",1)                -&gt; Mon 21 Dec 2026
+=WORKDAY("2026-12-18",10,Holidays)      -&gt; Wed 6 Jan 2027
+=WORKDAY("2026-12-21",-1)               -&gt; Fri 18 Dec 2026</code></pre>
+<p>In the second example Holidays holds 25 December, 28 December and 1 January. Counting on from Friday 18 December: 21, 22, 23 and 24 December are days 1 to 4, then 25 and 28 December and 1 January are skipped, then 29, 30 and 31 December are days 5 to 7 and 4, 5 and 6 January are days 8 to 10. A negative number goes backwards, which is handy for "submit 5 working days before the deadline". Format the cell as a date, because WORKDAY returns a serial number. WORKDAY.INTL takes the same weekend codes and strings as NETWORKDAYS.INTL.</p>
+<p>The two functions fit together: if a task starts on day 1 and takes 10 working days, it finishes on <code>=WORKDAY(start,10-1,Holidays)</code>, and <code>=NETWORKDAYS(start,finish,Holidays)</code> returns 10. Leave counts work the same way: leave from Monday 21 to Wednesday 30 December, with 25 and 28 December as holidays, uses 6 working days.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using B2 &minus; A2 or DAYS.</strong> That counts calendar days and leaves out the start day.</li>
+<li><strong>Subtracting 1 "because the first day doesn't count".</strong> NETWORKDAYS is inclusive on purpose; decide which convention you need and stick to it.</li>
+<li><strong>Holidays stored as text.</strong> Excel silently ignores them. Re-enter them as dates or use DATEVALUE.</li>
+<li><strong>Forgetting regional holidays.</strong> Public holidays differ by country and state, and some workplaces close between Christmas and New Year.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Does NETWORKDAYS include the start date?</h3>
+<p>Yes. NETWORKDAYS counts both the start and the end date when they are working days. =NETWORKDAYS("2026-12-07","2026-12-11") returns 5 for Monday to Friday, not 4.</p>
+<h3>How many working days are left this month?</h3>
+<p>Use =NETWORKDAYS(TODAY(),EOMONTH(TODAY(),0),Holidays). On Tuesday 15 December 2026, with 25 and 28 December as holidays, it returns 11, counting today.</p>
+<h3>What is the difference between NETWORKDAYS and WORKDAY?</h3>
+<p>NETWORKDAYS counts the working days between two dates, including both ends. WORKDAY goes the other way: it returns the date a number of working days after a start date, not counting the start. =WORKDAY("2026-12-18",10,Holidays) with 25 Dec, 28 Dec and 1 Jan as holidays returns 6 January 2027.</p>
+<h3>How do I count working days with a Friday and Saturday weekend?</h3>
+<p>Use NETWORKDAYS.INTL with weekend code 7 or the string "0000110" (Monday to Sunday, 1 = weekend). December 2026 has 23 working days with a Friday and Saturday weekend, and 22 if 28 December is a holiday.</p>
+
+<h2>Count your own dates</h2>
+<p>To count working days without a spreadsheet, use the free <a href="../tools/working-days-calculator.html">Working Days Calculator</a>: pick the dates, tick your weekend days and paste in your holidays, and it shows the Excel formula that gives the same answer. To track leave for a team, our <a href="employee-leave-tracker-excel-working-days-balances.html">employee leave tracker tutorial</a> uses these same formulas, and the <a href="https://jhlabs.gumroad.com/l/xdctf" data-product="leave">Employee Leave &amp; PTO Tracker 2027</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+
+<aside class="note"><p>Related: <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas: DATEDIF, NETWORKDAYS, WORKDAY, EDATE</a>, <a href="employee-leave-tracker-excel-working-days-balances.html">an employee leave tracker in Excel</a>, <a href="gantt-chart-excel-conditional-formatting.html">a Gantt chart in Excel</a>, the <a href="../tools/pto-accrual-calculator.html">PTO accrual calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working Days Calculator: Business Days Between Two Dates</title>
+<meta name="description" content="Free working days calculator: business days between two dates with your weekend days and holidays, or add N working days to a date, like Excel NETWORKDAYS.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/working-days-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Working Days Calculator: Business Days Between Two Dates (Free) | JH Labs">
+<meta property="og:description" content="Free working days calculator: business days between two dates with your weekend days and holidays, or add N working days to a date, like Excel NETWORKDAYS.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/working-days-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Working Days Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/working-days-calculator.html",
+ "description": "Free working days calculator: business days between two dates with your weekend days and holidays, or add N working days to a date, like Excel NETWORKDAYS.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How many working days are there in December 2026?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With a Saturday and Sunday weekend, 1 to 31 December 2026 has 23 working days. If 25 and 28 December are public holidays, it has 21. 26 December is a Saturday, so listing it as a holiday changes nothing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the calculator count the start and end date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, both dates are counted if they are working days, the same as Excel NETWORKDAYS. Monday 7 to Friday 11 December 2026 is 5 working days, and Friday 4 to Monday 7 December is 2."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if a holiday falls on a weekend?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is only skipped once. A day that is already a weekend day is not subtracted again, so a Saturday holiday has no effect. If your holiday moves to the Monday, list the Monday date instead."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add working days to a date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enter the start date and the number of working days. Like Excel WORKDAY, the start date is not counted. 10 working days after Friday 18 December 2026, with 25 December, 28 December and 1 January as holidays, is Wednesday 6 January 2027."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Working Days Calculator</h1>
+<p>Count the working (business) days between two dates, skipping weekends and any holidays you list, or find the date that is a number of working days after (or before) a start date. You choose which days are the weekend, so a Friday and Saturday weekend or a six-day week works too. The results match Excel's NETWORKDAYS and WORKDAY functions.</p>
+<section class="tool" aria-label="Working days calculator">
+<div class="grid2">
+<div><label for="start">Start date</label><input id="start" type="date" value="2026-12-01"></div>
+<div><label for="end">End date (counted too)</label><input id="end" type="date" value="2026-12-31"></div>
+<div><label for="addDays">Working days to add to the start date (negative = go back, blank = skip)</label><input id="addDays" type="number" step="1" inputmode="numeric" value="20"></div>
+</div>
+<fieldset style="border:0;padding:0;margin:.6rem 0"><legend style="font-weight:600;font-size:.9rem">Weekend days (not worked)</legend>
+<span id="wk"><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wk1" value="1" style="width:auto"> Mon</label><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wk2" value="2" style="width:auto"> Tue</label><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wk3" value="3" style="width:auto"> Wed</label><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wk4" value="4" style="width:auto"> Thu</label><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wk5" value="5" style="width:auto"> Fri</label><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wk6" value="6" style="width:auto" checked> Sat</label><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wk0" value="0" style="width:auto" checked> Sun</label></span>
+</fieldset>
+<label for="holidays">Holidays (one date per line as yyyy-mm-dd; text after the date is ignored)</label>
+<textarea id="holidays" rows="4">2026-12-25 Christmas Day
+2026-12-26 Boxing Day (a Saturday)
+2026-12-28 Boxing Day holiday</textarea>
+<button type="button" id="satsun">Sat and Sun weekend</button> <button type="button" id="frisat">Fri and Sat weekend</button> <button type="button" id="sunonly">Sunday only</button> <button type="button" id="noHol">Clear holidays</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oDays">-</b><span>Working days (start and end included)</span></div>
+<div><b id="oCal">-</b><span>Calendar days</span></div>
+<div><b id="oWk">-</b><span>Weekend days skipped</span></div>
+<div><b id="oHol">-</b><span>Holidays skipped (on working days)</span></div>
+<div><b id="oAdd">-</b><span id="lAdd">Date after adding working days</span></div>
+</div>
+<h3>Excel equivalent</h3>
+<p id="formula"><code>-</code></p>
+</section>
+<h2>How it's calculated</h2>
+<p>The calculator walks through every date from the start date to the end date and counts the days that are neither a weekend day nor a listed holiday:</p>
+<ul>
+<li><strong>Both ends count.</strong> The start and end dates are included if they are working days, exactly like Excel <code>NETWORKDAYS</code>. Monday to Friday of one week is 5 working days, not 4.</li>
+<li><strong>Holidays are skipped once.</strong> A holiday that falls on a weekend day, or that is listed twice, does not reduce the count again. Holidays outside the date range are ignored.</li>
+<li><strong>Reversed dates give a negative count.</strong> If the end date is before the start date, the result is negative, as in Excel.</li>
+<li><strong>Adding working days</strong> works like Excel <code>WORKDAY</code>: the start date itself is not counted, so 1 working day after a Friday is the following Monday, and 0 returns the start date unchanged.</li>
+</ul>
+<p>The weekend boxes match Excel's <code>NETWORKDAYS.INTL</code> weekend string, seven digits from Monday to Sunday where 1 marks a weekend day. Saturday and Sunday is <code>"0000011"</code>; Friday and Saturday is <code>"0000110"</code>.</p>
+<p><strong>Worked example (the defaults).</strong> 1 to 31 December 2026 has 31 calendar days, starting on a Tuesday and ending on a Thursday. 8 of them are Saturdays or Sundays, leaving 23 weekdays. Christmas Day (Friday 25 December) and the Boxing Day holiday (Monday 28 December) fall on weekdays, so the month has <strong>21 working days</strong>. 26 December is a Saturday, so it is already excluded. Counting 20 working days on from Tuesday 1 December, and skipping the same holidays, lands on <strong>Thursday 31 December 2026</strong>.</p>
+<p class="meta">General information only. Public holidays differ by country, state and employer, and some awards or contracts count part days or rostered days off differently. Your dates stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the method step by step, with Excel formulas? Read <a href="../posts/how-to-count-working-days-between-two-dates-excel.html">how to count working days between two dates (and in Excel)</a>. To work out leave accrued over a period, use the <a href="pto-accrual-calculator.html">PTO accrual calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How many working days are there in December 2026?</h3>
+<p>With a Saturday and Sunday weekend, 1 to 31 December 2026 has 23 working days. If 25 and 28 December are public holidays, it has 21. 26 December is a Saturday, so listing it as a holiday changes nothing.</p>
+<h3>Does the calculator count the start and end date?</h3>
+<p>Yes, both dates are counted if they are working days, the same as Excel NETWORKDAYS. Monday 7 to Friday 11 December 2026 is 5 working days, and Friday 4 to Monday 7 December is 2.</p>
+<h3>What if a holiday falls on a weekend?</h3>
+<p>It is only skipped once. A day that is already a weekend day is not subtracted again, so a Saturday holiday has no effect. If your holiday moves to the Monday, list the Monday date instead.</p>
+<h3>How do I add working days to a date?</h3>
+<p>Enter the start date and the number of working days. Like Excel WORKDAY, the start date is not counted. 10 working days after Friday 18 December 2026, with 25 December, 28 December and 1 January as holidays, is Wednesday 6 January 2027.</p>
+<p>If you manage leave for a team, the <a href="https://jhlabs.gumroad.com/l/xdctf" data-product="leave">Employee Leave &amp; PTO Tracker 2027</a> (an Excel template, US$15) counts working days of leave against each person's balance, with a year planner. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-count-working-days-between-two-dates-excel.html">how to count working days between two dates</a>, <a href="../posts/excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas: DATEDIF, NETWORKDAYS and WORKDAY</a>, <a href="../posts/employee-leave-tracker-excel-working-days-balances.html">an employee leave tracker in Excel</a>, the <a href="pto-accrual-calculator.html">PTO accrual calculator</a>, the <a href="time-card-calculator.html">time card calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="working-days-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=WorkingDaysCalc,OUT=['oDays','oCal','oWk','oHol','oAdd'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var LBL={start:'the start date',end:'the end date (within 200 years of the start)',weekend:'the weekend days (at least one day must be a working day)',holidays:'the holiday list',addDays:'the working days to add (a whole number)'};
+function nice(iso){var n=C.parse(iso),d=new Date(n*86400000);return C.NAMES[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function weekend(){var w=[];for(var i=0;i<7;i++)if($('wk'+i).checked)w.push(i);return w}
+function update(){var r=C.calculate({start:$('start').value,end:$('end').value,weekend:weekend(),holidays:$('holidays').value,addDays:$('addDays').value});
+if(!r.valid){var m='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';if(r.badHolidays&&r.badHolidays.length)m+=' Not a yyyy-mm-dd date: '+r.badHolidays.slice(0,3).join('; ')+'.';$('msg').textContent=m;OUT.forEach(function(i){$(i).textContent='-'});$('formula').firstChild.textContent='-';return}
+$('msg').textContent='';
+if(r.workingDays===null){['oDays','oCal','oWk','oHol'].forEach(function(i){$(i).textContent='-'})}else{$('oDays').textContent=r.workingDays.toLocaleString();$('oCal').textContent=r.calendarDays.toLocaleString();$('oWk').textContent=r.weekendDays.toLocaleString();$('oHol').textContent=String(r.holidaysExcluded)}
+$('oAdd').textContent=r.workdayResult?nice(r.workdayResult):'-';$('lAdd').textContent=r.addDays===null?'Date after adding working days (not used)':'Date '+r.addDays+' working day'+(Math.abs(r.addDays)===1?'':'s')+' after '+nice($('start').value);
+var hol=r.holidaysListed?',Holidays':'',f=[];
+if(r.workingDays!==null)f.push((r.weekendString==='0000011'?'=NETWORKDAYS(Start,End'+hol:'=NETWORKDAYS.INTL(Start,End,"'+r.weekendString+'"'+(hol||''))+') = '+r.workingDays);
+if(r.addDays!==null)f.push((r.weekendString==='0000011'?'=WORKDAY(Start,'+r.addDays+hol:'=WORKDAY.INTL(Start,'+r.addDays+',"'+r.weekendString+'"'+hol)+') = '+r.workdayResult);
+$('formula').firstChild.textContent=f.join('   ')||'-'}
+function setWk(w){for(var i=0;i<7;i++)$('wk'+i).checked=w.indexOf(i)>=0;update()}
+$('satsun').onclick=function(){setWk([6,0])};$('frisat').onclick=function(){setWk([5,6])};$('sunonly').onclick=function(){setWk([0])};
+$('noHol').onclick=function(){$('holidays').value='';update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);update();
+})();
+</script>
+</body>
+</html>

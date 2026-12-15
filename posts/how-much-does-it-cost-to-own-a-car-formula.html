@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Does It Really Cost to Own a Car? A Simple Formula</title>
+<meta name="description" content="Work out the true cost of owning a car: depreciation, fuel, insurance, registration, servicing, tyres and loan interest, per month and per km, with Excel.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-much-does-it-cost-to-own-a-car-formula.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How Much Does It Really Cost to Own a Car? A Simple Formula | JH Labs">
+<meta property="og:description" content="Work out the true cost of owning a car: depreciation, fuel, insurance, registration, servicing, tyres and loan interest, per month and per km, with Excel.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-much-does-it-cost-to-own-a-car-formula.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How Much Does It Really Cost to Own a Car? A Simple Formula",
+ "description": "Work out the true cost of owning a car: depreciation, fuel, insurance, registration, servicing, tyres and loan interest, per month and per km, with Excel.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-much-does-it-cost-to-own-a-car-formula.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for the cost of owning a car?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total cost = (purchase price - resale value) + (fuel + insurance + registration + servicing + tyres) per year x years kept + loan interest. For a 30,000 car sold for 15,000 after 5 years: 15,000 + 5,200 x 5 + 4,331.67 = 45,331.67."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate car depreciation per year?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the expected resale value from the price and divide by the years you keep the car. (30,000 - 15,000) / 5 = 3,000 a year. Real cars lose more value in the early years, but the average is what matters for the total."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the loan interest on a car in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =-CUMIPMT(rate/12, term*12, amount, 1, months owned, 0). For 20,000 at 8% over 5 years, =-CUMIPMT(0.08/12,60,20000,1,60,0) returns 4,331.67. The monthly repayment is =PMT(0.08/12,60,-20000) = 405.53."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does a car cost per km?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the total cost by the total distance. 45,331.67 over 75,000 km is 0.60 per km, of which fuel is only 0.15. A cheaper used car costing 35,000 over the same 75,000 km works out at 0.47 per km."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How Much Does It Really Cost to Own a Car? A Simple Formula</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>Ask most drivers what their car costs and they will name the fuel bill, maybe the loan repayment. The real figure is usually much higher, because the biggest cost, the value the car loses while you own it, never arrives as a bill. This guide gives a simple formula for the total cost of ownership, works through a full example, compares a newer car with a cheaper used one and shows how to set it up in Excel. All the figures are illustrative examples, checked with the code behind our free calculator; use your own numbers for a real decision.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/car-cost-of-ownership-calculator.html">Car Cost of Ownership Calculator</a> takes the price, resale value, distance, fuel use and running costs, plus any car loan, and gives the total, per year, per month and per km or mile.</p></aside>
+
+<h2>The formula</h2>
+<pre><code>Total cost = depreciation
+           + fuel per year x years
+           + (insurance + registration + servicing + tyres + other) x years
+           + loan interest
+
+depreciation = purchase price - resale value</code></pre>
+<p>Then divide to get the numbers that are easier to compare:</p>
+<pre><code>per year  = total / years kept
+per month = total / (years kept x 12)
+per km    = total / (km per year x years kept)</code></pre>
+<p>Notice what is <em>not</em> in the formula: the loan repayments. The part of each repayment that pays back the amount borrowed is paying for the car, and the car is already counted through the price and resale value. Adding the repayments as well would count the car twice. Only the interest is an extra cost.</p>
+
+<h2>Step 1: depreciation</h2>
+<p>Depreciation is what you pay for the car minus what you get back when you sell or trade it in. Take a car bought for 30,000 and expected to sell for 15,000 after 5 years:</p>
+<pre><code>depreciation          = 30,000 - 15,000 = 15,000
+depreciation per year = 15,000 / 5      =  3,000</code></pre>
+<p>To estimate a resale value, look up the asking prices of the same model at the age and distance yours will have when you sell. Cars usually lose value fastest in the first years, so keeping a car longer lowers the depreciation per year.</p>
+
+<h2>Step 2: fuel</h2>
+<p>Fuel per year is the distance you drive times your fuel use times the price:</p>
+<pre><code>litres per year = 15,000 km x 7.5 L/100km / 100 = 1,125 litres
+fuel per year   = 1,125 x 2.00                   = 2,250
+fuel per km     = 2,250 / 15,000                 = 0.15</code></pre>
+<p>If you think in miles per gallon, convert first: L/100km = 235.21 / US mpg, or 282.48 / UK mpg. Our <a href="fuel-consumption-formula-l-100km-mpg.html">fuel consumption formulas guide</a> shows how to measure your real fuel use from two fill-ups, which is usually higher than the figure on the sticker.</p>
+
+<h2>Step 3: the yearly running costs</h2>
+<p>Add up the costs you pay every year whether you drive much or not. For a tyre set that lasts 4 years and costs 1,000, use 250 a year; do the same for any large service that comes every few years.</p>
+<table>
+<thead><tr><th>Cost</th><th>Per year</th><th>Over 5 years</th></tr></thead>
+<tbody>
+<tr><td>Insurance</td><td>1,200</td><td>6,000</td></tr>
+<tr><td>Registration and road tax</td><td>900</td><td>4,500</td></tr>
+<tr><td>Servicing and repairs</td><td>600</td><td>3,000</td></tr>
+<tr><td>Tyres</td><td>250</td><td>1,250</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>2,950</strong></td><td><strong>14,750</strong></td></tr>
+</tbody></table>
+<p>Parking, tolls, cleaning and roadside assistance belong here too if you pay them.</p>
+
+<h2>Step 4: finance interest</h2>
+<p>If you borrow 20,000 at 8% a year over 5 years, the monthly repayment is 405.53. Over 60 months you repay 24,331.67, so the interest is:</p>
+<pre><code>interest = total repaid - amount borrowed
+         = 24,331.67 - 20,000 = 4,331.67</code></pre>
+<p>If you will sell the car before the loan ends, count only the interest up to the sale; the remaining balance comes out of the sale price. If you pay cash, the interest is zero, although the money could have earned interest elsewhere. Some people add that lost interest too; it is a fair refinement but not needed for a first estimate.</p>
+
+<h2>Putting it together</h2>
+<table>
+<thead><tr><th>Cost over 5 years</th><th>Amount</th><th>Share</th></tr></thead>
+<tbody>
+<tr><td>Depreciation</td><td>15,000.00</td><td>33%</td></tr>
+<tr><td>Fuel</td><td>11,250.00</td><td>25%</td></tr>
+<tr><td>Insurance, registration, servicing, tyres</td><td>14,750.00</td><td>33%</td></tr>
+<tr><td>Loan interest</td><td>4,331.67</td><td>10%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>45,331.67</strong></td><td></td></tr>
+</tbody></table>
+<p>That is 9,066.33 a year, 755.53 a month, or 0.60 for every km driven (75,000 km in total). Fuel, the cost most people watch, is only a quarter of it, and the 0.15 per km fuel cost is a quarter of the true cost per km.</p>
+
+<h2>Comparing two cars</h2>
+<p>The formula is most useful for comparisons. Here is a cheaper used car, bought for 12,000 with cash and sold for 5,000 after 5 years. It uses a bit more fuel (8.5 L/100km) and needs more servicing (1,000 a year), but insurance is lower (900).</p>
+<table>
+<thead><tr><th>Over 5 years, 15,000 km a year</th><th>Newer car</th><th>Used car</th></tr></thead>
+<tbody>
+<tr><td>Depreciation</td><td>15,000</td><td>7,000</td></tr>
+<tr><td>Fuel</td><td>11,250</td><td>12,750</td></tr>
+<tr><td>Running costs</td><td>14,750</td><td>15,250</td></tr>
+<tr><td>Loan interest</td><td>4,331.67</td><td>0</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>45,331.67</strong></td><td><strong>35,000.00</strong></td></tr>
+<tr><td>Per km</td><td>0.60</td><td>0.47</td></tr>
+</tbody></table>
+<p>The used car costs 10,331.67 less over 5 years, about 172 a month, even with higher fuel and servicing costs. The answer can flip with different numbers: a used car that needs a major repair, or a newer car with very low running costs, changes the picture. That is why it is worth putting in your own figures rather than relying on rules of thumb.</p>
+
+<h2>The Excel version</h2>
+<p>Put the inputs in column B: price in B1, resale in B2, years in B3, km per year in B4, L/100km in B5, fuel price in B6, yearly running costs in B7, loan amount in B8, rate in B9 and loan term in years in B10. Then:</p>
+<pre><code>Depreciation:   =B1-B2
+Fuel per year:  =B4*B5/100*B6
+Interest:       =IF(B8=0,0,-CUMIPMT(B9/12,B10*12,B8,1,MIN(B3,B10)*12,0))
+Total:          =B12+B13*B3+B7*B3+B14
+Per month:      =B15/(B3*12)
+Per km:         =B15/(B4*B3)</code></pre>
+<p>Here B12 to B15 hold the depreciation, fuel, interest and total. For the example, CUMIPMT returns 4,331.67 and the total is 45,331.67. Put each car in its own column to compare them side by side, and use <code>=PMT(B9/12,B10*12,-B8)</code> if you also want the monthly repayment.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Adding loan repayments and the purchase price.</strong> That counts the car twice; only the interest is extra.</li>
+<li><strong>Ignoring depreciation.</strong> It is often the largest cost of a newer car.</li>
+<li><strong>Using the sticker fuel figure.</strong> Real-world use is usually higher, especially for short trips.</li>
+<li><strong>Forgetting costs that come every few years,</strong> such as tyres, batteries and major services. Spread them per year.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for the cost of owning a car?</h3>
+<p>Total cost = (purchase price - resale value) + (fuel + insurance + registration + servicing + tyres) per year x years kept + loan interest. For a 30,000 car sold for 15,000 after 5 years: 15,000 + 5,200 x 5 + 4,331.67 = 45,331.67.</p>
+<h3>How do I calculate car depreciation per year?</h3>
+<p>Subtract the expected resale value from the price and divide by the years you keep the car. (30,000 - 15,000) / 5 = 3,000 a year. Real cars lose more value in the early years, but the average is what matters for the total.</p>
+<h3>How do I calculate the loan interest on a car in Excel?</h3>
+<p>Use =-CUMIPMT(rate/12, term*12, amount, 1, months owned, 0). For 20,000 at 8% over 5 years, =-CUMIPMT(0.08/12,60,20000,1,60,0) returns 4,331.67. The monthly repayment is =PMT(0.08/12,60,-20000) = 405.53.</p>
+<h3>What does a car cost per km?</h3>
+<p>Divide the total cost by the total distance. 45,331.67 over 75,000 km is 0.60 per km, of which fuel is only 0.15. A cheaper used car costing 35,000 over the same 75,000 km works out at 0.47 per km.</p>
+
+<h2>Work out your own car's cost</h2>
+<p>To run your own numbers in a minute, in km or miles, use the free <a href="../tools/car-cost-of-ownership-calculator.html">Car Cost of Ownership Calculator</a>. For a single trip, the <a href="../tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> is quicker. To log every fill-up, service and running cost over the year, the <a href="https://jhlabs.gumroad.com/" data-product="vehicle">Vehicle Fuel, Maintenance &amp; Running Costs Log</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, not financial advice. The figures are illustrative examples in no particular currency, not typical prices.</p>
+
+<aside class="note"><p>Related: <a href="fuel-consumption-formula-l-100km-mpg.html">fuel consumption formulas for L/100km and mpg</a>, <a href="loan-repayment-formula-pmt-extra-payments.html">the loan repayment formula (PMT)</a>, <a href="business-expense-mileage-tracker-excel-tax-time.html">a business expense and mileage tracker</a>, <a href="how-to-calculate-monthly-bills-total-weekly-fortnightly.html">your monthly bills total</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
