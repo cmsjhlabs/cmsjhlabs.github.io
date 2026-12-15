@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Forecasting in Excel: Growth, Seasonality and Run-Rate</title>
+<meta name="description" content="Build a sales forecast in Excel: units times price, compounding monthly growth, a seasonality index, why run-rate misleads, and forecast vs actual variance.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/sales-forecast-excel-growth-seasonality-run-rate.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Sales Forecasting in Excel for Small Businesses: Growth, Seasonality and Run-Rate | JH Labs">
+<meta property="og:description" content="Build a sales forecast in Excel: units times price, compounding monthly growth, a seasonality index, why run-rate misleads, and forecast vs actual variance.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/sales-forecast-excel-growth-seasonality-run-rate.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Sales Forecasting in Excel for Small Businesses: Growth, Seasonality and Run-Rate",
+ "description": "Build a sales forecast in Excel: units times price, compounding monthly growth, a seasonality index, why run-rate misleads, and forecast vs actual variance.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/sales-forecast-excel-growth-seasonality-run-rate.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I forecast sales in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start with units times price for each product, apply a monthly growth rate with =Units*(1+g)^(month-1), then multiply by a seasonality index for each month. Compare the forecast with actual sales every month and adjust."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate a seasonality index?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide each month's sales by the average month: =B2/AVERAGE($B$2:$B$13). The twelve indices then average exactly 1.0. A month with an index of 1.5 sells 50% more than an average month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is a run-rate forecast wrong for a seasonal business?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Run-rate multiplies a few months of sales up to a full year, which assumes every month is the same. In the example, January to March sales of 19,800 give a run-rate of 79,200, but those months are only 17.4% of a normal year, so the seasonally adjusted forecast is 113,850."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I measure forecast accuracy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Calculate the variance as actual minus forecast, and the variance percentage as that difference divided by the forecast. An April forecast of 7,700 against actual sales of 7,315 is a variance of -385, or -5.0%."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Sales Forecasting in Excel for Small Businesses: Growth, Seasonality and Run-Rate</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A sales forecast does not need to be clever to be useful. It needs to be honest about three things: how many units you expect to sell, at what price, and how the year's shape differs from a flat line. This tutorial builds a monthly sales forecast in Excel from units and price, adds compounding monthly growth, adjusts for seasonality with an index, shows why a simple run-rate misleads a seasonal business, and tracks forecast against actual. I built every example in a workbook and recalculated it in LibreOffice to check the numbers. Only basic functions are used, so it works in any version of Excel.</p>
+
+<h2>Step 1: units times price</h2>
+<p>Forecast units and price separately rather than typing revenue directly. When sales come in below plan, you can then see whether you sold fewer units or sold them cheaper, and the fix is different for each. Put the starting monthly units in <code>B1</code> (400), the price in <code>C1</code> (25) and the monthly growth rate in <code>D1</code> (2%). List month numbers 1 to 12 in <code>A3:A14</code>, then:</p>
+<pre><code>B3 (units):   =$B$1*(1+$D$1)^(A3-1)
+C3 (revenue): =B3*$C$1
+Year total:   =SUM(C3:C14)</code></pre>
+<p>The growth compounds: each month is 2% more than the one before, not 2% more than January.</p>
+<table>
+<thead><tr><th>Month</th><th>Units</th><th>Revenue</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>400.0</td><td>10,000.00</td></tr>
+<tr><td>2</td><td>408.0</td><td>10,200.00</td></tr>
+<tr><td>3</td><td>416.2</td><td>10,404.00</td></tr>
+<tr><td>6</td><td>441.6</td><td>11,040.81</td></tr>
+<tr><td>12</td><td>497.3</td><td>12,433.74</td></tr>
+<tr><td colspan="2"><strong>Year</strong></td><td><strong>134,120.90</strong></td></tr>
+</tbody></table>
+<p>Round units for display only; keep the full value in the cell so the totals stay accurate. With several products, give each its own block, or a row per product with months across, and add them up at the bottom.</p>
+
+<h2>Step 2: monthly versus annual growth</h2>
+<p>A 2% monthly rate is not 24% a year. Compounded over twelve months it is <code>(1.02)^12 - 1</code> = 26.82%. Going the other way, an annual target of 26.82% converts to a monthly rate with <code>=(1+0.2682)^(1/12)-1</code>, which returned 2.00%. If your plan is stated as yearly growth, convert it like this before using it in the monthly formula. To work out the growth rate you actually achieved between two years, the free <a href="../tools/cagr-calculator.html">CAGR calculator</a> does it in one step, and our guide to <a href="how-to-calculate-cagr-monthly-growth-rate-excel.html">CAGR and monthly growth in Excel</a> explains the formula.</p>
+
+<h2>Step 3: a seasonality index</h2>
+<p>Most businesses have a shape to the year. A seasonality index captures it as a multiplier for each month. Put last year's monthly sales in <code>B20:B31</code> and in <code>C20</code>:</p>
+<pre><code>=B20/AVERAGE($B$20:$B$31)</code></pre>
+<p>Fill down. Because each month is divided by the average month, the twelve indices always average exactly 1.0 (and add up to 12). An index of 1.50 means that month sells 50% more than an average month. Here is a gift shop that sold 103,500 last year, an average of 8,625 a month:</p>
+<table>
+<thead><tr><th>Month</th><th>Last year</th><th>Index</th><th>Share of year</th></tr></thead>
+<tbody>
+<tr><td>Jan</td><td>6,000</td><td>0.696</td><td>5.80%</td></tr>
+<tr><td>Feb</td><td>5,500</td><td>0.638</td><td>5.31%</td></tr>
+<tr><td>Mar</td><td>6,500</td><td>0.754</td><td>6.28%</td></tr>
+<tr><td>Apr</td><td>7,000</td><td>0.812</td><td>6.76%</td></tr>
+<tr><td>May</td><td>8,000</td><td>0.928</td><td>7.73%</td></tr>
+<tr><td>Jun</td><td>7,500</td><td>0.870</td><td>7.25%</td></tr>
+<tr><td>Jul</td><td>7,000</td><td>0.812</td><td>6.76%</td></tr>
+<tr><td>Aug</td><td>7,500</td><td>0.870</td><td>7.25%</td></tr>
+<tr><td>Sep</td><td>8,000</td><td>0.928</td><td>7.73%</td></tr>
+<tr><td>Oct</td><td>9,500</td><td>1.101</td><td>9.18%</td></tr>
+<tr><td>Nov</td><td>13,000</td><td>1.507</td><td>12.56%</td></tr>
+<tr><td>Dec</td><td>18,000</td><td>2.087</td><td>17.39%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>103,500</strong></td><td><strong>12.000</strong></td><td><strong>100%</strong></td></tr>
+</tbody></table>
+<p>The "share of year" column is <code>=B20/SUM($B$20:$B$31)</code>, which is the index divided by 12. Either works; the share is handier for spreading an annual target (monthly forecast = annual forecast &times; share), the index for adjusting a monthly trend (forecast = trend &times; index).</p>
+<p>One year of history mixes the season with one-off events, such as a big order or a closed week. If you have two or three years, average each month's index across the years, then normalise again so the indices average 1.0: <code>=D20/AVERAGE($D$20:$D$31)</code>, where column D holds the averaged indices.</p>
+
+<h2>Step 4: the run-rate trap</h2>
+<p>A run-rate takes the sales so far and scales them to a year. It is quick, and for a steady business it is fine. For a seasonal business it can be badly wrong. Say the gift shop is up 10% on last year and its first quarter came in at 6,600, 6,050 and 7,150, a total of 19,800.</p>
+<pre><code>Run-rate:            =SUM(Q1 actuals)/3*12                 → 79,200
+Seasonally adjusted: =SUM(Q1 actuals)/SUM(Q1 shares)       → 113,850</code></pre>
+<p>The run-rate treats January to March as typical months, but they are the quietest of the year: together only 17.39% of annual sales (5.80% + 5.31% + 6.28%). Dividing by that share gives 113,850, which is last year's 103,500 plus 10%. The run-rate understated the year by 34,650, nearly a third. A shop that budgeted stock or staff on 79,200 would be badly short in November and December. The same trap works in reverse: a run-rate built from a busy quarter overstates the year.</p>
+<p>The rule is simple: scale actual sales by the share of the year they normally represent, not by the share of the calendar that has passed.</p>
+
+<h2>Step 5: forecast versus actual</h2>
+<p>Spread the annual forecast over the months with the shares, then record actual sales next to it as each month closes:</p>
+<pre><code>Forecast (Apr): =$G$2*D23              (annual forecast × April share)
+Variance:       =Actual-Forecast
+Variance %:     =IFERROR(Variance/Forecast, 0)</code></pre>
+<p>April's forecast was 113,850 &times; 6.76% = 7,700. Actual sales were 7,315, a variance of -385, or -5.0%. One month at -5% is noise. Three months in a row at -5% is a trend: re-forecast the rest of the year rather than hoping December makes it up. Keep the original forecast in its own column and put revisions alongside, so you can see later how far off the first plan was. A <a href="excel-running-total-cumulative-sum.html">running total</a> of forecast and actual shows the year-to-date gap at a glance, and our <a href="percentage-change-formula-increase-decrease.html">percentage change guide</a> covers the variance maths.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Adding growth rates instead of compounding them.</strong> Twelve months at 2% is 26.82%, not 24%.</li>
+<li><strong>Indices that do not average 1.0.</strong> The forecast then quietly drifts up or down; normalise them.</li>
+<li><strong>Run-rate on a seasonal business.</strong> Use the share of the year, as in step 4.</li>
+<li><strong>Overwriting the forecast with actuals.</strong> Without the original you cannot measure accuracy.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with units and price per product, growth, seasonality and a forecast-versus-actual dashboard already set up, the <a href="https://jhlabs.gumroad.com/" data-product="forecast">Sales Forecast Template 2027</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, not financial advice. The figures are illustrative examples in no particular currency.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I forecast sales in Excel?</h3>
+<p>Start with units times price for each product, apply a monthly growth rate with =Units*(1+g)^(month-1), then multiply by a seasonality index for each month. Compare the forecast with actual sales every month and adjust.</p>
+<h3>How do I calculate a seasonality index?</h3>
+<p>Divide each month's sales by the average month: =B2/AVERAGE($B$2:$B$13). The twelve indices then average exactly 1.0. A month with an index of 1.5 sells 50% more than an average month.</p>
+<h3>Why is a run-rate forecast wrong for a seasonal business?</h3>
+<p>Run-rate multiplies a few months of sales up to a full year, which assumes every month is the same. In the example, January to March sales of 19,800 give a run-rate of 79,200, but those months are only 17.4% of a normal year, so the seasonally adjusted forecast is 113,850.</p>
+<h3>How do I measure forecast accuracy?</h3>
+<p>Calculate the variance as actual minus forecast, and the variance percentage as that difference divided by the forecast. An April forecast of 7,700 against actual sales of 7,315 is a variance of -385, or -5.0%.</p>
+<aside class="note"><p>Related: the free <a href="../tools/cagr-calculator.html">CAGR calculator</a>, <a href="cash-flow-forecast-13-week-excel.html">a 13-week cash flow forecast</a>, <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">a sales pipeline with a weighted forecast</a>, <a href="excel-kpi-dashboard-this-year-vs-last-year.html">a this-year vs last-year KPI dashboard</a> and <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

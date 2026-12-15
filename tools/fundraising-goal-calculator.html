@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundraising Goal and Donor Retention Rate Calculator</title>
+<meta name="description" content="Free fundraising calculator: how much to raise per day and week to hit your goal, donors needed at your average gift, and your donor retention rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/fundraising-goal-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Fundraising Goal and Donor Retention Rate Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free fundraising calculator: how much to raise per day and week to hit your goal, donors needed at your average gift, and your donor retention rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/fundraising-goal-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Fundraising Goal and Donor Retention Rate Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/fundraising-goal-calculator.html",
+ "description": "Free fundraising calculator: how much to raise per day and week to hit your goal, donors needed at your average gift, and your donor retention rate.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much do I need to raise per day to reach my goal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract what you have raised from the goal and divide by the days left. With a goal of 50,000, 32,500 raised (65% of the goal) and 30 days to go, 17,500 is left: 583.33 a day, or 4,083.33 a week."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many donors do I need to hit my goal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the amount still to raise by your average gift and round up. 17,500 / 125 = 140 more donors, or about 33 a week over the last 30 days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do you calculate donor retention rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Donor retention rate = donors from last year who gave again this year / donors last year x 100. If 172 of last year's 400 donors gave again, retention is 172 / 400 = 43%, and 228 donors (57%) lapsed. New donors are not counted in the rate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does donor retention matter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because lapsed donors take their giving with them. 228 lapsed donors at an average gift of 125 is 28,500 to replace. In the example 150 new donors joined, but with 172 retained that is 322 donors, 19.5% fewer than last year. Each 10 points of retention would keep 40 more donors, worth 5,000."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Fundraising Goal and Donor Retention Calculator</h1>
+<p>Are you on track for your appeal or campaign? Enter the goal, what you have raised so far and the days left to see the percentage of the goal reached and how much you need to raise each day and each week. Add your average gift to see how many more donors it takes. In the second part, enter last year's donors and how many of them gave again to get your donor retention rate, the donors who lapsed and what that lost giving is worth.</p>
+<section class="tool" aria-label="Fundraising goal and donor retention calculator">
+<h3>Campaign goal</h3>
+<div class="grid2">
+<div><label for="goal">Fundraising goal</label><input id="goal" type="number" min="0" step="any" inputmode="decimal" value="50000"></div>
+<div><label for="raised">Raised so far</label><input id="raised" type="number" min="0" step="any" inputmode="decimal" value="32500"></div>
+<div><label for="daysLeft">Days left</label><input id="daysLeft" type="number" min="0" step="any" inputmode="decimal" value="30"></div>
+<div><label for="avgGift">Average gift</label><input id="avgGift" type="number" min="0" step="any" inputmode="decimal" value="125"></div>
+</div>
+<h3>Donor retention</h3>
+<div class="grid2">
+<div><label for="donorsLastYear">Donors last year</label><input id="donorsLastYear" type="number" min="0" step="1" inputmode="numeric" value="400"></div>
+<div><label for="retained">Of whom gave again this year</label><input id="retained" type="number" min="0" step="1" inputmode="numeric" value="172"></div>
+<div><label for="newDonors">New donors this year (optional)</label><input id="newDonors" type="number" min="0" step="1" inputmode="numeric" value="150"></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oPct">-</b><span id="lPct">Of goal raised</span></div>
+<div><b id="oRemain">-</b><span id="lRemain">Still to raise</span></div>
+<div><b id="oDay">-</b><span>Needed per day</span></div>
+<div><b id="oWeek">-</b><span>Needed per week</span></div>
+<div><b id="oDonors">-</b><span id="lDonors">More donors needed at the average gift</span></div>
+<div><b id="oRet">-</b><span id="lRet">Donor retention rate</span></div>
+<div><b id="oLapsed">-</b><span id="lLapsed">Lapsed donors</span></div>
+<div><b id="oThisYear">-</b><span id="lThisYear">Donors this year</span></div>
+</div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>% of goal</strong> = raised / goal &times; 100. <strong>Still to raise</strong> = goal - raised (0 once the goal is reached).</li>
+<li><strong>Needed per day</strong> = still to raise / days left. <strong>Per week</strong> = per day &times; 7, or the whole amount if fewer than 7 days are left.</li>
+<li><strong>More donors needed</strong> = still to raise / average gift, rounded up to a whole donor.</li>
+<li><strong>Donor retention rate</strong> = donors from last year who gave again this year / donors last year &times; 100. <strong>Lapsed donors</strong> = last year's donors - those who gave again. New donors do not count towards the rate; they are shown separately with the total donors this year.</li>
+<li><strong>Lapsed giving</strong> = lapsed donors &times; average gift: roughly what new donors must replace just to stand still.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> With 32,500 of a 50,000 goal raised, the campaign is at <strong>65%</strong> and <strong>17,500</strong> is left. Over 30 days that is <strong>583.33 a day</strong> or 4,083.33 a week, which at an average gift of 125 means <strong>140 more donors</strong>. Of last year's 400 donors, 172 gave again: a retention rate of <strong>43%</strong>. The 228 who lapsed represent 28,500 of giving at 125 each. 150 new donors joined, so the donor base is 322, down 19.5% on last year.</p>
+<p class="meta">General information only, not financial or legal advice. Figures are in whatever currency you enter. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>Want the formulas step by step, with Excel versions and ways to lift retention? Read <a href="../posts/how-to-calculate-donor-retention-rate.html">how to calculate donor retention rate (and why it matters)</a>. For a personal savings target, use the <a href="savings-goal-calculator.html">savings goal calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How much do I need to raise per day to reach my goal?</h3>
+<p>Subtract what you have raised from the goal and divide by the days left. With a goal of 50,000, 32,500 raised (65% of the goal) and 30 days to go, 17,500 is left: 583.33 a day, or 4,083.33 a week.</p>
+<h3>How many donors do I need to hit my goal?</h3>
+<p>Divide the amount still to raise by your average gift and round up. 17,500 / 125 = 140 more donors, or about 33 a week over the last 30 days.</p>
+<h3>How do you calculate donor retention rate?</h3>
+<p>Donor retention rate = donors from last year who gave again this year / donors last year x 100. If 172 of last year's 400 donors gave again, retention is 172 / 400 = 43%, and 228 donors (57%) lapsed. New donors are not counted in the rate.</p>
+<h3>Why does donor retention matter?</h3>
+<p>Because lapsed donors take their giving with them. 228 lapsed donors at an average gift of 125 is 28,500 to replace. In the example 150 new donors joined, but with 172 retained that is 322 donors, 19.5% fewer than last year. Each 10 points of retention would keep 40 more donors, worth 5,000.</p>
+<p>To log gifts, receipt donors and track campaigns and retention year on year, the <a href="https://jhlabs.gumroad.com/" data-product="donations">Donation &amp; Fundraising Tracker for Nonprofits</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-donor-retention-rate.html">how to calculate donor retention rate</a>, <a href="../posts/event-budget-excel-break-even-attendees.html">an event budget with break-even attendees</a>, the <a href="savings-goal-calculator.html">savings goal calculator</a>, the <a href="percentage-change-calculator.html">percentage change calculator</a>, the <a href="budget-variance-calculator.html">budget vs actual variance calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="fundraising-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=FundraisingCalc,D=C.DEFAULTS,IDS=['goal','raised','daysLeft','avgGift','donorsLastYear','retained','newDonors'];
+var LBL={goal:'the goal (above 0)',raised:'the amount raised (0 or more)',daysLeft:'the days left (above 0, or leave blank)',avgGift:'the average gift (above 0, or leave blank)',donorsLastYear:'donors last year (a whole number above 0)',retained:'donors who gave again (a whole number, no more than last year’s donors)',newDonors:'new donors (a whole number, or leave blank)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function w(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{maximumFractionDigits:0})}
+function p(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{maximumFractionDigits:1})+'%'}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function update(){var r=C.calculate(read()),g=r.goal,gi=r.gift,R=r.retention,notes=[];
+$('msg').textContent=r.valid?'':'Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';
+$('oPct').textContent=g?p(g.pct):'-';$('lPct').textContent=g&&g.reached?'Of goal raised: goal reached':'Of goal raised';
+$('oRemain').textContent=g?f(g.remaining):'-';$('lRemain').textContent=g&&g.over>0?'Still to raise ('+f(g.over)+' over the goal)':'Still to raise';
+$('oDay').textContent=g?f(g.perDay):'-';$('oWeek').textContent=g?f(g.perWeek):'-';
+$('oDonors').textContent=gi?w(gi.donorsNeeded):'-';$('lDonors').textContent=gi&&gi.donorsPerWeek!=null&&gi.donorsNeeded>0?'More donors needed at the average gift (about '+Math.ceil(gi.donorsPerWeek-1e-9)+' a week)':'More donors needed at the average gift';
+$('oRet').textContent=R?p(R.rate):'-';$('oLapsed').textContent=R?w(R.lapsed):'-';$('lLapsed').textContent=R?'Lapsed donors ('+p(R.attrition)+' of last year)':'Lapsed donors';
+$('oThisYear').textContent=R&&R.donorsThisYear!=null?w(R.donorsThisYear):'-';$('lThisYear').textContent=R&&R.donorChangePct!=null?'Donors this year ('+(R.donorChange>=0?'+':'')+p(R.donorChangePct)+' on last year)':'Donors this year';
+if(R&&R.lapsedGiving!=null)notes.push('The '+w(R.lapsed)+' lapsed donors represent about '+f(R.lapsedGiving)+' of giving at the average gift; each 10 points of retention is worth about '+f(R.per10Points)+'.');
+if(R&&R.newDonors!=null)notes.push(R.newDonors>=R.lapsed?'New donors ('+w(R.newDonors)+') more than replaced the lapsed ones.':'New donors ('+w(R.newDonors)+') replaced '+w(R.newDonors)+' of the '+w(R.lapsed)+' lapsed donors.');
+$('note').textContent=notes.join(' ')}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

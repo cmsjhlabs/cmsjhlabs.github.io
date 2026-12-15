@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baby Feeding and Sleep Log: What to Track and Total in Excel</title>
+<meta name="description" content="Keep a baby feeding, sleep and nappy log in Excel: what to record, durations across midnight with MOD, daily totals with SUMIFS and the longest stretch.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/baby-feeding-sleep-log-excel-daily-totals.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Baby Feeding and Sleep Log: What to Track and How to Total It in Excel | JH Labs">
+<meta property="og:description" content="Keep a baby feeding, sleep and nappy log in Excel: what to record, durations across midnight with MOD, daily totals with SUMIFS and the longest stretch.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/baby-feeding-sleep-log-excel-daily-totals.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Baby Feeding and Sleep Log: What to Track and How to Total It in Excel",
+ "description": "Keep a baby feeding, sleep and nappy log in Excel: what to record, durations across midnight with MOD, daily totals with SUMIFS and the longest stretch.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/baby-feeding-sleep-log-excel-daily-totals.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should I record in a baby feeding and sleep log?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One row per event: the date, the type (feed, sleep or nappy), the start time, the end time, and any detail you want to keep, such as the side, the bottle amount or a short note. Keep it simple enough to fill in half asleep."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate a sleep that goes past midnight in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =MOD(End-Start,1). A sleep from 22:50 to 02:20 returns 3:30. Plain subtraction gives a negative number, which Excel shows as ####."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total sleep for one day?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use SUMIFS on the duration column with the date and the type: =SUMIFS(E:E,A:A,J1,B:B,\"Sleep\"), formatted as [h]:mm. In the example the day's five sleeps totalled 10:00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should my baby feed or sleep?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "This log only records and totals what happened; it does not say what is normal. Needs vary a lot between babies. If you have any concern about feeding, sleep, weight or nappies, talk to your doctor or child health nurse."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Baby Feeding and Sleep Log: What to Track and How to Total It in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>In the first months many parents keep a log of feeds, sleeps and nappies, often because a doctor or child health nurse asked about them, or simply to see a pattern through the fog. A spreadsheet is a good place for it: one quick row per event, and the totals work themselves out. This tutorial covers what to record, how to handle times that cross midnight, and how to total each day in Excel. It is about record keeping only. It does not say how much a baby should feed or sleep, and the example figures are made-up test data, not targets. If anything worries you, talk to your doctor or child health nurse.</p>
+<p>I built the example log in a workbook and recalculated it in LibreOffice to check every result below. <code>MOD</code>, <code>SUMIFS</code> and <code>COUNTIFS</code> work in Excel 2010 and later; <code>MAXIFS</code> needs Excel 2019 or Microsoft 365, and an alternative is given.</p>
+
+<h2>What to track</h2>
+<p>Log events, not days. One row per feed, sleep or nappy is far easier to fill in at 3 am than a grid, and every total can be built from it. Columns:</p>
+<table>
+<thead><tr><th>Col</th><th>Field</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Date</td><td>The date the event <em>started</em></td></tr>
+<tr><td>B</td><td>Type</td><td>Feed, Sleep or Nappy, from a drop-down</td></tr>
+<tr><td>C</td><td>Start</td><td>Time, for example 22:50</td></tr>
+<tr><td>D</td><td>End</td><td>Time; leave blank for a nappy</td></tr>
+<tr><td>E</td><td>Duration</td><td>Formula, step 1</td></tr>
+<tr><td>F</td><td>Amount (ml)</td><td>Optional, for bottle feeds</td></tr>
+<tr><td>G</td><td>Minutes</td><td>Formula, step 1</td></tr>
+<tr><td>H</td><td>Notes</td><td>Side, wet/dirty, anything you were asked to watch</td></tr>
+</tbody></table>
+<p>Make column B a drop-down (Data, Data Validation, List, <code>Feed,Sleep,Nappy</code>) so every entry is spelled the same; a single "sleep " with a trailing space drops out of every total. Our <a href="excel-drop-down-list-data-validation.html">drop-down list guide</a> shows how. In Excel, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>;</kbd> types the current time and <kbd>Ctrl</kbd>+<kbd>;</kbd> the date, which saves fiddling with a phone keyboard. Only record what is useful to you or what you have been asked to keep.</p>
+
+<h2>Step 1: durations, including across midnight</h2>
+<p>Excel stores a time as a fraction of a day, so 06:00 is 0.25. For a sleep from 22:50 to 02:20, <code>=D2-C2</code> returns -20.5 hours, which Excel shows as <code>####</code>. The fix is <code>MOD</code>, which wraps a negative result around to the next day:</p>
+<pre><code>E2: =IF(OR(C2="", D2=""), "", MOD(D2-C2, 1))
+G2: =IF(E2="", "", ROUND(E2*1440, 0))</code></pre>
+<p><code>MOD(D2-C2,1)</code> returned 3:30 for the 22:50 to 02:20 sleep, and the <code>IF</code> leaves the duration blank for nappies, which have no end time. Format column E as <code>[h]:mm</code> (Format Cells, Custom). Column G converts the duration to whole minutes (1,440 minutes in a day), which are easier to average. This works for anything shorter than 24 hours, which covers every feed and sleep. The same trick handles night shifts in our <a href="how-to-calculate-hours-worked-time-card.html">hours worked time card guide</a>.</p>
+
+<h2>Example: one day of the log</h2>
+<p>Here is the test data for 14 January 2027 (made-up figures):</p>
+<table>
+<thead><tr><th>Type</th><th>Start</th><th>End</th><th>Duration</th><th>Amount (ml)</th></tr></thead>
+<tbody>
+<tr><td>Feed</td><td>06:10</td><td>06:35</td><td>0:25</td><td>120</td></tr>
+<tr><td>Nappy</td><td>07:20</td><td></td><td></td><td></td></tr>
+<tr><td>Sleep</td><td>07:30</td><td>09:15</td><td>1:45</td><td></td></tr>
+<tr><td>Feed</td><td>09:40</td><td>10:00</td><td>0:20</td><td>110</td></tr>
+<tr><td>Sleep</td><td>11:00</td><td>12:20</td><td>1:20</td><td></td></tr>
+<tr><td>Feed</td><td>13:05</td><td>13:30</td><td>0:25</td><td>130</td></tr>
+<tr><td>Nappy</td><td>13:35</td><td></td><td></td><td></td></tr>
+<tr><td>Sleep</td><td>14:30</td><td>16:10</td><td>1:40</td><td></td></tr>
+<tr><td>Feed</td><td>17:00</td><td>17:20</td><td>0:20</td><td>100</td></tr>
+<tr><td>Nappy</td><td>17:25</td><td></td><td></td><td></td></tr>
+<tr><td>Feed</td><td>19:30</td><td>19:55</td><td>0:25</td><td>140</td></tr>
+<tr><td>Sleep</td><td>20:15</td><td>22:00</td><td>1:45</td><td></td></tr>
+<tr><td>Feed</td><td>22:20</td><td>22:40</td><td>0:20</td><td>120</td></tr>
+<tr><td>Sleep</td><td>22:50</td><td>02:20</td><td>3:30</td><td></td></tr>
+</tbody></table>
+<p>The log carried on with a feed dated 15 January at 02:30. Because column A holds the start date, the 22:50 sleep belongs to 14 January and the 02:30 feed to 15 January.</p>
+
+<h2>Step 2: daily totals with SUMIFS</h2>
+<p>On a summary sheet, put a date in <code>J1</code> (or a column of dates, one per row) and use:</p>
+<pre><code>Total sleep:     =SUMIFS(E:E, A:A, J1, B:B, "Sleep")        format [h]:mm
+Number of feeds: =COUNTIFS(A:A, J1, B:B, "Feed")
+Feed time:       =SUMIFS(E:E, A:A, J1, B:B, "Feed")         format [h]:mm
+Bottle total:    =SUMIFS(F:F, A:A, J1, B:B, "Feed")
+Nappies:         =COUNTIFS(A:A, J1, B:B, "Nappy")
+Average feed:    =AVERAGEIFS(G:G, A:A, J1, B:B, "Feed")     minutes</code></pre>
+<p>For 14 January these returned: total sleep 10:00 (1:45 + 1:20 + 1:40 + 1:45 + 3:30), 6 feeds, feed time 2:15, a bottle total of 720 ml, 3 nappies and an average feed of 22.5 minutes. <code>SUMIFS</code> skips the blank text durations on nappy rows, so they do not cause errors. The <code>[h]</code> in the format matters: plain <code>h:mm</code> resets after 24 hours, which would make a weekly total look wrong. To get decimal hours instead, multiply by 24: <code>=SUMIFS(…)*24</code> returned 10.</p>
+
+<h2>Step 3: the longest stretch</h2>
+<p>The longest single sleep of the day is often the number people want to see. In Excel 2019 or 365:</p>
+<pre><code>=MAXIFS(E:E, A:A, J1, B:B, "Sleep")</code></pre>
+<p>It returned 3:30 for 14 January. In older versions, use <code>=MAX(IF((A2:A500=J1)*(B2:B500="Sleep"), E2:E500))</code>, entered with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd>. Put the daily totals for each date in a row and a <a href="excel-charts-which-chart-to-use.html">line or column chart</a> shows how the pattern changes week to week.</p>
+
+<h2>Sleep that spans two days</h2>
+<p>Counting each event against its start date is the simplest rule and the one most logs use. If you would rather split a sleep at midnight, so each calendar day gets only its own hours, add two columns:</p>
+<pre><code>Before midnight: =IF(D2&lt;C2, 1-C2, D2-C2)
+After midnight:  =IF(D2&lt;C2, D2, 0)</code></pre>
+<p>For the 22:50 to 02:20 sleep these returned 70 minutes before midnight and 140 minutes after. Add the "after" part to the next day's total with <code>SUMIFS</code> on the previous date. Whichever rule you choose, use it every day, or the totals are not comparable.</p>
+
+<h2>Tips for keeping it going</h2>
+<ul>
+<li><strong>Log as you go.</strong> Times reconstructed later are guesses.</li>
+<li><strong>Use the phone app.</strong> Excel and Google Sheets on a phone are enough for one row per event; keep the formulas on another sheet so they are not tapped by accident.</li>
+<li><strong>Share one file.</strong> If two carers log, a shared workbook stops events being missed or entered twice.</li>
+<li><strong>Bring it along.</strong> If you were asked to keep a log, a printed or exported week is easy to show at an appointment.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with the log, drop-downs, daily totals and charts already set up, the <a href="https://jhlabs.gumroad.com/" data-product="baby">Baby Feeding, Sleep &amp; Nappy Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information about spreadsheets only, not medical advice. The example figures are made-up test data, not recommendations. For any question about your baby's feeding, sleep or health, talk to your doctor or child health nurse.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What should I record in a baby feeding and sleep log?</h3>
+<p>One row per event: the date, the type (feed, sleep or nappy), the start time, the end time, and any detail you want to keep, such as the side, the bottle amount or a short note. Keep it simple enough to fill in half asleep.</p>
+<h3>How do I calculate a sleep that goes past midnight in Excel?</h3>
+<p>Use =MOD(End-Start,1). A sleep from 22:50 to 02:20 returns 3:30. Plain subtraction gives a negative number, which Excel shows as ####.</p>
+<h3>How do I total sleep for one day?</h3>
+<p>Use SUMIFS on the duration column with the date and the type: =SUMIFS(E:E,A:A,J1,B:B,"Sleep"), formatted as [h]:mm. In the example the day's five sleeps totalled 10:00.</p>
+<h3>How much should my baby feed or sleep?</h3>
+<p>This log only records and totals what happened; it does not say what is normal. Needs vary a lot between babies. If you have any concern about feeding, sleep, weight or nappies, talk to your doctor or child health nurse.</p>
+<aside class="note"><p>Related: <a href="how-to-calculate-hours-worked-time-card.html">hours worked across midnight</a>, <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS examples</a> and <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

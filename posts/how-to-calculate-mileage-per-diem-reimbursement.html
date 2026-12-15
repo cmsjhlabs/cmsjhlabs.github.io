@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Mileage and Per Diem Reimbursement</title>
+<meta name="description" content="Calculate mileage and per diem reimbursement: distance x rate, daily allowances with 75% travel days, provided meal deductions, advances and Excel formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-mileage-per-diem-reimbursement.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Mileage and Per Diem Reimbursement | JH Labs">
+<meta property="og:description" content="Calculate mileage and per diem reimbursement: distance x rate, daily allowances with 75% travel days, provided meal deductions, advances and Excel formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-mileage-per-diem-reimbursement.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Mileage and Per Diem Reimbursement",
+ "description": "Calculate mileage and per diem reimbursement: distance x rate, daily allowances with 75% travel days, provided meal deductions, advances and Excel formulas.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-mileage-per-diem-reimbursement.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for mileage reimbursement?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mileage reimbursement = business distance x rate per km or mile. 262 km at 0.60 per km is 157.20; 100 miles at 0.70 per mile is 70.00. Use the rate from your employer's policy or the current published table where you are."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does 75% per diem on travel days mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The day you leave and the day you return are paid at 75% of the daily rate, because you are only away for part of them. With a daily rate of 80, a 4-day trip pays 60 + 80 + 80 + 60 = 280 instead of 320."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I deduct meals that were provided from my per diem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Under most policies, yes: if a conference, client or hotel provided a meal, the allowance for that meal comes off. One provided lunch at a lunch amount of 18 takes a 280 per diem to 262. A day's allowance never goes below zero."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I account for a travel advance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the whole claim first, then subtract the advance. 157.20 mileage + 262 per diem + 45 parking = 464.20; after a 200 advance, 264.20 is still owed to the traveller. If the advance is larger than the claim, the difference is paid back."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Mileage and Per Diem Reimbursement</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>When staff travel for work, most employers repay two things without asking for every receipt: driving their own car, at a rate per kilometre or mile, and day-to-day costs such as meals, at a fixed daily amount called a per diem. Both are simple multiplications, but the details (part days, provided meals, advances) are where claims go wrong. This guide walks through each step with one worked trip and an Excel layout. It does not give any official rates: those are set by tax authorities, government agencies and employers, vary by country and location and change regularly. Use your own; the rates here are made up.</p>
+
+<aside class="note"><p><strong>Just need the answer?</strong> The free <a href="../tools/mileage-per-diem-calculator.html">Mileage and Per Diem Reimbursement Calculator</a> takes up to 10 trips in km or miles, a per diem with optional first and last day %, provided meals, other costs and an advance, at whatever rates you enter.</p></aside>
+
+<h2>The formulas</h2>
+<pre><code>Mileage   = business distance x rate per km (or per mile)
+Per diem  = daily rate x full days
+          + daily rate x first/last-day % x travel days
+          - provided meals x meal amounts
+Total     = mileage + per diem + parking, tolls and other receipts
+Amount due = total - advance</code></pre>
+
+<h2>Step 1: mileage</h2>
+<p>Record each business trip with the date, purpose, start and end point and the distance. Only business distance counts; most policies exclude the normal commute between home and the usual workplace. Our example has three trips:</p>
+<table>
+<thead><tr><th>Trip</th><th>Distance</th><th>At 0.60 per km</th></tr></thead>
+<tbody>
+<tr><td>Client visit</td><td>84 km</td><td>50.40</td></tr>
+<tr><td>Site inspection</td><td>126 km</td><td>75.60</td></tr>
+<tr><td>Airport and back</td><td>52 km</td><td>31.20</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>262 km</strong></td><td><strong>157.20</strong></td></tr>
+</tbody></table>
+<p>In miles the method is identical: 100 miles at 0.70 per mile is 70.00. If you need to convert, 1 mile = 1.609344 km, so 262 km is about 162.8 miles. Do not convert the distance and forget to convert the rate: a per-mile rate applied to kilometres overpays by about 61%.</p>
+<p>A mileage rate is meant to cover fuel, wear, servicing, insurance and depreciation together, which is why it is usually well above the fuel cost alone. Some policies use a lower rate after a set distance in the year; if yours does, split the distance at the threshold and apply each rate to its part.</p>
+
+<h2>Step 2: per diem days</h2>
+<p>A per diem is a flat daily amount for meals and small costs (and sometimes lodging, which many policies reimburse separately at cost). Count every calendar day the traveller is away, including the day they leave and the day they return. Our trip runs Monday to Thursday: <strong>4 days</strong>, at a daily rate of <strong>80</strong>.</p>
+<p>Many policies pay a reduced percentage on the first and last day, commonly 75%, because the traveller eats at least one meal at home on those days:</p>
+<pre><code>Full days:      2 x 80        = 160
+Travel days:    2 x 80 x 75%  = 120
+Per diem before meals         = 280   (not 4 x 80 = 320)</code></pre>
+<p>A same-day trip with no overnight stay often earns no per diem at all, or a single partial day; check what your policy says. If your policy pays every day in full, use 100%.</p>
+
+<h2>Step 3: deduct provided meals</h2>
+<p>If a meal was provided free (at a conference, by a client, or included in the hotel rate), the per diem for that meal is usually taken off. Policies set a split of the daily rate between breakfast, lunch and dinner. In the example the split is 15 for breakfast, 18 for lunch and 30 for dinner, and one lunch was provided at a conference:</p>
+<pre><code>Per diem after meals = 280 - 1 x 18 = 262</code></pre>
+<p>Two rules keep this honest: a meal can be provided at most once per day, and the deductions for a day cannot take its allowance below zero.</p>
+
+<h2>Step 4: other costs and the advance</h2>
+<p>Parking, tolls, public transport and similar costs are normally repaid at the actual amount, with receipts. Here parking came to <strong>45</strong>. Then subtract any advance paid before the trip:</p>
+<table>
+<thead><tr><th>Item</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Mileage (262 km x 0.60)</td><td>157.20</td></tr>
+<tr><td>Per diem (2 x 80 + 2 x 60)</td><td>280.00</td></tr>
+<tr><td>Less provided lunch</td><td>-18.00</td></tr>
+<tr><td>Parking</td><td>45.00</td></tr>
+<tr><td><strong>Total reimbursement</strong></td><td><strong>464.20</strong></td></tr>
+<tr><td>Less advance</td><td>-200.00</td></tr>
+<tr><td><strong>Amount due to the traveller</strong></td><td><strong>264.20</strong></td></tr>
+</tbody></table>
+<p>If the advance had been 500, the traveller would owe 35.80 back. Settle advances promptly: an open advance is easy to forget at year end.</p>
+
+<h2>The Excel version</h2>
+<p>List trips in rows 2 to 11 with the description in A and the distance in B. Put the settings in column E: rate per km in E1, days in E2, daily rate in E3, first/last-day % in E4, breakfasts, lunches and dinners provided in E5:E7, the three meal amounts in F5:F7, other costs in E8 and the advance in E9.</p>
+<pre><code>E11  Mileage:        =SUM(B2:B11)*E1
+E12  Partial days:   =IF(E4&lt;100%,MIN(E2,2),0)
+E13  Per diem gross: =E3*((E2-E12)+E12*E4)
+E14  Meals:          =SUMPRODUCT(E5:E7,F5:F7)
+E15  Per diem net:   =MAX(0,E13-E14)
+E16  Total:          =E11+E15+E8
+E17  Amount due:     =E16-E9</code></pre>
+<p>Format E4 as a percentage. Add a check that each meal count is no more than the days with <code>=IF(MAX(E5:E7)&gt;E2,"Too many meals","")</code>. For a team, keep one row per trip with the employee's name and date, then total by person with <code>SUMIFS</code>.</p>
+
+<h2>Records to keep</h2>
+<ul>
+<li>A mileage log: date, purpose, from and to, and distance for every trip, written at the time.</li>
+<li>The travel dates and destination for each per diem claim, and which meals were provided.</li>
+<li>Receipts for parking, tolls and other actual costs.</li>
+<li>The rate and policy version used, so the claim can be checked later.</li>
+</ul>
+<p>Whether reimbursements and allowances are taxable for the employee, and what records the business must keep, depends on the country and on how the plan is set up. Ask your accountant or tax authority before you set rates above the official ones.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Claiming the commute</strong> as business mileage.</li>
+<li><strong>Mixing units</strong>: a per-mile rate on a distance in kilometres, or the other way round.</li>
+<li><strong>Paying full per diem on travel days</strong> when the policy says 75%.</li>
+<li><strong>Forgetting provided meals</strong>, especially at conferences where lunch is included.</li>
+<li><strong>Using last year's rates.</strong> Official and company rates are reviewed regularly; check the current table.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for mileage reimbursement?</h3>
+<p>Mileage reimbursement = business distance x rate per km or mile. 262 km at 0.60 per km is 157.20; 100 miles at 0.70 per mile is 70.00. Use the rate from your employer's policy or the current published table where you are.</p>
+<h3>What does 75% per diem on travel days mean?</h3>
+<p>The day you leave and the day you return are paid at 75% of the daily rate, because you are only away for part of them. With a daily rate of 80, a 4-day trip pays 60 + 80 + 80 + 60 = 280 instead of 320.</p>
+<h3>Do I deduct meals that were provided from my per diem?</h3>
+<p>Under most policies, yes: if a conference, client or hotel provided a meal, the allowance for that meal comes off. One provided lunch at a lunch amount of 18 takes a 280 per diem to 262. A day's allowance never goes below zero.</p>
+<h3>How do I account for a travel advance?</h3>
+<p>Add up the whole claim first, then subtract the advance. 157.20 mileage + 262 per diem + 45 parking = 464.20; after a 200 advance, 264.20 is still owed to the traveller. If the advance is larger than the claim, the difference is paid back.</p>
+
+<h2>Work out your own claim</h2>
+<p>To run your own trip, in km or miles and at your own rates, use the free <a href="../tools/mileage-per-diem-calculator.html">Mileage and Per Diem Reimbursement Calculator</a>. For the fuel used on a drive, try the <a href="../tools/fuel-cost-calculator.html">Fuel Cost Calculator</a>. To record trips, receipts and per diem on a signed claim form with totals and approvals, the <a href="https://jhlabs.gumroad.com/" data-product="expensereport">Employee Expense Report &amp; Reimbursement Form</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, not tax or payroll advice. No official rates are given; the figures are illustrative examples in no particular currency.</p>
+
+<aside class="note"><p>Related: <a href="business-expense-mileage-tracker-excel-tax-time.html">a business expense and mileage tracker</a>, <a href="fuel-consumption-formula-l-100km-mpg.html">fuel consumption formulas (L/100km and mpg)</a>, <a href="how-much-does-it-cost-to-own-a-car-formula.html">how much it costs to own a car</a>, <a href="split-trip-expenses-who-owes-whom.html">splitting trip expenses</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

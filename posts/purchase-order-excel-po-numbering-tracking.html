@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Create a Purchase Order in Excel (Numbering, Tracking)</title>
+<meta name="description" content="Create a purchase order in Excel: what a PO contains, a PO numbering scheme, a log with expected dates, outstanding amounts, overdue flags and the 3-way match.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/purchase-order-excel-po-numbering-tracking.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Create a Purchase Order in Excel (with PO Numbering and Tracking) | JH Labs">
+<meta property="og:description" content="Create a purchase order in Excel: what a PO contains, a PO numbering scheme, a log with expected dates, outstanding amounts, overdue flags and the 3-way match.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/purchase-order-excel-po-numbering-tracking.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Create a Purchase Order in Excel (with PO Numbering and Tracking)",
+ "description": "Create a purchase order in Excel: what a PO contains, a PO numbering scheme, a log with expected dates, outstanding amounts, overdue flags and the 3-way match.",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/purchase-order-excel-po-numbering-tracking.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should a purchase order include?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A unique PO number, the order date, your business and delivery details, the supplier, each item with its quantity, unit price and line total, the subtotal, tax, shipping, the order total, the expected delivery date and the payment terms."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I number purchase orders in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use a fixed format such as PO-2027-0001: a prefix, the year and a four-digit sequence. The formula =\"PO-\"&YEAR(C2)&\"-\"&TEXT(n,\"0000\") builds it, where n is the next number in your log. Never reuse or skip numbers without a note."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find overdue purchase orders?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the expected date as the order date plus the lead time, the outstanding amount as the total minus what has been received, then flag a PO as overdue when something is still outstanding and today is after the expected date: =IF(AND(H2>0,$M$1>E2),\"Overdue\",\"\")."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a 3-way match?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Before paying a supplier invoice you check three documents agree: the purchase order (what you ordered and at what price), the receiving record (what actually arrived) and the invoice (what you are being charged). If 190 of 200 units arrived, you pay for 190."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Create a Purchase Order in Excel (with PO Numbering and Tracking)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-15">15 December 2026</time></p>
+<p>A purchase order (PO) is the document you send a supplier to say exactly what you are buying, at what price and by when. It is also your record for checking the delivery and the invoice later. You do not need purchasing software to run POs properly. This tutorial builds a purchase order form and a PO log in Excel, with a numbering scheme, expected delivery dates, outstanding amounts and an overdue flag. I built the examples in a workbook and recalculated it in LibreOffice to confirm every figure below. The functions (<code>TEXT</code>, <code>SUMIFS</code>, <code>COUNTIF</code>, <code>WORKDAY</code>) work in Excel 2010 and later.</p>
+
+<h2>What a purchase order contains</h2>
+<ul>
+<li><strong>PO number</strong>: unique, so the supplier can quote it on the delivery note and the invoice.</li>
+<li><strong>Order date</strong> and the <strong>expected delivery date</strong>.</li>
+<li><strong>Your details</strong>: business name, delivery address, contact.</li>
+<li><strong>Supplier details</strong>: name, address, and their reference or quote number if they gave one.</li>
+<li><strong>Line items</strong>: description or SKU, quantity, unit price and line total.</li>
+<li><strong>Totals</strong>: subtotal, tax, shipping and the order total.</li>
+<li><strong>Terms</strong>: payment terms (for example 30 days), delivery terms and who approved the order.</li>
+</ul>
+
+<h2>Step 1: the PO form</h2>
+<p>Put the header details at the top of a sheet named <code>PO</code>, then a line-item table. In each row, the line total is quantity times unit price: <code>=B12*C12</code>. Below the table, add the totals. With a 10% tax rate in a cell named, say, <code>F20</code>:</p>
+<pre><code>Subtotal: =SUM(D12:D25)
+Tax:      =ROUND(Subtotal*$F$20, 2)
+Shipping: (typed)
+Total:    =Subtotal + Tax + Shipping</code></pre>
+<p>A worked example with three lines:</p>
+<table>
+<thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead>
+<tbody>
+<tr><td>Kraft mailer boxes</td><td>200</td><td>4.50</td><td>900.00</td></tr>
+<tr><td>Packing tape (case)</td><td>50</td><td>12.00</td><td>600.00</td></tr>
+<tr><td>Label printer rolls</td><td>10</td><td>35.00</td><td>350.00</td></tr>
+<tr><td colspan="3">Subtotal</td><td>1,850.00</td></tr>
+<tr><td colspan="3">Tax at 10%</td><td>185.00</td></tr>
+<tr><td colspan="3">Shipping</td><td>60.00</td></tr>
+<tr><td colspan="3"><strong>Total</strong></td><td><strong>2,095.00</strong></td></tr>
+</tbody></table>
+<p>Whether tax goes on the PO depends on where you are and whether the supplier charges it; if you can claim the tax back, our guide to <a href="how-to-calculate-gst-vat-add-remove.html">adding and removing GST or VAT</a> shows the arithmetic. Lock the formula cells so a typed number cannot overwrite them (see <a href="excel-lock-cells-protect-sheet-formulas.html">locking cells and protecting a sheet</a>), then save the form as a template and fill a fresh copy for each order.</p>
+
+<h2>Step 2: a PO numbering scheme</h2>
+<p>The number must be unique and easy to read over the phone. A common format is a prefix, the year and a sequence: <code>PO-2027-0001</code>, <code>PO-2027-0002</code> and so on. If the order date is in <code>C2</code> and the sequence number in <code>A2</code>, this builds it:</p>
+<pre><code>="PO-" &amp; YEAR(C2) &amp; "-" &amp; TEXT(A2, "0000")</code></pre>
+<p>With an order date in 2027 and a sequence of 7, the result was <code>PO-2027-0007</code>. The <code>TEXT(…,"0000")</code> pads the number with zeros so the POs sort correctly as text. Two rules keep the scheme trustworthy: issue numbers only from the log (step 3), never from memory, and never delete a cancelled PO. Mark it "Cancelled" instead, so there is no gap anyone has to explain.</p>
+
+<h2>Step 3: the PO log</h2>
+<p>The form is what the supplier sees. The log is what you manage from: one row per PO. Create a sheet named <code>Log</code> with these columns, and put the "as of" date in <code>M1</code> (<code>=TODAY()</code> in a live file, or a fixed date while testing):</p>
+<table>
+<thead><tr><th>Col</th><th>Field</th><th>Entry or formula (row 2)</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>PO number</td><td>typed or built as in step 2</td></tr>
+<tr><td>B</td><td>Supplier</td><td>typed</td></tr>
+<tr><td>C</td><td>Order date</td><td>typed</td></tr>
+<tr><td>D</td><td>Lead time (days)</td><td>typed, from the supplier's quote</td></tr>
+<tr><td>E</td><td>Expected date</td><td><code>=C2+D2</code></td></tr>
+<tr><td>F</td><td>PO total</td><td>from the form</td></tr>
+<tr><td>G</td><td>Received to date</td><td>typed as deliveries arrive</td></tr>
+<tr><td>H</td><td>Outstanding</td><td><code>=F2-G2</code></td></tr>
+<tr><td>I</td><td>Status</td><td><code>=IF(H2&lt;=0,"Received",IF(G2&gt;0,"Partial","Open"))</code></td></tr>
+<tr><td>J</td><td>Overdue</td><td><code>=IF(AND(H2&gt;0,$M$1&gt;E2),"Overdue","")</code></td></tr>
+<tr><td>K</td><td>Days late</td><td><code>=IF(J2="Overdue",$M$1-E2,"")</code></td></tr>
+</tbody></table>
+<p>If your supplier quotes lead time in business days, use <code>=WORKDAY(C2,D2)</code> instead of <code>C2+D2</code>. An order placed on Monday 4 January 2027 with a 7-business-day lead time returned Wednesday 13 January, where plain addition gives Monday 11 January. Our guide to <a href="how-to-count-working-days-between-two-dates-excel.html">counting working days</a> covers holidays.</p>
+
+<h2>Worked example: five POs on 15 January 2027</h2>
+<table>
+<thead><tr><th>PO</th><th>Ordered</th><th>Lead</th><th>Expected</th><th>Total</th><th>Received</th><th>Outstanding</th><th>Status</th><th>Overdue</th></tr></thead>
+<tbody>
+<tr><td>PO-2027-0001</td><td>4 Jan</td><td>7</td><td>11 Jan</td><td>2,095</td><td>2,095</td><td>0</td><td>Received</td><td></td></tr>
+<tr><td>PO-2027-0002</td><td>5 Jan</td><td>14</td><td>19 Jan</td><td>1,200</td><td>0</td><td>1,200</td><td>Open</td><td></td></tr>
+<tr><td>PO-2027-0003</td><td>2 Jan</td><td>10</td><td>12 Jan</td><td>860</td><td>500</td><td>360</td><td>Partial</td><td>Overdue (3 days)</td></tr>
+<tr><td>PO-2027-0004</td><td>8 Jan</td><td>5</td><td>13 Jan</td><td>450</td><td>0</td><td>450</td><td>Open</td><td>Overdue (2 days)</td></tr>
+<tr><td>PO-2027-0005</td><td>12 Jan</td><td>21</td><td>2 Feb</td><td>3,300</td><td>0</td><td>3,300</td><td>Open</td><td></td></tr>
+</tbody></table>
+<p>PO-2027-0001 arrived in full, so it is neither open nor overdue even though its expected date has passed. The <code>H2&gt;0</code> test in the overdue formula is what stops completed orders being flagged.</p>
+
+<h2>Step 4: the summary</h2>
+<pre><code>Open commitments:   =SUM(H2:H200)
+POs not complete:   =COUNTIFS(I2:I200, "&lt;&gt;Received", A2:A200, "&lt;&gt;")
+Overdue POs:        =COUNTIF(J2:J200, "Overdue")
+Overdue value:      =SUMIFS(H2:H200, J2:J200, "Overdue")</code></pre>
+<p>On the example the open commitments were 5,310 (1,200 + 360 + 450 + 3,300), four POs were not complete, two were overdue, and the overdue value was 810 (360 + 450). Open commitments are money you have promised to spend, so they belong in your <a href="cash-flow-forecast-13-week-excel.html">cash flow forecast</a>. A conditional formatting rule on column J, or a filter, turns the log into a chase list for the morning. The extra <code>A2:A200,"&lt;&gt;"</code> condition matters: without it, every empty row in the range counts as "not received", and my test returned 198 instead of 4.</p>
+<p>Recording received amounts in money is the simple version. If you receive goods by quantity, add a "qty received" column per line on the form and total the value received with <code>=SUMPRODUCT(QtyReceived, UnitPrice)</code>.</p>
+
+<h2>The 3-way match, briefly</h2>
+<p>Before you pay a supplier invoice, check that three documents agree: the <strong>purchase order</strong> (what you ordered and the agreed price), the <strong>receiving record</strong> (what actually arrived, from the delivery note or your stock count) and the <strong>invoice</strong> (what you are being charged). Pay for the smallest of the three quantities at the PO price. If you ordered 200 mailer boxes at 4.50, received 190, and were invoiced for 200, the amount due is <code>=MIN(200,190,200)*4.50</code>, which returned 855.00, not 900.00. A simple check column on the invoice line is <code>=IF(AND(InvQty=RecvQty, InvPrice=POPrice),"Match","Check")</code>. Anything marked "Check" goes back to the supplier before payment.</p>
+<p>Received goods should also update your stock and their cost; see <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking in Excel</a> and, for imports, <a href="how-to-calculate-landed-cost-per-unit.html">landed cost per unit</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Reusing a PO number.</strong> Two orders with one number make the invoice match impossible.</li>
+<li><strong>Typing the expected date by hand.</strong> Calculate it from the lead time so it moves if the order date changes.</li>
+<li><strong>Flagging received orders as overdue.</strong> Always test that something is still outstanding.</li>
+<li><strong>Paying from the invoice alone.</strong> The invoice is the supplier's claim; the PO and receiving record are yours.</li>
+</ul>
+
+<h2>Skip the build</h2>
+<p>If you would rather start from a finished layout with the form, log, numbering and overdue flags set up, the <a href="https://jhlabs.gumroad.com/" data-product="po">Purchase Order Tracker &amp; PO Generator</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information only, not accounting or tax advice. The figures are illustrative examples in no particular currency.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What should a purchase order include?</h3>
+<p>A unique PO number, the order date, your business and delivery details, the supplier, each item with its quantity, unit price and line total, the subtotal, tax, shipping, the order total, the expected delivery date and the payment terms.</p>
+<h3>How do I number purchase orders in Excel?</h3>
+<p>Use a fixed format such as PO-2027-0001: a prefix, the year and a four-digit sequence. The formula ="PO-"&amp;YEAR(C2)&amp;"-"&amp;TEXT(n,"0000") builds it, where n is the next number in your log. Never reuse or skip numbers without a note.</p>
+<h3>How do I find overdue purchase orders?</h3>
+<p>Work out the expected date as the order date plus the lead time, the outstanding amount as the total minus what has been received, then flag a PO as overdue when something is still outstanding and today is after the expected date: =IF(AND(H2&gt;0,$M$1&gt;E2),"Overdue","").</p>
+<h3>What is a 3-way match?</h3>
+<p>Before paying a supplier invoice you check three documents agree: the purchase order (what you ordered and at what price), the receiving record (what actually arrived) and the invoice (what you are being charged). If 190 of 200 units arrived, you pay for 190.</p>
+<aside class="note"><p>Related: <a href="how-to-calculate-landed-cost-per-unit.html">landed cost per unit</a>, <a href="reorder-point-safety-stock-formula.html">the reorder point and safety stock formula</a>, <a href="customer-order-tracker-excel-deposits-balances.html">a customer order tracker in Excel</a> and <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
