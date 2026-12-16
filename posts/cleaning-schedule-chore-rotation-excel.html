@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning Schedule in Excel: A Fair Chore Rotation, Step by Step</title>
+<meta name="description" content="Make a cleaning schedule in Excel with a fair chore rotation: daily, weekly, fortnightly and monthly tasks, a 4-week rota with MOD and minutes per person.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/cleaning-schedule-chore-rotation-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Cleaning Schedule with a Fair Chore Rotation in Excel | JH Labs">
+<meta property="og:description" content="Make a cleaning schedule in Excel with a fair chore rotation: daily, weekly, fortnightly and monthly tasks, a 4-week rota with MOD and minutes per person.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/cleaning-schedule-chore-rotation-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Cleaning Schedule with a Fair Chore Rotation in Excel",
+ "description": "Make a cleaning schedule in Excel with a fair chore rotation: daily, weekly, fortnightly and monthly tasks, a 4-week rota with MOD and minutes per person.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/cleaning-schedule-chore-rotation-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I rotate chores between people in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Number the people from 0 and use MOD to cycle through them. With the names in a range called People, the day number (0, 1, 2...) in C4 and the task number in D$3, =INDEX(People,MOD(D$3+$C4,COUNTA(People))+1) gives the person for that task on that day. With 3 people, task 0 goes Alex, Sam, Jo, Alex... and task 1 starts one place later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make a weekly task appear on one day only?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wrap the rotation in an IF that checks the day. With the short day name in B4, =IF($B4=\"Mon\",INDEX(People,MOD(F$3+INT($C4/7),COUNTA(People))+1),\"\") shows a name only on Mondays and moves to the next person each week, because INT(day/7) is the week number counting from 0."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total cleaning minutes per person per week?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use SUMPRODUCT over the whole rota: =SUMPRODUCT(($D$4:$L$31=$N4)*(INT($C$4:$C$31/7)+1=O$3)*$D$2:$L$2) multiplies each cell that holds the person's name in week O3 by that task's minutes in row 2. In the example, Alex has 125 minutes in week 1: dishes 3 times (45), benches twice (20), the bathroom (40) and bed sheets (20)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a fair share of the cleaning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total minutes divided by the number of people. In the example, 1,250 minutes over 4 weeks shared by 3 people is 416.7 minutes each, about 104 a week. The rotation gives 405, 400 and 445, so the person with 445 could swap the 60-minute window job for something shorter. Fair can also mean weighting by age or hours at home, as long as everyone agrees."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Cleaning Schedule with a Fair Chore Rotation in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Most arguments about housework are not about the work itself but about whose turn it is. A written rota settles that: everyone can see what they are doing today, the unpopular jobs move round, and the minutes add up so nobody has to guess whether it is fair. Excel is well suited to it. A task list with frequencies and minutes, a 28-day grid, one MOD formula to rotate people round-robin and one SUMPRODUCT to total each person's minutes per week. This guide builds that schedule step by step with a worked example for a household of three. The example figures were checked with the code behind our free generator.</p>
+
+<aside class="note"><p><strong>Want the rota without the formulas?</strong> The free <a href="../tools/chore-rotation-calculator.html">Cleaning Schedule &amp; Chore Rotation Generator</a> takes up to 6 people and 20 tasks and produces a printable 4-week schedule with minutes per person per week.</p></aside>
+
+<h2>Step 1: list the tasks, how often and how long</h2>
+<p>Walk round the home and write down every recurring job. For each one, note how often it needs doing and a rough number of minutes. Be honest about the minutes: they are what makes the rota fair rather than just equal in the number of jobs. On a sheet called Tasks:</p>
+<table>
+<thead><tr><th>Task</th><th>How often</th><th>Minutes</th><th>Times in 4 weeks</th><th>Minutes in 4 weeks</th></tr></thead>
+<tbody>
+<tr><td>Wash the dishes</td><td>Daily</td><td>15</td><td>28</td><td>420</td></tr>
+<tr><td>Wipe kitchen benches</td><td>Daily</td><td>10</td><td>28</td><td>280</td></tr>
+<tr><td>Vacuum floors</td><td>Weekly</td><td>30</td><td>4</td><td>120</td></tr>
+<tr><td>Clean the bathroom</td><td>Weekly</td><td>40</td><td>4</td><td>160</td></tr>
+<tr><td>Take out the bins</td><td>Weekly</td><td>10</td><td>4</td><td>40</td></tr>
+<tr><td>Mop floors</td><td>Weekly</td><td>25</td><td>4</td><td>100</td></tr>
+<tr><td>Change bed sheets</td><td>Fortnightly</td><td>20</td><td>2</td><td>40</td></tr>
+<tr><td>Clean the fridge</td><td>Monthly</td><td>30</td><td>1</td><td>30</td></tr>
+<tr><td>Wash windows</td><td>Monthly</td><td>60</td><td>1</td><td>60</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td></td><td></td><td><strong>1,250</strong></td></tr>
+</tbody></table>
+<p>With the task in A, the frequency in B (a drop-down list of Daily, Weekly, Fortnightly, Monthly keeps the spelling consistent) and the minutes in C:</p>
+<pre><code>D2  Times in 4 weeks:    =IF(B2="Daily",28,IF(B2="Weekly",4,IF(B2="Fortnightly",2,1)))
+E2  Minutes in 4 weeks:  =C2*D2
+Total:                   =SUM(E2:E10)                      1,250</code></pre>
+<p>That is 312.5 minutes a week for the whole household, a little over 5 hours.</p>
+
+<h2>Step 2: the people and a fair share</h2>
+<p>List the people on a Settings sheet, one per cell in A2:A7, and give the range a name: select it and type <code>People</code> in the Name Box. Leave unused cells empty so COUNTA counts only real names. Put the start date of the rota, ideally a Monday, in D2 and name it <code>Start</code>.</p>
+<pre><code>F2  People:       =COUNTA(People)                  3
+F3  Fair share:   =Tasks!E11/COUNTA(People)        1,250 / 3 = 416.7 minutes over 4 weeks</code></pre>
+<p>About 104 minutes each per week. Keep this number in view: it is the target the rota is checked against in Step 5.</p>
+
+<h2>Step 3: build the 28-day grid</h2>
+<p>On a sheet called Rota, the tasks run across and the days run down. Rows 1 to 3 hold the task name, its minutes and its task number counting from 0 (D3 = 0, E3 = 1 and so on), so the formulas can read them. The days start in row 4:</p>
+<pre><code>A4  Date:         =Start
+A5                =A4+1                  fill down to A31 (28 days)
+B4  Day:          =TEXT(A4,"ddd")        Mon, Tue...
+C4  Day number:   =A4-Start              0 to 27</code></pre>
+<p>The day number is the key to everything else: INT(C4/7) is the week (0 to 3) and MOD(C4,7) is the day within the week.</p>
+
+<h2>Step 4: rotate the people round-robin</h2>
+<p>A round-robin rotation gives each occurrence of a task to the next person on the list. INDEX and MOD do it: number the occurrences 0, 1, 2..., add the task number so each task starts with a different person, and wrap round with MOD.</p>
+<pre><code>Daily task (dishes, column D):
+=INDEX(People,MOD(D$3+$C4,COUNTA(People))+1)
+
+Weekly task on Mondays (vacuum, column F):
+=IF($B4="Mon",INDEX(People,MOD(F$3+INT($C4/7),COUNTA(People))+1),"")
+
+Fortnightly on Mondays of weeks 1 and 3 (sheets, column J):
+=IF(AND($B4="Mon",MOD(INT($C4/7),2)=0),INDEX(People,MOD(J$3+INT($C4/14),COUNTA(People))+1),"")
+
+Monthly, once on day 7 (windows, column L):
+=IF($C4=7,INDEX(People,MOD(L$3,COUNTA(People))+1),"")</code></pre>
+<p>With Alex, Sam and Jo, the dishes (task 0) go Alex, Sam, Jo, Alex... day by day, and the benches (task 1) start one place later with Sam, so the same person never gets both on one day. Vacuuming (task 2) falls on Mondays and goes Jo, Alex, Sam, Jo over the four weeks. Give each weekly task a different day: the free generator puts the first weekly task on day 1, the second on day 2 and so on, which in the example makes the bathroom a Tuesday job and the bins a Wednesday job. Spread the fortnightly and monthly jobs over different weeks too, so no single weekend is swamped.</p>
+
+<h2>Step 5: minutes per person per week</h2>
+<p>Next to the grid, list the names in N4:N6 and the week numbers 1 to 4 in O3:R3. Then one SUMPRODUCT counts each cell holding the person's name in that week and multiplies it by the task's minutes from row 2:</p>
+<pre><code>O4  =SUMPRODUCT(($D$4:$L$31=$N4)*(INT($C$4:$C$31/7)+1=O$3)*$D$2:$L$2)
+S4  4-week total:  =SUM(O4:R4)
+T4  vs fair share: =S4-Settings!$F$3</code></pre>
+<p>In the example, Alex has 125 minutes in week 1: the dishes three times (45), the benches twice (20), the bathroom (40) and the bed sheets (20). Over 4 weeks the totals are:</p>
+<table>
+<thead><tr><th>Person</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Total</th><th>vs 416.7</th></tr></thead>
+<tbody>
+<tr><td>Alex</td><td>125</td><td>105</td><td>70</td><td>105</td><td>405</td><td>&minus;11.7</td></tr>
+<tr><td>Sam</td><td>100</td><td>105</td><td>125</td><td>70</td><td>400</td><td>&minus;16.7</td></tr>
+<tr><td>Jo</td><td>105</td><td>130</td><td>105</td><td>105</td><td>445</td><td>+28.3</td></tr>
+</tbody></table>
+<p>The weeks vary because 7 days do not divide evenly between 3 people, but the rotation evens that out over time. The real gap is the 60-minute window job: swapping it with Sam's fridge clean (30 minutes) brings Jo to 415 and Sam to 430, both close to the fair share.</p>
+
+<h2>Step 6: colour it and print it</h2>
+<p>Select D4:L31 and add one conditional formatting rule per person, such as <code>=D4="Alex"</code> with a light blue fill, so each person can find their jobs at a glance. Add a thin border under every seventh row with <code>=MOD($C4,7)=6</code> to separate the weeks. To print, choose Page Layout, Landscape, Fit to 1 page wide, and set rows 1:3 as print titles so the task names repeat on every page. Pin it where everyone will see it.</p>
+
+<h2>Tips for a rota that sticks</h2>
+<ul>
+<li><strong>Agree the minutes together.</strong> Disputes are easier to settle over a number than over who works harder.</li>
+<li><strong>Shift, do not repeat.</strong> For the next 4 weeks, set Start to the day after the last one and add 1 to every task number in row 3, so each task starts with the next person and, over a few blocks, everyone takes a turn at every job.</li>
+<li><strong>Allow swaps.</strong> A rota with no flexibility gets ignored. Swapping like-for-like minutes keeps it fair.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I rotate chores between people in Excel?</h3>
+<p>Number the people from 0 and use MOD to cycle through them. With the names in a range called People, the day number (0, 1, 2...) in C4 and the task number in D$3, =INDEX(People,MOD(D$3+$C4,COUNTA(People))+1) gives the person for that task on that day. With 3 people, task 0 goes Alex, Sam, Jo, Alex... and task 1 starts one place later.</p>
+<h3>How do I make a weekly task appear on one day only?</h3>
+<p>Wrap the rotation in an IF that checks the day. With the short day name in B4, =IF($B4="Mon",INDEX(People,MOD(F$3+INT($C4/7),COUNTA(People))+1),"") shows a name only on Mondays and moves to the next person each week, because INT(day/7) is the week number counting from 0.</p>
+<h3>How do I total cleaning minutes per person per week?</h3>
+<p>Use SUMPRODUCT over the whole rota: =SUMPRODUCT(($D$4:$L$31=$N4)*(INT($C$4:$C$31/7)+1=O$3)*$D$2:$L$2) multiplies each cell that holds the person's name in week O3 by that task's minutes in row 2. In the example, Alex has 125 minutes in week 1: dishes 3 times (45), benches twice (20), the bathroom (40) and bed sheets (20).</p>
+<h3>What is a fair share of the cleaning?</h3>
+<p>Total minutes divided by the number of people. In the example, 1,250 minutes over 4 weeks shared by 3 people is 416.7 minutes each, about 104 a week. The rotation gives 405, 400 and 445, so the person with 445 could swap the 60-minute window job for something shorter. Fair can also mean weighting by age or hours at home, as long as everyone agrees.</p>
+
+<h2>Make your own rota</h2>
+<p>To try your own tasks and people before building the sheet, use the free <a href="../tools/chore-rotation-calculator.html">Cleaning Schedule &amp; Chore Rotation Generator</a>. For a ready-made planner with room-by-room task lists, a rotating chore chart and tick boxes, the <a href="https://jhlabs.gumroad.com/" data-product="cleaning">Home Cleaning Schedule &amp; Chore Rotation</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The tasks, minutes and names are an illustrative example; real cleaning times vary, so treat the minutes as estimates.</p>
+
+<aside class="note"><p>Related: <a href="home-maintenance-schedule-checklist-excel.html">a home maintenance schedule and checklist</a>, <a href="split-bills-with-housemates-fairly.html">splitting bills with housemates fairly</a>, <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT for conditional sums</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

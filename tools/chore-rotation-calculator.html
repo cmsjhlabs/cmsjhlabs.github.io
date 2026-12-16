@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning Schedule &amp; Chore Rotation Generator (4 Weeks)</title>
+<meta name="description" content="Free cleaning schedule and chore rotation generator: up to 6 people and 20 tasks into a fair, printable 4-week rota with minutes per person per week.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/chore-rotation-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Cleaning Schedule &amp; Chore Rotation Generator (Free) | JH Labs">
+<meta property="og:description" content="Free cleaning schedule and chore rotation generator: up to 6 people and 20 tasks into a fair, printable 4-week rota with minutes per person per week.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/chore-rotation-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Cleaning Schedule and Chore Rotation Generator",
+ "url": "https://cmsjhlabs.github.io/tools/chore-rotation-calculator.html",
+ "description": "Free cleaning schedule and chore rotation generator: up to 6 people and 20 tasks into a fair, printable 4-week rota with minutes per person per week.",
+ "applicationCategory": "LifestyleApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How does the chore rotation decide who does what?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is a round-robin: each time a task comes round, it passes to the next person on the list, and each task starts with a different person (task 1 with person 1, task 2 with person 2 and so on). With Alex, Sam and Jo, the dishes go Alex, Sam, Jo, Alex... day by day, while wiping the benches starts one place later (Sam, Jo, Alex...), so nobody does both on the same day."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many minutes of cleaning does each person do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the minutes of every job each person is given. In the example, 2 daily tasks (25 minutes a day for 28 days = 700), 4 weekly tasks (105 minutes x 4 = 420), 1 fortnightly task (20 x 2 = 40) and 2 monthly tasks (30 + 60 = 90) make 1,250 minutes over 4 weeks, 312.5 a week. Split 3 ways, a fair share is 416.7 minutes each; the rotation gives Alex 405, Sam 400 and Jo 445."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When do weekly, fortnightly and monthly tasks happen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They are spread out so that one day does not get everything. Weekly tasks fall one per day from the start day: the 1st weekly task on day 1 of each week, the 2nd on day 2 and so on. Fortnightly tasks fall in weeks 1 and 3 (or 2 and 4), and monthly tasks once in the 4 weeks, spread across weeks 1 to 4. In the example, vacuuming is every Monday, the bathroom every Tuesday, bed sheets on the Mondays of weeks 1 and 3 and the windows on the Monday of week 2."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the rota is not quite even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A rotation is fair over time rather than every single week, and a long task like washing windows makes one person's month heavier. In the example Jo has 45 minutes more than Sam over 4 weeks. Swap one job, or change the order of the tasks or the people, which changes who starts each task. For the next 4 weeks, move the first name to the bottom of the list so every task starts with someone new."
+   }
+  }
+ ]
+}
+</script>
+<style>
+#sched td{vertical-align:top;font-size:.88rem}#sched tr.wk th{text-align:left;background:var(--bg)}
+.printhead{display:none}
+@media print{.site-header,.site-footer,.crumbs,.skip,.noprint,main>*:not(#sheet),#sheet .noprint{display:none!important}
+body{background:#fff;color:#000;font-size:9pt}.wrap{max-width:none;padding:0}#sheet{border:0;padding:0;margin:0;background:#fff}.printhead{display:block}
+#sheet .rows{overflow:visible}#sched{min-width:0;width:100%;border-collapse:collapse}#sched td,#sched th{padding:1px 4px;border-bottom:1px solid #999}#sched tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Cleaning Schedule &amp; Chore Rotation Generator</h1>
+<p>Turn a list of household jobs into a fair 4-week cleaning schedule. Enter up to 6 people and up to 20 tasks, each with how often it needs doing (daily, weekly, fortnightly or monthly) and roughly how many minutes it takes. The generator spreads the tasks across the days, rotates them round-robin so everyone takes a turn at everything, and totals the minutes each person does per week. Print the rota and stick it on the fridge.</p>
+<section class="tool noprint" aria-label="Chore rotation generator">
+<div class="grid2">
+<div><label for="start">Start date (day 1 of the rota)</label><input id="start" type="date" value=""></div>
+</div>
+<h3>People (up to 6)</h3>
+<div class="grid2" id="ppl"></div>
+<h3>Tasks (up to 20)</h3>
+<div class="rows"><table id="tasks"><thead><tr><th>Task</th><th>How often</th><th>Minutes each time</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTotal">-</b><span id="lTotal">Minutes of cleaning in 4 weeks</span></div>
+<div><b id="oFair">-</b><span id="lFair">Fair share per person over 4 weeks</span></div>
+<div><b id="oSpread">-</b><span id="lSpread">Gap between most and least</span></div>
+<div><b id="oJobs">-</b><span id="lJobs">Jobs on the rota</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Person</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>4-week total</th><th>Average a week</th><th>Share</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<section id="sheet" class="tool" aria-labelledby="h-s">
+<div class="printhead"><strong>Cleaning schedule</strong> <span id="prange"></span> &middot; minutes in brackets.</div>
+<h2 id="h-s" class="noprint">Your 4-week cleaning schedule</h2>
+<p class="noprint"><button type="button" id="print" class="primary">Print schedule</button></p>
+<div class="rows"><table id="sched"><thead><tr></tr></thead><tbody></tbody></table></div>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>When</strong>: daily tasks happen every day. Weekly tasks are spread one per day from the start day (1st weekly task on day 1 of every week, 2nd on day 2, and so on). Fortnightly tasks fall twice, in weeks 1 and 3 or weeks 2 and 4, and monthly tasks once, spread across weeks 1 to 4.</li>
+<li><strong>Who (round-robin)</strong>: the <em>j</em>-th time task <em>i</em> comes round it goes to person (<em>i</em> + <em>j</em>) mod the number of people, counting from 0. Each task rotates through everyone, and each task starts with a different person.</li>
+<li><strong>Minutes per person per week</strong> = the sum of the minutes of that person's jobs in that week. <strong>Fair share</strong> = all minutes / number of people.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Three people and nine tasks. The two daily tasks take 25 minutes a day, 700 minutes over 28 days; the four weekly tasks take 105 minutes a week, 420 over 4 weeks; bed sheets every fortnight add 40 and the fridge and windows once a month add 90. That is <strong>1,250 minutes</strong>, 312.5 a week, and a fair share of <strong>416.7 minutes each</strong>. The rotation gives Alex 405, Sam 400 and Jo 445 minutes over the 4 weeks, a gap of <strong>45 minutes</strong>, mostly because Jo washes the windows.</p>
+<p class="meta">Minutes are your own estimates and real cleaning times vary. Your lists stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same rota in a spreadsheet, read <a href="../posts/cleaning-schedule-chore-rotation-excel.html">how to make a cleaning schedule with a fair chore rotation in Excel</a>. To split shared household costs as well, use the <a href="trip-expense-split-calculator.html">expense split calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How does the chore rotation decide who does what?</h3>
+<p>It is a round-robin: each time a task comes round, it passes to the next person on the list, and each task starts with a different person (task 1 with person 1, task 2 with person 2 and so on). With Alex, Sam and Jo, the dishes go Alex, Sam, Jo, Alex... day by day, while wiping the benches starts one place later (Sam, Jo, Alex...), so nobody does both on the same day.</p>
+<h3>How many minutes of cleaning does each person do?</h3>
+<p>Add up the minutes of every job each person is given. In the example, 2 daily tasks (25 minutes a day for 28 days = 700), 4 weekly tasks (105 minutes x 4 = 420), 1 fortnightly task (20 x 2 = 40) and 2 monthly tasks (30 + 60 = 90) make 1,250 minutes over 4 weeks, 312.5 a week. Split 3 ways, a fair share is 416.7 minutes each; the rotation gives Alex 405, Sam 400 and Jo 445.</p>
+<h3>When do weekly, fortnightly and monthly tasks happen?</h3>
+<p>They are spread out so that one day does not get everything. Weekly tasks fall one per day from the start day: the 1st weekly task on day 1 of each week, the 2nd on day 2 and so on. Fortnightly tasks fall in weeks 1 and 3 (or 2 and 4), and monthly tasks once in the 4 weeks, spread across weeks 1 to 4. In the example, vacuuming is every Monday, the bathroom every Tuesday, bed sheets on the Mondays of weeks 1 and 3 and the windows on the Monday of week 2.</p>
+<h3>What if the rota is not quite even?</h3>
+<p>A rotation is fair over time rather than every single week, and a long task like washing windows makes one person's month heavier. In the example Jo has 45 minutes more than Sam over 4 weeks. Swap one job, or change the order of the tasks or the people, which changes who starts each task. For the next 4 weeks, move the first name to the bottom of the list so every task starts with someone new.</p>
+<p>For a ready-made cleaning planner with room-by-room task lists, a rotating chore chart and tick boxes, the <a href="https://jhlabs.gumroad.com/" data-product="cleaning">Home Cleaning Schedule &amp; Chore Rotation</a> (an Excel template) is available in the JH Labs store. The generator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/cleaning-schedule-chore-rotation-excel.html">a cleaning schedule with a fair chore rotation in Excel</a>, <a href="../posts/home-maintenance-schedule-checklist-excel.html">a home maintenance schedule</a>, <a href="../posts/habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, the <a href="weekly-time-budget-calculator.html">weekly time budget calculator</a>, the <a href="trip-expense-split-calculator.html">expense split calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="chore-rotation-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=ChoreRotationCalc,D=C.DEFAULTS,OUT=['oTotal','oFair','oSpread','oJobs'],FQ={daily:'Daily',weekly:'Weekly',fortnightly:'Fortnightly',monthly:'Monthly'};
+function h(x){return x==null||!isFinite(x)?'-':x.toLocaleString(undefined,{maximumFractionDigits:1})}
+function ds(s,o){var q=s.split('-');return new Date(Date.UTC(+q[0],+q[1]-1,+q[2])).toLocaleDateString(undefined,Object.assign({timeZone:'UTC'},o))}
+function localToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function nextMonday(){var t=localToday(),w=new Date(C.parseDate(t)).getUTCDay();return C.addDays(t,(8-w)%7)}
+var pp=$('ppl');for(var i=0;i<C.MAX_PEOPLE;i++){var dv=document.createElement('div'),lb=document.createElement('label'),el=document.createElement('input');lb.htmlFor='n'+i;lb.textContent='Person '+(i+1);el.id='n'+i;el.type='text';dv.appendChild(lb);dv.appendChild(el);pp.appendChild(dv)}
+var tb0=$('tasks').tBodies[0];
+for(i=0;i<C.MAX_TASKS;i++){var tr=document.createElement('tr');[['tn','text','name'],['tf','select','how often'],['tm','number','minutes each time']].forEach(function(x){var td=document.createElement('td'),el;
+if(x[1]==='select'){el=document.createElement('select');Object.keys(FQ).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=FQ[k];el.appendChild(o)});el.value='weekly'}else{el=document.createElement('input');el.type=x[1];if(x[1]==='number'){el.min='1';el.step='any';el.inputMode='decimal'}}
+el.id=x[0]+i;el.setAttribute('aria-label','Task '+(i+1)+' '+x[2]);td.appendChild(el);tr.appendChild(td)});tb0.appendChild(tr)}
+function read(){var o={start:$('start').value,people:[],tasks:[]};for(var i=0;i<C.MAX_PEOPLE;i++)o.people.push($('n'+i).value);for(i=0;i<C.MAX_TASKS;i++)o.tasks.push({name:$('tn'+i).value,freq:$('tf'+i).value,minutes:$('tm'+i).value});return o}
+function cell(tr,t,tag){var c=document.createElement(tag||'td');c.textContent=t;tr.appendChild(c);return c}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],sh=$('sched'),hr=sh.tHead.rows[0],sb=sh.tBodies[0];tb.innerHTML='';hr.innerHTML='';sb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^task\d/.test(e)?'task '+e.slice(4)+' (a name and minutes from 1 to 600)':e==='start'?'the start date':e==='people'?'the people (enter at least one name)':e==='duplicate'?'the names (each person needs a different name)':'the tasks (enter at least one)'}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';$('prange').textContent='';return}
+$('msg').textContent='';
+$('oTotal').textContent=h(r.total)+' min';$('lTotal').textContent='Minutes of cleaning in 4 weeks ('+h(r.perWeekAll)+' a week)';
+$('oFair').textContent=h(r.fairShare)+' min';$('lFair').textContent='Fair share per person over 4 weeks ('+r.people.length+' '+(r.people.length===1?'person':'people')+')';
+$('oSpread').textContent=h(r.spread)+' min';$('lSpread').textContent=r.people.length>1?'Gap between most and least ('+r.most+' and '+r.least+')':'Gap between most and least';
+var jobs=r.days.reduce(function(a,d){return a+d.jobs.length},0);$('oJobs').textContent=h(jobs);$('lJobs').textContent='Jobs on the rota ('+r.tasks.length+' task'+(r.tasks.length===1?'':'s')+')';
+r.persons.forEach(function(p){var tr=document.createElement('tr');[p.name].concat(p.weeks.map(h),[h(p.total),h(p.perWeek),p.share.toFixed(1)+'%']).forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+$('note').textContent=r.people.length>1?(r.spread>0?r.most+' has '+h(r.spread)+' minutes more than '+r.least+' over the 4 weeks. Swap a job or reorder the list to even it out. For the next 4 weeks, move the first name to the bottom so every task starts with someone new.':'Everyone has exactly the same minutes over the 4 weeks.'):'One person does everything: add names to rotate the jobs.';
+['Date','Day'].concat(r.people,['Minutes']).forEach(function(t){cell(hr,t,'th').scope='col'});
+r.days.forEach(function(d){if(d.index%7===0){var w=document.createElement('tr');w.className='wk';var th=cell(w,'Week '+d.week,'th');th.colSpan=r.people.length+3;th.scope='colgroup';sb.appendChild(w)}
+var tr=document.createElement('tr');tr.className='day';cell(tr,ds(d.date,{day:'numeric',month:'short'}));cell(tr,ds(d.date,{weekday:'short'}));
+r.people.forEach(function(p,i){cell(tr,d.jobs.filter(function(j){return j.person===i}).map(function(j){return j.task+' ('+h(j.minutes)+')'}).join(', '))});cell(tr,h(d.minutes));sb.appendChild(tr)});
+$('prange').textContent=ds(r.days[0].date,{day:'numeric',month:'long',year:'numeric'})+' to '+ds(r.end,{day:'numeric',month:'long',year:'numeric'})}
+function set(v){$('start').value=v.start||'';for(var i=0;i<C.MAX_PEOPLE;i++)$('n'+i).value=(v.people||[])[i]||'';
+for(i=0;i<C.MAX_TASKS;i++){var x=(v.tasks||[])[i]||{};$('tn'+i).value=x.name||'';$('tf'+i).value=x.freq||'weekly';$('tm'+i).value=x.minutes==null?'':x.minutes}update()}
+function defaults(){return Object.assign({},D,{start:nextMonday()})}
+$('clear').onclick=function(){set({start:$('start').value})};$('reset').onclick=function(){set(defaults())};
+$('print').addEventListener('click',function(){window.print()});
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(defaults());
+})();
+</script>
+</body>
+</html>

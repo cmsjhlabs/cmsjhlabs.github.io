@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Average Blood Pressure Readings in Excel (AM vs PM)</title>
+<meta name="description" content="How to average blood pressure readings in Excel: overall, morning vs evening with AVERAGEIFS, min and max, and counts against thresholds you set.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/average-blood-pressure-readings-excel-morning-evening.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Average Blood Pressure Readings in Excel (Morning vs Evening) | JH Labs">
+<meta property="og:description" content="How to average blood pressure readings in Excel: overall, morning vs evening with AVERAGEIFS, min and max, and counts against thresholds you set.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/average-blood-pressure-readings-excel-morning-evening.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Average Blood Pressure Readings in Excel (Morning vs Evening)",
+ "description": "How to average blood pressure readings in Excel: overall, morning vs evening with AVERAGEIFS, min and max, and counts against thresholds you set.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/average-blood-pressure-readings-excel-morning-evening.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I average blood pressure written as 126/80 in one cell?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not directly: Excel treats 126/80 as text, or worse as a date or a division. Keep systolic and diastolic in separate columns and average each one. If you already have a column of readings like 126/80 in A2, split it with =VALUE(LEFT(A2,FIND(\"/\",A2)-1)) for the top number and =VALUE(MID(A2,FIND(\"/\",A2)+1,3)) for the bottom number."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a morning blood pressure average?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Label each reading AM or PM in a column, then use AVERAGEIFS. With systolic in D2:D15 and the label in C2:C15, =AVERAGEIFS(D2:D15,C2:C15,\"AM\") averages the morning systolic readings. In the example, the 7 morning values add up to 910, so the result is 910 / 7 = 130; the diastolic version gives 581 / 7 = 83."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count readings above a number I choose?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Type your values into cells, such as an upper systolic in I2 and an upper diastolic in J2, and count readings where either number reaches them with =SUMPRODUCT(--(((D2:D15>=I2)+(E2:E15>=J2))>0)). With example values of 130 and 80, 8 of the 14 example readings are counted. Use the values your health professional gave you; the spreadsheet only does the counting."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a blank pulse cell affect the average?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. AVERAGE and AVERAGEIFS skip empty cells, so a missing pulse is left out rather than counted as zero. A cell containing 0 is counted, though, so leave missed readings blank. In the example all 14 readings have a pulse, which adds up to 1,022, an average of 73."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Average Blood Pressure Readings in Excel (Morning vs Evening)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>When you take your blood pressure at home for a week or two, you end up with a list of numbers and, usually, a request for the average. Doing it by hand is slow and easy to get wrong, especially when morning and evening readings need to be kept apart. A small Excel sheet does it in a few formulas: overall averages with AVERAGE, separate morning and evening averages with AVERAGEIFS, the lowest and highest readings with MIN and MAX, and counts against values you choose with SUMPRODUCT. This guide builds that sheet step by step with a worked example. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Not medical advice.</strong> This is a guide to spreadsheet arithmetic. It does not say what any reading means for you. Follow the measuring routine your health professional gave you, and discuss your readings and averages with them.</p></aside>
+
+<aside class="note"><p><strong>Just want the averages?</strong> The free <a href="../tools/blood-pressure-average-calculator.html">Blood Pressure Average Calculator</a> takes up to 30 typed or pasted readings and gives the overall, morning and evening averages, the lowest and highest values and counts against your own values.</p></aside>
+
+<h2>Step 1: set up the log</h2>
+<p>Use one row per reading and one column per number. Never type a reading as 128/82 in a single cell: Excel sees text (or a date, or a division) and cannot average it. The layout used below:</p>
+<pre><code>A Date   B Time   C AM/PM   D Systolic   E Diastolic   F Pulse</code></pre>
+<p>Enter the date and time as real values, such as 01/12/2026 and 07:30, so they can be sorted and filtered. Column C can be typed by hand, or worked out from the time so it is never forgotten:</p>
+<pre><code>C2  =IF(B2="","",IF(HOUR(B2)&lt;12,"AM","PM"))</code></pre>
+<p>Fill it down as far as the log goes. If your routine has a different split, for example readings after 16:00 counting as evening, change the 12 to suit. Turn the range into a table with Ctrl+T so new rows pick up the formula automatically.</p>
+
+<h2>The worked example</h2>
+<p>Seven days of readings, one in the morning and one in the evening. The numbers are an illustrative example.</p>
+<table>
+<thead><tr><th>Date</th><th>AM systolic</th><th>AM diastolic</th><th>AM pulse</th><th>PM systolic</th><th>PM diastolic</th><th>PM pulse</th></tr></thead>
+<tbody>
+<tr><td>1 Dec</td><td>132</td><td>84</td><td>72</td><td>124</td><td>78</td><td>76</td></tr>
+<tr><td>2 Dec</td><td>128</td><td>82</td><td>70</td><td>121</td><td>76</td><td>74</td></tr>
+<tr><td>3 Dec</td><td>135</td><td>86</td><td>74</td><td>126</td><td>80</td><td>78</td></tr>
+<tr><td>4 Dec</td><td>130</td><td>83</td><td>71</td><td>122</td><td>77</td><td>75</td></tr>
+<tr><td>5 Dec</td><td>126</td><td>80</td><td>68</td><td>118</td><td>74</td><td>73</td></tr>
+<tr><td>6 Dec</td><td>130</td><td>85</td><td>72</td><td>123</td><td>79</td><td>77</td></tr>
+<tr><td>7 Dec</td><td>129</td><td>81</td><td>70</td><td>120</td><td>75</td><td>72</td></tr>
+<tr><td><strong>Total</strong></td><td>910</td><td>581</td><td>497</td><td>854</td><td>539</td><td>525</td></tr>
+</tbody></table>
+<p>In the sheet these are 14 rows, 2 to 15, alternating AM and PM.</p>
+
+<h2>Step 2: the overall average</h2>
+<p>Average the top and bottom numbers separately:</p>
+<pre><code>Systolic:   =AVERAGE(D2:D15)         1,764 / 14 = 126
+Diastolic:  =AVERAGE(E2:E15)         1,120 / 14 = 80
+Pulse:      =AVERAGE(F2:F15)         1,022 / 14 = 73
+Readings:   =COUNT(D2:D15)           14</code></pre>
+<p>To show the result the way readings are usually written, join the two rounded averages into one label:</p>
+<pre><code>=ROUND(AVERAGE(D2:D15),0)&amp;"/"&amp;ROUND(AVERAGE(E2:E15),0)      126/80</code></pre>
+<p>That label is text, for display only. Keep the separate averages for any further sums. AVERAGE skips blank cells, so a reading without a pulse does not drag the pulse average down; just leave the cell empty rather than typing 0.</p>
+
+<h2>Step 3: morning vs evening</h2>
+<p>AVERAGEIFS averages only the rows that match a condition. With the AM/PM label in column C:</p>
+<pre><code>Morning systolic:   =AVERAGEIFS(D$2:D$15,$C$2:$C$15,"AM")     910 / 7 = 130
+Morning diastolic:  =AVERAGEIFS(E$2:E$15,$C$2:$C$15,"AM")     581 / 7 = 83
+Evening systolic:   =AVERAGEIFS(D$2:D$15,$C$2:$C$15,"PM")     854 / 7 = 122
+Evening diastolic:  =AVERAGEIFS(E$2:E$15,$C$2:$C$15,"PM")     539 / 7 = 77
+Morning readings:   =COUNTIFS($C$2:$C$15,"AM")                7</code></pre>
+<p>Put "AM" and "PM" in two cells, say H3 and H4, and point the formulas at them instead of typing the text, so one formula can be filled down. Then the difference is a simple subtraction: morning minus evening is 130 &minus; 122 = <strong>+8</strong> systolic and 83 &minus; 77 = <strong>+6</strong> diastolic, and the pulse averages are 497 / 7 = 71 and 525 / 7 = 75, so &minus;4. Always show how many readings sit behind each average: an average of two readings is far less settled than an average of fourteen.</p>
+<p>If a group has no readings yet, AVERAGEIFS returns #DIV/0!. Wrap it to keep the sheet tidy: <code>=IFERROR(AVERAGEIFS(D$2:D$15,$C$2:$C$15,"AM"),"")</code>.</p>
+
+<h2>Step 4: lowest and highest</h2>
+<pre><code>Lowest systolic:    =MIN(D2:D15)       118
+Highest systolic:   =MAX(D2:D15)       135
+Lowest diastolic:   =MIN(E2:E15)       74
+Highest diastolic:  =MAX(E2:E15)       86
+Date of highest:    =INDEX(A2:A15,MATCH(MAX(D2:D15),D2:D15,0))</code></pre>
+<p>The INDEX and MATCH pair returns the date of the first reading with the highest systolic value, 3 December in the example. For the highest morning value only, use <code>=MAXIFS(D2:D15,C2:C15,"AM")</code> (Excel 2019 and later).</p>
+
+<h2>Step 5: counts against values you choose</h2>
+<p>Some people are asked to note how many readings reach a particular number. Put those numbers in cells so they are visible and easy to change, never buried in formulas. Here I2 is an upper systolic value and J2 an upper diastolic value; the example uses 130 and 80 purely to show the method, so replace them with the values you were given.</p>
+<pre><code>Reached either value:   =SUMPRODUCT(--(((D2:D15&gt;=I2)+(E2:E15&gt;=J2))&gt;0))     8
+Systolic reached:       =COUNTIF(D2:D15,"&gt;="&amp;I2)                           4
+Diastolic reached:      =COUNTIF(E2:E15,"&gt;="&amp;J2)                           8</code></pre>
+<p>The first formula adds the two tests together, so a reading counts once even if both numbers reach their values. With the example values, all 7 mornings and 1 evening are counted. A lower pair of values works the same way with &lt; instead of &gt;=.</p>
+<p>To see the same thing in the log, select D2:F15 and add a conditional formatting rule with the formula <code>=OR($D2&gt;=$I$2,$E2&gt;=$J$2)</code> and a light fill. The dollar signs before the column letters keep the rule looking at columns D and E for the whole row.</p>
+
+<h2>Step 6: a rolling 7-day average</h2>
+<p>For a log that keeps growing, average only the last week by date:</p>
+<pre><code>=AVERAGEIFS(D:D,A:A,"&gt;="&amp;TODAY()-6)
+=AVERAGEIFS(D:D,A:A,"&gt;="&amp;TODAY()-6,C:C,"AM")</code></pre>
+<p>The second version gives the last seven days of mornings. Swap TODAY() for a cell with a start date to average any period, such as the week before an appointment.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Averaging "126/80" as text.</strong> Use two columns. To split existing text, use <code>=VALUE(LEFT(A2,FIND("/",A2)-1))</code> and <code>=VALUE(MID(A2,FIND("/",A2)+1,3))</code>.</li>
+<li><strong>Typing 0 for a missed reading</strong>, which pulls the average down. Leave it blank.</li>
+<li><strong>Mixing up the AM/PM label</strong>, especially for late-night readings. Working it out from the time avoids this.</li>
+<li><strong>Rounding too early.</strong> Round only the final display; averages of rounded averages drift.</li>
+<li><strong>Hiding the count.</strong> Show how many readings each average is based on.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I average blood pressure written as 126/80 in one cell?</h3>
+<p>Not directly: Excel treats 126/80 as text, or worse as a date or a division. Keep systolic and diastolic in separate columns and average each one. If you already have a column of readings like 126/80 in A2, split it with =VALUE(LEFT(A2,FIND("/",A2)-1)) for the top number and =VALUE(MID(A2,FIND("/",A2)+1,3)) for the bottom number.</p>
+<h3>What is the Excel formula for a morning blood pressure average?</h3>
+<p>Label each reading AM or PM in a column, then use AVERAGEIFS. With systolic in D2:D15 and the label in C2:C15, =AVERAGEIFS(D2:D15,C2:C15,"AM") averages the morning systolic readings. In the example, the 7 morning values add up to 910, so the result is 910 / 7 = 130; the diastolic version gives 581 / 7 = 83.</p>
+<h3>How do I count readings above a number I choose?</h3>
+<p>Type your values into cells, such as an upper systolic in I2 and an upper diastolic in J2, and count readings where either number reaches them with =SUMPRODUCT(--(((D2:D15&gt;=I2)+(E2:E15&gt;=J2))&gt;0)). With example values of 130 and 80, 8 of the 14 example readings are counted. Use the values your health professional gave you; the spreadsheet only does the counting.</p>
+<h3>Does a blank pulse cell affect the average?</h3>
+<p>No. AVERAGE and AVERAGEIFS skip empty cells, so a missing pulse is left out rather than counted as zero. A cell containing 0 is counted, though, so leave missed readings blank. In the example all 14 readings have a pulse, which adds up to 1,022, an average of 73.</p>
+
+<h2>Average your own readings</h2>
+<p>To check a set of readings quickly, paste them into the free <a href="../tools/blood-pressure-average-calculator.html">Blood Pressure Average Calculator</a>. To keep an ongoing log with dates, times, pulse and notes, with weekly averages and a chart already set up, the <a href="https://jhlabs.gumroad.com/" data-product="bplog">Blood Pressure &amp; Heart Rate Log</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">General information about spreadsheet formulas, not medical advice. The readings and threshold values are an illustrative example; discuss your own readings with a doctor, nurse or pharmacist.</p>
+
+<aside class="note"><p>Related: <a href="track-weight-loss-7-day-moving-average-excel.html">a 7-day moving average for weight</a>, <a href="baby-feeding-sleep-log-excel-daily-totals.html">a baby feeding and sleep log with daily totals</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS criteria examples</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="excel-iferror-ifna-hide-na-div0-errors.html">hiding #DIV/0! errors</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

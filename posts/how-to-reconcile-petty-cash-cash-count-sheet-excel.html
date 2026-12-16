@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Reconcile Petty Cash (with a Cash Count Sheet in Excel)</title>
+<meta name="description" content="How to reconcile petty cash: expected cash, a cash count sheet by denomination in Excel, the variance, balanced, short or over, and the top-up to the float.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-reconcile-petty-cash-cash-count-sheet-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Reconcile Petty Cash (with a Cash Count Sheet in Excel) | JH Labs">
+<meta property="og:description" content="How to reconcile petty cash: expected cash, a cash count sheet by denomination in Excel, the variance, balanced, short or over, and the top-up to the float.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-reconcile-petty-cash-cash-count-sheet-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Reconcile Petty Cash (with a Cash Count Sheet in Excel)",
+ "description": "How to reconcile petty cash: expected cash, a cash count sheet by denomination in Excel, the variance, balanced, short or over, and the top-up to the float.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-reconcile-petty-cash-cash-count-sheet-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the formula for petty cash reconciliation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Expected cash = opening cash + top-ups - receipts, and variance = counted cash - expected cash. In the example, 500 + 0 - 312.45 = 187.55 is expected, 185.55 is counted, and the variance is -2.00, so the tin is 2.00 short."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make a cash count sheet in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "List the note and coin values in column A and the counts in column B. In C2 put =A2*B2 and fill down, then total with =SUMPRODUCT(A2:A12,B2:B12). With 2 x 50, 3 x 20, 1 x 10, 2 x 5, 2 x 2, 1 x 1, 1 x 0.50 and 1 x 0.05 the total is 185.55."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the top-up equal the receipts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only when the tin balances. The top-up that restores the float is float - counted cash. With a 500 float and 185.55 counted it is 314.45: the 312.45 of receipts plus the 2.00 shortage. Topping up by the receipts alone would leave the tin at 498 and carry the shortage into the next period."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should petty cash be reconciled?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At least every time the float is topped up, and at month end so the expenses land in the right period. Busy tins are often counted weekly. Small, frequent counts make a variance easier to explain: a 2.00 difference after one week has a handful of receipts to check, not a whole month."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Reconcile Petty Cash (with a Cash Count Sheet in Excel)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>A petty cash tin is simple until the count does not match. Reconciling it means proving that the cash in the tin plus the receipts for what was spent add up to the money the tin was given. This guide walks through the process for the common fixed-float (imprest) system, builds a cash count sheet in Excel that totals notes and coins for you, and shows how to handle a tin that is short or over. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just want the answer?</strong> The free <a href="../tools/petty-cash-calculator.html">Petty Cash Reconciliation Calculator</a> takes the float, opening cash, top-ups, receipts and a count by denomination, and gives the expected cash, the variance, balanced, short or over, and the top-up to restore the float.</p></aside>
+
+<h2>How a petty cash float works</h2>
+<p>In a fixed-float system the tin is set up with a set amount, say 500. Each time someone takes cash for a small purchase, a receipt or a signed voucher goes into the tin in its place. At any moment, <strong>cash + receipts = the float</strong>. When the cash runs low, the receipts are totalled, recorded as expenses, and the tin is topped back up to 500. The reconciliation is the check that the equation still holds before you top up.</p>
+<p>Three numbers matter:</p>
+<ul>
+<li><strong>Opening cash</strong>: what was in the tin at the start of the period, usually the full float.</li>
+<li><strong>Top-ups</strong>: any cash added during the period.</li>
+<li><strong>Spending</strong>: the total of the receipts and vouchers since the last reconciliation.</li>
+</ul>
+
+<h2>Step 1: total the receipts</h2>
+<p>Take the receipts out of the tin, check each one has a date, an amount, what it was for and who took the cash, and add them up. Missing details are easier to chase today than in three weeks. In the example, the receipts come to <strong>312.45</strong>: stationery, postage, cleaning supplies, milk and a courier fee.</p>
+
+<h2>Step 2: work out the expected cash</h2>
+<pre><code>Expected cash = opening cash + top-ups - receipts
+              = 500 + 0 - 312.45
+              = 187.55</code></pre>
+<p>This is what the tin should hold if every payment has a receipt and nothing else went in or out.</p>
+
+<h2>Step 3: count the cash by denomination</h2>
+<p>Counting by denomination is quicker and more reliable than adding up a pile of mixed cash, and it leaves a record someone else can check. Sort the notes and coins, count each type and multiply by its value.</p>
+<table>
+<thead><tr><th>Value</th><th>Count</th><th>Subtotal</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>0</td><td>0.00</td></tr>
+<tr><td>50</td><td>2</td><td>100.00</td></tr>
+<tr><td>20</td><td>3</td><td>60.00</td></tr>
+<tr><td>10</td><td>1</td><td>10.00</td></tr>
+<tr><td>5</td><td>2</td><td>10.00</td></tr>
+<tr><td>2</td><td>2</td><td>4.00</td></tr>
+<tr><td>1</td><td>1</td><td>1.00</td></tr>
+<tr><td>0.50</td><td>1</td><td>0.50</td></tr>
+<tr><td>0.20</td><td>0</td><td>0.00</td></tr>
+<tr><td>0.10</td><td>0</td><td>0.00</td></tr>
+<tr><td>0.05</td><td>1</td><td>0.05</td></tr>
+<tr><td><strong>Counted cash</strong></td><td>13</td><td><strong>185.55</strong></td></tr>
+</tbody></table>
+<p>The denominations above are a common set; replace them with the notes and coins of your own currency.</p>
+
+<h2>Step 4: compare and find the variance</h2>
+<pre><code>Variance = counted cash - expected cash
+         = 185.55 - 187.55
+         = -2.00   (SHORT)</code></pre>
+<p>A variance of zero means the tin is <strong>balanced</strong>. A negative variance means it is <strong>short</strong>: less cash than the receipts explain. A positive variance means it is <strong>over</strong>. Before recording anything, recount the cash and re-add the receipts; most differences are counting or adding errors.</p>
+
+<h2>Step 5: top up to restore the float</h2>
+<p>The top-up that brings the tin back to its full float is based on the cash counted, not on the receipts:</p>
+<pre><code>Top-up = float - counted cash
+       = 500 - 185.55
+       = 314.45</code></pre>
+<p>That is the 312.45 of receipts plus the 2.00 shortage. Record 312.45 against the right expense categories and 2.00 as a cash shortage (or "cash over and short"), as your organisation's policy sets out. If you topped up by the receipts alone, the tin would hold 498 and the shortage would quietly roll into next month.</p>
+
+<h2>Build the cash count sheet in Excel</h2>
+<p>Set up one sheet with the float details at the top and the count below it. Put the values in A2:A12 and the counts in B2:B12.</p>
+<pre><code>C2   Subtotal:          =A2*B2              fill down to C12
+C13  Counted cash:      =SUMPRODUCT(A2:A12,B2:B12)
+B13  Notes and coins:   =SUM(B2:B12)</code></pre>
+<p>Then the reconciliation, with the float in F2, opening cash in F3, top-ups in F4 and the receipts total in F5:</p>
+<pre><code>F6   Expected cash:     =F3+F4-F5
+F7   Counted cash:      =C13
+F8   Variance:          =ROUND(F7-F6,2)
+F9   Result:            =IF(F8=0,"BALANCED",IF(F8&lt;0,"SHORT","OVER"))
+F10  Top-up to float:   =MAX(0,F2-F7)</code></pre>
+<p>ROUND matters here: adding many 0.05 and 0.10 values can leave a tiny floating-point remainder such as -0.0000000001, which would turn a balanced tin into "SHORT". Rounding the variance to cents first avoids it. Add a conditional formatting rule on F9 with <code>=F9&lt;&gt;"BALANCED"</code> and a red fill so a problem stands out.</p>
+<p>If you keep the receipts in a log on another sheet, total them for the period with SUMIFS, for example <code>=SUMIFS(Log!D:D,Log!A:A,"&gt;="&amp;F12,Log!A:A,"&lt;="&amp;F13)</code> with the period start and end dates in F12 and F13, so the receipts total in F5 updates itself.</p>
+
+<h2>Why a tin is short or over</h2>
+<ul>
+<li><strong>A missing receipt.</strong> The most common cause of a shortage. Ask who used the tin this period.</li>
+<li><strong>Wrong change.</strong> Change from a purchase not returned, or returned to the wrong place.</li>
+<li><strong>A receipt counted twice</strong>, or a receipt for a purchase paid by card, makes the tin look over.</li>
+<li><strong>Cash put in without a note</strong>, such as a staff member repaying a personal loan from the tin or a small refund.</li>
+<li><strong>Counting errors</strong>, especially with coins. Count twice, ideally with two people.</li>
+</ul>
+
+<h2>Good habits</h2>
+<ul>
+<li>Keep one person responsible for the tin, and have someone else check each reconciliation.</li>
+<li>Set a limit for a single payment; larger purchases go through normal purchasing.</li>
+<li>Reconcile before every top-up and at month end, and file the count sheet with the receipts.</li>
+<li>Never mix personal money or IOUs with the tin without a written voucher.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the formula for petty cash reconciliation?</h3>
+<p>Expected cash = opening cash + top-ups - receipts, and variance = counted cash - expected cash. In the example, 500 + 0 - 312.45 = 187.55 is expected, 185.55 is counted, and the variance is -2.00, so the tin is 2.00 short.</p>
+<h3>How do I make a cash count sheet in Excel?</h3>
+<p>List the note and coin values in column A and the counts in column B. In C2 put =A2*B2 and fill down, then total with =SUMPRODUCT(A2:A12,B2:B12). With 2 x 50, 3 x 20, 1 x 10, 2 x 5, 2 x 2, 1 x 1, 1 x 0.50 and 1 x 0.05 the total is 185.55.</p>
+<h3>Should the top-up equal the receipts?</h3>
+<p>Only when the tin balances. The top-up that restores the float is float - counted cash. With a 500 float and 185.55 counted it is 314.45: the 312.45 of receipts plus the 2.00 shortage. Topping up by the receipts alone would leave the tin at 498 and carry the shortage into the next period.</p>
+<h3>How often should petty cash be reconciled?</h3>
+<p>At least every time the float is topped up, and at month end so the expenses land in the right period. Busy tins are often counted weekly. Small, frequent counts make a variance easier to explain: a 2.00 difference after one week has a handful of receipts to check, not a whole month.</p>
+
+<h2>Reconcile your own tin</h2>
+<p>To check a count in a couple of minutes, use the free <a href="../tools/petty-cash-calculator.html">Petty Cash Reconciliation Calculator</a>. To log every payment with running balances, receipt numbers and a reconciliation sheet that does the sums above for you, the <a href="https://jhlabs.gumroad.com/" data-product="pettycash">Petty Cash Log &amp; Reconciliation</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">This is a general guide, not accounting advice: follow your own organisation's cash-handling policy. The amounts are illustrative examples.</p>
+
+<aside class="note"><p>Related: <a href="business-expense-mileage-tracker-excel-tax-time.html">a business expense and mileage tracker</a>, <a href="budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual variance analysis</a>, <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT examples</a>, <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding in Excel</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

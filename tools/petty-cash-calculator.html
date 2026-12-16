@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petty Cash Reconciliation Calculator with Cash Count</title>
+<meta name="description" content="Free petty cash reconciliation calculator: count notes and coins, compare with expected cash, see balanced, short or over and the top-up to restore the float.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/petty-cash-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Petty Cash Reconciliation Calculator with Cash Count (Free) | JH Labs">
+<meta property="og:description" content="Free petty cash reconciliation calculator: count notes and coins, compare with expected cash, see balanced, short or over and the top-up to restore the float.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/petty-cash-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Petty Cash Reconciliation Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/petty-cash-calculator.html",
+ "description": "Free petty cash reconciliation calculator: count notes and coins, compare with expected cash, see balanced, short or over and the top-up to restore the float.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I reconcile petty cash?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out what should be in the tin, count what is there and compare. Expected cash = opening cash + top-ups - receipts. In the example, 500 + 0 - 312.45 = 187.55 should be left. The count by denomination comes to 185.55, so the variance is 185.55 - 187.55 = -2.00: the tin is 2.00 short."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I top up to restore the float?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Top up by the float minus the cash you counted, not by the receipts total. With a 500 float and 185.55 counted, the top-up is 500 - 185.55 = 314.45. That is the 312.45 of receipts plus the 2.00 shortage, so the tin starts the next period at exactly 500 and the shortage is recorded instead of hidden."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do balanced, short and over mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Balanced means the count matches the expected cash to the cent. Short means there is less cash than the receipts explain, for example a missing receipt or wrong change: 185.55 counted against 187.55 expected is 2.00 short. Over means there is more cash than expected, often an expense recorded twice or a refund put in the tin without a note."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count cash by denomination?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count each note and coin type, multiply by its value and add up. In the example, 2 x 50 + 3 x 20 + 1 x 10 + 2 x 5 + 2 x 2 + 1 x 1 + 1 x 0.50 + 1 x 0.05 = 100 + 60 + 10 + 10 + 4 + 1 + 0.50 + 0.05 = 185.55. Edit the denomination list to match your own currency's notes and coins."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Petty Cash Reconciliation Calculator</h1>
+<p>Reconcile a petty cash tin in a couple of minutes. Enter the float, the cash you started the period with, any top-ups and the total of the receipts and vouchers, then count the notes and coins. The calculator shows the cash you should have, the cash you counted, the variance, whether the tin is balanced, short or over, and how much to add to bring it back to the full float. The denomination list is editable, so it works with any currency.</p>
+<section class="tool" aria-label="Petty cash reconciliation calculator">
+<h3>The float and this period</h3>
+<div class="grid2">
+<div><label for="float">Petty cash float (the fixed amount)</label><input id="float" type="number" min="0" step="any" inputmode="decimal" value="500"></div>
+<div><label for="opening">Opening cash at the start of the period</label><input id="opening" type="number" min="0" step="any" inputmode="decimal" value="500"></div>
+<div><label for="topUps">Top-ups added during the period</label><input id="topUps" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+<div><label for="spent">Spending: total of receipts and vouchers</label><input id="spent" type="number" min="0" step="any" inputmode="decimal" value="312.45"></div>
+</div>
+<h3>Cash count</h3>
+<div class="rows"><table id="den"><thead><tr><th>Note or coin value</th><th>Count</th><th>Subtotal</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear counts</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oExpected">-</b><span id="lExpected">Expected cash</span></div>
+<div><b id="oCounted">-</b><span id="lCounted">Counted cash</span></div>
+<div><b id="oVariance">-</b><span id="lVariance">Variance (counted - expected)</span></div>
+<div><b id="oStatus">-</b><span>Result</span></div>
+<div><b id="oTopUp">-</b><span id="lTopUp">Top-up to restore the float</span></div>
+</div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Expected cash</strong> = opening cash + top-ups &minus; spending (the receipts and vouchers for the period). Leave opening cash blank to use the float.</li>
+<li><strong>Counted cash</strong> = the sum of each denomination &times; its count. Amounts are added in cents, so 0.05 coins do not cause rounding drift.</li>
+<li><strong>Variance</strong> = counted &minus; expected. Zero is <strong>BALANCED</strong>, below zero is <strong>SHORT</strong> and above zero is <strong>OVER</strong>.</li>
+<li><strong>Top-up to restore the float</strong> = float &minus; counted cash. It equals the receipts plus any shortage (or minus any overage), so the tin always starts the next period at the full float.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A 500 float started the period full, with no top-ups and 312.45 of receipts, so <strong>187.55</strong> should be in the tin. The count is 2 x 50, 3 x 20, 1 x 10, 2 x 5, 2 x 2, 1 x 1, 1 x 0.50 and 1 x 0.05 = <strong>185.55</strong>. The variance is 185.55 &minus; 187.55 = <strong>&minus;2.00, SHORT</strong>. To restore the float, add 500 &minus; 185.55 = <strong>314.45</strong>: the 312.45 of receipts plus the 2.00 shortage, which should be written up on the reconciliation sheet.</p>
+<p class="meta">This calculator gives an arithmetic check, not accounting advice: follow your own organisation's cash-handling policy for approvals, limits and how variances are recorded. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>For the step-by-step process and a cash count sheet you can build yourself, read <a href="../posts/how-to-reconcile-petty-cash-cash-count-sheet-excel.html">how to reconcile petty cash (with a cash count sheet in Excel)</a>. To compare spending with a budget, use the <a href="budget-variance-calculator.html">budget vs actual variance calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I reconcile petty cash?</h3>
+<p>Work out what should be in the tin, count what is there and compare. Expected cash = opening cash + top-ups - receipts. In the example, 500 + 0 - 312.45 = 187.55 should be left. The count by denomination comes to 185.55, so the variance is 185.55 - 187.55 = -2.00: the tin is 2.00 short.</p>
+<h3>How much should I top up to restore the float?</h3>
+<p>Top up by the float minus the cash you counted, not by the receipts total. With a 500 float and 185.55 counted, the top-up is 500 - 185.55 = 314.45. That is the 312.45 of receipts plus the 2.00 shortage, so the tin starts the next period at exactly 500 and the shortage is recorded instead of hidden.</p>
+<h3>What do balanced, short and over mean?</h3>
+<p>Balanced means the count matches the expected cash to the cent. Short means there is less cash than the receipts explain, for example a missing receipt or wrong change: 185.55 counted against 187.55 expected is 2.00 short. Over means there is more cash than expected, often an expense recorded twice or a refund put in the tin without a note.</p>
+<h3>How do I count cash by denomination?</h3>
+<p>Count each note and coin type, multiply by its value and add up. In the example, 2 x 50 + 3 x 20 + 1 x 10 + 2 x 5 + 2 x 2 + 1 x 1 + 1 x 0.50 + 1 x 0.05 = 100 + 60 + 10 + 10 + 4 + 1 + 0.50 + 0.05 = 185.55. Edit the denomination list to match your own currency's notes and coins.</p>
+<p>To log every petty cash payment with running balances, receipt numbers and a reconciliation sheet that works this out for you, the <a href="https://jhlabs.gumroad.com/" data-product="pettycash">Petty Cash Log &amp; Reconciliation</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-reconcile-petty-cash-cash-count-sheet-excel.html">how to reconcile petty cash</a>, <a href="../posts/business-expense-mileage-tracker-excel-tax-time.html">a business expense tracker</a>, the <a href="budget-variance-calculator.html">budget vs actual variance calculator</a>, the <a href="mileage-per-diem-calculator.html">mileage and per diem reimbursement calculator</a>, the <a href="gst-vat-calculator.html">GST / VAT calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="petty-cash-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=PettyCashCalc,D=C.DEFAULTS,IN=['float','opening','topUps','spent'],OUT=['oExpected','oCounted','oVariance','oStatus','oTopUp'];
+function m(x){return x==null||!isFinite(x)?'-':x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function sm(x){return Math.abs(x)<0.005?'0.00':(x>0?'+':'-')+m(Math.abs(x))}
+var tb=$('den').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['v','Denomination '+(i+1)+' value'],['n','Denomination '+(i+1)+' count']].forEach(function(x){var td=document.createElement('td'),el=document.createElement('input');el.type='number';el.min='0';el.step='any';el.inputMode='decimal';el.id=x[0]+i;el.setAttribute('aria-label',x[1]);td.appendChild(el);tr.appendChild(td)});
+var td=document.createElement('td');td.id='sub'+i;tr.appendChild(td);tb.appendChild(tr)}
+function read(){var o={denoms:[]};IN.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.denoms.push({value:$('v'+i).value,count:$('n'+i).value});return o}
+function update(){var r=C.calculate(read());for(var i=0;i<C.MAX;i++)$('sub'+i).textContent='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^den\d/.test(e)?'count row '+e.slice(3)+' (value above 0, count a whole number 0 or more)':{float:'the float (above 0)',opening:'opening cash (0 or more)',topUps:'top-ups (0 or more)',spent:'spending (0 or more)',denoms:'the cash count (enter at least one denomination)'}[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';$('oVariance').className=$('oStatus').className='';return}
+$('msg').textContent='';
+r.rows.forEach(function(x){$('sub'+(x.row-1)).textContent=m(x.subtotal)});
+$('oExpected').textContent=m(r.expected);$('lExpected').textContent='Expected cash ('+m(r.opening)+(r.topUps?' + '+m(r.topUps):'')+' - '+m(r.spent)+')';
+$('oCounted').textContent=m(r.counted);$('lCounted').textContent='Counted cash ('+r.pieces.toLocaleString()+' notes and coins)';
+$('oVariance').textContent=sm(r.variance);$('oVariance').className=r.status==='BALANCED'?'':'warn';
+$('lVariance').textContent='Variance (counted - expected'+(r.variancePct!=null&&r.status!=='BALANCED'?', '+(Math.round(r.variancePct*10)/10).toFixed(1)+'%':'')+')';
+$('oStatus').textContent=r.status;$('oStatus').className=r.status==='BALANCED'?'':'warn';
+$('oTopUp').textContent=m(r.topUp);$('lTopUp').textContent=r.excess>0?'Top-up to restore the float (the tin holds '+m(r.excess)+' more than the float)':'Top-up to restore the float of '+m(r.float);
+$('note').textContent=(r.expectedNegative?'Spending is more than the opening cash plus top-ups: check the receipts total. ':'')+(r.status==='SHORT'?'Short by '+m(-r.variance)+': recount, then look for a missing receipt, wrong change or an unrecorded payment.':r.status==='OVER'?'Over by '+m(r.variance)+': look for a receipt entered twice or money put in the tin without a note.':'Balanced: counted cash plus receipts ('+m(r.accounted)+') accounts for everything.')}
+function set(v){IN.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.denoms||[])[i]||{};$('v'+i).value=x.value==null?'':x.value;$('n'+i).value=x.count==null?'':x.count}update()}
+$('clear').onclick=function(){for(var i=0;i<C.MAX;i++)$('n'+i).value='';update()};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

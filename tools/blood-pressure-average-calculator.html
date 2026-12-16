@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Pressure Average Calculator: Morning vs Evening</title>
+<meta name="description" content="Free blood pressure average calculator: paste up to 30 readings for overall, morning and evening averages, min, max and counts vs your own thresholds.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/blood-pressure-average-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Blood Pressure Average Calculator: Morning vs Evening (Free) | JH Labs">
+<meta property="og:description" content="Free blood pressure average calculator: paste up to 30 readings for overall, morning and evening averages, min, max and counts vs your own thresholds.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/blood-pressure-average-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Blood Pressure Average Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/blood-pressure-average-calculator.html",
+ "description": "Free blood pressure average calculator: paste up to 30 readings for overall, morning and evening averages, min, max and counts vs your own thresholds.",
+ "applicationCategory": "HealthApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I average blood pressure readings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Average the top numbers and the bottom numbers separately: add up all the systolic readings and divide by how many there are, then do the same for the diastolic readings. In the example, the 14 systolic readings add up to 1,764 and the 14 diastolic readings to 1,120, so the average is 1,764 / 14 = 126 over 1,120 / 14 = 80, written 126/80."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are the morning and evening averages worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mark each reading AM or PM and each group is averaged on its own. In the example, the 7 morning systolic readings add up to 910 and the diastolic to 581, giving 130/83; the 7 evening readings add up to 854 and 539, giving 122/77. Morning minus evening is +8/+6. Readings with no AM or PM count in the overall average only."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do the threshold values come from?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From you. The calculator has no built-in categories: it only counts readings against the numbers you type in. The values filled in (130/80 and 90/60) are example values to show how the counting works; replace them with the values your health professional asked you to use, or clear them. With the example values, 8 of the 14 readings have a systolic of 130 or more or a diastolic of 80 or more."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I paste readings from my notes or a spreadsheet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Put one reading per line, such as 128/82 70 AM or 128,82,70,PM, and press Fill table from pasted text. Dates are ignored, and a time without AM or PM sets it: 2026-12-01 07:30 128/82 70 becomes 128/82, pulse 70, morning, while 19:10 118/76 becomes an evening reading with no pulse. Lines without two numbers are skipped and listed."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Blood Pressure Average Calculator</h1>
+<p>Average a week or two of home blood pressure readings in one go. Type or paste up to 30 readings (systolic, diastolic and an optional pulse) and mark each one AM or PM. You get the overall average, separate morning and evening averages, the lowest and highest readings and, if you enter threshold values, how many readings fall above, between or below them. It saves adding up columns by hand before an appointment.</p>
+<aside class="note" id="disclaimer"><p><strong>This is an averaging tool, not medical advice.</strong> It does arithmetic on the numbers you enter and does not assess or interpret anything. Discuss your readings, and what they mean for you, with a doctor, nurse or pharmacist.</p></aside>
+<section class="tool" aria-label="Blood pressure average calculator">
+<h3>Paste readings (optional)</h3>
+<label for="paste">One reading per line, for example <code>128/82 70 AM</code> or <code>2026-12-01 19:10 124,78,76</code></label>
+<textarea id="paste" rows="4"></textarea>
+<button type="button" id="fill">Fill table from pasted text</button>
+<p id="pmsg" class="meta" role="status"></p>
+<h3>Readings</h3>
+<div class="rows"><table id="reads"><thead><tr><th>#</th><th>Systolic (top)</th><th>Diastolic (bottom)</th><th>Pulse (optional)</th><th>Time of day</th></tr></thead><tbody></tbody></table></div>
+<h3>Your threshold values (optional)</h3>
+<p class="meta">The numbers below are <strong>example values only</strong>: edit them to the values your health professional asked you to use, or clear them to skip the counts.</p>
+<div class="grid2">
+<div><label for="upperSys">Upper value: systolic (example 130)</label><input id="upperSys" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="upperDia">Upper value: diastolic (example 80)</label><input id="upperDia" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="lowerSys">Lower value: systolic (example 90)</label><input id="lowerSys" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="lowerDia">Lower value: diastolic (example 60)</label><input id="lowerDia" type="number" min="0" step="any" inputmode="decimal"></div>
+</div>
+<button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oAvg">-</b><span id="lAvg">Average (mmHg)</span></div>
+<div><b id="oPulse">-</b><span id="lPulse">Average pulse (beats a minute)</span></div>
+<div><b id="oAM">-</b><span id="lAM">Morning average</span></div>
+<div><b id="oPM">-</b><span id="lPM">Evening average</span></div>
+<div><b id="oDiff">-</b><span id="lDiff">Morning minus evening</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Group</th><th>Readings</th><th>Systolic</th><th>Diastolic</th><th>Pulse</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Average</strong> = sum of the systolic readings / number of readings, over sum of the diastolic readings / number of readings. The two numbers are averaged separately, never as a fraction.</li>
+<li><strong>Pulse</strong> is averaged over the readings that have one, so a missing pulse does not pull the average down.</li>
+<li><strong>Morning and evening</strong> use only the readings marked AM or PM. <strong>Morning minus evening</strong> = morning average &minus; evening average.</li>
+<li><strong>Lowest and highest</strong> are the smallest and largest single values in each column, with the reading number they came from.</li>
+<li><strong>Counts against your values</strong>: a reading is "at or above your upper values" if its systolic is at or above the upper systolic <em>or</em> its diastolic is at or above the upper diastolic; "below your lower values" if either number is below the lower value; otherwise "between". These are your numbers, not built-in categories.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Seven days of morning and evening readings. The 14 systolic readings add up to 1,764 and the diastolic to 1,120, so the overall average is <strong>126/80</strong>, with an average pulse of 1,022 / 14 = <strong>73</strong>. The morning readings average <strong>130/83</strong> (910 / 7 and 581 / 7) and the evening readings <strong>122/77</strong> (854 / 7 and 539 / 7), so mornings are <strong>8/6 higher</strong>. The lowest reading is 118/74 and the highest 135/86. Against the example values of 130/80 and 90/60, 8 readings are at or above the upper values, 6 are between and none are below.</p>
+<p class="meta">Averages and counts are arithmetic estimates from the numbers you type, rounded to one decimal place. Your readings stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same averages in a spreadsheet, read <a href="../posts/average-blood-pressure-readings-excel-morning-evening.html">how to average blood pressure readings in Excel (morning vs evening)</a>. For smoothing a daily measurement over time, see <a href="../posts/track-weight-loss-7-day-moving-average-excel.html">a 7-day moving average in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I average blood pressure readings?</h3>
+<p>Average the top numbers and the bottom numbers separately: add up all the systolic readings and divide by how many there are, then do the same for the diastolic readings. In the example, the 14 systolic readings add up to 1,764 and the 14 diastolic readings to 1,120, so the average is 1,764 / 14 = 126 over 1,120 / 14 = 80, written 126/80.</p>
+<h3>How are the morning and evening averages worked out?</h3>
+<p>Mark each reading AM or PM and each group is averaged on its own. In the example, the 7 morning systolic readings add up to 910 and the diastolic to 581, giving 130/83; the 7 evening readings add up to 854 and 539, giving 122/77. Morning minus evening is +8/+6. Readings with no AM or PM count in the overall average only.</p>
+<h3>Where do the threshold values come from?</h3>
+<p>From you. The calculator has no built-in categories: it only counts readings against the numbers you type in. The values filled in (130/80 and 90/60) are example values to show how the counting works; replace them with the values your health professional asked you to use, or clear them. With the example values, 8 of the 14 readings have a systolic of 130 or more or a diastolic of 80 or more.</p>
+<h3>Can I paste readings from my notes or a spreadsheet?</h3>
+<p>Yes. Put one reading per line, such as 128/82 70 AM or 128,82,70,PM, and press Fill table from pasted text. Dates are ignored, and a time without AM or PM sets it: 2026-12-01 07:30 128/82 70 becomes 128/82, pulse 70, morning, while 19:10 118/76 becomes an evening reading with no pulse. Lines without two numbers are skipped and listed.</p>
+<p>To log readings with dates, times, pulse and notes, with weekly averages and a chart worked out for you, the <a href="https://jhlabs.gumroad.com/" data-product="bplog">Blood Pressure &amp; Heart Rate Log</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/average-blood-pressure-readings-excel-morning-evening.html">averaging blood pressure readings in Excel</a>, <a href="../posts/track-weight-loss-7-day-moving-average-excel.html">a 7-day moving average for weight</a>, <a href="../posts/baby-feeding-sleep-log-excel-daily-totals.html">a baby feeding and sleep log</a>, <a href="../posts/habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, the <a href="weight-loss-goal-calculator.html">weight goal calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="bp-average-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=BPAverageCalc,D=C.DEFAULTS,OUT=['oAvg','oPulse','oAM','oPM','oDiff'],TH=['upperSys','upperDia','lowerSys','lowerDia'],
+PER={'':'-',am:'AM (morning)',pm:'PM (evening)'},CAT={upper:'at or above your upper values',between:'between your values',lower:'below your lower values'};
+function f(x){return x==null||!isFinite(x)?'-':(Math.round(x*10+1e-9)/10).toLocaleString(undefined,{maximumFractionDigits:1})}
+function sg(x){return x==null?'-':(x>0?'+':x<0?'−':'')+f(Math.abs(x))}
+function bp(s){return s?f(s.sys)+'/'+f(s.dia):'-'}
+var rb=$('reads').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr'),td=document.createElement('td');td.textContent=i+1;tr.appendChild(td);
+[['s','Systolic'],['d','Diastolic'],['p','Pulse'],['t','Time of day']].forEach(function(x){var td=document.createElement('td'),el;
+if(x[0]==='t'){el=document.createElement('select');Object.keys(PER).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=PER[k];el.appendChild(o)})}else{el=document.createElement('input');el.type='number';el.min='0';el.step='any';el.inputMode='decimal'}
+el.id=x[0]+i;el.setAttribute('aria-label','Reading '+(i+1)+' '+x[1].toLowerCase());td.appendChild(el);tr.appendChild(td)});rb.appendChild(tr)}
+function read(){var o={readings:[]};for(var i=0;i<C.MAX;i++)o.readings.push({sys:$('s'+i).value,dia:$('d'+i).value,pulse:$('p'+i).value,period:$('t'+i).value});TH.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,c){var tr=document.createElement('tr');c.forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^r\d/.test(e)?'reading '+e.slice(1)+' (systolic 50-300 above diastolic 30-200, pulse 20-250)':e==='readings'?'the readings (enter at least one)':'the threshold values (above 0, lower below upper)'}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var o=r.overall;
+$('oAvg').textContent=bp(o);$('lAvg').textContent='Average of '+r.count+' reading'+(r.count===1?'':'s')+' (mmHg)';
+$('oPulse').textContent=f(o.pulse);$('lPulse').textContent=o.pulseCount?'Average pulse ('+o.pulseCount+' reading'+(o.pulseCount===1?'':'s')+' with a pulse)':'Average pulse (no pulse entered)';
+$('oAM').textContent=bp(r.am);$('lAM').textContent=r.am?'Morning average ('+r.am.count+' AM reading'+(r.am.count===1?'':'s')+')':'Morning average (mark readings AM)';
+$('oPM').textContent=bp(r.pm);$('lPM').textContent=r.pm?'Evening average ('+r.pm.count+' PM reading'+(r.pm.count===1?'':'s')+')':'Evening average (mark readings PM)';
+$('oDiff').textContent=r.diff?sg(r.diff.sys)+'/'+sg(r.diff.dia):'-';
+[['Overall',o],['Morning (AM)',r.am],['Evening (PM)',r.pm]].forEach(function(g){var s=g[1];row(tb,[g[0],s?s.count:0,s?f(s.sys):'-',s?f(s.dia):'-',s?f(s.pulse):'-'])});
+function at(x){return x.value==null?'-':f(x.value)+' (#'+x.row+')'}
+row(tb,['Lowest','',at(r.min.sys),at(r.min.dia),at(r.min.pulse)]);row(tb,['Highest','',at(r.max.sys),at(r.max.dia),at(r.max.pulse)]);
+var n=r.counts?'Against your values: '+r.counts.upper+' at or above your upper values, '+r.counts.between+' between, '+r.counts.lower+' below your lower values. The overall average is '+CAT[r.averageCategory]+'.':'No threshold values entered, so no counts.';
+if(r.unlabelled)n+=' '+r.unlabelled+' reading'+(r.unlabelled===1?' has':'s have')+' no AM or PM and count in the overall average only.';
+$('note').textContent=n+' This is arithmetic, not medical advice.'}
+function set(v){var rs=v.readings||[];for(var i=0;i<C.MAX;i++){var x=rs[i]||{};$('s'+i).value=x.sys==null?'':x.sys;$('d'+i).value=x.dia==null?'':x.dia;$('p'+i).value=x.pulse==null?'':x.pulse;$('t'+i).value=C.period(x.period)}
+TH.forEach(function(k){$(k).value=v[k]==null?'':v[k]});update()}
+$('fill').onclick=function(){var p=C.parse($('paste').value),v=read();if(!p.readings.length){$('pmsg').textContent='No readings found: put one reading per line, such as 128/82 70 AM.';return}
+v.readings=p.readings;set(v);$('pmsg').textContent='Filled '+p.readings.length+' reading'+(p.readings.length===1?'':'s')+'.'+(p.skipped.length?' Skipped line'+(p.skipped.length===1?' ':'s ')+p.skipped.join(', ')+' (fewer than two numbers).':'')+(p.truncated?' Only the first '+C.MAX+' were used.':'')};
+$('clear').onclick=function(){$('paste').value='';$('pmsg').textContent='';set({readings:[]})};$('reset').onclick=function(){$('pmsg').textContent='';set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',function(e){if(e.target.id!=='paste')update()});t.addEventListener('change',function(e){if(e.target.id!=='paste')update()});set(D);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPS Calculator: Net Promoter Score from Survey Scores</title>
+<meta name="description" content="Free NPS calculator: enter counts of 0-10 scores or paste a list for promoters, passives, detractors, Net Promoter Score, a margin of error and optional CSAT.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/nps-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="NPS Calculator: Net Promoter Score from Survey Scores (Free) | JH Labs">
+<meta property="og:description" content="Free NPS calculator: enter counts of 0-10 scores or paste a list for promoters, passives, detractors, Net Promoter Score, a margin of error and optional CSAT.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/nps-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "NPS Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/nps-calculator.html",
+ "description": "Free NPS calculator: enter counts of 0-10 scores or paste a list for promoters, passives, detractors, Net Promoter Score, a margin of error and optional CSAT.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is Net Promoter Score calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "NPS = % promoters - % detractors. Promoters answer 9 or 10, passives 7 or 8 and detractors 0 to 6. In the example, 50 people answered: 25 promoters (50%), 15 passives (30%) and 10 detractors (20%), so NPS = 50 - 20 = +30. Passives count in the total but not in either percentage you subtract."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is NPS a percentage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is a score from -100 (everyone is a detractor) to +100 (everyone is a promoter), written without a % sign. A score of +30 means promoters outnumber detractors by 30 percentage points. It is also different from the average rating: the example averages 7.88 out of 10 but has an NPS of +30."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many responses do I need for a reliable NPS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "More than most people expect. An approximate 95% margin of error is 1.96 x sqrt((p + d - (p - d)^2) / n) x 100, with p and d the promoter and detractor shares. For the example, 1.96 x sqrt((0.5 + 0.2 - 0.09) / 50) x 100 = about 21.6 points, so +30 could really be anywhere from about +8 to +52. With 200 responses at the same mix it is about 10.8 points."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between NPS and CSAT?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "NPS asks how likely someone is to recommend you, on 0 to 10. CSAT asks how satisfied they were, usually on 1 to 5, and is reported as the % who chose 4 or 5. In the example, 30 of 40 CSAT answers are 4 or 5, so CSAT = 75%, with an average of 153 / 40 = 3.83 out of 5."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>NPS Calculator (Net Promoter Score)</h1>
+<p>Work out your Net Promoter Score from the answers to "How likely are you to recommend us to a friend or colleague?" on a 0 to 10 scale. Enter how many people gave each score, or paste the raw scores straight from a survey export. You get promoters, passives and detractors as counts and percentages, the NPS, the average score and an approximate margin of error, so a small survey is not over-read. Add optional 1 to 5 satisfaction (CSAT) answers to see the average and the % satisfied.</p>
+<section class="tool" aria-label="NPS calculator">
+<div class="grid2">
+<div><label for="mode">How will you enter the 0-10 scores?</label><select id="mode"><option value="counts" selected>counts for each score</option><option value="list">paste a list of scores</option></select></div>
+</div>
+<div id="wCounts">
+<h3>Number of responses for each score</h3>
+<div class="rows"><table id="cnt"><thead><tr><th>Score</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div id="wList" hidden><label for="list">Scores from 0 to 10, separated by spaces, commas or new lines</label><textarea id="list" rows="5" placeholder="10, 9, 7, 6, 10, 8, 9"></textarea></div>
+<h3>Optional: CSAT answers on a 1-5 scale</h3>
+<div class="rows"><table id="cs"><thead><tr><th>Rating</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oNps">-</b><span id="lNps">Net Promoter Score</span></div>
+<div><b id="oPro">-</b><span id="lPro">Promoters (9-10)</span></div>
+<div><b id="oPas">-</b><span id="lPas">Passives (7-8)</span></div>
+<div><b id="oDet">-</b><span id="lDet">Detractors (0-6)</span></div>
+<div><b id="oMargin">-</b><span id="lMargin">Margin of error (approx. 95%)</span></div>
+<div><b id="oAvg">-</b><span>Average score out of 10</span></div>
+<div><b id="oCsat">-</b><span id="lCsat">CSAT: % satisfied (4 or 5)</span></div>
+</div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Promoters</strong> scored 9 or 10, <strong>passives</strong> 7 or 8 and <strong>detractors</strong> 0 to 6. Each % is the count divided by all responses.</li>
+<li><strong>NPS</strong> = % promoters &minus; % detractors, a score from &minus;100 to +100. Passives are in the total but are not subtracted or added.</li>
+<li><strong>Margin of error</strong> (approximate, 95%) = 1.96 &times; &radic;((p + d &minus; (p &minus; d)&sup2;) / n) &times; 100, where p and d are the promoter and detractor shares and n the number of responses. Treat it as a guide: it assumes the people who answered are a fair sample of your customers.</li>
+<li><strong>CSAT</strong> = answers of 4 or 5 / all CSAT answers &times; 100. The average is the sum of the ratings / the number of answers.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> 50 people answered: 1 gave 0, 1 gave 2, 1 gave 3, 2 gave 4, 2 gave 5, 3 gave 6, 5 gave 7, 10 gave 8, 12 gave 9 and 13 gave 10. That is 25 promoters (<strong>50%</strong>), 15 passives (30%) and 10 detractors (<strong>20%</strong>), so <strong>NPS = 50 &minus; 20 = +30</strong>. The average score is 394 / 50 = 7.88. The margin of error is 1.96 &times; &radic;((0.5 + 0.2 &minus; 0.3&sup2;) / 50) &times; 100 = <strong>&plusmn;21.6 points</strong>, so the true score could be anywhere from about +8 to +52. The 40 CSAT answers average 3.83 and 30 of them are 4 or 5: <strong>CSAT 75%</strong>.</p>
+<p class="meta">Survey scores are estimates of how customers feel, not exact measurements: compare scores from similar surveys over time rather than single results. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To set this up in a spreadsheet with COUNTIF and track it month by month, read <a href="../posts/how-to-calculate-net-promoter-score-nps-excel.html">how to calculate Net Promoter Score (NPS) in Excel</a>. To see what your marketing returns, use the <a href="marketing-roi-calculator.html">marketing ROI calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is Net Promoter Score calculated?</h3>
+<p>NPS = % promoters - % detractors. Promoters answer 9 or 10, passives 7 or 8 and detractors 0 to 6. In the example, 50 people answered: 25 promoters (50%), 15 passives (30%) and 10 detractors (20%), so NPS = 50 - 20 = +30. Passives count in the total but not in either percentage you subtract.</p>
+<h3>Is NPS a percentage?</h3>
+<p>No. It is a score from -100 (everyone is a detractor) to +100 (everyone is a promoter), written without a % sign. A score of +30 means promoters outnumber detractors by 30 percentage points. It is also different from the average rating: the example averages 7.88 out of 10 but has an NPS of +30.</p>
+<h3>How many responses do I need for a reliable NPS?</h3>
+<p>More than most people expect. An approximate 95% margin of error is 1.96 x sqrt((p + d - (p - d)^2) / n) x 100, with p and d the promoter and detractor shares. For the example, 1.96 x sqrt((0.5 + 0.2 - 0.09) / 50) x 100 = about 21.6 points, so +30 could really be anywhere from about +8 to +52. With 200 responses at the same mix it is about 10.8 points.</p>
+<h3>What is the difference between NPS and CSAT?</h3>
+<p>NPS asks how likely someone is to recommend you, on 0 to 10. CSAT asks how satisfied they were, usually on 1 to 5, and is reported as the % who chose 4 or 5. In the example, 30 of 40 CSAT answers are 4 or 5, so CSAT = 75%, with an average of 153 / 40 = 3.83 out of 5.</p>
+<p>To log survey responses month by month with NPS, CSAT, trend charts and comment themes worked out for you, the <a href="https://jhlabs.gumroad.com/" data-product="nps">Customer Feedback &amp; NPS Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-net-promoter-score-nps-excel.html">how to calculate NPS in Excel</a>, <a href="../posts/excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="../posts/marketing-roi-roas-cac-formulas.html">marketing ROI, ROAS and CAC formulas</a>, the <a href="marketing-roi-calculator.html">marketing ROI calculator</a>, the <a href="percentage-change-calculator.html">percentage change calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="nps-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=NpsCalc,D=C.DEFAULTS,OUT=['oNps','oPro','oPas','oDet','oMargin','oAvg','oCsat'];
+function d1(x){return x==null||!isFinite(x)?'-':(Math.round(x*10)/10).toLocaleString(undefined,{maximumFractionDigits:1})}
+function sg(x){var r=Math.round(x*10)/10;return(r>0?'+':r<0?'-':'')+d1(Math.abs(r))}
+function p(x){return d1(x)+'%'}
+function cells(tbody,prefix,from,to,label){var tr=document.createElement('tr'),th=document.createElement('th');th.textContent='Responses';tr.appendChild(th);
+for(var s=from;s<=to;s++){var td=document.createElement('td'),el=document.createElement('input');el.type='number';el.min='0';el.step='1';el.inputMode='numeric';el.id=prefix+s;el.setAttribute('aria-label',label+' '+s);td.appendChild(el);tr.appendChild(td)}tbody.appendChild(tr)}
+cells($('cnt').tBodies[0],'s',0,10,'Number of responses with score');cells($('cs').tBodies[0],'c',1,5,'Number of CSAT answers rated');
+function read(){var o={mode:$('mode').value,list:$('list').value,counts:[],csat:[]};for(var s=0;s<=10;s++)o.counts.push($('s'+s).value);for(var c=1;c<=5;c++)o.csat.push($('c'+c).value);return o}
+function update(){var list=$('mode').value==='list';$('wCounts').hidden=list;$('wList').hidden=!list;var r=C.calculate(read());
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return e==='list'?(r.bad&&r.bad.length?'the list: these are not whole numbers from 0 to 10: '+r.bad.slice(0,5).join(' ')+(r.bad.length>5?' ...':''):'the list (paste at least one score from 0 to 10)'):e==='counts'?'the counts (enter at least one response)':/^s/.test(e)?'the count for score '+e.slice(1)+' (a whole number 0 or more)':'the CSAT count for rating '+e.slice(1)+' (a whole number 0 or more)'}).join(', ')+'.';
+OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';$('oNps').className='';return}
+$('msg').textContent='';
+$('oNps').textContent=sg(r.nps);$('oNps').className=r.nps<0?'warn':'';$('lNps').textContent='Net Promoter Score ('+r.n.toLocaleString()+' responses)';
+$('oPro').textContent=p(r.promoterPct);$('lPro').textContent='Promoters, 9-10 ('+r.promoters.toLocaleString()+')';
+$('oPas').textContent=p(r.passivePct);$('lPas').textContent='Passives, 7-8 ('+r.passives.toLocaleString()+')';
+$('oDet').textContent=p(r.detractorPct);$('lDet').textContent='Detractors, 0-6 ('+r.detractors.toLocaleString()+')';
+$('oMargin').textContent='±'+d1(r.margin);$('lMargin').textContent='Margin of error, approx. 95% (about '+sg(r.low)+' to '+sg(r.high)+')';
+$('oAvg').textContent=(Math.round(r.average*100)/100).toFixed(2);
+if(r.csat){$('oCsat').textContent=p(r.csat.satisfiedPct);$('lCsat').textContent='CSAT: % satisfied, 4 or 5 ('+r.csat.satisfied+' of '+r.csat.n+', average '+(Math.round(r.csat.average*100)/100).toFixed(2)+' of 5)'}else{$('oCsat').textContent='-';$('lCsat').textContent='CSAT: % satisfied (4 or 5): no CSAT answers entered'}
+$('note').textContent=(list?'Read '+r.n.toLocaleString()+' scores from the list. ':'')+(r.small?'Fewer than '+C.SMALL+' responses: treat this score as a rough indication only. ':'')+'Promoters minus detractors: '+p(r.promoterPct)+' - '+p(r.detractorPct)+' = '+sg(r.nps)+'.'}
+function set(v){$('mode').value=v.mode||'counts';$('list').value=v.list||'';for(var s=0;s<=10;s++){var x=(v.counts||[])[s];$('s'+s).value=x==null?'':x}for(var c=1;c<=5;c++){var y=(v.csat||[])[c-1];$('c'+c).value=y==null?'':y}update()}
+$('clear').onclick=function(){set({mode:$('mode').value})};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Net Promoter Score (NPS) in Excel</title>
+<meta name="description" content="How to calculate NPS in Excel with COUNTIF: promoters, passives and detractors, % promoters minus % detractors, a margin of error, monthly trend and CSAT.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-net-promoter-score-nps-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Net Promoter Score (NPS) in Excel | JH Labs">
+<meta property="og:description" content="How to calculate NPS in Excel with COUNTIF: promoters, passives and detractors, % promoters minus % detractors, a margin of error, monthly trend and CSAT.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-net-promoter-score-nps-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Net Promoter Score (NPS) in Excel",
+ "description": "How to calculate NPS in Excel with COUNTIF: promoters, passives and detractors, % promoters minus % detractors, a margin of error, monthly trend and CSAT.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-net-promoter-score-nps-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for NPS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the 0-10 scores in B2:B51, use =(COUNTIF(B2:B51,\">=9\")-COUNTIF(B2:B51,\"<=6\"))/COUNT(B2:B51)*100. In the example, (25 - 10) / 50 x 100 = 30, so NPS = +30."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my NPS different from my average score?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because NPS only counts the ends of the scale. A 6 is a detractor just like a 0, and an 8 adds nothing. The example averages 394 / 50 = 7.88 out of 10, yet its NPS is +30. Moving five people from 8 to 9 would raise the NPS by 10 points but the average by only 0.1."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the margin of error for NPS in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the promoter share in F2, the detractor share in F3 and the number of responses in F4, use =1.96*SQRT((F2+F3-(F2-F3)^2)/F4)*100. For 0.5, 0.2 and 50 responses that is about 21.6 points, so a score of +30 is roughly +8 to +52."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a good NPS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anything above 0 means more promoters than detractors, but what is typical varies a lot by industry, country and how the survey is run, so the most useful comparison is with your own earlier results. A rise from +30 to +38 on 50 responses is well inside the 21.6-point margin, so wait for more data before calling it a trend."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Net Promoter Score (NPS) in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Net Promoter Score turns one survey question, "How likely are you to recommend us to a friend or colleague?", into a single number from &minus;100 to +100. It is quick to calculate, but easy to get subtly wrong: averaging the scores, forgetting the passives in the total, or reading a lot into a change that a small survey cannot support. This guide works through the maths with a 50-response example, builds it in Excel with COUNTIF, adds a margin of error and a monthly trend, and covers CSAT alongside. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the score now?</strong> The free <a href="../tools/nps-calculator.html">NPS Calculator</a> takes counts for each score or a pasted list and gives promoters, passives, detractors, the NPS, an approximate margin of error and optional CSAT.</p></aside>
+
+<h2>The NPS formula</h2>
+<p>Each answer on the 0 to 10 scale falls into one of three groups:</p>
+<ul>
+<li><strong>Promoters</strong>: 9 or 10.</li>
+<li><strong>Passives</strong>: 7 or 8.</li>
+<li><strong>Detractors</strong>: 0 to 6.</li>
+</ul>
+<pre><code>NPS = % promoters - % detractors</code></pre>
+<p>Passives are part of the total number of responses, so they pull both percentages down, but they are not added or subtracted themselves. The result is written as a plain number, such as +30, not as a percentage.</p>
+
+<h2>Worked example: 50 responses</h2>
+<table>
+<thead><tr><th>Score</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+<tbody><tr><td>Responses</td><td>1</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>5</td><td>10</td><td>12</td><td>13</td></tr></tbody>
+</table>
+<ul>
+<li>Promoters: 12 + 13 = <strong>25</strong>, or 25 / 50 = 50%.</li>
+<li>Passives: 5 + 10 = 15, or 30%.</li>
+<li>Detractors: 1 + 0 + 1 + 1 + 2 + 2 + 3 = <strong>10</strong>, or 20%.</li>
+<li><strong>NPS = 50 &minus; 20 = +30.</strong></li>
+</ul>
+<p>For comparison, the average score is (0&times;1 + 2&times;1 + 3&times;1 + 4&times;2 + 5&times;2 + 6&times;3 + 7&times;5 + 8&times;10 + 9&times;12 + 10&times;13) / 50 = 394 / 50 = 7.88. The average and the NPS answer different questions, so report the NPS as the headline and keep the average as context.</p>
+
+<h2>Step 1: lay out the responses</h2>
+<p>Paste or import the survey export so that each response is one row: date in A, the 0-10 score in B and, if you ask it, the CSAT rating in C and a comment in D. Format the range as a table (Ctrl+T) so formulas grow as new rows arrive. For the example, the scores are in B2:B51.</p>
+
+<h2>Step 2: count promoters, passives and detractors</h2>
+<pre><code>F2  Promoters:    =COUNTIF(B2:B51,"&gt;=9")
+F3  Passives:     =COUNTIFS(B2:B51,"&gt;=7",B2:B51,"&lt;=8")
+F4  Detractors:   =COUNTIF(B2:B51,"&lt;=6")
+F5  Responses:    =COUNT(B2:B51)</code></pre>
+<p>Use COUNT rather than COUNTA for the total so blank cells and text such as "n/a" are left out. Check that F2 + F3 + F4 equals F5; if not, some answers are outside 0 to 10 or stored as text.</p>
+
+<h2>Step 3: the score</h2>
+<pre><code>G2  % promoters:   =F2/F5
+G4  % detractors:  =F4/F5
+F7  NPS:           =ROUND((G2-G4)*100,0)</code></pre>
+<p>In the example, (0.5 &minus; 0.2) &times; 100 = 30. As one formula with no helper cells: <code>=(COUNTIF(B2:B51,"&gt;=9")-COUNTIF(B2:B51,"&lt;=6"))/COUNT(B2:B51)*100</code>. Format G2:G4 as percentages but leave F7 as a number with a custom format such as <code>+0;-0;0</code> so it shows the sign.</p>
+
+<h2>Step 4: a margin of error for small surveys</h2>
+<p>An NPS from 50 people moves around a lot from one survey to the next, even when nothing has really changed. An approximate 95% margin of error, in points, is:</p>
+<pre><code>F8  Margin (&plusmn;):    =1.96*SQRT((G2+G4-(G2-G4)^2)/F5)*100</code></pre>
+<p>For the example: 0.5 + 0.2 &minus; 0.3&sup2; = 0.61, divided by 50 = 0.0122, square root 0.1105, times 1.96 times 100 = <strong>&plusmn;21.6 points</strong>. So the honest summary is "about +30, somewhere between +8 and +52". With 200 responses and the same mix it would be about &plusmn;10.8. The formula assumes the people who answered are a fair sample of your customers, which is often not quite true, so treat it as a guide to how much weight a score can bear, not a precise range.</p>
+
+<h2>Step 5: track it month by month</h2>
+<p>A single NPS is less useful than the trend. With dates in column A and a summary table with the first day of each month in J2 down, count each group per month with COUNTIFS:</p>
+<pre><code>K2  Responses:   =COUNTIFS($A:$A,"&gt;="&amp;J2,$A:$A,"&lt;"&amp;EDATE(J2,1),$B:$B,"&gt;=0")
+L2  Promoters:   =COUNTIFS($A:$A,"&gt;="&amp;J2,$A:$A,"&lt;"&amp;EDATE(J2,1),$B:$B,"&gt;=9")
+M2  Detractors:  =COUNTIFS($A:$A,"&gt;="&amp;J2,$A:$A,"&lt;"&amp;EDATE(J2,1),$B:$B,"&lt;=6")
+N2  NPS:         =IF(K2=0,"",ROUND((L2-M2)/K2*100,0))</code></pre>
+<p>Fill down and chart column N as a line. Put the response count on the chart too, or in a column next to it, so a month with 12 answers is not mistaken for a real swing. If responses are thin, a rolling three-month NPS (sum the counts for three months before dividing) gives a steadier line.</p>
+
+<h2>Step 6: CSAT alongside NPS</h2>
+<p>Customer satisfaction (CSAT) asks "How satisfied were you?" on 1 to 5 and is usually reported as the % who answered 4 or 5. With ratings in C2:C41:</p>
+<pre><code>CSAT %:     =COUNTIF(C2:C41,"&gt;=4")/COUNT(C2:C41)
+Average:    =AVERAGE(C2:C41)</code></pre>
+<p>In the example, 40 people answered: 2 gave 1, 3 gave 2, 5 gave 3, 20 gave 4 and 10 gave 5. CSAT = 30 / 40 = <strong>75%</strong> and the average is 153 / 40 = 3.83. NPS measures loyalty over time; CSAT is better for a single interaction, such as a support ticket or a delivery.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Averaging the scores</strong> and calling it NPS. An average of 7.88 is not an NPS of 79.</li>
+<li><strong>Dropping passives from the total.</strong> 25 promoters and 10 detractors out of 35 would give 42.9, not 30.</li>
+<li><strong>Treating 6 as neutral.</strong> On this scale, 0 to 6 are all detractors.</li>
+<li><strong>Reading noise as change.</strong> Check the margin before celebrating a 5-point rise.</li>
+<li><strong>Ignoring the comments.</strong> The score tells you how many are unhappy; the comments tell you why.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for NPS?</h3>
+<p>With the 0-10 scores in B2:B51, use =(COUNTIF(B2:B51,"&gt;=9")-COUNTIF(B2:B51,"&lt;=6"))/COUNT(B2:B51)*100. In the example, (25 - 10) / 50 x 100 = 30, so NPS = +30.</p>
+<h3>Why is my NPS different from my average score?</h3>
+<p>Because NPS only counts the ends of the scale. A 6 is a detractor just like a 0, and an 8 adds nothing. The example averages 394 / 50 = 7.88 out of 10, yet its NPS is +30. Moving five people from 8 to 9 would raise the NPS by 10 points but the average by only 0.1.</p>
+<h3>How do I calculate the margin of error for NPS in Excel?</h3>
+<p>With the promoter share in F2, the detractor share in F3 and the number of responses in F4, use =1.96*SQRT((F2+F3-(F2-F3)^2)/F4)*100. For 0.5, 0.2 and 50 responses that is about 21.6 points, so a score of +30 is roughly +8 to +52.</p>
+<h3>What is a good NPS?</h3>
+<p>Anything above 0 means more promoters than detractors, but what is typical varies a lot by industry, country and how the survey is run, so the most useful comparison is with your own earlier results. A rise from +30 to +38 on 50 responses is well inside the 21.6-point margin, so wait for more data before calling it a trend.</p>
+
+<h2>Score your own survey</h2>
+<p>To get the numbers in seconds from counts or a pasted list, use the free <a href="../tools/nps-calculator.html">NPS Calculator</a>. To log responses month by month with NPS, CSAT, trend charts and comment themes already set up, the <a href="https://jhlabs.gumroad.com/" data-product="nps">Customer Feedback &amp; NPS Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">Survey scores are estimates: the margin of error is an approximation and assumes a fair sample. The responses are illustrative examples.</p>
+
+<aside class="note"><p>Related: <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with multiple criteria</a>, <a href="excel-charts-which-chart-to-use.html">which Excel chart to use</a>, <a href="excel-kpi-dashboard-this-year-vs-last-year.html">a KPI dashboard</a>, <a href="marketing-roi-roas-cac-formulas.html">marketing ROI, ROAS and CAC formulas</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
