@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesale Price and Margin Calculator for Makers and Brands</title>
+<meta name="description" content="Free wholesale price and margin calculator: wholesale and distributor prices from retail, margin at each level, below-target warnings and a keystone check.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/wholesale-price-margin-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Wholesale Price and Margin Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free wholesale price and margin calculator: wholesale and distributor prices from retail, margin at each level, below-target warnings and a keystone check.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/wholesale-price-margin-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Wholesale Price and Margin Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/wholesale-price-margin-calculator.html",
+ "description": "Free wholesale price and margin calculator: wholesale and distributor prices from retail, margin at each level, below-target warnings and a keystone check.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is a wholesale price worked out from the retail price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the retail price and subtract the wholesale discount. The usual starting point is 50% off retail, called keystone pricing: a 24.00 mug has a wholesale price of 24.00 x 0.50 = 12.00 and a 28.00 candle 14.00. The calculator then rounds each price up to the next multiple of your rounding step, so a 5.50 greeting card at 50% off is 2.75 and becomes 3.00 with a step of 0.50."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the margin at wholesale and distributor level?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Margin is (price - cost) / price. The mug costs 6.20 and sells wholesale at 12.00, so the margin is 5.80 / 12.00 = 48.3%. A distributor taking a further 25% off pays 12.00 x 0.75 = 9.00, and the margin falls to (9.00 - 6.20) / 9.00 = 31.1%, which is below a 40% target. That is why distributor discounts need checking separately from your wholesale price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What wholesale price do I need to hit my target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the unit cost by one minus the target margin, then round up. For the tote bag with a cost of 11.50 and a 40% target, 11.50 / 0.60 = 19.17, which rounds up to 19.50 with a 0.50 step. At 50% off a 32.00 retail price its wholesale price is only 16.00, a 28.1% margin, so either raise the retail price or keep the discount to at most 1 - 19.50 / 32.00 = 39.1%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the keystone check?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keystone means the retailer at least doubles its cost, so retail is at least 2 x the wholesale price and the retailer's margin is 50% or more. A 24.00 mug at 12.00 wholesale passes exactly. The 5.50 greeting card passes before rounding (2.75 x 2 = 5.50) but its wholesale price rounds up to 3.00, so the retailer's margin is (5.50 - 3.00) / 5.50 = 45.5% and the check fails. The retail price would need to be 6.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Wholesale Price and Margin Calculator for Makers and Brands</h1>
+<p>Price a product line for wholesale. For up to 20 products, enter the unit cost, the retail price and the units per case. Set the wholesale discount from retail (50% is the usual starting point), an extra discount for distributors, your target margin and a rounding step. The calculator gives the wholesale price, the distributor price and the case price, the margin at each level, a warning for anything below your target with the wholesale price you would need, and a keystone check on what the retailer earns. It works in any currency.</p>
+<section class="tool" aria-label="Wholesale price and margin calculator">
+<h3>1. Discounts and targets</h3>
+<div class="grid2">
+<div><label for="wd">Wholesale discount from retail %</label><input id="wd" type="number" min="0" max="99.9" step="any" inputmode="decimal" value="50"></div>
+<div><label for="dd">Distributor extra discount off wholesale %</label><input id="dd" type="number" min="0" max="99.9" step="any" inputmode="decimal" value="25"></div>
+<div><label for="tg">Target margin %</label><input id="tg" type="number" min="0" max="99.9" step="any" inputmode="decimal" value="40"></div>
+<div><label for="rt">Round prices up to a multiple of (e.g. 0.05, 0.50, 1)</label><input id="rt" type="number" min="0.01" step="0.01" inputmode="decimal" value="0.5"></div>
+</div>
+<h3>2. Products (up to 20)</h3>
+<p class="meta">Unit cost is what one unit costs you to make or buy, including packaging. Units per case is how many units a wholesale case holds (1 if sold singly). Leave a row empty to skip it.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Product</th><th>Unit cost</th><th>Retail price</th><th>Units per case</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear products</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oW">-</b><span id="lW">Blended wholesale margin</span></div>
+<div><b id="oD">-</b><span id="lD">Blended distributor margin</span></div>
+<div><b id="oBelow">-</b><span id="lBelow">Products below target at wholesale</span></div>
+<div><b id="oDBelow">-</b><span id="lDBelow">Products below target at distributor level</span></div>
+<div><b id="oKey">-</b><span id="lKey">Products failing the keystone check</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Product</th><th>Wholesale</th><th>Margin</th><th>Case price</th><th>Distributor</th><th>Margin</th><th>Retailer margin</th><th>Keystone</th><th>Wholesale needed for target</th><th>Max discount for target</th><th>Status</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Wholesale price</strong> = retail price &times; (1 &minus; wholesale discount %), rounded up to a multiple of your rounding step. <strong>Distributor price</strong> = wholesale price &times; (1 &minus; distributor discount %), rounded up the same way. <strong>Case price</strong> = wholesale price &times; units per case.</li>
+<li><strong>Margin</strong> at each level = (price &minus; unit cost) &divide; price. This is margin on the selling price, not markup on cost; the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a> converts between the two.</li>
+<li><strong>Wholesale needed for target</strong> = unit cost &divide; (1 &minus; target margin %), rounded up. <strong>Max discount for target</strong> = 1 &minus; that price &divide; retail price, the deepest discount from retail that still reaches your target.</li>
+<li><strong>Keystone check</strong>: the retailer at least doubles its cost, meaning retail is at least 2 &times; the wholesale price and the retailer margin, (retail &minus; wholesale) &divide; retail, is 50% or more.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> The wholesale discount is 50%, distributors get a further 25%, the target margin is 40% and prices round up to 0.50. The <strong>ceramic mug</strong> costs 6.20 and retails at 24.00: wholesale is 12.00 (48.3% margin) and a case of 6 is 72.00; the distributor price is 12.00 &times; 0.75 = 9.00, a 31.1% margin, <strong>below the 40% target</strong>. The <strong>canvas tote bag</strong> costs 11.50 and retails at 32.00: wholesale is 16.00, only a <strong>28.1% margin</strong>, and 11.50 &divide; 0.60 = 19.17 rounds up to <strong>19.50</strong> needed, which means a discount of at most 39.1%. The <strong>greeting card</strong> at 5.50 retail would be 2.75, but rounding up makes it 3.00, so the retailer earns 45.5% and <strong>fails the keystone check</strong>. One of each of the six products costs 32.30 and sells wholesale for 60.00, a blended margin of <strong>46.2%</strong> (29.0% at distributor level); 1 product is below target at wholesale, 3 at distributor level and 1 fails the keystone check.</p>
+<p class="meta">This is a pricing estimate. It does not include freight, duty, tax, payment fees, returns or minimum order quantities, and margin is only one input to a price. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same price list and a printable line sheet in a spreadsheet, read <a href="../posts/how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list and line sheet in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is a wholesale price worked out from the retail price?</h3>
+<p>Take the retail price and subtract the wholesale discount. The usual starting point is 50% off retail, called keystone pricing: a 24.00 mug has a wholesale price of 24.00 x 0.50 = 12.00 and a 28.00 candle 14.00. The calculator then rounds each price up to the next multiple of your rounding step, so a 5.50 greeting card at 50% off is 2.75 and becomes 3.00 with a step of 0.50.</p>
+<h3>How do I find the margin at wholesale and distributor level?</h3>
+<p>Margin is (price - cost) / price. The mug costs 6.20 and sells wholesale at 12.00, so the margin is 5.80 / 12.00 = 48.3%. A distributor taking a further 25% off pays 12.00 x 0.75 = 9.00, and the margin falls to (9.00 - 6.20) / 9.00 = 31.1%, which is below a 40% target. That is why distributor discounts need checking separately from your wholesale price.</p>
+<h3>What wholesale price do I need to hit my target margin?</h3>
+<p>Divide the unit cost by one minus the target margin, then round up. For the tote bag with a cost of 11.50 and a 40% target, 11.50 / 0.60 = 19.17, which rounds up to 19.50 with a 0.50 step. At 50% off a 32.00 retail price its wholesale price is only 16.00, a 28.1% margin, so either raise the retail price or keep the discount to at most 1 - 19.50 / 32.00 = 39.1%.</p>
+<h3>What is the keystone check?</h3>
+<p>Keystone means the retailer at least doubles its cost, so retail is at least 2 x the wholesale price and the retailer's margin is 50% or more. A 24.00 mug at 12.00 wholesale passes exactly. The 5.50 greeting card passes before rounding (2.75 x 2 = 5.50) but its wholesale price rounds up to 3.00, so the retailer's margin is (5.50 - 3.00) / 5.50 = 45.5% and the check fails. The retail price would need to be 6.00.</p>
+<p>To keep your products, wholesale and distributor prices, case packs and a clean line sheet to send to buyers in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="wholesale">Wholesale Price List &amp; Line Sheet Builder</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list and line sheet in Excel</a>, <a href="../posts/markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, <a href="../posts/how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="../posts/excel-rounding-round-roundup-mround-ceiling.html">rounding up with ROUNDUP and CEILING</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="wholesale-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=WholesaleCalc,D=C.DEFAULTS,IDS={wd:'wholesaleDisc',dd:'distDisc',tg:'target',rt:'roundTo'},OUT=['oW','oD','oBelow','oDBelow','oKey'];
+var LBL={wholesaleDisc:'the wholesale discount (0 to under 100%)',distDisc:'the distributor discount (0 to under 100%)',target:'the target margin (0 to under 100%)',roundTo:'the rounding step (0.01 or more, in whole cents)',products:'the products (enter at least one)'};
+var COLS=[['n','text','name','name'],['c','number','unit cost','cost'],['r','number','retail price','retail'],['p','number','units per case','pack']];
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+'%'}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Product '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step=x[0]==='p'?'1':'any';inp.inputMode=x[0]==='p'?'numeric':'decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={products:[]};Object.keys(IDS).forEach(function(k){o[IDS[k]]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[c[3]]=$(c[0]+i).value});o.products.push(x)}return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^prod\d/.test(e)?'product '+e.slice(4)+' (a cost of 0 or more, a retail price above 0 and whole units per case)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var T=r.totals;
+$('oW').textContent=pc(T.wholesaleMargin);$('lW').textContent='Blended wholesale margin (one of each, target '+r.target+'%)';
+$('oD').textContent=pc(T.distributorMargin);$('lD').textContent='Blended distributor margin';
+$('oBelow').textContent=T.below+' of '+r.count;$('lBelow').textContent=T.below===1?'Product below target at wholesale':'Products below target at wholesale';
+$('oDBelow').textContent=T.distBelow+' of '+r.count;$('lDBelow').textContent=T.distBelow===1?'Product below target at distributor level':'Products below target at distributor level';
+$('oKey').textContent=T.keystoneFail+' of '+r.count;$('lKey').textContent=T.keystoneFail===1?'Product failing the keystone check':'Products failing the keystone check';
+r.products.forEach(function(p){var tr=document.createElement('tr');[p.name,f(p.wholesale),pc(p.wholesaleMargin),f(p.casePrice)+' ('+p.casePack+')',f(p.distributor),pc(p.distributorMargin),pc(p.retailerMargin),p.keystone?'Pass':'Fails (retail '+f(p.keystoneRetail)+' needed)',f(p.needed),p.maxDiscount==null?'Not possible':pc(p.maxDiscount),p.status].forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+var tr=document.createElement('tr');['Total, one of each ('+r.count+')',f(T.wholesale),pc(T.wholesaleMargin),'',f(T.distributor),pc(T.distributorMargin),'','','','',T.below+' below target'].forEach(function(t){cell(tr,t)});tf.appendChild(tr);
+$('note').textContent='Margin = (price - cost) / price. Prices are rounded up to the step you chose, so a margin can land slightly above a hand calculation. Case price = wholesale price x units per case (the number in brackets). Cost: '+f(T.cost)+' for one of each. This is a pricing estimate.'}
+function set(v,keep){if(!keep)Object.keys(IDS).forEach(function(k){$(k).value=v[IDS[k]]==null?'':v[IDS[k]]});for(var i=0;i<C.MAX;i++){var x=(v.products||[])[i]||{};COLS.forEach(function(c){var val=x[c[3]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({products:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

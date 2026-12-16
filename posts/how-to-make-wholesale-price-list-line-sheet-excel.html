@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make a Wholesale Price List and Line Sheet in Excel</title>
+<meta name="description" content="Build a wholesale price list in Excel: price from retail, distributor price, margin checks, case packs and a line sheet, with formulas and a worked example.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-make-wholesale-price-list-line-sheet-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Wholesale Price List and Line Sheet in Excel | JH Labs">
+<meta property="og:description" content="Build a wholesale price list in Excel: price from retail, distributor price, margin checks, case packs and a line sheet, with formulas and a worked example.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-make-wholesale-price-list-line-sheet-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Wholesale Price List and Line Sheet in Excel",
+ "description": "Build a wholesale price list in Excel: price from retail, distributor price, margin checks, case packs and a line sheet, with formulas and a worked example.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-make-wholesale-price-list-line-sheet-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a wholesale price from the retail price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the retail price in C6, the wholesale discount in B1 and the rounding step in B4, use =CEILING(ROUND(C6*(1-$B$1),6),$B$4). The ceramic mug at 24.00 retail and 50% off is 12.00. The 5.50 greeting card is 5.50 x 0.5 = 2.75, which CEILING rounds up to 3.00 with a step of 0.50."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate margin and flag products below target in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Margin is =(E6-B6)/E6, with the wholesale price in E6 and the unit cost in B6, and a flag is =IF(ROUND(F6,4)<$B$3,\"Below target\",\"OK\"). The tote bag costs 11.50 and sells at 16.00, so its margin is 4.50 / 16.00 = 28.1%, below the 40% target, and it is flagged."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the wholesale price I need for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the unit cost by one minus the target margin and round up: =CEILING(ROUND(B6/(1-$B$3),6),$B$4). For the tote bag, 11.50 / 0.60 = 19.17, which becomes 19.50. The deepest discount from retail that still works is =1-J6/C6 = 1 - 19.50 / 32.00 = 39.1%, so a 50% discount cannot reach the target on that product."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total a sample order and its margin on a line sheet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Order value is =SUMPRODUCT(P6:P11,G6:G11), cases ordered times case price. With 2 mug cases, 1 candle case, 3 card cases, 1 pin case and 2 print cases the order is 144 + 56 + 108 + 60 + 90 = 458.00. The cost is =SUMPRODUCT(P6:P11,D6:D11,B6:B11) = 204.60, so the margin is (458.00 - 204.60) / 458.00 = 55.3%."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Wholesale Price List and Line Sheet in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A wholesale price list looks simple: take the retail price, halve it and send it to the shop. Then a distributor asks for an extra discount and the cheap tote bag turns out to earn less than you thought. A spreadsheet that works out every level from one set of settings avoids that. This guide builds a wholesale price list in Excel with wholesale and distributor prices, margin checks, case packs and a clean line sheet that you can send to buyers without showing your costs.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/wholesale-price-margin-calculator.html">Wholesale Price and Margin Calculator</a> takes up to 20 products with a unit cost, retail price and case pack, and gives the wholesale and distributor prices, the margin at each level, below-target warnings and a keystone check.</p></aside>
+
+<h2>The example product line</h2>
+<p>A small maker sells six products: a ceramic mug, a scented candle, a canvas tote bag, a greeting card, an enamel pin and an art print. Wholesale is <strong>50%</strong> off retail, distributors get a further <strong>25%</strong> off the wholesale price, the target margin is <strong>40%</strong> and prices round up to the nearest <strong>0.50</strong>. All figures are in one currency, and margin means profit as a share of the selling price.</p>
+
+<h2>Step 1: the settings</h2>
+<pre><code>B1  Wholesale discount from retail:  50%
+B2  Distributor extra discount:      25%
+B3  Target margin:                   40%
+B4  Round prices up to a multiple of: 0.5</code></pre>
+<p>Format B1 to B3 as percentages so 50% is stored as 0.5.</p>
+
+<h2>Step 2: the product list</h2>
+<p>Start the list in row 6. Column A is the product, B the unit cost, C the retail price and D the units in a case. Unit cost should include packaging, because margin is only as honest as the cost behind it.</p>
+<table>
+<thead><tr><th>Product</th><th>Cost</th><th>Retail</th><th>Case</th></tr></thead>
+<tbody>
+<tr><td>Ceramic mug</td><td>6.20</td><td>24.00</td><td>6</td></tr>
+<tr><td>Scented candle</td><td>7.40</td><td>28.00</td><td>4</td></tr>
+<tr><td>Canvas tote bag</td><td>11.50</td><td>32.00</td><td>1</td></tr>
+<tr><td>Greeting card</td><td>1.10</td><td>5.50</td><td>12</td></tr>
+<tr><td>Enamel pin</td><td>2.30</td><td>12.00</td><td>10</td></tr>
+<tr><td>Art print</td><td>3.80</td><td>18.00</td><td>5</td></tr>
+</tbody>
+</table>
+
+<h2>Step 3: wholesale price, margin and case price</h2>
+<pre><code>E6  Wholesale:   =CEILING(ROUND(C6*(1-$B$1),6),$B$4)
+F6  Margin:      =(E6-B6)/E6
+G6  Case price:  =E6*D6</code></pre>
+<p>The mug is 24.00 &times; 0.5 = <strong>12.00</strong>, a margin of (12.00 &minus; 6.20) &divide; 12.00 = <strong>48.3%</strong>, and a case of 6 is 72.00. CEILING rounds up to a multiple of the step, so a price is never rounded down: the greeting card's 5.50 &times; 0.5 = 2.75 becomes <strong>3.00</strong>. The ROUND inside removes tiny floating point errors that would otherwise jump a whole step.</p>
+
+<h2>Step 4: the distributor price</h2>
+<pre><code>H6  Distributor:         =CEILING(ROUND(E6*(1-$B$2),6),$B$4)
+I6  Distributor margin:  =(H6-B6)/H6</code></pre>
+<p>The distributor price starts from the rounded wholesale price, because that is the number on your price list. The mug is 12.00 &times; 0.75 = 9.00, and its margin drops to (9.00 &minus; 6.20) &divide; 9.00 = <strong>31.1%</strong>. A distributor discount comes out of your margin, so it needs its own check.</p>
+
+<h2>Step 5: warnings, the price you need and the keystone check</h2>
+<pre><code>J6  Wholesale needed:  =CEILING(ROUND(B6/(1-$B$3),6),$B$4)
+K6  Max discount:      =IF(J6&lt;=C6,1-J6/C6,"Not possible")
+L6  Status:            =IF(ROUND(F6,4)&lt;$B$3,"Below target",IF(ROUND(I6,4)&lt;$B$3,"Distributor below target","OK"))
+M6  Keystone:          =IF(C6&gt;=2*E6,"Pass","Fails")</code></pre>
+<p>The price needed for a target margin is cost &divide; (1 &minus; target). For the tote bag that is 11.50 &divide; 0.60 = 19.17, rounded up to <strong>19.50</strong>, and 1 &minus; 19.50 &divide; 32.00 means a discount of at most <strong>39.1%</strong>. The ROUND inside the status test treats a margin of exactly 40% as on target. The keystone check asks whether the retailer can at least double its cost: retail must be 2 &times; the wholesale price or more. The card fails because 5.50 is less than 2 &times; 3.00.</p>
+<table>
+<thead><tr><th>Product</th><th>Wholesale</th><th>Margin</th><th>Distributor</th><th>Margin</th><th>Needed</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Ceramic mug</td><td>12.00</td><td>48.3%</td><td>9.00</td><td>31.1%</td><td>10.50</td><td>Distributor below target</td></tr>
+<tr><td>Scented candle</td><td>14.00</td><td>47.1%</td><td>10.50</td><td>29.5%</td><td>12.50</td><td>Distributor below target</td></tr>
+<tr><td>Canvas tote bag</td><td>16.00</td><td>28.1%</td><td>12.00</td><td>4.2%</td><td>19.50</td><td>Below target</td></tr>
+<tr><td>Greeting card</td><td>3.00</td><td>63.3%</td><td>2.50</td><td>56.0%</td><td>2.00</td><td>OK (keystone fails)</td></tr>
+<tr><td>Enamel pin</td><td>6.00</td><td>61.7%</td><td>4.50</td><td>48.9%</td><td>4.00</td><td>OK</td></tr>
+<tr><td>Art print</td><td>9.00</td><td>57.8%</td><td>7.00</td><td>45.7%</td><td>6.50</td><td>OK</td></tr>
+</tbody>
+</table>
+<p>One of each product costs <code>=SUM(B6:B11)</code> = 32.30 and sells wholesale for <code>=SUM(E6:E11)</code> = 60.00, a blended margin of (60.00 &minus; 32.30) &divide; 60.00 = <strong>46.2%</strong>. At distributor level the six prices add up to 45.50 and the blended margin is 29.0%. The tote bag is the problem: raise its retail price, cut its cost or accept a lower margin.</p>
+
+<h2>Step 6: the line sheet</h2>
+<p>A line sheet is the page a buyer sees: product, wholesale price, case pack, case price and suggested retail. Make it a second sheet and pull the figures from the price list, so it can never drift out of date:</p>
+<pre><code>A2  Product:      =Prices!A6
+B2  Wholesale:    =Prices!E6
+C2  Case pack:    =Prices!D6
+D2  Case price:   =Prices!G6
+E2  Retail:       =Prices!C6</code></pre>
+<p>Leave out cost and margin, so a buyer never sees them. If you keep the line sheet separate from the price list, look each product up instead, for example <code>=INDEX(Prices!$E$6:$E$11,MATCH(A2,Prices!$A$6:$A$11,0))</code>. Set the print area, choose Fit All Columns on One Page and save it as a PDF.</p>
+
+<h2>Step 7: test a sample order</h2>
+<p>Add a column P on the price list for the cases a buyer orders. A buyer orders 2 cases of mugs, 1 of candles, 3 of cards, 1 of pins and 2 of prints:</p>
+<pre><code>Order value:  =SUMPRODUCT(P6:P11,G6:G11)
+Order cost:   =SUMPRODUCT(P6:P11,D6:D11,B6:B11)
+Order margin: =(order value-order cost)/order value</code></pre>
+<p>The order value is 144 + 56 + 108 + 60 + 90 = <strong>458.00</strong>. The cost is 74.40 + 29.60 + 39.60 + 23.00 + 38.00 = 204.60, so the profit is 253.40 and the margin is <strong>55.3%</strong>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Mixing up margin and markup.</strong> A 50% discount from retail is not a 50% margin. The mug has a 48.3% margin but a markup of 93.5% on cost. The <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a> converts between them.</li>
+<li><strong>Checking only the wholesale price.</strong> Discounts for distributors, bundles or large orders come off your margin, so test every level you offer.</li>
+<li><strong>Ignoring rounding.</strong> Rounding up helps your margin but can push a retailer below keystone, so check both ends.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for a wholesale price from the retail price?</h3>
+<p>With the retail price in C6, the wholesale discount in B1 and the rounding step in B4, use =CEILING(ROUND(C6*(1-$B$1),6),$B$4). The ceramic mug at 24.00 retail and 50% off is 12.00. The 5.50 greeting card is 5.50 x 0.5 = 2.75, which CEILING rounds up to 3.00 with a step of 0.50.</p>
+<h3>How do I calculate margin and flag products below target in Excel?</h3>
+<p>Margin is =(E6-B6)/E6, with the wholesale price in E6 and the unit cost in B6, and a flag is =IF(ROUND(F6,4)&lt;$B$3,"Below target","OK"). The tote bag costs 11.50 and sells at 16.00, so its margin is 4.50 / 16.00 = 28.1%, below the 40% target, and it is flagged.</p>
+<h3>How do I find the wholesale price I need for a target margin?</h3>
+<p>Divide the unit cost by one minus the target margin and round up: =CEILING(ROUND(B6/(1-$B$3),6),$B$4). For the tote bag, 11.50 / 0.60 = 19.17, which becomes 19.50. The deepest discount from retail that still works is =1-J6/C6 = 1 - 19.50 / 32.00 = 39.1%, so a 50% discount cannot reach the target on that product.</p>
+<h3>How do I total a sample order and its margin on a line sheet?</h3>
+<p>Order value is =SUMPRODUCT(P6:P11,G6:G11), cases ordered times case price. With 2 mug cases, 1 candle case, 3 card cases, 1 pin case and 2 print cases the order is 144 + 56 + 108 + 60 + 90 = 458.00. The cost is =SUMPRODUCT(P6:P11,D6:D11,B6:B11) = 204.60, so the margin is (458.00 - 204.60) / 458.00 = 55.3%.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try other discounts, targets or rounding steps without building the sheet, use the free <a href="../tools/wholesale-price-margin-calculator.html">Wholesale Price and Margin Calculator</a>. To keep your products, price levels, case packs and a print-ready line sheet in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="wholesale">Wholesale Price List &amp; Line Sheet Builder</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The products and figures are an illustrative example. Prices and margins here are estimates for planning; they do not include freight, duty, tax, fees or returns, and you should check what suits your own business.</p>
+
+<aside class="note"><p>Related: <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding up with ROUNDUP and CEILING</a>, <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT examples</a>, the <a href="../tools/handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

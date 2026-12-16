@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price a Cleaning Job in Excel (Hours, Rates and Margin)</title>
+<meta name="description" content="Price a cleaning job in Excel: minutes per room, cleaner-hours, cleaners needed, supplies, travel, discount, price, margin and monthly value.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-a-cleaning-job-excel-hours-rates-margin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price a Cleaning Job in Excel (Hours, Rates and Margin) | JH Labs">
+<meta property="og:description" content="Price a cleaning job in Excel: minutes per room, cleaner-hours, cleaners needed, supplies, travel, discount, price, margin and monthly value.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-a-cleaning-job-excel-hours-rates-margin.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price a Cleaning Job in Excel (Hours, Rates and Margin)",
+ "description": "Price a cleaning job in Excel: minutes per room, cleaner-hours, cleaners needed, supplies, travel, discount, price, margin and monthly value.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-a-cleaning-job-excel-hours-rates-margin.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for cleaner-hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up count times minutes per unit for each area, multiply by a condition factor, add setup minutes and divide by 60. With the areas in B16:C20, a factor in B1 and setup minutes in B2, use =(SUMPRODUCT(B16:B20,C16:C20)*B1+B2)/60. The example home is 235 minutes x 1.2 + 30 = 312 minutes, which is 5.2 cleaner-hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out how many cleaners a job needs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cleaner-hours by the hours available and round up: =ROUNDUP(ROUND(B25/B12,6),0). With 5.2 cleaner-hours and a 3 hour window that is 1.73, so 2 cleaners. The ROUND inside guards against tiny decimal errors turning an exact figure such as 2 into 3 when the division should come out whole."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I stop a small job losing money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use a minimum charge: =MAX(B9,B32-B33), where B9 is the minimum and B32-B33 is the price after discount. One bathroom of 35 minutes plus 10 setup minutes is 0.75 hours, which prices at 46.05 with supplies and travel. A minimum of 80 lifts the price to 80.00, so the profit is 51.20 instead of 17.25."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between margin and markup?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Margin is profit divided by price, and markup is profit divided by cost. The example job has a price of 227.34, a cost of 133.00 and a profit of 94.34. The margin is 94.34 / 227.34 = 41.5% and the markup is 94.34 / 133.00 = 70.9%. Quote from the margin you need, because a 41.5% margin means a markup of 70.9%, not 41.5%."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price a Cleaning Job in Excel (Hours, Rates and Margin)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Many cleaners price by feel: a number that sounds fair for a three bedroom home, nudged up or down depending on the client. That works until a heavy first clean takes twice as long as expected, or a long drive eats the profit on a small job. A better way is to price from the time the work takes. Count the areas, estimate the minutes for each, turn that into cleaner-hours, and then add your costs and the margin you want. This guide builds that quote in Excel, one step at a time, with a worked example you can check by hand.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/cleaning-job-price-calculator.html">Cleaning Job Price Calculator</a> takes the areas, minutes, rates, travel and discount and gives the cleaner-hours, the cleaners needed, the price, the profit and the margin.</p></aside>
+
+<h2>The example job</h2>
+<p>A regular client has a home with 3 bedrooms, 2 bathrooms, a kitchen, 2 living or dining rooms and a hallway. You pay your cleaners <strong>22</strong> an hour and want to charge <strong>45</strong> per cleaner-hour. Supplies cost about <strong>1.50</strong> an hour and the drive is <strong>18</strong> km at <strong>0.60</strong> a km. A weekly client gets <strong>10%</strong> off, the minimum charge is <strong>80</strong>, tax is <strong>10%</strong> and you want the job done within a <strong>3</strong> hour window. All the figures are an illustrative example, in any currency.</p>
+
+<h2>Step 1: the settings</h2>
+<pre><code>B1   Condition factor:              1.2
+B2   Setup minutes:                 30
+B3   Hourly labour cost:            22
+B4   Charge rate per cleaner-hour:  45
+B5   Supplies per cleaner-hour:     1.5
+B6   Travel distance (km):          18
+B7   Cost per km:                   0.6
+B8   Frequency discount:            10%
+B9   Minimum charge:                80
+B10  Tax:                           10%
+B11  Visits per month:              4
+B12  Time window (hours):           3</code></pre>
+<p>Format B8 and B10 as percentages, so 10% is stored as 0.1. The condition factor is 1 for a normal clean, and higher for a first clean or a home that has been left. Keep all the numbers you might change in one block like this, so a new quote means changing a few cells and nothing else.</p>
+
+<h2>Step 2: minutes per area</h2>
+<p>Start a table at row 15 with the area in column A, the count in B, the minutes for one in C and the total in D:</p>
+<pre><code>D16  =B16*C16</code></pre>
+<table>
+<thead><tr><th>Area</th><th>Count</th><th>Minutes each</th><th>Minutes</th></tr></thead>
+<tbody>
+<tr><td>Bedroom</td><td>3</td><td>20</td><td>60</td></tr>
+<tr><td>Bathroom</td><td>2</td><td>35</td><td>70</td></tr>
+<tr><td>Kitchen</td><td>1</td><td>45</td><td>45</td></tr>
+<tr><td>Living or dining room</td><td>2</td><td>25</td><td>50</td></tr>
+<tr><td>Hallway and entry</td><td>1</td><td>10</td><td>10</td></tr>
+</tbody>
+</table>
+<p>The minutes per unit are the most important numbers in the sheet, and they are yours to set. Time a few real jobs with a stopwatch and use your own averages, because a bathroom that takes one team 35 minutes may take another 50.</p>
+
+<h2>Step 3: cleaner-hours and cleaners needed</h2>
+<pre><code>B23  Base minutes:    =SUMPRODUCT(B16:B20,C16:C20)
+B24  Job minutes:     =B23*B1+B2
+B25  Cleaner-hours:   =B24/60
+B26  Cleaners:        =ROUNDUP(ROUND(B25/B12,6),0)</code></pre>
+<p>The areas add up to 60 + 70 + 45 + 50 + 10 = <strong>235</strong> minutes. At a condition factor of 1.2 that is 282, and the 30 setup minutes make <strong>312</strong> minutes, or <strong>5.2</strong> cleaner-hours. In a 3 hour window you need 5.2 / 3 = 1.73, which rounds up to <strong>2 cleaners</strong> who each work about 2.6 hours. In a 2 hour window it would be 2.6, so 3 cleaners. The setup time is counted once, so a bigger team slightly overstates the hours; treat the result as an estimate.</p>
+
+<h2>Step 4: your cost</h2>
+<pre><code>B27  Labour cost:  =ROUND(B25*B3,2)
+B28  Supplies:     =ROUND(B25*B5,2)
+B29  Travel:       =ROUND(B6*B7,2)
+B30  Total cost:   =SUM(B27:B29)</code></pre>
+<p>Labour is 5.2 &times; 22 = <strong>114.40</strong>, supplies are 5.2 &times; 1.50 = <strong>7.80</strong> and travel is 18 &times; 0.60 = <strong>10.80</strong>. The cost of the visit is <strong>133.00</strong>. Rounding each line to the cent with ROUND keeps the sheet matching an invoice, where every line is a whole number of cents.</p>
+
+<h2>Step 5: price, discount and minimum charge</h2>
+<pre><code>B31  Labour charge:      =ROUND(B25*B4,2)
+B32  Before discount:    =B31+B28+B29
+B33  Discount:           =ROUND(B32*B8,2)
+B34  Price before tax:   =MAX(B9,B32-B33)
+B35  Tax:                =ROUND(B34*B10,2)
+B36  Price incl. tax:    =B34+B35</code></pre>
+<p>The charge rate covers your labour, your overheads and your profit, so the labour charge is 5.2 &times; 45 = <strong>234.00</strong>. Supplies and travel are added at cost, giving <strong>252.60</strong>. The 10% discount takes off 25.26, so the price is 252.60 &minus; 25.26 = <strong>227.34</strong>. That is above the minimum of 80, so MAX leaves it alone. Tax of 10% is 22.73, so the client pays <strong>250.07</strong>. Tax is not part of your profit, so every margin below uses the price before tax.</p>
+<p>The minimum charge protects small jobs. One bathroom (35 minutes) with 10 setup minutes is 0.75 hours, which comes to 33.75 + 1.50 + 10.80 = 46.05. The minimum of 80 lifts the price to 80.00, and the profit is 51.20 instead of 17.25.</p>
+
+<h2>Step 6: profit, margin and monthly value</h2>
+<pre><code>B37  Profit:          =B34-B30
+B38  Margin:          =IF(B34=0,"",B37/B34)
+B39  Monthly value:   =B34*B11
+B40  Monthly profit:  =B37*B11
+B41  Effective rate:  =IF(B25=0,"",B34/B25)</code></pre>
+<p>The profit is 227.34 &minus; 133.00 = <strong>94.34</strong> and the margin is 94.34 / 227.34 = <strong>41.5%</strong>. Four visits a month are worth 227.34 &times; 4 = <strong>909.36</strong>, with a monthly profit of <strong>377.36</strong>. The effective rate of 227.34 / 5.2 = 43.72 per cleaner-hour is a little below the 45 target because of the discount, which is a useful check on how far the discount can go. Without it the price would be 252.60 and the margin 47.3%.</p>
+
+<h2>Step 7: what the numbers hide</h2>
+<ul>
+<li><strong>Minutes are estimates.</strong> A first clean can run well over a repeat visit, so use a higher condition factor for the first visit and a lower one afterwards.</li>
+<li><strong>Your labour cost is more than the wage.</strong> If you pay on-costs such as insurance or leave, include them in the hourly labour cost so the margin is honest.</li>
+<li><strong>Margin is not markup.</strong> A 41.5% margin is a 70.9% markup on cost. Use margin when you decide what to charge, and keep the two terms apart when you compare quotes.</li>
+</ul>
+
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for cleaner-hours?</h3>
+<p>Add up count times minutes per unit for each area, multiply by a condition factor, add setup minutes and divide by 60. With the areas in B16:C20, a factor in B1 and setup minutes in B2, use =(SUMPRODUCT(B16:B20,C16:C20)*B1+B2)/60. The example home is 235 minutes x 1.2 + 30 = 312 minutes, which is 5.2 cleaner-hours.</p>
+<h3>How do I work out how many cleaners a job needs?</h3>
+<p>Divide the cleaner-hours by the hours available and round up: =ROUNDUP(ROUND(B25/B12,6),0). With 5.2 cleaner-hours and a 3 hour window that is 1.73, so 2 cleaners. The ROUND inside guards against tiny decimal errors turning an exact figure such as 2 into 3 when the division should come out whole.</p>
+<h3>How do I stop a small job losing money?</h3>
+<p>Use a minimum charge: =MAX(B9,B32-B33), where B9 is the minimum and B32-B33 is the price after discount. One bathroom of 35 minutes plus 10 setup minutes is 0.75 hours, which prices at 46.05 with supplies and travel. A minimum of 80 lifts the price to 80.00, so the profit is 51.20 instead of 17.25.</p>
+<h3>What is the difference between margin and markup?</h3>
+<p>Margin is profit divided by price, and markup is profit divided by cost. The example job has a price of 227.34, a cost of 133.00 and a profit of 94.34. The margin is 94.34 / 227.34 = 41.5% and the markup is 94.34 / 133.00 = 70.9%. Quote from the margin you need, because a 41.5% margin means a markup of 70.9%, not 41.5%.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try other areas, rates or discounts without building the sheet, use the free <a href="../tools/cleaning-job-price-calculator.html">Cleaning Job Price Calculator</a>. To check a rate against your costs, use the <a href="../tools/profit-margin-calculator.html">profit margin calculator</a>. To keep room rates, quotes, a jobs log and monthly totals in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="cleaning">Cleaning Business Quote &amp; Job Calculator</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The client, the job and the figures are an illustrative example. Prices here are estimates from the minutes and rates you enter, and how tax applies depends on where you work, so check your own situation.</p>
+
+<aside class="note"><p>Related: <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">a job estimate and quote in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="cleaning-schedule-chore-rotation-excel.html">a cleaning schedule in Excel</a>, <a href="how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">tracking job costs in Excel</a>, <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding up with ROUNDUP and CEILING</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

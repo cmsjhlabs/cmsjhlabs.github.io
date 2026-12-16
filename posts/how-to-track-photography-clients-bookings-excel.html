@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Photography Clients and Bookings in Excel</title>
+<meta name="description" content="Track photography clients in Excel: deposit and balance due dates, payment status, profit per shoot, real hourly rate with editing and a monthly income summary.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-photography-clients-bookings-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Photography Clients and Bookings in Excel | JH Labs">
+<meta property="og:description" content="Track photography clients in Excel: deposit and balance due dates, payment status, profit per shoot, real hourly rate with editing and a monthly income summary.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-photography-clients-bookings-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Photography Clients and Bookings in Excel",
+ "description": "Track photography clients in Excel: deposit and balance due dates, payment status, profit per shoot, real hourly rate with editing and a monthly income summary.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-photography-clients-bookings-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for the balance due date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the shoot date in C6, the booking date in D6 and the balance days in B3, use =MAX(D6,C6-$B$3). The Lee family shoot is on 20 March 2027, so 14 days before is 6 March 2027. Brightline Co. books on 25 February for a 2 March shoot, 14 days before is 16 February, which is already past, so MAX returns the booking date and the balance is due straight away."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the deposit and balance in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the charges, =E6+F6+G6, then take the deposit with =ROUND(M6*$B$2,2) and the balance with =M6-N6. The wedding is 2,400 + 300 + 100 = 2,800, so a 30% deposit is 840.00 and the balance is 1,960.00. Taking the balance as the total minus the deposit means the two always add up exactly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out my effective hourly rate in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide profit by all the hours, =R6/S6, where S6 is =I6+J6+$B$1 (shooting, editing and admin). The family session has a profit of 470 over 1.5 + 3 + 1 = 5.5 hours, which is 85.45 an hour. Across all six bookings the profit is 4,140 over 45.75 hours, so the average is =SUM(R6:R11)/SUM(S6:S11) = 90.49."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see what is still owed and which balances are overdue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use a status formula such as =IF(L6<>\"\",\"Paid in full\",IF(K6=\"\",\"Awaiting deposit\",IF(TODAY()>P6,\"Balance overdue\",\"Deposit paid\"))). On 8 March 2027 the Lee balance of 350 is overdue, and =SUMIFS(O6:O11,Q6:Q11,\"Balance overdue\") returns 350. Money not yet received is the revenue of 4,570 less the 1,332 paid so far, which is 3,238."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Photography Clients and Bookings in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Most photographers start with a calendar and a folder of emails. That works for a few shoots, until a client forgets the balance, a wedding date clashes with a family session or you realise a cheap mini session is eating a whole day of editing. A simple Excel workbook shows every booking, what has been paid, what is due and what each shoot really earns per hour. This guide builds one with deposit and balance due dates, payment status, profit per shoot and a monthly summary.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/photography-package-booking-calculator.html">Photography Package and Booking Calculator</a> works out the effective hourly rate with editing time, the deposit and balance due dates from a shoot date, the profit per shoot and the bookings a month you need for an income goal.</p></aside>
+
+<h2>The example studio</h2>
+<p>A photographer takes a <strong>30%</strong> deposit when the client books and asks for the balance <strong>14</strong> days before the shoot. Each booking also needs about <strong>1</strong> hour of admin: emails, planning and delivering the gallery. Six bookings show the cases: a family session, a wedding, headshots, a mini session, an event and a product shoot. Figures are in one currency.</p>
+
+<h2>Step 1: the settings</h2>
+<pre><code>B1  Admin hours per booking:         1
+B2  Deposit %:                       30%
+B3  Balance due (days before shoot): 14
+B4  Monthly profit goal:             5000</code></pre>
+<p>Format B2 as a percentage, so 30% is stored as 0.3.</p>
+
+<h2>Step 2: the booking list</h2>
+<p>Start in row 6, one row per booking. Columns A to L are what you type: A client, B shoot type, C shoot date, D booked on, E base price, F extras charged, G travel charged, H your expenses, I hours shooting, J hours editing, K the date the deposit was paid and L the date the balance was paid. Leave K and L empty until the money arrives. Dates must be real dates, not text, so that they can be added and compared.</p>
+
+<h2>Step 3: revenue, deposit and balance</h2>
+<pre><code>M6  Revenue:   =E6+F6+G6
+N6  Deposit:   =ROUND(M6*$B$2,2)
+O6  Balance:   =M6-N6</code></pre>
+<p>The Lee family session is 450 + 50 + 0 = <strong>500</strong>, a deposit of 150 and a balance of <strong>350</strong>. The wedding is 2,400 + 300 + 100 = 2,800, so the deposit is 840 and the balance is 1,960. Working the balance as the total minus the deposit keeps the two exactly equal to the total, even when rounding to the cent.</p>
+
+<h2>Step 4: the balance due date</h2>
+<pre><code>P6  Balance due:  =MAX(D6,C6-$B$3)</code></pre>
+<p>Excel stores dates as numbers, so subtracting 14 from the shoot date gives the date 14 days earlier. The Lee shoot on 20 March 2027 has its balance due on <strong>6 March 2027</strong>. MAX protects short-notice bookings: Brightline Co. books on 25 February for a shoot on 2 March, 14 days before is 16 February and has already passed, so the balance is due on the booking date. The deposit is due on the booking date in column D.</p>
+
+<h2>Step 5: status</h2>
+<pre><code>Q6  Status:  =IF(L6&lt;&gt;"","Paid in full",IF(K6="","Awaiting deposit",IF(TODAY()&gt;P6,"Balance overdue","Deposit paid")))</code></pre>
+<p>The formula reads the payment dates. If the balance has a date the booking is paid in full, if the deposit is blank it is awaiting a deposit, and if today is past the due date the balance is overdue. Add a conditional formatting rule on column Q to colour overdue rows red. On 8 March 2027 the six bookings read as follows.</p>
+<table>
+<thead><tr><th>Client</th><th>Shoot date</th><th>Revenue</th><th>Deposit</th><th>Balance</th><th>Balance due</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Lee family</td><td>20 Mar 2027</td><td>500.00</td><td>150.00</td><td>350.00</td><td>6 Mar 2027</td><td>Balance overdue</td></tr>
+<tr><td>Okafor wedding</td><td>15 May 2027</td><td>2,800.00</td><td>840.00</td><td>1,960.00</td><td>1 May 2027</td><td>Deposit paid</td></tr>
+<tr><td>Brightline Co.</td><td>2 Mar 2027</td><td>180.00</td><td>54.00</td><td>126.00</td><td>25 Feb 2027</td><td>Paid in full</td></tr>
+<tr><td>Nguyen</td><td>10 Apr 2027</td><td>200.00</td><td>60.00</td><td>140.00</td><td>27 Mar 2027</td><td>Awaiting deposit</td></tr>
+<tr><td>Harbour Events</td><td>24 Apr 2027</td><td>540.00</td><td>162.00</td><td>378.00</td><td>10 Apr 2027</td><td>Deposit paid</td></tr>
+<tr><td>Kemp</td><td>5 Jun 2027</td><td>350.00</td><td>105.00</td><td>245.00</td><td>22 May 2027</td><td>Awaiting deposit</td></tr>
+</tbody>
+</table>
+
+<h2>Step 6: profit and the real hourly rate</h2>
+<pre><code>R6  Profit:           =M6-H6
+S6  Total hours:      =I6+J6+$B$1
+T6  Effective rate:   =R6/S6</code></pre>
+<p>This is the number most photographers never see. The Lee family session earns 500 &minus; 30 = <strong>470</strong> over 1.5 + 3 + 1 = 5.5 hours, which is <strong>85.45 an hour</strong>. If you count only the 1.5 shoot hours it looks like 313.33 an hour, which is why a quiet editing week can feel so much poorer than the calendar suggests. The wedding earns 2,450 over 23 hours, 106.52 an hour; the mini session earns 190 over 3 hours, 63.33. Headshots earn 175 over 2.75 hours, the event 520 over 5.5 and the product shoot 335 over 6.</p>
+
+<h2>Step 7: totals and the monthly summary</h2>
+<pre><code>Revenue:        =SUM(M6:M11)
+Profit:         =SUM(R6:R11)
+Received:       =SUMIFS(N6:N11,K6:K11,"&lt;&gt;")+SUMIFS(O6:O11,L6:L11,"&lt;&gt;")
+Still to come:  =SUM(M6:M11)-received
+Average rate:   =SUM(R6:R11)/SUM(S6:S11)
+Bookings needed: =ROUNDUP(B4/AVERAGE(R6:R11),0)</code></pre>
+<p>Revenue is 500 + 2,800 + 180 + 200 + 540 + 350 = <strong>4,570</strong> and profit is <strong>4,140</strong>. The deposits received are 150 + 840 + 54 + 162 = 1,206, plus the 126 balance already paid, so <strong>1,332</strong> is in and 3,238 is still to come. The average profit per booking is 4,140 &divide; 6 = 690, so a goal of 5,000 needs 5,000 &divide; 690 = 7.2, rounded up to <strong>8 bookings</strong> a month at that mix. For a month-by-month view, put the first day of each month in A12 and sum by shoot date:</p>
+<pre><code>=SUMIFS($M$6:$M$11,$C$6:$C$11,"&gt;="&amp;A12,$C$6:$C$11,"&lt;="&amp;EOMONTH(A12,0))</code></pre>
+<p>March 2027 returns 500 + 180 = 680 of revenue, April 740 and May 2,800.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only shoot hours.</strong> Editing and admin are real work, so include them in the rate.</li>
+<li><strong>Typing dates as text.</strong> If a date is left-aligned, Excel cannot subtract from it. Re-enter it as a real date.</li>
+<li><strong>Forgetting short-notice bookings.</strong> Without MAX, a balance due date can land before the client has even booked.</li>
+<li><strong>Mixing charged travel with travel cost.</strong> Put what you charge in column G and what you spend in your expenses.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for the balance due date?</h3>
+<p>With the shoot date in C6, the booking date in D6 and the balance days in B3, use =MAX(D6,C6-$B$3). The Lee family shoot is on 20 March 2027, so 14 days before is 6 March 2027. Brightline Co. books on 25 February for a 2 March shoot, 14 days before is 16 February, which is already past, so MAX returns the booking date and the balance is due straight away.</p>
+<h3>How do I calculate the deposit and balance in Excel?</h3>
+<p>Add up the charges, =E6+F6+G6, then take the deposit with =ROUND(M6*$B$2,2) and the balance with =M6-N6. The wedding is 2,400 + 300 + 100 = 2,800, so a 30% deposit is 840.00 and the balance is 1,960.00. Taking the balance as the total minus the deposit means the two always add up exactly.</p>
+<h3>How do I work out my effective hourly rate in Excel?</h3>
+<p>Divide profit by all the hours, =R6/S6, where S6 is =I6+J6+$B$1 (shooting, editing and admin). The family session has a profit of 470 over 1.5 + 3 + 1 = 5.5 hours, which is 85.45 an hour. Across all six bookings the profit is 4,140 over 45.75 hours, so the average is =SUM(R6:R11)/SUM(S6:S11) = 90.49.</p>
+<h3>How do I see what is still owed and which balances are overdue?</h3>
+<p>Use a status formula such as =IF(L6&lt;&gt;"","Paid in full",IF(K6="","Awaiting deposit",IF(TODAY()&gt;P6,"Balance overdue","Deposit paid"))). On 8 March 2027 the Lee balance of 350 is overdue, and =SUMIFS(O6:O11,Q6:Q11,"Balance overdue") returns 350. Money not yet received is the revenue of 4,570 less the 1,332 paid so far, which is 3,238.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try other prices, hours or deposit terms without building the sheet, use the free <a href="../tools/photography-package-booking-calculator.html">Photography Package and Booking Calculator</a>. To keep your clients, shoot dates, packages, deposits, balances and a monthly income summary in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="photo">Photography Client &amp; Shoot Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The clients and figures are an illustrative example. These are planning estimates, not tax or financial advice; they leave out tax, equipment, software and time off.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-client-session-packages-excel.html">how to track client session packages in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with deposits in Excel</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a>, the <a href="../tools/session-package-calculator.html">session package calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

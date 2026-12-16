@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Keep a Construction Site Daily Log in Excel</title>
+<meta name="description" content="Keep a construction site daily log in Excel: delay entries, labour hours by trade, working days lost, contract time used and a projected finish date.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-keep-a-construction-site-daily-log-in-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Keep a Construction Site Daily Log in Excel | JH Labs">
+<meta property="og:description" content="Keep a construction site daily log in Excel: delay entries, labour hours by trade, working days lost, contract time used and a projected finish date.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-keep-a-construction-site-daily-log-in-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Keep a Construction Site Daily Log in Excel",
+ "description": "Keep a construction site daily log in Excel: delay entries, labour hours by trade, working days lost, contract time used and a projected finish date.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-keep-a-construction-site-daily-log-in-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for labour hours by trade?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply crew by hours per person per day by days on site: =B19*C19*D19. Carpenters are 3 people x 8 hours x 40 days = 960 hours. Add the column with =SUM(E19:E23) for the total, which is 3,978 hours in the example. Divide by the site day length and the days worked for the average crew: 3,978 / (8 x 50) = 9.9 people."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total delay hours by cause with SUMIFS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put each cause once in a list and use =SUMIFS($C$9:$C$14,$B$9:$B$14,E9), where column B holds the cause on each log line and column C the hours lost. Rain appears on two lines, 16 and 8 hours, so it totals 24. A share of the whole is =F9/$F$14, which gives 27.3% for rain out of 88 hours. Use a dropdown for the cause so the same wording is used every time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I project a finish date from the days lost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use WORKDAY on the target finish with the working days lost rounded up: =WORKDAY(B2,ROUNDUP(ROUND(B28,6),0)). With 88 delay hours on an 8 hour day, 88 / 8 = 11 working days, and 11 working days after Friday 31 July 2026 is Monday 17 August 2026. Add a holiday list as a third argument to skip public holidays."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show how much of the contract time is used?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the calendar days elapsed by the calendar days in the contract: =(B3-B1)/(B2-B1). With a start on 2 March 2026, a report on 15 May and a finish on 31 July the figure is 74 / 151 = 49.0%. Format the cell as a percentage and compare it with the percentage of the work finished."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Keep a Construction Site Daily Log in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A site diary is the cheapest record a project has. When a dispute starts, or the owner asks why the job is late, a daily log with the weather, the crew and the hours lost is worth more than anyone's memory. The trouble is that a notebook is hard to add up. In Excel the same entries turn into labour hours by trade, delay hours by cause, working days lost and a projected finish date. This guide builds that log step by step, with a worked example you can check by hand.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/construction-delay-labour-hours-calculator.html">Construction Delay and Labour Hours Calculator</a> takes the dates, up to 10 delay entries and up to 12 trades, and gives the labour hours, delay hours by cause, working days lost, contract time used and projected finish.</p></aside>
+
+<h2>The example project</h2>
+<p>A small building contract starts on Monday <strong>2 March 2026</strong> with a target finish of Friday <strong>31 July 2026</strong>. The report date is Friday <strong>15 May</strong>, <strong>50</strong> days have been worked and the site day is <strong>8</strong> hours. All the names and figures are an illustrative example.</p>
+
+<h2>Step 1: the daily log</h2>
+<p>The log has one row a day. Useful columns are the date, weather, crew on site, hours worked, work done, deliveries, visitors, and any delay with its cause and hours lost:</p>
+<pre><code>A  Date          B  Weather       C  Crew on site
+D  Hours each    E  Work done     F  Delay cause
+G  Hours lost    H  Notes
+I6  Day:         =TEXT(A6,"ddd")
+J6  Crew hours:  =C6*D6
+K6  Total:       =SUM($J$6:J6)</code></pre>
+<p>Keep the delay cause to a short list, such as rain, late delivery, inspection wait, equipment breakdown and design change, set up as a dropdown with Data Validation. A free-text cause such as "rain" on one day and "wet weather" on another will split the totals later. Add the date, never a vague "last week", and write the entry the same day.</p>
+
+<h2>Step 2: the settings</h2>
+<pre><code>B1  Contract start:     2026-03-02
+B2  Target finish:      2026-07-31
+B3  Report date:        2026-05-15
+B4  Days worked:        50
+B5  Site day (hours):   8</code></pre>
+<p>Type the dates as real dates, so Excel stores them as numbers and can subtract them. The report date can be a fixed date or =TODAY() if you want the sheet to update itself each day.</p>
+
+<h2>Step 3: the delay summary</h2>
+<p>List the delay lines in rows 9 to 14 with the date in A, the cause in B and the hours lost in C. List each cause once in column E, and total it:</p>
+<pre><code>F9   Hours by cause:  =SUMIFS($C$9:$C$14,$B$9:$B$14,E9)
+G9   Share of delay:  =F9/$F$14
+F14  Total:           =SUM(F9:F13)</code></pre>
+<table>
+<thead><tr><th>Cause</th><th>Hours</th><th>Share</th></tr></thead>
+<tbody>
+<tr><td>Rain / wet ground</td><td>24</td><td>27.3%</td></tr>
+<tr><td>Late material delivery</td><td>24</td><td>27.3%</td></tr>
+<tr><td>Design change</td><td>20</td><td>22.7%</td></tr>
+<tr><td>Equipment breakdown</td><td>12</td><td>13.6%</td></tr>
+<tr><td>Inspection wait</td><td>8</td><td>9.1%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>88</strong></td><td><strong>100.0%</strong></td></tr>
+</tbody>
+</table>
+<p>Rain was logged on two lines, 16 and 8 hours, so SUMIFS adds them to 24. The total of 16 + 24 + 8 + 8 + 12 + 20 is <strong>88</strong> hours, and the share for rain is 24 / 88 = 27.3%. To name the biggest cause, use =INDEX(E9:E13,MATCH(MAX(F9:F13),F9:F13,0)); when two causes tie, as rain and late delivery do here, it returns the first one in the list.</p>
+
+<h2>Step 4: labour hours by trade</h2>
+<p>Put the trades in rows 19 to 23 with the crew in B, the hours per person per day in C and the days on site in D:</p>
+<pre><code>E19  Labour hours:  =B19*C19*D19
+F19  Share:         =E19/$E$24
+E24  Total:         =SUM(E19:E23)</code></pre>
+<table>
+<thead><tr><th>Trade</th><th>Crew</th><th>Hours/day</th><th>Days</th><th>Labour hours</th></tr></thead>
+<tbody>
+<tr><td>Site labourers</td><td>4</td><td>8</td><td>50</td><td>1,600</td></tr>
+<tr><td>Carpenters</td><td>3</td><td>8</td><td>40</td><td>960</td></tr>
+<tr><td>Electricians</td><td>2</td><td>8</td><td>20</td><td>320</td></tr>
+<tr><td>Plumbers</td><td>2</td><td>8</td><td>18</td><td>288</td></tr>
+<tr><td>Bricklayers</td><td>3</td><td>9</td><td>30</td><td>810</td></tr>
+</tbody>
+</table>
+<p>The total is 1,600 + 960 + 320 + 288 + 810 = <strong>3,978</strong> labour hours. The labourers are 1,600 / 3,978 = 40.2% of them. The average crew on site is 3,978 / (8 &times; 50) = <strong>9.9</strong> people on each day worked, which is a quick way to see whether the site is as busy as the programme assumed.</p>
+
+<h2>Step 5: working days lost and the projected finish</h2>
+<pre><code>B27  Delay hours:         =SUM(C9:C14)
+B28  Working days lost:   =B27/B5
+B29  Contract time used:  =(B3-B1)/(B2-B1)
+B30  Projected finish:    =WORKDAY(B2,ROUNDUP(ROUND(B28,6),0))
+B31  Average crew:        =E24/(B5*B4)</code></pre>
+<p>The delay hours are 88, so the working days lost are 88 / 8 = <strong>11</strong>. The contract runs 151 calendar days, and the report date is 74 days in, so the contract time used is 74 / 151 = <strong>49.0%</strong>. The projected finish is 11 working days after Friday 31 July, which is <strong>Monday 17 August 2026</strong>: two weekends are skipped, so it is 17 calendar days later. The ROUND inside ROUNDUP guards against a decimal quirk, and rounding up means a part day counts as a whole day. To skip public holidays, list them in a range and add it as a third argument to WORKDAY.</p>
+
+<h2>Step 6: keep it honest</h2>
+<ul>
+<li><strong>Log it the same day.</strong> A delay written up a week later loses its hours and its cause.</li>
+<li><strong>Delay hours are working hours.</strong> Hours lost to rain on a Saturday you were not working do not count.</li>
+<li><strong>Overlapping delays.</strong> If rain and a late delivery stop the same crew for the same morning, record the hours once, under the main cause, or the days lost will be overstated.</li>
+<li><strong>Whether a delay earns extra time is a contract question.</strong> The sheet shows the arithmetic and the record, not who is entitled to what, so check your contract before relying on the projection.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for labour hours by trade?</h3>
+<p>Multiply crew by hours per person per day by days on site: =B19*C19*D19. Carpenters are 3 people x 8 hours x 40 days = 960 hours. Add the column with =SUM(E19:E23) for the total, which is 3,978 hours in the example. Divide by the site day length and the days worked for the average crew: 3,978 / (8 x 50) = 9.9 people.</p>
+<h3>How do I total delay hours by cause with SUMIFS?</h3>
+<p>Put each cause once in a list and use =SUMIFS($C$9:$C$14,$B$9:$B$14,E9), where column B holds the cause on each log line and column C the hours lost. Rain appears on two lines, 16 and 8 hours, so it totals 24. A share of the whole is =F9/$F$14, which gives 27.3% for rain out of 88 hours. Use a dropdown for the cause so the same wording is used every time.</p>
+<h3>How do I project a finish date from the days lost?</h3>
+<p>Use WORKDAY on the target finish with the working days lost rounded up: =WORKDAY(B2,ROUNDUP(ROUND(B28,6),0)). With 88 delay hours on an 8 hour day, 88 / 8 = 11 working days, and 11 working days after Friday 31 July 2026 is Monday 17 August 2026. Add a holiday list as a third argument to skip public holidays.</p>
+<h3>How do I show how much of the contract time is used?</h3>
+<p>Divide the calendar days elapsed by the calendar days in the contract: =(B3-B1)/(B2-B1). With a start on 2 March 2026, a report on 15 May and a finish on 31 July the figure is 74 / 151 = 49.0%. Format the cell as a percentage and compare it with the percentage of the work finished.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try other dates, delay entries or crews without building the sheet, use the free <a href="../tools/construction-delay-labour-hours-calculator.html">Construction Delay and Labour Hours Calculator</a>. To count working days between two dates, use the <a href="../tools/working-days-calculator.html">working days calculator</a>. To keep a daily diary, crew, weather and delay log in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="sitelog">Construction Site Daily Log &amp; Diary</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The project and its figures are an illustrative example. The projection is a simple estimate from the hours and dates you enter, and it is not legal or contract advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-count-working-days-between-two-dates-excel.html">counting working days between two dates</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">date formulas: DATEDIF, NETWORKDAYS and EDATE</a>, <a href="how-to-make-punch-list-snag-list-tracker-excel.html">a punch list tracker in Excel</a>, <a href="forecast-project-cost-at-completion-eac-excel.html">forecasting project cost at completion</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

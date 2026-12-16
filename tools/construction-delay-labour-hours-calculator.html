@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction Delay and Labour Hours Calculator</title>
+<meta name="description" content="Free construction delay and labour hours calculator: delay hours by cause, labour hours by trade, working days lost, contract time used and a projected finish.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/construction-delay-labour-hours-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Construction Delay and Labour Hours Calculator | JH Labs">
+<meta property="og:description" content="Free construction delay and labour hours calculator: delay hours by cause, labour hours by trade, working days lost, contract time used and a projected finish.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/construction-delay-labour-hours-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Construction Delay and Labour Hours Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/construction-delay-labour-hours-calculator.html",
+ "description": "Free construction delay and labour hours calculator: delay hours by cause, labour hours by trade, working days lost, contract time used and a projected finish.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I turn delay hours into working days lost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the hours lost and divide by the length of the site day. The example log has 16 + 24 + 8 + 8 + 12 + 20 = 88 hours of delay, and an 8 hour site day, so 88 / 8 = 11 working days lost. On a 10 hour day the same 88 hours is 8.8 days. When the lost days are added to the finish date they are rounded up to whole working days, so 8.8 becomes 9."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are labour hours by trade worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Crew headcount times hours per person per day times days on site. Carpenters are 3 people x 8 hours x 40 days = 960 hours, and bricklayers on 9 hour days are 3 x 9 x 30 = 810 hours. With the labourers (4 x 8 x 50 = 1,600), electricians (320) and plumbers (288) the total is 3,978 labour hours, which is an average crew of 3,978 / (8 x 50) = 9.9 people on site each day worked."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the contract time used worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the calendar days from the start date to the report date divided by the calendar days from the start date to the target finish. A start on 2 March 2026, a report on 15 May and a target finish on 31 July is 74 of 151 days, which is 49.0% of the contract time. Compare it with the share of the work done to see whether you are ahead or behind."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the projected finish worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The target finish plus the working days lost, counting Monday to Friday only. 11 working days after Friday 31 July 2026 is Monday 17 August 2026, which is 17 calendar days later because two weekends are skipped. Public holidays are not counted, so allow for them yourself. This is a simple projection, and whether a delay earns extra time is a matter for your contract, not this calculator."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Construction Delay and Labour Hours Calculator</h1>
+<p>Turn a site diary into numbers. Enter the contract start, the target finish and the report date, the days worked so far and the length of the site day. List up to 10 delay entries with a cause and the hours lost, and up to 12 trades with their crew size, hours per day and days on site. The calculator gives labour hours by trade, delay hours by cause with the share of each, the working days lost, how much of the contract time has been used and the projected finish if the lost days extend the date. It works with any hours and any dates.</p>
+<section class="tool" aria-label="Construction delay and labour hours calculator">
+<h3>1. Contract dates and site day</h3>
+<div class="grid2">
+<div><label for="start">Contract start date</label><input id="start" type="date" value="2026-03-02"></div>
+<div><label for="finish">Target finish date</label><input id="finish" type="date" value="2026-07-31"></div>
+<div><label for="report">Report date</label><input id="report" type="date" value="2026-05-15"></div>
+<div><label for="daysWorked">Days worked so far</label><input id="daysWorked" type="number" min="0" step="any" inputmode="decimal" value="50"></div>
+<div><label for="dayLength">Site day length (hours)</label><input id="dayLength" type="number" min="0.5" max="24" step="any" inputmode="decimal" value="8"></div>
+</div>
+<h3>2. Delay entries (up to 10)</h3>
+<p class="meta">One line for each time the work stopped. Use the same wording for the same cause, and the hours are added together. Hours lost are working hours, not clock time.</p>
+<div class="rows"><table id="dlines"><thead><tr><th>Cause</th><th>Hours lost</th></tr></thead><tbody></tbody></table></div>
+<h3>3. Trades on site (up to 12)</h3>
+<p class="meta">Crew is the number of people. Hours per day and days on site are optional: blank means the site day length and the days worked above.</p>
+<div class="rows"><table id="tlines"><thead><tr><th>Trade</th><th>Crew</th><th>Hours per day</th><th>Days on site</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear delays and trades</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oLost">-</b><span id="lLost">Working days lost</span></div>
+<div><b id="oDelay">-</b><span id="lDelay">Delay hours</span></div>
+<div><b id="oLabour">-</b><span id="lLabour">Labour hours</span></div>
+<div><b id="oUsed">-</b><span id="lUsed">Contract time used</span></div>
+<div><b id="oProj">-</b><span id="lProj">Projected finish</span></div>
+<div><b id="oCrew">-</b><span id="lCrew">Average crew on site</span></div>
+</div>
+<div class="rows"><table id="cz"><thead><tr><th>Delay cause</th><th>Entries</th><th>Hours lost</th><th>% of delay</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="tr"><thead><tr><th>Trade</th><th>Crew</th><th>Hours per day</th><th>Days</th><th>Labour hours</th><th>% of labour</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Labour hours</strong> for a trade = crew &times; hours per person per day &times; days on site. The total adds the trades.</li>
+<li><strong>Delay hours by cause</strong> = the entries with the same cause added together, with each as a percentage of all delay hours.</li>
+<li><strong>Working days lost</strong> = total delay hours &divide; site day length.</li>
+<li><strong>Contract time used</strong> = calendar days from the start to the report date &divide; calendar days from the start to the target finish.</li>
+<li><strong>Projected finish</strong> = the target finish plus the working days lost, rounded up to whole days and counting Monday to Friday only (holidays are not skipped).</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> The contract runs from 2 March to 31 July 2026, which is 151 days, and the report date is 15 May, 74 days in, so <strong>49.0%</strong> of the contract time is used. Six delay entries add up to 16 + 24 + 8 + 8 + 12 + 20 = <strong>88 hours</strong>. Rain appears twice, so by cause it is 24 hours (27.3%), the same as late material delivery (27.3%), then design change 20 (22.7%), equipment breakdown 12 (13.6%) and the inspection wait 8 (9.1%). On an 8 hour day that is 88 &divide; 8 = <strong>11 working days lost</strong>, and 11 working days after Friday 31 July is <strong>Monday 17 August 2026</strong>. The trades add up to 4 &times; 8 &times; 50 = 1,600 labourer hours, 960 carpenter hours, 320 electrician hours, 288 plumber hours and 3 &times; 9 &times; 30 = 810 bricklayer hours, <strong>3,978 labour hours</strong>, an average of 9.9 people on site each day worked.</p>
+<p class="meta">This is a simple projection from the hours and dates you enter. It does not know about public holidays, overlapping delays or the terms of your contract, and it is not legal or contract advice. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep the same figures in a spreadsheet, read <a href="../posts/how-to-keep-a-construction-site-daily-log-in-excel.html">how to keep a construction site daily log in Excel</a>. To count working days between two dates, use the <a href="working-days-calculator.html">working days calculator</a>; to forecast the cost at completion, the <a href="project-cost-forecast-calculator.html">project cost forecast calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I turn delay hours into working days lost?</h3>
+<p>Add up the hours lost and divide by the length of the site day. The example log has 16 + 24 + 8 + 8 + 12 + 20 = 88 hours of delay, and an 8 hour site day, so 88 / 8 = 11 working days lost. On a 10 hour day the same 88 hours is 8.8 days. When the lost days are added to the finish date they are rounded up to whole working days, so 8.8 becomes 9.</p>
+<h3>How are labour hours by trade worked out?</h3>
+<p>Crew headcount times hours per person per day times days on site. Carpenters are 3 people x 8 hours x 40 days = 960 hours, and bricklayers on 9 hour days are 3 x 9 x 30 = 810 hours. With the labourers (4 x 8 x 50 = 1,600), electricians (320) and plumbers (288) the total is 3,978 labour hours, which is an average crew of 3,978 / (8 x 50) = 9.9 people on site each day worked.</p>
+<h3>How is the contract time used worked out?</h3>
+<p>It is the calendar days from the start date to the report date divided by the calendar days from the start date to the target finish. A start on 2 March 2026, a report on 15 May and a target finish on 31 July is 74 of 151 days, which is 49.0% of the contract time. Compare it with the share of the work done to see whether you are ahead or behind.</p>
+<h3>How is the projected finish worked out?</h3>
+<p>The target finish plus the working days lost, counting Monday to Friday only. 11 working days after Friday 31 July 2026 is Monday 17 August 2026, which is 17 calendar days later because two weekends are skipped. Public holidays are not counted, so allow for them yourself. This is a simple projection, and whether a delay earns extra time is a matter for your contract, not this calculator.</p>
+<p>To keep a daily diary with weather, crew, deliveries and delays in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="sitelog">Construction Site Daily Log &amp; Diary</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-keep-a-construction-site-daily-log-in-excel.html">how to keep a construction site daily log in Excel</a>, <a href="../posts/how-to-count-working-days-between-two-dates-excel.html">counting working days between two dates</a>, <a href="../posts/excel-date-formulas-datedif-networkdays-edate.html">date formulas: DATEDIF, NETWORKDAYS and EDATE</a>, the <a href="working-days-calculator.html">working days calculator</a>, the <a href="punch-list-snag-list-progress-calculator.html">punch list progress calculator</a>, the <a href="project-cost-forecast-calculator.html">project cost forecast calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="site-delay-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=SiteDelayCalc,D=C.DEFAULTS,IDS=['start','finish','report','daysWorked','dayLength'],OUT=['oLost','oDelay','oLabour','oUsed','oProj','oCrew'];
+var LBL={start:'the start date',finish:'the target finish date (after the start date)',report:'the report date (on or after the start date)',daysWorked:'the days worked (0 or more, and not more than the days since the start)',dayLength:'the site day length (0.5 to 24 hours)'};
+var DC=[['d','text','cause'],['h','number','hours lost']],DK={d:'cause',h:'hours'},TC=[['t','text','trade'],['w','number','crew'],['x','number','hours per day'],['y','number','days on site']],TK={t:'name',w:'crew',x:'hours',y:'days'};
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function p(n){return n.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+'%'}
+function build(tb,cols,max,pre){for(var i=0;i<max;i++){var tr=document.createElement('tr');cols.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label',pre+' '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}}
+build($('dlines').tBodies[0],DC,C.MAXD,'Delay');build($('tlines').tBodies[0],TC,C.MAXT,'Trade');
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function line(tb,a){var tr=document.createElement('tr');a.forEach(function(t){cell(tr,t)});tb.appendChild(tr)}
+function readList(cols,keys,max){var a=[];for(var i=0;i<max;i++){var x={};cols.forEach(function(c){x[keys[c[0]]]=$(c[0]+i).value});a.push(x)}return a}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});o.delays=readList(DC,DK,C.MAXD);o.trades=readList(TC,TK,C.MAXT);return o}
+function update(){var r=C.calculate(read()),cb=$('cz').tBodies[0],cf=$('cz').tFoot,tb=$('tr').tBodies[0],tf=$('tr').tFoot;cb.innerHTML='';cf.innerHTML='';tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^delay\d/.test(e)?'delay '+e.slice(5)+' (hours lost of 0 or more)':/^trade\d/.test(e)?'trade '+e.slice(5)+' (crew 0 or more, hours per day 0 to 24, days 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oLost').textContent=q(r.daysLost);$('lLost').textContent='Working days lost ('+q(r.delayHours)+' hours / '+q(r.dayLength)+')';
+$('oDelay').textContent=q(r.delayHours);$('lDelay').textContent=r.topCause?'Delay hours (most: '+r.topCause+')':'Delay hours';
+$('oLabour').textContent=q(r.labourHours);$('oUsed').textContent=p(r.usedPct);$('lUsed').textContent='Contract time used ('+r.elapsedDays+' of '+r.totalDays+' days)';
+$('oProj').textContent=r.projected;$('lProj').textContent=r.wholeDaysLost?'Projected finish (target '+r.finish+' + '+r.wholeDaysLost+' working '+(r.wholeDaysLost===1?'day':'days')+')':'Projected finish (no days lost)';
+$('oCrew').textContent=r.avgCrew===null?'-':q(r.avgCrew);
+r.causes.forEach(function(x){line(cb,[x.cause,String(x.entries),q(x.hours),p(x.pct)])});if(r.causes.length)line(cf,['Total',String(r.delays.length),q(r.delayHours),r.delayHours>0?'100.0%':'-']);
+r.trades.forEach(function(x){line(tb,[x.name,q(x.crew),q(x.hoursPerDay),q(x.days),q(x.hours),p(x.pct)])});if(r.trades.length)line(tf,['Total ('+r.trades.length+')','','','',q(r.labourHours),r.labourHours>0?'100.0%':'-']);
+$('note').textContent='Projected finish = target finish plus the working days lost, rounded up to whole Monday to Friday days. Holidays are not skipped. This is a simple projection, not legal or contract advice.'}
+function setList(cols,keys,max,list){for(var i=0;i<max;i++){var x=(list||[])[i]||{};cols.forEach(function(c){var val=x[keys[c[0]]];$(c[0]+i).value=val==null?'':val})}}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});setList(DC,DK,C.MAXD,v.delays);setList(TC,TK,C.MAXT,v.trades);update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({delays:[],trades:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning Job Price Calculator: Hours, Cleaners and Margin</title>
+<meta name="description" content="Free cleaning job price calculator: area counts, minutes per unit, condition and travel give cleaner-hours, cleaners needed, price per visit, profit and margin.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/cleaning-job-price-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Cleaning Job Price Calculator | JH Labs">
+<meta property="og:description" content="Free cleaning job price calculator: area counts, minutes per unit, condition and travel give cleaner-hours, cleaners needed, price per visit, profit and margin.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/cleaning-job-price-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Cleaning Job Price Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/cleaning-job-price-calculator.html",
+ "description": "Free cleaning job price calculator: area counts, minutes per unit, condition and travel give cleaner-hours, cleaners needed, price per visit, profit and margin.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is a cleaning job priced from the hours it takes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up count x minutes per unit for each area, multiply by a condition factor, add setup time and divide by 60 to get cleaner-hours. The example home is 3 bedrooms x 20, 2 bathrooms x 35, 1 kitchen x 45, 2 living areas x 25 and a hallway x 10, which is 235 minutes. At a condition factor of 1.2 that is 282, plus 30 setup minutes is 312 minutes or 5.2 cleaner-hours. At a charge rate of 45 per cleaner-hour the labour charge is 234.00, plus supplies of 7.80 and travel of 10.80 at cost is 252.60 before any discount."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many cleaners do I need for a time window?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cleaner-hours by the hours you have and round up. 5.2 cleaner-hours in a 3 hour window is 1.73, so 2 cleaners, who each work about 2.6 hours. In a 2 hour window it is 2.6, so 3 cleaners at about 1.73 hours each. The setup time is counted once for the job, so treat the result as an estimate and allow for the extra walking and hand-over time a bigger team brings."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are profit and margin worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cost is labour, supplies and travel: 5.2 hours x 22 = 114.40, plus 7.80, plus 18 km x 0.60 = 10.80, so 133.00. With the 10% regular-client discount (25.26 off 252.60) the price is 227.34, so the profit is 227.34 - 133.00 = 94.34 and the margin is 94.34 / 227.34 = 41.5%. The markup on cost is 94.34 / 133.00 = 70.9%, which is a different number. At 4 visits a month the monthly value is 909.36 and the monthly profit 377.36. These are estimates that rely on your minutes and rates."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the minimum charge do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If the price after the discount is below your minimum charge, the minimum charge is used instead. One bathroom (35 minutes) with 10 setup minutes is 45 minutes or 0.75 cleaner-hours, which at a charge rate of 45 is 33.75. With 1.50 of supplies and 10.80 of travel the price would be 46.05, so a minimum charge of 80 applies: the price is 80.00, the cost is 28.80 and the profit is 51.20. The calculator flags when the minimum has been applied."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Cleaning Job Price Calculator: Hours, Cleaners and Margin</h1>
+<p>Quote a cleaning job from the work involved. Enter the areas and how many of each (up to 10), with the minutes each one usually takes, then a condition factor and setup time. The calculator turns that into cleaner-hours and the number of cleaners needed for a time window. Add your hourly labour cost, the charge rate you want per cleaner-hour, supplies, travel and any regular-client discount, minimum charge and tax. It gives your cost, a suggested price per visit, the profit and margin, and the monthly value of a recurring job. It works for any currency, and every minute figure can be edited.</p>
+<section class="tool" aria-label="Cleaning job price calculator">
+<h3>1. Areas to clean (up to 10)</h3>
+<p class="meta">Count is how many of that area there are, and minutes is the time to clean one. Edit the minutes to match how fast your team really works. Leave a row empty to skip it.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Area</th><th>Count</th><th>Minutes per unit</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear areas</button> <button type="button" id="reset">Reset example</button>
+<h3>2. The job</h3>
+<div class="grid2">
+<div><label for="condition">Condition factor (1 = normal, 1.5 = heavy)</label><input id="condition" type="number" min="0.1" max="5" step="any" inputmode="decimal" value="1.2"></div>
+<div><label for="setup">Setup minutes for the job</label><input id="setup" type="number" min="0" max="600" step="any" inputmode="decimal" value="30"></div>
+<div><label for="window">Time window on site (hours, optional)</label><input id="window" type="number" min="0.25" max="100" step="any" inputmode="decimal" value="3"></div>
+</div>
+<h3>3. Rates and costs</h3>
+<div class="grid2">
+<div><label for="labour">Hourly labour cost (what you pay)</label><input id="labour" type="number" min="0" step="any" inputmode="decimal" value="22"></div>
+<div><label for="rate">Target charge rate per cleaner-hour</label><input id="rate" type="number" min="0" step="any" inputmode="decimal" value="45"></div>
+<div><label for="supplies">Supplies cost per cleaner-hour</label><input id="supplies" type="number" min="0" step="any" inputmode="decimal" value="1.5"></div>
+<div><label for="km">Travel distance for the visit (km)</label><input id="km" type="number" min="0" step="any" inputmode="decimal" value="18"></div>
+<div><label for="kmCost">Travel cost per km</label><input id="kmCost" type="number" min="0" step="any" inputmode="decimal" value="0.6"></div>
+</div>
+<h3>4. Pricing</h3>
+<div class="grid2">
+<div><label for="discount">Frequency discount % (regular clients)</label><input id="discount" type="number" min="0" max="90" step="any" inputmode="decimal" value="10"></div>
+<div><label for="minCharge">Minimum charge per visit</label><input id="minCharge" type="number" min="0" step="any" inputmode="decimal" value="80"></div>
+<div><label for="tax">Tax % on the price</label><input id="tax" type="number" min="0" max="100" step="any" inputmode="decimal" value="10"></div>
+<div><label for="visits">Visits per month</label><input id="visits" type="number" min="0.1" max="100" step="any" inputmode="decimal" value="4"></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oHours">-</b><span id="lHours">Cleaner-hours</span></div>
+<div><b id="oClean">-</b><span id="lClean">Cleaners needed</span></div>
+<div><b id="oCost">-</b><span id="lCost">Cost per visit</span></div>
+<div><b id="oPrice">-</b><span id="lPrice">Suggested price per visit (before tax)</span></div>
+<div><b id="oTotal">-</b><span id="lTotal">Price including tax</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit per visit</span></div>
+<div><b id="oMargin">-</b><span id="lMargin">Margin</span></div>
+<div><b id="oMonth">-</b><span id="lMonth">Monthly value</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Price build-up</th><th>Amount</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Cleaner-hours</strong> = (sum of count &times; minutes per unit &times; condition factor + setup minutes) &divide; 60.</li>
+<li><strong>Cleaners needed</strong> = cleaner-hours &divide; the time window, rounded up. Setup is counted once for the job.</li>
+<li><strong>Cost</strong> = cleaner-hours &times; labour cost + cleaner-hours &times; supplies + travel km &times; cost per km.</li>
+<li><strong>Price before discount</strong> = cleaner-hours &times; charge rate + supplies + travel (both at cost). The discount comes off that, and the price is never below the minimum charge.</li>
+<li><strong>Profit</strong> = price &minus; cost; <strong>margin</strong> = profit &divide; price; <strong>monthly value</strong> = price &times; visits a month. Tax is added on top and is not part of the profit.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> The areas come to 3 &times; 20 + 2 &times; 35 + 45 + 2 &times; 25 + 10 = <strong>235</strong> minutes. A condition factor of 1.2 gives 282, and 30 setup minutes makes <strong>312</strong> minutes, or <strong>5.2 cleaner-hours</strong>. In a 3 hour window that is 5.2 &divide; 3 = 1.73, so <strong>2 cleaners</strong> at about 2.6 hours each. The cost is 5.2 &times; 22 = 114.40 of labour, 5.2 &times; 1.50 = 7.80 of supplies and 18 &times; 0.60 = 10.80 of travel, <strong>133.00</strong> in all. The charge is 5.2 &times; 45 = 234.00, plus 7.80 and 10.80, which is 252.60. The 10% discount takes off 25.26, leaving a price of <strong>227.34</strong> (above the minimum of 80). Tax of 10% is 22.73, so the client pays 250.07. The profit is 227.34 &minus; 133.00 = <strong>94.34</strong>, a margin of <strong>41.5%</strong>. At 4 visits a month the monthly value is <strong>909.36</strong>.</p>
+<p class="meta">This is an estimate built from the minutes, rates and factors you enter, not a quote you must honour. Time the first few jobs and adjust the minutes, and check how tax applies to you. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same quote in a spreadsheet, read <a href="../posts/how-to-price-a-cleaning-job-excel-hours-rates-margin.html">how to price a cleaning job in Excel</a>. To check a rate against your costs, try the <a href="profit-margin-calculator.html">profit margin calculator</a> or the <a href="freelance-hourly-rate-calculator.html">hourly rate calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is a cleaning job priced from the hours it takes?</h3>
+<p>Add up count x minutes per unit for each area, multiply by a condition factor, add setup time and divide by 60 to get cleaner-hours. The example home is 3 bedrooms x 20, 2 bathrooms x 35, 1 kitchen x 45, 2 living areas x 25 and a hallway x 10, which is 235 minutes. At a condition factor of 1.2 that is 282, plus 30 setup minutes is 312 minutes or 5.2 cleaner-hours. At a charge rate of 45 per cleaner-hour the labour charge is 234.00, plus supplies of 7.80 and travel of 10.80 at cost is 252.60 before any discount.</p>
+<h3>How many cleaners do I need for a time window?</h3>
+<p>Divide the cleaner-hours by the hours you have and round up. 5.2 cleaner-hours in a 3 hour window is 1.73, so 2 cleaners, who each work about 2.6 hours. In a 2 hour window it is 2.6, so 3 cleaners at about 1.73 hours each. The setup time is counted once for the job, so treat the result as an estimate and allow for the extra walking and hand-over time a bigger team brings.</p>
+<h3>How are profit and margin worked out?</h3>
+<p>Cost is labour, supplies and travel: 5.2 hours x 22 = 114.40, plus 7.80, plus 18 km x 0.60 = 10.80, so 133.00. With the 10% regular-client discount (25.26 off 252.60) the price is 227.34, so the profit is 227.34 - 133.00 = 94.34 and the margin is 94.34 / 227.34 = 41.5%. The markup on cost is 94.34 / 133.00 = 70.9%, which is a different number. At 4 visits a month the monthly value is 909.36 and the monthly profit 377.36. These are estimates that rely on your minutes and rates.</p>
+<h3>What does the minimum charge do?</h3>
+<p>If the price after the discount is below your minimum charge, the minimum charge is used instead. One bathroom (35 minutes) with 10 setup minutes is 45 minutes or 0.75 cleaner-hours, which at a charge rate of 45 is 33.75. With 1.50 of supplies and 10.80 of travel the price would be 46.05, so a minimum charge of 80 applies: the price is 80.00, the cost is 28.80 and the profit is 51.20. The calculator flags when the minimum has been applied.</p>
+<p>To keep room rates, quotes, a jobs log and monthly totals in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="cleaning">Cleaning Business Quote &amp; Job Calculator</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-price-a-cleaning-job-excel-hours-rates-margin.html">how to price a cleaning job in Excel</a>, <a href="../posts/job-estimate-quote-excel-markup-margin-tax-deposit.html">a job estimate and quote in Excel</a>, <a href="../posts/markup-vs-margin-difference-formula.html">markup vs margin</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, the <a href="freelance-hourly-rate-calculator.html">hourly rate calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="cleaning-job-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=CleaningJobCalc,D=C.DEFAULTS,IDS=['condition','setup','window','labour','rate','supplies','km','kmCost','discount','minCharge','tax','visits'],OUT=['oHours','oClean','oCost','oPrice','oTotal','oProfit','oMargin','oMonth'];
+var LBL={condition:'the condition factor (0.1 to 5)',setup:'the setup minutes (0 to 600)',window:'the time window (0.25 to 100 hours, or blank)',labour:'the hourly labour cost (0 or more)',rate:'the charge rate (0 or more)',supplies:'the supplies cost (0 or more)',km:'the travel distance (0 to 2000 km)',kmCost:'the travel cost per km (0 to 100)',discount:'the discount (0 to 90%)',minCharge:'the minimum charge (0 or more)',tax:'the tax (0 to 100%)',visits:'the visits per month (0.1 to 100)',areas:'the areas (at least one count and minutes above 0)'};
+var COLS=[['n','text','name'],['c','number','count'],['m','number','minutes per unit']],KEYS={n:'name',c:'count',m:'minutes'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Area '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={areas:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[KEYS[c[0]]]=$(c[0]+i).value});o.areas.push(x)}return o}
+function row(tb,a,b){var tr=document.createElement('tr'),t1=document.createElement('td'),t2=document.createElement('td');t1.textContent=a;t2.textContent=b;tr.appendChild(t1);tr.appendChild(t2);tb.appendChild(tr)}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^area\d/.test(e)?'area '+e.slice(4)+' (a count of 0 to 1000 and minutes of 0 to 1440)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oHours').textContent=q(r.hours);$('lHours').textContent='Cleaner-hours ('+q(r.minutes)+' minutes)';
+if(r.cleaners===null){$('oClean').textContent='-';$('lClean').textContent='Cleaners needed (no time window)'}else{$('oClean').textContent=String(r.cleaners);$('lClean').textContent=(r.cleaners===1?'Cleaner':'Cleaners')+' needed, about '+q(r.hoursEach)+' hours each'}
+$('oCost').textContent=f(r.cost);$('oPrice').textContent=f(r.price);$('lPrice').textContent=r.minApplied?'Suggested price per visit (minimum charge applied)':'Suggested price per visit (before tax)';
+$('oTotal').textContent=f(r.total);$('oProfit').textContent=f(r.profit);$('oMargin').textContent=r.margin===null?'-':q(r.margin)+'%';$('oMonth').textContent=f(r.monthly);$('lMonth').textContent='Monthly value ('+q(r.visits)+(r.visits===1?' visit)':' visits)');
+row(tb,'Labour charge (cleaner-hours x charge rate)',f(r.work));row(tb,'Supplies at cost',f(r.supplies));row(tb,'Travel at cost',f(r.travel));row(tb,'Price before discount',f(r.beforeDiscount));row(tb,'Frequency discount',r.discount?'-'+f(r.discount):f(0));row(tb,r.minApplied?'Price (minimum charge applied)':'Price before tax',f(r.price));row(tb,'Tax',f(r.tax));row(tb,'Price including tax',f(r.total));row(tb,'Cost: labour '+f(r.labour)+', supplies '+f(r.supplies)+', travel '+f(r.travel),f(r.cost));row(tb,'Profit per visit (price less cost)',f(r.profit));row(tb,'Monthly profit',f(r.monthlyProfit));
+$('note').textContent='Effective charge per cleaner-hour: '+f(r.effectiveRate)+'. Areas add up to '+q(r.baseMinutes)+' minutes, or '+q(r.adjMinutes)+' after the condition factor. This is an estimate from the minutes and rates you entered.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.areas||[])[i]||{};COLS.forEach(function(c){var val=x[KEYS[c[0]]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({areas:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>
