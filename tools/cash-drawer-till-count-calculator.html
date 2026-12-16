@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Drawer &amp; Till Count Calculator (Daily Cash Up)</title>
+<meta name="description" content="Free till count calculator: count notes and coins, compare with cash sales, float and payouts, see over, short or balanced and the amount to bank.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/cash-drawer-till-count-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Cash Drawer &amp; Till Count Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free till count calculator: count notes and coins, compare with cash sales, float and payouts, see over, short or balanced and the amount to bank.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/cash-drawer-till-count-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Cash Drawer & Till Count Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/cash-drawer-till-count-calculator.html",
+ "description": "Free till count calculator: count notes and coins, compare with cash sales, float and payouts, see over, short or balanced and the amount to bank.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you work out how much cash should be in the till?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Expected cash = opening float + cash sales - cash paid out of the till. In the example the till started with a 200 float, took 1,146.85 in cash sales and paid out 62.50 for supplies, so 200 + 1,146.85 - 62.50 = 1,284.35 should be in the drawer. Take cash sales from the end-of-day sales report: total sales minus card and other non-cash payments."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do over, short and balanced mean in a cash up?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The variance is counted cash minus expected cash. The example counts 1,283.95 against 1,284.35 expected, a variance of -0.40. With a tolerance of 1.00 either way that is BALANCED; with a tolerance of 0 it would be SHORT by 0.40. Short means less cash than the sales explain, for example wrong change or a payout with no slip. Over means more, for example a card sale rung up as cash."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much cash do I bank at the end of the day?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bank everything above the float: counted cash - float. In the example that is 1,283.95 - 200 = 1,083.95. Taking the largest notes first, 5 x 100, 6 x 50, 12 x 20 and 4 x 10 make 1,080, and 1 x 2, 1 x 1, 1 x 0.50, 2 x 0.20 and 1 x 0.05 make the last 3.95. The bank amount includes the 0.40 shortage, so record the variance rather than topping the bag up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which notes and coins should I keep as the float?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep the smaller notes and coins, because the first customers of the day need change. After banking the large notes, the example keeps 5 x 10, 14 x 5, 19 x 2, 24 x 1, 21 x 0.50, 28 x 0.20, 15 x 0.10 and 8 x 0.05: 50 + 70 + 38 + 24 + 10.50 + 5.60 + 1.50 + 0.40 = 200.00, exactly the float. Starting with the same float every day keeps each day's count comparable."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Cash Drawer &amp; Till Count Calculator</h1>
+<p>Cash up a till at the end of the day. Enter the opening float, the cash sales from your sales report and any cash paid out of the drawer, then count each note and coin. The calculator gives the counted cash, the cash you should have, the variance and whether the till is <strong>OVER</strong>, <strong>SHORT</strong> or <strong>BALANCED</strong> within the tolerance you set. It also works out the amount to bank, leaving the float for tomorrow, and which notes and coins to bank and which to keep. The denominations are editable, so it works with any currency.</p>
+<section class="tool" aria-label="Cash drawer and till count calculator">
+<div class="grid2">
+<div><label for="float">Opening float (cash in the till at the start)</label><input id="float" type="number" min="0" step="any" inputmode="decimal" value="200"></div>
+<div><label for="cashSales">Cash sales (from the sales report)</label><input id="cashSales" type="number" min="0" step="any" inputmode="decimal" value="1146.85"></div>
+<div><label for="payouts">Cash paid out of the till</label><input id="payouts" type="number" min="0" step="any" inputmode="decimal" value="62.5"></div>
+<div><label for="tolerance">Balanced if within (+/-)</label><input id="tolerance" type="number" min="0" step="any" inputmode="decimal" value="1"></div>
+</div>
+<div class="rows"><table id="den"><thead><tr><th>Note or coin value</th><th>Count</th><th>Subtotal</th><th>Bank</th><th>Keep in float</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<button type="button" id="clear">Clear counts</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oCounted">-</b><span id="lCounted">Counted cash</span></div>
+<div><b id="oExpected">-</b><span id="lExpected">Expected cash</span></div>
+<div><b id="oVariance">-</b><span id="lVariance">Variance (counted - expected)</span></div>
+<div><b id="oStatus">-</b><span id="lStatus">Result</span></div>
+<div><b id="oBank">-</b><span id="lBank">Amount to bank</span></div>
+</div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Counted cash</strong> = the sum of each note and coin value &times; its count. Amounts are added in cents, so 0.05 coins do not cause rounding drift.</li>
+<li><strong>Expected cash</strong> = opening float + cash sales &minus; cash paid out of the till (supplier payments, refunds in cash, wages advances with a slip).</li>
+<li><strong>Variance</strong> = counted &minus; expected. Within &plusmn; the tolerance is <strong>BALANCED</strong>; below that is <strong>SHORT</strong> and above it is <strong>OVER</strong>. Set the tolerance to 0 to require an exact match.</li>
+<li><strong>Amount to bank</strong> = counted cash &minus; the float, so the till starts tomorrow with the same float. If the till holds less than the float, nothing is banked and the shortfall is shown.</li>
+<li><strong>Bank and keep</strong>: the bank amount is made from the largest notes first, limited by what you counted, so the smaller notes and coins stay in the drawer as change. If the count cannot make the amount exactly, the calculator says so.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> The till opened with a <strong>200</strong> float, took 1,146.85 in cash sales and paid out 62.50, so <strong>1,284.35</strong> should be in the drawer. The count is 5 x 100, 6 x 50, 12 x 20, 9 x 10, 14 x 5, 20 x 2, 25 x 1, 22 x 0.50, 30 x 0.20, 15 x 0.10 and 9 x 0.05 = <strong>1,283.95</strong>. The variance is 1,283.95 &minus; 1,284.35 = <strong>&minus;0.40</strong>, within the 1.00 tolerance, so the till is <strong>BALANCED</strong>. The amount to bank is 1,283.95 &minus; 200 = <strong>1,083.95</strong>: all the 100s, 50s and 20s, four 10s and 3.95 in coins, leaving exactly 200 in smaller notes and coins.</p>
+<p class="meta">This calculator gives an arithmetic check, not accounting advice: follow your own business's cash-handling policy for who counts, sign-offs and how variances are recorded. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To set up the same cash-up sheet in a spreadsheet, read <a href="../posts/how-to-do-daily-cash-up-till-reconciliation-excel.html">how to do a daily cash up (till reconciliation) in Excel</a>. For a petty cash tin paid out against receipts rather than a till taking sales, use the <a href="petty-cash-calculator.html">petty cash reconciliation calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you work out how much cash should be in the till?</h3>
+<p>Expected cash = opening float + cash sales - cash paid out of the till. In the example the till started with a 200 float, took 1,146.85 in cash sales and paid out 62.50 for supplies, so 200 + 1,146.85 - 62.50 = 1,284.35 should be in the drawer. Take cash sales from the end-of-day sales report: total sales minus card and other non-cash payments.</p>
+<h3>What do over, short and balanced mean in a cash up?</h3>
+<p>The variance is counted cash minus expected cash. The example counts 1,283.95 against 1,284.35 expected, a variance of -0.40. With a tolerance of 1.00 either way that is BALANCED; with a tolerance of 0 it would be SHORT by 0.40. Short means less cash than the sales explain, for example wrong change or a payout with no slip. Over means more, for example a card sale rung up as cash.</p>
+<h3>How much cash do I bank at the end of the day?</h3>
+<p>Bank everything above the float: counted cash - float. In the example that is 1,283.95 - 200 = 1,083.95. Taking the largest notes first, 5 x 100, 6 x 50, 12 x 20 and 4 x 10 make 1,080, and 1 x 2, 1 x 1, 1 x 0.50, 2 x 0.20 and 1 x 0.05 make the last 3.95. The bank amount includes the 0.40 shortage, so record the variance rather than topping the bag up.</p>
+<h3>Which notes and coins should I keep as the float?</h3>
+<p>Keep the smaller notes and coins, because the first customers of the day need change. After banking the large notes, the example keeps 5 x 10, 14 x 5, 19 x 2, 24 x 1, 21 x 0.50, 28 x 0.20, 15 x 0.10 and 8 x 0.05: 50 + 70 + 38 + 24 + 10.50 + 5.60 + 1.50 + 0.40 = 200.00, exactly the float. Starting with the same float every day keeps each day's count comparable.</p>
+<p>To record every day's count for each register, with the card and other payment totals, a monthly over and short summary and a printable cash-up slip, the <a href="https://jhlabs.gumroad.com/" data-product="cashup">Daily Cash Up &amp; Till Reconciliation Sheet</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-do-daily-cash-up-till-reconciliation-excel.html">a daily cash up in Excel</a>, <a href="../posts/how-to-reconcile-petty-cash-cash-count-sheet-excel.html">how to reconcile petty cash</a>, <a href="../posts/online-shop-profit-tracker-excel-fees-cogs-net-profit.html">a shop profit tracker</a>, the <a href="petty-cash-calculator.html">petty cash reconciliation calculator</a>, the <a href="gst-vat-calculator.html">GST / VAT calculator</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="cashup-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=CashUpCalc,D=C.DEFAULTS,IN=['float','cashSales','payouts','tolerance'],OUT=['oCounted','oExpected','oVariance','oStatus','oBank'];
+var LBL={float:'the opening float (0 or more)',cashSales:'cash sales (0 or more)',payouts:'cash paid out (0 or more)',tolerance:'the tolerance (0 or more)',denoms:'the cash count (enter at least one note or coin)'};
+function m(x){return x==null||!isFinite(x)?'-':x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function sm(x){return Math.abs(x)<0.005?'0.00':(x>0?'+':'-')+m(Math.abs(x))}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td);return td}
+var tb=$('den').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['v','Note or coin '+(i+1)+' value'],['n','Note or coin '+(i+1)+' count']].forEach(function(x){var td=document.createElement('td'),el=document.createElement('input');el.type='number';el.min='0';el.step='any';el.inputMode='decimal';el.id=x[0]+i;el.setAttribute('aria-label',x[1]);td.appendChild(el);tr.appendChild(td)});
+['sub','bk','kp'].forEach(function(p){cell(tr,'').id=p+i});tb.appendChild(tr)}
+function read(){var o={denoms:[]};IN.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.denoms.push({value:$('v'+i).value,count:$('n'+i).value});return o}
+function update(){var r=C.calculate(read()),tf=$('den').tFoot;tf.innerHTML='';for(var i=0;i<C.MAX;i++)$('sub'+i).textContent=$('bk'+i).textContent=$('kp'+i).textContent='';
+$('oVariance').className=$('oStatus').className='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^den\d/.test(e)?'count row '+e.slice(3)+' (value above 0, count a whole number 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+r.rows.forEach(function(x){$('sub'+(x.row-1)).textContent=m(x.subtotal)});
+r.split.forEach(function(x){$('bk'+(x.row-1)).textContent=x.bank?x.bank+' ('+m(x.bankAmount)+')':'-';$('kp'+(x.row-1)).textContent=x.keep?x.keep+' ('+m(x.keepAmount)+')':'-'});
+var tr=document.createElement('tr');['Total','',m(r.counted),m(r.bankMade),m(r.keep)].forEach(function(x){cell(tr,x)});tf.appendChild(tr);
+$('oCounted').textContent=m(r.counted);$('lCounted').textContent='Counted cash ('+r.pieces.toLocaleString()+' notes and coins)';
+$('oExpected').textContent=m(r.expected);$('lExpected').textContent='Expected cash ('+m(r.float)+' float + '+m(r.cashSales)+' cash sales - '+m(r.payouts)+' paid out)';
+$('oVariance').textContent=sm(r.variance);$('lVariance').textContent='Variance (counted - expected'+(r.variancePct!=null&&Math.abs(r.variance)>=0.005?', '+(Math.round(r.variancePct*100)/100).toFixed(2)+'% of cash sales':'')+')';
+$('oStatus').textContent=r.status;$('lStatus').textContent=r.tolerance>0?'Result (balanced if within +/- '+m(r.tolerance)+')':'Result (exact match required)';
+if(r.status!=='BALANCED')$('oVariance').className=$('oStatus').className='warn';
+$('oBank').textContent=m(r.toBank);$('lBank').textContent=r.floatShort>0?'Amount to bank (the till is '+m(r.floatShort)+' below the float: nothing to bank)':'Amount to bank (counted - '+m(r.float)+' float)';
+var s=r.status==='SHORT'?'Short by '+m(-r.variance)+': recount, then look for wrong change, a payout with no slip or a cash refund not recorded. ':r.status==='OVER'?'Over by '+m(r.variance)+': look for a card or account sale rung up as cash, or a payout recorded twice. ':Math.abs(r.variance)>=0.005?'Balanced within the tolerance, with a '+sm(r.variance)+' difference to record. ':'Balanced to the cent. ';
+s+=r.exact?(r.toBank>0?'Bank the notes and coins in the Bank column and keep '+m(r.keep)+' in the till as the float.':'Keep everything in the till.'):'The counted notes and coins cannot make exactly '+m(r.toBank)+': bank '+m(r.bankMade)+' and keep '+m(r.keep)+', or swap some coins for notes first.';
+$('note').textContent=s}
+function set(v){IN.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.denoms||[])[i]||{};$('v'+i).value=x.value==null?'':x.value;$('n'+i).value=x.count==null?'':x.count}update()}
+$('clear').onclick=function(){for(var i=0;i<C.MAX;i++)$('n'+i).value='';update()};$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

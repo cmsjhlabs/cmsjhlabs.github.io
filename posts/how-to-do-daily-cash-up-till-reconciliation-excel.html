@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Do a Daily Cash Up (Till Reconciliation) in Excel</title>
+<meta name="description" content="Daily cash up in Excel: count notes and coins with SUMPRODUCT, expected cash from float, sales and payouts, OVER, SHORT or BALANCED and the amount to bank.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-do-daily-cash-up-till-reconciliation-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Do a Daily Cash Up (Till Reconciliation) in Excel | JH Labs">
+<meta property="og:description" content="Daily cash up in Excel: count notes and coins with SUMPRODUCT, expected cash from float, sales and payouts, OVER, SHORT or BALANCED and the amount to bank.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-do-daily-cash-up-till-reconciliation-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Do a Daily Cash Up (Till Reconciliation) in Excel",
+ "description": "Daily cash up in Excel: count notes and coins with SUMPRODUCT, expected cash from float, sales and payouts, OVER, SHORT or BALANCED and the amount to bank.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-do-daily-cash-up-till-reconciliation-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for expected cash in a till?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the opening float in B1, cash sales in B5 and cash paid out in B6, expected cash is =B1+B5-B6. In the example that is 200 + 1,146.85 - 62.50 = 1,284.35. If your sales report only gives total sales, work out cash sales first with =B2-B3-B4: total sales minus card and other non-cash payments."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total a note and coin count in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "List the values in A10:A20 and the counts in B10:B20, then use =ROUND(SUMPRODUCT(A10:A20,B10:B20),2). SUMPRODUCT multiplies each value by its count and adds the results; ROUND removes the tiny floating-point remainders that 0.05 and 0.10 coins can leave. The example count comes to 1,283.95."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show OVER, SHORT or BALANCED in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the variance in B24 with =ROUND(B22-B23,2) and the tolerance in B7, then use =IF(ABS(B24)<=B7,\"BALANCED\",IF(B24<0,\"SHORT\",\"OVER\")). A variance of -0.40 with a 1.00 tolerance shows BALANCED; set the tolerance to 0 and the same till shows SHORT."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I bank after a cash up?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bank the counted cash minus the float, =MAX(0,B22-B1), so the till starts the next day with the same float. In the example that is 1,283.95 - 200 = 1,083.95. Bank what you counted, not what the report says you should have, and record any variance separately."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Do a Daily Cash Up (Till Reconciliation) in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>A cash up is the end-of-day check that the money in the till matches the sales. You count the notes and coins, work out what should be there from the float, the cash sales and anything paid out, and compare the two. Done every day, it catches wrong change, missing payout slips and keying mistakes while people still remember the shift. This guide builds a one-page cash-up sheet in Excel, with the amount to bank and the float to leave for tomorrow. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/cash-drawer-till-count-calculator.html">Cash Drawer &amp; Till Count Calculator</a> takes the float, cash sales, payouts and a note and coin count, and gives the variance, OVER, SHORT or BALANCED, the amount to bank and which notes and coins to keep as the float.</p></aside>
+
+<h2>The example day</h2>
+<p>A small cafe opens each day with a <strong>200</strong> float in the till. At closing, the sales report shows total sales of 3,512.40: 2,301.05 by card and 64.50 in gift vouchers, which leaves <strong>1,146.85</strong> in cash sales. During the day, 62.50 was taken from the till to pay for a milk delivery, with the receipt put in the drawer. The cafe treats a difference of up to 1.00 either way as balanced.</p>
+
+<h2>Step 1: lay out the inputs</h2>
+<p>Put the day's figures at the top of a sheet: the opening float in B1, total sales in B2, card payments in B3, other non-cash payments (vouchers, accounts, delivery apps) in B4, cash sales in B5, cash paid out in B6 and the tolerance in B7.</p>
+<pre><code>B5  Cash sales:   =B2-B3-B4</code></pre>
+<p>That gives 3,512.40 &minus; 2,301.05 &minus; 64.50 = 1,146.85. If your sales report already shows cash sales on its own line, type it straight into B5. Cash refunds handed back over the counter belong in B6 with the payouts, unless the report has already taken them off the cash sales figure; count them once, not twice.</p>
+
+<h2>Step 2: the note and coin count</h2>
+<p>List each note and coin value down A10:A20, largest first, and type how many of each you counted in B10:B20. Column C shows each subtotal:</p>
+<pre><code>C10  Subtotal:        =A10*B10
+B22  Counted cash:    =ROUND(SUMPRODUCT(A10:A20,B10:B20),2)</code></pre>
+<table>
+<thead><tr><th>Value</th><th>Count</th><th>Subtotal</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>5</td><td>500.00</td></tr>
+<tr><td>50</td><td>6</td><td>300.00</td></tr>
+<tr><td>20</td><td>12</td><td>240.00</td></tr>
+<tr><td>10</td><td>9</td><td>90.00</td></tr>
+<tr><td>5</td><td>14</td><td>70.00</td></tr>
+<tr><td>2</td><td>20</td><td>40.00</td></tr>
+<tr><td>1</td><td>25</td><td>25.00</td></tr>
+<tr><td>0.50</td><td>22</td><td>11.00</td></tr>
+<tr><td>0.20</td><td>30</td><td>6.00</td></tr>
+<tr><td>0.10</td><td>15</td><td>1.50</td></tr>
+<tr><td>0.05</td><td>9</td><td>0.45</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>167</strong></td><td><strong>1,283.95</strong></td></tr>
+</tbody>
+</table>
+<p>SUMPRODUCT multiplies each value by its count and adds the results in one step. ROUND matters because Excel stores 0.10 and 0.05 as binary fractions, so a long count can come out as 1283.9499999. Change the values in column A to match your own currency's notes and coins.</p>
+
+<h2>Step 3: expected cash and the variance</h2>
+<pre><code>B23  Expected cash:   =B1+B5-B6
+B24  Variance:        =ROUND(B22-B23,2)</code></pre>
+<p>Expected cash is 200 + 1,146.85 &minus; 62.50 = <strong>1,284.35</strong>. The count is 1,283.95, so the variance is 1,283.95 &minus; 1,284.35 = <strong>&minus;0.40</strong>. A negative variance means less cash than the sales explain; a positive one means more.</p>
+<p>Keep the float inside both figures. It is tempting to take the float out first and compare the rest with cash sales, but then a float that was short in the morning looks like a shortage in today's sales.</p>
+
+<h2>Step 4: OVER, SHORT or BALANCED</h2>
+<pre><code>B25  Result:   =IF(ABS(B24)&lt;=B7,"BALANCED",IF(B24&lt;0,"SHORT","OVER"))</code></pre>
+<p>With a 1.00 tolerance, &minus;0.40 shows <strong>BALANCED</strong>. Set B7 to 0 and the same till shows <strong>SHORT</strong>. Keep the tolerance small and record every variance anyway: a till 0.90 short every day is over 300 short in a year. A conditional format that turns B25 red when it is not "BALANCED" makes the result hard to miss.</p>
+
+<h2>Step 5: the amount to bank and the float to keep</h2>
+<pre><code>B26  Amount to bank:   =MAX(0,B22-B1)</code></pre>
+<p>Bank everything above the float: 1,283.95 &minus; 200 = <strong>1,083.95</strong>. Bank what you counted, not what the report says you should have. The 0.40 shortage stays visible as a variance instead of being quietly covered from someone's pocket. If the count is below the float, MAX returns 0 and the till needs topping up before tomorrow.</p>
+<p>Which notes go to the bank? Take the largest first, so the smaller notes and coins stay in the drawer as change. Add three columns next to the count: E is what is still left to bank before each row, D is how many of that note or coin to bank, F is how many to keep.</p>
+<pre><code>E10  Left to bank:   =B26
+E11  Left to bank:   =ROUND(E10-A10*D10,2)   (fill down to E20)
+D10  Bank:           =MIN(B10,INT(ROUND(E10/A10,6)))   (fill down)
+F10  Keep:           =B10-D10   (fill down)
+B27  Float kept:     =ROUND(SUMPRODUCT(A10:A20,F10:F20),2)</code></pre>
+<p>The ROUND inside INT stops 0.15 / 0.05 from coming out as 2.9999 and losing a coin. In the example, the bank takes all five 100s, six 50s and twelve 20s (1,040) and four 10s (1,080), then 1 x 2, 1 x 1, 1 x 0.50, 2 x 0.20 and 1 x 0.05 for the last 3.95. The till keeps 5 x 10, 14 x 5, 19 x 2, 24 x 1, 21 x 0.50, 28 x 0.20, 15 x 0.10 and 8 x 0.05, which is exactly <strong>200.00</strong>. If the last row of column E does not reach 0, the counted coins cannot make the amount exactly; bank a little less and keep a little more, or swap coins for a note.</p>
+
+<h2>Step 6: keep a daily log</h2>
+<p>One sheet per day is fine for printing, but the pattern only shows up over weeks. Copy each day's result to a Log sheet with the date in column A, the register in B, who counted in C, counted cash in D, expected cash in E, the variance in F and the result in G. Then a summary for a month that starts on the date in J1:</p>
+<pre><code>Net variance:    =SUMIFS(Log!F:F,Log!A:A,"&gt;="&amp;J1,Log!A:A,"&lt;="&amp;EOMONTH(J1,0))
+Days short:      =COUNTIFS(Log!G:G,"SHORT",Log!A:A,"&gt;="&amp;J1,Log!A:A,"&lt;="&amp;EOMONTH(J1,0))</code></pre>
+<p>Add the register to the criteria to compare tills.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Payouts without a slip.</strong> Every note taken out of the till needs a receipt or a signed slip in the drawer, or it turns into a shortage.</li>
+<li><strong>Counting during trading.</strong> Count after the last sale, or take the drawer out and swap in a fresh float, so sales do not change the figure while you count.</li>
+<li><strong>Topping up shortages.</strong> Putting money in to make the till balance hides the problem. Record the variance and look for the cause.</li>
+<li><strong>Petty cash in the till.</strong> A separate petty cash tin paid out against receipts is reconciled differently; see <a href="how-to-reconcile-petty-cash-cash-count-sheet-excel.html">how to reconcile petty cash</a>.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for expected cash in a till?</h3>
+<p>With the opening float in B1, cash sales in B5 and cash paid out in B6, expected cash is =B1+B5-B6. In the example that is 200 + 1,146.85 - 62.50 = 1,284.35. If your sales report only gives total sales, work out cash sales first with =B2-B3-B4: total sales minus card and other non-cash payments.</p>
+<h3>How do I total a note and coin count in Excel?</h3>
+<p>List the values in A10:A20 and the counts in B10:B20, then use =ROUND(SUMPRODUCT(A10:A20,B10:B20),2). SUMPRODUCT multiplies each value by its count and adds the results; ROUND removes the tiny floating-point remainders that 0.05 and 0.10 coins can leave. The example count comes to 1,283.95.</p>
+<h3>How do I show OVER, SHORT or BALANCED in Excel?</h3>
+<p>Put the variance in B24 with =ROUND(B22-B23,2) and the tolerance in B7, then use =IF(ABS(B24)&lt;=B7,"BALANCED",IF(B24&lt;0,"SHORT","OVER")). A variance of -0.40 with a 1.00 tolerance shows BALANCED; set the tolerance to 0 and the same till shows SHORT.</p>
+<h3>How much should I bank after a cash up?</h3>
+<p>Bank the counted cash minus the float, =MAX(0,B22-B1), so the till starts the next day with the same float. In the example that is 1,283.95 - 200 = 1,083.95. Bank what you counted, not what the report says you should have, and record any variance separately.</p>
+
+<h2>Check a till in seconds</h2>
+<p>To count a drawer without building the sheet, use the free <a href="../tools/cash-drawer-till-count-calculator.html">Cash Drawer &amp; Till Count Calculator</a>. To log every day's count for up to four registers with card and other payment totals, a monthly over and short summary and a printable cash-up slip, the <a href="https://jhlabs.gumroad.com/" data-product="cashup">Daily Cash Up &amp; Till Reconciliation Sheet</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The cafe and its figures are an illustrative example. This is an arithmetic method, not accounting advice: follow your own business's cash-handling policy.</p>
+
+<aside class="note"><p>Related: <a href="how-to-reconcile-petty-cash-cash-count-sheet-excel.html">how to reconcile petty cash</a>, <a href="online-shop-profit-tracker-excel-fees-cogs-net-profit.html">a shop profit tracker in Excel</a>, <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT examples</a>, <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding in Excel</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

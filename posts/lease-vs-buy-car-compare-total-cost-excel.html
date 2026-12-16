@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lease vs Buy a Car: How to Compare Total Cost in Excel</title>
+<meta name="description" content="Compare leasing, buying with cash and a car loan in Excel: total cost over the same years with PMT and FV, resale value, buyout and cost per month.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/lease-vs-buy-car-compare-total-cost-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Lease vs Buy a Car: How to Compare Total Cost in Excel | JH Labs">
+<meta property="og:description" content="Compare leasing, buying with cash and a car loan in Excel: total cost over the same years with PMT and FV, resale value, buyout and cost per month.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/lease-vs-buy-car-compare-total-cost-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Lease vs Buy a Car: How to Compare Total Cost in Excel",
+ "description": "Compare leasing, buying with cash and a car loan in Excel: total cost over the same years with PMT and FV, resale value, buyout and cost per month.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/lease-vs-buy-car-compare-total-cost-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I compare leasing and buying a car in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick one horizon, such as 5 years, and add up everything each option costs over it: upfront amounts, payments, any buyout or balance still owed, and the running costs, then take off the resale value of a car you own at the end. In the example that gives 35,500 for cash, 41,361.48 for a loan and 39,720 for a lease that is bought out, so cash is the cheapest estimate by 4,220."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a car loan payment?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =PMT(rate/12,months,-amount borrowed). For a 32,000 car with a 5,000 deposit, =PMT(7.5%/12,60,-27000) returns 541.02 a month. Over 60 months that is 32,461.48, of which 32,461.48 - 27,000 = 5,461.48 is interest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if I sell the car before the loan is paid off?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the balance still owed, because it is paid off from the sale. =FV(B7/12,B2*12,E2,-(B1-B6)) gives the balance after the payments made so far. Keeping the example car for 3 years, 36 payments of 541.02 leave 12,022.88 owed. Payments and payoff together come to 31,499.76, so with a 19,000 resale value the loan costs 5,400 + 31,499.76 + 10,500 - 19,000 = 28,399.76."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does a lease look expensive over a longer horizon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If you hand a lease back, you own nothing at the end, and a horizon longer than the lease needs another lease. Over 5 years, two 36-month leases cost 2 x (2,000 + 36 x 520) = 41,440 before running costs, and the second runs 12 months past the horizon. Compare over a multiple of the lease term: over 3 years the hand-back lease costs 2,000 + 18,720 + 10,500 = 31,220."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Lease vs Buy a Car: How to Compare Total Cost in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Car offers are built to be compared by the monthly payment, which is the one number that tells you least. A lease can have a lower monthly payment than a loan and still cost more, because at the end you either hand the car back with nothing to show for it or pay a lump sum to keep it. The fair comparison is the <strong>total cost over the same number of years</strong>, with the value of the car you still own at the end taken off. This guide builds that comparison in Excel for three options: pay cash, take a car loan or lease. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/car-lease-vs-buy-calculator.html">Car Lease vs Buy Calculator</a> takes the price, your horizon, a resale estimate, running costs and the loan and lease offers, and gives the total cost of each option, the cost per month and the cheapest.</p></aside>
+
+<h2>The example</h2>
+<p>The car costs <strong>32,000</strong> drive-away. The plan is to keep it for <strong>5 years</strong> and then sell it, for an estimated <strong>14,000</strong>. Insurance, fuel, servicing and registration come to about 3,500 a year. There are three ways to pay:</p>
+<ul>
+<li><strong>Cash</strong>: pay 32,000 today.</li>
+<li><strong>Loan</strong>: 5,000 deposit, borrow 27,000 at 7.5% a year over 60 months, with 400 in fees.</li>
+<li><strong>Lease</strong>: 2,000 upfront and 520 a month for 36 months, with the option to buy the car at the end for 15,500.</li>
+</ul>
+
+<h2>Step 1: lay out the inputs</h2>
+<p>Put the shared figures at the top: price in B1, years in B2, resale value in B3 and running costs per year in B4. Loan details go in B6 (deposit), B7 (rate, formatted as a percentage), B8 (term in months) and B9 (fees). Lease details go in B11 (monthly payment), B12 (upfront), B13 (term in months) and B14 (buyout price). Then work out the running costs once, because they apply to every option:</p>
+<pre><code>B16  Running costs:   =B4*B2</code></pre>
+<p>That is 3,500 &times; 5 = 17,500, the same for every option.</p>
+
+<h2>Step 2: the cash option</h2>
+<pre><code>B20  Cash total:   =B1+B16-B3</code></pre>
+<p>32,000 + 17,500 &minus; 14,000 = <strong>35,500</strong>. The resale value is taken off because you still own something worth about 14,000 at the end. Leaving it out is the most common reason lease vs buy comparisons go wrong.</p>
+
+<h2>Step 3: the loan option</h2>
+<pre><code>E2  Monthly payment:      =PMT(B7/12,B8,-(B1-B6))
+E3  Payments made:        =E2*MIN(B8,B2*12)
+E4  Still owed at end:    =IF(B8&lt;=B2*12,0,FV(B7/12,B2*12,E2,-(B1-B6)))
+B21 Loan total:           =B6+B9+E3+E4+B16-B3</code></pre>
+<p>PMT gives <strong>541.02</strong> a month on 27,000 at 7.5% over 60 months. All 60 payments fall inside the 5 years, so E3 is all 60 payments, 32,461.48 (Excel uses the unrounded payment), of which 5,461.48 is interest, and nothing is still owed. The total is 5,000 + 400 + 32,461.48 + 17,500 &minus; 14,000 = <strong>41,361.48</strong>.</p>
+<p>E4 matters when the loan is longer than your horizon. If you sell the car after 3 years, FV returns the balance after 36 payments, <strong>12,022.88</strong>, which comes out of the sale. With an estimated 19,000 resale value after 3 years, the 36 payments (19,476.89) and the payoff together come to 31,499.76, and the loan costs 5,400 + 31,499.76 + 10,500 &minus; 19,000 = 28,399.76.</p>
+
+<h2>Step 4: the lease option</h2>
+<p>A lease ends in one of two ways, and they need different formulas.</p>
+<pre><code>B22 Lease, then buy:     =B12+B11*B13+B14+B16-B3
+B23 Lease, hand back:    =ROUNDUP(B2*12/B13,0)*(B12+B11*B13)+B16</code></pre>
+<p><strong>Buy at the end</strong>: 2,000 + 36 &times; 520 = 20,720 for the lease, then the 15,500 buyout, then two more years of ownership before selling for 14,000. The total is 2,000 + 18,720 + 15,500 + 17,500 &minus; 14,000 = <strong>39,720</strong>.</p>
+<p><strong>Hand it back</strong>: you own nothing at the end, so there is no resale value to take off. A 5-year horizon needs a second lease after 36 months, and ROUNDUP counts it. Two leases cost 2 &times; 20,720 = 41,440, plus 17,500 running costs = <strong>58,940</strong>. The second lease runs 12 months past the horizon, and those payments are still owed, which makes this option look worse than it is. For a like-for-like answer, use a horizon that is a multiple of the lease term. Over 3 years, the hand-back lease costs 2,000 + 18,720 + 10,500 = 31,220.</p>
+<p>The B22 formula assumes the lease ends within your horizon. If the lease is longer than your horizon, you cannot buy it out in time, so use the hand-back formula for it.</p>
+
+<h2>Step 5: cost per month and the cheapest</h2>
+<pre><code>C20  Per month:        =B20/($B$2*12)
+B25  Cheapest:         =INDEX(A20:A22,MATCH(MIN(B20:B22),B20:B22,0))
+B26  Difference:       =SMALL(B20:B22,2)-MIN(B20:B22)</code></pre>
+<table>
+<thead><tr><th>Option (5 years)</th><th>Total cost</th><th>Per month</th></tr></thead>
+<tbody>
+<tr><td>Buy with cash</td><td>35,500.00</td><td>591.67</td></tr>
+<tr><td>Lease, then buy</td><td>39,720.00</td><td>662.00</td></tr>
+<tr><td>Buy with a loan</td><td>41,361.48</td><td>689.36</td></tr>
+</tbody>
+</table>
+<p>Cash is the cheapest estimate, <strong>4,220</strong> less than the lease and 5,861.48 less than the loan. The cost per month is the total spread across the 60 months, so it includes running costs and the resale value; it is not the payment you would make. The shared 17,500 of running costs does not change the ranking.</p>
+
+<h2>What changes the answer</h2>
+<ul>
+<li><strong>The resale estimate.</strong> A car worth 2,000 less at the end adds 2,000 to every option you own at the end, but not to a lease you hand back. Try a low and a high figure.</li>
+<li><strong>Interest on your cash.</strong> Paying 32,000 today means that money cannot earn interest elsewhere. This sheet does not include that, so the real gap between cash and a loan is smaller than it looks when savings rates are high.</li>
+<li><strong>The lease buyout.</strong> If the buyout is above what the car will be worth, buying it out costs more than handing it back and buying a similar used car.</li>
+<li><strong>What is included.</strong> Some leases include servicing or tyres, and some have distance limits with a charge per extra km or mile. Adjust that option's figures, not the shared running costs.</li>
+</ul>
+<p>The running costs themselves are worth estimating properly; <a href="how-much-does-it-cost-to-own-a-car-formula.html">how much it costs to own a car</a> breaks them down. For more on PMT and splitting payments into interest and principal, see <a href="excel-pmt-ipmt-ppmt-loan-payment-formulas.html">PMT, IPMT and PPMT loan formulas</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I compare leasing and buying a car in Excel?</h3>
+<p>Pick one horizon, such as 5 years, and add up everything each option costs over it: upfront amounts, payments, any buyout or balance still owed, and the running costs, then take off the resale value of a car you own at the end. In the example that gives 35,500 for cash, 41,361.48 for a loan and 39,720 for a lease that is bought out, so cash is the cheapest estimate by 4,220.</p>
+<h3>What is the Excel formula for a car loan payment?</h3>
+<p>Use =PMT(rate/12,months,-amount borrowed). For a 32,000 car with a 5,000 deposit, =PMT(7.5%/12,60,-27000) returns 541.02 a month. Over 60 months that is 32,461.48, of which 32,461.48 - 27,000 = 5,461.48 is interest.</p>
+<h3>What if I sell the car before the loan is paid off?</h3>
+<p>Add the balance still owed, because it is paid off from the sale. =FV(B7/12,B2*12,E2,-(B1-B6)) gives the balance after the payments made so far. Keeping the example car for 3 years, 36 payments of 541.02 leave 12,022.88 owed. Payments and payoff together come to 31,499.76, so with a 19,000 resale value the loan costs 5,400 + 31,499.76 + 10,500 - 19,000 = 28,399.76.</p>
+<h3>Why does a lease look expensive over a longer horizon?</h3>
+<p>If you hand a lease back, you own nothing at the end, and a horizon longer than the lease needs another lease. Over 5 years, two 36-month leases cost 2 x (2,000 + 36 x 520) = 41,440 before running costs, and the second runs 12 months past the horizon. Compare over a multiple of the lease term: over 3 years the hand-back lease costs 2,000 + 18,720 + 10,500 = 31,220.</p>
+
+<h2>Compare your own offers</h2>
+<p>To try different horizons, resale values and offers without building the sheet, use the free <a href="../tools/car-lease-vs-buy-calculator.html">Car Lease vs Buy Calculator</a>. To compare up to four cash, loan and lease offers with distance allowances, rising running costs, a year-by-year table and a full loan schedule, the <a href="https://jhlabs.gumroad.com/" data-product="carlease">Car Lease vs Buy vs Loan Comparison Calculator</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The car and its figures are an illustrative example. The totals are estimates based on the figures entered, not financial advice: check the actual loan and lease contracts before you decide.</p>
+
+<aside class="note"><p>Related: <a href="how-much-does-it-cost-to-own-a-car-formula.html">how much it costs to own a car</a>, <a href="excel-pmt-ipmt-ppmt-loan-payment-formulas.html">PMT, IPMT and PPMT loan formulas</a>, <a href="loan-amortization-schedule-excel-extra-payments.html">a loan amortization schedule in Excel</a>, <a href="loan-repayment-formula-pmt-extra-payments.html">the loan repayment formula</a>, <a href="straight-line-vs-declining-balance-depreciation-excel.html">depreciation in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

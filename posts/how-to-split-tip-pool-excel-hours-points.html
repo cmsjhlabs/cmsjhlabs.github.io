@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Split a Tip Pool in Excel (by Hours or Points)</title>
+<meta name="description" content="Split a tip pool in Excel by hours, by role points x hours or equally: card fees, ROUNDDOWN to the cent, the leftover cents and tips per hour, with an example.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-split-tip-pool-excel-hours-points.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Split a Tip Pool in Excel (by Hours or Points) | JH Labs">
+<meta property="og:description" content="Split a tip pool in Excel by hours, by role points x hours or equally: card fees, ROUNDDOWN to the cent, the leftover cents and tips per hour, with an example.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-split-tip-pool-excel-hours-points.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Split a Tip Pool in Excel (by Hours or Points)",
+ "description": "Split a tip pool in Excel by hours, by role points x hours or equally: card fees, ROUNDDOWN to the cent, the leftover cents and tips per hour, with an example.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-split-tip-pool-excel-hours-points.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula to split tips by hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the pool in B5 and hours in D8:D13, each share is =ROUNDDOWN($B$5*D8/SUM($D$8:$D$13),2). For a pool of 2,453.50 and 36.5 hours in total, 8 hours gives 2,453.50 x 8 / 36.5 = 537.7534, which rounds down to 537.75."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I split tips by role points in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out point-hours in column E with =C8*D8 (points x hours), then share the pool by point-hours: =ROUNDDOWN($B$5*E8/SUM($E$8:$E$13),2). With 30 point-hours in total, a server on 8 hours (8 point-hours) gets 2,453.50 x 8 / 30 = 654.2667, rounded down to 654.26."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why use ROUNDDOWN instead of ROUND for tip shares?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ROUND can push the total of the shares a cent or two above the pool, which you cannot pay out. ROUNDDOWN never does, and the gap is shown by =B5-SUM(F8:F13). In the example the shares total 2,453.48, leaving 0.02 to carry forward."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I deduct card fees from tips in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the fee from the card tips only: =ROUND(B2*B3,2), with card tips in B2 and the fee rate in B3. 1,860 at 2.5% is 46.50, so the pool is =B1+B2-B4 = 640 + 1,860 - 46.50 = 2,453.50. Whether you may deduct fees depends on local rules, so check them first."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Split a Tip Pool in Excel (by Hours or Points)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>A tip pool collects the tips from a shift or a week and shares them between the team instead of leaving each person to keep their own. The hard part is not the idea but the arithmetic at the end of a long night: card fees, different roles, people who worked half a shift and shares that never quite add up to the pool. This guide builds a small Excel sheet that does it the same way every time, by hours, by role points &times; hours, or equally. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/tip-pool-calculator.html">Tip Pool Calculator</a> takes cash and card tips, an optional card fee and up to 20 staff with points and hours, and gives each person's share to the cent, their tips per hour and the leftover cents.</p></aside>
+
+<p><strong>First, check the rules.</strong> Tip pooling is regulated in many places. Rules can limit who may share in a pool (managers and owners are often excluded), whether card fees can be taken from tips, and how tips must be paid and recorded. The formulas below do the arithmetic; they do not tell you what is allowed where you are.</p>
+
+<h2>The example shift</h2>
+<p>A restaurant took <strong>640</strong> in cash tips and <strong>1,860</strong> in card tips on a Saturday. The card processor charges 2.5%, and the business deducts that fee from the card tips (where that is allowed). Six people share the pool:</p>
+<table>
+<thead><tr><th>Name</th><th>Role</th><th>Points</th><th>Hours</th></tr></thead>
+<tbody>
+<tr><td>Ana</td><td>Server</td><td>1</td><td>8</td></tr>
+<tr><td>Ben</td><td>Server</td><td>1</td><td>6.5</td></tr>
+<tr><td>Chloe</td><td>Bartender</td><td>1</td><td>7</td></tr>
+<tr><td>Dev</td><td>Busser</td><td>0.5</td><td>6</td></tr>
+<tr><td>Eli</td><td>Host</td><td>0.5</td><td>5</td></tr>
+<tr><td>Fran</td><td>Food runner</td><td>0.75</td><td>4</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td></td><td><strong>36.5</strong></td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: the pool after card fees</h2>
+<p>Put the cash tips in B1, the card tips in B2 and the fee rate in B3 (formatted as a percentage). Then:</p>
+<pre><code>B4  Card fee:    =ROUND(B2*B3,2)
+B5  Tip pool:    =B1+B2-B4</code></pre>
+<p>The fee applies only to the card tips: 1,860 &times; 2.5% = <strong>46.50</strong>. The pool is 640 + 1,860 &minus; 46.50 = <strong>2,453.50</strong>. If you do not deduct fees, put 0 in B3 and the formulas still work. A common mistake is to take the fee from the whole pool, which charges staff a fee on cash that never went through a card machine.</p>
+
+<h2>Step 2: the staff table</h2>
+<p>List the staff from row 8: name in A, role in B, points in C and hours in D. Keep the point values on a small Roles table (Role, Points) so they are set once and not typed by hand each shift, and look them up:</p>
+<pre><code>C8  Points:   =XLOOKUP(B8,Roles[Role],Roles[Points],1)
+C8  (older Excel):   =IFERROR(VLOOKUP(B8,$J$2:$K$8,2,FALSE),1)</code></pre>
+<p>The last argument returns 1 if a role is missing from the table, so a new role does not break the sheet. If hours come from a time sheet across several shifts, total them per person with <code>=SUMIFS(Shifts[Hours],Shifts[Name],A8)</code>.</p>
+
+<h2>Step 3: split by hours</h2>
+<p>The simplest fair split gives each person the same rate for every hour worked:</p>
+<pre><code>F8  Share by hours:   =ROUNDDOWN($B$5*D8/SUM($D$8:$D$13),2)</code></pre>
+<p>The pool is worth 2,453.50 / 36.5 = 67.2192 per hour. Ana's 8 hours give 537.7534, which rounds down to <strong>537.75</strong>. Fill the formula down to row 13:</p>
+<table>
+<thead><tr><th>Name</th><th>Hours</th><th>Share by hours</th></tr></thead>
+<tbody>
+<tr><td>Ana</td><td>8</td><td>537.75</td></tr>
+<tr><td>Ben</td><td>6.5</td><td>436.92</td></tr>
+<tr><td>Chloe</td><td>7</td><td>470.53</td></tr>
+<tr><td>Dev</td><td>6</td><td>403.31</td></tr>
+<tr><td>Eli</td><td>5</td><td>336.09</td></tr>
+<tr><td>Fran</td><td>4</td><td>268.87</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>36.5</strong></td><td><strong>2,453.47</strong></td></tr>
+</tbody>
+</table>
+<p>Splitting by hours treats every role the same. That suits a team where everyone does a bit of everything, but many restaurants want front-of-house roles that take the orders to get a larger share.</p>
+
+<h2>Step 4: split by points &times; hours</h2>
+<p>A points system gives each role a weight. Multiply the points by the hours to get <em>point-hours</em> and share the pool by those instead:</p>
+<pre><code>E8  Point-hours:          =C8*D8
+F8  Share by points:      =ROUNDDOWN($B$5*E8/SUM($E$8:$E$13),2)
+G8  Tips per hour:        =IF(D8=0,"",F8/D8)</code></pre>
+<p>The point-hours are 8, 6.5, 7, 3, 2.5 and 3, a total of <strong>30</strong>, so each point-hour is worth 2,453.50 / 30 = 81.7833.</p>
+<table>
+<thead><tr><th>Name</th><th>Point-hours</th><th>Share by points</th><th>Tips per hour</th></tr></thead>
+<tbody>
+<tr><td>Ana</td><td>8</td><td>654.26</td><td>81.78</td></tr>
+<tr><td>Ben</td><td>6.5</td><td>531.59</td><td>81.78</td></tr>
+<tr><td>Chloe</td><td>7</td><td>572.48</td><td>81.78</td></tr>
+<tr><td>Dev</td><td>3</td><td>245.35</td><td>40.89</td></tr>
+<tr><td>Eli</td><td>2.5</td><td>204.45</td><td>40.89</td></tr>
+<tr><td>Fran</td><td>3</td><td>245.35</td><td>61.34</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>30</strong></td><td><strong>2,453.48</strong></td><td></td></tr>
+</tbody>
+</table>
+<p>A full-point role earns 81.78 an hour and a half-point role half that. Compared with the hours split, Ana gains 116.51 and Dev gives up 157.96. Which is fairer is a decision for the team, and the point values are the lever. Agree them in advance and write them down, so nobody is surprised at the end of the shift.</p>
+
+<h2>Step 5: an equal split</h2>
+<pre><code>F8  Equal share:   =ROUNDDOWN($B$5/COUNTA($A$8:$A$13),2)</code></pre>
+<p>Six people share 2,453.50, so each gets 408.9167, rounded down to <strong>408.91</strong>. An equal split is simple but ignores hours: Fran's 4 hours earn the same as Ana's 8, which works out to 102.23 an hour against 51.11.</p>
+
+<h2>Step 6: one sheet for all three methods</h2>
+<p>Put the method in B6 with a drop-down list (Data &gt; Data Validation &gt; List: <code>Hours,Points,Equal</code>) and use one weight column:</p>
+<pre><code>E8  Weight:   =CHOOSE(MATCH($B$6,{"Hours","Points","Equal"},0),D8,C8*D8,IF(A8="",0,1))
+F8  Share:    =ROUNDDOWN($B$5*E8/SUM($E$8:$E$27),2)</code></pre>
+<p>Extending the ranges to row 27 gives room for 20 people; blank rows have a weight of 0 and get nothing.</p>
+
+<h2>Step 7: the leftover cents</h2>
+<pre><code>B15  Paid out:     =SUM(F8:F27)
+B16  Left over:    =B5-B15</code></pre>
+<p>Rounding every share down means the total can be a few cents short of the pool, never over. In the points split the shares total 2,453.48 and <strong>0.02</strong> is left; by hours, 0.03; equally, 0.04. With ROUND instead of ROUNDDOWN the shares can add up to a cent more than the pool, which is cash you do not have. Decide once what happens to the leftover, such as carrying it into the next shift's pool, and note it on the sheet.</p>
+
+<h2>Tip-outs</h2>
+<p>Some places use a <em>tip-out</em> instead of, or as well as, a pool: each server passes a percentage of their tips or of their sales to the bar, bussers or kitchen. The same sheet handles it. Work out the tip-out first, for example <code>=ROUND(H8*2%,2)</code> for a server whose sales are in H8, add the tip-outs into a support-staff pool, and split that pool by hours with the Step 3 formula.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Fee on the whole pool.</strong> Only card tips carry a card fee, and only if your local rules allow deducting it.</li>
+<li><strong>Typed shares.</strong> Hand-typed amounts drift from the pool. Every share should be a formula from the pool.</li>
+<li><strong>Points changed shift by shift.</strong> Keep them on the Roles table and change them only by agreement.</li>
+<li><strong>No record.</strong> Save each shift's sheet, or copy the results to a log, so anyone can check how their share was worked out.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula to split tips by hours?</h3>
+<p>With the pool in B5 and hours in D8:D13, each share is =ROUNDDOWN($B$5*D8/SUM($D$8:$D$13),2). For a pool of 2,453.50 and 36.5 hours in total, 8 hours gives 2,453.50 x 8 / 36.5 = 537.7534, which rounds down to 537.75.</p>
+<h3>How do I split tips by role points in Excel?</h3>
+<p>Work out point-hours in column E with =C8*D8 (points x hours), then share the pool by point-hours: =ROUNDDOWN($B$5*E8/SUM($E$8:$E$13),2). With 30 point-hours in total, a server on 8 hours (8 point-hours) gets 2,453.50 x 8 / 30 = 654.2667, rounded down to 654.26.</p>
+<h3>Why use ROUNDDOWN instead of ROUND for tip shares?</h3>
+<p>ROUND can push the total of the shares a cent or two above the pool, which you cannot pay out. ROUNDDOWN never does, and the gap is shown by =B5-SUM(F8:F13). In the example the shares total 2,453.48, leaving 0.02 to carry forward.</p>
+<h3>How do I deduct card fees from tips in Excel?</h3>
+<p>Take the fee from the card tips only: =ROUND(B2*B3,2), with card tips in B2 and the fee rate in B3. 1,860 at 2.5% is 46.50, so the pool is =B1+B2-B4 = 640 + 1,860 - 46.50 = 2,453.50. Whether you may deduct fees depends on local rules, so check them first.</p>
+
+<h2>Split a pool in seconds</h2>
+<p>To try different point values and methods without building the sheet, use the free <a href="../tools/tip-pool-calculator.html">Tip Pool Calculator</a>. To keep every shift's pool, hours, points and payouts in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="tips">Tip Pool &amp; Tip-Out Calculator</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The shift and its figures are an illustrative example. The results are estimates of a split, not legal, tax or payroll advice; check your local rules on tip pooling.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-hours-worked-time-card.html">how to calculate hours worked on a time card</a>, <a href="employee-shift-schedule-excel-overnight-hours-labour-cost.html">a shift roster in Excel</a>, <a href="excel-rounding-round-roundup-mround-ceiling.html">Excel rounding functions</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists and data validation</a>, <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT and weighted averages</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

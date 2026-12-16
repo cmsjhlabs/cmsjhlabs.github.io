@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Analyze a House Flip in Excel (70% Rule, Profit, ROI)</title>
+<meta name="description" content="Analyze a house flip in Excel: repairs with contingency, buying, holding, selling and loan costs, profit, ROI on cash, the 70% rule and a target-profit offer.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-analyze-house-flip-excel-70-percent-rule-profit-roi.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Analyze a House Flip in Excel (70% Rule, Profit and ROI) | JH Labs">
+<meta property="og:description" content="Analyze a house flip in Excel: repairs with contingency, buying, holding, selling and loan costs, profit, ROI on cash, the 70% rule and a target-profit offer.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-analyze-house-flip-excel-70-percent-rule-profit-roi.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Analyze a House Flip in Excel (70% Rule, Profit and ROI)",
+ "description": "Analyze a house flip in Excel: repairs with contingency, buying, holding, selling and loan costs, profit, ROI on cash, the 70% rule and a target-profit offer.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-analyze-house-flip-excel-70-percent-rule-profit-roi.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for the 70% rule?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the ARV in B4, the rule percentage in B13 and the repairs (rehab plus contingency) in E1, the maximum offer is =B4*B13-E1. For an ARV of 300,000 and repairs of 44,000 that is 300,000 x 70% - 44,000 = 166,000."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate flip profit in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up every cost in one cell, =B1+E1+E2+E3+E4+E6+E7 (price, repairs, buying, selling, holding, loan points and interest), then subtract it from the ARV: =B4-E8. In the example the total cost is 262,880, so the estimated profit is 300,000 - 262,880 = 37,120."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate ROI and annualised ROI on a flip?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ROI = profit / cash needed: =E9/E10. The cash needed is the price less the loan plus every cost paid before the sale, 100,880 in the example, so the ROI is 37,120 / 100,880 = 36.8%. Annualised over 6 months, =(1+E11)^(12/B8)-1 gives 87.1%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the most I can pay for a target profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Solve the profit formula for the price: =ROUNDDOWN((B4-E3-E1-E4-B14)/(1+B5+B10*(B12+B11*B8/12)),2). The divisor adds the costs that grow with the price (buying costs, loan points and interest). For a 30,000 target it gives 200,800 / 1.076 = 186,617.10."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Analyze a House Flip in Excel (70% Rule, Profit and ROI)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>A renovation deal can look like an easy profit: buy at 180,000, spend 40,000, sell at 300,000. The gap between those numbers is not the profit. Buying costs, a contingency for the surprises behind the walls, months of rates and insurance, loan interest and the agent's commission all come out of it first. This guide builds a one-page deal analysis in Excel that adds up every cost, estimates profit and ROI, and works out the most you should offer by the 70% rule and by a profit target. The example figures were checked with the code behind our free calculator. They are estimates for comparing deals, not financial advice.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/house-flip-calculator.html">House Flip Profit &amp; Max Offer Calculator</a> takes the price, rehab, ARV, costs, months held and an optional loan, and gives the profit, ROI, cash needed and a maximum offer by the 70% rule and by a target profit.</p></aside>
+
+<h2>The example deal</h2>
+<table>
+<thead><tr><th>Input</th><th>Cell</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Purchase price</td><td>B1</td><td>180,000</td></tr>
+<tr><td>Rehab budget</td><td>B2</td><td>40,000</td></tr>
+<tr><td>Contingency on rehab</td><td>B3</td><td>10%</td></tr>
+<tr><td>After-repair value (ARV)</td><td>B4</td><td>300,000</td></tr>
+<tr><td>Buying costs (% of price)</td><td>B5</td><td>2%</td></tr>
+<tr><td>Selling costs excluding agent (% of ARV)</td><td>B6</td><td>1%</td></tr>
+<tr><td>Agent commission (% of ARV)</td><td>B7</td><td>5%</td></tr>
+<tr><td>Months held</td><td>B8</td><td>6</td></tr>
+<tr><td>Holding costs per month</td><td>B9</td><td>1,200</td></tr>
+<tr><td>Loan (% of price, LTV)</td><td>B10</td><td>80%</td></tr>
+<tr><td>Interest rate (a year, interest only)</td><td>B11</td><td>10%</td></tr>
+<tr><td>Points or loan fees (% of loan)</td><td>B12</td><td>2%</td></tr>
+<tr><td>Rule percentage</td><td>B13</td><td>70%</td></tr>
+<tr><td>Target profit</td><td>B14</td><td>30,000</td></tr>
+</tbody>
+</table>
+<p>The ARV is what the property should sell for once the work is done. Base it on recent sales of similar, renovated homes nearby, not on the best sale in the area. Every result below depends on it.</p>
+
+<h2>Step 1: repairs, buying, selling and holding costs</h2>
+<pre><code>E1  Repairs:         =B2*(1+B3)
+E2  Buying costs:    =B1*B5
+E3  Selling costs:   =B4*(B6+B7)
+E4  Holding costs:   =B8*B9</code></pre>
+<p>The contingency turns a 40,000 rehab into <strong>44,000</strong> of repairs. Few renovations come in under budget, and 10% to 20% is a common allowance, more for older houses. Buying costs (transfer taxes, legal fees, inspections) are 180,000 &times; 2% = <strong>3,600</strong>. Selling costs are 300,000 &times; 6% = <strong>18,000</strong>, of which the agent's 5% is 15,000. Holding costs cover rates, insurance, utilities and security while the house sits empty: 6 &times; 1,200 = <strong>7,200</strong>.</p>
+
+<h2>Step 2: loan costs</h2>
+<pre><code>E5  Loan:        =B1*B10
+E6  Points:      =E5*B12
+E7  Interest:    =E5*B11/12*B8</code></pre>
+<p>An 80% loan on the purchase is <strong>144,000</strong>. Points of 2% cost <strong>2,880</strong> up front and interest-only payments at 10% a year for six months add 144,000 &times; 10% / 12 &times; 6 = <strong>7,200</strong>. This sheet assumes the loan covers the purchase only and the repairs are paid in cash; if a lender also funds the rehab, add that to the loan amount. For a cash purchase, set B10 to 0 and both loan costs drop to zero.</p>
+
+<h2>Step 3: total cost and profit</h2>
+<pre><code>E8  Total cost:   =B1+E1+E2+E3+E4+E6+E7
+E9  Profit:       =B4-E8
+E15 Margin:       =E9/B4</code></pre>
+<p>The total cost is 180,000 + 44,000 + 3,600 + 18,000 + 7,200 + 2,880 + 7,200 = <strong>262,880</strong>, so the estimated profit is 300,000 &minus; 262,880 = <strong>37,120</strong>, or 12.4% of the sale price. The "easy" 80,000 gap between price plus rehab and ARV has shrunk by more than half.</p>
+
+<h2>Step 4: cash needed and ROI</h2>
+<pre><code>E10 Cash needed:      =B1-E5+E1+E2+E4+E6+E7
+E11 ROI on cash:      =IF(E10&gt;0,E9/E10,"")
+E12 Annualised ROI:   =(1+E11)^(12/B8)-1</code></pre>
+<p>The cash needed is everything you pay before the sale, less what the lender provides: 36,000 deposit + 44,000 repairs + 3,600 buying + 7,200 holding + 2,880 points + 7,200 interest = <strong>100,880</strong>. Selling costs come out of the sale proceeds. The ROI is 37,120 / 100,880 = <strong>36.8%</strong>, which over a 6-month hold annualises to (1.368)<sup>2</sup> &minus; 1 = <strong>87.1%</strong>.</p>
+<p>The loan raises the ROI by shrinking the cash in the deal, but it also raises the risk. Without the loan the total cost falls to 252,800 and the profit rises to 47,200, but the cash needed is 234,800, so the ROI is only 20.1%. Annualised figures flatter short projects, so look at the profit in money as well.</p>
+
+<h2>Step 5: the 70% rule</h2>
+<pre><code>E13 Max offer (rule):   =B4*B13-E1</code></pre>
+<p>The 70% rule is a quick screen used by many renovators: pay no more than 70% of the ARV, minus the repairs. Here that is 300,000 &times; 70% &minus; 44,000 = <strong>166,000</strong>, which is 14,000 below the 180,000 asking price. The remaining 30% of the ARV is meant to cover buying, holding, selling and finance costs and still leave a profit. In a market with higher prices or lower selling costs, some buyers use 75% or 80%; keep the percentage in its own cell (B13) so you can see the effect. Some versions of the rule use the rehab budget without a contingency, which gives a higher offer.</p>
+
+<h2>Step 6: maximum offer for a target profit</h2>
+<p>The 70% rule ignores your actual costs. The second limit asks: what is the most I can pay and still make my target profit? Buying costs, points and interest all grow with the price, so solve the profit formula for the price:</p>
+<pre><code>E14 Max offer (target):   =ROUNDDOWN((B4-E3-E1-E4-B14)/(1+B5+B10*(B12+B11*B8/12)),2)</code></pre>
+<p>The numerator is the ARV less the costs that do not depend on the price and the target: 300,000 &minus; 18,000 &minus; 44,000 &minus; 7,200 &minus; 30,000 = 200,800. Each unit of price costs 1 + 2% buying + 80% &times; (2% points + 10% &times; 6/12 interest) = 1.076, so the maximum is 200,800 / 1.076 = <strong>186,617.10</strong>. Plug it back into B1 and the profit is 30,000 (to the cent). Here the target-profit limit is higher than the 70% rule, so the 70% rule is the stricter test; on a cheaper house with a big rehab it is often the other way round. Use the lower of the two as your walk-away price: <code>=MIN(E13,E14)</code>.</p>
+
+<h2>Step 7: test what could go wrong</h2>
+<p>The deal is only as good as its assumptions. Change one input at a time and watch the profit:</p>
+<table>
+<thead><tr><th>Change</th><th>Total cost</th><th>Profit</th><th>ROI on cash</th></tr></thead>
+<tbody>
+<tr><td>The example</td><td>262,880</td><td>37,120</td><td>36.8%</td></tr>
+<tr><td>Held 9 months instead of 6</td><td>270,080</td><td>29,920</td><td>27.7%</td></tr>
+<tr><td>Held 12 months</td><td>277,280</td><td>22,720</td><td>19.7%</td></tr>
+<tr><td>Rehab 48,000 instead of 40,000</td><td>271,680</td><td>28,320</td><td>25.8%</td></tr>
+<tr><td>Sells for 285,000 instead of 300,000</td><td>261,980</td><td>23,020</td><td>22.8%</td></tr>
+</tbody>
+</table>
+<p>Each extra month costs 2,400 here (1,200 of holding plus 1,200 of interest). A Data Table (Data &gt; What-If Analysis &gt; Data Table) with months down the side and ARV across the top shows the profit for every combination at once.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>No contingency.</strong> Old wiring, damp and permits rarely appear in the first quote.</li>
+<li><strong>An optimistic ARV.</strong> Use the middle of recent comparable sales, not the top.</li>
+<li><strong>Forgetting holding time.</strong> Approvals, trades and the sale itself take longer than planned.</li>
+<li><strong>Taxes left out.</strong> Tax on the profit is not in this sheet; ask a local adviser how it applies to you.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for the 70% rule?</h3>
+<p>With the ARV in B4, the rule percentage in B13 and the repairs (rehab plus contingency) in E1, the maximum offer is =B4*B13-E1. For an ARV of 300,000 and repairs of 44,000 that is 300,000 x 70% - 44,000 = 166,000.</p>
+<h3>How do I calculate flip profit in Excel?</h3>
+<p>Add up every cost in one cell, =B1+E1+E2+E3+E4+E6+E7 (price, repairs, buying, selling, holding, loan points and interest), then subtract it from the ARV: =B4-E8. In the example the total cost is 262,880, so the estimated profit is 300,000 - 262,880 = 37,120.</p>
+<h3>How do I calculate ROI and annualised ROI on a flip?</h3>
+<p>ROI = profit / cash needed: =E9/E10. The cash needed is the price less the loan plus every cost paid before the sale, 100,880 in the example, so the ROI is 37,120 / 100,880 = 36.8%. Annualised over 6 months, =(1+E11)^(12/B8)-1 gives 87.1%.</p>
+<h3>How do I work out the most I can pay for a target profit?</h3>
+<p>Solve the profit formula for the price: =ROUNDDOWN((B4-E3-E1-E4-B14)/(1+B5+B10*(B12+B11*B8/12)),2). The divisor adds the costs that grow with the price (buying costs, loan points and interest). For a 30,000 target it gives 200,800 / 1.076 = 186,617.10.</p>
+
+<h2>Check a deal in seconds</h2>
+<p>To try different prices, timelines and loans without building the sheet, use the free <a href="../tools/house-flip-calculator.html">House Flip Profit &amp; Max Offer Calculator</a>. To compare several deals side by side with a rehab budget, holding timeline and offer limits in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="flip">House Flip &amp; Renovation Deal Analyzer</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The deal and its figures are an illustrative example. All results are estimates based on the figures entered, not financial, lending, tax or investment advice.</p>
+
+<aside class="note"><p>Related: <a href="home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a home renovation budget in Excel</a>, <a href="how-to-calculate-cap-rate-cash-on-cash-return.html">cap rate and cash-on-cash return</a>, <a href="rental-property-income-expenses-excel-rent-arrears-yield.html">rental income, expenses and yield in Excel</a>, <a href="excel-pmt-ipmt-ppmt-loan-payment-formulas.html">PMT, IPMT and PPMT loan formulas</a>, <a href="how-to-calculate-cagr-monthly-growth-rate-excel.html">CAGR and annualised growth</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

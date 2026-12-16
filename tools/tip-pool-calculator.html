@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip Pool Calculator: Split Tips by Hours or Points</title>
+<meta name="description" content="Free tip pool calculator: split a shift's cash and card tips by hours, by role points x hours or equally for up to 20 staff, with card fees and tips per hour.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/tip-pool-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Tip Pool Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free tip pool calculator: split a shift's cash and card tips by hours, by role points x hours or equally for up to 20 staff, with card fees and tips per hour.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/tip-pool-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Tip Pool Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/tip-pool-calculator.html",
+ "description": "Free tip pool calculator: split a shift's cash and card tips by hours, by role points x hours or equally for up to 20 staff, with card fees and tips per hour.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you split a tip pool by hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the pool by the total hours worked to get the tips per hour, then multiply by each person's hours. A pool of 2,453.50 shared by 36.5 hours is 67.2192 per hour, so someone who worked 8 hours gets 8 x 67.2192 = 537.75 after rounding down to the cent, and someone who worked 4 hours gets 268.87."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does a points-based tip pool work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each role gets a point value, such as 1 for servers and bartenders, 0.75 for food runners and 0.5 for bussers and hosts. Multiply each person's points by their hours to get point-hours, and split the pool by point-hours. In the example the point-hours add up to 8 + 6.5 + 7 + 3 + 2.5 + 3 = 30, so each point-hour is worth 2,453.50 / 30 = 81.7833. A server on 8 hours gets 654.26 and a busser on 6 hours (3 point-hours) gets 245.35."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should card fees come out of the tips?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some businesses deduct the card processing fee on the tip part of card payments and some are not allowed to, depending on where they are. If you do deduct it, only take it from the card tips: 1,860 of card tips at 2.5% is a fee of 46.50, so a pool of 640 cash + 1,860 card becomes 2,453.50. Check your local rules before deducting anything from tips."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is there a few cents left over?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Shares are rounded down to the cent so the payout never comes to more than the pool. The rounding leaves a few cents: in the points example the shares add up to 2,453.48 out of 2,453.50, leaving 0.02. Carry it forward to the next shift's pool or hand it to one person, but record what you did."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Tip Pool Calculator</h1>
+<p>Split the tips from a shift or a pay period fairly and show your working. Enter the cash and card tips, an optional card fee taken from the card tips, and up to 20 staff with their role points and hours. Choose to split by hours, by points &times; hours or equally, and the calculator gives each person's share to the cent, their tips per hour and the few cents left over from rounding. Works in any currency.</p>
+<section class="tool" aria-label="Tip pool calculator">
+<h3>1. Tips</h3>
+<div class="grid2">
+<div><label for="cashTips">Cash tips</label><input id="cashTips" type="number" min="0" step="any" inputmode="decimal" value="640"></div>
+<div><label for="cardTips">Card tips</label><input id="cardTips" type="number" min="0" step="any" inputmode="decimal" value="1860"></div>
+<div><label for="feePct">Card fee deducted from card tips (%, 0 for none)</label><input id="feePct" type="number" min="0" max="100" step="any" inputmode="decimal" value="2.5"></div>
+<div><label for="method">Split the pool</label><select id="method"><option value="points" selected>By points &times; hours</option><option value="hours">By hours worked</option><option value="equal">Equally between everyone</option></select></div>
+</div>
+<h3>2. Staff (up to 20)</h3>
+<p class="meta">A blank point value counts as 1. Points are ignored when splitting by hours, and hours are only used for tips per hour in an equal split.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Name</th><th>Role</th><th>Points</th><th>Hours</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear staff</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oPool">-</b><span id="lPool">Tip pool to share</span></div>
+<div><b id="oFee">-</b><span id="lFee">Card fee deducted</span></div>
+<div><b id="oPaid">-</b><span id="lPaid">Paid out</span></div>
+<div><b id="oRem">-</b><span id="lRem">Left over from rounding</span></div>
+<div><b id="oHour">-</b><span id="lHour">Pool per hour worked</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Name</th><th>Role</th><th>Points</th><th>Hours</th><th>Share %</th><th>Tip share</th><th>Tips per hour</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Card fee</strong> = card tips &times; card fee %, rounded to the cent. Leave it at 0 if you do not deduct fees.</li>
+<li><strong>Tip pool</strong> = cash tips + card tips &minus; card fee.</li>
+<li><strong>Weight</strong> for each person: their hours (<em>by hours</em>), their points &times; hours (<em>by points &times; hours</em>) or 1 each (<em>equally</em>).</li>
+<li><strong>Tip share</strong> = pool &times; weight / total weight, rounded <em>down</em> to the cent so the payout never exceeds the pool. The difference is shown as the amount left over.</li>
+<li><strong>Tips per hour</strong> = tip share / hours worked.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A shift took 640 in cash tips and 1,860 in card tips. A 2.5% card fee on the card tips is 46.50, so the pool is 640 + 1,860 &minus; 46.50 = <strong>2,453.50</strong>. Six people worked 36.5 hours. Servers and the bartender have 1 point, the food runner 0.75, the busser and host 0.5. Their point-hours are 8, 6.5, 7, 3, 2.5 and 3, a total of 30, so each point-hour is worth 2,453.50 / 30 = 81.7833. Ana (server, 8 hours) gets <strong>654.26</strong>, Dev (busser, 6 hours) gets <strong>245.35</strong>, and the six shares add up to 2,453.48, leaving <strong>0.02</strong>. Split by hours alone, Ana would get 537.75 and Dev 403.31; split equally, everyone gets 408.91.</p>
+<p class="meta">This is an estimate to help you work out a split, not legal, tax or payroll advice. Tip pooling rules differ between countries and regions: some limit who can share in a pool (for example, managers or owners), whether card fees can be deducted and how tips must be paid and recorded. Check your local laws and any employment agreement before you use a split. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same split in a spreadsheet, read <a href="../posts/how-to-split-tip-pool-excel-hours-points.html">how to split a tip pool in Excel</a>. To total each person's hours first, use the <a href="time-card-calculator.html">time card calculator</a>; for pay on long shifts, the <a href="overtime-pay-calculator.html">overtime pay calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you split a tip pool by hours?</h3>
+<p>Divide the pool by the total hours worked to get the tips per hour, then multiply by each person's hours. A pool of 2,453.50 shared by 36.5 hours is 67.2192 per hour, so someone who worked 8 hours gets 8 x 67.2192 = 537.75 after rounding down to the cent, and someone who worked 4 hours gets 268.87.</p>
+<h3>How does a points-based tip pool work?</h3>
+<p>Each role gets a point value, such as 1 for servers and bartenders, 0.75 for food runners and 0.5 for bussers and hosts. Multiply each person's points by their hours to get point-hours, and split the pool by point-hours. In the example the point-hours add up to 8 + 6.5 + 7 + 3 + 2.5 + 3 = 30, so each point-hour is worth 2,453.50 / 30 = 81.7833. A server on 8 hours gets 654.26 and a busser on 6 hours (3 point-hours) gets 245.35.</p>
+<h3>Should card fees come out of the tips?</h3>
+<p>Some businesses deduct the card processing fee on the tip part of card payments and some are not allowed to, depending on where they are. If you do deduct it, only take it from the card tips: 1,860 of card tips at 2.5% is a fee of 46.50, so a pool of 640 cash + 1,860 card becomes 2,453.50. Check your local rules before deducting anything from tips.</p>
+<h3>Why is there a few cents left over?</h3>
+<p>Shares are rounded down to the cent so the payout never comes to more than the pool. The rounding leaves a few cents: in the points example the shares add up to 2,453.48 out of 2,453.50, leaving 0.02. Carry it forward to the next shift's pool or hand it to one person, but record what you did.</p>
+<p>To keep a record of every shift's pool, hours, points and payouts in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="tips">Tip Pool &amp; Tip-Out Calculator</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-split-tip-pool-excel-hours-points.html">how to split a tip pool in Excel</a>, <a href="../posts/how-to-calculate-hours-worked-time-card.html">how to calculate hours worked on a time card</a>, <a href="../posts/employee-shift-schedule-excel-overnight-hours-labour-cost.html">a shift roster in Excel</a>, the <a href="time-card-calculator.html">time card calculator</a>, the <a href="overtime-pay-calculator.html">overtime pay calculator</a>, the <a href="trip-expense-split-calculator.html">trip expense split calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="tip-pool-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=TipPoolCalc,D=C.DEFAULTS,IDS=['cashTips','cardTips','feePct','method'],OUT=['oPool','oFee','oPaid','oRem','oHour'];
+var LBL={cashTips:'the cash tips (0 or more)',cardTips:'the card tips (0 or more)',feePct:'the card fee (0 to 100%)',method:'the split method',staff:'the staff (enter at least one person)',pool:'the tips (the pool after fees must be above 0)',hours:'the hours (at least one person needs hours above 0)',pointHours:'the points and hours (at least one person needs points and hours above 0)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function g(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function p1(n){return (Math.round(n*10)/10).toLocaleString(undefined,{maximumFractionDigits:1})+'%'}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','name'],['r','text','role'],['p','number','points'],['h','number','hours']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Person '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={staff:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.staff.push({name:$('n'+i).value,role:$('r'+i).value,points:$('p'+i).value,hours:$('h'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^person\d/.test(e)?'person '+e.slice(6)+' (points and hours of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oPool').textContent=f(r.pool);$('lPool').textContent='Tip pool to share ('+f(r.cashTips)+' cash + '+f(r.cardTips)+' card'+(r.fee?' - '+f(r.fee)+' fee':'')+')';
+$('oFee').textContent=f(r.fee);$('lFee').textContent=r.fee?'Card fee deducted ('+g(r.feePct)+'% of card tips)':'Card fee deducted (none)';
+$('oPaid').textContent=f(r.paid);$('lPaid').textContent='Paid out ('+r.count+(r.count===1?' person, ':' people, ')+r.methodLabel+')';
+$('oRem').textContent=f(r.remainder);$('lRem').textContent='Left over from rounding down to the cent';
+$('oHour').textContent=r.poolPerHour==null?'-':f(r.poolPerHour);$('lHour').textContent=r.poolPerHour==null?'Pool per hour worked (no hours entered)':'Pool per hour worked ('+g(r.totalHours)+' hours)';
+var pm=r.method==='points';
+r.staff.forEach(function(x){var tr=document.createElement('tr');[x.name,x.role,pm?g(x.points):'-',g(x.hours),p1(x.pct),f(x.share),x.perHour==null?'-':f(x.perHour)].forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+var tr=document.createElement('tr');['Total ('+r.count+')','',pm?g(r.totalWeight)+' pt-h':'',g(r.totalHours),'100%',f(r.paid),r.poolPerHour==null?'-':f(r.paid/r.totalHours)].forEach(function(t){cell(tr,t)});tf.appendChild(tr);
+$('note').textContent=(r.method==='equal'?'Each person gets an equal share of ':r.method==='hours'?'Each hour worked earns ':'Each point-hour earns ')+(r.method==='equal'?f(r.pool)+'.':(Math.round(r.perUnit*10000)/10000).toLocaleString(undefined,{maximumFractionDigits:4})+' before rounding.')+' Shares are rounded down to the cent; '+(r.remainder>0?f(r.remainder)+' is left to carry forward or hand out.':'nothing is left over.')+' Check your local rules on who can share in a tip pool.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.staff||[])[i]||{};$('n'+i).value=x.name||'';$('r'+i).value=x.role||'';$('p'+i).value=x.points==null?'':x.points;$('h'+i).value=x.hours==null?'':x.hours}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({staff:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>
