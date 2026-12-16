@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Engagement Rate in Excel (Reach or Followers)</title>
+<meta name="description" content="Calculate engagement rate in Excel by reach, impressions or followers: a post log, totals vs average of rates, post types with SUMIFS and follower growth.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-engagement-rate-excel-reach-impressions-followers.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Engagement Rate in Excel (Reach or Followers) | JH Labs">
+<meta property="og:description" content="Calculate engagement rate in Excel by reach, impressions or followers: a post log, totals vs average of rates, post types with SUMIFS and follower growth.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-engagement-rate-excel-reach-impressions-followers.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Engagement Rate in Excel (Reach or Followers)",
+ "description": "Calculate engagement rate in Excel by reach, impressions or followers: a post log, totals vs average of rates, post types with SUMIFS and follower growth.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-engagement-rate-excel-reach-impressions-followers.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for engagement rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With likes, comments, shares, saves and clicks in C2:G2 and reach in I2, use =SUM(C2:G2)/I2 and format the cell as a percentage. For a post with 200 engagements and a reach of 2,500 that is 0.08, shown as 8.0%. Swap I2 for impressions or followers to get the other two rates."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I average the engagement rates of my posts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually not. Divide total engagements by total reach instead, so a post seen by 4,000 people counts for more than one seen by 1,600. For the five example posts the simple average of the rates is 7.4%, while 1,020 / 13,100 = 7.79%. Show both if you like, but always use the same one."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my engagement rate by followers so different from by reach?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the two divide by different audiences. Followers is the whole audience you could reach, while reach counts the people who actually saw the posts, including non-followers. A month with 2,400 engagements is 20.0% of 12,000 followers but 8.0% of 30,000 reach. Per post, 200 engagements are 1.67% of followers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate follower growth in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With followers at the start of the month in B2 and at the end in C2, use =(C2-B2)/B2 formatted as a percentage. From 11,500 to 12,000 that is 500 / 11,500 = 4.35%. For the net gain alone, use =C2-B2."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Engagement Rate in Excel (by Reach, Impressions or Followers)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>"What's a good engagement rate?" is impossible to answer until you know which engagement rate. The same month of posts can be 8% by reach, 5% by impressions and 20% by followers, all calculated correctly. This guide sets out the three formulas, builds them in Excel for single posts and a whole month, explains why you should total before dividing, and adds follower growth. The example figures were checked with the code behind our free calculator, and work for any platform that reports these numbers.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/engagement-rate-calculator.html">Engagement Rate Calculator</a> shows the rate by reach, impressions and followers side by side, per post, and the follower growth %.</p></aside>
+
+<h2>The three engagement rate formulas</h2>
+<p>First add up the engagements: likes (or reactions), comments, shares, saves and, if you count them, link or profile clicks. Then divide by one of three audiences:</p>
+<pre><code>Engagements          = likes + comments + shares + saves + clicks
+Rate by reach        = engagements / reach x 100
+Rate by impressions  = engagements / impressions x 100
+Rate by followers    = engagements / followers x 100</code></pre>
+<ul>
+<li><strong>Reach</strong> is the number of different people who saw the post. The rate by reach tells you how engaging the post was to the people who actually saw it, so it is the fairest way to compare one post with another.</li>
+<li><strong>Impressions</strong> count every view, including repeat views by the same person. The rate is always lower than by reach and suits paid campaigns, where you pay per view.</li>
+<li><strong>Followers</strong> is the easiest denominator to find, including for other accounts, so it suits comparing accounts. But it ignores how many people saw the post, and it can pass 100% when a post spreads well beyond your followers.</li>
+</ul>
+<p>Pick one as your headline, write down which engagements you include, and keep it the same every month.</p>
+
+<h2>Worked example: one month, 12 posts</h2>
+<p>A month of 12 posts collected 1,840 likes, 126 comments, 64 shares, 210 saves and 160 clicks, which is <strong>2,400 engagements</strong>. The account's analytics show a reach of 30,000, 48,000 impressions and 12,000 followers.</p>
+<ul>
+<li>By reach: 2,400 / 30,000 = <strong>8.0%</strong>.</li>
+<li>By impressions: 2,400 / 48,000 = <strong>5.0%</strong>. Each person saw a post 48,000 / 30,000 = 1.6 times on average.</li>
+<li>By followers: 2,400 / 12,000 = <strong>20.0%</strong> for the month, or 200 engagements per post and 200 / 12,000 = <strong>1.67% per post</strong>.</li>
+<li>Without the clicks, the rate by reach is 2,240 / 30,000 = 7.47%. That is why the definition matters.</li>
+</ul>
+
+<h2>Step 1: a post log</h2>
+<p>One row per post: date in A, post type in B, likes, comments, shares, saves and clicks in C to G, then the engagements total in H and reach in I. Five example posts:</p>
+<table>
+<thead><tr><th>Post</th><th>Type</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Saves</th><th>Clicks</th><th>Engagements</th><th>Reach</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Photo</td><td>150</td><td>10</td><td>5</td><td>20</td><td>15</td><td>200</td><td>2,500</td><td>8.0%</td></tr>
+<tr><td>2</td><td>Video</td><td>310</td><td>24</td><td>16</td><td>40</td><td>10</td><td>400</td><td>4,000</td><td>10.0%</td></tr>
+<tr><td>3</td><td>Carousel</td><td>120</td><td>8</td><td>2</td><td>25</td><td>5</td><td>160</td><td>2,000</td><td>8.0%</td></tr>
+<tr><td>4</td><td>Text</td><td>60</td><td>6</td><td>1</td><td>3</td><td>10</td><td>80</td><td>1,600</td><td>5.0%</td></tr>
+<tr><td>5</td><td>Photo</td><td>140</td><td>12</td><td>6</td><td>22</td><td>0</td><td>180</td><td>3,000</td><td>6.0%</td></tr>
+</tbody>
+</table>
+<pre><code>H2  Engagements:          =SUM(C2:G2)
+J2  Rate by reach:        =IF(I2&gt;0,H2/I2,"")          (format as %)
+K2  Rate by followers:    =H2/$N$1                    (followers in N1)</code></pre>
+<p>Wrapping the rate in IF stops a #DIV/0! error on a row where the reach is not in yet. Copy the formulas down, or format the log as a table so they fill in automatically.</p>
+
+<h2>Step 2: total before you divide</h2>
+<p>For the five posts together, add up the columns first and then divide:</p>
+<pre><code>Total engagements:   =SUM(H2:H6)                   1,020
+Total reach:         =SUM(I2:I6)                   13,100
+Overall rate:        =SUM(H2:H6)/SUM(I2:I6)         7.79%
+Average of rates:    =AVERAGE(J2:J6)               7.40%</code></pre>
+<p>The average of the five rates, (8 + 10 + 8 + 5 + 6) / 5 = 7.4%, gives the small text post the same weight as the video seen by 4,000 people. The overall rate, 1,020 / 13,100 = 7.79%, weights each post by its audience. Note that summed reach counts a person who saw two posts twice, so for a month as a whole use the account's own reach figure for the period if your platform gives one.</p>
+
+<h2>Step 3: compare post types</h2>
+<p>To see which kind of post works best, total engagements and reach by type with SUMIFS, then divide:</p>
+<pre><code>Photo rate:  =SUMIFS(H:H,B:B,"Photo")/SUMIFS(I:I,B:B,"Photo")</code></pre>
+<p>For the two photo posts that is (200 + 180) / (2,500 + 3,000) = 380 / 5,500 = <strong>6.91%</strong>, against 10.0% for the one video. With so few posts, treat it as a hint and keep logging. A pivot table with post type in rows and the sums of engagements and reach in values does the same for every type at once.</p>
+
+<h2>Step 4: a monthly summary with follower growth</h2>
+<p>Keep one row per month: month in A, followers at the start in B and at the end in C, then that month's engagements, reach and impressions in D, E and F, copied from your analytics or summed from the post log with SUMIFS on the date column.</p>
+<pre><code>G2  Net new followers:    =C2-B2                     500
+H2  Follower growth %:    =(C2-B2)/B2                4.35%
+I2  Rate by reach:        =D2/E2                     8.0%
+J2  Rate by impressions:  =D2/F2                     5.0%
+K2  Rate by followers:    =D2/C2                     20.0%</code></pre>
+<p>For the example month, followers went from 11,500 to 12,000: a gain of 500, and 500 / 11,500 = <strong>4.35%</strong>. To sum a month's engagements from the post log, use <code>=SUMIFS(Posts!H:H,Posts!A:A,"&gt;="&amp;A2,Posts!A:A,"&lt;"&amp;EDATE(A2,1))</code> with the first day of the month in A2. Use followers at the end of the month (or an average of start and end) consistently.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Mixing definitions.</strong> Comparing a rate by followers with someone else's rate by reach tells you nothing.</li>
+<li><strong>Averaging rates.</strong> Total the engagements and the audience, then divide.</li>
+<li><strong>Changing what counts.</strong> Adding clicks in one month and not the next looks like a jump in engagement.</li>
+<li><strong>Comparing across platforms.</strong> Each platform counts reach and engagements its own way, so compare each one with itself over time.</li>
+<li><strong>Reading too much into a few posts.</strong> One post that spreads widely can double a small month's rate.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for engagement rate?</h3>
+<p>With likes, comments, shares, saves and clicks in C2:G2 and reach in I2, use =SUM(C2:G2)/I2 and format the cell as a percentage. For a post with 200 engagements and a reach of 2,500 that is 0.08, shown as 8.0%. Swap I2 for impressions or followers to get the other two rates.</p>
+<h3>Should I average the engagement rates of my posts?</h3>
+<p>Usually not. Divide total engagements by total reach instead, so a post seen by 4,000 people counts for more than one seen by 1,600. For the five example posts the simple average of the rates is 7.4%, while 1,020 / 13,100 = 7.79%. Show both if you like, but always use the same one.</p>
+<h3>Why is my engagement rate by followers so different from by reach?</h3>
+<p>Because the two divide by different audiences. Followers is the whole audience you could reach, while reach counts the people who actually saw the posts, including non-followers. A month with 2,400 engagements is 20.0% of 12,000 followers but 8.0% of 30,000 reach. Per post, 200 engagements are 1.67% of followers.</p>
+<h3>How do I calculate follower growth in Excel?</h3>
+<p>With followers at the start of the month in B2 and at the end in C2, use =(C2-B2)/B2 formatted as a percentage. From 11,500 to 12,000 that is 500 / 11,500 = 4.35%. For the net gain alone, use =C2-B2.</p>
+
+<h2>Work out your own rates</h2>
+<p>To get all three rates, the per-post figures and follower growth in seconds, use the free <a href="../tools/engagement-rate-calculator.html">Engagement Rate Calculator</a>. To log followers, reach and engagement for up to 6 platforms month by month, with follower goals, charts and the best post types already set up, the <a href="https://jhlabs.gumroad.com/" data-product="social">Social Media Analytics Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The posts and figures are illustrative. Platforms define reach, impressions and engagements differently, so treat cross-platform comparisons as estimates.</p>
+
+<aside class="note"><p>Related: <a href="social-media-content-calendar-excel-index-aggregate.html">a social media content calendar in Excel</a>, <a href="marketing-roi-roas-cac-formulas.html">marketing ROI, ROAS and CAC formulas</a>, <a href="percentage-change-formula-increase-decrease.html">the percentage change formula</a>, <a href="excel-pivot-table-beginners-summarise-data.html">pivot tables for beginners</a>, <a href="excel-iferror-ifna-hide-na-div0-errors.html">hiding #DIV/0! errors</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

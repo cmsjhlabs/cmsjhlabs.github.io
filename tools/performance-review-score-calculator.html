@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted Performance Review Score Calculator (1-5 Scale)</title>
+<meta name="description" content="Free performance review score calculator: weight up to 10 competencies scored 1 to 5 for a weighted score, a rating band you set and a team comparison.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/performance-review-score-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Weighted Performance Review Score Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free performance review score calculator: weight up to 10 competencies scored 1 to 5 for a weighted score, a rating band you set and a team comparison.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/performance-review-score-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Weighted Performance Review Score Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/performance-review-score-calculator.html",
+ "description": "Free performance review score calculator: weight up to 10 competencies scored 1 to 5 for a weighted score, a rating band you set and a team comparison.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you calculate a weighted performance review score?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply each competency's score by its weight, add the results and divide by the total weight. In the example, 4 x 20% + 3.5 x 25% + 4 x 15% + 3 x 15% + 5 x 10% + 4 x 15% = 0.80 + 0.875 + 0.60 + 0.45 + 0.50 + 0.60 = 3.825, shown as 3.83 out of 5. In Excel, with the weights in B2:B7 and the scores in C2:C7, use =SUMPRODUCT(B2:B7,C2:C7)/SUM(B2:B7)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if the weights do not add up to 100%?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator divides each weight by the total so that together they count as 100%, and shows a note so you can correct them. If Goal achievement were weighted 10% instead of 15%, the weights would total 95% and the score would be (80 + 87.5 + 60 + 45 + 50 + 40) / 95 = 362.5 / 95 = 3.82. Dividing by SUM of the weights in Excel does the same thing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the rating band chosen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The score gets the highest band whose starting score it reaches. With the example bands (Outstanding from 4.5, Exceeds expectations from 3.75, Meets expectations from 3, Partly meets expectations from 2 and Below expectations from 1), 3.825 is at least 3.75 but below 4.5, so it is Exceeds expectations, 0.675 short of the next band. Change the labels and starting scores to match your own review guidelines."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the score compare with the team average?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the team average from the weighted score. With a team average of 3.6, 3.825 - 3.6 = +0.225, about 0.23 points or 6.3% above the team. Check that the team average uses the same competencies and weights, or the comparison is not like for like. The plain average of the six scores is 3.92, higher than the weighted 3.83, because Teamwork's 5 counts for only 10% while Quality of work's 3.5 counts for 25%."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Weighted Performance Review Score Calculator</h1>
+<p>Turn a performance review form into one consistent score. Enter up to 10 competencies or goals, the weight of each as a percentage and the rating on a 1 to 5 scale. The calculator gives the weighted score out of 5, checks that the weights add up to 100% (and normalises them with a note if they do not), places the score in a rating band using thresholds you can edit, and compares it with a team average if you enter one.</p>
+<section class="tool" aria-label="Weighted performance review score calculator">
+<h3>Competencies (up to 10)</h3>
+<div class="rows"><table id="lines"><thead><tr><th>Competency or goal</th><th>Weight %</th><th>Score (1-5)</th></tr></thead><tbody></tbody></table></div>
+<div class="grid2">
+<div><label for="teamAverage">Team average score (optional, 1-5)</label><input id="teamAverage" type="number" min="1" max="5" step="any" inputmode="decimal" value="3.6"></div>
+</div>
+<h3>Rating bands (edit to match your guidelines)</h3>
+<div class="rows"><table id="bands"><thead><tr><th>Band label</th><th>From score</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear competencies</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oScore">-</b><span id="lScore">Weighted score out of 5</span></div>
+<div><b id="oBand">-</b><span id="lBand">Rating band</span></div>
+<div><b id="oWeights">-</b><span id="lWeights">Weights total</span></div>
+<div><b id="oTeam">-</b><span id="lTeam">Compared with the team average</span></div>
+<div><b id="oSimple">-</b><span id="lSimple">Unweighted average, for comparison</span></div>
+</div>
+<p id="wnote"></p>
+<div class="rows"><table id="tbl"><thead><tr><th>Competency</th><th>Weight</th><th>Weight used</th><th>Score</th><th>Weighted points</th><th>Share of score</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Weighted score</strong> = the sum of weight &times; score for every competency, divided by the total of the weights. When the weights total 100%, that is simply SUMPRODUCT(weights, scores) / 100.</li>
+<li><strong>Weights check</strong>: if the weights do not total 100%, each one is divided by the actual total (normalised), so a set of weights totalling 95% still counts as 100%. A note shows when this happens so you can correct the form.</li>
+<li><strong>Weighted points</strong> = weight used &times; score, the amount each competency adds to the final score. <strong>Share of score</strong> = points / weighted score.</li>
+<li><strong>Rating band</strong>: the highest band whose "from" score is at or below the weighted score. Bands are compared on the unrounded score.</li>
+<li><strong>Team comparison</strong> = weighted score &minus; team average, also shown as a percentage of the team average.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Six competencies weighted 20, 25, 15, 15, 10 and 15% (total 100%) with scores 4, 3.5, 4, 3, 5 and 4. Weighted points are 0.80 + 0.875 + 0.60 + 0.45 + 0.50 + 0.60 = <strong>3.825</strong>, shown as 3.83 out of 5 (76.5% of the maximum). That falls in <strong>Exceeds expectations</strong> (3.75 to below 4.5), 0.675 short of Outstanding. Against a team average of 3.6 it is <strong>+0.23</strong> (6.3% higher). The plain average of the six scores would be 23.5 / 6 = 3.92, because it ignores that Quality of work, the lowest-but-one score, carries the most weight.</p>
+<p class="meta">This is an arithmetic aid, not HR or legal advice. A weighted score summarises ratings that are themselves judgements, so use it as one input to a fair, documented review that follows your organisation's own guidelines. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same scorecard in a spreadsheet, read <a href="../posts/weighted-performance-review-score-excel-sumproduct.html">how to calculate a weighted performance review score in Excel</a>. To compare options rather than people, use the <a href="decision-matrix-calculator.html">weighted decision matrix calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you calculate a weighted performance review score?</h3>
+<p>Multiply each competency's score by its weight, add the results and divide by the total weight. In the example, 4 x 20% + 3.5 x 25% + 4 x 15% + 3 x 15% + 5 x 10% + 4 x 15% = 0.80 + 0.875 + 0.60 + 0.45 + 0.50 + 0.60 = 3.825, shown as 3.83 out of 5. In Excel, with the weights in B2:B7 and the scores in C2:C7, use =SUMPRODUCT(B2:B7,C2:C7)/SUM(B2:B7).</p>
+<h3>What happens if the weights do not add up to 100%?</h3>
+<p>The calculator divides each weight by the total so that together they count as 100%, and shows a note so you can correct them. If Goal achievement were weighted 10% instead of 15%, the weights would total 95% and the score would be (80 + 87.5 + 60 + 45 + 50 + 40) / 95 = 362.5 / 95 = 3.82. Dividing by SUM of the weights in Excel does the same thing.</p>
+<h3>How is the rating band chosen?</h3>
+<p>The score gets the highest band whose starting score it reaches. With the example bands (Outstanding from 4.5, Exceeds expectations from 3.75, Meets expectations from 3, Partly meets expectations from 2 and Below expectations from 1), 3.825 is at least 3.75 but below 4.5, so it is Exceeds expectations, 0.675 short of the next band. Change the labels and starting scores to match your own review guidelines.</p>
+<h3>How does the score compare with the team average?</h3>
+<p>Subtract the team average from the weighted score. With a team average of 3.6, 3.825 - 3.6 = +0.225, about 0.23 points or 6.3% above the team. Check that the team average uses the same competencies and weights, or the comparison is not like for like. The plain average of the six scores is 3.92, higher than the weighted 3.83, because Teamwork's 5 counts for only 10% while Quality of work's 3.5 counts for 25%.</p>
+<p>To run whole review cycles with goals, competency ratings, weighted scores and a team summary already set up, the <a href="https://jhlabs.gumroad.com/" data-product="perfreview">Employee Performance Review &amp; Goals Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/weighted-performance-review-score-excel-sumproduct.html">a weighted performance review score in Excel</a>, <a href="../posts/employee-performance-bonus-calculator-excel-weighted-scorecard.html">a performance bonus scorecard</a>, <a href="../posts/okr-examples-small-business-how-to-score.html">how to score OKRs</a>, the <a href="decision-matrix-calculator.html">weighted decision matrix calculator</a>, the <a href="goal-progress-calculator.html">goal progress calculator</a>, the <a href="attendance-percentage-calculator.html">attendance percentage calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="perf-review-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=PerfReviewCalc,D=C.DEFAULTS,OUT=['oScore','oBand','oWeights','oTeam','oSimple'];
+var LBL={teamAverage:'the team average (1 to 5, or blank)',items:'the competencies (enter at least one weight and score)',weights:'the weights (at least one above 0)',bandDup:'the rating bands (each needs a different "from" score)'};
+function s2(n){return n==null||!isFinite(n)?'-':C.r2(n).toFixed(2)}
+function n1(n){return (Math.round(n*10+(n>=0?1e-7:-1e-7))/10).toLocaleString(undefined,{maximumFractionDigits:1})}
+function n2(n){return C.r2(n).toLocaleString(undefined,{maximumFractionDigits:2})}
+function sg(n){var v=C.r2(n);return v===0?'0.00':(v>0?'+':'-')+Math.abs(v).toFixed(2)}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','name'],['w','number','weight %'],['s','number','score from 1 to 5']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Competency '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min=x[0]==='s'?'1':'0';if(x[0]==='s')inp.max='5';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+var bb=$('bands').tBodies[0];
+for(i=0;i<C.MAXB;i++){tr=document.createElement('tr');[['bl','text','label'],['bf','number','from score']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Band '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='1';inp.max='5';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});bb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={teamAverage:$('teamAverage').value,items:[],bands:[]};for(var i=0;i<C.MAX;i++)o.items.push({name:$('n'+i).value,weight:$('w'+i).value,score:$('s'+i).value});for(i=0;i<C.MAXB;i++)o.bands.push({label:$('bl'+i).value,from:$('bf'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^item\d/.test(e)?'competency '+e.slice(4)+' (a weight of 0 or more and a score from 1 to 5)':/^band\d/.test(e)?'rating band '+e.slice(4)+' (a label and a from score from 1 to 5)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('wnote').textContent=$('note').textContent='';$('wnote').className='';return}
+$('msg').textContent='';
+$('oScore').textContent=s2(r.score)+' / 5';$('lScore').textContent='Weighted score out of 5 ('+n1(r.pctOfMax)+'% of the maximum)';
+$('oBand').textContent=r.band||'No band';$('lBand').textContent=r.band?(r.nextBand?'Rating band ('+n2(r.nextBand.gap)+' below '+r.nextBand.label+' at '+n2(r.nextBand.from)+')':'Rating band (the top band)'):'Rating band (the score is below every band)';
+$('oWeights').textContent=n2(r.weightTotal)+'%';$('lWeights').textContent=r.normalised?'Weights total (not 100%: normalised)':'Weights total (100%: OK)';
+if(r.normalised){$('wnote').className='warn';$('wnote').textContent='Note: the weights total '+n2(r.weightTotal)+'%, not 100%. Each weight has been divided by '+n2(r.weightTotal)+' so they count as 100% (normalised); see "Weight used" below. Adjust the weights to total 100% to remove this note.'}else{$('wnote').className='';$('wnote').textContent=''}
+if(r.teamAverage==null){$('oTeam').textContent='-';$('lTeam').textContent='Compared with the team average (enter one)'}else{$('oTeam').textContent=sg(r.vsTeam);$('lTeam').textContent='Compared with the team average of '+n2(r.teamAverage)+' ('+(r.vsTeamPct>=0?'+':'')+n1(r.vsTeamPct)+'%)'}
+$('oSimple').textContent=s2(r.simpleAverage);$('lSimple').textContent='Unweighted average of '+r.count+' score'+(r.count===1?'':'s')+', for comparison';
+r.items.forEach(function(x){var tr=document.createElement('tr');[x.name,n2(x.weight)+'%',n1(x.share)+'%',n2(x.score),x.points.toFixed(3),n1(x.pctOfScore)+'%'].forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+var tr=document.createElement('tr');['Total',n2(r.weightTotal)+'%','100%','',r.score.toFixed(3),'100%'].forEach(function(t){cell(tr,t)});tf.appendChild(tr);
+$('note').textContent=r.biggest+' adds the most to the score; '+r.lowest+' has the lowest rating. Bands and the team comparison use the unrounded score.'}
+function set(v){$('teamAverage').value=v.teamAverage==null?'':v.teamAverage;for(var i=0;i<C.MAX;i++){var x=(v.items||[])[i]||{};$('n'+i).value=x.name||'';$('w'+i).value=x.weight==null?'':x.weight;$('s'+i).value=x.score==null?'':x.score}
+for(i=0;i<C.MAXB;i++){var b=(v.bands||[])[i]||{};$('bl'+i).value=b.label||'';$('bf'+i).value=b.from==null?'':b.from}update()}
+$('reset').onclick=function(){set(D)};
+$('clear').onclick=function(){for(var i=0;i<C.MAX;i++)$('n'+i).value=$('w'+i).value=$('s'+i).value='';update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

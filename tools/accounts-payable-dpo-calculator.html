@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Days Payable Outstanding (DPO) &amp; Payment Schedule Calculator</title>
+<meta name="description" content="Free DPO calculator: days payable outstanding from average accounts payable and cost of goods sold, plus due dates from terms and a weekly bill schedule.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/accounts-payable-dpo-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Days Payable Outstanding (DPO) &amp; Payment Schedule Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free DPO calculator: days payable outstanding from average accounts payable and cost of goods sold, plus due dates from terms and a weekly bill schedule.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/accounts-payable-dpo-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Days Payable Outstanding and Payment Schedule Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/accounts-payable-dpo-calculator.html",
+ "description": "Free DPO calculator: days payable outstanding from average accounts payable and cost of goods sold, plus due dates from terms and a weekly bill schedule.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you calculate days payable outstanding (DPO)?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "DPO = average accounts payable / cost of goods sold x days in the period, where average accounts payable = (opening + closing) / 2. In the example, (18,000 + 22,000) / 2 = 20,000 of average payables against 60,000 of cost of goods sold in a 90-day quarter: 20,000 / 60,000 x 90 = 30 days. On average, supplier bills are paid about 30 days after they are recorded."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is a due date worked out from payment terms?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the terms in days to the invoice date. A bill dated 10 December 2026 on 30-day terms is due on 9 January 2027 (21 days to the end of December, plus 9). If a supplier gives a fixed due date, such as rent due on 5 January, enter that date instead and the terms are ignored. In Excel it is =B2+C2 with the invoice date in B2 and the terms in C2."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are bills sorted into this week, next week and later?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "By the number of days from the as-of date to the due date: below 0 is overdue, 0 to 6 days is this week, 7 to 13 days is next week and 14 or more is later. As of 4 January 2027, the paper bill due on 20 December is 15 days overdue, the packaging bill due on 9 January is due in 5 days (this week) and the utilities bill due on 12 January is due in 8 days (next week)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a higher DPO better?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not on its own. A higher DPO keeps cash in the business for longer, but paying later than agreed can cost early-payment discounts, late fees and supplier goodwill. Compare DPO with the terms you actually have: 30 days on mostly 30-day terms means bills are paid roughly on time, while 45 days on the same terms suggests many are paid late. Treat DPO as an estimate, because it uses averages for the period."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Days Payable Outstanding (DPO) &amp; Payment Schedule Calculator</h1>
+<p>Two views of what you owe suppliers. The first section works out days payable outstanding (DPO), roughly how many days on average you take to pay your bills, from opening and closing accounts payable and the cost of goods sold. The second turns up to 15 unpaid bills into a payment schedule: each bill's due date from its terms (or a due date you enter), the days until it is due from an as-of date, and totals for overdue, due this week, due next week and later. Use either section on its own.</p>
+<section class="tool" aria-label="Days payable outstanding and payment schedule calculator">
+<h3>1. Days payable outstanding</h3>
+<div class="grid2">
+<div><label for="openingAP">Accounts payable at the start of the period</label><input id="openingAP" type="number" min="0" step="any" inputmode="decimal" value="18000"></div>
+<div><label for="closingAP">Accounts payable at the end of the period</label><input id="closingAP" type="number" min="0" step="any" inputmode="decimal" value="22000"></div>
+<div><label for="cogs">Cost of goods sold (or purchases) in the period</label><input id="cogs" type="number" min="0" step="any" inputmode="decimal" value="60000"></div>
+<div><label for="periodDays">Days in the period</label><input id="periodDays" type="number" min="1" step="1" inputmode="numeric" value="90"></div>
+</div>
+<h3>2. Bills to pay</h3>
+<div class="grid2">
+<div><label for="asOf">As-of date (count days from)</label><input id="asOf" type="date" value="2027-01-04"></div>
+</div>
+<p class="meta">Enter the terms in days, or a due date to override the terms.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Supplier or bill</th><th>Invoice date</th><th>Terms (days)</th><th>Due date (optional)</th><th>Amount</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="today">Use today's date</button> <button type="button" id="clear">Clear bills</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oDpo">-</b><span id="lDpo">Days payable outstanding (DPO)</span></div>
+<div><b id="oAvg">-</b><span id="lAvg">Average accounts payable</span></div>
+<div><b id="oTotal">-</b><span id="lTotal">Total unpaid bills</span></div>
+<div><b id="oOverdue">-</b><span id="lOverdue">Overdue</span></div>
+<div><b id="oNext14">-</b><span id="lNext14">To pay by the end of next week</span></div>
+</div>
+<div class="rows"><table id="bk"><thead><tr><th>When due</th><th>Bills</th><th>Amount</th><th>% of total</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="tbl"><thead><tr><th>Supplier or bill</th><th>Amount</th><th>Due date</th><th>Days until due</th><th>When due</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Average accounts payable</strong> = (opening AP + closing AP) / 2. Leave the opening figure blank to use the closing balance alone.</li>
+<li><strong>DPO</strong> = average accounts payable / cost of goods sold &times; days in the period. A service business with little cost of goods sold can use total purchases from suppliers instead; say which you used when you compare results.</li>
+<li><strong>Due date</strong> = invoice date + terms in days, unless you enter a due date, which then takes priority.</li>
+<li><strong>Days until due</strong> = due date &minus; as-of date. Below 0 is <strong>overdue</strong>, 0 to 6 days is <strong>this week</strong>, 7 to 13 days is <strong>next week</strong> and 14 days or more is <strong>later</strong>. The weeks are counted from the as-of date, so set it to the day you run your payments.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Payables were 18,000 at the start of a 90-day quarter and 22,000 at the end, an average of <strong>20,000</strong>, with 60,000 of cost of goods sold. DPO = 20,000 / 60,000 &times; 90 = <strong>30 days</strong>, and payables turned over 60,000 / 20,000 = 3 times in the quarter. As of Monday 4 January 2027, seven bills total <strong>12,090.75</strong>: the paper bill (due 20 December, 1,240.00) and the freight bill (due 31 December, 860.50) are overdue, <strong>2,100.50</strong> in all; rent (due 5 January, 2,500.00) and packaging (due 9 January, 1,975.00) make <strong>4,475.00</strong> this week; utilities (12 January, 415.25) and software (14 January, 320.00) make <strong>735.25</strong> next week; and raw materials (3 February, 4,780.00) is later. So <strong>7,310.75</strong> needs paying by the end of next week.</p>
+<p class="meta">DPO is an estimate based on period averages, and this calculator is an arithmetic aid, not accounting advice: check due dates against each supplier's actual terms. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same tracker in a spreadsheet, read <a href="../posts/accounts-payable-tracker-excel-due-dates-aging-payment-schedule.html">how to track accounts payable in Excel</a>. For money coming in rather than going out, use the <a href="ar-aging-calculator.html">accounts receivable aging and DSO calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you calculate days payable outstanding (DPO)?</h3>
+<p>DPO = average accounts payable / cost of goods sold x days in the period, where average accounts payable = (opening + closing) / 2. In the example, (18,000 + 22,000) / 2 = 20,000 of average payables against 60,000 of cost of goods sold in a 90-day quarter: 20,000 / 60,000 x 90 = 30 days. On average, supplier bills are paid about 30 days after they are recorded.</p>
+<h3>How is a due date worked out from payment terms?</h3>
+<p>Add the terms in days to the invoice date. A bill dated 10 December 2026 on 30-day terms is due on 9 January 2027 (21 days to the end of December, plus 9). If a supplier gives a fixed due date, such as rent due on 5 January, enter that date instead and the terms are ignored. In Excel it is =B2+C2 with the invoice date in B2 and the terms in C2.</p>
+<h3>How are bills sorted into this week, next week and later?</h3>
+<p>By the number of days from the as-of date to the due date: below 0 is overdue, 0 to 6 days is this week, 7 to 13 days is next week and 14 or more is later. As of 4 January 2027, the paper bill due on 20 December is 15 days overdue, the packaging bill due on 9 January is due in 5 days (this week) and the utilities bill due on 12 January is due in 8 days (next week).</p>
+<h3>Is a higher DPO better?</h3>
+<p>Not on its own. A higher DPO keeps cash in the business for longer, but paying later than agreed can cost early-payment discounts, late fees and supplier goodwill. Compare DPO with the terms you actually have: 30 days on mostly 30-day terms means bills are paid roughly on time, while 45 days on the same terms suggests many are paid late. Treat DPO as an estimate, because it uses averages for the period.</p>
+<p>To log every supplier bill with due dates from terms, an aging summary and a weekly payment schedule that updates itself, the <a href="https://jhlabs.gumroad.com/" data-product="ap">Accounts Payable Tracker &amp; Payment Schedule</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/accounts-payable-tracker-excel-due-dates-aging-payment-schedule.html">how to track accounts payable in Excel</a>, <a href="../posts/accounts-receivable-aging-report-excel.html">an accounts receivable aging report</a>, <a href="../posts/cash-flow-forecast-13-week-excel.html">a 13-week cash flow forecast</a>, the <a href="ar-aging-calculator.html">accounts receivable aging calculator</a>, the <a href="working-days-calculator.html">working days calculator</a>, the <a href="petty-cash-calculator.html">petty cash reconciliation calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="ap-dpo-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=ApDpoCalc,D=C.DEFAULTS,IDS=['openingAP','closingAP','cogs','periodDays','asOf'],OUT=['oDpo','oAvg','oTotal','oOverdue','oNext14'];
+var LBL={openingAP:'opening accounts payable (0 or more, or blank)',closingAP:'closing accounts payable (0 or more)',cogs:'cost of goods sold (above 0)',periodDays:'the days in the period (1 to 3,660)',asOf:'the as-of date',empty:'the figures (fill in section 1, section 2 or both)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function d1(n){return n==null||!isFinite(n)?'-':(Math.round(n*10)/10).toLocaleString(undefined,{maximumFractionDigits:1})}
+function p(n){return (Math.round(n*10)/10).toFixed(1)+'%'}
+function ds(s){var q=s.split('-');return new Date(Date.UTC(+q[0],+q[1]-1,+q[2])).toLocaleDateString(undefined,{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','supplier'],['v','date','invoice date'],['t','number','terms in days'],['u','date','due date'],['a','number','amount']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Bill '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step=x[0]==='t'?'1':'any';inp.inputMode=x[0]==='t'?'numeric':'decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={bills:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.bills.push({supplier:$('n'+i).value,invoiceDate:$('v'+i).value,terms:$('t'+i).value,due:$('u'+i).value,amount:$('a'+i).value});return o}
+function update(){var r=C.calculate(read()),bb=$('bk').tBodies[0],bf=$('bk').tFoot,tb=$('tbl').tBodies[0];bb.innerHTML='';bf.innerHTML='';tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^bill/.test(e)?'bill '+e.slice(4)+' (an amount above 0, and an invoice date with terms in whole days or a due date)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var d=r.dpo;
+if(d){$('oDpo').textContent=d1(d.dpo)+' days';$('lDpo').textContent='Days payable outstanding ('+f(d.averageAP)+' / '+f(d.cogs)+' x '+d.periodDays+' days)';
+$('oAvg').textContent=f(d.averageAP);$('lAvg').textContent=d.averageFromBoth?'Average accounts payable ((opening + closing) / 2; turnover '+d1(d.turnover)+'x)':'Average accounts payable (closing balance only; turnover '+d1(d.turnover)+'x)'}
+else{$('oDpo').textContent=$('oAvg').textContent='-';$('lDpo').textContent='Days payable outstanding (fill in section 1)';$('lAvg').textContent='Average accounts payable'}
+if(!r.count){['oTotal','oOverdue','oNext14'].forEach(function(i){$(i).textContent='-'});$('lTotal').textContent='Total unpaid bills (enter bills in section 2)';$('note').textContent='';return}
+$('oTotal').textContent=f(r.total);$('lTotal').textContent='Total unpaid bills ('+r.count+' bill'+(r.count===1?'':'s')+')';
+$('oOverdue').textContent=f(r.overdue);$('lOverdue').textContent='Overdue ('+r.buckets[0].count+' bill'+(r.buckets[0].count===1?'':'s')+' as of '+ds(r.asOf)+')';
+$('oNext14').textContent=f(r.next14);$('lNext14').textContent='To pay by the end of next week (overdue + due in 0-13 days)';
+r.buckets.forEach(function(b){var tr=document.createElement('tr');[b.label,String(b.count),f(b.amount),p(b.pct)].forEach(function(t){cell(tr,t)});bb.appendChild(tr)});
+var tr=document.createElement('tr');['Total',String(r.count),f(r.total),'100.0%'].forEach(function(t){cell(tr,t)});bf.appendChild(tr);
+r.schedule.forEach(function(x){var tr=document.createElement('tr'),n=x.daysUntilDue;[x.supplier,f(x.amount),ds(x.due),n<0?(-n)+' overdue':n===0?'due today':String(n),x.bucketLabel.replace(/ \(.*\)$/,'')].forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+$('note').textContent=r.overdue>0?f(r.overdue)+' is already overdue: check whether those bills have been paid or need a call to the supplier.':'Nothing is overdue as of '+ds(r.asOf)+'.'}
+function localToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.bills||[])[i]||{};$('n'+i).value=x.supplier||'';$('v'+i).value=x.invoiceDate||'';$('t'+i).value=x.terms==null?'':x.terms;$('u'+i).value=x.due||'';$('a'+i).value=x.amount==null?'':x.amount}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({bills:[]},true)};$('today').onclick=function(){$('asOf').value=localToday();update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

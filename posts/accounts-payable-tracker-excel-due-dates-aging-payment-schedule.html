@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Accounts Payable in Excel: Due Dates and Aging</title>
+<meta name="description" content="Track accounts payable in Excel: due dates from payment terms, days until due, overdue and this-week buckets with SUMIFS, a weekly payment schedule and DPO.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/accounts-payable-tracker-excel-due-dates-aging-payment-schedule.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Accounts Payable in Excel: Due Dates and Aging | JH Labs">
+<meta property="og:description" content="Track accounts payable in Excel: due dates from payment terms, days until due, overdue and this-week buckets with SUMIFS, a weekly payment schedule and DPO.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/accounts-payable-tracker-excel-due-dates-aging-payment-schedule.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Accounts Payable in Excel (Due Dates from Terms, Aging and a Weekly Payment Schedule)",
+ "description": "Track accounts payable in Excel: due dates from payment terms, days until due, overdue and this-week buckets with SUMIFS, a weekly payment schedule and DPO.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/accounts-payable-tracker-excel-due-dates-aging-payment-schedule.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a due date from payment terms?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the terms to the invoice date: =B2+C2, with the invoice date in B2 and the terms in days in C2, formatted as a date. To let a fixed due date in D2 override the terms, use =IF(D2<>\"\",D2,B2+C2). An invoice dated 10 December 2026 on 30-day terms is due on 9 January 2027."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show which bills are due this week in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the days until due with =G2-$K$1, where K1 holds the as-of date, then label each bill with =IF(H2<0,\"Overdue\",IF(H2<=6,\"This week\",IF(H2<=13,\"Next week\",\"Later\"))). Total each label with SUMIFS. As of 4 January 2027 the example has 2,100.50 overdue, 4,475.00 due this week, 735.25 next week and 4,780.00 later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate DPO in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With opening payables in B1, closing payables in B2, cost of goods sold in B3 and the days in the period in B4, use =AVERAGE(B1:B2)/B3*B4. For 18,000 and 22,000 of payables, 60,000 of cost of goods sold and a 90-day quarter, that is 20,000 / 60,000 x 90 = 30 days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between payables aging and receivables aging?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Payables aging lists what you owe suppliers and when it falls due; receivables aging lists what customers owe you. The formulas are almost the same, but for payables the most useful view looks forward, at what must be paid this week and next, so you can plan cash. For receivables the focus is how far past due each invoice already is."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Accounts Payable in Excel (Due Dates from Terms, Aging and a Weekly Payment Schedule)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Supplier bills arrive on different days with different terms: 30 days, 14 days, 45 days, or a fixed date like rent. Without a list, it is easy to pay one bill early while another quietly goes overdue. This guide builds a simple accounts payable tracker in Excel: one row per bill, a due date worked out from the terms, the days until each bill is due, overdue and this-week labels, totals with SUMIFS, a week-by-week payment schedule and days payable outstanding (DPO). The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Just need the numbers?</strong> The free <a href="../tools/accounts-payable-dpo-calculator.html">DPO &amp; Payment Schedule Calculator</a> takes up to 15 bills and an as-of date and gives due dates, days until due, overdue, this week, next week and later totals, plus DPO.</p></aside>
+
+<h2>The columns you need</h2>
+<p>Start a sheet with one row per unpaid (or recently paid) supplier bill, and format the range as a table with Ctrl+T so new rows pick up the formulas:</p>
+<ul>
+<li><strong>A Supplier</strong> and, if you like, the supplier's invoice number.</li>
+<li><strong>B Invoice date</strong>: the date on the bill, not the day it reached you.</li>
+<li><strong>C Terms (days)</strong>: 30 for "net 30", 14 for "net 14", and so on.</li>
+<li><strong>D Due date override</strong>: leave blank unless the supplier gives a fixed date.</li>
+<li><strong>E Amount</strong> still owed.</li>
+<li><strong>F Paid date</strong>: blank until you pay it.</li>
+<li><strong>G Due date</strong>, <strong>H Days until due</strong> and <strong>I When due</strong>: formulas, below.</li>
+</ul>
+<p>Put the as-of date, usually the day you run payments, in K1. Typing <code>=TODAY()</code> there keeps the tracker current, but a fixed date is better when you want a report to stay the same after it is printed.</p>
+
+<h2>Worked example: seven bills as of 4 January 2027</h2>
+<table>
+<thead><tr><th>Supplier</th><th>Invoice date</th><th>Terms</th><th>Due date</th><th>Amount</th><th>Days until due</th><th>When due</th></tr></thead>
+<tbody>
+<tr><td>Paper supplier</td><td>20 Nov 2026</td><td>30</td><td>20 Dec 2026</td><td>1,240.00</td><td>&minus;15</td><td>Overdue</td></tr>
+<tr><td>Freight company</td><td>1 Dec 2026</td><td>30</td><td>31 Dec 2026</td><td>860.50</td><td>&minus;4</td><td>Overdue</td></tr>
+<tr><td>Office rent</td><td>28 Dec 2026</td><td>fixed</td><td>5 Jan 2027</td><td>2,500.00</td><td>1</td><td>This week</td></tr>
+<tr><td>Packaging supplier</td><td>10 Dec 2026</td><td>30</td><td>9 Jan 2027</td><td>1,975.00</td><td>5</td><td>This week</td></tr>
+<tr><td>Utilities</td><td>22 Dec 2026</td><td>21</td><td>12 Jan 2027</td><td>415.25</td><td>8</td><td>Next week</td></tr>
+<tr><td>Software subscription</td><td>15 Dec 2026</td><td>30</td><td>14 Jan 2027</td><td>320.00</td><td>10</td><td>Next week</td></tr>
+<tr><td>Raw materials</td><td>20 Dec 2026</td><td>45</td><td>3 Feb 2027</td><td>4,780.00</td><td>30</td><td>Later</td></tr>
+</tbody>
+</table>
+<p>The seven bills total <strong>12,090.75</strong>. Two are already overdue (2,100.50), two fall due this week (4,475.00), two next week (735.25) and one later (4,780.00), so <strong>7,310.75</strong> has to be paid by the end of next week.</p>
+
+<h2>Step 1: the due date from the terms</h2>
+<p>Excel stores dates as day numbers, so adding the terms to the invoice date gives the due date directly:</p>
+<pre><code>G2  Due date:   =IF(D2&lt;&gt;"",D2,B2+C2)</code></pre>
+<p>Format G2 as a date. If D2 has a fixed date, that wins; otherwise the invoice date plus the terms is used. The packaging bill dated 10 December on 30-day terms is due 9 January: 21 days to the end of December, then 9 more. Two common variations:</p>
+<ul>
+<li><strong>End-of-month terms</strong> ("30 days end of month"): <code>=EOMONTH(B2,0)+C2</code> counts from the last day of the invoice month.</li>
+<li><strong>Weekend due dates</strong>: <code>=WORKDAY(G2-1,1)</code> moves a Saturday or Sunday to the next working day. Add a holiday range as a third argument if you need it.</li>
+</ul>
+
+<h2>Step 2: days until due</h2>
+<pre><code>H2  Days until due:   =IF(F2&lt;&gt;"","",G2-$K$1)</code></pre>
+<p>A positive number is days left; a negative number is days overdue. The paper bill due 20 December gives 20 Dec &minus; 4 Jan = &minus;15, so it is 15 days late. Paid bills return a blank, so they drop out of every total below without being deleted, which keeps a record of what was paid and when.</p>
+
+<h2>Step 3: overdue, this week, next week, later</h2>
+<pre><code>I2  When due:   =IF(F2&lt;&gt;"","Paid",IF(H2&lt;0,"Overdue",IF(H2&lt;=6,"This week",IF(H2&lt;=13,"Next week","Later"))))</code></pre>
+<p>"This week" here means due within the next 7 days counting from the as-of date (0 to 6 days), and "next week" the 7 days after that. Counting from the as-of date is simpler than calendar weeks and works for any payment-run day. Add a conditional formatting rule on the table, such as <code>=$I2="Overdue"</code> with red fill, so late bills stand out.</p>
+
+<h2>Step 4: totals for each group</h2>
+<p>List the four labels in M2:M5 and total them:</p>
+<pre><code>N2  Amount:   =SUMIFS($E:$E,$I:$I,M2)
+O2  Bills:    =COUNTIFS($I:$I,M2)
+P2  Share:    =N2/SUM($N$2:$N$5)</code></pre>
+<p>For the example that gives 2,100.50 (2 bills, 17.4%), 4,475.00 (2 bills, 37.0%), 735.25 (2 bills, 6.1%) and 4,780.00 (1 bill, 39.5%).</p>
+
+<h2>Step 5: a weekly payment schedule</h2>
+<p>For planning cash over the next couple of months, total the bills due in each week. Put the as-of date in R2, <code>=R2+7</code> in R3 and fill down for eight or so weeks, then:</p>
+<pre><code>S2  Due this week:   =SUMIFS($E:$E,$G:$G,"&gt;="&amp;R2,$G:$G,"&lt;"&amp;R2+7,$F:$F,"")
+S1  Overdue now:     =SUMIFS($E:$E,$G:$G,"&lt;"&amp;R2,$F:$F,"")</code></pre>
+<p>The <code>$F:$F,""</code> condition counts only unpaid bills. In the example the first week (4 to 10 January) is 4,475.00, the second (11 to 17 January) 735.25 and the week of 1 February 4,780.00, with 2,100.50 overdue on top. In Excel 365, <code>=SORT(FILTER(A2:I50,F2:F50=""),7)</code> lists the unpaid bills in due-date order on another sheet.</p>
+
+<h2>Step 6: days payable outstanding (DPO)</h2>
+<p>DPO estimates how many days, on average, the business takes to pay suppliers. On a small summary sheet:</p>
+<pre><code>B1  Opening accounts payable:   18000
+B2  Closing accounts payable:   22000
+B3  Cost of goods sold:         60000
+B4  Days in the period:         90
+B6  DPO:   =AVERAGE(B1:B2)/B3*B4</code></pre>
+<p>Average payables are (18,000 + 22,000) / 2 = 20,000, so DPO = 20,000 / 60,000 &times; 90 = <strong>30 days</strong>. If most of your suppliers give 30-day terms, that suggests bills are paid roughly on time. DPO is an estimate built on two balance snapshots, so a large bill paid the day before the period ends can move it a lot.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the date the bill arrived</strong> instead of the invoice date. Terms run from the invoice date unless the supplier says otherwise.</li>
+<li><strong>Typing due dates by hand.</strong> One wrong month and a bill is paid four weeks late. Let the formula do it and override only fixed dates.</li>
+<li><strong>Deleting paid bills.</strong> Fill in the paid date instead; the totals ignore them and you keep the history for questions and DPO.</li>
+<li><strong>Reading DPO as "higher is better".</strong> Paying late can cost discounts, fees and goodwill.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for a due date from payment terms?</h3>
+<p>Add the terms to the invoice date: =B2+C2, with the invoice date in B2 and the terms in days in C2, formatted as a date. To let a fixed due date in D2 override the terms, use =IF(D2&lt;&gt;"",D2,B2+C2). An invoice dated 10 December 2026 on 30-day terms is due on 9 January 2027.</p>
+<h3>How do I show which bills are due this week in Excel?</h3>
+<p>Work out the days until due with =G2-$K$1, where K1 holds the as-of date, then label each bill with =IF(H2&lt;0,"Overdue",IF(H2&lt;=6,"This week",IF(H2&lt;=13,"Next week","Later"))). Total each label with SUMIFS. As of 4 January 2027 the example has 2,100.50 overdue, 4,475.00 due this week, 735.25 next week and 4,780.00 later.</p>
+<h3>How do I calculate DPO in Excel?</h3>
+<p>With opening payables in B1, closing payables in B2, cost of goods sold in B3 and the days in the period in B4, use =AVERAGE(B1:B2)/B3*B4. For 18,000 and 22,000 of payables, 60,000 of cost of goods sold and a 90-day quarter, that is 20,000 / 60,000 x 90 = 30 days.</p>
+<h3>What is the difference between payables aging and receivables aging?</h3>
+<p>Payables aging lists what you owe suppliers and when it falls due; receivables aging lists what customers owe you. The formulas are almost the same, but for payables the most useful view looks forward, at what must be paid this week and next, so you can plan cash. For receivables the focus is how far past due each invoice already is.</p>
+
+<h2>Plan this week's payments</h2>
+<p>To check a list of bills quickly, use the free <a href="../tools/accounts-payable-dpo-calculator.html">DPO &amp; Payment Schedule Calculator</a>. To keep every supplier bill in one place with due dates from terms, an aging summary and a weekly payment schedule already built, the <a href="https://jhlabs.gumroad.com/" data-product="ap">Accounts Payable Tracker &amp; Payment Schedule</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The suppliers and amounts are illustrative examples. This is a spreadsheet how-to, not accounting advice: check each supplier's actual terms.</p>
+
+<aside class="note"><p>Related: <a href="accounts-receivable-aging-report-excel.html">an accounts receivable aging report</a>, <a href="cash-flow-forecast-13-week-excel.html">a 13-week cash flow forecast</a>, <a href="purchase-order-excel-po-numbering-tracking.html">purchase orders and PO numbering</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with multiple criteria</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

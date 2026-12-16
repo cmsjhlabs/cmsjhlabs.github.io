@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep Calculator: Bedtime, Wake-Up Time and Hours Slept</title>
+<meta name="description" content="Free sleep calculator: bedtimes for a wake-up time, wake times for a bedtime in 90-minute cycles, or hours slept across midnight against your goal.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/sleep-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Sleep Calculator: Bedtime, Wake-Up Time and Hours Slept (Free) | JH Labs">
+<meta property="og:description" content="Free sleep calculator: bedtimes for a wake-up time, wake times for a bedtime in 90-minute cycles, or hours slept across midnight against your goal.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/sleep-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Sleep Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/sleep-calculator.html",
+ "description": "Free sleep calculator: bedtimes for a wake-up time, wake times for a bedtime in 90-minute cycles, or hours slept across midnight against your goal.",
+ "applicationCategory": "HealthApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out what time to go to bed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count back from your wake-up time in whole sleep cycles, then take off the time it takes you to fall asleep. To wake at 6:30 am with 90-minute cycles and 15 minutes to fall asleep, 5 cycles is 7 h 30 min, so 6:30 am - 7 h 30 min - 15 min = 10:45 pm. Six cycles (9 hours) gives 9:15 pm and four cycles (6 hours) gives 12:15 am."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What time should I wake up if I go to bed at 10:30 pm?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the time it takes to fall asleep, then whole cycles. With 15 minutes to fall asleep you are asleep at about 10:45 pm. Four 90-minute cycles end at 4:45 am, five at 6:15 am and six at 7:45 am, so 6:15 am or 7:45 am are the estimated wake times for 7.5 or 9 hours of sleep."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate hours slept when I go to bed before midnight?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add 24 hours to the wake-up time when it is earlier on the clock than the bedtime. In bed at 11:30 pm and up at 6:45 am is 6:45 + 24:00 - 23:30 = 7 h 15 min in bed. Take off 15 minutes to fall asleep for about 7 h of sleep, which is 1 hour (12.5%) short of an 8-hour goal. In Excel, =MOD(wake-bed,1)*24 does the same in one step."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a sleep cycle always 90 minutes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. 90 minutes is a common average, but cycles vary from person to person and through the night, roughly 80 to 110 minutes, so the times here are estimates, not medical advice. Change the cycle length to see the effect: with 100-minute cycles, 5 cycles before a 6:30 am alarm is 8 h 20 min, plus 15 minutes to fall asleep, for a bedtime of 9:55 pm."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Sleep Calculator: Bedtime, Wake-Up Time and Hours Slept</h1>
+<p>Plan a night's sleep around roughly 90-minute sleep cycles. Enter the time you need to get up to see suggested bedtimes for 6, 5 or 4 full cycles, or enter a bedtime to see suggested wake-up times. The calculator allows for the minutes you usually take to fall asleep, which you can change. Or enter last night's bedtime and wake-up time, even across midnight, to see the hours slept against your own goal. Cycle length varies from person to person, so treat every time here as an estimate.</p>
+<section class="tool" aria-label="Sleep calculator">
+<div class="grid2">
+<div><label for="mode">What do you want to work out?</label><select id="mode"><option value="wake" selected>bedtimes for a wake-up time</option><option value="bed">wake-up times for a bedtime</option><option value="duration">hours slept from bedtime and wake-up time</option></select></div>
+<div id="wWake"><label for="wake">Wake-up time</label><input id="wake" type="time" value=""></div>
+<div id="wBed"><label for="bed">Bedtime (when you get into bed)</label><input id="bed" type="time" value=""></div>
+<div><label for="fall">Minutes to fall asleep</label><input id="fall" type="number" min="0" max="120" step="1" inputmode="numeric"></div>
+<div id="wCycle"><label for="cycle">Sleep cycle length (minutes)</label><input id="cycle" type="number" min="60" max="120" step="1" inputmode="numeric"></div>
+<div id="wGoal"><label for="goal">Sleep goal (hours)</label><input id="goal" type="number" min="1" max="16" step="0.25" inputmode="decimal"></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="o1">-</b><span id="l1">-</span></div>
+<div><b id="o2">-</b><span id="l2">-</span></div>
+<div><b id="o3">-</b><span id="l3">-</span></div>
+<div><b id="o4">-</b><span id="l4">-</span></div>
+</div>
+<div class="rows" id="wTbl"><table id="tbl"><thead><tr><th id="tTime">Time</th><th>Full cycles</th><th>Estimated sleep</th><th>Time in bed</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Bedtimes for a wake-up time</strong>: bedtime = wake-up time &minus; minutes to fall asleep &minus; cycles &times; cycle length, for 6, 5 and 4 cycles.</li>
+<li><strong>Wake-up times for a bedtime</strong>: wake-up time = bedtime + minutes to fall asleep + cycles &times; cycle length.</li>
+<li><strong>Hours slept</strong>: time in bed = wake-up time &minus; bedtime, adding 24 hours when the wake-up time is earlier on the clock (you went to bed before midnight). Estimated sleep = time in bed &minus; minutes to fall asleep. The difference from your goal and the % of goal follow from that.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> To wake at <strong>6:30 am</strong> with 90-minute cycles and 15 minutes to fall asleep: 5 cycles = 7 h 30 min, so 6:30 am &minus; 7 h 30 min &minus; 15 min = <strong>10:45 pm</strong>. Six cycles (9 h) gives <strong>9:15 pm</strong> and four cycles (6 h) gives <strong>12:15 am</strong>. Going the other way, a 10:30 pm bedtime means asleep at about 10:45 pm and waking at 4:45, 6:15 or 7:45 am. For hours slept, 10:30 pm to 6:30 am is 8 h in bed, about <strong>7 h 45 min</strong> asleep, 15 minutes short of an 8-hour goal.</p>
+<p class="meta">This is an estimate based on average cycle lengths, not medical advice. Real sleep cycles vary from person to person and from night to night. If you often sleep badly or feel very sleepy during the day, talk to a doctor or other health professional. Your times stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log your sleep in a spreadsheet with hours slept across midnight, weekly averages and bedtime consistency, read <a href="../posts/how-to-track-sleep-in-excel-hours-slept-average-bedtime.html">how to track sleep in Excel</a>. To see where the rest of your week goes, use the <a href="weekly-time-budget-calculator.html">weekly time budget calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out what time to go to bed?</h3>
+<p>Count back from your wake-up time in whole sleep cycles, then take off the time it takes you to fall asleep. To wake at 6:30 am with 90-minute cycles and 15 minutes to fall asleep, 5 cycles is 7 h 30 min, so 6:30 am - 7 h 30 min - 15 min = 10:45 pm. Six cycles (9 hours) gives 9:15 pm and four cycles (6 hours) gives 12:15 am.</p>
+<h3>What time should I wake up if I go to bed at 10:30 pm?</h3>
+<p>Add the time it takes to fall asleep, then whole cycles. With 15 minutes to fall asleep you are asleep at about 10:45 pm. Four 90-minute cycles end at 4:45 am, five at 6:15 am and six at 7:45 am, so 6:15 am or 7:45 am are the estimated wake times for 7.5 or 9 hours of sleep.</p>
+<h3>How do I calculate hours slept when I go to bed before midnight?</h3>
+<p>Add 24 hours to the wake-up time when it is earlier on the clock than the bedtime. In bed at 11:30 pm and up at 6:45 am is 6:45 + 24:00 - 23:30 = 7 h 15 min in bed. Take off 15 minutes to fall asleep for about 7 h of sleep, which is 1 hour (12.5%) short of an 8-hour goal. In Excel, =MOD(wake-bed,1)*24 does the same in one step.</p>
+<h3>Is a sleep cycle always 90 minutes?</h3>
+<p>No. 90 minutes is a common average, but cycles vary from person to person and through the night, roughly 80 to 110 minutes, so the times here are estimates, not medical advice. Change the cycle length to see the effect: with 100-minute cycles, 5 cycles before a 6:30 am alarm is 8 h 20 min, plus 15 minutes to fall asleep, for a bedtime of 9:55 pm.</p>
+<p>To keep a nightly sleep diary with hours slept against your goal, bedtime regularity, weekly and monthly averages and habit patterns worked out for you, the <a href="https://jhlabs.gumroad.com/" data-product="sleep">Sleep Tracker &amp; Sleep Log</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-sleep-in-excel-hours-slept-average-bedtime.html">how to track sleep in Excel</a>, <a href="../posts/baby-feeding-sleep-log-excel-daily-totals.html">a baby feeding and sleep log</a>, <a href="../posts/habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, <a href="../posts/how-to-calculate-hours-worked-time-card.html">how to calculate hours worked across midnight</a>, the <a href="weekly-time-budget-calculator.html">weekly time budget calculator</a>, the <a href="time-card-calculator.html">time card calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="sleep-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=SleepCalc,D=C.DEFAULTS,N=['1','2','3','4'];
+function both(t){return C.fmt12(t)+' ('+C.fmt24(t)+')'}
+function hrs(m){return (Math.round(m/60*100)/100).toLocaleString(undefined,{maximumFractionDigits:2})}
+function read(){return{mode:$('mode').value,wake:$('wake').value,bed:$('bed').value,fall:$('fall').value,cycle:$('cycle').value,goal:$('goal').value}}
+var ERR={wake:'the wake-up time',bed:'the bedtime',fall:'the minutes to fall asleep (0 to 120)',cycle:'the cycle length (60 to 120 minutes)',goal:'the sleep goal (more than 0, up to 16 hours)',same:'the times (bedtime and wake-up time are the same)'};
+function tile(i,v,l){$('o'+i).textContent=v;$('l'+i).textContent=l}
+function update(){var m=$('mode').value,r=C.calculate(read()),tb=$('tbl').tBodies[0];
+$('wWake').hidden=m==='bed';$('wBed').hidden=m==='wake';$('wCycle').hidden=m==='duration';$('wGoal').hidden=m!=='duration';$('wTbl').hidden=m==='duration';tb.innerHTML='';$('o3').className='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return ERR[e]||e}).join(', ')+'.';N.forEach(function(i){tile(i,'-','-')});$('note').textContent='';return}
+$('msg').textContent='';
+if(m!=='duration'){$('tTime').textContent=m==='wake'?'Go to bed at':'Wake up at';
+r.options.forEach(function(o,i){tile(N[i],C.fmt12(o.time),(m==='wake'?'Bedtime':'Wake-up time')+' for '+o.cycles+' cycles: '+C.hm(o.sleepMin)+' of sleep ('+C.fmt24(o.time)+')');
+var tr=document.createElement('tr');[both(o.time),String(o.cycles),C.hm(o.sleepMin),C.hm(o.inBedMin)].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)});
+if(m==='wake'){tile('4',C.fmt12(r.wake),'Wake-up time, allowing '+r.fall+' min to fall asleep');$('note').textContent='Counted back from '+C.fmt12(r.wake)+' in '+r.cycle+'-minute cycles, less '+r.fall+' minutes to fall asleep. 5 cycles = '+C.hm(5*r.cycle)+'. Cycle length varies by person: these times are estimates, not medical advice.'}
+else{tile('4',C.fmt12(r.asleepBy),'Estimated time asleep: bedtime + '+r.fall+' min');$('note').textContent='Counted forward from '+C.fmt12(r.asleepBy)+' in '+r.cycle+'-minute cycles. Cycle length varies by person: these times are estimates, not medical advice.'}
+return}
+tile('1',C.hm(r.inBedMin),'Time in bed ('+hrs(r.inBedMin)+' h)'+(r.crossesMidnight?', across midnight':''));
+tile('2',C.hm(r.sleepMin),'Estimated sleep ('+hrs(r.sleepMin)+' h, less '+r.fall+' min to fall asleep)');
+tile('3',r.status==='ON GOAL'?'On goal':(r.diffMin>0?'+':'')+C.hm(r.diffMin),r.status==='SHORT'?'Short of your '+r.goal+' h goal':r.status==='OVER'?'Over your '+r.goal+' h goal':'Exactly your '+r.goal+' h goal');$('o3').className=r.status==='SHORT'?'warn':'';
+tile('4',(Math.round(r.goalPct*10)/10).toLocaleString(undefined,{maximumFractionDigits:1})+'%','Of your sleep goal (about '+(Math.round(r.cyclesApprox*10)/10)+' 90-minute cycles)');
+$('note').textContent=C.fmt12(r.bed)+' to '+C.fmt12(r.wake)+(r.crossesMidnight?' crosses midnight, so 24 hours are added to the wake-up time: ':': ')+C.hm(r.inBedMin)+' in bed. An estimate, not medical advice.'}
+function set(v){['mode','wake','bed','fall','cycle','goal'].forEach(function(k){$(k).value=v[k]==null?'':v[k]});update()}
+$('reset').onclick=function(){set(Object.assign({},D,{mode:$('mode').value}))};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

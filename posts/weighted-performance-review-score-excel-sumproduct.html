@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted Performance Review Score in Excel (SUMPRODUCT)</title>
+<meta name="description" content="How to calculate a weighted performance review score in Excel with SUMPRODUCT: 1-5 ratings, a weights check, rating bands with VLOOKUP and a team comparison.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/weighted-performance-review-score-excel-sumproduct.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Weighted Performance Review Score in Excel (SUMPRODUCT) | JH Labs">
+<meta property="og:description" content="How to calculate a weighted performance review score in Excel with SUMPRODUCT: 1-5 ratings, a weights check, rating bands with VLOOKUP and a team comparison.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/weighted-performance-review-score-excel-sumproduct.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate a Weighted Performance Review Score in Excel (SUMPRODUCT)",
+ "description": "How to calculate a weighted performance review score in Excel with SUMPRODUCT: 1-5 ratings, a weights check, rating bands with VLOOKUP and a team comparison.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/weighted-performance-review-score-excel-sumproduct.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the SUMPRODUCT formula for a weighted review score?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the weights in B2:B7 and the 1-5 scores in C2:C7, use =SUMPRODUCT(B2:B7,C2:C7)/SUM(B2:B7). In the example that is (0.2 x 4 + 0.25 x 3.5 + 0.15 x 4 + 0.15 x 3 + 0.1 x 5 + 0.15 x 4) / 1 = 3.825. Dividing by SUM(B2:B7) keeps the answer right even if the weights do not total exactly 100%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I turn a score into a rating such as Meets expectations?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the starting score of each band in ascending order in F2:F6 (1, 2, 3, 3.75 and 4.5) with the labels in G2:G6, then use =VLOOKUP(E9,F2:G6,2,TRUE). A score of 3.825 is at least 3.75 but below 4.5, so it returns Exceeds expectations."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if a competency is not rated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A blank score counts as 0 in SUMPRODUCT and drags the result down. To leave it out and spread its weight over the rest, divide by the weights of the rated rows only: =SUMPRODUCT(B2:B7,C2:C7)/SUMPRODUCT(B2:B7,--(C2:C7<>\"\")). If Communication (15%) were not rated, the example would become (3.825 - 0.45) / 0.85 = 3.97."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the score be rounded before choosing the rating band?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose the band from the unrounded score and round only for display. Rounding 3.745 to 3.75 first would move it into a higher band than its actual result. Show =ROUND(E9,2) in a separate cell and keep the lookup pointing at E9."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate a Weighted Performance Review Score in Excel (SUMPRODUCT)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Most review forms rate several competencies or goals on a 1 to 5 scale, and most organisations care about some of them more than others. A plain average treats "teamwork" and "quality of work" as equally important; a weighted score lets the form say what matters. This guide builds the calculation in Excel with SUMPRODUCT, adds a check that the weights total 100%, turns the score into a rating band with a lookup table, compares it with the team average and scales it up to a whole team. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the score now?</strong> The free <a href="../tools/performance-review-score-calculator.html">Weighted Performance Review Score Calculator</a> takes up to 10 competencies with weights and 1-5 scores and gives the weighted score, a weights check, a rating band from thresholds you set and a comparison with the team average.</p></aside>
+
+<h2>The formula</h2>
+<pre><code>Weighted score = SUM(weight x score) / SUM(weights)</code></pre>
+<p>When the weights add up to 100%, the bottom line is 1 and the score is simply the sum of weight &times; score. Because every score is between 1 and 5 and the weights total 100%, the result is also between 1 and 5, so it reads on the same scale as the form.</p>
+
+<h2>Worked example: six competencies</h2>
+<table>
+<thead><tr><th>Competency</th><th>Weight</th><th>Score (1-5)</th><th>Weight &times; score</th></tr></thead>
+<tbody>
+<tr><td>Job knowledge</td><td>20%</td><td>4</td><td>0.800</td></tr>
+<tr><td>Quality of work</td><td>25%</td><td>3.5</td><td>0.875</td></tr>
+<tr><td>Productivity</td><td>15%</td><td>4</td><td>0.600</td></tr>
+<tr><td>Communication</td><td>15%</td><td>3</td><td>0.450</td></tr>
+<tr><td>Teamwork</td><td>10%</td><td>5</td><td>0.500</td></tr>
+<tr><td>Goal achievement</td><td>15%</td><td>4</td><td>0.600</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td></td><td><strong>3.825</strong></td></tr>
+</tbody>
+</table>
+<p>The weighted score is <strong>3.825</strong>, or 3.83 to two decimals, which is 76.5% of the maximum 5. The plain average of the six scores is 23.5 / 6 = 3.92. It is higher because Teamwork's 5 counts for only 10% while Quality of work, at 3.5, counts for 25%.</p>
+
+<h2>Step 1: lay out the form</h2>
+<p>Put the competency names in A2:A7, the weights in B2:B7 formatted as percentages and the scores in C2:C7. Add a data validation rule to C2:C7 (Data &gt; Data Validation &gt; Decimal, between 1 and 5) so a typo like 35 is refused instead of quietly inflating the result. If you want a helper column, <code>=B2*C2</code> in D2 shows how much each competency adds to the total.</p>
+
+<h2>Step 2: the weighted score with SUMPRODUCT</h2>
+<pre><code>E9  Weighted score:   =SUMPRODUCT(B2:B7,C2:C7)/SUM(B2:B7)</code></pre>
+<p>SUMPRODUCT multiplies each weight by its score and adds the results in one step: 0.2 &times; 4 + 0.25 &times; 3.5 + 0.15 &times; 4 + 0.15 &times; 3 + 0.1 &times; 5 + 0.15 &times; 4 = 3.825. Dividing by <code>SUM(B2:B7)</code> does nothing while the weights total 100%, but it protects the result if they do not. It also lets you enter weights as plain points (20, 25, 15...) instead of percentages.</p>
+
+<h2>Step 3: check the weights total 100%</h2>
+<pre><code>E10  Weights check:   =IF(ROUND(SUM(B2:B7),4)=1,"OK","Weights total "&amp;TEXT(SUM(B2:B7),"0%")&amp;": normalised")</code></pre>
+<p>ROUND avoids a false alarm from tiny floating-point differences. If someone changes Goal achievement to 10% without adjusting another weight, the total is 95% and the check says so. Thanks to the division in Step 2, the score is then normalised: (80 + 87.5 + 60 + 45 + 50 + 40) / 95 = 362.5 / 95 = <strong>3.82</strong>. That is a sensible result, but the form should still be fixed so everyone is scored on the same weights. Conditional formatting on E10 (red fill when it does not say "OK") makes it hard to miss.</p>
+
+<h2>Step 4: a rating band from a lookup table</h2>
+<p>Keep the bands in a small table, with the starting score of each band in ascending order:</p>
+<table>
+<thead><tr><th>F: From score</th><th>G: Band</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Below expectations</td></tr>
+<tr><td>2</td><td>Partly meets expectations</td></tr>
+<tr><td>3</td><td>Meets expectations</td></tr>
+<tr><td>3.75</td><td>Exceeds expectations</td></tr>
+<tr><td>4.5</td><td>Outstanding</td></tr>
+</tbody>
+</table>
+<pre><code>E11  Band:   =VLOOKUP(E9,$F$2:$G$6,2,TRUE)</code></pre>
+<p>With TRUE (approximate match), VLOOKUP finds the largest "from" score that is not above 3.825, which is 3.75, and returns <strong>Exceeds expectations</strong>. In Excel 365, <code>=XLOOKUP(E9,F2:F6,G2:G6,,-1)</code> does the same and does not need the table sorted. To show how far it is to the next band, use <code>=IFERROR(INDEX(F2:F6,MATCH(E9,F2:F6,1)+1)-E9,"")</code>: 4.5 &minus; 3.825 = 0.675. Labels and thresholds are your organisation's choice; the ones here are only an example.</p>
+
+<h2>Step 5: compare with the team average</h2>
+<pre><code>E12  Difference:     =E9-$H$1
+E13  % difference:   =E9/$H$1-1</code></pre>
+<p>With a team average of 3.6 in H1, the difference is 3.825 &minus; 3.6 = <strong>+0.225</strong>, or 6.3% above. The comparison only means something if the team average comes from the same competencies and weights, and ideally from reviewers who have calibrated how they use the scale.</p>
+
+<h2>Step 6: a whole team on one sheet</h2>
+<p>For several people, turn the layout sideways: weights across row 1 (B1:G1), one employee per row below, and the weighted score in column H:</p>
+<pre><code>H3  Weighted score:   =SUMPRODUCT($B$1:$G$1,B3:G3)/SUM($B$1:$G$1)
+I3  Band:             =VLOOKUP(H3,Bands!$A$2:$B$6,2,TRUE)
+H1  Team average:     =AVERAGE(H3:H20)</code></pre>
+<p>The dollar signs fix the weights while the scores move down the rows. A COUNTIF on column I, such as <code>=COUNTIF(I3:I20,"Exceeds expectations")</code>, shows how the ratings are spread across the team, which is a useful calibration check before reviews are finalised.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Blank scores counted as 0.</strong> SUMPRODUCT treats an empty cell as 0. Either require every score or use the formula in the FAQ below to skip unrated rows.</li>
+<li><strong>Weights that drift from 100%.</strong> Keep the check from Step 3 visible on every form.</li>
+<li><strong>Rounding before the lookup.</strong> Choose the band from the unrounded score.</li>
+<li><strong>Treating the number as the whole review.</strong> A weighted score summarises ratings that are themselves judgements. Keep the comments and examples that support each rating alongside it.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the SUMPRODUCT formula for a weighted review score?</h3>
+<p>With the weights in B2:B7 and the 1-5 scores in C2:C7, use =SUMPRODUCT(B2:B7,C2:C7)/SUM(B2:B7). In the example that is (0.2 x 4 + 0.25 x 3.5 + 0.15 x 4 + 0.15 x 3 + 0.1 x 5 + 0.15 x 4) / 1 = 3.825. Dividing by SUM(B2:B7) keeps the answer right even if the weights do not total exactly 100%.</p>
+<h3>How do I turn a score into a rating such as Meets expectations?</h3>
+<p>Put the starting score of each band in ascending order in F2:F6 (1, 2, 3, 3.75 and 4.5) with the labels in G2:G6, then use =VLOOKUP(E9,F2:G6,2,TRUE). A score of 3.825 is at least 3.75 but below 4.5, so it returns Exceeds expectations.</p>
+<h3>What if a competency is not rated?</h3>
+<p>A blank score counts as 0 in SUMPRODUCT and drags the result down. To leave it out and spread its weight over the rest, divide by the weights of the rated rows only: =SUMPRODUCT(B2:B7,C2:C7)/SUMPRODUCT(B2:B7,--(C2:C7&lt;&gt;"")). If Communication (15%) were not rated, the example would become (3.825 - 0.45) / 0.85 = 3.97.</p>
+<h3>Should the score be rounded before choosing the rating band?</h3>
+<p>Choose the band from the unrounded score and round only for display. Rounding 3.745 to 3.75 first would move it into a higher band than its actual result. Show =ROUND(E9,2) in a separate cell and keep the lookup pointing at E9.</p>
+
+<h2>Score a review in seconds</h2>
+<p>To try different weights and thresholds without building the sheet, use the free <a href="../tools/performance-review-score-calculator.html">Weighted Performance Review Score Calculator</a>. To run whole review cycles with goals, competency ratings, weighted scores and a team summary already set up, the <a href="https://jhlabs.gumroad.com/" data-product="perfreview">Employee Performance Review &amp; Goals Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The competencies, weights, scores and bands are illustrative examples. This is a spreadsheet how-to, not HR or legal advice: follow your organisation's own review guidelines.</p>
+
+<aside class="note"><p>Related: <a href="employee-performance-bonus-calculator-excel-weighted-scorecard.html">a performance bonus scorecard</a>, <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT for weighted averages</a>, <a href="okr-examples-small-business-how-to-score.html">how to score OKRs</a>, <a href="excel-if-ifs-nested-if-and-or-examples.html">IF, nested IF and IFS</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists and data validation</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

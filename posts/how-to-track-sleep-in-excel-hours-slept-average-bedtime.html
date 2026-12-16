@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Sleep in Excel: Hours Slept, Averages, Bedtimes</title>
+<meta name="description" content="Track sleep in Excel: hours slept across midnight with MOD, weekly averages, sleep debt against a goal, average bedtime past midnight and bedtime consistency.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-sleep-in-excel-hours-slept-average-bedtime.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Sleep in Excel: Hours Slept, Averages, Bedtimes | JH Labs">
+<meta property="og:description" content="Track sleep in Excel: hours slept across midnight with MOD, weekly averages, sleep debt against a goal, average bedtime past midnight and bedtime consistency.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-sleep-in-excel-hours-slept-average-bedtime.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Sleep in Excel: Hours Slept, Averages, Bedtimes",
+ "description": "Track sleep in Excel: hours slept across midnight with MOD, weekly averages, sleep debt against a goal, average bedtime past midnight and bedtime consistency.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-sleep-in-excel-hours-slept-average-bedtime.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for hours slept across midnight?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the bedtime in B2 and the wake-up time in C2, use =MOD(C2-B2,1)*24 for decimal hours, or =MOD(C2-B2,1) formatted as [h]:mm. For 23:55 to 06:40, C2-B2 is negative, MOD adds a whole day, and the result is 6.75 hours, or 6:45."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I average bedtimes that go past midnight?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Convert each bedtime to minutes from midnight first, so 22:45 is -75 and 00:20 is +20: =ROUND((MOD(B2+0.5,1)-0.5)*1440,0). Average those, then turn the result back into a time with =MOD(AVERAGE(F2:F8)/1440,1). In the example the minutes add up to -315, an average of -45, which is a bedtime of 23:15. A plain AVERAGE of the times would give about 19:49."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I measure bedtime consistency?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the spread of the bedtime minutes. =STDEV.S(F2:F8) gives about 44 minutes for the example week, and =MAX(F2:F8)-MIN(F2:F8) gives 120 minutes between the earliest (22:20) and latest (00:20) bedtime. A smaller number means a more regular routine; compare your own weeks rather than chasing a fixed target."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count sleep debt against a goal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the shortfall on each night that was under the goal: =SUMPRODUCT((8-E2:E8)*(E2:E8<8)) with hours slept in E2:E8. In the example, Monday to Friday are 0.25, 0.67, 1.25, 0.33 and 0.5 hours short, a total of 3 hours, while Saturday and Sunday are over the 8-hour goal and count as zero."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Sleep in Excel (Hours Slept Across Midnight, Averages, Bedtime Consistency)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Hours slept looks like the easiest number in the world to track: wake-up time minus bedtime. Then you type 23:30 and 06:45 into Excel and get a column of hash signs, because the answer is negative. This guide builds a small sleep log that handles times past midnight with one MOD formula, then adds weekly averages, a goal, a running sleep debt and a measure of how regular your bedtime is. The example week was checked with the code behind our free calculator. It is a record-keeping method, not medical advice.</p>
+
+<aside class="note"><p><strong>Just want tonight's numbers?</strong> The free <a href="../tools/sleep-calculator.html">Sleep Calculator</a> suggests bedtimes for a wake-up time (or wake times for a bedtime) in roughly 90-minute cycles, and works out hours slept across midnight against your goal.</p></aside>
+
+<h2>Step 1: lay out the log</h2>
+<p>One row per night. Put the date of the evening you went to bed in A, the bedtime in B and the wake-up time in C, typed as times such as <code>23:30</code> or <code>11:30 pm</code>. Format the range as a table (Ctrl+T) so formulas copy down as you add nights. Here is the example week:</p>
+<table>
+<thead><tr><th>Night</th><th>Bedtime (B)</th><th>Wake-up (C)</th><th>Hours slept (E)</th><th>Bedtime minutes (F)</th></tr></thead>
+<tbody>
+<tr><td>Mon</td><td>22:45</td><td>06:30</td><td>7.75 (7:45)</td><td>-75</td></tr>
+<tr><td>Tue</td><td>22:55</td><td>06:15</td><td>7.33 (7:20)</td><td>-65</td></tr>
+<tr><td>Wed</td><td>23:55</td><td>06:40</td><td>6.75 (6:45)</td><td>-5</td></tr>
+<tr><td>Thu</td><td>22:50</td><td>06:30</td><td>7.67 (7:40)</td><td>-70</td></tr>
+<tr><td>Fri</td><td>00:20</td><td>07:50</td><td>7.50 (7:30)</td><td>20</td></tr>
+<tr><td>Sat</td><td>23:40</td><td>08:10</td><td>8.50 (8:30)</td><td>-20</td></tr>
+<tr><td>Sun</td><td>22:20</td><td>06:30</td><td>8.17 (8:10)</td><td>-100</td></tr>
+</tbody>
+</table>
+
+<h2>Step 2: hours slept across midnight with MOD</h2>
+<p>Excel stores a time as a fraction of a day: 06:00 is 0.25 and 18:00 is 0.75. For a night that starts before midnight, wake minus bed is negative (06:30 &minus; 22:45 = &minus;0.677). MOD with a divisor of 1 wraps any negative result round to the next day, and leaves a normal result alone:</p>
+<pre><code>E2  Hours slept:   =MOD(C2-B2,1)*24
+D2  As h:mm:       =MOD(C2-B2,1)      (format as [h]:mm)</code></pre>
+<p>For Monday, MOD(0.2708 &minus; 0.9479, 1) = 0.3229 of a day, and &times; 24 = <strong>7.75 hours</strong>. Friday's bedtime is already after midnight (00:20 to 07:50), the difference is positive, and MOD returns it unchanged: 7.5 hours. The same formula works for both, which is the point. The old alternative, <code>=IF(C2&lt;B2,C2+1,C2)-B2</code>, gives the same answer but is longer.</p>
+<p>The formula gives time in bed. If you want to allow for the time it takes to fall asleep, put your usual minutes in a cell such as $H$1 and use <code>=MOD(C2-B2,1)*24-$H$1/60</code>. Keep the same rule all the time so the weeks compare.</p>
+
+<h2>Step 3: averages and a goal</h2>
+<pre><code>H3  Average:        =AVERAGE(E2:E8)                       7.67 h
+H4  As h:mm:        =AVERAGE(D2:D8)                       7:40
+H5  Goal (hours):   8
+H6  Nights on goal: =COUNTIF(E2:E8,"&gt;="&amp;H5)              2 of 7
+H7  Sleep debt:     =SUMPRODUCT((H5-E2:E8)*(E2:E8&lt;H5))    3.00 h</code></pre>
+<p>The week adds up to 53.67 hours, or 3,220 minutes, so the average is 3,220 / 7 = 460 minutes, <strong>7 h 40 min</strong>. Saturday (8.5) and Sunday (8.17) meet the 8-hour goal. The other five nights are short by 0.25 + 0.67 + 1.25 + 0.33 + 0.5 = <strong>3 hours</strong>, which is the sleep debt for the week. The weekend surplus does not cancel it, because the SUMPRODUCT only counts nights under the goal.</p>
+<p>For a weekly average from a long log, put the Monday of each week in J2 down and use AVERAGEIFS on the date column:</p>
+<pre><code>K2  Week average:   =AVERAGEIFS($E:$E,$A:$A,"&gt;="&amp;J2,$A:$A,"&lt;"&amp;J2+7)
+K2  Month average:  =AVERAGEIFS($E:$E,$A:$A,"&gt;="&amp;J2,$A:$A,"&lt;"&amp;EDATE(J2,1))</code></pre>
+<p>Use the second version with the first day of each month in J2 for a monthly summary. A line chart of the weekly averages with the goal as a flat second series shows the trend at a glance.</p>
+
+<h2>Step 4: average bedtime past midnight</h2>
+<p>This is where most sleep sheets go wrong. A plain <code>=AVERAGE(B2:B8)</code> treats 00:20 as the start of the day, a long way from 23:40, and gives about 19:49, which is earlier than any night in the week. Instead, convert each bedtime to minutes from midnight, negative before midnight and positive after:</p>
+<pre><code>F2  Bedtime minutes:  =ROUND((MOD(B2+0.5,1)-0.5)*1440,0)
+H9  Average bedtime:  =MOD(AVERAGE(F2:F8)/1440,1)        (format as hh:mm)</code></pre>
+<p>Adding half a day and taking MOD moves the "break" in the clock from midnight to midday, so any bedtime from noon to noon lines up in order. 22:45 becomes &minus;75 and 00:20 becomes +20. The example adds up to &minus;315 minutes, an average of &minus;45, which converts back to a bedtime of <strong>23:15</strong>. Use the same trick for wake-up times if you work nights.</p>
+
+<h2>Step 5: bedtime consistency</h2>
+<p>A regular routine is easier to spot with one number. With the bedtime minutes in F2:F8:</p>
+<pre><code>H10 Spread (SD):     =STDEV.S(F2:F8)                 about 44 min
+H11 Earliest-latest: =MAX(F2:F8)-MIN(F2:F8)          120 min
+H12 On time:         =COUNTIFS(F2:F8,"&gt;=-90",F2:F8,"&lt;=-30")</code></pre>
+<p>The deviations from the &minus;45 average are &minus;30, &minus;20, 40, &minus;25, 65, 25 and &minus;55 minutes. Their squares add up to 11,400, and the square root of 11,400 / 6 is <strong>about 44 minutes</strong>. The earliest bedtime (22:20) and the latest (00:20) are <strong>2 hours</strong> apart. H12 counts nights within half an hour of a 23:00 target (22:30 to 23:30 is &minus;90 to &minus;30 minutes): Monday, Tuesday and Thursday, so 3 of 7. Change the two numbers to centre the band on your own target. Track the spread week by week and look for it falling, rather than aiming for a particular value.</p>
+
+<h2>Step 6: make it easy to read</h2>
+<ul>
+<li>Conditional formatting on E2:E8 with the rule <code>=E2&lt;$H$5</code> shades the short nights.</li>
+<li>Add columns for anything you want to compare, such as caffeine after 2 pm or screens in bed (Y or N), then compare averages with <code>=AVERAGEIFS(E:E,G:G,"Y")</code> against the "N" nights.</li>
+<li>Add a 1 to 5 quality score if you like: it often tells you more than the hours alone.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Wake minus bed without MOD.</strong> Any night that crosses midnight comes out negative, and Excel shows ####.</li>
+<li><strong>Averaging h:mm totals over 24 hours without [h].</strong> A weekly total of 53:40 formatted as h:mm shows 5:40. Use <code>[h]:mm</code>.</li>
+<li><strong>Averaging bedtimes as plain times.</strong> One night after midnight drags the average hours earlier.</li>
+<li><strong>Typing times as text.</strong> "11.30pm" is not a time. If a formula returns #VALUE!, retype the cell as 23:30.</li>
+<li><strong>Letting a good weekend hide the week.</strong> Count sleep debt night by night rather than from the weekly total.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for hours slept across midnight?</h3>
+<p>With the bedtime in B2 and the wake-up time in C2, use =MOD(C2-B2,1)*24 for decimal hours, or =MOD(C2-B2,1) formatted as [h]:mm. For 23:55 to 06:40, C2-B2 is negative, MOD adds a whole day, and the result is 6.75 hours, or 6:45.</p>
+<h3>How do I average bedtimes that go past midnight?</h3>
+<p>Convert each bedtime to minutes from midnight first, so 22:45 is -75 and 00:20 is +20: =ROUND((MOD(B2+0.5,1)-0.5)*1440,0). Average those, then turn the result back into a time with =MOD(AVERAGE(F2:F8)/1440,1). In the example the minutes add up to -315, an average of -45, which is a bedtime of 23:15. A plain AVERAGE of the times would give about 19:49.</p>
+<h3>How do I measure bedtime consistency?</h3>
+<p>Use the spread of the bedtime minutes. =STDEV.S(F2:F8) gives about 44 minutes for the example week, and =MAX(F2:F8)-MIN(F2:F8) gives 120 minutes between the earliest (22:20) and latest (00:20) bedtime. A smaller number means a more regular routine; compare your own weeks rather than chasing a fixed target.</p>
+<h3>How do I count sleep debt against a goal?</h3>
+<p>Add up the shortfall on each night that was under the goal: =SUMPRODUCT((8-E2:E8)*(E2:E8&lt;8)) with hours slept in E2:E8. In the example, Monday to Friday are 0.25, 0.67, 1.25, 0.33 and 0.5 hours short, a total of 3 hours, while Saturday and Sunday are over the 8-hour goal and count as zero.</p>
+
+<h2>Plan tonight and keep the log</h2>
+<p>To get suggested bedtimes for a wake-up time, or hours slept from two times, use the free <a href="../tools/sleep-calculator.html">Sleep Calculator</a>. For a ready-made sleep diary with hours slept against your goal, bedtime regularity, weekly and monthly averages and habit patterns already set up, the <a href="https://jhlabs.gumroad.com/" data-product="sleep">Sleep Tracker &amp; Sleep Log</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The example nights are illustrative. Hours slept from bedtimes and wake-up times are estimates, and this guide is about keeping a record, not medical advice. If you often sleep badly or feel very sleepy during the day, talk to a doctor or other health professional.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-hours-worked-time-card.html">how to calculate hours worked with times past midnight</a>, <a href="baby-feeding-sleep-log-excel-daily-totals.html">a baby feeding and sleep log with daily totals</a>, <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker with streaks</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formula rules</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
