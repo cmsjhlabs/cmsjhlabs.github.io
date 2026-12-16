@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make a Wedding Seating Chart in Excel</title>
+<meta name="description" content="Make a wedding seating chart in Excel: work out tables and empty seats, assign guests, check capacity and count meals for the caterer, with formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-make-wedding-seating-chart-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Wedding Seating Chart in Excel | JH Labs">
+<meta property="og:description" content="Make a wedding seating chart in Excel: work out tables and empty seats, assign guests, check capacity and count meals for the caterer, with formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-make-wedding-seating-chart-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Wedding Seating Chart in Excel",
+ "description": "Make a wedding seating chart in Excel: work out tables and empty seats, assign guests, check capacity and count meals for the caterer, with formulas.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-make-wedding-seating-chart-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out how many tables I need in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =ROUNDUP(guests/seats,0) for each table type. With 39 guests on round-10 tables the formula is ROUNDUP(39/10,0) = 4 tables, and the empty seats are =tables*seats-guests = 40 - 39 = 1. Round-8 tables with 27 guests need 4 tables (32 seats, 5 empty) and one long table of 12 holds 12 guests with none empty."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I stop a table being overbooked?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count the guests assigned to each table with =COUNTIF(Guests!$E$2:$E$97,A2), where column E holds the table name, and compare with the seats: =IF(C2>B2,\"Over\",IF(C2=B2,\"Full\",\"Open\")). If a ten-seat table has 11 names against it, it shows Over. A conditional formatting rule on that column turns the over-booked tables red."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count meals for the caterer in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use COUNTIFS on the guest list so you count only guests who are coming: =COUNTIFS(Guests!$F$2:$F$97,\"Beef\",Guests!$D$2:$D$97,\"Yes\"). To plan before the RSVPs are in, multiply: 86 adults at 40% beef is =ROUND(86*0.4,0) = 34, chicken at 35% is 30 and vegetarian at 25% is 22, which total 86. Add 10 children's meals for 96."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I list who is sitting at each table?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Excel 2019 and 365 use =TEXTJOIN(\", \",TRUE,IF(Guests!$E$2:$E$97=A2,Guests!$A$2:$A$97,\"\")), which joins every name assigned to the table in A2. In older versions, sort the guest list by table and print it, or build a pivot table with the table as the row and the guest name as the value. Both give the same list."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Wedding Seating Chart in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A seating chart starts with arithmetic, not names. Before you move anyone, you need to know how many guests will actually come, how many tables of which shape you need, how many seats will stay empty and how many of each meal to order. This guide builds that in Excel: a planning sheet that works out tables and meals, then a guest list that assigns every person a table and flags tables that are over-booked.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/wedding-seating-calculator.html">Wedding Seating Calculator</a> takes guests, the RSVP rate, table shapes, a kids table and meal choices, and gives the tables needed by type, the empty seats and the caterer's counts.</p></aside>
+
+<h2>The example wedding</h2>
+<p>A couple invites <strong>120</strong> guests, of whom <strong>12</strong> are children. Based on past replies they expect <strong>80%</strong> to say yes. They want 8 people at the head table, a separate kids table of 10 seats, and a mix of round tables of 10, round tables of 8 and one long table of 12. Adults choose beef (40%), chicken (35%) or vegetarian (25%).</p>
+
+<h2>Step 1: how many guests</h2>
+<pre><code>B1  Invited:       120
+B2  RSVP yes rate: 80%
+B3  Children invited: 12
+B5  Attending:     =ROUNDUP(ROUND(B1*B2,6),0)
+B6  Children:      =ROUNDUP(ROUND(B3*B2,6),0)
+B7  Adults:        =B5-B6</code></pre>
+<p>120 &times; 0.8 = <strong>96</strong> attending. Children are 12 &times; 0.8 = 9.6, rounded up to <strong>10</strong>, leaving <strong>86 adults</strong>. The inner ROUND removes tiny floating point errors that would otherwise make an exact 96.00000001 round up to 97. Rounding up is deliberate: a spare seat is cheaper than a missing one. Once the real replies arrive, replace the estimate with a count: <code>=COUNTIF(Guests!D2:D121,"Yes")</code>.</p>
+
+<h2>Step 2: the head table and the general guests</h2>
+<pre><code>B8  Head table:       8
+B9  General guests:   =B7-B8</code></pre>
+<p>Eight adults at the head table leaves 86 &minus; 8 = <strong>78</strong> adults for the other tables. The children sit at their own table: <code>=ROUNDUP(B6/10,0)</code> = 1 table of 10 seats, with no empty seats. If you do not want a kids table, add B6 to B9 instead and the general guests become 88.</p>
+
+<h2>Step 3: tables by type</h2>
+<p>Give each table type a share of the general guests. Here 50% go on round tables of 10, 35% on round tables of 8 and 15% on the long table of 12.</p>
+<table>
+<thead><tr><th>Type</th><th>Seats</th><th>Share</th><th>Guests</th><th>Tables</th><th>Empty</th></tr></thead>
+<tbody>
+<tr><td>Round 10</td><td>10</td><td>50%</td><td>39</td><td>4</td><td>1</td></tr>
+<tr><td>Round 8</td><td>8</td><td>35%</td><td>27</td><td>4</td><td>5</td></tr>
+<tr><td>Long 12</td><td>12</td><td>15%</td><td>12</td><td>1</td><td>0</td></tr>
+</tbody>
+</table>
+<pre><code>D2  Guests:  =ROUND($B$9*C2,0)
+E2  Tables:  =ROUNDUP(D2/B2,0)
+F2  Empty:   =E2*B2-D2
+Check:       =B9-SUM(D2:D4)</code></pre>
+<p>78 &times; 0.5 = 39 guests need ROUNDUP(39 &divide; 10) = <strong>4 tables</strong> with 1 empty seat. 78 &times; 0.35 = 27.3, so 27 guests and 4 tables of 8, with 5 empty seats. 78 &times; 0.15 = 11.7, so 12 guests and one long table. The check cell must be 0: with rounding it can come out as 1 or &minus;1 when shares do not divide cleanly, so nudge one row by a guest. In total there are 9 general tables, plus the head table and the kids table: <strong>11 tables</strong>, with 6 empty seats. If the empty seats bother you, change the shares and the Empty column updates at once.</p>
+
+<h2>Step 4: meal counts for the caterer</h2>
+<pre><code>Beef:        =ROUND($B$7*40%,0)
+Chicken:     =ROUND($B$7*35%,0)
+Vegetarian:  =ROUND($B$7*25%,0)
+Check:       =B7-SUM(meals)</code></pre>
+<p>86 adults at 40% is 34.4, so <strong>34 beef</strong>. At 35% it is 30.1, so <strong>30 chicken</strong>, and at 25% it is 21.5, which ROUND takes up to <strong>22 vegetarian</strong>. They add up to 86, so the check is 0. If it were off by one, give the spare meal to the choice with the largest rounded-off fraction. Add the 10 children's meals and the order is <strong>96 meals</strong>. Once guests have chosen, count the real answers with COUNTIFS on the guest list, and ask the caterer how many spare meals they want to cover late changes.</p>
+
+<h2>Step 5: the guest list and table assignments</h2>
+<p>Make a second sheet called <code>Guests</code> with a row per person: A name, B party or family, C Adult or Child, D RSVP (Yes, No, Waiting), E table, F meal. Use <strong>Data &gt; Data Validation &gt; List</strong> for columns C, D and F, and for E, a list built from the table names (the <a href="excel-drop-down-list-data-validation.html">drop-down list guide</a> covers it). On a <code>Tables</code> sheet, list each table once with its seats:</p>
+<pre><code>C2  Seated:  =COUNTIF(Guests!$E$2:$E$121,A2)
+D2  Free:    =B2-C2
+E2  Status:  =IF(C2&gt;B2,"Over",IF(C2=B2,"Full","Open"))
+Unassigned:  =COUNTIFS(Guests!D2:D121,"Yes",Guests!E2:E121,"")</code></pre>
+<p>A table of 10 seats with 11 names shows <strong>Over</strong>; <code>Unassigned</code> tells you how many confirmed guests still have no table. Add a conditional formatting rule that turns Over red and Open amber, as in the <a href="excel-conditional-formatting-formula-rules.html">conditional formatting guide</a>. Count meals live with <code>=COUNTIFS(Guests!$F$2:$F$121,"Beef",Guests!$D$2:$D$121,"Yes")</code>.</p>
+
+<h2>Step 6: print the chart</h2>
+<p>For a list of names by table, use <code>=TEXTJOIN(", ",TRUE,IF(Guests!$E$2:$E$121=A2,Guests!$A$2:$A$121,""))</code> in Excel 2019 or 365 (press Ctrl+Shift+Enter in 2019). In older versions, sort the guest list by table and print it, or build a pivot table. Set the print area, choose landscape and Fit All Columns on One Page, and give each table a row so the venue can read it quickly. Print one copy by table and one alphabetical list for the welcome desk.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Seating to the full invite list.</strong> At an 80% yes rate that is 24 empty seats, plus the cost of tables nobody needs.</li>
+<li><strong>Forgetting the head table and kids table.</strong> They use seats and tables of their own, so subtract them before sharing the rest.</li>
+<li><strong>Packing every table to the last seat.</strong> A round table of 10 is comfortable at 9, and people who cannot sit near each other need room to move.</li>
+<li><strong>Ignoring venue limits.</strong> Check the venue's maximum capacity and aisle widths; a spreadsheet will not.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out how many tables I need in Excel?</h3>
+<p>Use =ROUNDUP(guests/seats,0) for each table type. With 39 guests on round-10 tables the formula is ROUNDUP(39/10,0) = 4 tables, and the empty seats are =tables*seats-guests = 40 - 39 = 1. Round-8 tables with 27 guests need 4 tables (32 seats, 5 empty) and one long table of 12 holds 12 guests with none empty.</p>
+<h3>How do I stop a table being overbooked?</h3>
+<p>Count the guests assigned to each table with =COUNTIF(Guests!$E$2:$E$97,A2), where column E holds the table name, and compare with the seats: =IF(C2&gt;B2,"Over",IF(C2=B2,"Full","Open")). If a ten-seat table has 11 names against it, it shows Over. A conditional formatting rule on that column turns the over-booked tables red.</p>
+<h3>How do I count meals for the caterer in Excel?</h3>
+<p>Use COUNTIFS on the guest list so you count only guests who are coming: =COUNTIFS(Guests!$F$2:$F$97,"Beef",Guests!$D$2:$D$97,"Yes"). To plan before the RSVPs are in, multiply: 86 adults at 40% beef is =ROUND(86*0.4,0) = 34, chicken at 35% is 30 and vegetarian at 25% is 22, which total 86. Add 10 children's meals for 96.</p>
+<h3>How do I list who is sitting at each table?</h3>
+<p>In Excel 2019 and 365 use =TEXTJOIN(", ",TRUE,IF(Guests!$E$2:$E$97=A2,Guests!$A$2:$A$97,"")), which joins every name assigned to the table in A2. In older versions, sort the guest list by table and print it, or build a pivot table with the table as the row and the guest name as the value. Both give the same list.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try other guest counts and table shapes without building the sheet, use the free <a href="../tools/wedding-seating-calculator.html">Wedding Seating Calculator</a>. To keep your guest list, RSVPs, table assignments, meal choices and a printable seating chart in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="seating">Wedding &amp; Event Seating Chart Planner</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The guest numbers are an illustrative example. Table and meal counts here are estimates for planning; confirm final numbers, dietary needs and capacity limits with your venue and caterer.</p>
+
+<aside class="note"><p>Related: <a href="wedding-budget-spreadsheet-excel-payments-rsvp-tracker.html">a wedding budget spreadsheet with payments and RSVPs</a>, <a href="event-budget-excel-break-even-attendees.html">an event budget with break-even attendees</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rules</a>, the <a href="../tools/wedding-budget-calculator.html">wedding budget calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

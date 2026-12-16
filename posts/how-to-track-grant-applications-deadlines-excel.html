@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Grant Applications and Deadlines in Excel</title>
+<meta name="description" content="Track grant applications in Excel: a weighted pipeline, funding gap, applications still needed and a deadline warning list, with formulas and a worked example.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-grant-applications-deadlines-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Grant Applications and Deadlines in Excel | JH Labs">
+<meta property="og:description" content="Track grant applications in Excel: a weighted pipeline, funding gap, applications still needed and a deadline warning list, with formulas and a worked example.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-grant-applications-deadlines-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Grant Applications and Deadlines in Excel",
+ "description": "Track grant applications in Excel: a weighted pipeline, funding gap, applications still needed and a deadline warning list, with formulas and a worked example.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-grant-applications-deadlines-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a weighted grant pipeline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the amounts in B5:B12 and the chance of success in C5:C12 as percentages, use =SUMPRODUCT(B5:B12,C5:C12). The eight example applications ask for 208,000 in all and the weighted total is 16,000 + 7,500 + 7,500 + 12,000 + 6,000 + 10,500 + 5,600 + 5,000 = 70,100. The same figure shown per row is =B5*C5."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the funding gap in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the target in B1 and the secured grants in B2. The gap is =MAX(0,B1-B2), which is 250,000 - 120,000 = 130,000, and the gap after the pipeline is =MAX(0,B1-B2-E13) where E13 holds the weighted total: 130,000 - 70,100 = 59,900. MAX stops the figure going negative once you have more funding than you need."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many more applications do I need, in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =ROUNDUP(gap/(B3*B4),0) with the average application size in B3 and the success rate in B4. With a gap of 59,900, an average ask of 25,000 and a success rate of 30%, one more application is worth 7,500 and 59,900 / 7,500 = 7.99, which rounds up to 8 more applications. Use ROUNDUP, not ROUND, because 7.99 applications is not enough."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I flag grant deadlines that are coming up in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put today in B6 as =TODAY() and the days warning in B7. Days left in F5 is =D5-$B$6, and the flag is =IF(AND(F5>=0,F5<=$B$7),\"Due soon\",\"\"). With today at 11 January 2027 and a 30-day window, six of the eight deadlines are flagged, worth 140,000 asked. Add a conditional formatting rule on the flag column so they stand out."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Grant Applications and Deadlines in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A funding plan for a nonprofit is a list of promises, hopes and deadlines. Some money is secured, some is pending with a fair chance, and some is a long shot that someone entered once and forgot. A spreadsheet that weights each pending application by its chance of success shows how big the gap really is, how many more applications you need to write, and which deadlines are close. This guide builds that tracker in Excel with a worked example.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/grant-funding-gap-calculator.html">Grant Funding Gap Calculator</a> takes up to 20 applications with a chance of success and deadline, and gives the weighted pipeline, the gap, the applications still needed and the deadlines due soon.</p></aside>
+
+<h2>The example funding plan</h2>
+<p>A community organisation needs <strong>250,000</strong> for the year and has <strong>120,000</strong> in secured grants. Eight applications are pending. The chances are the team's own estimates, based on how each funder has treated the organisation before. It is 11 January 2027. All amounts are in one currency.</p>
+<table>
+<thead><tr><th>Funder</th><th>Amount</th><th>Chance</th><th>Deadline</th></tr></thead>
+<tbody>
+<tr><td>Community foundation</td><td>40,000</td><td>40%</td><td>25 Jan 2027</td></tr>
+<tr><td>State arts council</td><td>25,000</td><td>30%</td><td>5 Feb 2027</td></tr>
+<tr><td>Family trust</td><td>15,000</td><td>50%</td><td>15 Jan 2027</td></tr>
+<tr><td>Health fund</td><td>60,000</td><td>20%</td><td>1 Mar 2027</td></tr>
+<tr><td>Corporate giving</td><td>10,000</td><td>60%</td><td>10 Feb 2027</td></tr>
+<tr><td>Youth programme grant</td><td>30,000</td><td>35%</td><td>11 Jan 2027</td></tr>
+<tr><td>Local council small grant</td><td>8,000</td><td>70%</td><td>15 Apr 2027</td></tr>
+<tr><td>Environment trust</td><td>20,000</td><td>25%</td><td>31 Jan 2027</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: the settings and the list</h2>
+<pre><code>B1  Annual funding target:        250000
+B2  Secured grants:               120000
+B3  Average application size:     25000
+B4  Your success rate:            30%
+B6  Today:                        =TODAY()   (type 11-Jan-2027 to follow along)
+B7  Warn when due within (days):  30</code></pre>
+<p>Put the headings in row 4 of columns A to G (Funder, Amount, Chance, Deadline, Weighted, Days left, Flag) and the eight applications in rows 5 to 12. Format the chance column as a percentage, so 40% is stored as 0.4, and the deadline column as a date. Real dates matter: if a deadline is typed as text, the days-left formula returns an error. The <a href="fix-mixed-date-formats-spreadsheet.html">mixed date formats guide</a> shows how to fix a column that came in as text.</p>
+
+<h2>Step 2: the weighted pipeline</h2>
+<pre><code>E5   Weighted:   =B5*C5
+E13  Total:      =SUM(E5:E12)
+or in one cell:  =SUMPRODUCT(B5:B12,C5:C12)</code></pre>
+<p>The community foundation is 40,000 &times; 0.4 = 16,000, the state arts council 7,500, the family trust 7,500, the health fund 12,000, corporate giving 6,000, the youth programme grant 10,500, the council grant 5,600 and the environment trust 5,000. The total is <strong>70,100</strong>, against 208,000 asked, which is <code>=SUM(B5:B12)</code>. Weighting is an estimate of the average, not a promise about any one grant. A 60,000 application at 20% adds 12,000 to the weighted figure, but in practice it adds 60,000 or nothing. The <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT guide</a> has more on weighted totals.</p>
+
+<h2>Step 3: the funding gap</h2>
+<pre><code>Gap before pipeline:  =MAX(0,B1-B2)
+Gap after pipeline:   =MAX(0,B1-B2-E13)
+Secured share:        =B2/B1
+Covered, with pipeline:  =(B2+E13)/B1</code></pre>
+<p>The gap before the pipeline is 250,000 &minus; 120,000 = <strong>130,000</strong>, and secured grants are 48.0% of the target. After the weighted pipeline the gap is 130,000 &minus; 70,100 = <strong>59,900</strong>, and secured plus weighted pipeline is 190,100, or <strong>76.0%</strong> of the target. If the pending applications all came in at their weighted value, nearly a quarter of the budget would still be unfunded.</p>
+
+<h2>Step 4: how many more applications</h2>
+<pre><code>Value of one more application:  =B3*B4
+Applications still needed:      =ROUNDUP(B14/(B3*B4),0)</code></pre>
+<p>With an average ask of 25,000 and a 30% success rate, one more application is worth 25,000 &times; 0.3 = 7,500. The gap of 59,900 &divide; 7,500 = 7.99, so you need <strong>8 more</strong>. ROUNDUP is deliberate, because 7.99 applications is not enough to close the gap. Use your own history for the success rate, for example <code>=COUNTIF(H:H,"Funded")/COUNTA(H:H)</code> over a status column. If your success rate is 15%, the answer doubles to 16, which is a useful number to show a board that is relying on a single big application.</p>
+
+<h2>Step 5: the deadline warning list</h2>
+<pre><code>F5  Days left:  =D5-$B$6
+G5  Flag:       =IF(AND(F5&gt;=0,F5&lt;=$B$7),"Due soon",IF(F5&lt;0,"Past",""))
+Due soon count: =COUNTIF(G5:G12,"Due soon")
+Asked, due soon: =SUMIFS(B5:B12,F5:F12,"&gt;=0",F5:F12,"&lt;="&amp;B7)</code></pre>
+<p>With today at 11 January and a 30-day window, six applications are flagged: the youth programme grant (0 days, due today), the family trust (4), the community foundation (14), the environment trust (20), the state arts council (25) and corporate giving (30, the edge of the window). Together they ask for <strong>140,000</strong>, with a weighted value of 52,500. Only the health fund (49 days) and the council grant (94) are outside it. Select the flag column and add a conditional formatting rule that turns "Due soon" cells amber; the <a href="excel-conditional-formatting-formula-rules.html">conditional formatting guide</a> shows the steps. In Excel 365 you can also list them soonest first with <code>=SORT(FILTER(A5:D12,G5:G12="Due soon"),4)</code>; in older versions, sort the table by the deadline column.</p>
+
+<h2>Step 6: keep the list honest</h2>
+<ul>
+<li><strong>Add a status column.</strong> Draft, Submitted, Funded or Declined. When an application is funded, move its amount to the secured total and take it out of the pipeline, or you will count it twice.</li>
+<li><strong>Review the chances every month.</strong> A 50% estimate before the interview is not a 50% estimate after a funder says it is oversubscribed.</li>
+<li><strong>Track the reporting dates too.</strong> Money won often comes with a report due in 6 or 12 months. Give those their own deadline column so they are not missed.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Treating the weighted pipeline as certain.</strong> It is an average over many applications. With eight, one decline can move the result a lot.</li>
+<li><strong>Rounding the applications needed down.</strong> Use ROUNDUP.</li>
+<li><strong>Counting a funded grant twice.</strong> Once funded, it belongs in secured, not pending.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for a weighted grant pipeline?</h3>
+<p>With the amounts in B5:B12 and the chance of success in C5:C12 as percentages, use =SUMPRODUCT(B5:B12,C5:C12). The eight example applications ask for 208,000 in all and the weighted total is 16,000 + 7,500 + 7,500 + 12,000 + 6,000 + 10,500 + 5,600 + 5,000 = 70,100. The same figure shown per row is =B5*C5.</p>
+<h3>How do I calculate the funding gap in Excel?</h3>
+<p>Put the target in B1 and the secured grants in B2. The gap is =MAX(0,B1-B2), which is 250,000 - 120,000 = 130,000, and the gap after the pipeline is =MAX(0,B1-B2-E13) where E13 holds the weighted total: 130,000 - 70,100 = 59,900. MAX stops the figure going negative once you have more funding than you need.</p>
+<h3>How many more applications do I need, in Excel?</h3>
+<p>Use =ROUNDUP(gap/(B3*B4),0) with the average application size in B3 and the success rate in B4. With a gap of 59,900, an average ask of 25,000 and a success rate of 30%, one more application is worth 7,500 and 59,900 / 7,500 = 7.99, which rounds up to 8 more applications. Use ROUNDUP, not ROUND, because 7.99 applications is not enough.</p>
+<h3>How do I flag grant deadlines that are coming up in Excel?</h3>
+<p>Put today in B6 as =TODAY() and the days warning in B7. Days left in F5 is =D5-$B$6, and the flag is =IF(AND(F5&gt;=0,F5&lt;=$B$7),"Due soon",""). With today at 11 January 2027 and a 30-day window, six of the eight deadlines are flagged, worth 140,000 asked. Add a conditional formatting rule on the flag column so they stand out.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try your own figures without building the sheet, use the free <a href="../tools/grant-funding-gap-calculator.html">Grant Funding Gap Calculator</a>. To keep your funders, applications, chances, deadlines, reporting dates and a funding-gap summary in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="grants">Grant Application &amp; Funding Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The funders and figures are an illustrative example. Weighted pipelines and applications needed are estimates for planning; funders decide for themselves and you should check what suits your own organisation.</p>
+
+<aside class="note"><p>Related: <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">a sales pipeline with a weighted forecast</a>, <a href="how-to-calculate-donor-retention-rate.html">how to calculate donor retention rate</a>, <a href="event-budget-excel-break-even-attendees.html">an event budget with break-even attendees</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, the <a href="../tools/fundraising-goal-calculator.html">fundraising goal calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

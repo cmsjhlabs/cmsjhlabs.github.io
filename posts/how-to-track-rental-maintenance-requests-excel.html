@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Rental Maintenance Requests in Excel</title>
+<meta name="description" content="Track rental maintenance requests in Excel: days open, priority targets, on-time percentage, an overdue list, average days by priority and cost per property.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-rental-maintenance-requests-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Rental Maintenance Requests in Excel | JH Labs">
+<meta property="og:description" content="Track rental maintenance requests in Excel: days open, priority targets, on-time percentage, an overdue list, average days by priority and cost per property.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-rental-maintenance-requests-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Rental Maintenance Requests in Excel",
+ "description": "Track rental maintenance requests in Excel: days open, priority targets, on-time percentage, an overdue list, average days by priority and cost per property.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-rental-maintenance-requests-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What Excel formula gives the days a maintenance request has been open?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the as-of date in $B$1, the reported date in D9 and the completed date in E9, use =IF(D9=\"\",\"\",IF(AND(E9<>\"\",E9<=$B$1),E9,$B$1)-D9). A completed request counts up to its completed date and an open one up to the as-of date. The gutter job reported on 10 Jan and still open on 15 Feb shows 36 days. The burst pipe reported on 4 Jan and completed on 5 Jan shows 1."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the on-time percentage in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count the completed requests with =COUNTIF($I$9:$I$33,\"Completed*\") and the on-time ones with =COUNTIF($I$9:$I$33,\"Completed on time\"), then divide: =IF(B26=0,\"\",B27/B26). In the example 5 of the 8 completed requests were on time, which is 5 / 8 = 62.5%. Format the cell as a percentage with one decimal place. Open requests are left out, because they have not been finished yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I list only the overdue requests in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Excel 365 use =SORT(FILTER(A9:J33,I9:I33=\"Overdue\"),10,-1), which returns the overdue rows with the most days overdue first. In older versions turn on a filter for the Status column, choose Overdue and sort column J from largest to smallest. As of 15 Feb the example list is the gutters at 22 days overdue, the mould report at 7 and the oven element at 5. Use conditional formatting with =$I9=\"Overdue\" to shade them red."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the average days to complete and the cost per property?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =IFERROR(ROUND(AVERAGEIFS($G$9:$G$33,$C$9:$C$33,A2,$I$9:$I$33,\"Completed*\"),1),\"\") for each priority, with the priority name in A2. Normal averages (6 + 13) / 2 = 9.5 days. For the cost of one property use =SUMIFS($F$9:$F$33,$B$9:$B$33,\"Unit 1\"), which gives 515.00 for Unit 1 (420.00 + 95.00). The total of 1,205.00 over 4 properties is an average of 301.25 each."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Rental Maintenance Requests in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Most maintenance problems become bigger problems because nobody can see how long a request has been waiting. A sheet that counts the days for you, compares each request with a target for its priority and lists the late ones makes the slow jobs impossible to miss. It also shows how quickly you really respond, and which property costs the most to look after. This guide builds a maintenance request log in Excel with days open, priority targets, an on-time percentage, an overdue list and costs, using an example you can check by hand.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/maintenance-response-time-calculator.html">Maintenance Response Time Calculator</a> takes up to 25 requests with a priority and dates, and gives the on-time percentage, the overdue list, the average days by priority and the cost per property.</p></aside>
+
+<h2>The example log</h2>
+<p>A landlord has four units and a log of 13 requests. Targets are <strong>1</strong> day for Urgent, <strong>3</strong> for High, <strong>7</strong> for Normal and <strong>14</strong> for Low, measured from the reported date, and the sheet is read on <strong>15 February 2027</strong>. Eight requests are complete and five are still open. The log holds only a short description and a unit label: no tenant names, phone numbers or other personal details, which keeps the sheet safe to share with a contractor or an accountant. Targets are examples, so use your own standard, and check any response times your lease or local rules set.</p>
+
+<h2>Step 1: the settings</h2>
+<pre><code>A1  As-of date:  B1  =TODAY()   (type 15/02/2027 to freeze the example)
+A2  Urgent       B2  1
+A3  High         B3  3
+A4  Normal       B4  7
+A5  Low          B5  14</code></pre>
+<p>Use a real date in B1, not text. <code>=TODAY()</code> keeps the sheet current every day, while a typed date lets you look back at a past day. A column of priority names with their targets also feeds the lookup in step 3.</p>
+
+<h2>Step 2: the request list</h2>
+<p>Put the headers in row 8 and the requests from row 9. Column A is the request, B the property label, C the priority, D the reported date, E the completed date (blank while open) and F the cost. Add a drop-down for column C with Data, Data Validation, List, and the source <code>Urgent,High,Normal,Low</code>, so a typo cannot slip in.</p>
+<table>
+<thead><tr><th>Request</th><th>Unit</th><th>Priority</th><th>Reported</th><th>Completed</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Burst pipe under sink</td><td>Unit 1</td><td>Urgent</td><td>4 Jan</td><td>5 Jan</td><td>420</td></tr>
+<tr><td>No heating</td><td>Unit 2</td><td>Urgent</td><td>20 Jan</td><td>23 Jan</td><td>180</td></tr>
+<tr><td>Leaking tap</td><td>Unit 3</td><td>Normal</td><td>8 Jan</td><td>14 Jan</td><td>65</td></tr>
+<tr><td>Broken window latch</td><td>Unit 1</td><td>High</td><td>12 Jan</td><td>18 Jan</td><td>95</td></tr>
+<tr><td>Blocked drain</td><td>Unit 4</td><td>High</td><td>25 Jan</td><td>27 Jan</td><td>140</td></tr>
+<tr><td>Dishwasher fault</td><td>Unit 2</td><td>Normal</td><td>30 Jan</td><td>12 Feb</td><td>210</td></tr>
+<tr><td>Paint touch-up in hall</td><td>Unit 3</td><td>Low</td><td>5 Jan</td><td>17 Jan</td><td>80</td></tr>
+<tr><td>Smoke alarm battery</td><td>Unit 4</td><td>High</td><td>8 Feb</td><td>9 Feb</td><td>15</td></tr>
+<tr><td>Mould in bathroom</td><td>Unit 2</td><td>High</td><td>5 Feb</td><td></td><td></td></tr>
+<tr><td>Garden gate hinge</td><td>Unit 1</td><td>Low</td><td>1 Feb</td><td></td><td></td></tr>
+<tr><td>Oven element not heating</td><td>Unit 3</td><td>Normal</td><td>3 Feb</td><td></td><td></td></tr>
+<tr><td>Front door lock stiff</td><td>Unit 4</td><td>Urgent</td><td>14 Feb</td><td></td><td></td></tr>
+<tr><td>Gutters need cleaning</td><td>Unit 1</td><td>Low</td><td>10 Jan</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Step 3: days open, target and status</h2>
+<pre><code>G9  Days open:     =IF(D9="","",IF(AND(E9&lt;&gt;"",E9&lt;=$B$1),E9,$B$1)-D9)
+H9  Target:        =IF(D9="","",VLOOKUP(C9,$A$2:$B$5,2,FALSE))
+I9  Status:        =IF(D9="","",IF(AND(E9&lt;&gt;"",E9&lt;=$B$1),IF(G9&lt;=H9,"Completed on time","Completed late"),IF(G9&gt;H9,"Overdue","Open, within target")))
+J9  Days overdue:  =IF(I9="Overdue",G9-H9,0)</code></pre>
+<p>Dates in Excel are whole numbers, so subtracting them gives calendar days. The burst pipe took 1 day against a target of 1, so it was on time. No heating took 3 days, so it was late. The mould report has been open 10 days against 3 and is <strong>7</strong> days overdue, while the gate hinge has been open exactly 14 days against 14, so it is not overdue until tomorrow. The empty-row test keeps the unused rows down to row 33 blank. Fill the formulas down to row 33 to leave room for 25 requests.</p>
+
+<h2>Step 4: on-time percentage and open counts</h2>
+<pre><code>Completed:   =COUNTIF($I$9:$I$33,"Completed*")
+On time:     =COUNTIF($I$9:$I$33,"Completed on time")
+On-time %:   =IF(completed=0,"",on time/completed)
+Open:        =COUNTIF($I$9:$I$33,"Overdue")+COUNTIF($I$9:$I$33,"Open*")
+Overdue:     =COUNTIF($I$9:$I$33,"Overdue")</code></pre>
+<p>The example has <strong>8</strong> completed requests and <strong>5</strong> on time, so the on-time rate is 5 &divide; 8 = <strong>62.5%</strong>. Five requests are open and <strong>3</strong> of them are overdue.</p>
+
+<h2>Step 5: average days to complete by priority</h2>
+<pre><code>=IFERROR(ROUND(AVERAGEIFS($G$9:$G$33,$C$9:$C$33,A2,$I$9:$I$33,"Completed*"),1),"")</code></pre>
+<p>Only completed requests count, because an open one has no finishing time yet. Compare each average with its target:</p>
+<table>
+<thead><tr><th>Priority</th><th>Target</th><th>Completed</th><th>Average days</th><th>On time</th></tr></thead>
+<tbody>
+<tr><td>Urgent</td><td>1</td><td>2</td><td>2.0</td><td>50.0%</td></tr>
+<tr><td>High</td><td>3</td><td>3</td><td>3.0</td><td>66.7%</td></tr>
+<tr><td>Normal</td><td>7</td><td>2</td><td>9.5</td><td>50.0%</td></tr>
+<tr><td>Low</td><td>14</td><td>1</td><td>12.0</td><td>100.0%</td></tr>
+</tbody>
+</table>
+<p>Across all eight completed requests the average is 44 &divide; 8 = <strong>5.5</strong> days. Normal requests take 9.5 days against a target of 7, which says the target or the process needs attention.</p>
+
+<h2>Step 6: the overdue list and cost per property</h2>
+<p>In Excel 365, <code>=SORT(FILTER(A9:J33,I9:I33="Overdue"),10,-1)</code> lists the overdue requests with the latest first: the gutters (22 days overdue), the mould report (7) and the oven element (5). In older versions, filter the Status column and sort column J. For the cost of each property:</p>
+<pre><code>Unit 1:    =SUMIFS($F$9:$F$33,$B$9:$B$33,"Unit 1")
+Total:     =SUM(F9:F33)
+Properties: =SUMPRODUCT(($B$9:$B$33&lt;&gt;"")/COUNTIF($B$9:$B$33,$B$9:$B$33&amp;""))
+Average:   =total/properties</code></pre>
+<p>Unit 1 comes to 420 + 95 = <strong>515.00</strong>, Unit 2 is 390.00, Unit 3 is 145.00 and Unit 4 is 155.00. The total is <strong>1,205.00</strong>, which is 301.25 per property on average.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the completed date only.</strong> A request that is still open has no completed date, so measure it up to today or it will never look late.</li>
+<li><strong>One target for everything.</strong> A leaking roof and a squeaky door are not the same, so give each priority its own number of days.</li>
+<li><strong>Putting personal details in the log.</strong> Keep it to a unit label and a short description.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What Excel formula gives the days a maintenance request has been open?</h3>
+<p>With the as-of date in $B$1, the reported date in D9 and the completed date in E9, use =IF(D9="","",IF(AND(E9&lt;&gt;"",E9&lt;=$B$1),E9,$B$1)-D9). A completed request counts up to its completed date and an open one up to the as-of date. The gutter job reported on 10 Jan and still open on 15 Feb shows 36 days. The burst pipe reported on 4 Jan and completed on 5 Jan shows 1.</p>
+<h3>How do I calculate the on-time percentage in Excel?</h3>
+<p>Count the completed requests with =COUNTIF($I$9:$I$33,"Completed*") and the on-time ones with =COUNTIF($I$9:$I$33,"Completed on time"), then divide: =IF(B26=0,"",B27/B26). In the example 5 of the 8 completed requests were on time, which is 5 / 8 = 62.5%. Format the cell as a percentage with one decimal place. Open requests are left out, because they have not been finished yet.</p>
+<h3>How do I list only the overdue requests in Excel?</h3>
+<p>In Excel 365 use =SORT(FILTER(A9:J33,I9:I33="Overdue"),10,-1), which returns the overdue rows with the most days overdue first. In older versions turn on a filter for the Status column, choose Overdue and sort column J from largest to smallest. As of 15 Feb the example list is the gutters at 22 days overdue, the mould report at 7 and the oven element at 5. Use conditional formatting with =$I9="Overdue" to shade them red.</p>
+<h3>How do I find the average days to complete and the cost per property?</h3>
+<p>Use =IFERROR(ROUND(AVERAGEIFS($G$9:$G$33,$C$9:$C$33,A2,$I$9:$I$33,"Completed*"),1),"") for each priority, with the priority name in A2. Normal averages (6 + 13) / 2 = 9.5 days. For the cost of one property use =SUMIFS($F$9:$F$33,$B$9:$B$33,"Unit 1"), which gives 515.00 for Unit 1 (420.00 + 95.00). The total of 1,205.00 over 4 properties is an average of 301.25 each.</p>
+<h2>Check the numbers in seconds</h2>
+<p>To try other targets or dates without building the sheet, use the free <a href="../tools/maintenance-response-time-calculator.html">Maintenance Response Time Calculator</a>. To keep requests, vendors, costs and status for every property in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="maintreq">Rental Property Maintenance Request Log</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The units, dates and costs are an illustrative example. The figures are tracking estimates, not legal advice, and the response times your lease or local rules require may differ from the targets used here.</p>
+
+<aside class="note"><p>Related: <a href="rental-property-income-expenses-excel-rent-arrears-yield.html">rental income and expenses in Excel</a>, <a href="home-maintenance-schedule-checklist-excel.html">a home maintenance schedule in Excel</a>, <a href="how-to-count-working-days-between-two-dates-excel.html">counting working days between dates</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, the <a href="../tools/rental-property-calculator.html">rental property calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

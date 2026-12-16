@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant Funding Gap Calculator for Nonprofits</title>
+<meta name="description" content="Free grant funding gap calculator: weighted grant pipeline, funding gap, how many more applications you need at your success rate and deadlines due soon.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/grant-funding-gap-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Grant Funding Gap Calculator for Nonprofits (Free) | JH Labs">
+<meta property="og:description" content="Free grant funding gap calculator: weighted grant pipeline, funding gap, how many more applications you need at your success rate and deadlines due soon.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/grant-funding-gap-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Grant Funding Gap Calculator for Nonprofits",
+ "url": "https://cmsjhlabs.github.io/tools/grant-funding-gap-calculator.html",
+ "description": "Free grant funding gap calculator: weighted grant pipeline, funding gap, how many more applications you need at your success rate and deadlines due soon.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a weighted grant pipeline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the value of your pending applications adjusted for the chance of each one succeeding. Multiply each amount by its estimated chance and add them up. A 40,000 application at 40% counts as 16,000, a 25,000 one at 30% as 7,500, and so on. The eight example applications total 208,000 but weigh 70,100. It is an estimate: any single application is either funded or it is not."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the funding gap worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The funding gap is the annual budget target minus the grants already secured: 250,000 - 120,000 = 130,000. The gap after the pipeline also subtracts the weighted pipeline: 130,000 - 70,100 = 59,900. Secured funding covers 48.0% of the target, and secured plus weighted pipeline covers 76.0%. If the weighted figure is more than the gap, the result is shown as zero, not as a negative gap."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many more grant applications do I need to submit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the gap after the pipeline by what one more average application is worth, which is the average ask times your success rate, and round up. With an average ask of 25,000 and a 30% success rate each application is worth 7,500, so 59,900 / 7,500 = 7.99 and you need 8 more. If you leave the average ask or the success rate blank, the calculator uses the average of the applications you listed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which deadlines does the due-soon list show?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It lists pending applications whose deadline falls from today up to the number of days you set, soonest first, with the days left. With today at 11 January 2027 and a 30-day window, six of the eight applications are due: the youth programme grant (today), the family trust (4 days), the community foundation (14), the environment trust (20), the state arts council (25) and corporate giving (30), worth 140,000 in all and 52,500 weighted. Applications with a past deadline are counted but not listed."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Grant Funding Gap Calculator for Nonprofits</h1>
+<p>See how far your grant funding is from your budget. Enter the annual budget target, the grants already secured and up to 20 pending applications with the amount, your estimated chance of success and the deadline. The calculator gives the weighted pipeline, the funding gap before and after that pipeline, how many more average applications you need at your success rate, and a list of deadlines coming up in the next N days. It works in any currency.</p>
+<section class="tool" aria-label="Grant funding gap calculator">
+<h3>1. Budget and planning</h3>
+<div class="grid2">
+<div><label for="tg">Annual funding target (budget to raise)</label><input id="tg" type="number" min="0" step="any" inputmode="decimal" value="250000"></div>
+<div><label for="sc">Grants already secured</label><input id="sc" type="number" min="0" step="any" inputmode="decimal" value="120000"></div>
+<div><label for="ak">Average application size (blank = average of the list)</label><input id="ak" type="number" min="0" step="any" inputmode="decimal" value="25000"></div>
+<div><label for="sr">Your success rate % (blank = average chance of the list)</label><input id="sr" type="number" min="0" max="100" step="any" inputmode="decimal" value="30"></div>
+<div><label for="td">Today</label><input id="td" type="date" value="2027-01-11"></div>
+<div><label for="wd">Show deadlines due within (days)</label><input id="wd" type="number" min="0" step="1" inputmode="numeric" value="30"></div>
+</div>
+<h3>2. Pending applications (up to 20)</h3>
+<p class="meta">Chance is your honest estimate that the application is funded, from past results with that funder. The deadline is optional. Leave a row empty to skip it.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Funder or grant</th><th>Amount asked</th><th>Chance %</th><th>Deadline</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear applications</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oW">-</b><span id="lW">Weighted pipeline</span></div>
+<div><b id="oG">-</b><span id="lG">Funding gap before the pipeline</span></div>
+<div><b id="oA">-</b><span id="lA">Gap after the weighted pipeline</span></div>
+<div><b id="oC">-</b><span id="lC">Covered by secured plus pipeline</span></div>
+<div><b id="oM">-</b><span id="lM">More applications needed</span></div>
+<div><b id="oD">-</b><span id="lD">Deadlines due soon</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Funder or grant</th><th>Amount</th><th>Chance</th><th>Weighted</th><th>Deadline</th><th>Days left</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<h3>Deadlines due soon</h3>
+<div class="rows"><table id="due"><thead><tr><th>Funder or grant</th><th>Deadline</th><th>Days left</th><th>Amount</th><th>Chance</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Weighted pipeline</strong> = the sum of (amount &times; chance %) over the pending applications, to the cent.</li>
+<li><strong>Funding gap</strong> = target &minus; secured (never below 0). <strong>Gap after the pipeline</strong> = target &minus; secured &minus; weighted pipeline (never below 0). <strong>Coverage</strong> = (secured + weighted pipeline) &divide; target.</li>
+<li><strong>More applications needed</strong> = gap after the pipeline &divide; (average ask &times; success rate), rounded up. A blank average ask uses the mean of the amounts listed and a blank success rate the mean of the chances listed.</li>
+<li><strong>Due soon</strong> = applications with a deadline from today up to today + N days (inclusive), soonest first.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> The target is 250,000 and 120,000 is secured (48.0%), so the gap is <strong>130,000</strong>. Eight applications ask for 208,000 in all. Weighted by chance they are worth 16,000 + 7,500 + 7,500 + 12,000 + 6,000 + 10,500 + 5,600 + 5,000 = <strong>70,100</strong>, which leaves a gap of 130,000 &minus; 70,100 = <strong>59,900</strong> and covers 76.0% of the target. With an average ask of 25,000 and a 30% success rate, one more application is worth 7,500, so 59,900 &divide; 7,500 = 7.99 and you need <strong>8 more</strong>. From 11 January 2027, six deadlines fall in the next 30 days: the youth programme grant (today), family trust (4 days), community foundation (14), environment trust (20), state arts council (25) and corporate giving (30), worth 140,000 asked and 52,500 weighted.</p>
+<p class="meta">This is a planning estimate, not financial advice. Chances are guesses, funders may fund part of an ask or decline a good application, and the figures ignore restricted funds, matching conditions and reporting costs. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep every application, amount, chance and deadline in one spreadsheet, read <a href="../posts/how-to-track-grant-applications-deadlines-excel.html">how to track grant applications and deadlines in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is a weighted grant pipeline?</h3>
+<p>It is the value of your pending applications adjusted for the chance of each one succeeding. Multiply each amount by its estimated chance and add them up. A 40,000 application at 40% counts as 16,000, a 25,000 one at 30% as 7,500, and so on. The eight example applications total 208,000 but weigh 70,100. It is an estimate: any single application is either funded or it is not.</p>
+<h3>How is the funding gap worked out?</h3>
+<p>The funding gap is the annual budget target minus the grants already secured: 250,000 - 120,000 = 130,000. The gap after the pipeline also subtracts the weighted pipeline: 130,000 - 70,100 = 59,900. Secured funding covers 48.0% of the target, and secured plus weighted pipeline covers 76.0%. If the weighted figure is more than the gap, the result is shown as zero, not as a negative gap.</p>
+<h3>How many more grant applications do I need to submit?</h3>
+<p>Divide the gap after the pipeline by what one more average application is worth, which is the average ask times your success rate, and round up. With an average ask of 25,000 and a 30% success rate each application is worth 7,500, so 59,900 / 7,500 = 7.99 and you need 8 more. If you leave the average ask or the success rate blank, the calculator uses the average of the applications you listed.</p>
+<h3>Which deadlines does the due-soon list show?</h3>
+<p>It lists pending applications whose deadline falls from today up to the number of days you set, soonest first, with the days left. With today at 11 January 2027 and a 30-day window, six of the eight applications are due: the youth programme grant (today), the family trust (4 days), the community foundation (14), the environment trust (20), the state arts council (25) and corporate giving (30), worth 140,000 in all and 52,500 weighted. Applications with a past deadline are counted but not listed.</p>
+<p>To keep your funders, applications, amounts, chances, deadlines, reporting dates and a funding-gap summary in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="grants">Grant Application &amp; Funding Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-grant-applications-deadlines-excel.html">how to track grant applications and deadlines in Excel</a>, <a href="../posts/simple-crm-excel-sales-pipeline-weighted-forecast.html">a pipeline with a weighted forecast</a>, <a href="../posts/how-to-calculate-donor-retention-rate.html">how to calculate donor retention rate</a>, <a href="../posts/excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, the <a href="fundraising-goal-calculator.html">fundraising goal calculator</a>, the <a href="budget-variance-calculator.html">budget vs actual variance calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="grant-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=GrantCalc,D=C.DEFAULTS,IDS={tg:'target',sc:'secured',ak:'avgAsk',sr:'successRate',td:'today',wd:'windowDays'},OUT=['oW','oG','oA','oC','oM','oD'];
+var LBL={target:'the funding target (above 0)',secured:'the secured grants (0 or more)',avgAsk:'the average application size (above 0, or blank)',successRate:'the success rate (0 to 100, or blank)',today:'today\'s date',windowDays:'the days window (a whole number, 0 to 3650)'};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dt(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?(+m[3])+' '+MON[+m[2]-1]+' '+m[1]:(s||'-')}
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{maximumFractionDigits:1})+'%'}
+var COLS=[['n','text','name','name'],['a','number','amount','amount'],['c','number','chance %','chance'],['d','date','deadline','deadline']];
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Application '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={apps:[]};Object.keys(IDS).forEach(function(k){o[IDS[k]]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[c[3]]=$(c[0]+i).value});o.apps.push(x)}return o}
+function days(a){return a.days==null?'-':String(a.days)}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot,db=$('due').tBodies[0];tb.innerHTML='';tf.innerHTML='';db.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^app\d/.test(e)?'application '+e.slice(3)+' (an amount above 0, a chance of 0 to 100 and a valid deadline or none)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oW').textContent=f(r.weighted);$('lW').textContent='Weighted pipeline (of '+f(r.pendingValue)+' asked in '+r.count+' application'+(r.count===1?'':'s')+')';
+$('oG').textContent=f(r.gap);$('lG').textContent=r.securedMet?'Funding gap: secured funding meets the target':'Funding gap before the pipeline ('+r.securedPct.toFixed(1)+'% secured)';
+$('oA').textContent=f(r.gapAfter);$('lA').textContent=r.gapAfter===0?'Gap after the pipeline: covered on a weighted basis':'Gap after the weighted pipeline';
+$('oC').textContent=r.coverage.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+'%';$('lC').textContent='Covered by secured plus weighted pipeline';
+$('oM').textContent=r.more==null?'-':String(r.more);$('lM').textContent=r.more==null?'More applications needed (add an average ask and success rate)':(r.more===0?'More applications needed (none)':'More applications needed (average ask '+f(r.avgAsk)+' at '+q(r.successRate)+', worth '+f(r.evPerApp)+' each)');
+$('oD').textContent=String(r.dueCount);$('lD').textContent='Deadlines due within '+r.windowDays+' days ('+f(r.dueValue)+' asked, '+f(r.dueWeighted)+' weighted)';
+r.apps.forEach(function(a){var tr=document.createElement('tr');[a.name+(a.dueSoon?' (due soon)':''),f(a.amount),q(a.chance),f(a.weighted),a.deadline?dt(a.deadline):'-',days(a)].forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+var tr=document.createElement('tr');['Total ('+r.count+')',f(r.pendingValue),'',f(r.weighted),'',''].forEach(function(t){cell(tr,t)});tf.appendChild(tr);
+r.due.forEach(function(a){var tr=document.createElement('tr');[a.name,dt(a.deadline),a.days===0?'Today':String(a.days),f(a.amount),q(a.chance)].forEach(function(t){cell(tr,t)});db.appendChild(tr)});
+if(!r.due.length){var tr=document.createElement('tr');['None in the next '+r.windowDays+' days','','','',''].forEach(function(t){cell(tr,t)});db.appendChild(tr)}
+$('note').textContent=(r.pastCount?r.pastCount+' application'+(r.pastCount===1?' has':'s have')+' a deadline in the past and '+(r.pastCount===1?'is':'are')+' not listed as due. ':'')+'Weighted pipeline = amount x chance for each application. This is a planning estimate, not financial advice.'}
+function set(v,keep){if(!keep)Object.keys(IDS).forEach(function(k){$(k).value=v[IDS[k]]==null?'':v[IDS[k]]});for(var i=0;i<C.MAX;i++){var x=(v.apps||[])[i]||{};COLS.forEach(function(c){var val=x[c[3]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({apps:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

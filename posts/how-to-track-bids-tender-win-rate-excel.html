@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Bids and Tender Win Rate in Excel</title>
+<meta name="description" content="Track bids and tender win rate in Excel: win rate by count and value, markup on wins vs losses, price gap to the winner and break-even win rate, with formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-bids-tender-win-rate-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Bids and Tender Win Rate in Excel | JH Labs">
+<meta property="og:description" content="Track bids and tender win rate in Excel: win rate by count and value, markup on wins vs losses, price gap to the winner and break-even win rate, with formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-bids-tender-win-rate-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Bids and Tender Win Rate in Excel",
+ "description": "Track bids and tender win rate in Excel: win rate by count and value, markup on wins vs losses, price gap to the winner and break-even win rate, with formulas.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-bids-tender-win-rate-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a bid win rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the outcome in D5:D14, use =COUNTIF(D5:D14,\"Won\")/(COUNTIF(D5:D14,\"Won\")+COUNTIF(D5:D14,\"Lost\")). Pending bids are left out of the bottom line. With 4 won, 4 lost and 2 pending the result is 4 / 8 = 50%. For the win rate by value, replace each COUNTIF with SUMIFS on the amount column: 147,500 / (147,500 + 200,900) = 42.3%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the average markup on won and lost bids in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use AVERAGEIFS with the outcome as the criterion: =AVERAGEIFS(C5:C14,D5:D14,\"Won\") and the same with \"Lost\". With markups stored as percentages the wins average 17% and the losses 20.5%. A gap of 3.5 points does not prove that markup loses bids, but it is worth watching as the list grows."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the break-even win rate in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the estimating cost per bid in B1 and the profit on each won bid in column F, then use =B1/AVERAGE(F5:F14). The profit on a won bid is =B5*C5/(1+C5) when the markup is on cost: 48,000 x 0.18 / 1.18 = 7,322.03. The four wins average 5,422.34, so 1,200 / 5,422.34 = 22.1% is the win rate you need just to cover estimating."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I measure how far above the winner my price was?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For a lost bid with a known winning price, the gap is =B6-E6 and the percentage is =G6/E6. The deck and pergola bid was 22,500 against a winning price of 19,800, so the gap is 2,700 or 13.6%. =AVERAGE(G5:G14) and =AVERAGE(H5:H14) give 4,175 and 10.0% across the four lost bids with a known winner, because AVERAGE ignores the blank cells."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Bids and Tender Win Rate in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Most contractors know roughly how many jobs they win. Fewer know their win rate by value, whether the jobs they lose are lost by a little or a lot, or how often they have to win just to pay for the hours spent estimating. A simple bid log in Excel answers all three. This guide builds one: a list of bids with an outcome, the win rate by count and by value, the markup on wins against losses, the price gap to the winner and the break-even win rate.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/contractor-bid-win-rate-markup-calculator.html">Contractor Bid Win Rate and Markup Calculator</a> takes up to 30 bids and gives the win rate, average markups, price gaps and the break-even win rate without building anything.</p></aside>
+
+<h2>The example bid log</h2>
+<p>A small building firm logs ten bids. Preparing one bid costs about <strong>1,200</strong> in estimator time, site visits and fees. Markup is a percentage on cost, so a bid at 18% markup is cost &times; 1.18. All amounts are in one currency.</p>
+<table>
+<thead><tr><th>Bid</th><th>Amount</th><th>Markup</th><th>Outcome</th><th>Winning price</th></tr></thead>
+<tbody>
+<tr><td>Kitchen renovation</td><td>48,000</td><td>18%</td><td>Won</td><td></td></tr>
+<tr><td>Deck and pergola</td><td>22,500</td><td>22%</td><td>Lost</td><td>19,800</td></tr>
+<tr><td>Bathroom refit</td><td>31,000</td><td>20%</td><td>Won</td><td></td></tr>
+<tr><td>Office fit-out</td><td>96,000</td><td>15%</td><td>Lost</td><td>89,500</td></tr>
+<tr><td>Roof replacement</td><td>18,400</td><td>25%</td><td>Lost</td><td>16,900</td></tr>
+<tr><td>Garage conversion</td><td>41,000</td><td>18%</td><td>Won</td><td></td></tr>
+<tr><td>School repaint</td><td>27,500</td><td>12%</td><td>Won</td><td></td></tr>
+<tr><td>Shopfront</td><td>64,000</td><td>20%</td><td>Lost</td><td>58,000</td></tr>
+<tr><td>Warehouse slab</td><td>120,000</td><td>14%</td><td>Pending</td><td></td></tr>
+<tr><td>Fence and gates</td><td>9,800</td><td>24%</td><td>Pending</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: set up the sheet</h2>
+<p>Put the estimating cost per bid in B1 (1,200) and start the log in row 5, with headings in row 4: A Bid, B Amount, C Markup, D Outcome, E Winning price, F Profit if won, G Gap to winner, H Gap %. Store the markup as a percentage, so 18% is 0.18. Select D5:D14 and use <strong>Data &gt; Data Validation &gt; List</strong> with <code>Won,Lost,Pending</code>, so every outcome is spelled the same way and the formulas below can count it. The <a href="excel-drop-down-list-data-validation.html">drop-down list guide</a> covers the steps.</p>
+
+<h2>Step 2: win rate by count and by value</h2>
+<pre><code>Won:     =COUNTIF(D5:D14,"Won")
+Lost:    =COUNTIF(D5:D14,"Lost")
+Win rate by count:  =B20/(B20+B21)
+Value won:   =SUMIFS(B5:B14,D5:D14,"Won")
+Value lost:  =SUMIFS(B5:B14,D5:D14,"Lost")
+Win rate by value:  =B23/(B23+B24)</code></pre>
+<p>Four bids were won and four lost, so the win rate by count is 4 &divide; 8 = <strong>50%</strong>. The two pending bids are left out until they have a result, because counting them as losses would understate your rate. By value, the firm won 147,500 and lost 200,900, so the rate is 147,500 &divide; 348,400 = <strong>42.3%</strong>. The two figures differ because the firm tends to win its smaller jobs and lose its big ones, which is useful to know.</p>
+
+<h2>Step 3: markup on wins against losses</h2>
+<pre><code>Average markup, wins:    =AVERAGEIFS(C5:C14,D5:D14,"Won")
+Average markup, losses:  =AVERAGEIFS(C5:C14,D5:D14,"Lost")</code></pre>
+<p>The wins average (18% + 20% + 18% + 12%) &divide; 4 = <strong>17%</strong> and the losses (22% + 15% + 25% + 20%) &divide; 4 = <strong>20.5%</strong>. That is a gap of 3.5 points. Be careful with the conclusion: ten bids is a small sample, and the 15% office fit-out was lost anyway. The point of keeping the log is that after 40 or 50 bids the pattern becomes meaningful, and you can split it by job type.</p>
+
+<h2>Step 4: profit on wins and the break-even win rate</h2>
+<pre><code>F5  Profit if won:  =IF(D5="Won",B5*C5/(1+C5),"")
+Average profit per win:  =AVERAGE(F5:F14)
+Break-even win rate:     =B1/AVERAGE(F5:F14)</code></pre>
+<p>Because markup is on cost, the profit in a bid is amount &times; markup &divide; (1 + markup). The kitchen is 48,000 &times; 0.18 &divide; 1.18 = <strong>7,322.03</strong>, the bathroom 5,166.67, the garage 6,254.24 and the school repaint 2,946.43. Together that is 21,689.37, an average of <strong>5,422.34</strong> per win (AVERAGE skips the empty text cells). The break-even win rate is 1,200 &divide; 5,422.34 = <strong>22.1%</strong>. Winning 50% of decided bids is more than double that, and the expected profit per bid is 0.5 &times; 5,422.34 &minus; 1,200 = <strong>1,511.17</strong>. At the 50% win rate each win carries 1,200 &divide; 0.5 = 2,400 of estimating spend, which is 44% of an average win's profit. If the win rate fell towards 22%, estimating would eat all of it.</p>
+
+<h2>Step 5: how far above the winner were you?</h2>
+<pre><code>G5  Gap:    =IF(AND(D5="Lost",E5&lt;&gt;""),B5-E5,"")
+H5  Gap %:  =IF(G5="","",G5/E5)
+Average gap:    =AVERAGE(G5:G14)
+Average gap %:  =AVERAGE(H5:H14)</code></pre>
+<p>Winning prices are often published or told to you after the award, so leave them blank when you do not know them. The four lost bids with a winner give gaps of 2,700 (13.6%), 6,500 (7.3%), 1,500 (8.9%) and 6,000 (10.3%). The average is <strong>4,175, or 10.0%</strong>. The 7.3% gap on the large office fit-out shows you were relatively close on the job that mattered most.</p>
+
+<h2>Step 6: keep it honest</h2>
+<ul>
+<li><strong>Log every bid, not just the memorable ones.</strong> A log that only has wins gives a win rate near 100%.</li>
+<li><strong>Record the decision date.</strong> Add a column for the date the result was known, so you can see how long money sits in pending bids. See the <a href="excel-date-formulas-datedif-networkdays-edate.html">date formulas guide</a> for ageing the pending ones.</li>
+<li><strong>Use a pivot table or SUMIFS by job type.</strong> A 50% win rate overall can hide a 80% rate on repairs and 20% on commercial fit-outs. See <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with multiple criteria</a>.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting pending bids as losses.</strong> The rate then dips every time you send a big bid. Leave them out until decided.</li>
+<li><strong>Mixing markup and margin.</strong> A 20% markup is a margin of 16.7% of the price. If your sheet stores one and your head holds the other, the profit column will be wrong. See <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>.</li>
+<li><strong>Ignoring the cost of estimating.</strong> Bidding is not free. If the break-even win rate is close to your real rate, bid more selectively or cut the time spent on each bid.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for a bid win rate?</h3>
+<p>With the outcome in D5:D14, use =COUNTIF(D5:D14,"Won")/(COUNTIF(D5:D14,"Won")+COUNTIF(D5:D14,"Lost")). Pending bids are left out of the bottom line. With 4 won, 4 lost and 2 pending the result is 4 / 8 = 50%. For the win rate by value, replace each COUNTIF with SUMIFS on the amount column: 147,500 / (147,500 + 200,900) = 42.3%.</p>
+<h3>How do I find the average markup on won and lost bids in Excel?</h3>
+<p>Use AVERAGEIFS with the outcome as the criterion: =AVERAGEIFS(C5:C14,D5:D14,"Won") and the same with "Lost". With markups stored as percentages the wins average 17% and the losses 20.5%. A gap of 3.5 points does not prove that markup loses bids, but it is worth watching as the list grows.</p>
+<h3>How do I calculate the break-even win rate in Excel?</h3>
+<p>Put the estimating cost per bid in B1 and the profit on each won bid in column F, then use =B1/AVERAGE(F5:F14). The profit on a won bid is =B5*C5/(1+C5) when the markup is on cost: 48,000 x 0.18 / 1.18 = 7,322.03. The four wins average 5,422.34, so 1,200 / 5,422.34 = 22.1% is the win rate you need just to cover estimating.</p>
+<h3>How do I measure how far above the winner my price was?</h3>
+<p>For a lost bid with a known winning price, the gap is =B6-E6 and the percentage is =G6/E6. The deck and pergola bid was 22,500 against a winning price of 19,800, so the gap is 2,700 or 13.6%. =AVERAGE(G5:G14) and =AVERAGE(H5:H14) give 4,175 and 10.0% across the four lost bids with a known winner, because AVERAGE ignores the blank cells.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try your own bids without building the sheet, use the free <a href="../tools/contractor-bid-win-rate-markup-calculator.html">Contractor Bid Win Rate and Markup Calculator</a>. To keep your bids, tenders, outcomes, winning prices, markups and a win-rate summary in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="bids">Contractor Bid &amp; Tender Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The bids and figures are an illustrative example. Win rates and break-even rates here are estimates for planning; they do not include overheads, bonds, tax or the chance that pending bids are won, and you should check what suits your own business.</p>
+
+<aside class="note"><p>Related: <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes in Excel</a>, <a href="how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">a sales pipeline with a weighted forecast</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

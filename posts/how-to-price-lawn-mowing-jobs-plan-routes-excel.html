@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Lawn Mowing Jobs and Plan Routes in Excel</title>
+<meta name="description" content="Price lawn mowing in Excel: drive time, labour and fuel per visit, effective hourly rate, flags for customers below target and route-day totals, with formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-lawn-mowing-jobs-plan-routes-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Lawn Mowing Jobs and Plan Routes in Excel | JH Labs">
+<meta property="og:description" content="Price lawn mowing in Excel: drive time, labour and fuel per visit, effective hourly rate, flags for customers below target and route-day totals, with formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-lawn-mowing-jobs-plan-routes-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Lawn Mowing Jobs and Plan Routes in Excel",
+ "description": "Price lawn mowing in Excel: drive time, labour and fuel per visit, effective hourly rate, flags for customers below target and route-day totals, with formulas.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-lawn-mowing-jobs-plan-routes-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for drive time and the hours a lawn visit takes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the km from the previous stop in D8, the driving speed in B4 and the minutes on site in C8, drive minutes are =IF($B$4>0,D8/$B$4*60,0) and the visit hours are =(C8+F8)/60. Oak Street is 6 km at 40 km/h, so the drive is 9 minutes and the visit is (30 + 9) / 60 = 0.65 hours. Elm Road is 18 km, so the drive is 27 minutes and the visit is (45 + 27) / 60 = 1.2 hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the effective hourly rate after fuel in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =ROUND((B8-I8)/(G8*$B$2),2), where B8 is the price, I8 the fuel and G8*$B$2 the worker-hours. Elm Road pays 40.00 with 7.20 of fuel over 1.2 hours, so the rate is (40.00 - 7.20) / 1.2 = 27.33 an hour. Oak Street is (45.00 - 2.40) / 0.65 = 65.54. Fuel comes off the price first because it is a cost of the trip, not part of what you earn for the hour of work."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I flag lawn customers who are below my target rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =IF(J8<0,\"Loss\",IF(K8<$B$5,\"Below target\",\"OK\")), with the profit in J8, the rate in K8 and the target in B5. Then add conditional formatting with the formula =$L8<>\"OK\" to shade the row. With a target of 40, Elm Road at 27.33, Willow Way at 39.00 and Ash Grove at 29.05 are flagged, while the other five customers pass."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What formula gives the price I need to reach the target rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =ROUND($B$5*G8*$B$2+I8,2), which is the target rate times the worker-hours plus the fuel. Elm Road needs 40 x 1.2 + 7.20 = 55.20, so a rise of 15.20 on the current 40.00. Willow Way needs 51.20, a rise of only 1.20. Take it as a guide, because a customer may not accept the rise."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Lawn Mowing Jobs and Plan Routes in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A lawn that pays 40 sounds fine until the drive there takes as long as the mowing. Pricing by feel lets the long, cheap stops quietly eat the profit from the good ones. A spreadsheet that works out every visit from the same few settings shows which customers are worth keeping, which need a price rise and how a whole route day adds up. This guide builds that sheet in Excel, with a worked example you can check by hand.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/lawn-mowing-price-route-profit-calculator.html">Lawn Mowing Price and Route Profit Calculator</a> takes up to 15 customers and gives the profit per visit, the effective hourly rate, the price needed for your target, route-day totals and warnings for customers below target.</p></aside>
+
+<h2>The example route</h2>
+<p>A one-person mowing round has eight customers, listed in driving order. The first stop is 6 km from the depot and every other distance is from the stop before it. Labour costs <strong>20</strong> an hour, the vehicle costs <strong>0.40</strong> a km in fuel, the average speed is <strong>40 km/h</strong> and the goal is to earn at least <strong>40</strong> an hour after fuel. All figures are in one currency and distances are in kilometres.</p>
+
+<h2>Step 1: the settings</h2>
+<pre><code>B1  Hourly labour cost per worker:  20
+B2  Crew size:                      1
+B3  Fuel cost per km:               0.40
+B4  Average driving speed (km/h):   40
+B5  Target rate per worker-hour:    40</code></pre>
+<p>Refer to them with absolute references such as <code>$B$1</code>, so a change to the fuel price updates every row.</p>
+
+<h2>Step 2: the customer list</h2>
+<p>Put the headers in row 7 and the customers from row 8. Column A is the customer, B the price per visit, C the minutes on site, D the km from the previous stop and E the visits a month (4 is weekly, 2 fortnightly).</p>
+<table>
+<thead><tr><th>Customer</th><th>Price</th><th>Minutes</th><th>Km</th><th>Visits</th></tr></thead>
+<tbody>
+<tr><td>Oak Street</td><td>45</td><td>30</td><td>6</td><td>4</td></tr>
+<tr><td>Maple Avenue</td><td>60</td><td>50</td><td>3</td><td>4</td></tr>
+<tr><td>Cedar Court</td><td>35</td><td>40</td><td>4</td><td>2</td></tr>
+<tr><td>Birch Lane (large lawn)</td><td>120</td><td>120</td><td>12</td><td>2</td></tr>
+<tr><td>Elm Road (far out)</td><td>40</td><td>45</td><td>18</td><td>2</td></tr>
+<tr><td>Pine Close</td><td>30</td><td>35</td><td>2</td><td>4</td></tr>
+<tr><td>Willow Way</td><td>50</td><td>60</td><td>8</td><td>1</td></tr>
+<tr><td>Ash Grove</td><td>25</td><td>40</td><td>5</td><td>4</td></tr>
+</tbody>
+</table>
+
+<h2>Step 3: drive time, hours, labour and fuel</h2>
+<pre><code>F8  Drive minutes:  =IF($B$4&gt;0,D8/$B$4*60,0)
+G8  Hours:          =(C8+F8)/60
+H8  Labour:         =ROUND(G8*$B$2*$B$1,2)
+I8  Fuel:           =ROUND(D8*$B$3,2)</code></pre>
+<p>Oak Street is 6 km away, so the drive is 6 &divide; 40 &times; 60 = <strong>9</strong> minutes and the visit takes (30 + 9) &divide; 60 = <strong>0.65</strong> hours. Labour is 0.65 &times; 1 &times; 20 = <strong>13.00</strong> and fuel is 6 &times; 0.40 = <strong>2.40</strong>. Multiplying by the crew size in B2 means a two-person crew doubles the labour for the same clock time.</p>
+
+<h2>Step 4: profit and the effective hourly rate</h2>
+<pre><code>J8  Profit:  =ROUND(B8-H8-I8,2)
+K8  Rate:    =ROUND((B8-I8)/(G8*$B$2),2)</code></pre>
+<p>The profit for Oak Street is 45.00 &minus; 13.00 &minus; 2.40 = <strong>29.60</strong>. The effective rate is what the visit pays for each worker-hour once the fuel is covered: (45.00 &minus; 2.40) &divide; 0.65 = <strong>65.54</strong>. Fuel is taken off first because the trip costs it whether or not you mow.</p>
+
+<h2>Step 5: flags and the price you need</h2>
+<pre><code>L8  Status:        =IF(J8&lt;0,"Loss",IF(K8&lt;$B$5,"Below target","OK"))
+M8  Price needed:  =ROUND($B$5*G8*$B$2+I8,2)
+N8  Monthly profit: =ROUND(J8*E8,2)</code></pre>
+<p>The price needed is the target rate times the worker-hours, plus the fuel. Shade the rows with conditional formatting (Home, Conditional Formatting, New Rule, use a formula) and the formula <code>=$L8&lt;&gt;"OK"</code>. Three customers fail the test:</p>
+<table>
+<thead><tr><th>Customer</th><th>Hours</th><th>Profit</th><th>Rate</th><th>Price needed</th></tr></thead>
+<tbody>
+<tr><td>Elm Road (far out)</td><td>1.20</td><td>8.80</td><td>27.33</td><td>55.20</td></tr>
+<tr><td>Willow Way</td><td>1.20</td><td>22.80</td><td>39.00</td><td>51.20</td></tr>
+<tr><td>Ash Grove</td><td>0.79</td><td>7.17</td><td>29.05</td><td>33.67</td></tr>
+</tbody>
+</table>
+<p>Elm Road shows why distance matters: 45 minutes of mowing becomes 72 with the drive, and 7.20 of fuel comes off a 40.00 price. Willow Way misses by only 1.20 a visit, while Ash Grove needs 8.67 more or a faster job. The fix may be a higher price, a better order of stops or dropping the customer.</p>
+
+<h2>Step 6: route-day and monthly totals</h2>
+<p>Put the totals in row 16, under the data in rows 8 to 15:</p>
+<pre><code>B16  Price:    =SUM(B8:B15)
+G16  Hours:    =SUM(G8:G15)
+H16  Labour:   =SUM(H8:H15)
+I16  Fuel:     =SUM(I8:I15)
+J16  Profit:   =SUM(J8:J15)
+K16  Rate:     =ROUND((B16-I16)/(G16*$B$2),2)
+N16  Monthly:  =SUM(N8:N15)
+Below target:  =COUNTIF(L8:L15,"Below target")+COUNTIF(L8:L15,"Loss")</code></pre>
+<p>One pass through all eight customers brings in 405.00 and takes 8.45 hours (420 minutes on site plus 87 driving). Labour is 169.00 and fuel is 23.20, so the profit is <strong>212.80</strong> and the route rate is (405.00 &minus; 23.20) &divide; 8.45 = <strong>45.18</strong>. Three customers are flagged. Weighting each profit by the visits a month gives a monthly profit of <strong>590.66</strong> on revenue of 1,080.00. These figures leave out the drive home, equipment, insurance and tax, so treat them as an estimate of what the route earns before overheads.</p>
+
+<h2>Planning the order of stops</h2>
+<p>Column D holds the km from the previous stop, so the order of the rows changes the numbers. Try two orders of the same customers and compare the total in G16: a shorter drive can give back half an hour, which is worth more than a small price rise. Add a column for the route day and use <code>=SUMIFS(J8:J15,O8:O15,"Monday")</code> to total each day on its own.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only the minutes on site.</strong> Driving is paid time too, and on a spread-out route it can be a fifth of the day.</li>
+<li><strong>Forgetting the crew size.</strong> Two workers for an hour is two hours of labour.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for drive time and the hours a lawn visit takes?</h3>
+<p>With the km from the previous stop in D8, the driving speed in B4 and the minutes on site in C8, drive minutes are =IF($B$4&gt;0,D8/$B$4*60,0) and the visit hours are =(C8+F8)/60. Oak Street is 6 km at 40 km/h, so the drive is 9 minutes and the visit is (30 + 9) / 60 = 0.65 hours. Elm Road is 18 km, so the drive is 27 minutes and the visit is (45 + 27) / 60 = 1.2 hours.</p>
+<h3>How do I calculate the effective hourly rate after fuel in Excel?</h3>
+<p>Use =ROUND((B8-I8)/(G8*$B$2),2), where B8 is the price, I8 the fuel and G8*$B$2 the worker-hours. Elm Road pays 40.00 with 7.20 of fuel over 1.2 hours, so the rate is (40.00 - 7.20) / 1.2 = 27.33 an hour. Oak Street is (45.00 - 2.40) / 0.65 = 65.54. Fuel comes off the price first because it is a cost of the trip, not part of what you earn for the hour of work.</p>
+<h3>How do I flag lawn customers who are below my target rate?</h3>
+<p>Use =IF(J8&lt;0,"Loss",IF(K8&lt;$B$5,"Below target","OK")), with the profit in J8, the rate in K8 and the target in B5. Then add conditional formatting with the formula =$L8&lt;&gt;"OK" to shade the row. With a target of 40, Elm Road at 27.33, Willow Way at 39.00 and Ash Grove at 29.05 are flagged, while the other five customers pass.</p>
+<h3>What formula gives the price I need to reach the target rate?</h3>
+<p>Use =ROUND($B$5*G8*$B$2+I8,2), which is the target rate times the worker-hours plus the fuel. Elm Road needs 40 x 1.2 + 7.20 = 55.20, so a rise of 15.20 on the current 40.00. Willow Way needs 51.20, a rise of only 1.20. Take it as a guide, because a customer may not accept the rise.</p>
+<h2>Check the numbers in seconds</h2>
+<p>To try other prices, speeds or targets without building the sheet, use the free <a href="../tools/lawn-mowing-price-route-profit-calculator.html">Lawn Mowing Price and Route Profit Calculator</a>. To keep customers, mowing days, jobs, route notes and monthly totals in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="lawn">Lawn Care &amp; Landscaping Job and Route Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The customers and figures are an illustrative example. Prices and rates here are estimates for planning; they do not include equipment, insurance, tax or time spent quoting, and you should check what suits your own business.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-a-cleaning-job-excel-hours-rates-margin.html">how to price a cleaning job in Excel</a>, <a href="business-expense-mileage-tracker-excel-tax-time.html">a mileage tracker in Excel</a>, <a href="fuel-consumption-formula-l-100km-mpg.html">the fuel consumption formula</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, the <a href="../tools/fuel-cost-calculator.html">fuel cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

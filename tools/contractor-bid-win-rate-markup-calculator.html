@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contractor Bid Win Rate and Markup Calculator</title>
+<meta name="description" content="Free bid win rate calculator for contractors: win rate by count and value, average markup on wins and losses, price gap to the winner and break-even win rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/contractor-bid-win-rate-markup-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Contractor Bid Win Rate and Markup Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free bid win rate calculator for contractors: win rate by count and value, average markup on wins and losses, price gap to the winner and break-even win rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/contractor-bid-win-rate-markup-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Contractor Bid Win Rate and Markup Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/contractor-bid-win-rate-markup-calculator.html",
+ "description": "Free bid win rate calculator for contractors: win rate by count and value, average markup on wins and losses, price gap to the winner and break-even win rate.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is the bid win rate worked out, and why are pending bids left out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Win rate by count is bids won divided by bids won plus bids lost. Bids still pending have no result yet, so counting them as losses would make the rate look worse than it is. With 4 wins, 4 losses and 2 pending bids the win rate is 4 / 8 = 50.0%. By value it is the money won divided by the money won plus lost: 147,500 / (147,500 + 200,900) = 42.3%, lower because the biggest bids were lost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a break-even win rate for bidding?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the share of bids you must win for the profit on the jobs you win to pay for the time spent estimating all of them. Divide the estimating cost per bid by the average profit on a won job. If preparing one bid costs 1,200 and the average won job earns 5,422.34 of profit, the break-even win rate is 1,200 / 5,422.34 = 22.1%. A win rate of 50% is well above that. Below it, you lose money on bidding itself, before any job costs overrun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the price gap to the winning bid calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For each lost bid where you know the winning price, the gap is your price minus the winning price, and as a percentage it is that gap divided by the winning price. The deck and pergola bid at 22,500 lost to 19,800: a gap of 2,700, or 13.6%. Across the four lost bids with a known winner the average gap is 4,175, or 10.0% on average. A small gap suggests you were close, a large one suggests the job was never going to be yours at that price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the average markup on wins and losses tell me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It compares the markup you put on bids you won with the markup on bids you lost. In the example wins average 17.0% and losses 20.5%, a difference of 3.5 points, which hints that higher markups lose more often. Markup here is a percentage on cost, so a bid of 48,000 at 18% has a profit of 48,000 x 18 / 118 = 7,322.03. A handful of bids is a thin sample, so treat the result as an estimate, not proof."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Contractor Bid Win Rate and Markup Calculator</h1>
+<p>Find out how often you win and what it costs you to bid. Enter up to 30 bids with the amount, the markup on cost, the outcome (Won, Lost or Pending) and, for lost bids, the winning price if you know it. The calculator gives your win rate by count and by value, the average markup on wins and losses, the price gap to the winner on lost bids, and the break-even win rate you need to cover the cost of estimating. It works in any currency.</p>
+<section class="tool" aria-label="Bid win rate and markup calculator">
+<h3>1. Estimating cost</h3>
+<div class="grid2">
+<div><label for="est">Estimating cost per bid (time and fees to prepare one bid)</label><input id="est" type="number" min="0" step="any" inputmode="decimal" value="1200"></div>
+</div>
+<h3>2. Bids (up to 30)</h3>
+<p class="meta">Amount is the price you quoted. Markup is your percentage on cost (a bid of 118 at 18% has a cost of 100). Leave the outcome on Pending, or blank, for bids still open. The winning price only matters for lost bids, and can be left empty. Leave a row empty to skip it.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Bid</th><th>Amount</th><th>Markup %</th><th>Outcome</th><th>Winning price (if lost)</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear bids</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oRate">-</b><span id="lRate">Win rate by count</span></div>
+<div><b id="oVal">-</b><span id="lVal">Win rate by value</span></div>
+<div><b id="oMW">-</b><span id="lMW">Average markup on wins</span></div>
+<div><b id="oML">-</b><span id="lML">Average markup on losses</span></div>
+<div><b id="oGap">-</b><span id="lGap">Average price gap on lost bids</span></div>
+<div><b id="oBE">-</b><span id="lBE">Break-even win rate</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Bid</th><th>Amount</th><th>Markup</th><th>Outcome</th><th>Profit if won</th><th>Price gap to winner</th><th>Gap %</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Win rate by count</strong> = bids won &divide; (bids won + bids lost). Pending bids are left out until they have a result. <strong>Win rate by value</strong> = value won &divide; (value won + value lost).</li>
+<li><strong>Average markup</strong> on wins and on losses is the simple average of the markups you entered for those bids. Markup is on cost, so the <strong>profit on a won bid</strong> = amount &times; markup &divide; (100 + markup), to the cent.</li>
+<li><strong>Price gap</strong> on a lost bid with a known winning price = your amount &minus; the winning price, and as a percentage of the winning price. The averages cover the lost bids that have a winning price.</li>
+<li><strong>Break-even win rate</strong> = estimating cost per bid &divide; average profit per won job. <strong>Expected profit per bid</strong> = win rate &times; average profit per win &minus; estimating cost. <strong>Estimating spend per win</strong> = estimating cost &divide; win rate.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Ten bids, with an estimating cost of 1,200 each. Four were won (48,000, 31,000, 41,000 and 27,500), four lost and two are pending (120,000 and 9,800). The <strong>win rate by count is 4 &divide; 8 = 50.0%</strong>. By value it is 147,500 &divide; 348,400 = <strong>42.3%</strong>, because the biggest lost bids (96,000 and 64,000) drag it down. Wins averaged a <strong>17.0% markup</strong> and losses <strong>20.5%</strong>. The four wins earned 7,322.03 + 5,166.67 + 6,254.24 + 2,946.43 = 21,689.37 of profit, an average of <strong>5,422.34</strong>, so the break-even win rate is 1,200 &divide; 5,422.34 = <strong>22.1%</strong>: you are well above it, with an expected profit of 0.5 &times; 5,422.34 &minus; 1,200 = <strong>1,511.17 per bid</strong> and 2,400 of estimating spend per win. On the four lost bids with a known winner your price was on average 4,175 (<strong>10.0%</strong>) above the winning price.</p>
+<p class="meta">This is a planning estimate, not financial advice. A small number of bids is a thin sample, the markup is a simple average, and the figures do not include overheads, bonds, tax or the chance that a pending bid is won. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep every bid, outcome and winning price in one spreadsheet, read <a href="../posts/how-to-track-bids-tender-win-rate-excel.html">how to track bids and tender win rate in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is the bid win rate worked out, and why are pending bids left out?</h3>
+<p>Win rate by count is bids won divided by bids won plus bids lost. Bids still pending have no result yet, so counting them as losses would make the rate look worse than it is. With 4 wins, 4 losses and 2 pending bids the win rate is 4 / 8 = 50.0%. By value it is the money won divided by the money won plus lost: 147,500 / (147,500 + 200,900) = 42.3%, lower because the biggest bids were lost.</p>
+<h3>What is a break-even win rate for bidding?</h3>
+<p>It is the share of bids you must win for the profit on the jobs you win to pay for the time spent estimating all of them. Divide the estimating cost per bid by the average profit on a won job. If preparing one bid costs 1,200 and the average won job earns 5,422.34 of profit, the break-even win rate is 1,200 / 5,422.34 = 22.1%. A win rate of 50% is well above that. Below it, you lose money on bidding itself, before any job costs overrun.</p>
+<h3>How is the price gap to the winning bid calculated?</h3>
+<p>For each lost bid where you know the winning price, the gap is your price minus the winning price, and as a percentage it is that gap divided by the winning price. The deck and pergola bid at 22,500 lost to 19,800: a gap of 2,700, or 13.6%. Across the four lost bids with a known winner the average gap is 4,175, or 10.0% on average. A small gap suggests you were close, a large one suggests the job was never going to be yours at that price.</p>
+<h3>What does the average markup on wins and losses tell me?</h3>
+<p>It compares the markup you put on bids you won with the markup on bids you lost. In the example wins average 17.0% and losses 20.5%, a difference of 3.5 points, which hints that higher markups lose more often. Markup here is a percentage on cost, so a bid of 48,000 at 18% has a profit of 48,000 x 18 / 118 = 7,322.03. A handful of bids is a thin sample, so treat the result as an estimate, not proof.</p>
+<p>To keep your bids, tenders, markups, outcomes, winning prices and a win-rate summary in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="bids">Contractor Bid &amp; Tender Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-bids-tender-win-rate-excel.html">how to track bids and tender win rate in Excel</a>, <a href="../posts/job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, <a href="../posts/markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="job-cost-variance-calculator.html">job cost variance calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="bid-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=BidCalc,D=C.DEFAULTS,OUT=['oRate','oVal','oMW','oML','oGap','oBE'];
+var LBL={estCost:'the estimating cost per bid (0 or more)',bids:'the bids (enter at least one)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+'%'}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');
+[['n','text','name'],['a','number','amount'],['m','number','markup %'],['o','select','outcome'],['w','number','winning price']].forEach(function(x){var td=document.createElement('td'),inp;
+if(x[1]==='select'){inp=document.createElement('select');['','Won','Lost','Pending'].forEach(function(v){var op=document.createElement('option');op.value=v;op.textContent=v||'-';inp.appendChild(op)})}
+else{inp=document.createElement('input');inp.type=x[1];if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}}
+inp.id=x[0]+i;inp.setAttribute('aria-label','Bid '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={estCost:$('est').value,bids:[]};for(var i=0;i<C.MAX;i++)o.bids.push({name:$('n'+i).value,amount:$('a'+i).value,markup:$('m'+i).value,outcome:$('o'+i).value,winPrice:$('w'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^bid\d/.test(e)?'bid '+e.slice(3)+' (an amount above 0, a markup of 0 to 1,000, a winning price above 0 if given, and an outcome of Won, Lost or Pending)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oRate').textContent=p(r.winRate);$('lRate').textContent='Win rate by count ('+r.won+' won, '+r.lost+' lost, '+r.pending+' pending)';
+$('oVal').textContent=p(r.valueRate);$('lVal').textContent='Win rate by value ('+f(r.wonValue)+' of '+f(r.decidedValue)+')';
+$('oMW').textContent=p(r.avgMarkupWon);$('lMW').textContent='Average markup on wins';
+$('oML').textContent=p(r.avgMarkupLost);$('lML').textContent=r.markupDiff==null?'Average markup on losses':'Average markup on losses ('+(r.markupDiff>=0?'+':'')+r.markupDiff.toFixed(1)+' points vs wins)';
+$('oGap').textContent=r.avgGap==null?'-':f(r.avgGap)+' ('+p(r.avgGapPct)+')';$('lGap').textContent=r.avgGap==null?'Average price gap on lost bids (add winning prices)':'Average price gap on '+r.gapCount+' lost bid'+(r.gapCount===1?'':'s')+' with a known winner';
+$('oBE').textContent=p(r.breakEven);$('lBE').textContent=r.breakEven==null?'Break-even win rate (needs a won bid with a markup)':(r.breakEvenMet==null?'Break-even win rate':(r.breakEvenMet?'Break-even win rate (you are above it)':'Break-even win rate (you are below it)'));
+r.bids.forEach(function(b){var tr=document.createElement('tr');[b.name,f(b.amount),b.markup==null?'-':p(b.markup),b.outcome,b.profit==null?'-':f(b.profit),b.gap==null?'-':f(b.gap),b.gapPct==null?'-':p(b.gapPct)].forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+var tr=document.createElement('tr');['Total ('+r.count+' bids)',f(r.wonValue+r.lostValue+r.pendingValue),'','','','',''].forEach(function(t){cell(tr,t)});tf.appendChild(tr);
+$('note').textContent=r.avgProfitWon==null?'Add the markup on a won bid to see the profit per win and the break-even win rate.':'Average profit per won job '+f(r.avgProfitWon)+'; expected profit per bid '+f(r.expectedPerBid)+' after '+f(r.estCost)+' of estimating; estimating spend per win '+f(r.spendPerWin)+'. Pending bids ('+f(r.pendingValue)+') are not counted. This is a planning estimate.'}
+function set(v,keep){if(!keep)$('est').value=v.estCost==null?'':v.estCost;for(var i=0;i<C.MAX;i++){var x=(v.bids||[])[i]||{};$('n'+i).value=x.name==null?'':x.name;$('a'+i).value=x.amount==null?'':x.amount;$('m'+i).value=x.markup==null?'':x.markup;$('o'+i).value=x.outcome==null?'':x.outcome;$('w'+i).value=x.winPrice==null?'':x.winPrice}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({bids:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

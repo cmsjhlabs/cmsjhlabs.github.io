@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance Response Time Calculator for Landlords</title>
+<meta name="description" content="Free maintenance response time calculator for landlords: days open, on-time %, overdue requests, average days by priority and repair cost per property.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/maintenance-response-time-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Maintenance Response Time Calculator for Landlords | JH Labs">
+<meta property="og:description" content="Free maintenance response time calculator for landlords: days open, on-time %, overdue requests, average days by priority and repair cost per property.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/maintenance-response-time-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Maintenance Response Time Calculator for Landlords",
+ "url": "https://cmsjhlabs.github.io/tools/maintenance-response-time-calculator.html",
+ "description": "Free maintenance response time calculator for landlords: days open, on-time %, overdue requests, average days by priority and repair cost per property.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How are days open and the on-time percentage worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Days open is the completed date minus the reported date, in calendar days, and for a request still open it is the as-of date minus the reported date. Each priority has a target in days. The burst pipe was reported on 4 Jan and completed on 5 Jan, which is 1 day against an Urgent target of 1, so it was on time. No heating took 3 days (20 Jan to 23 Jan), which is late. Of the 8 completed requests 5 were on time, so the on-time percentage is 5 / 8 = 62.5%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What counts as an overdue request?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "An open request is overdue when its days open are more than its target, and the days overdue are the difference. As of 15 Feb, the mould report from 5 Feb has been open 10 days against a High target of 3, so it is 7 days overdue. The gutter job from 10 Jan has been open 36 days against a Low target of 14, which is 22 days overdue. The garden gate hinge has been open exactly 14 days against 14, so it is not overdue yet. The example has 3 overdue requests, listed longest first. A request with a completed date after the as-of date still counts as open."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the average days to complete by priority?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Average the days open of the completed requests only, one priority at a time. Normal has two completed requests, the leaking tap at 6 days and the dishwasher at 13, so the average is (6 + 13) / 2 = 9.5 days against a target of 7. High averages (6 + 2 + 1) / 3 = 3.0 days, Urgent (1 + 3) / 2 = 2.0 and Low 12.0. Across all 8 completed requests the average is 44 / 8 = 5.5 days. Open requests are left out because they have no finishing time yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the repair cost per property worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the cost of every request with the same property label. Unit 1 has the burst pipe at 420.00 and the window latch at 95.00, which is 515.00, Unit 2 has 180.00 + 210.00 = 390.00, Unit 3 has 65.00 + 80.00 = 145.00 and Unit 4 has 140.00 + 15.00 = 155.00. The total is 1,205.00 over 4 properties, an average of 301.25 each. Use a short label such as Unit 1, not a tenant name, and keep phone numbers and other personal details out of the log. These figures are a planning estimate, and the cost of open requests is counted as you enter it."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Maintenance Response Time Calculator for Landlords</h1>
+<p>See how quickly maintenance requests are being dealt with. Enter up to 25 requests with a short description, a property label, a priority, the reported date, the completed date (blank while open) and the cost. Set a target number of days for each priority and an as-of date. The calculator gives the days open, the on-time percentage, a list of overdue requests with how late they are, the average days to complete by priority and the repair cost per property. It needs no tenant names or contact details, so keep the descriptions and labels free of personal data. It works for any currency and any number of properties.</p>
+<section class="tool" aria-label="Maintenance response time calculator">
+<h3>1. As-of date and target days</h3>
+<p class="meta">The as-of date is the day you are measuring on (normally today). The target is the number of days a request of that priority should take to complete, counted from the reported date. Edit them to match your own standard or your local rules.</p>
+<div class="grid2">
+<div><label for="asOf">As-of date</label><input id="asOf" type="date" value="2027-02-15"></div>
+<div><label for="urgent">Urgent target (days)</label><input id="urgent" type="number" min="0" max="365" step="1" inputmode="numeric" value="1"></div>
+<div><label for="high">High target (days)</label><input id="high" type="number" min="0" max="365" step="1" inputmode="numeric" value="3"></div>
+<div><label for="normal">Normal target (days)</label><input id="normal" type="number" min="0" max="365" step="1" inputmode="numeric" value="7"></div>
+<div><label for="low">Low target (days)</label><input id="low" type="number" min="0" max="365" step="1" inputmode="numeric" value="14"></div>
+</div>
+<h3>2. Maintenance requests (up to 25)</h3>
+<p class="meta">Describe the job in a few words and use a property or unit label such as Unit 1. Do not enter tenant names, phone numbers or other personal details. Leave the completed date blank while a request is open. An empty priority counts as Normal, and an empty row is skipped.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Request</th><th>Property</th><th>Priority</th><th>Reported</th><th>Completed</th><th>Cost</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear requests</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oOnTime">-</b><span id="lOnTime">On-time completion</span></div>
+<div><b id="oOpen">-</b><span id="lOpen">Open requests</span></div>
+<div><b id="oOver">-</b><span id="lOver">Overdue requests</span></div>
+<div><b id="oAvg">-</b><span id="lAvg">Average days to complete</span></div>
+<div><b id="oCost">-</b><span id="lCost">Total repair cost</span></div>
+<div><b id="oPer">-</b><span id="lPer">Average cost per property</span></div>
+</div>
+<h3>All requests</h3>
+<div class="rows"><table id="tbl"><thead><tr><th>Request</th><th>Property</th><th>Priority</th><th>Reported</th><th>Days open</th><th>Target</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<h3>Overdue requests (longest first)</h3>
+<div class="rows"><table id="over"><thead><tr><th>Request</th><th>Property</th><th>Priority</th><th>Days open</th><th>Target</th><th>Days overdue</th></tr></thead><tbody></tbody></table></div>
+<h3>By priority</h3>
+<div class="rows"><table id="pri"><thead><tr><th>Priority</th><th>Target</th><th>Requests</th><th>Completed</th><th>On time</th><th>Average days</th><th>Open</th><th>Overdue</th></tr></thead><tbody></tbody></table></div>
+<h3>Cost per property</h3>
+<div class="rows"><table id="prop"><thead><tr><th>Property</th><th>Requests</th><th>Cost</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Days open</strong> = completed date &minus; reported date, in calendar days. For a request with no completed date (or one after the as-of date), days open = as-of date &minus; reported date.</li>
+<li><strong>Target</strong> = the days set for the request's priority. A completed request is <strong>on time</strong> when its days open are at or under the target. <strong>On-time %</strong> = on-time completed &divide; completed.</li>
+<li>An open request is <strong>overdue</strong> when days open are over the target, and <strong>days overdue</strong> = days open &minus; target. The overdue list is sorted with the longest first.</li>
+<li><strong>Average days to complete</strong> = the mean days open of completed requests, by priority. <strong>Cost per property</strong> = the total cost of each property label, and the average is the total divided by the number of properties.</li>
+</ul>
+<p><strong>Worked example (the defaults, as of 15 Feb 2027).</strong> The 13 requests are 8 completed and 5 open. The burst pipe (Urgent, target 1) took 1 day, and No heating took 3 days, so 5 of the 8 completed requests were on time: <strong>62.5%</strong>. The average time to complete is 44 &divide; 8 = <strong>5.5 days</strong>. Of the 5 open requests, <strong>3 are overdue</strong>: the gutters (36 days against 14, so 22 days overdue), the mould report (10 against 3, so 7 days overdue) and the oven element (12 against 7, so 5 days overdue). The gate hinge has been open exactly 14 days against 14, so it is not overdue yet. The total repair cost is <strong>1,205.00</strong> over 4 properties, or 301.25 each, and Unit 1 is the highest at 515.00.</p>
+<p class="meta">This is a tracking estimate built from the dates and targets you enter. It is not legal advice, and your local rules or lease may set response times that differ from the targets here, so check what applies to you. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same log yourself, read <a href="../posts/how-to-track-rental-maintenance-requests-excel.html">how to track rental maintenance requests in Excel</a>. To count working days between two dates, try the <a href="working-days-calculator.html">working days calculator</a>, and for the income side of a rental use the <a href="rental-property-calculator.html">rental property calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How are days open and the on-time percentage worked out?</h3>
+<p>Days open is the completed date minus the reported date, in calendar days, and for a request still open it is the as-of date minus the reported date. Each priority has a target in days. The burst pipe was reported on 4 Jan and completed on 5 Jan, which is 1 day against an Urgent target of 1, so it was on time. No heating took 3 days (20 Jan to 23 Jan), which is late. Of the 8 completed requests 5 were on time, so the on-time percentage is 5 / 8 = 62.5%.</p>
+<h3>What counts as an overdue request?</h3>
+<p>An open request is overdue when its days open are more than its target, and the days overdue are the difference. As of 15 Feb, the mould report from 5 Feb has been open 10 days against a High target of 3, so it is 7 days overdue. The gutter job from 10 Jan has been open 36 days against a Low target of 14, which is 22 days overdue. The garden gate hinge has been open exactly 14 days against 14, so it is not overdue yet. The example has 3 overdue requests, listed longest first. A request with a completed date after the as-of date still counts as open.</p>
+<h3>How do I work out the average days to complete by priority?</h3>
+<p>Average the days open of the completed requests only, one priority at a time. Normal has two completed requests, the leaking tap at 6 days and the dishwasher at 13, so the average is (6 + 13) / 2 = 9.5 days against a target of 7. High averages (6 + 2 + 1) / 3 = 3.0 days, Urgent (1 + 3) / 2 = 2.0 and Low 12.0. Across all 8 completed requests the average is 44 / 8 = 5.5 days. Open requests are left out because they have no finishing time yet.</p>
+<h3>How is the repair cost per property worked out?</h3>
+<p>Add up the cost of every request with the same property label. Unit 1 has the burst pipe at 420.00 and the window latch at 95.00, which is 515.00, Unit 2 has 180.00 + 210.00 = 390.00, Unit 3 has 65.00 + 80.00 = 145.00 and Unit 4 has 140.00 + 15.00 = 155.00. The total is 1,205.00 over 4 properties, an average of 301.25 each. Use a short label such as Unit 1, not a tenant name, and keep phone numbers and other personal details out of the log. These figures are a planning estimate, and the cost of open requests is counted as you enter it.</p>
+<p>To keep requests, vendors, costs and status for every property in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="maintreq">Rental Property Maintenance Request Log</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-rental-maintenance-requests-excel.html">how to track rental maintenance requests in Excel</a>, <a href="../posts/rental-property-income-expenses-excel-rent-arrears-yield.html">rental income and expenses in Excel</a>, <a href="../posts/how-to-count-working-days-between-two-dates-excel.html">counting working days between dates</a>, the <a href="working-days-calculator.html">working days calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="maint-response-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=MaintResponseCalc,D=C.DEFAULTS,IDS=['asOf','urgent','high','normal','low'],OUT=['oOnTime','oOpen','oOver','oAvg','oCost','oPer'];
+var LBL={asOf:'the as-of date (a real date)',urgent:'the Urgent target (a whole number of days, 0 to 365)',high:'the High target (a whole number of days, 0 to 365)',normal:'the Normal target (a whole number of days, 0 to 365)',low:'the Low target (a whole number of days, 0 to 365)',requests:'the requests (at least one)'};
+var COLS=[['n','text','request','item'],['p','text','property','property'],['r','select','priority','priority'],['d','date','reported date','reported'],['e','date','completed date','completed'],['c','number','cost','cost']];
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})}
+function dt(s){if(!s)return '';var p=s.split('-');return +p[2]+' '+MON[+p[1]-1]+' '+p[0]}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp;
+if(x[1]==='select'){inp=document.createElement('select');['','Urgent','High','Normal','Low'].forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;inp.appendChild(o)})}else{inp=document.createElement('input');inp.type=x[1];if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}}
+inp.id=x[0]+i;inp.setAttribute('aria-label','Request '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={requests:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[c[3]]=$(c[0]+i).value});o.requests.push(x)}return o}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function update(){var r=C.calculate(read()),B=function(i){var t=$(i);t.tBodies[0].innerHTML='';if(t.tFoot)t.tFoot.innerHTML='';return t.tBodies[0]},tb=B('tbl'),ov=B('over'),pr=B('pri'),pp=B('prop');
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^request\d/.test(e)?'request '+e.slice(7)+' (a priority of Urgent, High, Normal or Low, a real reported date, a completed date that is not before it, and a cost of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oOnTime').textContent=r.onTimePct===null?'-':r.onTimePct.toFixed(1)+'%';$('lOnTime').textContent=r.completed?'On-time completion ('+r.onTime+' of '+r.completed+' completed)':'On-time completion (nothing completed yet)';
+$('oOpen').textContent=String(r.open);$('lOpen').textContent=r.open===1?'Open request':'Open requests';
+$('oOver').textContent=String(r.overdueCount);$('lOver').textContent=r.overdueCount===1?'Overdue request':'Overdue requests';
+$('oAvg').textContent=r.avgDays===null?'-':q(r.avgDays);$('lAvg').textContent='Average days to complete';
+$('oCost').textContent=f(r.totalCost);$('lCost').textContent='Total repair cost ('+r.count+(r.count===1?' request)':' requests)');
+$('oPer').textContent=f(r.avgPerProperty);$('lPer').textContent='Average cost per property ('+r.properties.length+(r.properties.length===1?' property)':' properties)');
+r.requests.forEach(function(x){row(tb,[x.item,x.property,x.priority,dt(x.reported),String(x.daysOpen),String(x.target),x.status])});
+if(r.overdue.length)r.overdue.forEach(function(x){row(ov,[x.item,x.property,x.priority,String(x.daysOpen),String(x.target),String(x.daysOverdue)])});else row(ov,['No overdue requests','','','','','']);
+r.priorities.forEach(function(p){row(pr,[p.priority,String(p.target),String(p.requests),String(p.completed),p.onTimePct===null?'-':p.onTimePct.toFixed(1)+'%',p.avgDays===null?'-':q(p.avgDays),String(p.open),String(p.overdue)])});
+r.properties.forEach(function(p){row(pp,[p.property,String(p.requests),f(p.cost)])});
+row($('prop').tFoot,['Total ('+r.properties.length+(r.properties.length===1?' property)':' properties)'),String(r.count),f(r.totalCost)],true);
+$('note').textContent='Measured as of '+dt(r.asOf)+'. A completed date after that day counts as still open. This is a tracking estimate from the dates and targets you entered.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.requests||[])[i]||{};COLS.forEach(function(c){var val=x[c[3]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({requests:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>
