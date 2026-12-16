@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Event Ticket Sales and Budget in Excel</title>
+<meta name="description" content="Track event ticket sales in Excel: early-bird and full-price takings, fees, sell-through, capacity left, profit now and break-even tickets, with formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-event-ticket-sales-budget-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Event Ticket Sales and Budget in Excel | JH Labs">
+<meta property="og:description" content="Track event ticket sales in Excel: early-bird and full-price takings, fees, sell-through, capacity left, profit now and break-even tickets, with formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-event-ticket-sales-budget-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Event Ticket Sales and Budget in Excel",
+ "description": "Track event ticket sales in Excel: early-bird and full-price takings, fees, sell-through, capacity left, profit now and break-even tickets, with formulas.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-event-ticket-sales-budget-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What Excel formula works out ticket revenue with early-bird prices?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the full price in B6, the paid tickets sold in D6, the early-bird price in F6 and the early-bird count in G6, use =G6*F6+(D6-G6)*B6. General admission has sold 150 tickets, 60 of them at 35.00 and 90 at 45.00, so the gross is 2,100.00 + 4,050.00 = 6,150.00. Then =ROUND(H6*(1-$B$1),2) takes off the 4% fee to give a net of 5,904.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate break-even tickets for an event in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the fixed costs by the average net price of the tickets sold so far and round up: =ROUNDUP($B$2/(I14/D14),0). The example has 8,510.40 of net sales from 203 paid tickets, an average of 41.92, and fixed costs of 11,000.00, so 11,000.00 / 41.92 = 262.4 rounds up to 263 tickets, or 60 more than have sold."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out ticket sell-through in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the paid tickets sold by the paid tickets on sale, which is the allocation less the comps: =IF(C6-E6>0,D6/(C6-E6),\"\"). VIP has 50 tickets and 4 comps, so 22 sold out of 46 is 47.8%. For the whole event, 203 of 356 paid tickets is 57.0%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I estimate the profit if the event sells out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the net value of the unsold paid tickets at full price: =I6+ROUND(K6*B6*(1-$B$1),2) for each type, then total the column and take off the fixed costs. The 153 unsold tickets add 7,204.80 after fees, so the net would be 15,715.20 and the profit 4,715.20, compared with a loss of 2,489.60 today."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Event Ticket Sales and Budget in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Ticket sales arrive in bursts: a rush when early-bird tickets open, a quiet middle and a late surge in the last week. Without a running total against the budget it is hard to tell whether the event is on track, how many more tickets it needs or whether to spend more on promotion. This guide builds an event ticket tracker in Excel that shows the takings after fees, the sell-through, the capacity left and the break-even point, with a worked example you can check by hand.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/event-ticket-break-even-calculator.html">Event Ticket Break-Even Calculator</a> takes up to 8 ticket types and gives the net revenue, sell-through, capacity left, profit or loss now, break-even tickets and the profit if every ticket sells.</p></aside>
+
+<h2>The example event</h2>
+<p>A one-day music event runs in a venue that holds <strong>400</strong> people. The fixed costs, covering venue hire, sound and lighting, staff, insurance and marketing, are budgeted at <strong>11,000</strong>. The ticketing platform and card payments together take <strong>4%</strong> of every ticket sold, and the organiser pays that fee rather than adding it to the price. All figures are in one currency and are an illustrative example.</p>
+
+<h2>Step 1: the budget settings</h2>
+<pre><code>B1  Booking and card fees:   4%
+B2  Fixed costs total:       11,000
+B3  Venue capacity:          400</code></pre>
+<p>Keep the full cost budget on its own tab and link B2 to its total, so a new quote for staging updates the break-even point straight away.</p>
+
+<h2>Step 2: the ticket types</h2>
+<p>Put the headers in row 5 and one ticket type per row from row 6, leaving room for 8 types in rows 6 to 13. Column A is the type, B the full price, C the allocation (every ticket of that type, comps included), D the paid tickets sold so far, E the comps, F the early-bird price and G the number sold at the early-bird price.</p>
+<table>
+<thead><tr><th>Type</th><th>Price</th><th>Allocation</th><th>Sold</th><th>Comps</th><th>Early-bird price</th><th>Early-bird sold</th></tr></thead>
+<tbody>
+<tr><td>General admission</td><td>45.00</td><td>250</td><td>150</td><td>0</td><td>35.00</td><td>60</td></tr>
+<tr><td>VIP</td><td>95.00</td><td>50</td><td>22</td><td>4</td><td>80.00</td><td>10</td></tr>
+<tr><td>Student</td><td>25.00</td><td>60</td><td>31</td><td>0</td><td>25.00</td><td>0</td></tr>
+</tbody>
+</table>
+<p>Comps are free tickets for performers' guests, sponsors or press. They take up a place in the venue but bring in nothing, so they are tracked separately from paid sales. Update column D from your ticketing report once a day or once a week.</p>
+
+<h2>Step 3: gross and net takings</h2>
+<pre><code>H6  Gross:   =G6*F6+(D6-G6)*B6
+I6  Net:     =ROUND(H6*(1-$B$1),2)</code></pre>
+<p>General admission sold 60 early-bird tickets at 35.00 and 90 at the full 45.00, so the gross is 2,100.00 + 4,050.00 = <strong>6,150.00</strong>. Had all 150 paid full price it would have been 6,750.00, so the early-bird offer cost 600.00 in exchange for early cash and an early sense of demand. After the 4% fee the net is <strong>5,904.00</strong>. VIP brings in 1,940.00 gross and 1,862.40 net, and student tickets 775.00 and 744.00.</p>
+
+<h2>Step 4: sell-through, tickets left and the sold-out value</h2>
+<pre><code>J6  Sell-through:      =IF(C6-E6&gt;0,D6/(C6-E6),"")
+K6  Left to sell:      =C6-E6-D6
+L6  Net if all sell:   =I6+ROUND(K6*B6*(1-$B$1),2)</code></pre>
+<p>Sell-through compares the paid tickets sold with the paid tickets on sale. VIP has 50 tickets with 4 kept as comps, so 46 are on sale, and 22 sold is <strong>47.8%</strong>. General admission is at 60.0% and student at 51.7%. Column L assumes the remaining tickets sell at full price, because the early-bird offer has closed. For general admission the 100 tickets left would add 100 &times; 45.00 &times; 0.96 = 4,320.00, for a total of 10,224.00.</p>
+
+<h2>Step 5: totals, profit and capacity</h2>
+<p>Put the totals in row 14 and the results below:</p>
+<pre><code>D14  Paid sold:        =SUM(D6:D13)
+E14  Comps:            =SUM(E6:E13)
+I14  Net:              =SUM(I6:I13)
+L14  Net if all sell:  =SUM(L6:L13)
+B16  Profit now:       =I14-$B$2
+B17  Sell-through:     =D14/(SUM(C6:C13)-E14)
+B18  Capacity left:    =$B$3-D14-E14
+B19  Profit if sold out: =L14-$B$2</code></pre>
+<p>The three types have sold <strong>203</strong> paid tickets for 8,865.00 gross. The fees are 354.60, so the net is <strong>8,510.40</strong>, and against 11,000.00 of costs the event shows a loss of <strong>2,489.60</strong> today. That is normal before the late surge; what matters is whether the remaining tickets can close the gap. 203 of the 356 paid tickets on sale have gone (<strong>57.0%</strong>), and with 4 comps there are <strong>193</strong> places left in the venue. If every remaining ticket sells, the net reaches 15,715.20 and the profit is <strong>4,715.20</strong>.</p>
+<p>Add a check that the allocations fit the venue: <code>=IF(SUM(C6:C13)&gt;$B$3,"Over capacity","OK")</code>. Here the allocations add up to 360, so 40 places are spare for door sales or extra comps.</p>
+
+<h2>Step 6: break-even tickets</h2>
+<pre><code>B21  Average net price:   =IF(D14&gt;0,I14/D14,"")
+B22  Break-even tickets:  =ROUNDUP($B$2/B21,0)
+B23  Still needed:        =MAX(B22-D14,0)</code></pre>
+<p>The average net price is 8,510.40 &divide; 203 = <strong>41.92</strong>. The event breaks even at 11,000.00 &divide; 41.92 = 262.4, rounded up to <strong>263</strong> paid tickets, so it needs <strong>60</strong> more. The average depends on the mix: if most of the late sales are student tickets at 24.00 net, the real number will be higher, so treat it as an estimate and check it again as sales come in.</p>
+
+<h2>Tracking sales over time</h2>
+<p>Keep a log tab with one row per day: date, ticket type and tickets sold that day. <code>=SUMIFS(Log!C:C,Log!B:B,A6)</code> then fills column D for each type, and a running total of tickets by date shows whether sales are ahead of or behind the pace you need. Divide the tickets still needed by the days left to get a daily target.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using gross takings.</strong> Fees and refunds come out before the money reaches you.</li>
+<li><strong>Counting comps as sales.</strong> They fill the room but do not pay the costs.</li>
+<li><strong>Using the full price for break-even.</strong> Early-bird and concession prices pull the average down.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What Excel formula works out ticket revenue with early-bird prices?</h3>
+<p>With the full price in B6, the paid tickets sold in D6, the early-bird price in F6 and the early-bird count in G6, use =G6*F6+(D6-G6)*B6. General admission has sold 150 tickets, 60 of them at 35.00 and 90 at 45.00, so the gross is 2,100.00 + 4,050.00 = 6,150.00. Then =ROUND(H6*(1-$B$1),2) takes off the 4% fee to give a net of 5,904.00.</p>
+<h3>How do I calculate break-even tickets for an event in Excel?</h3>
+<p>Divide the fixed costs by the average net price of the tickets sold so far and round up: =ROUNDUP($B$2/(I14/D14),0). The example has 8,510.40 of net sales from 203 paid tickets, an average of 41.92, and fixed costs of 11,000.00, so 11,000.00 / 41.92 = 262.4 rounds up to 263 tickets, or 60 more than have sold.</p>
+<h3>How do I work out ticket sell-through in Excel?</h3>
+<p>Divide the paid tickets sold by the paid tickets on sale, which is the allocation less the comps: =IF(C6-E6&gt;0,D6/(C6-E6),""). VIP has 50 tickets and 4 comps, so 22 sold out of 46 is 47.8%. For the whole event, 203 of 356 paid tickets is 57.0%.</p>
+<h3>How do I estimate the profit if the event sells out?</h3>
+<p>Add the net value of the unsold paid tickets at full price: =I6+ROUND(K6*B6*(1-$B$1),2) for each type, then total the column and take off the fixed costs. The 153 unsold tickets add 7,204.80 after fees, so the net would be 15,715.20 and the profit 4,715.20, compared with a loss of 2,489.60 today.</p>
+<h2>Check the numbers in seconds</h2>
+<p>To try other prices, fees or costs without building the sheet, use the free <a href="../tools/event-ticket-break-even-calculator.html">Event Ticket Break-Even Calculator</a>. To track ticket types, sales by day, comps, costs against budget and the break-even point in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="tickets">Event Ticket Sales &amp; Budget Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The event and figures are an illustrative example. Revenue and profit figures here are estimates for planning; check your own ticketing fees, refund terms and costs before you rely on them.</p>
+
+<aside class="note"><p>Related: <a href="event-budget-excel-break-even-attendees.html">an event budget with break-even attendees</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual variance formulas</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, the <a href="../tools/break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

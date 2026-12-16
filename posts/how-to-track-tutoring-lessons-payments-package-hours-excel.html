@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Tutoring Lessons, Payments and Package Hours in Excel</title>
+<meta name="description" content="Track tutoring lessons, payments and prepaid package hours in Excel: a lesson log, hours left per student, top-up dates and an income estimate, with formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-tutoring-lessons-payments-package-hours-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Track Tutoring Lessons, Payments and Package Hours in Excel | JH Labs">
+<meta property="og:description" content="Track tutoring lessons, payments and prepaid package hours in Excel: a lesson log, hours left per student, top-up dates and an income estimate, with formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-tutoring-lessons-payments-package-hours-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Track Tutoring Lessons, Payments and Package Hours in Excel",
+ "description": "Track tutoring lessons, payments and prepaid package hours in Excel: a lesson log, hours left per student, top-up dates and an income estimate, with formulas.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-tutoring-lessons-payments-package-hours-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out package hours left in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the hours each student has bought and take away the hours used. With purchases on a Payments sheet and lessons on a Lessons sheet: =SUMIFS(Payments!$E:$E,Payments!$B:$B,A2)-SUMIFS(Lessons!$C:$C,Lessons!$B:$B,A2,Lessons!$E:$E,\"Yes\")/60. A student who bought 10 hours and has 7 billable 60-minute lessons logged has 10 - 420/60 = 3 hours left."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the date a package will run out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the lessons in the package with =INT(hours*60/minutes), then the full weeks it covers with =INT(lessons/lessons_a_week), and add seven days for each: =start+7*weeks. Ten hours of 60-minute lessons at one a week from 2 November 2026 is 10 lessons and 10 weeks, so the top-up is due by 11 January 2027."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should late cancellations count against a package?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That depends on your policy, so make it a setting. Put Yes or No in a Settings cell and let the Billable column read it. When late cancels are billed, they use package hours like a taught lesson; when they are not, they cost you the time but not the student. Either way, write the policy down and share it with families before the first lesson."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I estimate yearly tutoring income?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the booked hours a week by the share of lessons that are paid, your rate and the weeks you teach: =7.5*(1-8%)*40*40 = 11,040 for the example. Divide by 12 for a monthly average of 920. Treat it as an estimate: compare it each month with the real total from the lesson log, which is what you can actually invoice."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Tutoring Lessons, Payments and Package Hours in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Tutoring looks simple until you have a dozen students: some pay per lesson, some buy a package of hours, a few cancel at the last minute, and every parent wants to know how many hours are left. A spreadsheet with three sheets handles all of it: a lesson log, a payments list and a student summary that works out what each student has used, paid and still has on their package. This guide builds it in Excel, then adds a simple income estimate.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/tutoring-income-package-hours-calculator.html">Tutoring Income and Package Hours Calculator</a> takes your rate, students, cancel rate and a package, and gives weekly to yearly income, your effective hourly rate, the package price, the hours left and a top-up date.</p></aside>
+
+<h2>The example tutor</h2>
+<p>A tutor charges <strong>40</strong> an hour and teaches <strong>40 weeks</strong> a year. Six students are booked for 8 lessons and 7.5 hours a week. About <strong>8%</strong> of lessons are cancelled late or missed, and the current policy does not bill them. One family buys a <strong>10-hour package</strong> at a <strong>10% discount</strong> for weekly 60-minute lessons starting on 2 November 2026.</p>
+
+<h2>Step 1: a settings block</h2>
+<p>Put the numbers you will reuse at the top of a <code>Settings</code> sheet, so every formula points at one cell:</p>
+<pre><code>B1  Hourly rate:              40
+B2  Bill late cancels?        No
+B3  Package discount:         10%
+B4  Weeks taught a year:      40</code></pre>
+<p>Use <strong>Data &gt; Data Validation &gt; List</strong> with <code>Yes,No</code> for B2 (the <a href="excel-drop-down-list-data-validation.html">drop-down list guide</a> shows how).</p>
+
+<h2>Step 2: the lesson log</h2>
+<p>Make a <code>Lessons</code> sheet with one row per booked lesson: A date, B student, C minutes, D status, E billable and F amount. The status column is a drop-down of <em>Taught</em>, <em>Late cancel</em>, <em>No-show</em> and <em>Cancelled with notice</em>.</p>
+<pre><code>E2  Billable:  =IF(D2="Taught","Yes",IF(AND(D2&lt;&gt;"Cancelled with notice",Settings!$B$2="Yes"),"Yes","No"))
+F2  Amount:    =IF(E2="Yes",C2/60*Settings!$B$1,0)</code></pre>
+<p>A 45-minute lesson that was taught bills 45 &divide; 60 &times; 40 = <strong>30.00</strong>. A late cancel bills nothing while B2 is No, and 30.00 if you switch the policy to Yes. A lesson cancelled with notice never bills. Turn the range into a table (Ctrl+T) so new rows pick up the formulas, as in the <a href="excel-tables-ctrl-t-structured-references.html">Excel tables guide</a>.</p>
+
+<h2>Step 3: the payments list</h2>
+<p>A <code>Payments</code> sheet records money in: A date, B student, C amount, D type (<em>Package</em> or <em>Single</em>) and E hours bought, which is filled in only for packages. The package price is worked out once:</p>
+<pre><code>Package price:  =hours*Settings!$B$1*(1-Settings!$B$3)
+Example:        =10*40*(1-10%)      -&gt; 360.00 (36.00 an hour)</code></pre>
+<p>The family pays 360.00 instead of 400.00, saving 40.00.</p>
+
+<h2>Step 4: the student summary</h2>
+<p>On a <code>Students</code> sheet, list each student once in column A and add the summary columns:</p>
+<pre><code>B2  Hours bought:  =SUMIFS(Payments!$E:$E,Payments!$B:$B,A2)
+C2  Hours used:    =SUMIFS(Lessons!$C:$C,Lessons!$B:$B,A2,Lessons!$E:$E,"Yes")/60
+D2  Hours left:    =B2-C2
+E2  Billed:        =SUMIFS(Lessons!$F:$F,Lessons!$B:$B,A2)
+F2  Paid:          =SUMIFS(Payments!$C:$C,Payments!$B:$B,A2)
+G2  Status:        =IF(B2=0,"Pay per lesson",IF(D2&lt;=0,"Top up now",IF(D2&lt;=2,"Top up soon","OK")))</code></pre>
+<table>
+<thead><tr><th>Student</th><th>Bought</th><th>Used</th><th>Left</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Ava (maths)</td><td>10</td><td>7</td><td>3</td><td>OK</td></tr>
+<tr><td>Ben (reading)</td><td>0</td><td>-</td><td>-</td><td>Pay per lesson</td></tr>
+<tr><td>Ella (French)</td><td>5</td><td>4</td><td>1</td><td>Top up soon</td></tr>
+</tbody>
+</table>
+<p>Ava bought 10 hours and has had seven 60-minute lessons, so 3 hours are left. Pay-per-lesson students show <em>Pay per lesson</em> and are better tracked with the balance column: billed minus paid shows what is owed. A conditional formatting rule that turns <em>Top up now</em> red keeps the list readable (see <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rules</a>).</p>
+
+<h2>Step 5: the top-up date</h2>
+<p>For a package with a regular weekly slot you can work out the date it will run out before the first lesson. With the hours in B1, lesson minutes in B2, lessons a week in B3 and the start date in B4:</p>
+<pre><code>B5  Lessons in package:  =INT(B1*60/B2)
+B6  Full weeks covered:  =INT(B5/B3)
+B7  Top up by:           =B4+7*B6
+B8  Lessons used:        =MIN(B5,(INT((TODAY()-B4)/7)+1)*B3)
+B9  Hours left:          =B1-B8*B2/60</code></pre>
+<p>Ten hours at 60 minutes is <strong>10 lessons</strong>, and at one a week that is <strong>10 full weeks</strong>, so the top-up is due by 2 November + 70 days = <strong>11 January 2027</strong>. B8 counts the lessons in every week that has begun: on 17 December 2026 that is 45 days, so INT(45 &divide; 7) + 1 = 7 weeks and 7 lessons, leaving <strong>3 hours</strong>. With two lessons a week the same package covers 5 weeks and the top-up is due by 7 December. The real hours left always come from the lesson log in Step 4; this block is the plan.</p>
+
+<h2>Step 6: an income estimate</h2>
+<p>To see what a normal year looks like, add the booked hours from the students list and allow for cancellations:</p>
+<pre><code>Booked hours a week:   =SUMPRODUCT(Students!H2:H21,Students!I2:I21)/60
+Billed hours a week:   =IF(Settings!$B$2="Yes",B12,B12*(1-8%))
+Income a week:         =B13*Settings!$B$1
+Income a year:         =B14*Settings!$B$4
+Effective hourly rate: =B14/B12</code></pre>
+<p>Here columns H and I hold each student's lessons a week and minutes a lesson. The example adds up to <strong>7.5 hours</strong> a week. With 8% unbilled, 6.9 hours are billed, which is <strong>276.00 a week</strong> and <strong>11,040.00 a year</strong> over 40 weeks, or 920.00 a month on average. The effective hourly rate is 276 &divide; 7.5 = <strong>36.80</strong>: each hour you keep free for a student earns less than your 40 rate, and the difference, <strong>960.00 a year</strong>, is the cost of unbilled cancellations. A clear cancellation policy, or a package that is used whether or not the lesson happens, closes most of that gap.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting packages as income twice.</strong> A package payment is money in once; the lessons that use it are not new income. Report income from the Payments sheet and progress from the Lessons sheet.</li>
+<li><strong>Mixing minutes and hours.</strong> Log lessons in minutes and divide by 60 in one place, so a 45-minute lesson is never counted as 45 hours.</li>
+<li><strong>Forgetting the weeks off.</strong> A full 52-week year overstates income; use the weeks you actually teach.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out package hours left in Excel?</h3>
+<p>Add up the hours each student has bought and take away the hours used. With purchases on a Payments sheet and lessons on a Lessons sheet: =SUMIFS(Payments!$E:$E,Payments!$B:$B,A2)-SUMIFS(Lessons!$C:$C,Lessons!$B:$B,A2,Lessons!$E:$E,"Yes")/60. A student who bought 10 hours and has 7 billable 60-minute lessons logged has 10 - 420/60 = 3 hours left.</p>
+<h3>How do I find the date a package will run out?</h3>
+<p>Work out the lessons in the package with =INT(hours*60/minutes), then the full weeks it covers with =INT(lessons/lessons_a_week), and add seven days for each: =start+7*weeks. Ten hours of 60-minute lessons at one a week from 2 November 2026 is 10 lessons and 10 weeks, so the top-up is due by 11 January 2027.</p>
+<h3>Should late cancellations count against a package?</h3>
+<p>That depends on your policy, so make it a setting. Put Yes or No in a Settings cell and let the Billable column read it. When late cancels are billed, they use package hours like a taught lesson; when they are not, they cost you the time but not the student. Either way, write the policy down and share it with families before the first lesson.</p>
+<h3>How do I estimate yearly tutoring income?</h3>
+<p>Multiply the booked hours a week by the share of lessons that are paid, your rate and the weeks you teach: =7.5*(1-8%)*40*40 = 11,040 for the example. Divide by 12 for a monthly average of 920. Treat it as an estimate: compare it each month with the real total from the lesson log, which is what you can actually invoice.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try other rates, students and packages without building the sheet, use the free <a href="../tools/tutoring-income-package-hours-calculator.html">Tutoring Income and Package Hours Calculator</a>. To log every lesson, payment and package balance with student summaries and a monthly income view, the <a href="https://jhlabs.gumroad.com/" data-product="tutor">Tutoring Business Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The students, rates and dates are an illustrative example. Income figures here are estimates before costs and tax, for planning only.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-client-session-packages-excel.html">how to track client session packages in Excel</a>, <a href="track-freelance-hours-invoice-excel.html">tracking hours and invoices in Excel</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, the <a href="../tools/session-package-calculator.html">session package calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

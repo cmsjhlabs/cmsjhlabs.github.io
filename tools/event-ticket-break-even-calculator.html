@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Ticket Break-Even Calculator (Sales and Budget)</title>
+<meta name="description" content="Free event ticket calculator: net ticket revenue after fees, sell-through, capacity left, profit or loss now and the paid tickets needed to break even.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/event-ticket-break-even-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Event Ticket Break-Even Calculator (Sales and Budget) | JH Labs">
+<meta property="og:description" content="Free event ticket calculator: net ticket revenue after fees, sell-through, capacity left, profit or loss now and the paid tickets needed to break even.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/event-ticket-break-even-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Event Ticket Break-Even Calculator (Sales and Budget)",
+ "url": "https://cmsjhlabs.github.io/tools/event-ticket-break-even-calculator.html",
+ "description": "Free event ticket calculator: net ticket revenue after fees, sell-through, capacity left, profit or loss now and the paid tickets needed to break even.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How many tickets do I need to sell to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the fixed costs by the average net price of the paid tickets sold so far, then round up. In the example 203 paid tickets bring in 8,865.00, and after a 4% booking and card fee the net is 8,510.40, an average of 8,510.40 / 203 = 41.92 a ticket. The fixed costs are 11,000.00, so the break-even point is 11,000.00 / 41.92 = 262.4, rounded up to 263 tickets. That is 60 more than have sold. If the remaining sales lean towards cheaper tickets the real number will be higher, so treat it as an estimate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do early-bird tickets change the takings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Early-bird tickets are counted at their own price. General admission has sold 150 tickets, 60 of them at the 35.00 early-bird price and 90 at the full 45.00. That is 60 x 35.00 + 90 x 45.00 = 6,150.00, compared with 6,750.00 if all 150 had paid full price, so the early-bird offer cost 600.00 before fees. After the 4% fee the net for general admission is 5,904.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What will the profit be if every ticket sells?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the net value of the unsold paid tickets at full price to the net so far. There are 100 general admission tickets left at 45.00, 24 VIP at 95.00 and 29 student at 25.00. After the 4% fee they add 4,320.00 + 2,188.80 + 696.00 = 7,204.80, so the net would be 8,510.40 + 7,204.80 = 15,715.20 and the profit 15,715.20 - 11,000.00 = 4,715.20. Right now the event shows a loss of 2,489.60, because 11,000.00 of costs are set against 8,510.40 of net sales."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are sell-through and capacity left worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sell-through is the paid tickets sold divided by the paid tickets on sale, which is the allocation minus the comps. VIP has 50 tickets with 4 comps, so 46 are on sale and 22 sold is 47.8%. Across all types 203 of 356 paid tickets have sold, 57.0%. Capacity left is the venue capacity minus everyone holding a ticket: 400 - 203 sold - 4 comps = 193 places. If the allocations add up to more than the capacity, the calculator warns you."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Event Ticket Break-Even Calculator</h1>
+<p>Track ticket sales against the event budget. Enter up to 8 ticket types with the full price, the allocation, the tickets sold, any comps (free tickets) and how many sold at an early-bird price. Add the booking or card fee, the total fixed costs and the venue capacity. The calculator gives the net ticket revenue after fees, the sell-through, the capacity left, the profit or loss right now, the paid tickets you need to break even and the profit if the whole allocation sells. It works in any currency, and every figure can be edited.</p>
+<section class="tool" aria-label="Event ticket break-even calculator">
+<h3>1. Event budget</h3>
+<div class="grid2">
+<div><label for="fee">Booking and card fees (% of ticket sales you pay)</label><input id="fee" type="number" min="0" max="99" step="any" inputmode="decimal" value="4"></div>
+<div><label for="fixed">Fixed costs total (venue, staff, production, marketing)</label><input id="fixed" type="number" min="0" step="any" inputmode="decimal" value="11000"></div>
+<div><label for="capacity">Venue capacity (people)</label><input id="capacity" type="number" min="0" step="1" inputmode="numeric" value="400"></div>
+</div>
+<h3>2. Ticket types (up to 8)</h3>
+<p class="meta">Allocation is every ticket of that type, including comps. Sold is the paid tickets sold so far, including the early-bird ones. Early-bird sold is how many of those paid the early-bird price. Leave the early-bird columns blank if there was no offer, and leave a row empty to skip it.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Ticket type</th><th>Full price</th><th>Allocation</th><th>Sold</th><th>Comps</th><th>Early-bird price</th><th>Early-bird sold</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear ticket types</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oNet">-</b><span id="lNet">Net ticket revenue after fees</span></div>
+<div><b id="oSell">-</b><span id="lSell">Sell-through (paid tickets)</span></div>
+<div><b id="oCap">-</b><span id="lCap">Capacity left</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit or loss now</span></div>
+<div><b id="oBE">-</b><span id="lBE">Break-even paid tickets</span></div>
+<div><b id="oFull">-</b><span id="lFull">Profit if all allocation sells</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Ticket type</th><th>Sold of on sale</th><th>Comps</th><th>Sell-through</th><th>Gross</th><th>Net after fees</th><th>Left to sell</th><th>Net if all sell</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Gross</strong> = early-bird sold &times; early-bird price + (sold &minus; early-bird sold) &times; full price. <strong>Net</strong> = gross &times; (1 &minus; fee %).</li>
+<li><strong>Sell-through</strong> = sold &divide; (allocation &minus; comps). <strong>Capacity left</strong> = venue capacity &minus; tickets sold &minus; comps.</li>
+<li><strong>Profit or loss now</strong> = total net &minus; fixed costs. <strong>Average net price</strong> = total net &divide; paid tickets sold, and <strong>break-even paid tickets</strong> = fixed costs &divide; average net price, rounded up.</li>
+<li><strong>Profit if all allocation sells</strong> adds each unsold paid ticket at its full price less the fee. Before any sales, the average net price uses the full prices of the allocation.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Three ticket types have sold 203 paid tickets for <strong>8,865.00</strong>. The 4% fee is 354.60, so the net is <strong>8,510.40</strong>. Against fixed costs of 11,000.00 that is a loss of <strong>2,489.60</strong> so far. The average net price is 41.92, so the event breaks even at 11,000.00 &divide; 41.92 = 262.4, rounded up to <strong>263</strong> paid tickets: 60 more. 203 of the 356 paid tickets on sale have gone (<strong>57.0%</strong>), and with 4 comps there are <strong>193</strong> places left in the 400-capacity venue. If every remaining ticket sells at full price the profit is <strong>4,715.20</strong>.</p>
+<p class="meta">This is an estimate built from the figures you enter. It assumes the fixed costs do not change with the number of guests, so add a per-head cost such as catering to the fixed total at the number you expect. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same sheet yourself, read <a href="../posts/how-to-track-event-ticket-sales-budget-excel.html">how to track event ticket sales and budget in Excel</a>. For other break-even questions, try the <a href="break-even-calculator.html">break-even calculator</a>, the <a href="budget-variance-calculator.html">budget variance calculator</a> or the <a href="profit-and-loss-calculator.html">profit and loss calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How many tickets do I need to sell to break even?</h3>
+<p>Divide the fixed costs by the average net price of the paid tickets sold so far, then round up. In the example 203 paid tickets bring in 8,865.00, and after a 4% booking and card fee the net is 8,510.40, an average of 8,510.40 / 203 = 41.92 a ticket. The fixed costs are 11,000.00, so the break-even point is 11,000.00 / 41.92 = 262.4, rounded up to 263 tickets. That is 60 more than have sold. If the remaining sales lean towards cheaper tickets the real number will be higher, so treat it as an estimate.</p>
+<h3>How do early-bird tickets change the takings?</h3>
+<p>Early-bird tickets are counted at their own price. General admission has sold 150 tickets, 60 of them at the 35.00 early-bird price and 90 at the full 45.00. That is 60 x 35.00 + 90 x 45.00 = 6,150.00, compared with 6,750.00 if all 150 had paid full price, so the early-bird offer cost 600.00 before fees. After the 4% fee the net for general admission is 5,904.00.</p>
+<h3>What will the profit be if every ticket sells?</h3>
+<p>Add the net value of the unsold paid tickets at full price to the net so far. There are 100 general admission tickets left at 45.00, 24 VIP at 95.00 and 29 student at 25.00. After the 4% fee they add 4,320.00 + 2,188.80 + 696.00 = 7,204.80, so the net would be 8,510.40 + 7,204.80 = 15,715.20 and the profit 15,715.20 - 11,000.00 = 4,715.20. Right now the event shows a loss of 2,489.60, because 11,000.00 of costs are set against 8,510.40 of net sales.</p>
+<h3>How are sell-through and capacity left worked out?</h3>
+<p>Sell-through is the paid tickets sold divided by the paid tickets on sale, which is the allocation minus the comps. VIP has 50 tickets with 4 comps, so 46 are on sale and 22 sold is 47.8%. Across all types 203 of 356 paid tickets have sold, 57.0%. Capacity left is the venue capacity minus everyone holding a ticket: 400 - 203 sold - 4 comps = 193 places. If the allocations add up to more than the capacity, the calculator warns you.</p>
+<p>To track ticket types, sales by day, comps, costs against budget and the break-even point in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="tickets">Event Ticket Sales &amp; Budget Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-event-ticket-sales-budget-excel.html">how to track event ticket sales and budget in Excel</a>, <a href="../posts/event-budget-excel-break-even-attendees.html">an event budget with break-even attendees</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="sponsorship-rate-deal-value-calculator.html">the sponsorship rate calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="event-ticket-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=EventTicketCalc,D=C.DEFAULTS,IDS=['fee','fixed','capacity'],OUT=['oNet','oSell','oCap','oProfit','oBE','oFull'];
+var LBL={fee:'the booking and card fee (0 to 99%)',fixed:'the fixed costs (0 or more)',capacity:'the venue capacity (a whole number, 0 or more)',types:'the ticket types (at least one with an allocation)'};
+var COLS=[['n','text','name'],['p','number','full price'],['a','number','allocation'],['s','number','sold'],['c','number','comps'],['e','number','early-bird price'],['k','number','early-bird sold']],KEYS={n:'name',p:'price',a:'allocation',s:'sold',c:'comps',e:'ebPrice',k:'ebCount'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(1)+'%'}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Ticket type '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={types:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[KEYS[c[0]]]=$(c[0]+i).value});o.types.push(x)}return o}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^type\d/.test(e)?'ticket type '+e.slice(4)+' (a whole-number allocation, sold plus comps no more than the allocation, early-bird sold no more than sold, prices of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oNet').textContent=f(r.net);$('lNet').textContent='Net ticket revenue after fees ('+q(r.sold)+' paid, '+f(r.fees)+' fees)';
+$('oSell').textContent=pc(r.sellThrough);$('lSell').textContent='Sell-through ('+q(r.sold)+' of '+q(r.paidOnSale)+' paid tickets)';
+$('oCap').textContent=q(r.capacityLeft);$('lCap').textContent=r.capacityLeft<0?'Over capacity (tickets sold plus comps)':'Capacity left ('+q(r.attendees)+' of '+q(r.capacity)+' places taken)';
+$('oProfit').textContent=f(r.profitNow);$('lProfit').textContent=r.profitNow<0?'Loss so far (net minus fixed costs)':'Profit so far (net minus fixed costs)';
+$('oBE').textContent=r.breakEven==null?'Not reached':q(r.breakEven);$('lBE').textContent=r.breakEven==null?'Break-even paid tickets (no ticket earns anything after fees)':r.stillNeeded>0?'Break-even paid tickets ('+q(r.stillNeeded)+' more needed at '+f(r.averageNet)+' average net)':'Break-even paid tickets (reached, '+f(r.averageNet)+' average net)';
+$('oFull').textContent=f(r.profitIfSoldOut);$('lFull').textContent=r.profitIfSoldOut<0?'Loss even if all allocation sells':'Profit if all allocation sells ('+q(r.left)+' left at full price)';
+r.types.forEach(function(t){row(tb,[t.name,q(t.sold)+' of '+q(t.paid),q(t.comps),pc(t.sellThrough),f(t.gross),f(t.net),q(t.left),f(t.fullNet)])});
+row(tf,['Total ('+r.count+(r.count===1?' type)':' types)'),q(r.sold)+' of '+q(r.paidOnSale),q(r.comps),pc(r.sellThrough),f(r.gross),f(r.net),q(r.left),f(r.fullNet)],true);
+var w=[];if(r.overCapacity)w.push('The allocations add up to '+q(r.allocation)+', which is '+q(r.overBy)+' more than the venue capacity.');
+if(r.breakEven!=null&&!r.reachable)w.push('Break-even needs more paid tickets than are on sale ('+q(r.paidOnSale)+'), so raise prices, add tickets or cut costs.');
+if(r.averageFromAllocation)w.push('Nothing has sold yet, so the average net price uses the full prices of the allocation.');
+$('note').textContent=w.join(' ')+(w.length?' ':'')+'This is an estimate from the figures you entered.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.types||[])[i]||{};COLS.forEach(function(c){var val=x[KEYS[c[0]]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({types:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warranty Expiry Calculator: End Dates and Days Left</title>
+<meta name="description" content="Free warranty expiry calculator for up to 25 items: end dates with month-end handling, days left, expiring-soon list and the value still under warranty.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/warranty-expiry-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Warranty Expiry Calculator: End Dates and Days Left (Free) | JH Labs">
+<meta property="og:description" content="Free warranty expiry calculator for up to 25 items: end dates with month-end handling, days left, expiring-soon list and the value still under warranty.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/warranty-expiry-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Warranty Expiry Calculator: End Dates and Days Left",
+ "url": "https://cmsjhlabs.github.io/tools/warranty-expiry-calculator.html",
+ "description": "Free warranty expiry calculator for up to 25 items: end dates with month-end handling, days left, expiring-soon list and the value still under warranty.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out when a warranty ends?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the warranty months, plus any extended months, to the purchase date. A fridge bought on 15 March 2023 with 24 months from the maker and 36 extended months is covered for 60 months, to 15 March 2028. On 17 December 2026 that is 454 days away, so it is Active. Always check the exact wording of the warranty: some run to the day before, and some start on delivery."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens with a purchase on the 31st of a month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The end date falls on the same day of the month, or on the last day when that day does not exist, like Excel's EDATE. A laptop bought on 31 January 2025 with 24 months ends on 31 January 2027, but 31 January plus one month is 28 February (29 in a leap year). A television bought on 29 February 2024 with 24 months in total ended on 28 February 2026."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does Expiring soon mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "An item is Expiring soon when its warranty ends within your reminder window, counting from the as-of date. With a 60-day window on 17 December 2026, the phone ending 31 December 2026 (14 days) and the laptop ending 31 January 2027 (45 days) are Expiring soon. The coffee machine ending 28 February 2027 is 73 days away, so it is still Active. An item that ends today counts as Expiring soon, and one that ended yesterday is Expired."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the value still under warranty?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the total purchase price of the items whose warranty has not ended. In the example, the fridge freezer (1,450), laptop (1,200), washing machine (780), phone (900), coffee machine (300) and microwave (180) add up to 4,810. The television and the vacuum have expired, so their 1,300 is not covered. It is a rough guide to what is protected, not a repair or replacement value."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Warranty Expiry Calculator: End Dates and Days Left</h1>
+<p>Keep track of when your warranties end before something breaks. Enter up to 25 items with the purchase date, the warranty in months, any extended warranty months and the price, then pick an as-of date and how many days ahead you want a reminder. The calculator gives each end date, the days left, a status of Expired, Expiring soon or Active, a reminder date, the value still under warranty and a list of what expires next. Month ends work like Excel's EDATE, so 31 January plus one month is the end of February.</p>
+<section class="tool" aria-label="Warranty expiry calculator">
+<h3>1. Dates</h3>
+<div class="grid2">
+<div><label for="ao">As-of date</label><input id="ao" type="date" value="2026-12-17"></div>
+<div><label for="win">Reminder window in days</label><input id="win" type="number" min="0" step="1" inputmode="numeric" value="60"></div>
+</div>
+<button type="button" id="today">Use today as the as-of date</button>
+<h3>2. Items (up to 25)</h3>
+<p class="meta">Warranty months is the standard cover; extended months is any extra cover you bought, added after it. Price is optional. Empty rows are ignored.</p>
+<div class="rows"><table id="items"><thead><tr><th>Item</th><th>Purchase date</th><th>Warranty months</th><th>Extended months</th><th>Price</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear items</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oAct">-</b><span id="lAct">Active</span></div>
+<div><b id="oSoon">-</b><span id="lSoon">Expiring soon</span></div>
+<div><b id="oExp">-</b><span id="lExp">Expired</span></div>
+<div><b id="oVal">-</b><span id="lVal">Value still under warranty</span></div>
+<div><b id="oNext">-</b><span id="lNext">Next to expire</span></div>
+<div><b id="oSV">-</b><span id="lSV">Value expiring soon</span></div>
+</div>
+<div class="rows"><table id="soon"><caption>Expiring soon, soonest first</caption><thead><tr><th>Item</th><th>Ends</th><th>Days left</th><th>Price</th></tr></thead><tbody></tbody></table></div>
+<div class="rows"><table id="tbl"><caption>All items, by end date</caption><thead><tr><th>Item</th><th>Purchased</th><th>Months</th><th>Ends</th><th>Days left</th><th>Status</th><th>Remind on</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>End date</strong> = purchase date + (warranty months + extended months), on the same day of the month, or the last day of the month when that day does not exist. This matches Excel's <code>EDATE</code>: 31 January + 1 month = 28 February (29 in a leap year).</li>
+<li><strong>Days left</strong> = end date &minus; as-of date. Negative means the warranty has ended.</li>
+<li><strong>Status</strong>: <em>Expired</em> when days left is below 0, <em>Expiring soon</em> from 0 up to the reminder window, otherwise <em>Active</em>.</li>
+<li><strong>Remind on</strong> = end date &minus; reminder window days. <strong>Value still under warranty</strong> = the prices of every item that is not expired.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> On 17 December 2026 with a 60-day window: the phone bought 31 December 2025 with 12 months ends <strong>31 December 2026</strong>, 14 days away, and the laptop bought 31 January 2025 with 24 months ends <strong>31 January 2027</strong>, 45 days away. Both are <strong>Expiring soon</strong>, 2,100 of value. The television bought 29 February 2024 with 12 + 12 months ended on <strong>28 February 2026</strong> (there is no 29 February in 2026), 292 days ago, and the vacuum ended 31 August 2026. The other four items are <strong>Active</strong>, from the coffee machine (73 days) to the fridge freezer (15 March 2028, 454 days). The value still under warranty is <strong>4,810</strong> of 6,110.</p>
+<p class="meta">End dates are an estimate from the months you enter. The warranty document decides the real cover, the start date and what you need to claim, so keep the receipt. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep receipts, serial numbers and warranty dates in one sheet with reminders, read <a href="../posts/how-to-track-warranties-receipts-excel.html">how to track warranties and receipts in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out when a warranty ends?</h3>
+<p>Add the warranty months, plus any extended months, to the purchase date. A fridge bought on 15 March 2023 with 24 months from the maker and 36 extended months is covered for 60 months, to 15 March 2028. On 17 December 2026 that is 454 days away, so it is Active. Always check the exact wording of the warranty: some run to the day before, and some start on delivery.</p>
+<h3>What happens with a purchase on the 31st of a month?</h3>
+<p>The end date falls on the same day of the month, or on the last day when that day does not exist, like Excel's EDATE. A laptop bought on 31 January 2025 with 24 months ends on 31 January 2027, but 31 January plus one month is 28 February (29 in a leap year). A television bought on 29 February 2024 with 24 months in total ended on 28 February 2026.</p>
+<h3>What does Expiring soon mean?</h3>
+<p>An item is Expiring soon when its warranty ends within your reminder window, counting from the as-of date. With a 60-day window on 17 December 2026, the phone ending 31 December 2026 (14 days) and the laptop ending 31 January 2027 (45 days) are Expiring soon. The coffee machine ending 28 February 2027 is 73 days away, so it is still Active. An item that ends today counts as Expiring soon, and one that ended yesterday is Expired.</p>
+<h3>What is the value still under warranty?</h3>
+<p>It is the total purchase price of the items whose warranty has not ended. In the example, the fridge freezer (1,450), laptop (1,200), washing machine (780), phone (900), coffee machine (300) and microwave (180) add up to 4,810. The television and the vacuum have expired, so their 1,300 is not covered. It is a rough guide to what is protected, not a repair or replacement value.</p>
+<p>To keep every appliance, receipt, serial number, warranty and service date in one workbook with expiry alerts, the <a href="https://jhlabs.gumroad.com/" data-product="warranty">Home Warranty, Receipt &amp; Appliance Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-warranties-receipts-excel.html">how to track warranties and receipts in Excel</a>, <a href="../posts/excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas with EDATE</a>, <a href="../posts/home-maintenance-schedule-checklist-excel.html">a home maintenance schedule in Excel</a>, the <a href="maintenance-schedule-calculator.html">maintenance schedule calculator</a>, the <a href="subscription-cost-calculator.html">subscription cost calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="warranty-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=WarrantyCalc,D=C.DEFAULTS,OUT=['oAct','oSoon','oExp','oVal','oNext','oSV'];
+var LBL={asOf:'the as-of date',window:'the reminder window (a whole number of days, 0 or more)',items:'the items (enter at least one)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function dt(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+var tb=$('items').tBodies[0];
+function mk(x,id,aria){var td=document.createElement('td'),inp=document.createElement('input');inp.id=id;inp.type=x;inp.setAttribute('aria-label',aria);if(x==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);return td}
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr'),n='Item '+(i+1);tr.appendChild(mk('text','in'+i,n+' name'));tr.appendChild(mk('date','ip'+i,n+' purchase date'));tr.appendChild(mk('number','im'+i,n+' warranty months'));tr.appendChild(mk('number','ie'+i,n+' extended months'));tr.appendChild(mk('number','iv'+i,n+' price'));tb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function row(b,a){var t=document.createElement('tr');a.forEach(function(x){cell(t,x)});b.appendChild(t)}
+function days(n){return n<0?(-n)+' ago':String(n)}
+function read(){var o={asOf:$('ao').value,window:$('win').value,items:[]};for(var i=0;i<C.MAX;i++)o.items.push({name:$('in'+i).value,purchased:$('ip'+i).value,months:$('im'+i).value,extended:$('ie'+i).value,price:$('iv'+i).value});return o}
+function update(){var r=C.calculate(read()),a=$('tbl').tBodies[0],af=$('tbl').tFoot,s=$('soon').tBodies[0];[a,af,s].forEach(function(x){x.innerHTML=''});
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^item\d/.test(e)?'item '+e.slice(4)+' (a purchase date, whole warranty months with at least 1 month in total, and a price of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oAct').textContent=String(r.active);$('lAct').textContent='Active (more than '+r.window+' days left)';
+$('oSoon').textContent=String(r.soon);$('lSoon').textContent='Expiring soon (within '+r.window+' days of '+dt(r.asOf)+')';
+$('oExp').textContent=String(r.expired);$('lExp').textContent='Expired ('+f(r.valueExpired)+' of value no longer covered)';
+$('oVal').textContent=f(r.valueCovered);$('lVal').textContent='Value still under warranty (of '+f(r.valueTotal)+' in total)';
+$('oNext').textContent=r.next?r.next.name:'None';$('lNext').textContent=r.next?'Next to expire ('+dt(r.next.end)+', '+r.next.daysLeft+' day'+(r.next.daysLeft===1?'':'s')+' left)':'Next to expire (every warranty has ended)';
+$('oSV').textContent=f(r.valueSoon);$('lSV').textContent='Value expiring soon ('+r.soon+' item'+(r.soon===1?'':'s')+')';
+r.soonList.forEach(function(x){row(s,[x.name,dt(x.end),String(x.daysLeft),x.price==null?'-':f(x.price)])});
+if(!r.soonList.length)row(s,['Nothing expires within '+r.window+' days','','','']);
+r.sorted.forEach(function(x){row(a,[x.name,dt(x.purchased),x.months+(x.extended?' + '+x.extended:''),dt(x.end),days(x.daysLeft),x.status,x.status==='Expired'?'-':dt(x.remind)])});
+row(af,['Total ('+r.count+' item'+(r.count===1?'':'s')+')','','','','',r.active+' active, '+r.soon+' soon, '+r.expired+' expired','']);
+$('note').textContent='End dates are worked out from the months you enter. Check each warranty document for the exact cover and claim rules, and keep the receipts.'}
+function set(v,keep){if(!keep){$('ao').value=v.asOf==null?'':v.asOf;$('win').value=v.window==null?'':v.window}for(var i=0;i<C.MAX;i++){var x=(v.items||[])[i]||{};$('in'+i).value=x.name==null?'':x.name;$('ip'+i).value=x.purchased==null?'':x.purchased;$('im'+i).value=x.months==null?'':x.months;$('ie'+i).value=x.extended==null?'':x.extended;$('iv'+i).value=x.price==null?'':x.price}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({items:[]},true)};
+$('today').onclick=function(){var d=new Date();$('ao').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

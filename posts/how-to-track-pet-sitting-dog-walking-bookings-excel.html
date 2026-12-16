@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Pet Sitting and Dog Walking Bookings in Excel</title>
+<meta name="description" content="Track pet sitting and dog walking bookings in Excel: price lists, extra-pet and holiday surcharges, payments owed and weekly earnings per hour, with formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-pet-sitting-dog-walking-bookings-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Pet Sitting and Dog Walking Bookings in Excel | JH Labs">
+<meta property="og:description" content="Track pet sitting and dog walking bookings in Excel: price lists, extra-pet and holiday surcharges, payments owed and weekly earnings per hour, with formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-pet-sitting-dog-walking-bookings-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Pet Sitting and Dog Walking Bookings in Excel",
+ "description": "Track pet sitting and dog walking bookings in Excel: price lists, extra-pet and holiday surcharges, payments owed and weekly earnings per hour, with formulas.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-pet-sitting-dog-walking-bookings-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I add an extra-pet surcharge in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the base by the surcharge and by the number of extra pets: =E2*Settings!$B$1*(F2-1), where E2 is price times quantity and F2 is the number of pets. Five walks at 20 for two dogs with a 25% surcharge is 100 x 25% x 1 = 25.00 extra. With one pet the formula gives 0, so you never need a separate rule."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I apply a holiday surcharge only on some dates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a list of holiday dates on the Settings sheet and test the booking date against it: =IF(COUNTIF(Holidays,B2)>0,(E2+G2)*Settings!$B$2,0). A booking on a listed date gets the surcharge on the line after the extra-pet amount; any other date gets 0. For a 125.00 line at 20% that is 25.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which clients owe me money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the line totals and payments per client: =SUMIFS(Bookings!$I:$I,Bookings!$C:$C,A2)-SUMIFS(Payments!$C:$C,Payments!$B:$B,A2). A client with a 528.00 booking who paid a 200.00 deposit shows 328.00 owing. Sort or filter that column to see who to remind before the next visit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out my effective hourly rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide weekly earnings by all the time spent, travel included. With 600.00 from 15 walks, 10 visits and 2 overnights taking 1,430 minutes, =600/(1430/60) gives 25.17 an hour. It is an estimate before costs, so subtract fuel and insurance per week if you want a rate after costs."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Pet Sitting and Dog Walking Bookings in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Pet sitting and dog walking are easy to price for one booking and hard to keep straight across many. Clients have more than one pet, holidays cost more, some pay in advance and some at the end, and walks that look well paid can earn little once travel is counted. This guide builds a small Excel workbook for it: a price list, a booking log that applies the surcharges, a payments list with balances owed, and a weekly view of what you earn per hour.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/pet-sitting-dog-walking-price-calculator.html">Pet Sitting and Dog Walking Price Calculator</a> builds a booking quote with extra-pet and holiday surcharges, and estimates weekly earnings and your effective hourly rate.</p></aside>
+
+<h2>The example business</h2>
+<p>A sitter charges <strong>20</strong> for a 30-minute dog walk, <strong>18</strong> for a 30-minute drop-in visit and <strong>60</strong> a night for an overnight stay. Each pet after the first adds <strong>25%</strong>, and bookings on public holidays add <strong>20%</strong>. A client with two dogs books 5 walks, 4 visits and 3 nights over a holiday weekend.</p>
+
+<h2>Step 1: the settings and price list</h2>
+<p>On a <code>Settings</code> sheet put the surcharges and a named range of holiday dates:</p>
+<pre><code>B1  Extra-pet surcharge:  25%
+B2  Holiday surcharge:    20%
+D2:D20  Holidays (named range "Holidays")</code></pre>
+<p>On a <code>Prices</code> sheet list each service with its price and unit: <em>Dog walk 30 min</em>, 20, walk; <em>Drop-in visit</em>, 18, visit; <em>Overnight stay</em>, 60, night. Keeping prices in one place means a price rise is one edit, not a search through old bookings.</p>
+
+<h2>Step 2: the booking log</h2>
+<p>A <code>Bookings</code> sheet has one row per service line: A booking ID, B date, C client, D service, E base, F pets, G extra pets, H holiday, I line total, plus a quantity column J. Make D a drop-down of the services (see the <a href="excel-drop-down-list-data-validation.html">drop-down list guide</a>) and let Excel look up the price:</p>
+<pre><code>E2  Base:        =XLOOKUP(D2,Prices!$A:$A,Prices!$B:$B)*J2
+G2  Extra pets:  =ROUND(E2*Settings!$B$1*(F2-1),2)
+H2  Holiday:     =IF(COUNTIF(Holidays,B2)&gt;0,ROUND((E2+G2)*Settings!$B$2,2),0)
+I2  Line total:  =E2+G2+H2</code></pre>
+<p>In Excel 2019 and earlier use <code>=INDEX(Prices!$B:$B,MATCH(D2,Prices!$A:$A,0))*J2</code> instead of XLOOKUP. For the example booking the lines work out like this:</p>
+<table>
+<thead><tr><th>Service</th><th>Qty</th><th>Base</th><th>Extra pets</th><th>Holiday</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Dog walk</td><td>5</td><td>100.00</td><td>25.00</td><td>25.00</td><td>150.00</td></tr>
+<tr><td>Drop-in visit</td><td>4</td><td>72.00</td><td>18.00</td><td>18.00</td><td>108.00</td></tr>
+<tr><td>Overnight stay</td><td>3</td><td>180.00</td><td>45.00</td><td>45.00</td><td>270.00</td></tr>
+<tr><td>Total</td><td></td><td>352.00</td><td>88.00</td><td>88.00</td><td>528.00</td></tr>
+</tbody>
+</table>
+<p>The walk line is 5 &times; 20 = 100.00; the second dog adds 100 &times; 25% &times; 1 = 25.00; the holiday adds (100 + 25) &times; 20% = 25.00. Applying the holiday surcharge after the extra-pet amount is a choice; if you prefer it on the base only, change H2 to <code>=E2*Settings!$B$2</code>. Whichever you choose, write it in your terms so clients see the same numbers. The booking total for a quote is <code>=SUMIFS(I:I,A:A,"B-1042")</code>, which gives <strong>528.00</strong>.</p>
+
+<h2>Step 3: payments and balances</h2>
+<p>A <code>Payments</code> sheet logs A date, B client, C amount and D method. On a <code>Clients</code> sheet, list each client once and work out what is owed:</p>
+<pre><code>B2  Booked:   =SUMIFS(Bookings!$I:$I,Bookings!$C:$C,A2)
+C2  Paid:     =SUMIFS(Payments!$C:$C,Payments!$B:$B,A2)
+D2  Owing:    =B2-C2
+E2  Status:   =IF(D2&lt;=0,"Paid",IF(C2&gt;0,"Part paid","Unpaid"))</code></pre>
+<p>If the client paid a 200.00 deposit on the 528.00 booking, D2 shows <strong>328.00</strong> owing and E2 shows <em>Part paid</em>. Add the pets' names, feeding notes, vet and emergency contacts to the same sheet so everything about a client sits on one row.</p>
+
+<h2>Step 4: a typical week and your hourly rate</h2>
+<p>Prices only tell half the story. On a <code>Week</code> sheet, list each service with how many you do in a normal week and the minutes each one really takes, including travel between clients:</p>
+<pre><code>        Service      Price  Per week  Minutes  Earnings      Hours           Per hour
+Row 2   Dog walk     20     15        40       =B2*C2        =C2*D2/60       =B2/(D2/60)
+Row 3   Drop-in      18     10        35       =B3*C3        =C3*D3/60       =B3/(D3/60)
+Row 4   Overnight    60     2         240      =B4*C4        =C4*D4/60       =B4/(D4/60)
+Total                                          =SUM(E2:E4)   =SUM(F2:F4)     =E5/F5</code></pre>
+<p>The week earns 300 + 180 + 120 = <strong>600.00</strong> and takes 600 + 350 + 480 = 1,430 minutes, or 23.83 hours, so the effective rate is <strong>25.17</strong> an hour. Walks and visits each earn about 30 an hour, but an overnight earns 60 for 4 hours of active care, just <strong>15.00</strong> an hour. Over 48 working weeks the estimate is <strong>28,800.00</strong> a year, 2,400.00 a month, before costs. To compare with real results, total the booking log by week with <code>=SUMIFS(Bookings!$I:$I,Bookings!$B:$B,"&gt;="&amp;A2,Bookings!$B:$B,"&lt;"&amp;A2+7)</code>, where A2 is the Monday.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out travel.</strong> A 30-minute walk with 10 minutes each way is 50 minutes of your time.</li>
+<li><strong>Typing prices into bookings.</strong> Look them up from the price list so old quotes and new prices never get mixed.</li>
+<li><strong>Surcharges applied by memory.</strong> Put the rules in formulas, so every client with two pets pays the same.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I add an extra-pet surcharge in Excel?</h3>
+<p>Multiply the base by the surcharge and by the number of extra pets: =E2*Settings!$B$1*(F2-1), where E2 is price times quantity and F2 is the number of pets. Five walks at 20 for two dogs with a 25% surcharge is 100 x 25% x 1 = 25.00 extra. With one pet the formula gives 0, so you never need a separate rule.</p>
+<h3>How do I apply a holiday surcharge only on some dates?</h3>
+<p>Keep a list of holiday dates on the Settings sheet and test the booking date against it: =IF(COUNTIF(Holidays,B2)&gt;0,(E2+G2)*Settings!$B$2,0). A booking on a listed date gets the surcharge on the line after the extra-pet amount; any other date gets 0. For a 125.00 line at 20% that is 25.00.</p>
+<h3>How do I see which clients owe me money?</h3>
+<p>Add up the line totals and payments per client: =SUMIFS(Bookings!$I:$I,Bookings!$C:$C,A2)-SUMIFS(Payments!$C:$C,Payments!$B:$B,A2). A client with a 528.00 booking who paid a 200.00 deposit shows 328.00 owing. Sort or filter that column to see who to remind before the next visit.</p>
+<h3>How do I work out my effective hourly rate?</h3>
+<p>Divide weekly earnings by all the time spent, travel included. With 600.00 from 15 walks, 10 visits and 2 overnights taking 1,430 minutes, =600/(1430/60) gives 25.17 an hour. It is an estimate before costs, so subtract fuel and insurance per week if you want a rate after costs.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To quote a booking or test a new price without building the sheet, use the free <a href="../tools/pet-sitting-dog-walking-price-calculator.html">Pet Sitting and Dog Walking Price Calculator</a>. To keep clients, pets, bookings, surcharges and payments in one workbook with weekly earnings and unpaid balances, the <a href="https://jhlabs.gumroad.com/" data-product="petsit">Pet Sitting &amp; Dog Walking Business Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices and bookings are an illustrative example. Earnings here are estimates before costs and tax, for planning only.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-a-cleaning-job-excel-hours-rates-margin.html">how to price a cleaning job in Excel</a>, <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">how to price lawn mowing jobs and plan routes</a>, <a href="customer-order-tracker-excel-deposits-balances.html">a customer order tracker with deposits and balances</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, the <a href="../tools/pet-cost-calculator.html">pet cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

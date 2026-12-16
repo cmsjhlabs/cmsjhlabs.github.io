@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Warranties and Receipts in Excel</title>
+<meta name="description" content="Track warranties and receipts in Excel: an item list with EDATE end dates, days left, expiring-soon flags, reminder dates and the value still covered.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-warranties-receipts-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Warranties and Receipts in Excel | JH Labs">
+<meta property="og:description" content="Track warranties and receipts in Excel: an item list with EDATE end dates, days left, expiring-soon flags, reminder dates and the value still covered.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-warranties-receipts-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Warranties and Receipts in Excel",
+ "description": "Track warranties and receipts in Excel: an item list with EDATE end dates, days left, expiring-soon flags, reminder dates and the value still covered.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-warranties-receipts-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a warranty end date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use EDATE to add months to the purchase date: =EDATE(B5,C5+D5), where C5 is the warranty months and D5 any extended months. Format the cell as a date. A purchase on 15 March 2023 with 24 + 36 months gives 15 March 2028. EDATE handles month ends, so 31 January 2025 plus 1 month is 28 February 2025."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I flag warranties that are about to expire?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the days left with =E5-$B$1, where B1 is today or a fixed as-of date, then label it: =IF(F5<0,\"Expired\",IF(F5<=$B$2,\"Expiring soon\",\"Active\")), with the reminder window in days in B2. A conditional formatting rule on the status column turns Expiring soon amber and Expired grey."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I list the warranties expiring soonest?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Excel 365 use =SORT(FILTER(A5:G29,G5:G29=\"Expiring soon\"),6,1), which returns the expiring-soon rows sorted by days left. In older versions, add a filter to the header row, filter the status column to Expiring soon and sort the days-left column smallest to largest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where should I keep the receipts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep the paper or emailed receipt and save a scan or photo in one folder, named with the item and date, for example 2025-01-31 Laptop.pdf. Put the file name or a hyperlink in the sheet with =HYPERLINK(\"Receipts/2025-01-31 Laptop.pdf\",\"Receipt\"). Most claims need proof of purchase, so the receipt matters as much as the date."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Warranties and Receipts in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Most warranties are never used, and the ones that are needed are often found a few weeks too late. A short Excel list fixes that: one row per item with the purchase date, the cover in months, the receipt and the serial number, and formulas that work out the end date, the days left and a status that warns you before cover ends. This guide builds it step by step, with a worked example of eight household items.</p>
+
+<aside class="note"><p><strong>Want the dates now?</strong> The free <a href="../tools/warranty-expiry-calculator.html">Warranty Expiry Calculator</a> takes up to 25 items and gives end dates, days left, an Expiring soon list and the value still under warranty.</p></aside>
+
+<h2>Step 1: the settings</h2>
+<p>At the top of the sheet keep two cells that every formula uses:</p>
+<pre><code>B1  As-of date:              =TODAY()
+B2  Reminder window (days):  60</code></pre>
+<p>TODAY() keeps the list current every time you open it. To check a past or future date, type a date in B1 instead. For this example B1 is <strong>17 December 2026</strong>.</p>
+
+<h2>Step 2: the item list</h2>
+<p>From row 5, give each item a row: A item, B purchase date, C warranty months, D extended months, E end date, F days left, G status, H remind on, I price, then any notes you need, such as the store, serial number, model and receipt file. Turn the range into a table with Ctrl+T so new rows copy the formulas.</p>
+<pre><code>E5  End date:   =EDATE(B5,C5+D5)
+F5  Days left:  =E5-$B$1
+G5  Status:     =IF(F5&lt;0,"Expired",IF(F5&lt;=$B$2,"Expiring soon","Active"))
+H5  Remind on:  =E5-$B$2</code></pre>
+<p>Format E and H as dates and F as a whole number. If the purchase date is empty, wrap the formulas in <code>=IF(B5="","",...)</code> so blank rows stay blank.</p>
+
+<h2>Why EDATE matters</h2>
+<p>Adding <code>30*months</code> days to a date drifts by several days over a few years. EDATE moves by calendar months and keeps the same day of the month, or uses the last day of the month when that day does not exist. That is how most people read "24 months from purchase":</p>
+<ul>
+<li>=EDATE(DATE(2025,1,31),24) gives <strong>31 January 2027</strong>.</li>
+<li>=EDATE(DATE(2025,1,31),1) gives <strong>28 February 2025</strong>, and in a leap year 29 February.</li>
+<li>=EDATE(DATE(2024,2,29),24) gives <strong>28 February 2026</strong>, because 2026 has no 29 February.</li>
+</ul>
+<p>The <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas guide</a> covers EDATE and the related EOMONTH in more depth.</p>
+
+<h2>The worked example</h2>
+<table>
+<thead><tr><th>Item</th><th>Bought</th><th>Months</th><th>Ends</th><th>Days left</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Phone</td><td>31 Dec 2025</td><td>12</td><td>31 Dec 2026</td><td>14</td><td>Expiring soon</td></tr>
+<tr><td>Laptop</td><td>31 Jan 2025</td><td>24</td><td>31 Jan 2027</td><td>45</td><td>Expiring soon</td></tr>
+<tr><td>Coffee machine</td><td>28 Feb 2025</td><td>24</td><td>28 Feb 2027</td><td>73</td><td>Active</td></tr>
+<tr><td>Microwave</td><td>30 Sep 2026</td><td>12</td><td>30 Sep 2027</td><td>287</td><td>Active</td></tr>
+<tr><td>Washing machine</td><td>30 Nov 2024</td><td>24 + 12</td><td>30 Nov 2027</td><td>348</td><td>Active</td></tr>
+<tr><td>Fridge freezer</td><td>15 Mar 2023</td><td>24 + 36</td><td>15 Mar 2028</td><td>454</td><td>Active</td></tr>
+<tr><td>Cordless vacuum</td><td>31 Aug 2024</td><td>24</td><td>31 Aug 2026</td><td>-108</td><td>Expired</td></tr>
+<tr><td>Television</td><td>29 Feb 2024</td><td>12 + 12</td><td>28 Feb 2026</td><td>-292</td><td>Expired</td></tr>
+</tbody>
+</table>
+<p>With a 60-day window, the phone (14 days) and the laptop (45 days) are <strong>Expiring soon</strong>. Now is the time to test them properly and report any fault while they are covered. The coffee machine, at 73 days, becomes Expiring soon on its reminder date, 30 December 2026. The television's 24 months from a leap day ended on 28 February 2026.</p>
+
+<h2>Step 3: summary figures</h2>
+<pre><code>Active:                  =COUNTIF(G5:G29,"Active")
+Expiring soon:           =COUNTIF(G5:G29,"Expiring soon")
+Expired:                 =COUNTIF(G5:G29,"Expired")
+Value under warranty:    =SUMIFS(I5:I29,G5:G29,"&lt;&gt;Expired")
+Next to expire:          =MINIFS(E5:E29,F5:F29,"&gt;=0")</code></pre>
+<p>For the example that gives 4 active, 2 expiring soon and 2 expired. The prices are fridge freezer 1,450, laptop 1,200, washing machine 780, television 950, phone 900, vacuum 350, coffee machine 300 and microwave 180, so the value still under warranty is <strong>4,810</strong> of 6,110. The next end date is 31 December 2026, the phone. MINIFS needs Excel 2019 or later; in older versions use <code>=MIN(IF(F5:F29&gt;=0,E5:E29))</code> entered with Ctrl+Shift+Enter.</p>
+
+<h2>Step 4: make it hard to miss</h2>
+<p>Add conditional formatting to the status column: amber for <em>Expiring soon</em>, grey for <em>Expired</em> (the <a href="excel-conditional-formatting-formula-rules.html">conditional formatting guide</a> shows the rule). Sort the table by days left so the soonest end date is on top, or in Excel 365 list it on its own with <code>=SORT(FILTER(A5:G29,G5:G29="Expiring soon"),6,1)</code>. If you use a calendar, add an event on each Remind on date.</p>
+
+<h2>Step 5: receipts and claims</h2>
+<p>A warranty claim usually needs proof of purchase. Save a scan or photo of each receipt in one folder, named with the date and item, and link it from the sheet with <code>=HYPERLINK("Receipts/2025-01-31 Laptop.pdf","Receipt")</code>. Record the serial number and model too, since a claim form often asks for both. When you make a claim, add the date, reference number and result in a notes column, so you know what happened if the same fault returns.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting from the wrong date.</strong> Some warranties start on delivery or installation, not purchase. Enter the date the warranty states.</li>
+<li><strong>Forgetting extended cover.</strong> A store or card extension adds months after the maker's warranty; put it in its own column so you can see both.</li>
+<li><strong>Keeping receipts that fade.</strong> Thermal paper receipts can become unreadable within a year or two, so scan them on the day.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for a warranty end date?</h3>
+<p>Use EDATE to add months to the purchase date: =EDATE(B5,C5+D5), where C5 is the warranty months and D5 any extended months. Format the cell as a date. A purchase on 15 March 2023 with 24 + 36 months gives 15 March 2028. EDATE handles month ends, so 31 January 2025 plus 1 month is 28 February 2025.</p>
+<h3>How do I flag warranties that are about to expire?</h3>
+<p>Work out the days left with =E5-$B$1, where B1 is today or a fixed as-of date, then label it: =IF(F5&lt;0,"Expired",IF(F5&lt;=$B$2,"Expiring soon","Active")), with the reminder window in days in B2. A conditional formatting rule on the status column turns Expiring soon amber and Expired grey.</p>
+<h3>How do I list the warranties expiring soonest?</h3>
+<p>In Excel 365 use =SORT(FILTER(A5:G29,G5:G29="Expiring soon"),6,1), which returns the expiring-soon rows sorted by days left. In older versions, add a filter to the header row, filter the status column to Expiring soon and sort the days-left column smallest to largest.</p>
+<h3>Where should I keep the receipts?</h3>
+<p>Keep the paper or emailed receipt and save a scan or photo in one folder, named with the item and date, for example 2025-01-31 Laptop.pdf. Put the file name or a hyperlink in the sheet with =HYPERLINK("Receipts/2025-01-31 Laptop.pdf","Receipt"). Most claims need proof of purchase, so the receipt matters as much as the date.</p>
+
+<h2>Check the dates in seconds</h2>
+<p>To check end dates and see what expires next without building the sheet, use the free <a href="../tools/warranty-expiry-calculator.html">Warranty Expiry Calculator</a>. To keep every appliance, receipt, serial number, warranty and service date in one workbook with expiry alerts, the <a href="https://jhlabs.gumroad.com/" data-product="warranty">Home Warranty, Receipt &amp; Appliance Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The items, dates and prices are an illustrative example. End dates here are an estimate from the months entered; the warranty document decides the real cover.</p>
+
+<aside class="note"><p>Related: <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas with EDATE</a>, <a href="track-subscriptions-excel-next-due-date-edate.html">tracking subscriptions with next due dates</a>, <a href="home-maintenance-schedule-checklist-excel.html">a home maintenance schedule in Excel</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rules</a>, the <a href="../tools/maintenance-schedule-calculator.html">maintenance schedule calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

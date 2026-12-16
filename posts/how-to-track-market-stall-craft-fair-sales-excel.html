@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Market Stall and Craft Fair Sales in Excel</title>
+<meta name="description" content="Track market stall and craft fair sales in Excel: revenue after discounts, cost of goods, net profit after fees, profit per hour and break-even sales.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-market-stall-craft-fair-sales-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Market Stall and Craft Fair Sales in Excel | JH Labs">
+<meta property="og:description" content="Track market stall and craft fair sales in Excel: revenue after discounts, cost of goods, net profit after fees, profit per hour and break-even sales.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-market-stall-craft-fair-sales-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Market Stall and Craft Fair Sales in Excel",
+ "description": "Track market stall and craft fair sales in Excel: revenue after discounts, cost of goods, net profit after fees, profit per hour and break-even sales.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-market-stall-craft-fair-sales-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What Excel formula gives the revenue for each product after a discount?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the quantity in B8, the price in C8 and the discount in E8 as a percentage, use =ROUND(B8*C8*(1-E8),2). Ten large soy candles at 28.00 with 10% off give 10 x 28.00 x 0.90 = 252.00. With no discount the same formula returns the full price times the quantity, so 18 beeswax candles at 15.00 give 270.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the net profit of a market day in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total the gross profit, then take off the stall fee, travel and card fees: =H29-$B$1-$B$2-B31, where H29 is the gross profit, B1 the stall fee, B2 the travel and B31 the card fees. In the example that is 797.00 - 60.00 - 20.00 - 13.33 = 703.67. Divide by the hours in B5 with =IF($B$5>0,ROUND(B32/$B$5,2),\"\") to get 87.96 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the break-even sales for a stall in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the stall fee and travel by the margin you keep after card fees: =ROUND(($B$1+$B$2)/(H29/F29-$B$3*$B$4),2). The average margin is 797.00 / 1,169.00 = 68.2%, card fees take 60% x 1.9% = 1.14%, so the margin after card fees is 67.0% and the break-even sales are 80.00 / 0.670 = 119.34."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which products make the most money at a craft fair?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Look at the gross profit per product, not the revenue. Add a share column with =IF($H$29>0,H8/$H$29,0) and sort by it. In the example beeswax candles bring in 270.00 and make 189.00, or 23.7% of the gross profit, while gift sets bring in 228.00 but make only 132.00 because they cost more and were discounted."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Market Stall and Craft Fair Sales in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A busy market day can feel like a great result while the cash tin is full, and then the stall fee, the fuel, the card fees and the cost of the stock take most of it away. Writing down what sold, at what price and at what cost turns that feeling into a number you can compare from one event to the next. This guide builds a simple sales sheet for a market stall or craft fair in Excel, with formulas you can copy and a worked example you can check by hand.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/market-stall-profit-calculator.html">Market Stall Profit Calculator</a> takes up to 20 products and gives the revenue, cost of goods, gross and net profit, the profit per hour and the sales you need to cover the stall fee and travel.</p></aside>
+
+<h2>The example market day</h2>
+<p>A maker sells candles, soap and small gifts at a weekend craft fair. The pitch costs <strong>60</strong> and the drive, parking and fuel come to <strong>20</strong>. About <strong>60%</strong> of customers pay by card, and the card reader charges <strong>1.9%</strong> of each card sale. Counting setup and packing down, the day takes <strong>8</strong> hours. All figures are in one currency and are an illustrative example.</p>
+
+<h2>Step 1: the costs of the day</h2>
+<pre><code>B1  Stall or pitch fee:             60
+B2  Travel (fuel, parking):         20
+B3  Card fee:                       1.9%
+B4  Share of sales paid by card:    60%
+B5  Hours at the stall:             8</code></pre>
+<p>Format B3 and B4 as percentages so that 1.9% is stored as 0.019. Use absolute references such as <code>$B$1</code> in the formulas below, so a change to the stall fee updates every total.</p>
+
+<h2>Step 2: what sold</h2>
+<p>Put the headers in row 7 and the products from row 8. Column A is the product, B the quantity sold, C the price each, D the unit cost (materials, packaging and anything else that goes out with the item) and E the discount given, as a percentage. Leave room for 20 products in rows 8 to 27.</p>
+<table>
+<thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Unit cost</th><th>Discount</th></tr></thead>
+<tbody>
+<tr><td>Beeswax candles</td><td>18</td><td>15.00</td><td>4.50</td><td>0%</td></tr>
+<tr><td>Large soy candles</td><td>10</td><td>28.00</td><td>9.00</td><td>10%</td></tr>
+<tr><td>Handmade soap</td><td>30</td><td>7.00</td><td>1.80</td><td>0%</td></tr>
+<tr><td>Gift sets</td><td>6</td><td>40.00</td><td>16.00</td><td>5%</td></tr>
+<tr><td>Lip balm</td><td>25</td><td>5.00</td><td>1.20</td><td>0%</td></tr>
+<tr><td>Wax melts</td><td>14</td><td>6.00</td><td>1.50</td><td>0%</td></tr>
+</tbody>
+</table>
+<p>If you gave a discount to only some buyers, enter the average discount across all the items of that product.</p>
+
+<h2>Step 3: revenue, cost of goods and gross profit</h2>
+<pre><code>F8  Revenue:       =ROUND(B8*C8*(1-E8),2)
+G8  Cost of goods: =ROUND(B8*D8,2)
+H8  Gross profit:  =F8-G8
+I8  Margin:        =IF(F8&gt;0,H8/F8,"")</code></pre>
+<p>Copy the row down to row 27. For the large soy candles, 10 &times; 28.00 is 280.00 and 10% off makes the revenue <strong>252.00</strong>. They cost 10 &times; 9.00 = 90.00, so the gross profit is <strong>162.00</strong> and the margin is 162.00 &divide; 252.00 = <strong>64.3%</strong>. At full price the margin would have been 67.9%, which shows how quickly a discount eats into profit: the candles cost the same to make either way.</p>
+
+<h2>Step 4: totals for the day</h2>
+<p>Put the totals in row 29:</p>
+<pre><code>B29  Items sold:     =SUM(B8:B27)
+F29  Revenue:        =SUM(F8:F27)
+G29  Cost of goods:  =SUM(G8:G27)
+H29  Gross profit:   =SUM(H8:H27)
+I29  Margin:         =IF(F29&gt;0,H29/F29,"")</code></pre>
+<p>The six products sell <strong>103</strong> items. At full price they would have brought in 1,209.00, and the discounts take off 40.00, so the revenue is <strong>1,169.00</strong>. The goods cost <strong>372.00</strong>, leaving a gross profit of <strong>797.00</strong> and an average margin of <strong>68.2%</strong>.</p>
+
+<h2>Step 5: card fees, net profit and profit per hour</h2>
+<pre><code>B31  Card fees:        =ROUND(F29*$B$4*$B$3,2)
+B32  Net profit:       =H29-$B$1-$B$2-B31
+B33  Profit per hour:  =IF($B$5&gt;0,ROUND(B32/$B$5,2),"")</code></pre>
+<p>Card sales are 60% of 1,169.00 = 701.40, and 1.9% of that is <strong>13.33</strong>. The net profit is 797.00 &minus; 60.00 &minus; 20.00 &minus; 13.33 = <strong>703.67</strong>. Spread over 8 hours that is <strong>87.96</strong> an hour. The hours matter: a fair that takes two hours of setup and a long drive can earn less per hour than a short evening market with lower sales.</p>
+<p>This profit per hour is not a wage. It does not include the hours spent making the stock, and it leaves out equipment such as a gazebo, table and display, insurance and tax. Treat it as an estimate for comparing events, not as take-home pay.</p>
+
+<h2>Step 6: break-even sales</h2>
+<pre><code>B35  Margin after card fees:  =H29/F29-$B$3*$B$4
+B36  Break-even sales:        =ROUND(($B$1+$B$2)/B35,2)
+B37  Above break-even:        =F29-B36</code></pre>
+<p>Every sale keeps 68.2% as gross profit, and card fees take 60% &times; 1.9% = 1.14% of sales, so the margin after card fees is <strong>67.0%</strong>. The stall fee and travel come to 80.00, so the break-even sales are 80.00 &divide; 0.670 = <strong>119.34</strong>. Anything sold beyond that is profit for the day. Before you book a bigger event, put its fee in B1: a 150.00 pitch needs 170.00 &divide; 0.670 = 253.59 of sales to break even at the same mix of products.</p>
+
+<h2>Step 7: which products earn their space</h2>
+<pre><code>J8  Share of profit:  =IF($H$29&gt;0,H8/$H$29,0)</code></pre>
+<p>Sort the products by column J, or use <code>=SORTBY(A8:J27,J8:J27,-1)</code> in a spare area. The results for the example:</p>
+<table>
+<thead><tr><th>Product</th><th>Revenue</th><th>Gross profit</th><th>Margin</th><th>Share</th></tr></thead>
+<tbody>
+<tr><td>Beeswax candles</td><td>270.00</td><td>189.00</td><td>70.0%</td><td>23.7%</td></tr>
+<tr><td>Large soy candles</td><td>252.00</td><td>162.00</td><td>64.3%</td><td>20.3%</td></tr>
+<tr><td>Handmade soap</td><td>210.00</td><td>156.00</td><td>74.3%</td><td>19.6%</td></tr>
+<tr><td>Gift sets</td><td>228.00</td><td>132.00</td><td>57.9%</td><td>16.6%</td></tr>
+<tr><td>Lip balm</td><td>125.00</td><td>95.00</td><td>76.0%</td><td>11.9%</td></tr>
+<tr><td>Wax melts</td><td>84.00</td><td>63.00</td><td>75.0%</td><td>7.9%</td></tr>
+</tbody>
+</table>
+<p>Gift sets bring in nearly as much as the soy candles but make 30.00 less, because they cost more and carried a discount. Lip balm has the best margin but a small price, so it adds little on its own; it works as an add-on to bigger sales.</p>
+
+<h2>Comparing events across the season</h2>
+<p>Copy the sheet once per event and keep a summary tab with one row per event, in columns A to H: event, date, revenue, gross profit, fees, net profit, hours and profit per hour. <code>=AVERAGEIFS(H:H,A:A,"Spring fair")</code> gives the average profit per hour for one recurring event, and a simple line chart of net profit by date shows which markets are worth booking again.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting the takings as profit.</strong> The cash tin includes the cost of every item you sold.</li>
+<li><strong>Forgetting setup time.</strong> Arriving at seven for a ten o'clock opening is part of the day.</li>
+<li><strong>Leaving out card fees.</strong> They are small per sale but grow with a busy day.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What Excel formula gives the revenue for each product after a discount?</h3>
+<p>With the quantity in B8, the price in C8 and the discount in E8 as a percentage, use =ROUND(B8*C8*(1-E8),2). Ten large soy candles at 28.00 with 10% off give 10 x 28.00 x 0.90 = 252.00. With no discount the same formula returns the full price times the quantity, so 18 beeswax candles at 15.00 give 270.00.</p>
+<h3>How do I calculate the net profit of a market day in Excel?</h3>
+<p>Total the gross profit, then take off the stall fee, travel and card fees: =H29-$B$1-$B$2-B31, where H29 is the gross profit, B1 the stall fee, B2 the travel and B31 the card fees. In the example that is 797.00 - 60.00 - 20.00 - 13.33 = 703.67. Divide by the hours in B5 with =IF($B$5&gt;0,ROUND(B32/$B$5,2),"") to get 87.96 an hour.</p>
+<h3>How do I work out the break-even sales for a stall in Excel?</h3>
+<p>Divide the stall fee and travel by the margin you keep after card fees: =ROUND(($B$1+$B$2)/(H29/F29-$B$3*$B$4),2). The average margin is 797.00 / 1,169.00 = 68.2%, card fees take 60% x 1.9% = 1.14%, so the margin after card fees is 67.0% and the break-even sales are 80.00 / 0.670 = 119.34.</p>
+<h3>Which products make the most money at a craft fair?</h3>
+<p>Look at the gross profit per product, not the revenue. Add a share column with =IF($H$29&gt;0,H8/$H$29,0) and sort by it. In the example beeswax candles bring in 270.00 and make 189.00, or 23.7% of the gross profit, while gift sets bring in 228.00 but make only 132.00 because they cost more and were discounted.</p>
+<h2>Check the numbers in seconds</h2>
+<p>To try other prices, fees or hours without building the sheet, use the free <a href="../tools/market-stall-profit-calculator.html">Market Stall Profit Calculator</a>. To log every market day, stock, sales by product and the season's totals in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="stall">Market Stall &amp; Craft Fair Sales Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The products and figures are an illustrative example. Profit figures here are estimates for planning; they do not include your making time, equipment, insurance or tax, and you should check what suits your own business.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="how-to-do-daily-cash-up-till-reconciliation-excel.html">a daily cash up in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, the <a href="../tools/handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
