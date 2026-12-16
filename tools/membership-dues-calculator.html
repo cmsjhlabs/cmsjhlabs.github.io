@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership Dues Calculator: Track Club Fees Owed</title>
+<meta name="description" content="Free membership dues calculator: up to 40 members on annual, monthly or concession plans, with amount due to date, outstanding, status and collection rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/membership-dues-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Membership Dues Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free membership dues calculator: up to 40 members on annual, monthly or concession plans, with amount due to date, outstanding, status and collection rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/membership-dues-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Membership Dues Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/membership-dues-calculator.html",
+ "description": "Free membership dues calculator: up to 40 members on annual, monthly or concession plans, with amount due to date, outstanding, status and collection rate.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you work out membership dues owed part-way through the year?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up what the member has been billed so far and subtract what they have paid. An annual plan is billed in full from month 1, so a 240 annual fee is 240 due. A monthly plan is billed each month, so 25 x 6 months = 150 due after six months, and a concession plan at 12 a month is 12 x 6 = 72. A monthly member who has paid 100 owes 150 - 100 = 50."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the collection rate worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Collection rate is the money paid toward what is due, divided by the total due to date. In the example the due to date is 1,536 and 1,000 has been paid toward it, so the rate is 1,000 / 1,536 = 65.1%. Money paid ahead is left out of the rate, so a member who paid 175 against 150 due counts as 150 and their 25 of credit does not hide anyone else's arrears."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the projected shortfall for the year estimated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is an estimate that assumes the rest of the year is collected at the same rate as so far. Expected dues for the year are 720 annual + 1,200 monthly + 432 concession = 2,352. At a 65.1% collection rate the year would bring in 2,352 x 1,000 / 1,536 = 1,531.25, a projected shortfall of 820.75. Chasing the 536 already outstanding is the quickest way to improve it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do the Paid, Part and Overdue statuses mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Paid means the member has paid at least what is due to date, even if they are ahead. Part means they have paid something but less than is due, such as 100 against 150 due. Overdue means nothing has been paid but something is due, such as an annual member who owes the whole 240. In the example 5 members are Paid, 2 are Part and 3 are Overdue."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Membership Dues Calculator</h1>
+<p>Check who has paid and who still owes for a club, association or gym. Set the fee for each plan (annual, monthly and concession), say how many months of the year have passed and list up to 40 members with their plan and the amount they have paid so far. The calculator gives the amount due to date for each member, what is outstanding, a Paid, Part or Overdue status, the collection rate, the expected total for the year against what has been collected and an estimate of the projected shortfall. Works in any currency.</p>
+<section class="tool" aria-label="Membership dues calculator">
+<h3>1. Fees and timing</h3>
+<div class="grid2">
+<div><label for="feeAnnual">Annual plan: fee for the year</label><input id="feeAnnual" type="number" min="0" step="any" inputmode="decimal" value="240"></div>
+<div><label for="feeMonthly">Monthly plan: fee per month</label><input id="feeMonthly" type="number" min="0" step="any" inputmode="decimal" value="25"></div>
+<div><label for="feeConcession">Concession plan: fee per month</label><input id="feeConcession" type="number" min="0" step="any" inputmode="decimal" value="12"></div>
+<div><label for="months">Months of the year elapsed (1 to 12)</label><input id="months" type="number" min="1" max="12" step="1" inputmode="numeric" value="6"></div>
+</div>
+<h3>2. Members (up to 40)</h3>
+<p class="meta">A row counts once it has a name or an amount paid. Annual members owe the whole fee from month 1; monthly and concession members owe their monthly fee for each month elapsed. Enter the total paid so far this year.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Name</th><th>Plan</th><th>Paid so far</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear members</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oRate">-</b><span id="lRate">Collection rate</span></div>
+<div><b id="oOut">-</b><span id="lOut">Outstanding</span></div>
+<div><b id="oColl">-</b><span id="lColl">Collected so far</span></div>
+<div><b id="oYear">-</b><span id="lYear">Expected for the year</span></div>
+<div><b id="oShort">-</b><span id="lShort">Projected shortfall (estimate)</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Name</th><th>Plan</th><th>Due to date</th><th>Paid</th><th>Outstanding</th><th>Status</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Due to date</strong> = the annual fee for an annual member, or the monthly (or concession) fee &times; months elapsed.</li>
+<li><strong>Outstanding</strong> = due to date &minus; paid, never below 0. Anything paid above what is due is shown as credit.</li>
+<li><strong>Status</strong>: <em>Paid</em> when paid is at least the amount due, <em>Part</em> when some but not all is paid, <em>Overdue</em> when nothing is paid and something is due.</li>
+<li><strong>Collection rate</strong> = the total paid toward what is due (credit not counted) &divide; total due to date.</li>
+<li><strong>Expected for the year</strong> = the annual fee, or 12 &times; the monthly or concession fee, added up for every member.</li>
+<li><strong>Projected shortfall (estimate)</strong> = expected for the year &times; (1 &minus; collection rate). It assumes the rest of the year is collected at the same rate as so far.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Fees are 240 a year, 25 a month and 12 a month for concessions, and six months have passed. Ten members: three annual, four monthly and three concession. Everyone is billed 3 &times; 240 + 4 &times; 150 + 3 &times; 72 = <strong>1,536</strong> to date and 3 &times; 240 + 4 &times; 300 + 3 &times; 144 = <strong>2,352</strong> for the year. Members have paid 1,025 in total, of which 1,000 counts toward what is due (Ivan paid 175 against 150, so 25 is credit). The collection rate is 1,000 / 1,536 = <strong>65.1%</strong> and <strong>536</strong> is outstanding: Ben owes 240 and Eli 150 (both Overdue), Jo 72 (Overdue), Dev 50 and Gus 24 (Part). At the same rate the year would collect 1,531.25, a projected shortfall of about <strong>820.75</strong>.</p>
+<p class="meta">This is an estimate to help you chase payments, not accounting or legal advice. It treats each member as billed from month 1 and ignores joining part-way through the year, refunds and late fees. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same tracker in a spreadsheet, read <a href="../posts/how-to-track-club-membership-dues-excel.html">how to track club membership dues in Excel</a>. For other money a club handles, see the <a href="petty-cash-calculator.html">petty cash calculator</a> and the <a href="cash-drawer-till-count-calculator.html">cash drawer and till count calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you work out membership dues owed part-way through the year?</h3>
+<p>Add up what the member has been billed so far and subtract what they have paid. An annual plan is billed in full from month 1, so a 240 annual fee is 240 due. A monthly plan is billed each month, so 25 x 6 months = 150 due after six months, and a concession plan at 12 a month is 12 x 6 = 72. A monthly member who has paid 100 owes 150 - 100 = 50.</p>
+<h3>How is the collection rate worked out?</h3>
+<p>Collection rate is the money paid toward what is due, divided by the total due to date. In the example the due to date is 1,536 and 1,000 has been paid toward it, so the rate is 1,000 / 1,536 = 65.1%. Money paid ahead is left out of the rate, so a member who paid 175 against 150 due counts as 150 and their 25 of credit does not hide anyone else's arrears.</p>
+<h3>How is the projected shortfall for the year estimated?</h3>
+<p>It is an estimate that assumes the rest of the year is collected at the same rate as so far. Expected dues for the year are 720 annual + 1,200 monthly + 432 concession = 2,352. At a 65.1% collection rate the year would bring in 2,352 x 1,000 / 1,536 = 1,531.25, a projected shortfall of 820.75. Chasing the 536 already outstanding is the quickest way to improve it.</p>
+<h3>What do the Paid, Part and Overdue statuses mean?</h3>
+<p>Paid means the member has paid at least what is due to date, even if they are ahead. Part means they have paid something but less than is due, such as 100 against 150 due. Overdue means nothing has been paid but something is due, such as an annual member who owes the whole 240. In the example 5 members are Paid, 2 are Part and 3 are Overdue.</p>
+<p>To keep a full member list, record every payment as it arrives and see who is overdue in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="dues">Club Membership Dues Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-club-membership-dues-excel.html">how to track club membership dues in Excel</a>, <a href="../posts/how-to-reconcile-petty-cash-cash-count-sheet-excel.html">how to reconcile petty cash</a>, <a href="../posts/excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, the <a href="petty-cash-calculator.html">petty cash calculator</a>, the <a href="cash-drawer-till-count-calculator.html">cash drawer and till count calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="dues-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=DuesCalc,D=C.DEFAULTS,IDS=['feeAnnual','feeMonthly','feeConcession','months'],OUT=['oRate','oOut','oColl','oYear','oShort'];
+var LBL={feeAnnual:'the annual fee (0 or more)',feeMonthly:'the monthly fee (0 or more)',feeConcession:'the concession fee (0 or more)',months:'the months elapsed (a whole number from 1 to 12)',members:'the members (enter at least one name or amount paid)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p1(n){return n==null?'-':(Math.round(n*10)/10).toLocaleString(undefined,{maximumFractionDigits:1})+'%'}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');
+var td=document.createElement('td'),inp=document.createElement('input');inp.id='n'+i;inp.type='text';inp.setAttribute('aria-label','Member '+(i+1)+' name');td.appendChild(inp);tr.appendChild(td);
+td=document.createElement('td');var sel=document.createElement('select');sel.id='p'+i;sel.setAttribute('aria-label','Member '+(i+1)+' plan');[['monthly','Monthly'],['annual','Annual'],['concession','Concession']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];sel.appendChild(op)});td.appendChild(sel);tr.appendChild(td);
+td=document.createElement('td');inp=document.createElement('input');inp.id='a'+i;inp.type='number';inp.min='0';inp.step='any';inp.inputMode='decimal';inp.setAttribute('aria-label','Member '+(i+1)+' paid so far');td.appendChild(inp);tr.appendChild(td);lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={members:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.members.push({name:$('n'+i).value,plan:$('p'+i).value,paid:$('a'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^member\d/.test(e)?'member '+e.slice(6)+' (amount paid of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oRate').textContent=p1(r.rate);$('lRate').textContent=r.rate==null?'Collection rate (nothing due yet)':'Collection rate (paid toward what is due, '+f(r.dueToDate)+' due to date)';
+$('oOut').textContent=f(r.outstanding);$('lOut').textContent='Outstanding ('+r.counts.Paid+' paid, '+r.counts.Part+' part, '+r.counts.Overdue+' overdue)';
+$('oColl').textContent=f(r.collected);$('lColl').textContent='Collected so far'+(r.credit?' (includes '+f(r.credit)+' paid ahead)':'');
+$('oYear').textContent=f(r.expectedYear);$('lYear').textContent='Expected for the year ('+r.count+(r.count===1?' member)':' members)');
+$('oShort').textContent=f(r.shortfall);$('lShort').textContent='Projected shortfall (estimate, at the current collection rate)';
+r.members.forEach(function(x){var tr=document.createElement('tr');[x.name,x.planLabel,f(x.due),f(x.paid),f(x.outstanding),x.status].forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+var tr=document.createElement('tr');['Total ('+r.count+')','',f(r.dueToDate),f(r.collected),f(r.outstanding),''].forEach(function(t){cell(tr,t)});tf.appendChild(tr);
+$('note').textContent='After '+r.months+(r.months===1?' month ':' months ')+'the amount due to date is '+f(r.dueToDate)+' of '+f(r.expectedYear)+' for the year. '+(r.outstanding>0?f(r.outstanding)+' is outstanding; at the current rate the year would collect about '+f(r.projectedCollected)+'. ':'Nobody owes anything yet. ')+'This is an estimate, not accounting advice.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.members||[])[i]||{};$('n'+i).value=x.name||'';$('p'+i).value=x.plan||'monthly';$('a'+i).value=x.paid==null?'':x.paid}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({members:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

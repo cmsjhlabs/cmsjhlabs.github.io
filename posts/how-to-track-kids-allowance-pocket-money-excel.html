@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Kids' Allowance (Pocket Money) in Excel</title>
+<meta name="description" content="Track kids' allowance in Excel: base pocket money plus extra per chore, a save, spend and give split, simple interest on savings and a week-by-week balance.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-kids-allowance-pocket-money-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Kids' Allowance (Pocket Money) in Excel | JH Labs">
+<meta property="og:description" content="Track kids' allowance in Excel: base pocket money plus extra per chore, a save, spend and give split, simple interest on savings and a week-by-week balance.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-kids-allowance-pocket-money-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Kids' Allowance (Pocket Money) in Excel",
+ "description": "Track kids' allowance in Excel: base pocket money plus extra per chore, a save, spend and give split, simple interest on savings and a week-by-week balance.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-kids-allowance-pocket-money-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for weekly allowance with chores?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the base allowance in B9, chores done per week in C9 and the extra per chore in B1, use =B9+C9*$B$1. A base of 10 and 4 chores at 0.50 is 10 + 4 x 0.50 = 12.00 a week. Over 12 weeks multiply by the number of weeks in B6: 12.00 x 12 = 144.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I split an allowance into save, spend and give in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the percentages in B2 (save), B3 (spend) and B4 (give), then use =ROUND(D9*$B$2,2) for saved and =ROUND(D9*$B$4,2) for given, and let spend be what is left: =D9-E9-F9. For 12.00 a week at 50%, 40% and 10% that is 6.00 saved, 1.20 given and 4.80 spent, so the three always add up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add simple interest on savings in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If you pay interest on the money saved, the total over the weeks is the weekly saving times W x (W - 1) / 2, times the yearly rate, divided by 52. With 6.00 saved a week for 12 weeks at 5%, that is =ROUND(6*12*11/2*0.05/52,2) = 396 x 0.05 / 52 = 0.38, so the savings balance is 72.00 + 0.38 = 72.38."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show the balance week by week?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In a table with the week number in A2 down, use =$E$9*A2+ROUND($E$9*A2*(A2-1)/2*$B$5/52,2) for the savings balance. For 6.00 saved a week at 5% that gives 6.00 after week 1, 24.03 after week 4, 48.16 after week 8 and 72.38 after week 12."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Kids' Allowance (Pocket Money) in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Pocket money works best when it is predictable and visible. A child who can see that a base allowance plus a few chores earns a known amount each week, and that part of it goes to saving, part to spending and part to giving, learns more from the sheet than from any lecture. For the parent, the sheet settles the usual arguments about who is owed what. This guide builds a small allowance tracker in Excel for up to four children, with an extra amount per chore, a save, spend and give split, optional simple interest on savings and a week-by-week balance.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/kids-allowance-calculator.html">Kids Allowance Calculator</a> takes each child's base allowance and chores per week, the extra per chore, the split, the number of weeks and an optional interest rate, and gives what each child earns, saves, spends and gives, with a week-by-week table.</p></aside>
+
+<h2>The example family</h2>
+<p>Three children get a weekly base allowance and an extra <strong>0.50</strong> for each chore they do. Mia has a base of 10 and does about 4 chores a week. Noah has a base of 6 and does 2. Zoe has a base of 5 and does 1. Everything is split <strong>50% save, 40% spend and 10% give</strong>, and the parents pay <strong>5% a year</strong> simple interest on the savings. The plan covers 12 weeks.</p>
+
+<h2>Step 1: the settings</h2>
+<p>Put the settings in B1:B6 at the top of the sheet. Store the percentages as real percentages (type 50%, not 50) so they can be multiplied directly.</p>
+<pre><code>B1  Extra per chore:   0.50
+B2  Save %:            50%
+B3  Spend %:           40%
+B4  Give %:            10%
+B5  Interest a year:   5%
+B6  Weeks:             12</code></pre>
+<p>Add a check cell so the split cannot drift: <code>=IF(ROUND(B2+B3+B4,6)=1,"OK","Split must be 100%")</code>.</p>
+
+<h2>Step 2: what each child earns a week</h2>
+<p>List each child from row 9: name in A, base allowance in B and chores done per week in C. Then:</p>
+<pre><code>D9   Earned per week:   =B9+C9*$B$1
+E9   Saved:             =ROUND(D9*$B$2,2)
+F9   Given:             =ROUND(D9*$B$4,2)
+G9   Spent:             =D9-E9-F9</code></pre>
+<p>Mia earns 10 + 4 &times; 0.50 = <strong>12.00</strong> a week: 6.00 saved, 1.20 given and 4.80 spent. Noah earns 6 + 2 &times; 0.50 = <strong>7.00</strong>: 3.50, 0.70 and 2.80. Zoe earns 5 + 1 &times; 0.50 = <strong>5.50</strong>: 2.75, 0.55 and 2.20. Spent is the remainder rather than its own percentage, so rounding can never leave a cent unaccounted for. With a 33/34/33 split of 7.00, saved and given are each 2.31 and spent is 7.00 &minus; 4.62 = 2.38.</p>
+<p>For chores that vary, use the average in C, or keep a weekly log with a tick per chore and use <code>=COUNTIF(range,"x")</code> in place of C9.</p>
+
+<h2>Step 3: totals over the weeks</h2>
+<pre><code>H9   Earned:    =D9*$B$6
+I9   Saved:     =E9*$B$6
+J9   Spent:     =G9*$B$6
+K9   Given:     =F9*$B$6</code></pre>
+<p>Over 12 weeks Mia earns 12 &times; 12 = <strong>144.00</strong>, saves 72.00, spends 57.60 and gives 14.40. Noah earns 84.00 and saves 42.00, spends 33.60 and gives 8.40. Zoe earns 66.00, saves 33.00, spends 26.40 and gives 6.60. The family pays out <strong>294.00</strong> in total.</p>
+
+<h2>Step 4: simple interest on the savings</h2>
+<p>Many families top up savings as a reward for not spending them. Simple interest is easy to explain: each week the parent pays the yearly rate divided by 52 on the money saved so far, and the interest itself does not earn more interest. Because the saved balance before week W is the weekly saving times 0, 1, 2 and so on, the balances add up to <code>weekly saving &times; W &times; (W &minus; 1) / 2</code>.</p>
+<pre><code>L9   Interest:   =ROUND(E9*$B$6*($B$6-1)/2*$B$5/52,2)
+M9   Balance:    =I9+L9</code></pre>
+<p>For Mia the balances before each week are 0, 6, 12 and so on up to 66, which add up to 6 &times; 12 &times; 11 / 2 = 396. The interest is 396 &times; 0.05 / 52 = 0.3808, so <strong>0.38</strong>, and her savings balance is 72.00 + 0.38 = <strong>72.38</strong>. Noah's interest is 231 &times; 0.05 / 52 = 0.22, giving 42.22, and Zoe's is 181.50 &times; 0.05 / 52 = 0.17, giving 33.17. Together the interest costs the parents 0.77. If your bank or your own rule pays interest differently, change the formula and keep the note beside it.</p>
+
+<h2>Step 5: a balance for every week</h2>
+<p>On a second sheet, put the week numbers in A2:A13 and one column per child. For Mia's savings balance with interest, with her weekly saving in Sheet1!E9:</p>
+<pre><code>B2  Savings balance:  =Sheet1!$E$9*A2+ROUND(Sheet1!$E$9*A2*(A2-1)/2*Sheet1!$B$5/52,2)
+C2  Earned so far:    =Sheet1!$D$9*A2</code></pre>
+<table>
+<thead><tr><th>Week</th><th>Earned</th><th>Saved</th><th>Interest</th><th>Savings balance</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>12.00</td><td>6.00</td><td>0.00</td><td>6.00</td></tr>
+<tr><td>4</td><td>48.00</td><td>24.00</td><td>0.03</td><td>24.03</td></tr>
+<tr><td>8</td><td>96.00</td><td>48.00</td><td>0.16</td><td>48.16</td></tr>
+<tr><td>12</td><td>144.00</td><td>72.00</td><td>0.38</td><td>72.38</td></tr>
+</tbody>
+</table>
+<p>Week 4 is 6 &times; 4 &times; 3 / 2 = 36, then 36 &times; 0.05 / 52 = 0.0346, so 0.03. A line chart of the balance column is a satisfying picture for a child: the line climbs a little faster each week.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Typing 50 instead of 50%.</strong> Format B2:B5 as percentages and the formulas stay simple.</li>
+<li><strong>Splits that do not add to 100.</strong> Keep the check cell and let spend be the remainder.</li>
+<li><strong>Paying extra for everything.</strong> Keep the base for ordinary family jobs and pay the extra only for the chores you choose, or the allowance turns into a wage.</li>
+<li><strong>Forgetting to record what was actually paid.</strong> A column for the amount handed over each week lets you compare it with the plan.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for weekly allowance with chores?</h3>
+<p>With the base allowance in B9, chores done per week in C9 and the extra per chore in B1, use =B9+C9*$B$1. A base of 10 and 4 chores at 0.50 is 10 + 4 x 0.50 = 12.00 a week. Over 12 weeks multiply by the number of weeks in B6: 12.00 x 12 = 144.00.</p>
+<h3>How do I split an allowance into save, spend and give in Excel?</h3>
+<p>Put the percentages in B2 (save), B3 (spend) and B4 (give), then use =ROUND(D9*$B$2,2) for saved and =ROUND(D9*$B$4,2) for given, and let spend be what is left: =D9-E9-F9. For 12.00 a week at 50%, 40% and 10% that is 6.00 saved, 1.20 given and 4.80 spent, so the three always add up.</p>
+<h3>How do I add simple interest on savings in Excel?</h3>
+<p>If you pay interest on the money saved, the total over the weeks is the weekly saving times W x (W - 1) / 2, times the yearly rate, divided by 52. With 6.00 saved a week for 12 weeks at 5%, that is =ROUND(6*12*11/2*0.05/52,2) = 396 x 0.05 / 52 = 0.38, so the savings balance is 72.00 + 0.38 = 72.38.</p>
+<h3>How do I show the balance week by week?</h3>
+<p>In a table with the week number in A2 down, use =$E$9*A2+ROUND($E$9*A2*(A2-1)/2*$B$5/52,2) for the savings balance. For 6.00 saved a week at 5% that gives 6.00 after week 1, 24.03 after week 4, 48.16 after week 8 and 72.38 after week 12.</p>
+
+<h2>Plan it in seconds</h2>
+<p>To test different amounts without building the sheet, use the free <a href="../tools/kids-allowance-calculator.html">Kids Allowance Calculator</a>. To share out the jobs first, try the <a href="../tools/chore-rotation-calculator.html">cleaning schedule and chore rotation generator</a>. To keep each child's allowance, chores, savings goals and balance in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="allowance">Kids Allowance &amp; Pocket Money Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The family and its figures are an illustrative example. This is an arithmetic method, not financial advice, and every amount is only a plan: set the rules that suit your own family.</p>
+
+<aside class="note"><p>Related: <a href="compound-interest-formula-monthly-contributions.html">the compound interest formula</a>, <a href="excel-percentage-formulas-increase-of-total.html">percentage formulas in Excel</a>, <a href="sinking-funds-excel-savings-goals-monthly-amount.html">sinking funds and savings goals</a>, <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding in Excel</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF examples</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

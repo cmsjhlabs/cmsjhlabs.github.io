@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make a Punch List (Snag List) Tracker in Excel</title>
+<meta name="description" content="Build a punch list or snag list tracker in Excel: dropdowns, percent complete, open items by trade with COUNTIFS, cost of open items and days to close.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-make-punch-list-snag-list-tracker-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Punch List (Snag List) Tracker in Excel | JH Labs">
+<meta property="og:description" content="Build a punch list or snag list tracker in Excel: dropdowns, percent complete, open items by trade with COUNTIFS, cost of open items and days to close.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-make-punch-list-snag-list-tracker-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Punch List (Snag List) Tracker in Excel",
+ "description": "Build a punch list or snag list tracker in Excel: dropdowns, percent complete, open items by trade with COUNTIFS, cost of open items and days to close.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-make-punch-list-snag-list-tracker-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for percent complete on a punch list?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the statuses in F5:F34, the total items in I2 and the done items in I3, use =COUNTA(B5:B34) for the total, =COUNTIF(F5:F34,\"Done\") for done and =IF(I2=0,0,I3/I2) for percent complete, formatted as a percentage. The example gives 5 / 12 = 41.7%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count open items by trade in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "List each trade in K5:K9 and use =COUNTIFS($D$5:$D$34,K5,$F$5:$F$34,\"<>Done\"). It counts the rows for that trade whose status is anything other than Done. In the example that gives Tiler 2, Carpenter 2, Painter 1, Electrician 1 and Plumber 1."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add up the cost of the items still open?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use SUMIFS with a not-equal criterion: =SUMIFS(G5:G34,F5:F34,\"<>Done\"). Items marked Done are left out and blank costs count as zero. The example comes to 745 of 1,400 in total estimated fix costs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I estimate days to close in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the days since the walk-through in I9 and use =IF(I5=0,0,IF(I3=0,\"n/a\",ROUNDUP(I5/(I3/I9),0))). With 7 open items, 5 done and 4 days elapsed, the pace is 1.25 items a day and the result is ROUNDUP(5.6,0) = 6 days."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Punch List (Snag List) Tracker in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>A punch list, called a snag list in many countries, is the list of small defects and unfinished jobs found at the end of a build, renovation or fit-out: a cracked tile, a door that will not latch, a dripping tap. The work is rarely hard. The trouble is keeping track of who owes what, which items matter most and how close you are to handover. This guide builds a one-sheet tracker in Excel with dropdown lists, percent complete, open items by trade, the cost of what is left and a rough estimate of the days to close. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/punch-list-snag-list-progress-calculator.html">Punch List / Snag List Progress Calculator</a> takes up to 30 items with area, trade, priority, status and cost, and gives the percent complete, open items by trade, open high-priority items, the cost of open items and the estimated days to close.</p></aside>
+
+<h2>The example list</h2>
+<p>A small renovation has <strong>12</strong> items after the walk-through, four each of High, Medium and Low priority. Five are Done, two are In progress and five are Open. It is day 4 since the walk-through, and each item has an estimated cost to fix, except one scuffed wall left blank. Trades involved are the tiler, carpenter, painter, electrician and plumber.</p>
+
+<h2>Step 1: lay out the list</h2>
+<p>Start the list in row 5 under a header row, one item per row, with room for 30 items (rows 5 to 34): A number, B item, C area, D trade, E priority, F status, G estimated cost to fix. Number the items with <code>=ROW()-4</code> in column A so they renumber if you sort. Keep one item per row and one trade per item, so that the counts later are clean; if a defect needs two trades, split it into two items.</p>
+<p>Select E5:E34, choose Data, Data Validation, List, and type <code>High,Med,Low</code>. Do the same for F5:F34 with <code>Open,In progress,Done</code>. Dropdowns matter more than they seem: a typo such as "Don" or "Done " silently drops an item out of every count below.</p>
+
+<h2>Step 2: the headline numbers</h2>
+<p>Put the summary in I2:I6, to the right of the list:</p>
+<pre><code>I2  Total items:    =COUNTA(B5:B34)
+I3  Done:           =COUNTIF(F5:F34,"Done")
+I4  In progress:    =COUNTIF(F5:F34,"In progress")
+I5  Not done:       =I2-I3
+I6  % complete:     =IF(I2=0,0,I3/I2)</code></pre>
+<p>The example has 12 items, 5 done and 2 in progress, so 7 are not done and the list is 5 / 12 = <strong>41.7%</strong> complete. Counting In progress as not done is deliberate: an item is either closed or it is not, and half-finished work is the main reason handover dates slip. Format I6 as a percentage.</p>
+
+<h2>Step 3: progress by priority</h2>
+<p>Write High, Med and Low in K2:K4, then add three columns:</p>
+<pre><code>L2  Items:      =COUNTIF($E$5:$E$34,K2)
+M2  Done:       =COUNTIFS($E$5:$E$34,K2,$F$5:$F$34,"Done")
+N2  % done:     =IF(L2=0,0,M2/L2)
+O2  Not done:   =COUNTIFS($E$5:$E$34,K2,$F$5:$F$34,"&lt;&gt;Done")</code></pre>
+<table>
+<thead><tr><th>Priority</th><th>Items</th><th>Done</th><th>% done</th><th>Not done</th></tr></thead>
+<tbody>
+<tr><td>High</td><td>4</td><td>1</td><td>25.0%</td><td>3</td></tr>
+<tr><td>Med</td><td>4</td><td>2</td><td>50.0%</td><td>2</td></tr>
+<tr><td>Low</td><td>4</td><td>2</td><td>50.0%</td><td>2</td></tr>
+</tbody>
+</table>
+<p>Overall progress can look healthy while the important items lag. Here the list is 41.7% complete but only 1 of 4 High items is closed, which is the number to watch. The criterion <code>"&lt;&gt;Done"</code> means "anything other than Done", so it also catches Open and In progress rows.</p>
+
+<h2>Step 4: open items by trade</h2>
+<p>List each trade once in K8:K12 (Tiler, Carpenter, Painter, Electrician, Plumber). In Microsoft 365 you can generate the list with <code>=UNIQUE(D5:D34)</code>. Then count what each trade still owes and the cost of it:</p>
+<pre><code>L8  Not done:   =COUNTIFS($D$5:$D$34,K8,$F$5:$F$34,"&lt;&gt;Done")
+M8  Cost:       =SUMIFS($G$5:$G$34,$D$5:$D$34,K8,$F$5:$F$34,"&lt;&gt;Done")</code></pre>
+<p>In the example the Tiler and the Carpenter each have 2 items left, and the Painter, Electrician and Plumber have 1 each. This is the list to send to each trade, and the one to chase: sort it largest first and start with the trade holding the most open work.</p>
+
+<h2>Step 5: open high-priority items and cost</h2>
+<pre><code>I8   Open high-priority:   =COUNTIFS(E5:E34,"High",F5:F34,"&lt;&gt;Done")
+I9   Cost of open items:  =SUMIFS(G5:G34,F5:F34,"&lt;&gt;Done")
+I10  Total cost:          =SUM(G5:G34)</code></pre>
+<p>Three High items are still open (the cracked floor tile, the dripping tap and the flickering light), and the estimated cost of all open items is 180 + 60 + 220 + 150 + 45 + 90 + 0 = <strong>745</strong> out of a total of 1,400. The blank cost on the scuffed wall counts as zero, so fill it in once you have a quote; a blank looks the same as a free fix. These are estimates, so treat the total as a planning figure, not a quote.</p>
+<p>To make the problem rows stand out, select A5:G34, choose Conditional Formatting, New Rule, Use a formula, and enter <code>=AND($E5="High",$F5&lt;&gt;"Done")</code> with a red fill. Add a second rule, <code>=$F5="Done"</code>, with grey text so closed items fade into the background.</p>
+
+<h2>Step 6: a simple days-to-close estimate</h2>
+<p>Put the walk-through date in I12 and the days elapsed in I13 with <code>=TODAY()-I12</code> (type 4 if you only want the example). The pace is the number of items closed so far divided by the days elapsed, and the days left are the open items divided by that pace:</p>
+<pre><code>I14  Items closed a day:  =IF(I13&gt;0,I3/I13,0)
+I15  Days to close:       =IF(I5=0,0,IF(I3=0,"n/a",ROUNDUP(I5/(I3/I13),0)))</code></pre>
+<p>Five items in 4 days is 1.25 a day, so 7 / 1.25 = 5.6, and ROUNDUP makes it <strong>6 days</strong>. If nothing has been closed yet there is no pace to work from, so the formula shows "n/a" instead of a divide-by-zero error. It is only a rough guide: the first items closed are usually the quick ones, and the last few often depend on deliveries or inspections. For a likely date, <code>=WORKDAY(TODAY(),I15)</code> skips weekends.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Vague items.</strong> "Fix bathroom" cannot be closed. Write one defect, one location and one trade per row.</li>
+<li><strong>No owner.</strong> An item without a trade is nobody's job. The tracker shows a blank trade in the counts, which is the prompt to assign it.</li>
+<li><strong>Closing items without a check.</strong> Add a column for who signed the item off and the date, so Done means someone looked.</li>
+<li><strong>Letting the list grow silently.</strong> Add new items as they appear and keep their dates; falling percent complete after a new walk-through is information, not a mistake.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for percent complete on a punch list?</h3>
+<p>With the statuses in F5:F34, the total items in I2 and the done items in I3, use =COUNTA(B5:B34) for the total, =COUNTIF(F5:F34,"Done") for done and =IF(I2=0,0,I3/I2) for percent complete, formatted as a percentage. The example gives 5 / 12 = 41.7%.</p>
+<h3>How do I count open items by trade in Excel?</h3>
+<p>List each trade in K5:K9 and use =COUNTIFS($D$5:$D$34,K5,$F$5:$F$34,"&lt;&gt;Done"). It counts the rows for that trade whose status is anything other than Done. In the example that gives Tiler 2, Carpenter 2, Painter 1, Electrician 1 and Plumber 1.</p>
+<h3>How do I add up the cost of the items still open?</h3>
+<p>Use SUMIFS with a not-equal criterion: =SUMIFS(G5:G34,F5:F34,"&lt;&gt;Done"). Items marked Done are left out and blank costs count as zero. The example comes to 745 of 1,400 in total estimated fix costs.</p>
+<h3>How do I estimate days to close in Excel?</h3>
+<p>Put the days since the walk-through in I9 and use =IF(I5=0,0,IF(I3=0,"n/a",ROUNDUP(I5/(I3/I9),0))). With 7 open items, 5 done and 4 days elapsed, the pace is 1.25 items a day and the result is ROUNDUP(5.6,0) = 6 days.</p>
+
+<h2>Check a list in seconds</h2>
+<p>To see where a punch list stands without building the sheet, use the free <a href="../tools/punch-list-snag-list-progress-calculator.html">Punch List / Snag List Progress Calculator</a>. To keep every item with its dates, trade, priority, cost and sign-off, with a summary by trade and a printable sheet for each trade, the <a href="https://jhlabs.gumroad.com/" data-product="punch">Construction Punch List &amp; Snag Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The renovation and its figures are an illustrative example. The costs and days are estimates for planning, not quotes or a promise of a handover date.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">job costs in Excel</a>, <a href="home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a home renovation budget in Excel</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS examples</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

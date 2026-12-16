@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Sales Tax (VAT/GST) Collected and Paid in Excel</title>
+<meta name="description" content="Track sales tax, VAT or GST in Excel: tax-inclusive or exclusive amounts, tax collected vs paid with SUMIFS, net payable or refundable, add and remove tax.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-sales-tax-vat-gst-collected-paid-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Sales Tax (VAT/GST) Collected and Paid in Excel | JH Labs">
+<meta property="og:description" content="Track sales tax, VAT or GST in Excel: tax-inclusive or exclusive amounts, tax collected vs paid with SUMIFS, net payable or refundable, add and remove tax.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-sales-tax-vat-gst-collected-paid-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Sales Tax (VAT/GST) Collected and Paid in Excel",
+ "description": "Track sales tax, VAT or GST in Excel: tax-inclusive or exclusive amounts, tax collected vs paid with SUMIFS, net payable or refundable, add and remove tax.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-sales-tax-vat-gst-collected-paid-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula to remove sales tax or VAT from a price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the rate in a cell named Rate (10% stored as 0.10) and a tax-inclusive price in A2, the price before tax is =ROUND(A2/(1+Rate),2) and the tax is =A2-B2 when B2 holds that result. For 119.99 at 10% that gives 109.08 and 10.91. To add tax instead, use =ROUND(A2*(1+Rate),2): 250 becomes 275."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total tax collected and tax paid in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep one log with a Type column (Sale or Purchase) and a tax column, then use SUMIFS: =SUMIFS(Log!F:F,Log!B:B,\"Sale\") for tax collected and =SUMIFS(Log!F:F,Log!B:B,\"Purchase\") for tax paid. In the example the two totals are 2,500 and 900."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show whether I owe tax or am owed a refund in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract tax paid from tax collected, =B3-B4, then label the result with =IF(B5>0,\"Payable\",IF(B5<0,\"Refundable\",\"Nil\")). Collected 2,500 less paid 900 is 1,600 Payable; if paid were 4,000 the result would be -1,500 and the label would say Refundable."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total the tax for one month or quarter in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the first day of the period in B8 and add date criteria to SUMIFS: =SUMIFS(Log!F:F,Log!B:B,\"Sale\",Log!A:A,\">=\"&B8,Log!A:A,\"<=\"&EOMONTH(B8,2)). EOMONTH(B8,2) is the last day of the third month, so this covers a quarter; use EOMONTH(B8,0) for a single month."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Sales Tax (VAT/GST) Collected and Paid in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>If you charge sales tax, VAT or GST, part of every sale is not yours. It is tax you collect and pass on, less the tax you paid on your own purchases. Keeping that apart from your income is easy when you do it as you go and painful when you try to rebuild it at filing time. This guide builds a simple log and summary in Excel that shows the tax collected, the tax paid, the net amount payable or refundable and a quick way to add or remove tax from a single price. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/sales-tax-collected-vs-paid-calculator.html">Sales Tax / VAT / GST Collected vs Paid Calculator</a> takes the rate, the period's taxable sales and purchases (with tax included or before tax) and any exempt sales, and gives the estimated net tax payable or refundable.</p></aside>
+
+<h2>The example period</h2>
+<p>A small shop charges tax at <strong>10%</strong>. In the period it made three taxable sales of 11,000, 8,250 and 8,250, each <em>including</em> tax (27,500 in all), and one exempt sale of 4,000 that carries no tax. It bought stock and supplies of 5,000, 3,000 and 1,000, each recorded <em>before</em> tax (9,000 in all). The mix of tax-inclusive and tax-exclusive amounts is deliberate: real records often contain both.</p>
+
+<h2>Step 1: put the rate in one cell</h2>
+<p>On a Summary sheet, type the rate in B1 as a percentage (10%, which Excel stores as 0.10) and give the cell a name: select it, type <code>Rate</code> in the Name Box left of the formula bar and press Enter. Every formula can then say Rate, and a rate change updates the whole workbook.</p>
+
+<h2>Step 2: the log</h2>
+<p>On a Log sheet, give each sale and purchase one row, starting at row 5 under a header row: A date, B type (Sale or Purchase), C taxable (Yes or No), D amount, E entered as (Incl or Excl), then two formula columns, F tax and G amount before tax. Add a data validation list to B, C and E to stop typing errors.</p>
+<pre><code>F5  Tax:         =IF(C5="No",0,IF(E5="Incl",ROUND(D5*Rate/(1+Rate),2),ROUND(D5*Rate,2)))
+G5  Before tax:  =IF(E5="Incl",D5-F5,D5)</code></pre>
+<p>For an amount that includes tax, the tax is the amount &times; Rate / (1 + Rate), not amount &times; Rate. For an amount before tax it is amount &times; Rate. Exempt or zero-rated lines are marked No in column C, so their tax is 0 and their full amount lands in column G.</p>
+<table>
+<thead><tr><th>Type</th><th>Taxable</th><th>Amount</th><th>Entered</th><th>Tax</th><th>Before tax</th></tr></thead>
+<tbody>
+<tr><td>Sale</td><td>Yes</td><td>11,000.00</td><td>Incl</td><td>1,000.00</td><td>10,000.00</td></tr>
+<tr><td>Sale</td><td>Yes</td><td>8,250.00</td><td>Incl</td><td>750.00</td><td>7,500.00</td></tr>
+<tr><td>Sale</td><td>Yes</td><td>8,250.00</td><td>Incl</td><td>750.00</td><td>7,500.00</td></tr>
+<tr><td>Sale</td><td>No</td><td>4,000.00</td><td>Excl</td><td>0.00</td><td>4,000.00</td></tr>
+<tr><td>Purchase</td><td>Yes</td><td>5,000.00</td><td>Excl</td><td>500.00</td><td>5,000.00</td></tr>
+<tr><td>Purchase</td><td>Yes</td><td>3,000.00</td><td>Excl</td><td>300.00</td><td>3,000.00</td></tr>
+<tr><td>Purchase</td><td>Yes</td><td>1,000.00</td><td>Excl</td><td>100.00</td><td>1,000.00</td></tr>
+</tbody>
+</table>
+<p>ROUND to two decimals on each line keeps every tax figure to a whole cent, so the totals add up to what you would see on the receipts. The calculator on our site works on period totals and rounds once at the end, so on a log with many lines the two methods can differ by a few cents. Pick one method and use it every period.</p>
+
+<h2>Step 3: tax collected and tax paid</h2>
+<p>On the Summary sheet, add up each side of the log with SUMIFS:</p>
+<pre><code>B3  Tax collected:   =SUMIFS(Log!F:F,Log!B:B,"Sale")
+B4  Tax paid:        =SUMIFS(Log!F:F,Log!B:B,"Purchase")
+B5  Net tax:         =B3-B4</code></pre>
+<p>Tax collected is 1,000 + 750 + 750 = <strong>2,500</strong> and tax paid is 500 + 300 + 100 = <strong>900</strong>, so the net tax is 2,500 &minus; 900 = <strong>1,600</strong>. Add a label so the result is never ambiguous:</p>
+<pre><code>C5  =IF(B5&gt;0,"Payable",IF(B5&lt;0,"Refundable","Nil"))</code></pre>
+<p>A positive figure is an estimate of what you owe; a negative one means you paid more tax on purchases than you collected on sales, which many systems treat as a refund or a credit. If the purchases in the example had been 40,000 before tax, the tax paid would be 4,000 and the sheet would show &minus;1,500 Refundable.</p>
+
+<h2>Step 4: total sales and the exempt part</h2>
+<pre><code>B6  Total sales before tax:   =SUMIFS(Log!G:G,Log!B:B,"Sale")
+B7  Taxable sales before tax: =SUMIFS(Log!G:G,Log!B:B,"Sale",Log!C:C,"Yes")</code></pre>
+<p>Total sales before tax are 10,000 + 7,500 + 7,500 + 4,000 = <strong>29,000</strong>, of which <strong>25,000</strong> are taxable. As a sense check, =B5/B6 gives net tax as a share of sales: 1,600 / 29,000 = 5.5%. A sudden jump from one period to the next usually means a mistyped amount.</p>
+
+<h2>Step 5: one period at a time</h2>
+<p>Filing periods are usually a month or a quarter, so add the first day of the period in B8 and limit the SUMIFS by date:</p>
+<pre><code>B3  =SUMIFS(Log!F:F,Log!B:B,"Sale",Log!A:A,"&gt;="&amp;B8,Log!A:A,"&lt;="&amp;EOMONTH(B8,2))</code></pre>
+<p>EOMONTH(B8,2) is the last day of the third month from the start date, which covers a quarter; use EOMONTH(B8,0) for a single month. Decide whether column A holds the invoice date or the payment date to match the rules that apply to you.</p>
+
+<h2>Step 6: add or remove tax from one price</h2>
+<p>For a quick conversion, put a price in A2 on a separate sheet:</p>
+<pre><code>B2  Price before tax:   =ROUND(A2/(1+Rate),2)
+C2  Tax:                =A2-B2
+D2  Add tax to A2:      =ROUND(A2*(1+Rate),2)</code></pre>
+<p>With 119.99 in A2 and a 10% rate, B2 is 109.08 and the tax is <strong>10.91</strong>. The common mistake is taking 10% of the tax-inclusive price: 119.99 &times; 10% = 12.00, which overstates the tax by 1.09. Going the other way, 250 before tax gives =ROUND(250*1.1,2) = 275.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Typing the rate as 10 instead of 10%.</strong> Excel would then read the rate as 1,000%, and every tax figure would be wildly wrong. Format the cell as a percentage and check that it reads 10%.</li>
+<li><strong>Mixing inclusive and exclusive amounts.</strong> A tax-inclusive invoice treated as before tax adds tax a second time, so record how each amount was stated.</li>
+<li><strong>Counting purchases that carry no tax or cannot be claimed.</strong> Not every purchase qualifies for a credit, and rules differ by country, so use the Taxable column and check your local rules.</li>
+<li><strong>Forgetting refunds and credit notes.</strong> Enter them as negative amounts so they reduce the period's totals instead of being left out.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula to remove sales tax or VAT from a price?</h3>
+<p>With the rate in a cell named Rate (10% stored as 0.10) and a tax-inclusive price in A2, the price before tax is =ROUND(A2/(1+Rate),2) and the tax is =A2-B2 when B2 holds that result. For 119.99 at 10% that gives 109.08 and 10.91. To add tax instead, use =ROUND(A2*(1+Rate),2): 250 becomes 275.</p>
+<h3>How do I total tax collected and tax paid in Excel?</h3>
+<p>Keep one log with a Type column (Sale or Purchase) and a tax column, then use SUMIFS: =SUMIFS(Log!F:F,Log!B:B,"Sale") for tax collected and =SUMIFS(Log!F:F,Log!B:B,"Purchase") for tax paid. In the example the two totals are 2,500 and 900.</p>
+<h3>How do I show whether I owe tax or am owed a refund in Excel?</h3>
+<p>Subtract tax paid from tax collected, =B3-B4, then label the result with =IF(B5&gt;0,"Payable",IF(B5&lt;0,"Refundable","Nil")). Collected 2,500 less paid 900 is 1,600 Payable; if paid were 4,000 the result would be -1,500 and the label would say Refundable.</p>
+<h3>How do I total the tax for one month or quarter in Excel?</h3>
+<p>Put the first day of the period in B8 and add date criteria to SUMIFS: =SUMIFS(Log!F:F,Log!B:B,"Sale",Log!A:A,"&gt;="&amp;B8,Log!A:A,"&lt;="&amp;EOMONTH(B8,2)). EOMONTH(B8,2) is the last day of the third month, so this covers a quarter; use EOMONTH(B8,0) for a single month.</p>
+
+<h2>Check a period in seconds</h2>
+<p>To estimate a period without building the workbook, use the free <a href="../tools/sales-tax-collected-vs-paid-calculator.html">Sales Tax / VAT / GST Collected vs Paid Calculator</a>. To keep a dated log with the tax split out on every line, period summaries and a printable filing worksheet, the <a href="https://jhlabs.gumroad.com/" data-product="salestax">Sales Tax / VAT Collected vs Paid Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The shop and its figures are an illustrative example. This is an arithmetic method and an estimate, not tax or accounting advice: rates, credits, exemptions and filing rules differ between countries and regions, so check the rules and filing requirements that apply to you.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-gst-vat-add-remove.html">how to add or remove GST/VAT</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes in Excel</a>, <a href="how-to-do-daily-cash-up-till-reconciliation-excel.html">a daily cash up in Excel</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS examples</a>, <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

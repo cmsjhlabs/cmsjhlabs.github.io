@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Tax / VAT / GST Collected vs Paid Calculator (Free)</title>
+<meta name="description" content="Free sales tax, VAT and GST calculator: tax collected on sales vs tax paid on purchases, net payable or refundable, exempt sales, plus add or remove tax.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/sales-tax-collected-vs-paid-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Sales Tax / VAT / GST Collected vs Paid Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free sales tax, VAT and GST calculator: tax collected on sales vs tax paid on purchases, net payable or refundable, exempt sales, plus add or remove tax.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/sales-tax-collected-vs-paid-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Sales Tax / VAT / GST Collected vs Paid Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/sales-tax-collected-vs-paid-calculator.html",
+ "description": "Free sales tax, VAT and GST calculator: tax collected on sales vs tax paid on purchases, net payable or refundable, exempt sales, plus add or remove tax.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you work out sales tax collected vs paid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tax collected is the tax on your taxable sales, tax paid is the tax on your taxable purchases, and the difference is what you owe or get back. With sales of 27,500 including 10% tax, the tax collected is 27,500 x 10 / 110 = 2,500. With purchases of 9,000 before tax, the tax paid is 9,000 x 10% = 900. The estimated net tax is 2,500 - 900 = 1,600 payable. If the purchases were 40,000 before tax, the tax paid would be 4,000 and the result would be 1,500 refundable. How refunds and credits are handled depends on where you are, so check your local rules."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do you remove tax from a price that includes it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide by 1 plus the rate, or multiply by rate / (100 + rate) to get the tax itself. At 10%, a price of 110 includes 110 x 10 / 110 = 10 of tax, so 100 before tax. For 119.99 the tax is 119.99 x 10 / 110 = 10.91 and the price before tax is 109.08. Taking 10% of 119.99 (12.00) is a common mistake: it overstates the tax by 1.09."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do you add sales tax to a price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the price before tax by the rate and add the result. At 10%, 250 gets 25 of tax and costs 275. At 8.25% the tax is 250 x 8.25 / 100 = 20.625, which rounds to 20.63, so the price with tax is 270.63."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are exempt or zero-rated sales treated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They carry no tax to collect, so they leave the tax collected unchanged but still count in your total sales. In the default example, 4,000 of exempt sales takes total sales before tax to 29,000 (25,000 taxable + 4,000 exempt), and the net tax of 1,600 is 5.5% of those sales. Whether the tax on related purchases can be claimed back differs between tax systems, so check the rules that apply to you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I enter amounts with tax included or excluded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enter them the way your records show them, and set each box to match, because the same figure gives a different answer. Sales of 27,500 entered as tax-inclusive contain 2,500 of tax; the same 27,500 entered as tax-exclusive means 2,750 of tax on top (30,250 with tax). With 900 of tax paid, the net tax becomes 1,850 payable instead of 1,600."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Sales Tax / VAT / GST Collected vs Paid Calculator</h1>
+<p>Work out an estimate of the tax you collected on sales, the tax you paid on purchases and the difference for a period. Enter the tax rate, the period's taxable sales and taxable purchases (each either with the tax already included or before tax) and any exempt or zero-rated sales. You get the tax collected, the tax paid (your input credit), the net amount payable or refundable and the share of your sales it represents. A separate box adds tax to a single price or removes it from a tax-inclusive one. Works in any currency and for sales tax, VAT, GST or similar.</p>
+<section class="tool" aria-label="Sales tax collected vs paid calculator">
+<h3>1. Tax rate</h3>
+<div class="grid2">
+<div><label for="ratePct">Tax rate (%)</label><input id="ratePct" type="number" min="0" max="100" step="any" inputmode="decimal" value="10"></div>
+</div>
+<h3>2. The period's totals</h3>
+<div class="grid2">
+<div><label for="sales">Taxable sales for the period</label><input id="sales" type="number" min="0" step="any" inputmode="decimal" value="27500"></div>
+<div><label for="salesMode">Sales were entered</label><select id="salesMode"><option value="incl" selected>With tax included</option><option value="excl">Before tax</option></select></div>
+<div><label for="purchases">Taxable purchases for the period</label><input id="purchases" type="number" min="0" step="any" inputmode="decimal" value="9000"></div>
+<div><label for="purchMode">Purchases were entered</label><select id="purchMode"><option value="incl">With tax included</option><option value="excl" selected>Before tax</option></select></div>
+<div><label for="exempt">Exempt or zero-rated sales (no tax, optional)</label><input id="exempt" type="number" min="0" step="any" inputmode="decimal" value="4000"></div>
+</div>
+<button type="button" id="reset">Reset example</button> <button type="button" id="clear">Clear amounts</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oCol">-</b><span id="lCol">Tax collected on sales</span></div>
+<div><b id="oPaid">-</b><span id="lPaid">Tax paid on purchases</span></div>
+<div><b id="oNet">-</b><span id="lNet">Net tax</span></div>
+<div><b id="oSales">-</b><span id="lSales">Total sales before tax</span></div>
+<div><b id="oShare">-</b><span id="lShare">Net tax as a share of sales</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Amounts</th><th>Before tax</th><th>Tax</th><th>With tax</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+<h3>3. Add or remove tax from one price</h3>
+<div class="grid2">
+<div><label for="price">Price</label><input id="price" type="number" min="0" step="any" inputmode="decimal" value="119.99"></div>
+<div><label for="convMode">What to do</label><select id="convMode"><option value="remove" selected>Remove tax from a price that includes it</option><option value="add">Add tax to a price before tax</option></select></div>
+</div>
+<p id="cmsg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oCN">-</b><span>Price before tax</span></div>
+<div><b id="oCT">-</b><span>Tax</span></div>
+<div><b id="oCG">-</b><span>Price with tax</span></div>
+</div>
+<p id="cnote" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Tax-inclusive amount</strong>: tax = total &times; rate / (100 + rate), and the amount before tax is the total minus the tax.</li>
+<li><strong>Tax-exclusive amount</strong>: tax = amount &times; rate / 100, and the amount with tax is the amount plus the tax.</li>
+<li><strong>Tax collected</strong> is the tax on taxable sales; <strong>tax paid</strong> is the tax on taxable purchases (your input credit).</li>
+<li><strong>Net tax</strong> = tax collected &minus; tax paid. Above zero it is payable, below zero it is refundable.</li>
+<li><strong>Exempt or zero-rated sales</strong> have no tax. They are added to total sales before tax, which is used for the share figure.</li>
+</ul>
+<p>The tax is worked out on the period totals and rounded to the cent. A system that rounds each invoice line separately can differ by a few cents.</p>
+<p><strong>Worked example (the defaults).</strong> At a 10% rate, sales of 27,500 include tax, so the tax collected is 27,500 &times; 10 / 110 = <strong>2,500</strong> on 25,000 before tax. Purchases of 9,000 are before tax, so the tax paid is 9,000 &times; 10% = <strong>900</strong>. The estimated net tax is 2,500 &minus; 900 = <strong>1,600 payable</strong>. With 4,000 of exempt sales, total sales before tax are 25,000 + 4,000 = 29,000 and the net tax is 5.5% of that. For the single price, 119.99 with tax included contains 119.99 &times; 10 / 110 = <strong>10.91</strong> of tax, leaving 109.08.</p>
+<p class="meta">This is an estimate, not tax or accounting advice. Tax systems differ: rates, which sales and purchases qualify, how exempt and zero-rated sales are treated, when tax is due and what you must file all depend on where you are. Check the rules and filing requirements that apply to you, or ask a qualified adviser. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same tracker in a spreadsheet, read <a href="../posts/how-to-track-sales-tax-vat-gst-collected-paid-excel.html">how to track sales tax (VAT/GST) collected and paid in Excel</a>. To add or remove tax on many amounts at once, use the <a href="gst-vat-calculator.html">GST / VAT calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you work out sales tax collected vs paid?</h3>
+<p>Tax collected is the tax on your taxable sales, tax paid is the tax on your taxable purchases, and the difference is what you owe or get back. With sales of 27,500 including 10% tax, the tax collected is 27,500 x 10 / 110 = 2,500. With purchases of 9,000 before tax, the tax paid is 9,000 x 10% = 900. The estimated net tax is 2,500 - 900 = 1,600 payable. If the purchases were 40,000 before tax, the tax paid would be 4,000 and the result would be 1,500 refundable. How refunds and credits are handled depends on where you are, so check your local rules.</p>
+<h3>How do you remove tax from a price that includes it?</h3>
+<p>Divide by 1 plus the rate, or multiply by rate / (100 + rate) to get the tax itself. At 10%, a price of 110 includes 110 x 10 / 110 = 10 of tax, so 100 before tax. For 119.99 the tax is 119.99 x 10 / 110 = 10.91 and the price before tax is 109.08. Taking 10% of 119.99 (12.00) is a common mistake: it overstates the tax by 1.09.</p>
+<h3>How do you add sales tax to a price?</h3>
+<p>Multiply the price before tax by the rate and add the result. At 10%, 250 gets 25 of tax and costs 275. At 8.25% the tax is 250 x 8.25 / 100 = 20.625, which rounds to 20.63, so the price with tax is 270.63.</p>
+<h3>How are exempt or zero-rated sales treated?</h3>
+<p>They carry no tax to collect, so they leave the tax collected unchanged but still count in your total sales. In the default example, 4,000 of exempt sales takes total sales before tax to 29,000 (25,000 taxable + 4,000 exempt), and the net tax of 1,600 is 5.5% of those sales. Whether the tax on related purchases can be claimed back differs between tax systems, so check the rules that apply to you.</p>
+<h3>Should I enter amounts with tax included or excluded?</h3>
+<p>Enter them the way your records show them, and set each box to match, because the same figure gives a different answer. Sales of 27,500 entered as tax-inclusive contain 2,500 of tax; the same 27,500 entered as tax-exclusive means 2,750 of tax on top (30,250 with tax). With 900 of tax paid, the net tax becomes 1,850 payable instead of 1,600.</p>
+<p>To keep a dated log of every sale and purchase with the tax split out and a period summary for each filing, the <a href="https://jhlabs.gumroad.com/" data-product="salestax">Sales Tax / VAT Collected vs Paid Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-sales-tax-vat-gst-collected-paid-excel.html">how to track sales tax (VAT/GST) collected and paid in Excel</a>, <a href="../posts/how-to-calculate-gst-vat-add-remove.html">how to add or remove GST/VAT</a>, the <a href="gst-vat-calculator.html">GST / VAT calculator</a>, the <a href="invoice-generator.html">free invoice generator</a>, the <a href="cash-drawer-till-count-calculator.html">cash drawer &amp; till count calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="sales-tax-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=SalesTaxCalc,D=C.DEFAULTS,IDS=['ratePct','sales','salesMode','purchases','purchMode','exempt','price','convMode'],OUT=['oCol','oPaid','oNet','oSales','oShare'];
+var LBL={ratePct:'the tax rate (0 to 100%)',sales:'the taxable sales (0 or more)',purchases:'the taxable purchases (0 or more)',exempt:'the exempt sales (0 or more)',salesMode:'how the sales were entered',purchMode:'how the purchases were entered'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function g(n){return n.toLocaleString(undefined,{maximumFractionDigits:4})}
+function p1(n){return (Math.round(n*10)/10).toLocaleString(undefined,{maximumFractionDigits:1})+'%'}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function convert(v){var c=C.convert(v.price,v.convMode,v.ratePct),blank=String(v.price).trim()==='';
+if(!c){$('cmsg').textContent=blank?'':'Check the price (0 or more) and the tax rate (0 to 100%).';['oCN','oCT','oCG'].forEach(function(i){$(i).textContent='-'});$('cnote').textContent='';return}
+$('cmsg').textContent='';$('oCN').textContent=f(c.net);$('oCT').textContent=f(c.tax);$('oCG').textContent=f(c.gross);
+var r=Number(v.ratePct);$('cnote').textContent=c.mode==='add'?'Tax = price x '+g(r)+' / 100 = '+f(c.net)+' x '+g(r)+' / 100, rounded to the cent.':'Tax = price x '+g(r)+' / (100 + '+g(r)+') = '+f(c.gross)+' x '+g(r)+' / '+g(100+r)+', rounded to the cent.'}
+function update(){var v=read(),r=C.calculate(v);convert(v);var tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oCol').textContent=f(r.salesTax);$('lCol').textContent='Tax collected on sales ('+g(r.ratePct)+'% of '+f(r.salesNet)+' taxable sales before tax)';
+$('oPaid').textContent=f(r.purchTax);$('lPaid').textContent='Tax paid on purchases ('+g(r.ratePct)+'% of '+f(r.purchNet)+' before tax)';
+$('oNet').textContent=f(r.amount);$('lNet').textContent=r.status==='payable'?'Estimated net tax payable (collected - paid)':r.status==='refundable'?'Estimated net tax refundable (paid is more than collected)':'Estimated net tax (nothing payable or refundable)';
+$('oSales').textContent=f(r.totalSalesNet);$('lSales').textContent='Total sales before tax ('+f(r.salesNet)+' taxable + '+f(r.exempt)+' exempt)';
+$('oShare').textContent=r.netTaxPct==null?'-':p1(r.netTaxPct);$('lShare').textContent=r.netTaxPct==null?'Net tax as a share of sales (no sales entered)':'Net tax '+(r.status==='refundable'?'refund ':'')+'as a share of sales before tax';
+[['Taxable sales',r.salesNet,r.salesTax,r.salesGross],['Taxable purchases',r.purchNet,r.purchTax,r.purchGross],['Exempt or zero-rated sales',r.exempt,0,r.exempt]].forEach(function(x){var tr=document.createElement('tr');cell(tr,x[0]);for(var i=1;i<4;i++)cell(tr,f(x[i]));tb.appendChild(tr)});
+var tr=document.createElement('tr');cell(tr,r.status==='refundable'?'Net tax refundable (shown as a negative)':'Net tax payable (collected - paid)');cell(tr,'');cell(tr,f(r.netTax));cell(tr,'');tf.appendChild(tr);
+var sm=r.salesMode==='incl'?'Sales include tax, so tax = total x '+g(r.ratePct)+' / '+g(100+r.ratePct)+'.':'Sales are before tax, so tax = amount x '+g(r.ratePct)+' / 100.',pm=r.purchMode==='incl'?'Purchases include tax, so tax = total x '+g(r.ratePct)+' / '+g(100+r.ratePct)+'.':'Purchases are before tax, so tax = amount x '+g(r.ratePct)+' / 100.';
+$('note').textContent=sm+' '+pm+' Estimate only: check the rules and filing requirements that apply to you.'}
+function set(v,keep){IDS.forEach(function(k){if(keep&&(k==='ratePct'||/Mode$/.test(k)||k==='price'))return;$(k).value=v[k]==null?'':v[k]});update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Club Membership Dues in Excel</title>
+<meta name="description" content="Track club membership dues in Excel: amount due to date by plan, outstanding, Paid, Part or Overdue status, collection rate and a projected shortfall.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-club-membership-dues-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Club Membership Dues in Excel | JH Labs">
+<meta property="og:description" content="Track club membership dues in Excel: amount due to date by plan, outstanding, Paid, Part or Overdue status, collection rate and a projected shortfall.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-club-membership-dues-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Club Membership Dues in Excel",
+ "description": "Track club membership dues in Excel: amount due to date by plan, outstanding, Paid, Part or Overdue status, collection rate and a projected shortfall.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-club-membership-dues-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for membership dues owed to date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the plan in B8, the annual fee in B1, the monthly fee in B2, the concession fee in B3 and months elapsed in B4, use =IF(B8=\"Annual\",$B$1,IF(B8=\"Monthly\",$B$2*$B$4,$B$3*$B$4)). After six months a monthly member at 25 owes 150, a concession member at 12 owes 72 and an annual member owes the whole 240."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show Paid, Part or Overdue in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the amount paid in C8 and the amount due in D8, use =IF(C8>=D8,\"Paid\",IF(C8>0,\"Part\",\"Overdue\")). A member who has paid 100 against 150 due shows Part, one who has paid nothing against 240 shows Overdue, and one who paid 175 against 150 shows Paid."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the collection rate in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a helper column H with =MIN(C8,D8), so money paid ahead is not counted twice, then use =SUM(H8:H17)/SUM(D8:D17). In the example that is 1,000 / 1,536 = 65.1%. Format the cell as a percentage."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I estimate the shortfall for the year?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the expected income for the year by one minus the collection rate: =SUM(E8:E17)*(1-B21). With 2,352 expected and a 65.1% rate the year would bring in 1,531.25, so the estimated shortfall is 2,352 - 1,531.25 = 820.75. It is only an estimate, because it assumes the rest of the year is collected as well as the first half was."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Club Membership Dues in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>A club treasurer's most awkward question is who has paid. Members join on different plans, some pay for the year up front, some pay monthly and some get a concession rate, and by mid-year nobody remembers who is behind. A simple Excel sheet answers it: what each member owes to date, what they have paid, what is outstanding and whether they are Paid, Part or Overdue, with a collection rate and an estimate of how much the year will fall short if nothing changes. This guide builds it for a club, association or gym with up to a few dozen members.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/membership-dues-calculator.html">Membership Dues Calculator</a> takes the fees for each plan, the months elapsed and up to 40 members with what they have paid, and gives the amount due, outstanding, status and collection rate for each, plus the expected and collected totals for the year.</p></aside>
+
+<h2>The example club</h2>
+<p>A small community club charges <strong>240</strong> for an annual membership paid in full, <strong>25</strong> a month for a monthly membership and <strong>12</strong> a month for a concession membership. Ten members are on the books: Ana, Ben and Hana are annual, Chloe, Dev, Eli and Ivan are monthly, and Fran, Gus and Jo are on concession. Six months of the year have passed. The treasurer wants to know who owes what.</p>
+
+<h2>Step 1: the fees and the months elapsed</h2>
+<p>Put the settings at the top of the sheet: the annual fee in B1, the monthly fee in B2, the concession fee in B3 and the months of the year elapsed in B4.</p>
+<pre><code>B1  Annual fee:        240
+B2  Monthly fee:       25
+B3  Concession fee:    12   (per month)
+B4  Months elapsed:    6</code></pre>
+<p>If your membership year runs from a fixed start date in B5, work the months out instead of typing them: <code>=MIN(12,DATEDIF(B5,TODAY(),"m")+1)</code>. On 15 June with a 1 January start, DATEDIF gives 5 complete months and the +1 counts the month in progress, so B4 is 6.</p>
+
+<h2>Step 2: the member list</h2>
+<p>Start the list at row 8. Column A is the name, B the plan, C the amount paid so far this year. Add a drop-down to B8:B17 with Data, Data Validation, List and the source <code>Annual,Monthly,Concession</code>, so a typo cannot create a fourth plan. Column D is the amount due to date and E the full-year fee:</p>
+<pre><code>D8  Due to date:   =IF(B8="Annual",$B$1,IF(B8="Monthly",$B$2*$B$4,$B$3*$B$4))
+E8  Year fee:      =IF(B8="Annual",$B$1,12*IF(B8="Monthly",$B$2,$B$3))</code></pre>
+<p>Fill both down. An annual member owes the whole fee from the first month, because it is billed up front. A monthly member owes the monthly fee times the months elapsed: 25 &times; 6 = 150. A concession member owes 12 &times; 6 = 72. Over the whole year, a monthly member is 12 &times; 25 = 300 and a concession member 12 &times; 12 = 144.</p>
+
+<h2>Step 3: outstanding and status</h2>
+<pre><code>F8  Outstanding:   =MAX(0,D8-C8)
+G8  Status:        =IF(C8&gt;=D8,"Paid",IF(C8&gt;0,"Part","Overdue"))
+H8  Counted:       =MIN(C8,D8)</code></pre>
+<p>MAX stops a member who paid ahead from showing a negative balance. Here is the example after six months:</p>
+<table>
+<thead><tr><th>Member</th><th>Plan</th><th>Paid</th><th>Due to date</th><th>Outstanding</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Ana</td><td>Annual</td><td>240</td><td>240</td><td>0</td><td>Paid</td></tr>
+<tr><td>Ben</td><td>Annual</td><td>0</td><td>240</td><td>240</td><td>Overdue</td></tr>
+<tr><td>Chloe</td><td>Monthly</td><td>150</td><td>150</td><td>0</td><td>Paid</td></tr>
+<tr><td>Dev</td><td>Monthly</td><td>100</td><td>150</td><td>50</td><td>Part</td></tr>
+<tr><td>Eli</td><td>Monthly</td><td>0</td><td>150</td><td>150</td><td>Overdue</td></tr>
+<tr><td>Fran</td><td>Concession</td><td>72</td><td>72</td><td>0</td><td>Paid</td></tr>
+<tr><td>Gus</td><td>Concession</td><td>48</td><td>72</td><td>24</td><td>Part</td></tr>
+<tr><td>Hana</td><td>Annual</td><td>240</td><td>240</td><td>0</td><td>Paid</td></tr>
+<tr><td>Ivan</td><td>Monthly</td><td>175</td><td>150</td><td>0</td><td>Paid</td></tr>
+<tr><td>Jo</td><td>Concession</td><td>0</td><td>72</td><td>72</td><td>Overdue</td></tr>
+</tbody>
+</table>
+<p>Ivan has paid 25 ahead, so he is Paid with no balance. Ben, Eli and Jo have paid nothing and are Overdue; Dev and Gus are Part.</p>
+
+<h2>Step 4: totals and the collection rate</h2>
+<pre><code>B19  Due to date:     =SUM(D8:D17)
+B20  Collected:       =SUM(C8:C17)
+B21  Collection rate: =SUM(H8:H17)/B19
+B22  Outstanding:     =SUM(F8:F17)</code></pre>
+<p>The total due to date is 3 &times; 240 + 4 &times; 150 + 3 &times; 72 = <strong>1,536</strong>. Members have paid 1,025 in total, but the collection rate uses the counted column H, which caps each member at what they owe: 1,000. The rate is 1,000 / 1,536 = <strong>65.1%</strong>. Dividing the raw 1,025 would give 66.7% and let Ivan's advance payment hide the members who are behind. The outstanding total is 240 + 150 + 72 + 50 + 24 = <strong>536</strong>, which is also 1,536 &minus; 1,000.</p>
+
+<h2>Step 5: how much will the year fall short?</h2>
+<p>The full-year income expected is <code>=SUM(E8:E17)</code>: 3 &times; 240 + 4 &times; 300 + 3 &times; 144 = <strong>2,352</strong>. A rough projection assumes the rest of the year is collected at the same rate as so far:</p>
+<pre><code>B23  Expected for the year:   =SUM(E8:E17)
+B24  Projected shortfall:     =B23*(1-B21)</code></pre>
+<p>That is 2,352 &times; (1 &minus; 0.651) = <strong>820.75</strong>. Treat it as an estimate, not a forecast: it does not know that Ben might pay everything next week. If the rate is low halfway through the year, it is time to send reminders.</p>
+
+<h2>Step 6: summaries by plan and a payment log</h2>
+<p>To see where the arrears sit, use SUMIFS and COUNTIF:</p>
+<pre><code>Annual arrears:       =SUMIFS($F$8:$F$17,$B$8:$B$17,"Annual")
+Overdue members:      =COUNTIF($G$8:$G$17,"Overdue")</code></pre>
+<p>In the example the arrears are 240 for annual, 200 for monthly (Dev 50 + Eli 150) and 96 for concession (Gus 24 + Jo 72), a total of 536, and 3 members are Overdue. A conditional format on G8:G17 that turns "Overdue" red makes the list easy to scan.</p>
+<p>Typing running totals into column C gets untidy. Instead keep a second sheet called Payments with the date in A, the member name in B and the amount in C, and replace the paid column with <code>=SUMIFS(Payments!$C:$C,Payments!$B:$B,A8)</code>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting annual members as monthly.</strong> An annual fee is due from month 1, not 1/12 at a time, unless you choose to bill it that way. Decide the rule and write it at the top of the sheet.</li>
+<li><strong>Letting credit hide arrears.</strong> Divide by the counted column, not the raw total paid, or the rate looks better than it is.</li>
+<li><strong>Retyping the fees.</strong> Every formula should point at B1:B4 with absolute references, so a fee change is made once.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for membership dues owed to date?</h3>
+<p>With the plan in B8, the annual fee in B1, the monthly fee in B2, the concession fee in B3 and months elapsed in B4, use =IF(B8="Annual",$B$1,IF(B8="Monthly",$B$2*$B$4,$B$3*$B$4)). After six months a monthly member at 25 owes 150, a concession member at 12 owes 72 and an annual member owes the whole 240.</p>
+<h3>How do I show Paid, Part or Overdue in Excel?</h3>
+<p>With the amount paid in C8 and the amount due in D8, use =IF(C8&gt;=D8,"Paid",IF(C8&gt;0,"Part","Overdue")). A member who has paid 100 against 150 due shows Part, one who has paid nothing against 240 shows Overdue, and one who paid 175 against 150 shows Paid.</p>
+<h3>How do I calculate the collection rate in Excel?</h3>
+<p>Add a helper column H with =MIN(C8,D8), so money paid ahead is not counted twice, then use =SUM(H8:H17)/SUM(D8:D17). In the example that is 1,000 / 1,536 = 65.1%. Format the cell as a percentage.</p>
+<h3>How do I estimate the shortfall for the year?</h3>
+<p>Multiply the expected income for the year by one minus the collection rate: =SUM(E8:E17)*(1-B21). With 2,352 expected and a 65.1% rate the year would bring in 1,531.25, so the estimated shortfall is 2,352 - 1,531.25 = 820.75. It is only an estimate, because it assumes the rest of the year is collected as well as the first half was.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try different fees or a different month without building the sheet, use the free <a href="../tools/membership-dues-calculator.html">Membership Dues Calculator</a>. To keep the full member list, a payment log and an overdue summary in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="dues">Club Membership Dues Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The club and its figures are an illustrative example. This is an arithmetic method, not accounting or legal advice, and the projected shortfall is an estimate: follow your own club's rules and records.</p>
+
+<aside class="note"><p>Related: <a href="how-to-reconcile-petty-cash-cash-count-sheet-excel.html">how to reconcile petty cash</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with several criteria</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
