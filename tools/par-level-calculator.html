@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Par Level Calculator for Restaurants and Bars with Order Sheet</title>
+<meta name="description" content="Free par level calculator for restaurants, cafes and bars: usage, lead time, delivery days and safety stock give a par level, packs to order and order cost.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/par-level-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Par Level Calculator for Restaurants and Bars (Free) | JH Labs">
+<meta property="og:description" content="Free par level calculator for restaurants, cafes and bars: usage, lead time, delivery days and safety stock give a par level, packs to order and order cost.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/par-level-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Par Level Calculator for Restaurants and Bars",
+ "url": "https://cmsjhlabs.github.io/tools/par-level-calculator.html",
+ "description": "Free par level calculator for restaurants, cafes and bars: usage, lead time, delivery days and safety stock give a par level, packs to order and order cost.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is a par level calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the average daily usage by the cover days, which are the delivery lead days plus the days between deliveries, then add the safety stock percentage. Chicken breast used at 6 kg a day with a 2 day lead time and deliveries every 3 days covers 5 days: 6 x 5 = 30 kg, plus 20% safety stock is 36 kg. The par level is the amount you want on the shelf right after a delivery arrives."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the order quantity rounded up to packs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The order is the par level minus what is on hand, rounded up to whole packs. With a par of 36 kg and 12 kg on hand you are 24 kg short; the chicken comes in 5 kg cases, so 24 / 5 = 4.8 rounds up to 5 cases, or 25 kg. Burger buns with a par of 480 and 150 on hand are 330 short; in packs of 24 that is 13.75, so 14 packs or 336 buns. An item at or above par orders nothing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if items have different delivery schedules or safety stock?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Set the lead days, days between deliveries and safety stock once for most items, then override them for the exceptions. House red with a 3 day lead time, a weekly delivery (7 days) and 10% safety stock covers 10 days: 4 bottles x 10 x 1.10 = 44. Lemons with a 1 day lead time, deliveries every 2 days and 25% safety stock cover 3 days: 30 x 3 x 1.25 = 112.5, which rounds up to a par of 113."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the total order cost worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The order quantity times the unit cost, added up across items. Chicken is 25 kg x 9.50 = 237.50, buns 336 x 0.60 = 201.60, lemons 84 x 0.30 = 25.20 and house red 24 x 11.00 = 264.00, a total of 728.30. The coffee beans have 16 kg against a par of 15, so nothing is ordered, and the cleaning spray has no unit cost entered, so its 6 units are ordered but left out of the cost."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Par Level Calculator for Restaurants and Bars</h1>
+<p>Set a par level for each item you stock and turn this week's stock count into an order. For up to 25 items, enter the average daily usage, what is on hand, the pack size and, if you like, the unit cost. Set the delivery lead days, the days between deliveries and a safety stock percentage once, and override them for any item that is on a different schedule. The calculator gives each par level, how many packs to order (rounded up), the order quantity and the order cost, plus a total for the whole order. It works for any unit and any currency.</p>
+<section class="tool" aria-label="Par level calculator">
+<h3>1. Delivery settings</h3>
+<div class="grid2">
+<div><label for="lead">Delivery lead days (order to delivery)</label><input id="lead" type="number" min="0" max="60" step="any" inputmode="decimal" value="2"></div>
+<div><label for="between">Days between deliveries</label><input id="between" type="number" min="0" max="60" step="any" inputmode="decimal" value="3"></div>
+<div><label for="safety">Safety stock % (extra on top)</label><input id="safety" type="number" min="0" max="300" step="any" inputmode="decimal" value="20"></div>
+</div>
+<h3>2. Items (up to 25)</h3>
+<p class="meta">Daily usage is the average used a day, in the unit you count in. Pack size is how many units come in a case or pack (1 if sold singly). The lead, between and safety columns are optional and replace the settings above for that item. Leave the unit cost blank to leave an item out of the cost.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Item</th><th>Daily usage</th><th>Lead days</th><th>Days between</th><th>Safety %</th><th>Pack size</th><th>On hand</th><th>Unit cost</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear items</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oOrder">-</b><span id="lOrder">Items to order</span></div>
+<div><b id="oPacks">-</b><span id="lPacks">Packs to order</span></div>
+<div><b id="oCost">-</b><span id="lCost">Total order cost</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Item</th><th>Cover days</th><th>Par level</th><th>On hand</th><th>Short</th><th>Packs</th><th>Order quantity</th><th>Order cost</th><th>Status</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Cover days</strong> = delivery lead days + days between deliveries: how long one order has to last.</li>
+<li><strong>Par level</strong> = average daily usage &times; cover days &times; (1 + safety stock %), rounded up to a whole unit.</li>
+<li><strong>Short</strong> = par level &minus; on hand, never below 0. <strong>Packs</strong> = short &divide; pack size, rounded up. <strong>Order quantity</strong> = packs &times; pack size.</li>
+<li><strong>Order cost</strong> = order quantity &times; unit cost, for the items that have a unit cost. The total adds them up.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Deliveries take 2 days to arrive and come every 3 days, so one order covers 5 days, with 20% safety stock. <strong>Chicken breast</strong> is used at 6 kg a day: 6 &times; 5 &times; 1.20 = a par of <strong>36 kg</strong>. With 12 on hand it is 24 short, which is 4.8 cases of 5 kg, so <strong>5 cases (25 kg)</strong> at 9.50 = 237.50. <strong>Burger buns</strong> at 80 a day have a par of 480; 150 on hand leaves 330 short, so 14 packs of 24 = 336 buns, 201.60. <strong>Lemons</strong> (1 day lead, 2 days between, 25% safety, 30 a day) have a par of 30 &times; 3 &times; 1.25 = 112.5, rounded up to <strong>113</strong>; 7 packs of 12 = 84, 25.20. <strong>House red</strong> (3 days lead, weekly delivery, 10% safety, 4 a day) has a par of 4 &times; 10 &times; 1.10 = <strong>44</strong>; 4 packs of 6 = 24 bottles, 264.00. <strong>Coffee beans</strong> are already above par (16 against 15), so nothing is ordered. <strong>Cleaning spray</strong> has a par of 3 and no cost entered, so 1 pack of 6 is ordered without a cost. That is 5 items to order, 31 packs and a total of <strong>728.30</strong>.</p>
+<p class="meta">Par levels are an estimate from the averages you enter, not a guarantee against running out. Review them when your menu, season or trading changes, and treat shelf life and storage space as limits the calculator does not know about. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same order sheet in a spreadsheet, read <a href="../posts/how-to-set-par-levels-order-sheet-excel.html">how to set par levels and build an order sheet in Excel</a>. For a single item with a reorder point, safety stock and an economic order quantity, use the <a href="reorder-point-calculator.html">reorder point calculator</a>; to see what a dish costs to make, the <a href="food-cost-calculator.html">food cost calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is a par level calculated?</h3>
+<p>Multiply the average daily usage by the cover days, which are the delivery lead days plus the days between deliveries, then add the safety stock percentage. Chicken breast used at 6 kg a day with a 2 day lead time and deliveries every 3 days covers 5 days: 6 x 5 = 30 kg, plus 20% safety stock is 36 kg. The par level is the amount you want on the shelf right after a delivery arrives.</p>
+<h3>How is the order quantity rounded up to packs?</h3>
+<p>The order is the par level minus what is on hand, rounded up to whole packs. With a par of 36 kg and 12 kg on hand you are 24 kg short; the chicken comes in 5 kg cases, so 24 / 5 = 4.8 rounds up to 5 cases, or 25 kg. Burger buns with a par of 480 and 150 on hand are 330 short; in packs of 24 that is 13.75, so 14 packs or 336 buns. An item at or above par orders nothing.</p>
+<h3>What if items have different delivery schedules or safety stock?</h3>
+<p>Set the lead days, days between deliveries and safety stock once for most items, then override them for the exceptions. House red with a 3 day lead time, a weekly delivery (7 days) and 10% safety stock covers 10 days: 4 bottles x 10 x 1.10 = 44. Lemons with a 1 day lead time, deliveries every 2 days and 25% safety stock cover 3 days: 30 x 3 x 1.25 = 112.5, which rounds up to a par of 113.</p>
+<h3>How is the total order cost worked out?</h3>
+<p>The order quantity times the unit cost, added up across items. Chicken is 25 kg x 9.50 = 237.50, buns 336 x 0.60 = 201.60, lemons 84 x 0.30 = 25.20 and house red 24 x 11.00 = 264.00, a total of 728.30. The coffee beans have 16 kg against a par of 15, so nothing is ordered, and the cleaning spray has no unit cost entered, so its 6 units are ordered but left out of the cost.</p>
+<p>To keep a count sheet, par levels, suppliers and a ready-to-send order in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="par">Restaurant &amp; Cafe Par Level Inventory and Order Sheet</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-set-par-levels-order-sheet-excel.html">how to set par levels and build an order sheet in Excel</a>, <a href="../posts/reorder-point-safety-stock-formula.html">the reorder point and safety stock formula</a>, <a href="../posts/simple-inventory-tracking-excel-reorder-points.html">inventory tracking in Excel</a>, <a href="../posts/excel-rounding-round-roundup-mround-ceiling.html">rounding up with ROUNDUP and CEILING</a>, the <a href="reorder-point-calculator.html">reorder point calculator</a>, the <a href="food-cost-calculator.html">food cost calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="par-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=ParCalc,D=C.DEFAULTS,IDS=['lead','between','safety'],OUT=['oOrder','oPacks','oCost'];
+var LBL={lead:'the lead days (0 to 60)',between:'the days between deliveries (0 to 60)',safety:'the safety stock (0 to 300%)',cover:'the lead days and days between deliveries (they cannot both be 0)',items:'the items (enter at least one name or usage)'};
+var COLS=[['n','text','name'],['u','number','daily usage'],['l','number','lead days'],['b','number','days between'],['s','number','safety %'],['p','number','pack size'],['h','number','on hand'],['c','number','unit cost']],KEYS={n:'name',u:'usage',l:'lead',b:'between',s:'safety',p:'pack',h:'onHand',c:'cost'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Item '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t,h){var td=document.createElement(h?'th':'td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={items:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[KEYS[c[0]]]=$(c[0]+i).value});o.items.push(x)}return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^item\d/.test(e)?'item '+e.slice(4)+' (numbers of 0 or more, a pack size above 0 and lead plus days between above 0)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var T=r.totals;
+$('oOrder').textContent=String(T.toOrder);$('lOrder').textContent='Items to order (of '+T.items+')';
+$('oPacks').textContent=q(T.packs);$('lPacks').textContent=T.packs===1?'Pack to order':'Packs to order';
+$('oCost').textContent=f(T.cost);$('lCost').textContent=T.noCost?'Total order cost ('+T.noCost+(T.noCost===1?' item has':' items have')+' no unit cost)':'Total order cost';
+r.items.forEach(function(x){var tr=document.createElement('tr');[x.name,q(x.cover),q(x.par),q(x.onHand),q(x.short),q(x.packs),q(x.orderQty),x.cost===null?'-':f(x.cost),x.status].forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+var tr=document.createElement('tr');['Total ('+T.items+')','','','','',q(T.packs),'',f(T.cost),T.toOrder+' to order'].forEach(function(t){cell(tr,t)});tf.appendChild(tr);
+$('note').textContent='Par level = daily usage x cover days x (1 + safety %), rounded up. Orders are rounded up to whole packs, so you may end up above par. Items with no unit cost are left out of the total cost. This is an estimate from the averages you entered.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.items||[])[i]||{};COLS.forEach(function(c){var val=x[KEYS[c[0]]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({items:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

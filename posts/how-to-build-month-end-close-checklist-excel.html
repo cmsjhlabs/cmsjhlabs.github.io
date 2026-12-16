@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build a Month-End Close Checklist in Excel</title>
+<meta name="description" content="Build a month-end close checklist in Excel: working day due dates with WORKDAY and holidays, status, days overdue, percent done and the close target date.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-build-month-end-close-checklist-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Build a Month-End Close Checklist in Excel | JH Labs">
+<meta property="og:description" content="Build a month-end close checklist in Excel: working day due dates with WORKDAY and holidays, status, days overdue, percent done and the close target date.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-build-month-end-close-checklist-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Build a Month-End Close Checklist in Excel (Working Day Due Dates)",
+ "description": "Build a month-end close checklist in Excel: working day due dates with WORKDAY and holidays, status, days overdue, percent done and the close target date.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-build-month-end-close-checklist-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a month-end task due date in working days?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the offset in B7, day 0 in B3 and your holiday list named Holidays, use =WORKDAY($B$3,B7,Holidays). An offset of 3 with day 0 on Thursday 31 December 2026 and 1 January a holiday gives Wednesday 6 January 2027, because WORKDAY skips the weekend and the holiday."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the last working day of the month in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =WORKDAY(B1+1,-1,Holidays), where B1 is the month end date. It steps forward one day and then back one working day, so a month end that is already a working day stays put. For Saturday 31 October 2026 the result is Friday 30 October."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show Done, Overdue, Due today or Upcoming?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the due date in D7, the done flag in C7 and the as-of date in B2, use =IF(C7=\"Y\",\"Done\",IF(D7<$B$2,\"Overdue\",IF(D7=$B$2,\"Due today\",\"Upcoming\"))). A task due on 5 January that is not done shows Overdue on 8 January, and one due on 8 January shows Due today."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count the working days left until the close target date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =MAX(0,NETWORKDAYS(B2+1,B21,Holidays)), where B2 is the as-of date and B21 is the latest due date. From Friday 8 January to Monday 18 January 2027, with 12 January a holiday, that counts 11, 13, 14, 15 and 18 January, so 5 working days are left."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Build a Month-End Close Checklist in Excel (Working Day Due Dates)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A month-end close is a list of tasks that must happen in a set order: cut off invoices, post accruals, reconcile accounts, review and sign off. Most teams think of the deadlines as working days, such as "bank reconciliation by the second working day". A checklist that only says "5 January" has to be retyped every month, and weekends and holidays move every date. In Excel you can store the offset once, such as WD+2, and let the WORKDAY function work out the real due date. This guide builds a checklist that shows each task's due date, status, days overdue, percent done and the close target date.</p>
+
+<aside class="note"><p><strong>Want the dates now?</strong> The free <a href="../tools/month-end-close-schedule-calculator.html">Month-End Close Schedule Calculator</a> takes the month end date, a holiday list and up to 20 tasks with offsets from WD-2 to WD+10, and gives each due date, the close target date, the percentage done and the overdue tasks.</p></aside>
+
+<h2>The example close</h2>
+<p>A small business closes December 2026. The month ends on <strong>Thursday 31 December</strong>. The company is closed on Friday 1 January and Tuesday 12 January 2027. Ten tasks are due between two working days before the month end and ten working days after it. Today in the example is Friday 8 January 2027.</p>
+
+<h2>Step 1: settings and holidays</h2>
+<p>Put the dates at the top of the sheet. On a second sheet named Holidays list the days off in A2:A20, then select them and name the range Holidays (Formulas, Define Name).</p>
+<pre><code>B1  Month end:  2026-12-31
+B2  As of:      =TODAY()            (type 2027-01-08 to follow the example)
+B3  Day 0:      =WORKDAY(B1+1,-1,Holidays)</code></pre>
+<p>Day 0 is the last working day on or before the month end. Most months end on a weekday, so it equals B1, but when the month ends on a weekend it is the Friday before. The formula adds a day, then steps back one working day. For December 2026 day 0 is Thursday 31 December. To reuse the sheet every month, set B1 to <code>=EOMONTH(TODAY(),-1)</code> for the previous month end.</p>
+
+<h2>Step 2: tasks with working-day offsets</h2>
+<p>Start the task list at row 7. Column A is the task, B the offset in working days from day 0, C whether it is done. Negative offsets are before day 0 and positive offsets after it. Format column B with the custom number format <code>"WD+"0;"WD-"0;"WD0"</code> so 3 shows as WD+3 and -2 as WD-2, while the cell still holds a number. Add a drop-down to C7:C16 with Data Validation, List, source <code>Y,N</code>.</p>
+<pre><code>D7  Due date:      =WORKDAY($B$3,B7,Holidays)
+E7  Status:        =IF(C7="Y","Done",IF(D7&lt;$B$2,"Overdue",IF(D7=$B$2,"Due today","Upcoming")))
+F7  Days overdue:  =IF(E7="Overdue",$B$2-D7,0)</code></pre>
+<p>Fill the three formulas down. WORKDAY counts from day 0 but not day 0 itself, skips Saturdays and Sundays, and skips any date in the Holidays range. A holiday that falls on a weekend does no harm. Blank cells in the range are harmless, so you can leave room for next year. Format column D as a date with the day name, for example <code>ddd d mmm</code>.</p>
+
+<h2>Step 3: the example schedule</h2>
+<table>
+<thead><tr><th>Task</th><th>Offset</th><th>Done</th><th>Due</th><th>Status</th><th>Days overdue</th></tr></thead>
+<tbody>
+<tr><td>Chase expense reports</td><td>WD-2</td><td>Y</td><td>Tue 29 Dec</td><td>Done</td><td>0</td></tr>
+<tr><td>Cut off purchase invoices</td><td>WD0</td><td>Y</td><td>Thu 31 Dec</td><td>Done</td><td>0</td></tr>
+<tr><td>Post payroll accruals</td><td>WD+1</td><td>Y</td><td>Mon 4 Jan</td><td>Done</td><td>0</td></tr>
+<tr><td>Reconcile bank accounts</td><td>WD+2</td><td>N</td><td>Tue 5 Jan</td><td>Overdue</td><td>3</td></tr>
+<tr><td>Post depreciation</td><td>WD+3</td><td>Y</td><td>Wed 6 Jan</td><td>Done</td><td>0</td></tr>
+<tr><td>Reconcile receivables</td><td>WD+3</td><td>N</td><td>Wed 6 Jan</td><td>Overdue</td><td>2</td></tr>
+<tr><td>Review prepaid expenses</td><td>WD+5</td><td>N</td><td>Fri 8 Jan</td><td>Due today</td><td>0</td></tr>
+<tr><td>Count and value inventory</td><td>WD+6</td><td>N</td><td>Mon 11 Jan</td><td>Upcoming</td><td>0</td></tr>
+<tr><td>Run the trial balance</td><td>WD+7</td><td>N</td><td>Wed 13 Jan</td><td>Upcoming</td><td>0</td></tr>
+<tr><td>Management review and sign-off</td><td>WD+10</td><td>N</td><td>Mon 18 Jan</td><td>Upcoming</td><td>0</td></tr>
+</tbody>
+</table>
+<p>Check a few by hand. WD+1 is not Friday 1 January, because that is a holiday, so it is Monday 4 January. WD+5 counts 4, 5, 6, 7 and 8 January, so it is Friday 8 January. WD+7 is Wednesday 13 January, because Tuesday 12 January is a holiday and WD+6 is Monday 11 January. WD+10 is Monday 18 January: the 13th, 14th and 15th are WD+7 to WD+9, the weekend is skipped and the 18th is WD+10.</p>
+
+<h2>Step 4: progress and the close target date</h2>
+<pre><code>B19  Percent done:       =COUNTIF(C7:C16,"Y")/COUNTA(A7:A16)
+B20  Overdue tasks:      =COUNTIF(E7:E16,"Overdue")
+B21  Close target date:  =MAX(D7:D16)
+B22  Working days left:  =MAX(0,NETWORKDAYS(B2+1,B21,Holidays))</code></pre>
+<p>Four of the ten tasks are done, so B19 is 4 / 10 = <strong>40%</strong> (format it as a percentage). Two are overdue. The latest due date, and so the close target, is <strong>Monday 18 January 2027</strong>. NETWORKDAYS counts both ends, so starting at B2+1 counts only days after today: 11, 13, 14, 15 and 18 January, which is <strong>5</strong> working days. The MAX(0,...) stops the figure going negative once the target has passed.</p>
+
+<h2>Step 5: make problems visible</h2>
+<p>Select A7:F16 and add a conditional formatting rule with the formula <code>=$E7="Overdue"</code> and a red fill, then a second rule <code>=$E7="Due today"</code> with amber. Because the rule refers to column E with a fixed column and a relative row, the whole row changes colour. To see overdue work by owner, add a column G with the person's name and count with <code>=COUNTIFS($G$7:$G$16,"Sam",$E$7:$E$16,"Overdue")</code>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Typing dates instead of offsets.</strong> The checklist then needs rewriting every month. Store WD+n and let WORKDAY do the dates.</li>
+<li><strong>Forgetting the holiday list.</strong> Without it WORKDAY only skips weekends, so a task can land on a public holiday.</li>
+<li><strong>Counting the month end as WD+1.</strong> Here day 0 is the last working day of the month and WD+1 is the first working day after it. Write that rule at the top so everyone reads offsets the same way.</li>
+<li><strong>Text dates.</strong> If B1 is left-aligned, Excel sees text and WORKDAY returns #VALUE!. Re-enter the date or use DATEVALUE.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for a month-end task due date in working days?</h3>
+<p>With the offset in B7, day 0 in B3 and your holiday list named Holidays, use =WORKDAY($B$3,B7,Holidays). An offset of 3 with day 0 on Thursday 31 December 2026 and 1 January a holiday gives Wednesday 6 January 2027, because WORKDAY skips the weekend and the holiday.</p>
+<h3>How do I find the last working day of the month in Excel?</h3>
+<p>Use =WORKDAY(B1+1,-1,Holidays), where B1 is the month end date. It steps forward one day and then back one working day, so a month end that is already a working day stays put. For Saturday 31 October 2026 the result is Friday 30 October.</p>
+<h3>How do I show Done, Overdue, Due today or Upcoming?</h3>
+<p>With the due date in D7, the done flag in C7 and the as-of date in B2, use =IF(C7=&quot;Y&quot;,&quot;Done&quot;,IF(D7&lt;$B$2,&quot;Overdue&quot;,IF(D7=$B$2,&quot;Due today&quot;,&quot;Upcoming&quot;))). A task due on 5 January that is not done shows Overdue on 8 January, and one due on 8 January shows Due today.</p>
+<h3>How do I count the working days left until the close target date?</h3>
+<p>Use =MAX(0,NETWORKDAYS(B2+1,B21,Holidays)), where B2 is the as-of date and B21 is the latest due date. From Friday 8 January to Monday 18 January 2027, with 12 January a holiday, that counts 11, 13, 14, 15 and 18 January, so 5 working days are left.</p>
+
+<h2>Check the dates in seconds</h2>
+<p>To try a different month or holiday list without building the sheet, use the free <a href="../tools/month-end-close-schedule-calculator.html">Month-End Close Schedule Calculator</a>. To keep a reusable checklist with owners, status and sign-off for every month in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="monthend">Month-End Close Checklist</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, tasks and dates are an illustrative example. This is a scheduling method, not accounting advice: follow your own close calendar, policies and local rules.</p>
+
+<aside class="note"><p>Related: <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas: DATEDIF, NETWORKDAYS and WORKDAY</a>, <a href="how-to-count-working-days-between-two-dates-excel.html">how to count working days between two dates</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

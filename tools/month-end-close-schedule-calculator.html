@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Month-End Close Schedule Calculator: Working Day Due Dates</title>
+<meta name="description" content="Free month-end close calculator: due dates for up to 20 tasks from WD-2 to WD+10, skipping weekends and holidays, with % done, overdue tasks and the close date.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/month-end-close-schedule-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Month-End Close Schedule Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free month-end close calculator: due dates for up to 20 tasks from WD-2 to WD+10, skipping weekends and holidays, with % done, overdue tasks and the close date.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/month-end-close-schedule-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Month-End Close Schedule Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/month-end-close-schedule-calculator.html",
+ "description": "Free month-end close calculator: due dates for up to 20 tasks from WD-2 to WD+10, skipping weekends and holidays, with % done, overdue tasks and the close date.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate a month-end task due date such as WD+3?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count that many working days after day 0, skipping weekends and holidays. With a month end of Thursday 31 December 2026 and 1 January as a holiday, WD+1 is Monday 4 January, WD+2 is Tuesday 5 January and WD+3 is Wednesday 6 January. In Excel this is =WORKDAY(B4,3,Holidays), where B4 holds day 0."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the month end falls on a weekend or a holiday?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Day 0 is the last working day on or before the month end date, so the schedule does not start on a day nobody works. Saturday 31 October 2026 gives day 0 of Friday 30 October, and WD+1 is Monday 2 November. In Excel day 0 is =WORKDAY(B1+1,-1,Holidays)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are holidays skipped in the schedule?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Any date in the holiday list is treated like a weekend day, so it never counts as a working day. In the example 12 January 2027 is a holiday, so WD+6 is Monday 11 January and WD+7 is Wednesday 13 January, not Tuesday 12. A holiday that falls on a weekend, or is listed twice, is only skipped once."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is a close task overdue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A task is overdue when it is not marked done and its due date is before the as-of date. On Friday 8 January 2027, the bank reconciliation due Tuesday 5 January is 3 days overdue and the receivables reconciliation due Wednesday 6 January is 2 days overdue. The prepaid expenses review due on 8 January is due today, not overdue. With 4 of the 10 tasks done, the close is 40% complete."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Month-End Close Schedule Calculator</h1>
+<p>Plan the month-end close as working-day offsets. Enter the month end date, a list of holidays and up to 20 tasks, each with an offset from WD-2 (two working days before the month end) to WD+10 (ten working days after it) and whether it is done. The calculator gives every task's due date, skipping weekends and holidays like the Excel WORKDAY function, the close target date, the percentage done and which tasks are overdue as of a date you choose. Works for any calendar month in any country.</p>
+<section class="tool" aria-label="Month-end close schedule calculator">
+<h3>1. Dates</h3>
+<div class="grid2">
+<div><label for="monthEnd">Month end date</label><input id="monthEnd" type="date" value="2026-12-31"></div>
+<div><label for="asOf">Check progress as of (optional)</label><input id="asOf" type="date" value="2027-01-08"></div>
+</div>
+<label for="holidays">Holidays (one date per line as yyyy-mm-dd; text after the date is ignored)</label>
+<textarea id="holidays" rows="4"></textarea>
+<h3>2. Tasks (up to 20)</h3>
+<p class="meta">Offset is a whole number from -2 to 10 (you can also type WD-2 or WD+3). 0 is the last working day of the month. Mark a task done with Y.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Task</th><th>Offset (WD-2 to WD+10)</th><th>Done?</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear tasks</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTarget">-</b><span id="lTarget">Close target date</span></div>
+<div><b id="oPct">-</b><span id="lPct">Done</span></div>
+<div><b id="oOver">-</b><span id="lOver">Overdue tasks</span></div>
+<div><b id="oLeft">-</b><span id="lLeft">Working days left to the close target</span></div>
+<div><b id="oWd0">-</b><span>Day 0 (last working day of the month)</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Task</th><th>Day</th><th>Due date</th><th>Done</th><th>Status</th><th>Days overdue</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Day 0 (WD0)</strong> = the last working day on or before the month end date. If the month ends on a weekend or holiday, day 0 is the working day before it.</li>
+<li><strong>Due date</strong> = day 0 moved by the offset in working days, skipping Saturdays, Sundays and your holidays. WD-2 is two working days before day 0 and WD+3 is three working days after it. This matches <code>=WORKDAY(day0, offset, holidays)</code> in Excel.</li>
+<li><strong>Close target date</strong> = the latest due date of any task. <strong>% done</strong> = tasks marked done &divide; all tasks.</li>
+<li><strong>Overdue</strong> = not done and due before the as-of date. A task due on the as-of date is shown as due today.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> The month ends on Thursday 31 December 2026, which is day 0. The holidays are Friday 1 January and Tuesday 12 January 2027. WD-2 falls on Tuesday 29 December, WD+1 on Monday 4 January (1 January is skipped), WD+3 on Wednesday 6 January and WD+5 on Friday 8 January. WD+6 is Monday 11 January and WD+7 is Wednesday 13 January, because the 12th is a holiday. The last task, WD+10, is due on Monday 18 January 2027, the close target date. As of Friday 8 January, 4 of the 10 tasks are done (<strong>40%</strong>), <strong>2 are overdue</strong> (due 5 and 6 January) and one is due today. There are <strong>5 working days</strong> left after 8 January up to the 18th: 11, 13, 14, 15 and 18 January.</p>
+<p class="meta">This is a scheduling aid, not accounting advice. Your close calendar and holidays should follow your own company rules. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same checklist in a spreadsheet, with formulas for due dates, status and progress, read <a href="../posts/how-to-build-month-end-close-checklist-excel.html">how to build a month-end close checklist in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate a month-end task due date such as WD+3?</h3>
+<p>Count that many working days after day 0, skipping weekends and holidays. With a month end of Thursday 31 December 2026 and 1 January as a holiday, WD+1 is Monday 4 January, WD+2 is Tuesday 5 January and WD+3 is Wednesday 6 January. In Excel this is =WORKDAY(B4,3,Holidays), where B4 holds day 0.</p>
+<h3>What if the month end falls on a weekend or a holiday?</h3>
+<p>Day 0 is the last working day on or before the month end date, so the schedule does not start on a day nobody works. Saturday 31 October 2026 gives day 0 of Friday 30 October, and WD+1 is Monday 2 November. In Excel day 0 is =WORKDAY(B1+1,-1,Holidays).</p>
+<h3>How are holidays skipped in the schedule?</h3>
+<p>Any date in the holiday list is treated like a weekend day, so it never counts as a working day. In the example 12 January 2027 is a holiday, so WD+6 is Monday 11 January and WD+7 is Wednesday 13 January, not Tuesday 12. A holiday that falls on a weekend, or is listed twice, is only skipped once.</p>
+<h3>When is a close task overdue?</h3>
+<p>A task is overdue when it is not marked done and its due date is before the as-of date. On Friday 8 January 2027, the bank reconciliation due Tuesday 5 January is 3 days overdue and the receivables reconciliation due Wednesday 6 January is 2 days overdue. The prepaid expenses review due on 8 January is due today, not overdue. With 4 of the 10 tasks done, the close is 40% complete.</p>
+<p>To keep a reusable close checklist with owners, due dates, status and sign-off for every month in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="monthend">Month-End Close Checklist</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-build-month-end-close-checklist-excel.html">how to build a month-end close checklist in Excel</a>, <a href="../posts/excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas: DATEDIF, NETWORKDAYS and WORKDAY</a>, <a href="../posts/excel-drop-down-list-data-validation.html">drop-down lists</a>, the <a href="working-days-calculator.html">working days calculator</a>, the <a href="budget-variance-calculator.html">budget variance calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="month-end-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=MonthEndCalc,D=C.DEFAULTS,OUT=['oTarget','oPct','oOver','oLeft','oWd0'];
+var LBL={monthEnd:'the month end date',asOf:'the as-of date',holidays:'the holidays (one yyyy-mm-dd date per line)',tasks:'the tasks (enter at least one)'};
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr'),td,inp;
+td=document.createElement('td');inp=document.createElement('input');inp.id='n'+i;inp.type='text';inp.setAttribute('aria-label','Task '+(i+1)+' name');td.appendChild(inp);tr.appendChild(td);
+td=document.createElement('td');inp=document.createElement('input');inp.id='o'+i;inp.type='text';inp.setAttribute('inputmode','text');inp.setAttribute('aria-label','Task '+(i+1)+' offset in working days');td.appendChild(inp);tr.appendChild(td);
+td=document.createElement('td');inp=document.createElement('select');inp.id='d'+i;inp.setAttribute('aria-label','Task '+(i+1)+' done');['N','Y'].forEach(function(v){var op=document.createElement('option');op.value=v;op.textContent=v;inp.appendChild(op)});td.appendChild(inp);tr.appendChild(td);lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={monthEnd:$('monthEnd').value,asOf:$('asOf').value,holidays:$('holidays').value,tasks:[]};for(var i=0;i<C.MAX;i++)o.tasks.push({name:$('n'+i).value,offset:$('o'+i).value,done:$('d'+i).value});return o}
+function ds(s){var p=s.split('-'),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+(+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+p[0]}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^task\d/.test(e)?'task '+e.slice(4)+' (an offset from -2 to 10, such as WD+3, and Y or N for done)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oTarget').textContent=ds(r.target);$('lTarget').textContent='Close target date (WD'+(r.targetOffset<0?r.targetOffset:r.targetOffset===0?'0':'+'+r.targetOffset)+')';
+$('oPct').textContent=r.pctDone+'%';$('lPct').textContent='Done ('+r.done+' of '+r.count+' tasks)';
+$('oWd0').textContent=ds(r.wd0);
+if(r.asOf===null){$('oOver').textContent='-';$('lOver').textContent='Overdue tasks (enter an as-of date)';$('oLeft').textContent='-'}
+else{$('oOver').textContent=String(r.overdue);$('lOver').textContent='Overdue as of '+ds(r.asOf)+(r.dueToday?' ('+r.dueToday+' due today)':'');$('oLeft').textContent=String(r.wdLeft);$('lLeft').textContent=r.targetPassed?'Close target date has passed':'Working days left after that date to the close target'}
+r.tasks.forEach(function(t){var tr=document.createElement('tr');[t.name,t.label,t.dow+' '+t.due,t.done?'Y':'N',t.status,t.daysOverdue?String(t.daysOverdue):'-'].forEach(function(x){cell(tr,x)});tb.appendChild(tr)});
+$('note').textContent='Due dates skip weekends and the '+r.holidayCount+(r.holidayCount===1?' holiday':' holidays')+' listed. Day 0 is '+r.wd0+'. This is a scheduling aid, not accounting advice.'}
+function set(v,keep){if(!keep){$('monthEnd').value=v.monthEnd||'';$('asOf').value=v.asOf||'';$('holidays').value=v.holidays||''}for(var i=0;i<C.MAX;i++){var x=(v.tasks||[])[i]||{};$('n'+i).value=x.name||'';$('o'+i).value=x.offset==null?'':x.offset;$('d'+i).value=x.done==='Y'?'Y':'N'}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({tasks:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

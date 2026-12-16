@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Set Par Levels and Build an Order Sheet in Excel</title>
+<meta name="description" content="Set par levels in Excel for a restaurant, cafe or bar: usage, lead time and safety stock, order quantities rounded up to packs, order cost and an order sheet.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-set-par-levels-order-sheet-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Set Par Levels and Build an Order Sheet in Excel | JH Labs">
+<meta property="og:description" content="Set par levels in Excel for a restaurant, cafe or bar: usage, lead time and safety stock, order quantities rounded up to packs, order cost and an order sheet.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-set-par-levels-order-sheet-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Set Par Levels and Build an Order Sheet in Excel",
+ "description": "Set par levels in Excel for a restaurant, cafe or bar: usage, lead time and safety stock, order quantities rounded up to packs, order cost and an order sheet.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-set-par-levels-order-sheet-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a par level?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With average daily usage in B6, cover days (lead days plus days between deliveries) in I6 and safety stock in E6, use =ROUNDUP(ROUND(B6*I6*(1+E6),6),0). Chicken at 6 kg a day with 5 cover days and 20% safety stock is 6 x 5 x 1.2 = 36 kg. The par level is the amount you want on the shelf right after a delivery arrives."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I round the order up to whole packs in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out how short you are, =MAX(0,J6-G6), then divide by the pack size and round up: =ROUNDUP(K6/F6,0) packs, and =L6*F6 units. With a par of 36, 12 on hand and cases of 5, you are 24 short, 24 / 5 = 4.8 rounds up to 5 cases and the order is 25 kg. CEILING(K6,F6) gives the same 25 in one step."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is there a ROUND inside the ROUNDUP?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Computers store some decimals as tiny approximations, so 4 x 10 x 1.1 can come out as 44.00000000000001 and ROUNDUP would turn it into 45. Rounding to 6 decimal places first, as in =ROUNDUP(ROUND(B6*I6*(1+E6),6),0), gives the correct par of 44 for the house red."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total the order cost and flag what to order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =IF(H6=\"\",\"\",M6*H6) for each line, so an item without a unit cost stays blank, and =SUM(N6:N11) for the total. In the example the four lines being ordered come to 237.50 + 201.60 + 25.20 + 264.00 = 728.30. A status column =IF(L6>0,\"Order\",\"OK\") then lets you filter the sheet down to what needs ordering, which is 5 of the 6 items."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Set Par Levels and Build an Order Sheet in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Most kitchens and bars order by feel: look at the shelf, guess, and hope. That works until a busy weekend empties the chicken or a slow week leaves a fridge full of lemons. A par level is the amount of an item you want on hand right after a delivery, and an order sheet turns your stock count into exactly what to order. Both are easy to build in Excel. This guide sets par levels from usage, lead time and a safety margin, rounds each order up to whole packs and adds up the cost.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/par-level-calculator.html">Par Level Calculator</a> takes delivery settings and up to 25 items with usage, pack size, what is on hand and a unit cost, and gives each par level, the packs to order and the order cost.</p></aside>
+
+<h2>The example kitchen</h2>
+<p>A small restaurant orders so that a delivery arrives <strong>2</strong> days after the order and deliveries come every <strong>3</strong> days. One order therefore has to last 2 + 3 = <strong>5</strong> days, which we call the cover days. It adds <strong>20%</strong> safety stock for busy days and late trucks. Six items show the cases: chicken, burger buns, lemons, house red, coffee beans and a cleaning spray.</p>
+
+<h2>Step 1: the settings</h2>
+<pre><code>B1  Lead days (order to delivery):  2
+B2  Days between deliveries:        3
+B3  Safety stock:                   20%</code></pre>
+<p>Format B3 as a percentage, so 20% is stored as 0.2. Most items will use these three numbers, but a few, like a weekly wine order, will not, so the item table has its own columns that start from these defaults.</p>
+
+<h2>Step 2: the item list</h2>
+<p>Start the list at row 6. Column A is the item, B the average daily usage, C the lead days, D the days between deliveries, E the safety stock, F the pack size (how many units come in a case), G the quantity on hand, H the unit cost and P a category. For most rows, C, D and E can simply point at the settings. Overwrite them where an item differs:</p>
+<pre><code>C6  =$B$1
+D6  =$B$2
+E6  =$B$3
+I6  Cover days:  =C6+D6</code></pre>
+<p>Get the daily usage from your records: the quantity used over the last four weeks divided by the days trading. 168 kg of chicken used over 28 days is 6 kg a day. Lemons, with a 1 day lead time, deliveries every 2 days and 25% safety stock, and the house red, with a 3 day lead time, a weekly delivery (7 days) and 10% safety stock, are the two overrides in the example.</p>
+
+<h2>Step 3: par level, short and packs</h2>
+<pre><code>J6  Par level:       =ROUNDUP(ROUND(B6*I6*(1+E6),6),0)
+K6  Short:           =MAX(0,J6-G6)
+L6  Packs:           =ROUNDUP(K6/F6,0)
+M6  Order quantity:  =L6*F6</code></pre>
+<p>The par level is usage &times; cover days &times; (1 + safety). For the chicken that is 6 &times; 5 &times; 1.20 = <strong>36</strong> kg. With 12 on hand it is 24 short, and at 5 kg a case that is 4.8, which rounds up to <strong>5 cases</strong>, or 25 kg. The ROUND inside ROUNDUP guards against a floating point quirk: 4 &times; 10 &times; 1.1 is stored as 44.00000000000001 and would otherwise round up to 45 instead of 44. MAX(0,&hellip;) stops an item that is above par showing a negative order.</p>
+<p>Rounding up to whole packs means you often end up slightly above par, which is fine: you can only buy whole cases. If a supplier has a minimum order, add a check against the total.</p>
+
+<h2>Step 4: cost and status</h2>
+<pre><code>N6  Order cost:  =IF(H6="","",M6*H6)
+O6  Status:      =IF(L6&gt;0,"Order","OK")</code></pre>
+<p>Here is the whole sheet for the example:</p>
+<table>
+<thead><tr><th>Item</th><th>Par</th><th>On hand</th><th>Short</th><th>Packs</th><th>Order</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Chicken breast (kg)</td><td>36</td><td>12</td><td>24</td><td>5 &times; 5</td><td>25</td><td>237.50</td></tr>
+<tr><td>Burger buns (each)</td><td>480</td><td>150</td><td>330</td><td>14 &times; 24</td><td>336</td><td>201.60</td></tr>
+<tr><td>Lemons (each)</td><td>113</td><td>40</td><td>73</td><td>7 &times; 12</td><td>84</td><td>25.20</td></tr>
+<tr><td>House red (bottles)</td><td>44</td><td>20</td><td>24</td><td>4 &times; 6</td><td>24</td><td>264.00</td></tr>
+<tr><td>Coffee beans (kg)</td><td>15</td><td>16</td><td>0</td><td>0</td><td>0</td><td>0.00</td></tr>
+<tr><td>Cleaning spray (each)</td><td>3</td><td>1</td><td>2</td><td>1 &times; 6</td><td>6</td><td>&nbsp;</td></tr>
+</tbody>
+</table>
+<p>The buns have a par of 80 &times; 5 &times; 1.20 = 480; 330 short is 13.75 packs of 24, so 14 packs. The lemons give 30 &times; 3 &times; 1.25 = 112.5, rounded up to 113. The house red covers 10 days, so 4 &times; 10 &times; 1.10 = 44. The coffee beans are above par (16 against 15), so nothing is ordered. The cleaning spray has no unit cost, so its 6 units are ordered but not costed.</p>
+
+<h2>Step 5: totals and the order list</h2>
+<pre><code>Total order cost:   =SUM(N6:N11)
+Packs to order:     =SUM(L6:L11)
+Items to order:     =COUNTIF(O6:O11,"Order")
+Items with no cost: =COUNTBLANK(H6:H11)
+Food cost:          =SUMIFS($N$6:$N$11,$P$6:$P$11,"Food")</code></pre>
+<p>The total order cost is 237.50 + 201.60 + 25.20 + 264.00 = <strong>728.30</strong>, the packs add up to 5 + 14 + 7 + 4 + 0 + 1 = <strong>31</strong>, 5 of the 6 items need ordering and 1 has no cost. With a category in column P, the food lines (chicken, buns and lemons) cost 464.30 and the drink lines (house red and coffee) 264.00. Turn on a filter in row 5, then filter the Status column to Order to get a clean list for the supplier.</p>
+
+<h2>Step 6: use it every delivery day</h2>
+<p>Each delivery day, count the stock and type only the on hand figures into column G. Everything else recalculates. Review the usage numbers every month or two and after any menu change. A par level is an estimate from averages, so watch shelf life and storage space too.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using only the delivery gap.</strong> The cover days are the lead days plus the days between deliveries, because an order placed today must last until the next one arrives.</li>
+<li><strong>Counting in a different unit from the pack.</strong> If usage is in kilograms, the pack size must be in kilograms too.</li>
+<li><strong>Rounding down.</strong> ROUNDUP, not ROUND, so you never order a part case you cannot buy.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for a par level?</h3>
+<p>With average daily usage in B6, cover days (lead days plus days between deliveries) in I6 and safety stock in E6, use =ROUNDUP(ROUND(B6*I6*(1+E6),6),0). Chicken at 6 kg a day with 5 cover days and 20% safety stock is 6 x 5 x 1.2 = 36 kg. The par level is the amount you want on the shelf right after a delivery arrives.</p>
+<h3>How do I round the order up to whole packs in Excel?</h3>
+<p>Work out how short you are, =MAX(0,J6-G6), then divide by the pack size and round up: =ROUNDUP(K6/F6,0) packs, and =L6*F6 units. With a par of 36, 12 on hand and cases of 5, you are 24 short, 24 / 5 = 4.8 rounds up to 5 cases and the order is 25 kg. CEILING(K6,F6) gives the same 25 in one step.</p>
+<h3>Why is there a ROUND inside the ROUNDUP?</h3>
+<p>Computers store some decimals as tiny approximations, so 4 x 10 x 1.1 can come out as 44.00000000000001 and ROUNDUP would turn it into 45. Rounding to 6 decimal places first, as in =ROUNDUP(ROUND(B6*I6*(1+E6),6),0), gives the correct par of 44 for the house red.</p>
+<h3>How do I total the order cost and flag what to order?</h3>
+<p>Use =IF(H6="","",M6*H6) for each line, so an item without a unit cost stays blank, and =SUM(N6:N11) for the total. In the example the four lines being ordered come to 237.50 + 201.60 + 25.20 + 264.00 = 728.30. A status column =IF(L6&gt;0,"Order","OK") then lets you filter the sheet down to what needs ordering, which is 5 of the 6 items.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try other usage, lead times or pack sizes without building the sheet, use the free <a href="../tools/par-level-calculator.html">Par Level Calculator</a>. For a single item with a reorder point and economic order quantity, use the <a href="../tools/reorder-point-calculator.html">reorder point calculator</a>. To keep the count sheet, par levels and a ready-to-send order in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="par">Restaurant &amp; Cafe Par Level Inventory and Order Sheet</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The kitchen and its figures are an illustrative example. Par levels are estimates from the averages you enter, not a guarantee against running out, so follow your own food safety and storage rules.</p>
+
+<aside class="note"><p>Related: <a href="reorder-point-safety-stock-formula.html">the reorder point and safety stock formula</a>, <a href="simple-inventory-tracking-excel-reorder-points.html">inventory tracking in Excel</a>, <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding up with ROUNDUP and CEILING</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Brand Deals and Sponsorship Income in Excel</title>
+<meta name="description" content="Track brand deals and sponsorship income in Excel: a rate card from views and CPM, a weighted deal pipeline, due dates, overdue flags and net income after fees.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-brand-deals-sponsorship-income-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Brand Deals and Sponsorship Income in Excel | JH Labs">
+<meta property="og:description" content="Track brand deals and sponsorship income in Excel: a rate card from views and CPM, a weighted deal pipeline, due dates, overdue flags and net income after fees.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-brand-deals-sponsorship-income-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Brand Deals and Sponsorship Income in Excel",
+ "description": "Track brand deals and sponsorship income in Excel: a rate card from views and CPM, a weighted deal pipeline, due dates, overdue flags and net income after fees.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-brand-deals-sponsorship-income-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a sponsorship fee from views and CPM?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the average views in B1, your CPM in B2, the deliverables in B3 and the usage and exclusivity uplifts in B4 and B5, use =ROUND(B1/1000*B2*(1+B4+B5),2)*B3. At 20,000 views, a CPM of 25, 3 deliverables, 20% and 10% that is 650 x 3 = 1,950. Rates vary by niche and audience, so treat it as an estimate to negotiate from."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out what I keep after an agency or manager fee?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the total by one minus the fee percentage: =B12*(1-B6). With a 1,950 deal and a 15% fee that is 1,950 x 0.85 = 1,657.50, which is 292.50 less than the gross. Keep gross and net in separate columns so your records match both the invoice and what lands in your account."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate a due date and flag overdue invoices?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the payment terms to the invoice date: =F6+G6. Then use =IF(I6<>\"\",\"Paid\",IF(TODAY()>H6,\"Overdue\",\"Awaiting\")). An invoice sent on 3 November 2026 with 45 day terms is due on 18 December 2026, so on 17 December it shows Awaiting and from 19 December it shows Overdue unless a paid date is entered."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the formula for a weighted deal pipeline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put each deal value in column C and the chance of winning it in column D, as a percentage, then use =SUMPRODUCT(C6:C10,D6:D10). Five deals worth 2,000, 1,500, 3,000, 1,200 and 800 at 90%, 60%, 25%, 30% and 10% give 1,800 + 900 + 750 + 360 + 80 = 3,890. It is an estimate of what might arrive, not a forecast."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Brand Deals and Sponsorship Income in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Sponsorship income is lumpy. One month brings three deals and the next brings none, invoices are paid 30, 45 or 60 days later, and an agent or manager may take a cut before a cent reaches you. Without a record it is hard to know what to charge, what you keep and who still owes you. This guide builds a small Excel workbook for a creator, whether you make videos, a podcast, a newsletter or posts. It has three parts: a rate card, a deal pipeline and an income log.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/sponsorship-rate-deal-value-calculator.html">Sponsorship Rate and Deal Value Calculator</a> takes your average views, CPM, deliverables, uplifts and fee, suggests a low, mid and high fee with the net after fees, and adds up a weighted pipeline of up to 12 deals.</p></aside>
+
+<h2>The example creator</h2>
+<p>A creator averages <strong>20,000</strong> views (or listens, or opens) per piece. She wants a CPM, the price per 1,000, of <strong>25</strong>, is quoting <strong>3</strong> deliverables, adds <strong>20%</strong> for usage rights and <strong>10%</strong> for exclusivity, and pays a manager <strong>15%</strong>. Her usual payment terms are <strong>45</strong> days. Rates vary widely between niches, audiences and seasons, so every figure here is an assumption to adjust, not a market price.</p>
+
+<h2>Step 1: the rate card</h2>
+<p>Put the settings at the top of a sheet called Rate, formatting the percentages as percentages (so 20% is stored as 0.2):</p>
+<pre><code>B1  Average views per piece:   20000
+B2  CPM (per 1,000):           25
+B3  Deliverables:              3
+B4  Usage rights uplift:       20%
+B5  Exclusivity uplift:        10%
+B6  Agency or manager fee:     15%
+B7  Range spread:              20%
+B8  Payment terms (days):      45</code></pre>
+<p>Then the calculations below them:</p>
+<pre><code>B10  Base per deliverable:   =B1/1000*B2
+B11  Fee per deliverable:    =ROUND(B10*(1+B4+B5),2)
+B12  Mid total:              =B11*B3
+B13  Low:                    =ROUND(B12*(1-B7),2)
+B14  High:                   =ROUND(B12*(1+B7),2)
+B15  Agency fee (mid):       =ROUND(B12*B6,2)
+B16  Net after fees (mid):   =B12-B15
+B17  Effective CPM:          =B2*(1+B4+B5)</code></pre>
+<p>The base is 20,000 &divide; 1,000 &times; 25 = <strong>500</strong> a piece. The uplifts are added: 1 + 0.20 + 0.10 = 1.30, so the fee is <strong>650</strong> a piece and <strong>1,950</strong> for three. The effective CPM is 25 &times; 1.30 = 32.50. With a 20% spread the low is 1,950 &times; 0.80 = <strong>1,560</strong> and the high is 1,950 &times; 1.20 = <strong>2,340</strong>. The 15% fee is 292.50, so the net is <strong>1,657.50</strong>.</p>
+<p>Compounding the uplifts instead, with <code>=B10*(1+B4)*(1+B5)</code>, would give 1.32 and 1,980. Pick one rule and note it on the sheet.</p>
+
+<h2>Step 2: the deal pipeline</h2>
+<p>On a second sheet called Deals, list every deal you are chasing. Column A is the brand or a short description, B the stage, C the value, D your chance of winning it and E the weighted value. Add a drop-down to B6:B10 with Data, Data Validation, List and the source <code>Lead,Pitched,Negotiating,Agreed</code>, so the stages stay consistent:</p>
+<pre><code>E6   Weighted value:   =C6*D6
+B12  Total value:      =SUM(C6:C10)
+B13  Weighted total:   =SUMPRODUCT(C6:C10,D6:D10)</code></pre>
+<table>
+<thead><tr><th>Deal</th><th>Stage</th><th>Value</th><th>Chance</th><th>Weighted</th></tr></thead>
+<tbody>
+<tr><td>Skincare brand</td><td>Agreed</td><td>2,000</td><td>90%</td><td>1,800</td></tr>
+<tr><td>Camera gear shop</td><td>Negotiating</td><td>1,500</td><td>60%</td><td>900</td></tr>
+<tr><td>App launch</td><td>Pitched</td><td>3,000</td><td>25%</td><td>750</td></tr>
+<tr><td>Online course</td><td>Pitched</td><td>1,200</td><td>30%</td><td>360</td></tr>
+<tr><td>Snack box</td><td>Lead</td><td>800</td><td>10%</td><td>80</td></tr>
+</tbody>
+</table>
+<p>The total value is 8,500 and the weighted total is 1,800 + 900 + 750 + 360 + 80 = <strong>3,890</strong>. The chance of winning is a judgement, so update it as a deal moves. To see where the money sits, summarise by stage with SUMIFS and COUNTIF:</p>
+<pre><code>Pitched, weighted:   =SUMIFS($E$6:$E$10,$B$6:$B$10,"Pitched")
+Pitched, count:      =COUNTIF($B$6:$B$10,"Pitched")</code></pre>
+<p>The two pitched deals are worth 4,200 and weigh 750 + 360 = <strong>1,110</strong>.</p>
+
+<h2>Step 3: the income log</h2>
+<p>When a deal is agreed and delivered, move it to a sheet called Income, with one row per invoice. Columns: A brand, B invoice date, C gross amount, D fee percentage, E fee, F net, G terms in days, H due date, I paid date (blank until it arrives), J status and K days to pay. Start the rows at 6.</p>
+<pre><code>E6   Fee:          =ROUND(C6*D6,2)
+F6   Net:          =C6-E6
+H6   Due date:     =B6+G6
+J6   Status:       =IF(I6&lt;&gt;"","Paid",IF(TODAY()&gt;H6,"Overdue","Awaiting"))
+K6   Days to pay:  =IF(I6&lt;&gt;"",I6-B6,"")</code></pre>
+<p>Dates are just numbers in Excel, so adding the terms to the invoice date gives the due date. Here are three invoices as they stand on 17 December 2026:</p>
+<table>
+<thead><tr><th>Brand</th><th>Invoiced</th><th>Gross</th><th>Fee</th><th>Net</th><th>Due</th><th>Paid</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Skincare brand</td><td>3 Nov</td><td>2,000</td><td>300</td><td>1,700</td><td>18 Dec</td><td></td><td>Awaiting</td></tr>
+<tr><td>Podcast sponsor</td><td>1 Oct</td><td>900</td><td>135</td><td>765</td><td>31 Oct</td><td>28 Oct</td><td>Paid</td></tr>
+<tr><td>Newsletter slot</td><td>15 Oct</td><td>400</td><td>60</td><td>340</td><td>14 Nov</td><td></td><td>Overdue</td></tr>
+</tbody>
+</table>
+<p>The skincare invoice is 3 November plus 45 days, which is 18 December, so it is not overdue yet. The newsletter slot was due on 14 November (15 October plus 30 days) and has not been paid, so it is flagged Overdue. The podcast sponsor paid in 28 October &minus; 1 October = <strong>27</strong> days.</p>
+
+<h2>Step 4: totals and money still to come</h2>
+<pre><code>Gross invoiced:       =SUM(C6:C8)
+Fees paid out:        =SUM(E6:E8)
+Net income:           =SUM(F6:F8)
+Net received:         =SUMIFS(F6:F8,J6:J8,"Paid")
+Net outstanding:      =SUMIFS(F6:F8,J6:J8,"&lt;&gt;Paid")
+Average days to pay:  =AVERAGE(K6:K8)</code></pre>
+<p>Gross is 2,000 + 900 + 400 = <strong>3,300</strong>, the fees are 300 + 135 + 60 = <strong>495</strong> and the net is <strong>2,805</strong>. Only the podcast sponsor's 765 has been received, so <strong>2,040</strong> (1,700 + 340) is outstanding. AVERAGE ignores the blank text cells, so the average days to pay is the single paid invoice, 27, until more are paid.</p>
+
+<h2>Step 5: income by month</h2>
+<p>Because deals bunch up, add up the net by the month it was received. With the first day of a month in A12, such as 1 October 2026:</p>
+<pre><code>B12  =SUMIFS($F$6:$F$8,$I$6:$I$8,"&gt;="&amp;A12,$I$6:$I$8,"&lt;="&amp;EOMONTH(A12,0))</code></pre>
+<p>That returns 765 for October, the podcast sponsor's net. For tax, see <a href="freelance-income-tax-set-aside-excel.html">how to set money aside in Excel</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Mixing gross and net.</strong> Record both. The invoice is the gross, your bank statement shows the net.</li>
+<li><strong>Treating the pipeline as income.</strong> A weighted total is an estimate. Move a deal to the Income sheet only when it is agreed and invoiced.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for a sponsorship fee from views and CPM?</h3>
+<p>With the average views in B1, your CPM in B2, the deliverables in B3 and the usage and exclusivity uplifts in B4 and B5, use =ROUND(B1/1000*B2*(1+B4+B5),2)*B3. At 20,000 views, a CPM of 25, 3 deliverables, 20% and 10% that is 650 x 3 = 1,950. Rates vary by niche and audience, so treat it as an estimate to negotiate from.</p>
+<h3>How do I work out what I keep after an agency or manager fee?</h3>
+<p>Multiply the total by one minus the fee percentage: =B12*(1-B6). With a 1,950 deal and a 15% fee that is 1,950 x 0.85 = 1,657.50, which is 292.50 less than the gross. Keep gross and net in separate columns so your records match both the invoice and what lands in your account.</p>
+<h3>How do I calculate a due date and flag overdue invoices?</h3>
+<p>Add the payment terms to the invoice date: =F6+G6. Then use =IF(I6&lt;&gt;"","Paid",IF(TODAY()&gt;H6,"Overdue","Awaiting")). An invoice sent on 3 November 2026 with 45 day terms is due on 18 December 2026, so on 17 December it shows Awaiting and from 19 December it shows Overdue unless a paid date is entered.</p>
+<h3>What is the formula for a weighted deal pipeline?</h3>
+<p>Put each deal value in column C and the chance of winning it in column D, as a percentage, then use =SUMPRODUCT(C6:C10,D6:D10). Five deals worth 2,000, 1,500, 3,000, 1,200 and 800 at 90%, 60%, 25%, 30% and 10% give 1,800 + 900 + 750 + 360 + 80 = 3,890. It is an estimate of what might arrive, not a forecast.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To try a different CPM, fee or number of deliverables without building the sheet, use the free <a href="../tools/sponsorship-rate-deal-value-calculator.html">Sponsorship Rate and Deal Value Calculator</a>. To keep every deal, its deliverables, invoice dates and payments in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="sponsor">Creator Sponsorship &amp; Brand Deal Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The creator and her figures are an illustrative example, and sponsorship rates vary widely, so use your own numbers. This is an arithmetic method, not tax, legal or financial advice, and the pipeline total is an estimate.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-engagement-rate-excel-reach-impressions-followers.html">how to calculate engagement rate in Excel</a>, <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">a simple CRM and weighted sales pipeline</a>, <a href="track-freelance-hours-invoice-excel.html">tracking freelance hours and invoices</a>, <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT and weighted averages</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

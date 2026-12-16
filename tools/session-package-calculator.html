@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session Package Calculator for Trainers and Coaches</title>
+<meta name="description" content="Free session package calculator: price per session, packages a client finishes before expiry, sessions at risk, best value and estimated monthly revenue.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/session-package-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Session Package Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free session package calculator: price per session, packages a client finishes before expiry, sessions at risk, best value and estimated monthly revenue.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/session-package-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Session Package Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/session-package-calculator.html",
+ "description": "Free session package calculator: price per session, packages a client finishes before expiry, sessions at risk, best value and estimated monthly revenue.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the price per session of a package?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the package price by the number of sessions in it. A 10-pack at 650 costs 650 / 10 = 65.00 a session, a 20-pack at 1,200 costs 60.00 and a 30-pack at 1,650 costs 55.00. A single session at 80 is the most expensive, so a bigger package is always cheaper per session on paper."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know if a client will finish a package before it expires?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the sessions the client plans each week by the weeks the package is valid, and round down. At 2 sessions a week, a 10-pack valid for 8 weeks gives 2 x 8 = 16 sessions, so a client can use all 10 and finishes in 5 weeks. A 20-pack valid for 8 weeks also gives only 16 sessions, so 4 of the 20 are at risk of expiring, worth 4 x 60 = 240."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the effective price and which package is best value?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The effective price is the package price divided by the sessions the client can actually use before it expires. The 20-pack is 1,200 / 16 = 75.00 and the 30-pack (24 usable sessions in 12 weeks) is 1,650 / 24 = 68.75, while the 10-pack stays at 65.00. So the 10-pack is the best value for a client who trains twice a week, even though the 30-pack has the lowest list price of 55.00 a session."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the monthly revenue estimated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Clients times sessions per week times 52 / 12 weeks in a month gives the sessions a month, and that times the price per session gives the revenue. With 12 clients at 2 sessions a week that is 12 x 2 x 52 / 12 = 104 sessions a month, and at 65.00 a session the estimate is 6,760.00. It is an estimate: it ignores cancellations, holidays and a mix of different packages."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Session Package Calculator for Trainers and Coaches</h1>
+<p>Compare up to five session packages for personal training, coaching, tutoring or therapy-style sessions. Enter how many sessions a client plans each week and the sessions, price and validity of each package. The calculator shows the price per session, which packages the client finishes before they expire, how many sessions are at risk of expiring, the best value package and an estimate of your monthly revenue. Works in any currency.</p>
+<section class="tool" aria-label="Session package calculator">
+<h3>1. Client and business</h3>
+<div class="grid2">
+<div><label for="perWeek">Sessions a client plans per week (e.g. 1.5)</label><input id="perWeek" type="number" min="0" max="21" step="any" inputmode="decimal" value="2"></div>
+<div><label for="clients">Number of clients (for revenue)</label><input id="clients" type="number" min="0" step="1" inputmode="numeric" value="12"></div>
+</div>
+<h3>2. Packages (up to 5)</h3>
+<p class="meta">Validity is the number of weeks after purchase before unused sessions expire. Leave a row empty to skip it.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Package name</th><th>Sessions</th><th>Price</th><th>Valid for (weeks)</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear packages</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oBest">-</b><span id="lBest">Best value</span></div>
+<div><b id="oRev">-</b><span id="lRev">Estimated revenue per month</span></div>
+<div><b id="oSess">-</b><span>Sessions per month (all clients)</span></div>
+<div><b id="oFin">-</b><span id="lFin">Packages finished before expiry</span></div>
+<div><b id="oCheap">-</b><span id="lCheap">Lowest price per session</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Package</th><th>Price</th><th>Per session</th><th>Weeks to finish</th><th>Sessions at risk</th><th>Effective price</th><th>Revenue per month</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Price per session</strong> = package price &divide; sessions in the package.</li>
+<li><strong>Usable sessions</strong> = sessions per week &times; validity weeks, rounded down. The client finishes the package if that is at least the sessions in it. If not, <strong>sessions at risk</strong> = sessions &minus; usable sessions.</li>
+<li><strong>Effective price</strong> = price &divide; sessions the client can use. The <strong>best value</strong> package has the lowest effective price (the first one in your list wins a tie).</li>
+<li><strong>Revenue per month</strong> = clients &times; sessions per week &times; 52 &divide; 12 &times; price per session. The headline figure uses the best value package.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A client plans 2 sessions a week and you have 12 clients. The single session is 80, the 5-pack 360 (72.00 a session, valid 4 weeks), the 10-pack 650 (65.00, 8 weeks), the 20-pack 1,200 (60.00, 8 weeks) and the 30-pack 1,650 (55.00, 12 weeks). In 8 weeks the client can use 2 &times; 8 = 16 sessions, so the 10-pack is finished in 5 weeks, but 4 sessions of the 20-pack (worth 4 &times; 60 = 240) are at risk. In 12 weeks the client can use 24 sessions, so 6 of the 30-pack's 30 are at risk (worth 330). The effective prices are 80.00, 72.00, <strong>65.00</strong>, 75.00 and 68.75, so the <strong>10-pack is the best value</strong>. Your 12 clients book 12 &times; 2 &times; 52 &divide; 12 = 104 sessions a month, an estimated <strong>6,760.00</strong> at 65.00 a session.</p>
+<p class="meta">This is a planning estimate: real clients cancel, pause and buy different packages, and it does not include tax, card fees or refunds. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same table and track each client's sessions left and expiry date in a spreadsheet, read <a href="../posts/how-to-track-client-session-packages-excel.html">how to track client session packages in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the price per session of a package?</h3>
+<p>Divide the package price by the number of sessions in it. A 10-pack at 650 costs 650 / 10 = 65.00 a session, a 20-pack at 1,200 costs 60.00 and a 30-pack at 1,650 costs 55.00. A single session at 80 is the most expensive, so a bigger package is always cheaper per session on paper.</p>
+<h3>How do I know if a client will finish a package before it expires?</h3>
+<p>Multiply the sessions the client plans each week by the weeks the package is valid, and round down. At 2 sessions a week, a 10-pack valid for 8 weeks gives 2 x 8 = 16 sessions, so a client can use all 10 and finishes in 5 weeks. A 20-pack valid for 8 weeks also gives only 16 sessions, so 4 of the 20 are at risk of expiring, worth 4 x 60 = 240.</p>
+<h3>What is the effective price and which package is best value?</h3>
+<p>The effective price is the package price divided by the sessions the client can actually use before it expires. The 20-pack is 1,200 / 16 = 75.00 and the 30-pack (24 usable sessions in 12 weeks) is 1,650 / 24 = 68.75, while the 10-pack stays at 65.00. So the 10-pack is the best value for a client who trains twice a week, even though the 30-pack has the lowest list price of 55.00 a session.</p>
+<h3>How is the monthly revenue estimated?</h3>
+<p>Clients times sessions per week times 52 / 12 weeks in a month gives the sessions a month, and that times the price per session gives the revenue. With 12 clients at 2 sessions a week that is 12 x 2 x 52 / 12 = 104 sessions a month, and at 65.00 a session the estimate is 6,760.00. It is an estimate: it ignores cancellations, holidays and a mix of different packages.</p>
+<p>To keep every client's package, sessions used, sessions left and expiry date in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="sessions">Client Session &amp; Package Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-client-session-packages-excel.html">how to track client session packages in Excel</a>, <a href="../posts/excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="../posts/excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, the <a href="freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="session-package-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=SessionPackageCalc,D=C.DEFAULTS,OUT=['oBest','oRev','oSess','oFin','oCheap'];
+var LBL={perWeek:'the sessions per week (more than 0 and up to 21)',clients:'the number of clients (a whole number, 0 or more)',packages:'the packages (enter at least one)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','name'],['s','number','sessions'],['p','number','price'],['w','number','valid weeks']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Package '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step=x[0]==='p'?'any':'1';inp.inputMode=x[0]==='p'?'decimal':'numeric'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={perWeek:$('perWeek').value,clients:$('clients').value,packages:[]};for(var i=0;i<C.MAX;i++)o.packages.push({name:$('n'+i).value,sessions:$('s'+i).value,price:$('p'+i).value,weeks:$('w'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^pkg\d/.test(e)?'package '+e.slice(3)+' (whole sessions and weeks of 1 or more, and a price of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var b=r.packages[r.best],c=r.packages[r.cheapest];
+if(b){$('oBest').textContent=b.name;$('lBest').textContent='Best value: effective price '+f(b.effective)+' per session used';$('oRev').textContent=f(r.revenue);$('lRev').textContent='Estimated revenue per month ('+r.clients+(r.clients===1?' client':' clients')+', '+b.name+')'}
+else{$('oBest').textContent='-';$('lBest').textContent='Best value (no package can be used before it expires)';$('oRev').textContent='-'}
+$('oSess').textContent=f(r.monthlySessions);
+$('oFin').textContent=r.finishing+' of '+r.count;$('lFin').textContent='Packages finished before expiry at '+r.perWeek+' a week';
+$('oCheap').textContent=c.name;$('lCheap').textContent='Lowest price per session ('+f(c.perSession)+')'+(c.atRisk?', but '+c.atRisk+' of '+c.sessions+' sessions at risk':'');
+r.packages.forEach(function(p,k){var tr=document.createElement('tr');[p.name,f(p.price),f(p.perSession),f(p.weeksToFinish),String(p.atRisk),p.effective==null?'-':f(p.effective),f(p.monthlyRevenue),(p.best?'Best value, ':'')+(p.finishes?'finishes in time':'expires first')].forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+$('note').textContent='Revenue per month = clients x sessions per week x 52 / 12 x price per session, for each package. Sessions at risk are the ones a client cannot fit in before the package expires. This is a planning estimate.'}
+function set(v,keep){if(!keep){$('perWeek').value=v.perWeek==null?'':v.perWeek;$('clients').value=v.clients==null?'':v.clients}for(var i=0;i<C.MAX;i++){var x=(v.packages||[])[i]||{};$('n'+i).value=x.name||'';$('s'+i).value=x.sessions==null?'':x.sessions;$('p'+i).value=x.price==null?'':x.price;$('w'+i).value=x.weeks==null?'':x.weeks}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({packages:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

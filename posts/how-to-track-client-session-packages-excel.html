@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Client Session Packages in Excel: Sessions Left</title>
+<meta name="description" content="Track client session packages in Excel: price per session, sessions left, expiry date, days left, sessions at risk of expiring and the best value package.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-client-session-packages-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Client Session Packages in Excel: Sessions Left | JH Labs">
+<meta property="og:description" content="Track client session packages in Excel: price per session, sessions left, expiry date, days left, sessions at risk of expiring and the best value package.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-client-session-packages-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Client Session Packages in Excel (Sessions Left and Expiry)",
+ "description": "Track client session packages in Excel: price per session, sessions left, expiry date, days left, sessions at risk of expiring and the best value package.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-client-session-packages-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for the expiry date of a session package?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the purchase date in C2 and the validity in weeks in G2, use =C2+7*G2. A 10-pack bought on 1 December 2026 and valid for 8 weeks expires on 1 December + 56 days, which is 26 January 2027. If your packages are valid for months instead, use =EDATE(C2,3) for three months."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count sessions left in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Log sheet with one row per session (date in A, client in B) and count the rows since the purchase: =COUNTIFS(Log!$B:$B,A2,Log!$A:$A,\">=\"&C2). Then sessions left is =D2-E2. A client with a 10-pack and 6 logged sessions has 4 left."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find sessions at risk of expiring?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out how many sessions the client can still fit in at the planned pace and subtract that from the sessions left: =MAX(0,F2-ROUNDDOWN(MAX(0,H2-TODAY())/7*$B$1,0)). With 12 sessions left, 29 days to expiry and 2 sessions a week, the client can fit ROUNDDOWN(29 / 7 x 2) = 8, so 12 - 8 = 4 sessions are at risk."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I pick the best value package in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide each price by the sessions the client can use before expiry, then look up the lowest figure: =INDEX(A4:A8,MATCH(MIN(H4:H8),H4:H8,0)). At 2 sessions a week the 10-pack costs 65.00 per session used, the 20-pack 75.00 and the 30-pack 68.75, so the 10-pack is returned."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Client Session Packages in Excel (Sessions Left and Expiry)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Selling sessions in packages is good for a trainer, coach or tutor: clients commit, you get paid up front and regular clients get a lower price. The hard part comes afterwards: who has sessions left, whose package expires next week and which packages clients rarely finish. A simple Excel workbook answers all three, and this guide builds it step by step.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/session-package-calculator.html">Session Package Calculator</a> takes up to five packages and a client's planned sessions per week, and gives the price per session, which packages the client finishes before expiry, sessions at risk, the best value package and an estimated monthly revenue.</p></aside>
+
+<h2>The example price list</h2>
+<p>A personal trainer sells five options. Prices are in any currency. A client plans <strong>2 sessions a week</strong> and the trainer has 12 clients.</p>
+<table>
+<thead><tr><th>Package</th><th>Sessions</th><th>Price</th><th>Valid for (weeks)</th></tr></thead>
+<tbody>
+<tr><td>Single session</td><td>1</td><td>80</td><td>1</td></tr>
+<tr><td>5-pack</td><td>5</td><td>360</td><td>4</td></tr>
+<tr><td>10-pack</td><td>10</td><td>650</td><td>8</td></tr>
+<tr><td>20-pack</td><td>20</td><td>1,200</td><td>8</td></tr>
+<tr><td>30-pack</td><td>30</td><td>1,650</td><td>12</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: price per session and what a client can use</h2>
+<p>Put the planned sessions per week in B1 and the number of clients in B2. Start the price list at row 4 with the name in A, sessions in B, price in C and validity weeks in D, then add these columns:</p>
+<pre><code>B1  Sessions per week:     2
+B2  Clients:               12
+E4  Price per session:     =C4/B4
+F4  Usable before expiry:  =ROUNDDOWN($B$1*D4,0)
+G4  Sessions at risk:      =MAX(0,B4-F4)
+H4  Effective price:       =C4/MIN(B4,F4)
+I4  Weeks to finish:       =B4/$B$1</code></pre>
+<p>Fill them down to row 8. Column E is the list price per session: 650 / 10 = 65.00 for the 10-pack, 60.00 for the 20-pack and 55.00 for the 30-pack. Column F is the key. At 2 a week, 8 weeks allow 2 &times; 8 = 16 sessions and 12 weeks allow 24. ROUNDDOWN handles part sessions: 1.5 a week for 8 weeks is 12 sessions.</p>
+<p>Column G shows the sessions that cannot fit before the package ends. The 20-pack has 20 &minus; 16 = 4 at risk, worth 4 &times; 60 = 240 at its own price. The 30-pack has 30 &minus; 24 = 6 at risk, worth 330. The packages up to 10 sessions have none.</p>
+
+<h2>Step 2: the effective price and the best value</h2>
+<p>The list price per session says the 30-pack is cheapest, but a client who cannot use six sessions pays more per session actually used. Column H divides the price by the smaller of the sessions in the package and the sessions that fit: the 20-pack is 1,200 / 16 = <strong>75.00</strong> and the 30-pack is 1,650 / 24 = <strong>68.75</strong>, while the 10-pack stays at 650 / 10 = <strong>65.00</strong>. To pick the lowest automatically:</p>
+<pre><code>Best value package:  =INDEX(A4:A8,MATCH(MIN(H4:H8),H4:H8,0))</code></pre>
+<p>For a client who trains twice a week this returns the 10-pack. At 3 sessions a week the client can use 3 &times; 12 = 36 sessions in 12 weeks, so changing B1 to 3 makes the 30-pack best at 55.00: the right package depends on how often the client really comes.</p>
+
+<h2>Step 3: the client sheet</h2>
+<p>On a second sheet, list one row per purchased package. Column A is the client, B the package, C the purchase date, D the sessions in the package, E the sessions used, F the sessions left, G the weeks valid and H the expiry date. Use a drop-down for the package name and look up the sessions and weeks from the price list.</p>
+<pre><code>E2  Sessions used:  =COUNTIFS(Log!$B:$B,A2,Log!$A:$A,"&gt;="&amp;C2)
+F2  Sessions left:  =D2-E2
+H2  Expiry date:    =C2+7*G2
+I2  Days left:      =H2-TODAY()
+J2  Status:         =IF(F2=0,"Finished",IF(TODAY()&gt;H2,"Expired",IF(I2&lt;=14,"Expiring soon","Active")))</code></pre>
+<p>The Log sheet has one row per session, with the date in column A and the client name in column B. Adding a session there updates every count. The status checks Finished first, so a used-up package never shows as expired.</p>
+
+<h2>Step 4: sessions at risk right now</h2>
+<p>Column K compares what is left with what still fits at the planned pace:</p>
+<pre><code>K2  At risk:  =MAX(0,F2-ROUNDDOWN(MAX(0,H2-TODAY())/7*$B$1,0))</code></pre>
+<p>Here is the sheet as of 28 December 2026:</p>
+<table>
+<thead><tr><th>Client</th><th>Package</th><th>Bought</th><th>Used</th><th>Left</th><th>Expires</th><th>Days left</th><th>Status</th><th>At risk</th></tr></thead>
+<tbody>
+<tr><td>Ana</td><td>10-pack</td><td>1 Dec 2026</td><td>6</td><td>4</td><td>26 Jan 2027</td><td>29</td><td>Active</td><td>0</td></tr>
+<tr><td>Ben</td><td>20-pack</td><td>1 Dec 2026</td><td>8</td><td>12</td><td>26 Jan 2027</td><td>29</td><td>Active</td><td>4</td></tr>
+<tr><td>Chloe</td><td>5-pack</td><td>1 Dec 2026</td><td>3</td><td>2</td><td>29 Dec 2026</td><td>1</td><td>Expiring soon</td><td>2</td></tr>
+<tr><td>Dev</td><td>5-pack</td><td>2 Nov 2026</td><td>5</td><td>0</td><td>30 Nov 2026</td><td>-28</td><td>Finished</td><td>0</td></tr>
+</tbody>
+</table>
+<p>Ana has 4 left and 29 days, and 29 / 7 &times; 2 allows 8 more sessions, so nothing is at risk. Ben has 12 left but can only fit 8, so 4 are at risk, worth 4 &times; 60 = 240. Chloe has 2 left and 1 day, so both are at risk, worth 2 &times; 72 = 144. The total at risk is 6 sessions, worth <strong>384</strong>. Dev finished in time, so his expiry date no longer matters. Colour the Status column with conditional formatting, amber for Expiring soon and red for Expired.</p>
+
+<h2>Step 5: the monthly revenue estimate</h2>
+<p>To estimate income from a package, multiply clients by sessions per week by 52 / 12 weeks in a month, then by the price per session:</p>
+<pre><code>Sessions per month:   =B2*B1*52/12
+Revenue per month:    =B2*B1*52/12*E6   (E6 = the 10-pack's price per session)</code></pre>
+<p>With 12 clients (B2) at 2 a week that is 12 &times; 2 &times; 52 / 12 = <strong>104</strong> sessions a month. At the 10-pack's 65.00 a session the estimate is 104 &times; 65 = <strong>6,760</strong>. The same clients on the 20-pack at 60.00 would be 6,240. The figure ignores cancellations and holidays, so use it to compare options, not as a forecast.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Choosing by list price per session.</strong> A bigger package looks cheaper but costs more per session used if the client cannot finish it. Compare the effective price instead.</li>
+<li><strong>Typing sessions used by hand.</strong> It goes stale. Count rows in a log instead.</li>
+<li><strong>Forgetting pauses.</strong> If you allow a freeze, add the paused weeks to column G so the expiry date moves.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for the expiry date of a session package?</h3>
+<p>With the purchase date in C2 and the validity in weeks in G2, use =C2+7*G2. A 10-pack bought on 1 December 2026 and valid for 8 weeks expires on 1 December + 56 days, which is 26 January 2027. If your packages are valid for months instead, use =EDATE(C2,3) for three months.</p>
+<h3>How do I count sessions left in Excel?</h3>
+<p>Keep a Log sheet with one row per session (date in A, client in B) and count the rows since the purchase: =COUNTIFS(Log!$B:$B,A2,Log!$A:$A,&quot;&gt;=&quot;&amp;C2). Then sessions left is =D2-E2. A client with a 10-pack and 6 logged sessions has 4 left.</p>
+<h3>How do I find sessions at risk of expiring?</h3>
+<p>Work out how many sessions the client can still fit in at the planned pace and subtract that from the sessions left: =MAX(0,F2-ROUNDDOWN(MAX(0,H2-TODAY())/7*$B$1,0)). With 12 sessions left, 29 days to expiry and 2 sessions a week, the client can fit ROUNDDOWN(29 / 7 x 2) = 8, so 12 - 8 = 4 sessions are at risk.</p>
+<h3>How do I pick the best value package in Excel?</h3>
+<p>Divide each price by the sessions the client can use before expiry, then look up the lowest figure: =INDEX(A4:A8,MATCH(MIN(H4:H8),H4:H8,0)). At 2 sessions a week the 10-pack costs 65.00 per session used, the 20-pack 75.00 and the 30-pack 68.75, so the 10-pack is returned.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To compare packages without building the sheet, use the free <a href="../tools/session-package-calculator.html">Session Package Calculator</a>. To keep every client's package, sessions used, sessions left and expiry date in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="sessions">Client Session &amp; Package Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The clients, prices and figures are an illustrative example. These are arithmetic estimates and not business, tax or legal advice: check your own terms, records and local rules.</p>
+
+<aside class="note"><p>Related: <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with several criteria</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
