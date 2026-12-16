@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Budget Calculator: Per-Person Limits and Savings Plan</title>
+<meta name="description" content="Free gift budget calculator: split one budget across up to 20 people by priority or equally, track spent vs left, flag overspending and plan weekly saving.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/gift-budget-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Gift Budget Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free gift budget calculator: split one budget across up to 20 people by priority or equally, track spent vs left, flag overspending and plan weekly saving.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/gift-budget-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Gift Budget Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/gift-budget-calculator.html",
+ "description": "Free gift budget calculator: split one budget across up to 20 people by priority or equally, track spent vs left, flag overspending and plan weekly saving.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you split a gift budget by priority?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each person a weight, add the weights and divide the budget by the total. In the example the weights are 3, 2, 2, 1.5, 1.5, 1, 1 and 0.5, which total 12.5, so each point is worth 1,000 / 12.5 = 80. The partner (weight 3) gets 3 x 80 = 240, each parent 160, each sibling 120, the best friend and niece 80 each and the office gift exchange 40, which adds back up to 1,000. In Excel, with the total in B1 and the weights in B4:B11, use =$B$1*B4/SUM($B$4:$B$11)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does an equal split work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the budget by the number of people. 1,000 / 8 = 125 each. With an equal split Dad's 175 is 50 over his 125, the partner has 125 - 120 = 5 left and the office gift exchange 125 - 25 = 100. When the budget does not divide evenly, the calculator hands out the odd cents one at a time so the budgets still add up exactly: 100 split 3 ways is 33.34, 33.33 and 33.33."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much do I need to save per week before the occasion?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the budget, subtract what you have already spent and what you have already put aside, then divide by the whole weeks left. In the example 1,000 - 515 spent - 200 saved = 285 still to set aside. From 4 January to 1 March is 56 days, or 8 whole weeks, so that is 285 / 8 = 35.63 a week, or 285 / 4 = 71.25 for each of the 4 fortnightly pay days. In Excel use =MAX(0,B1-SUM(C4:C11)-B13)/MAX(1,INT((B15-B14)/7))."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens when one person goes over budget?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator flags them and shows the overspend. Dad's budget is 160 and 175 has been spent, so he is 15 over. The whole plan is still inside the budget (515 of 1,000 spent, 485 left), but the people who are not finished have 500 left between them, so to stay on budget you need to trim 15 from someone else or raise the total. A row that is spent exactly, like the sister's 120 of 120, shows as Fully spent."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Gift Budget Calculator</h1>
+<p>Set one budget for a birthday, a holiday, a wedding season or any occasion, and turn it into a spending limit for each person. Split it by priority weights (a partner might get 3 points, a colleague 0.5) or equally across up to 20 people, enter what you have already spent on each, and see what is left, who is over budget and how much to put aside each week or pay day until the date. Works in any currency.</p>
+<section class="tool" aria-label="Gift budget calculator">
+<h3>1. Budget</h3>
+<div class="grid2">
+<div><label for="total">Total gift budget</label><input id="total" type="number" min="0" step="any" inputmode="decimal" value="1000"></div>
+<div><label for="mode">Split the budget</label><select id="mode"><option value="weight" selected>By priority weight</option><option value="equal">Equally between everyone</option></select></div>
+</div>
+<h3>2. People (up to 20)</h3>
+<p class="meta">A blank weight counts as 1. Weights are ignored for an equal split.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Person</th><th>Priority weight</th><th>Already spent</th></tr></thead><tbody></tbody></table></div>
+<h3>3. Saving up (optional)</h3>
+<div class="grid2">
+<div><label for="saved">Already saved or set aside (not yet spent)</label><input id="saved" type="number" min="0" step="any" inputmode="decimal" value="200"></div>
+<div><label for="period">I am paid</label><select id="period"><option value="week">Weekly</option><option value="fortnight" selected>Fortnightly</option><option value="month">Monthly</option></select></div>
+<div><label for="asOf">Today's date (count from)</label><input id="asOf" type="date" value="2027-01-04"></div>
+<div><label for="occasion">Occasion date (leave blank to skip)</label><input id="occasion" type="date" value="2027-03-01"></div>
+</div>
+<button type="button" id="today">Use today's date</button> <button type="button" id="clear">Clear people</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oSpent">-</b><span id="lSpent">Spent so far</span></div>
+<div><b id="oLeft">-</b><span id="lLeft">Left in the budget</span></div>
+<div><b id="oOver">-</b><span id="lOver">Over budget</span></div>
+<div><b id="oWeek">-</b><span id="lWeek">Save per week</span></div>
+<div><b id="oPeriod">-</b><span id="lPeriod">Save per pay day</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Person</th><th>Share</th><th>Budget</th><th>Spent</th><th>Left</th><th>Status</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Budget per person (priority)</strong> = total budget &times; the person's weight / the total of all weights. <strong>Equal split</strong> = total budget / number of people.</li>
+<li>Budgets are worked out in cents and any leftover cents go to the largest remainders, so the per-person budgets always add up to exactly the total.</li>
+<li><strong>Left</strong> = budget &minus; already spent. A negative number means that person is <strong>over budget</strong>; the status column also shows Not started, In progress and Fully spent.</li>
+<li><strong>Still to set aside</strong> = total budget &minus; everything spent &minus; what you have already saved (never below 0).</li>
+<li><strong>Save per week</strong> = still to set aside / the whole weeks until the occasion (days / 7, rounded down, at least 1). <strong>Per pay day</strong> uses whole fortnights (days / 14) or whole calendar months instead.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A budget of 1,000 split by weight across 8 people whose weights total 12.5, so each point is worth 80: Partner 240, Mum and Dad 160 each, Sister and Brother 120 each, Best friend and Niece 80 each, Office gift exchange 40. So far 515 has been spent, 51.5% of the budget, leaving <strong>485</strong>. Dad is <strong>15 over</strong> (175 of 160), so the 500 still unspent on everyone else is 15 more than the budget has left. With 200 already saved, 1,000 &minus; 515 &minus; 200 = 285 is still to set aside. From 4 January to 1 March is 56 days: 8 weeks, so about <strong>35.63 a week</strong>, or <strong>71.25</strong> on each of 4 fortnightly pay days.</p>
+<p class="meta">The amounts are a planning estimate, not financial advice. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same gift list in a spreadsheet, read <a href="../posts/gift-budget-gift-list-excel-per-person-spent-vs-left.html">how to make a gift budget and gift list in Excel</a>. To save for several goals at once, use the <a href="sinking-fund-calculator.html">sinking fund calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you split a gift budget by priority?</h3>
+<p>Give each person a weight, add the weights and divide the budget by the total. In the example the weights are 3, 2, 2, 1.5, 1.5, 1, 1 and 0.5, which total 12.5, so each point is worth 1,000 / 12.5 = 80. The partner (weight 3) gets 3 x 80 = 240, each parent 160, each sibling 120, the best friend and niece 80 each and the office gift exchange 40, which adds back up to 1,000. In Excel, with the total in B1 and the weights in B4:B11, use =$B$1*B4/SUM($B$4:$B$11).</p>
+<h3>How does an equal split work?</h3>
+<p>Divide the budget by the number of people. 1,000 / 8 = 125 each. With an equal split Dad's 175 is 50 over his 125, the partner has 125 - 120 = 5 left and the office gift exchange 125 - 25 = 100. When the budget does not divide evenly, the calculator hands out the odd cents one at a time so the budgets still add up exactly: 100 split 3 ways is 33.34, 33.33 and 33.33.</p>
+<h3>How much do I need to save per week before the occasion?</h3>
+<p>Take the budget, subtract what you have already spent and what you have already put aside, then divide by the whole weeks left. In the example 1,000 - 515 spent - 200 saved = 285 still to set aside. From 4 January to 1 March is 56 days, or 8 whole weeks, so that is 285 / 8 = 35.63 a week, or 285 / 4 = 71.25 for each of the 4 fortnightly pay days. In Excel use =MAX(0,B1-SUM(C4:C11)-B13)/MAX(1,INT((B15-B14)/7)).</p>
+<h3>What happens when one person goes over budget?</h3>
+<p>The calculator flags them and shows the overspend. Dad's budget is 160 and 175 has been spent, so he is 15 over. The whole plan is still inside the budget (515 of 1,000 spent, 485 left), but the people who are not finished have 500 left between them, so to stay on budget you need to trim 15 from someone else or raise the total. A row that is spent exactly, like the sister's 120 of 120, shows as Fully spent.</p>
+<p>To keep the whole list in one place (people, gift ideas, budgets, what you bought and where, and spent vs left by person and occasion), the <a href="https://jhlabs.gumroad.com/" data-product="gifts">Gift &amp; Holiday Budget Planner</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/gift-budget-gift-list-excel-per-person-spent-vs-left.html">a gift budget and gift list in Excel</a>, <a href="../posts/sinking-funds-excel-savings-goals-monthly-amount.html">sinking funds in Excel</a>, <a href="../posts/how-to-make-a-budget-in-excel-step-by-step.html">how to make a budget in Excel</a>, the <a href="sinking-fund-calculator.html">sinking fund calculator</a>, the <a href="savings-goal-calculator.html">savings goal calculator</a>, the <a href="wedding-budget-calculator.html">wedding budget calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="gift-budget-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=GiftBudgetCalc,D=C.DEFAULTS,IDS=['total','mode','saved','period','asOf','occasion'],OUT=['oSpent','oLeft','oOver','oWeek','oPeriod'];
+var LBL={total:'the total budget (above 0)',saved:'the amount already saved (0 or more)',asOf:"today's date",occasion:'the occasion date',occasionPast:"the dates (the occasion is before today's date)",people:'the people (enter at least one)',weights:'the weights (at least one above 0)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p1(n){return (Math.round(n*10)/10).toLocaleString(undefined,{maximumFractionDigits:1})+'%'}
+function ds(s){var q=s.split('-');return new Date(Date.UTC(+q[0],+q[1]-1,+q[2])).toLocaleDateString(undefined,{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','name'],['w','number','priority weight'],['s','number','already spent']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Person '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={people:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.people.push({name:$('n'+i).value,weight:$('w'+i).value,spent:$('s'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^person\d/.test(e)?'person '+e.slice(6)+' (a weight and amount spent of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oSpent').textContent=f(r.spent);$('lSpent').textContent='Spent so far ('+p1(r.pctSpent)+' of '+f(r.total)+')';
+$('oLeft').textContent=f(r.left);$('lLeft').textContent=r.overTotal?'Left in the budget (the whole budget is overspent)':'Left in the budget';
+$('oOver').textContent=r.overCount?f(r.overAmount):'None';$('lOver').textContent=r.overCount?'Over budget ('+r.overCount+(r.overCount===1?' person: ':' people: ')+r.overNames.join(', ')+')':'Over budget (nobody so far)';
+var s=r.savings;
+if(s){$('oWeek').textContent=f(s.perWeek);$('lWeek').textContent='Save per week ('+f(s.needed)+' over '+s.weeks+' week'+(s.weeks===1?'':'s')+' to '+ds(s.occasion)+')';
+$('oPeriod').textContent=f(s.perPeriod);$('lPeriod').textContent='Save per '+s.periodLabel+'ly pay day ('+s.periods+' pay day'+(s.periods===1?'':'s')+')'}
+else{$('oWeek').textContent=$('oPeriod').textContent='-';$('lWeek').textContent='Save per week (enter an occasion date)';$('lPeriod').textContent='Save per pay day'}
+r.people.forEach(function(x){var tr=document.createElement('tr');[x.name,p1(x.share),f(x.budget),f(x.spent),x.left<0?'-'+f(-x.left):f(x.left),x.status].forEach(function(t){cell(tr,t)});if(x.over)tr.className='warn';tb.appendChild(tr)});
+var tr=document.createElement('tr');['Total ('+r.count+')','100%',f(r.total),f(r.spent),r.left<0?'-'+f(-r.left):f(r.left),''].forEach(function(t){cell(tr,t)});tf.appendChild(tr);
+$('note').textContent=(r.overCount?'The people not yet finished have '+f(r.leftToBuy)+' left between them; '+(r.leftToBuy>r.left?'trim '+f(r.leftToBuy-Math.max(0,r.left))+' elsewhere or raise the budget to cover the overspend.':'the budget still covers it.'):'Everyone is within their budget.')+(s&&s.needed===0?' You have already set aside enough to cover the rest of the budget.':'')}
+function localToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.people||[])[i]||{};$('n'+i).value=x.name||'';$('w'+i).value=x.weight==null?'':x.weight;$('s'+i).value=x.spent==null?'':x.spent}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({people:[]},true)};$('today').onclick=function(){$('asOf').value=localToday();update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

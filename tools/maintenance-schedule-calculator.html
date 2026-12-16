@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance Schedule Calculator: Next Service Due Date</title>
+<meta name="description" content="Free maintenance schedule calculator: next service due by date or meter hours, whichever comes first, days and hours left, and Overdue, Due soon or OK.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/maintenance-schedule-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Maintenance Schedule and Next Service Due Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free maintenance schedule calculator: next service due by date or meter hours, whichever comes first, days and hours left, and Overdue, Due soon or OK.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/maintenance-schedule-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Maintenance Schedule and Next Service Due Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/maintenance-schedule-calculator.html",
+ "description": "Free maintenance schedule calculator: next service due by date or meter hours, whichever comes first, days and hours left, and Overdue, Due soon or OK.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you calculate the next service due date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the service interval in days to the last service date, then subtract the as-of date to get the days left. The forklift was last serviced on 12 October 2026 with a 90-day interval: 12 October + 90 days = 10 January 2027, which is 6 days after the as-of date of 4 January. In Excel, with the last service date in B2 and the interval in C2, use =B2+C2 for the due date and =B2+C2-$B$1 for the days left, where B1 holds the as-of date (or =TODAY())."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does \"whichever comes first\" work with meter hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out both due points and take the earlier one. The air compressor is due by date on 1 May 2027 (180 days after 2 November), but by hours it is due at 3,100 + 500 = 3,600 and the meter reads 3,520, so 80 hours are left. It has run 420 hours in the 63 days since its last service, about 6.67 hours a day, so 80 hours last about 80 x 63 / 420 = 12 days, to 16 January. That is long before 1 May, so the hours decide and the service is due on 16 January."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is an asset marked Overdue or Due soon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Overdue means the due date has passed or the hours are over the limit. Due soon means it falls due within your days threshold (by date or by the estimated hours date) or within your hours threshold. With 14 days and 25 hours, the backup generator (due 12 December, 23 days ago) and the ride-on mower (274 hours against a limit of 270) are Overdue, the forklift (6 days, 20 hours left) is Due soon, and the fire extinguishers, due in 16 days, are OK until the threshold is raised to 16 days or more."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I track an asset by hours only, or by date only?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Leave the other interval blank. The fire extinguishers and HVAC filters are date-only. The ride-on mower is hours-only: serviced at 220 hours with a 50-hour interval, it is due at 270 and now reads 274, so it is 4 hours over. Because its last service date (1 September) is known, the calculator also estimates when it passed the limit: 54 hours in 125 days is about 0.43 hours a day, so 4 hours over is about 9.3 days, which places the due point on 25 December."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Maintenance Schedule and Next Service Due Calculator</h1>
+<p>See which machines, vehicles or building systems need servicing next. For up to 15 assets, enter the last service date and an interval in days, a meter interval in hours, or both. The calculator works out the next due date and the hours at which service is due, estimates when the hours will run out from recent use, takes whichever comes first and marks each asset Overdue, Due soon (within thresholds you set) or OK, sorted by urgency. The meter can be engine hours or any other reading, such as kilometres, miles or cycles.</p>
+<section class="tool" aria-label="Maintenance schedule calculator">
+<h3>1. Settings</h3>
+<div class="grid2">
+<div><label for="asOf">As-of date (count from)</label><input id="asOf" type="date" value="2027-01-04"></div>
+<div><label for="soonDays">"Due soon" within this many days</label><input id="soonDays" type="number" min="0" step="1" inputmode="numeric" value="14"></div>
+<div><label for="soonHours">"Due soon" within this many hours</label><input id="soonHours" type="number" min="0" step="any" inputmode="decimal" value="25"></div>
+</div>
+<h3>2. Assets (up to 15)</h3>
+<p class="meta">Fill in the day interval, the hours columns or both. Leave the unused interval blank.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Asset</th><th>Last service date</th><th>Interval (days)</th><th>Hours at last service</th><th>Interval (hours)</th><th>Hours now</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="today">Use today's date</button> <button type="button" id="clear">Clear assets</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oOverdue">-</b><span id="lOverdue">Overdue</span></div>
+<div><b id="oSoon">-</b><span id="lSoon">Due soon</span></div>
+<div><b id="oOk">-</b><span id="lOk">OK</span></div>
+<div><b id="oNext">-</b><span id="lNext">Most urgent</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Asset</th><th>Due by date</th><th>Days left</th><th>Due at hours</th><th>Hours left</th><th>Next due (whichever first)</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Due by date</strong> = last service date + interval in days. <strong>Days left</strong> = due date &minus; as-of date (negative = overdue).</li>
+<li><strong>Due at hours</strong> = hours at last service + interval in hours. <strong>Hours left</strong> = due hours &minus; hours now (negative = over the limit).</li>
+<li><strong>Usage rate</strong> = hours run since the last service / days since the last service. The <strong>estimated hours date</strong> = as-of date + hours left / usage rate, rounded down to a whole day. It needs a last service date and some hours run since.</li>
+<li><strong>Next due (whichever first)</strong> = the earlier of the due date and the estimated hours date.</li>
+<li><strong>Status</strong>: Overdue if the days left or the hours left are below 0; Due soon if the next due date is within the days threshold or the hours left are within the hours threshold; otherwise OK. The schedule is sorted Overdue first, then by the next due date.</li>
+</ul>
+<p><strong>Worked example (the defaults), as of 4 January 2027 with 14 days and 25 hours as "due soon".</strong> The <strong>backup generator</strong> was due 180 days after 15 June, on 12 December: <strong>23 days overdue</strong>. The <strong>ride-on mower</strong> is due every 50 hours from 220, so at 270, and reads 274: <strong>4 hours over</strong>. The <strong>forklift</strong> is due 90 days after 12 October, on 10 January (6 days), with 1,500 &minus; 1,480 = 20 hours left: <strong>Due soon</strong>. The <strong>air compressor</strong> is not due by date until 1 May, but at 420 hours in 63 days its 80 remaining hours last about 12 days, to 16 January, so it is also <strong>Due soon</strong>. The fire extinguishers (20 January, 16 days) and the HVAC filters (1 March, 56 days) are <strong>OK</strong>. Result: 2 overdue, 2 due soon, 2 OK.</p>
+<p class="meta">The hours date is an estimate based on average use since the last service; heavier use brings it forward. Follow the manufacturer's service intervals and any safety or inspection rules that apply to your equipment. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same schedule in a spreadsheet, read <a href="../posts/preventive-maintenance-schedule-excel-next-due-date-whichever-first.html">how to build a preventive maintenance schedule in Excel</a>. For the value of the same assets over time, use the <a href="depreciation-calculator.html">depreciation calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you calculate the next service due date?</h3>
+<p>Add the service interval in days to the last service date, then subtract the as-of date to get the days left. The forklift was last serviced on 12 October 2026 with a 90-day interval: 12 October + 90 days = 10 January 2027, which is 6 days after the as-of date of 4 January. In Excel, with the last service date in B2 and the interval in C2, use =B2+C2 for the due date and =B2+C2-$B$1 for the days left, where B1 holds the as-of date (or =TODAY()).</p>
+<h3>How does "whichever comes first" work with meter hours?</h3>
+<p>Work out both due points and take the earlier one. The air compressor is due by date on 1 May 2027 (180 days after 2 November), but by hours it is due at 3,100 + 500 = 3,600 and the meter reads 3,520, so 80 hours are left. It has run 420 hours in the 63 days since its last service, about 6.67 hours a day, so 80 hours last about 80 x 63 / 420 = 12 days, to 16 January. That is long before 1 May, so the hours decide and the service is due on 16 January.</p>
+<h3>When is an asset marked Overdue or Due soon?</h3>
+<p>Overdue means the due date has passed or the hours are over the limit. Due soon means it falls due within your days threshold (by date or by the estimated hours date) or within your hours threshold. With 14 days and 25 hours, the backup generator (due 12 December, 23 days ago) and the ride-on mower (274 hours against a limit of 270) are Overdue, the forklift (6 days, 20 hours left) is Due soon, and the fire extinguishers, due in 16 days, are OK until the threshold is raised to 16 days or more.</p>
+<h3>Can I track an asset by hours only, or by date only?</h3>
+<p>Yes. Leave the other interval blank. The fire extinguishers and HVAC filters are date-only. The ride-on mower is hours-only: serviced at 220 hours with a 50-hour interval, it is due at 270 and now reads 274, so it is 4 hours over. Because its last service date (1 September) is known, the calculator also estimates when it passed the limit: 54 hours in 125 days is about 0.43 hours a day, so 4 hours over is about 9.3 days, which places the due point on 25 December.</p>
+<p>To keep an asset register, a dated service log with costs and a schedule that flags what is due, the <a href="https://jhlabs.gumroad.com/" data-product="equipment">Equipment Maintenance Log &amp; Service Schedule</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/preventive-maintenance-schedule-excel-next-due-date-whichever-first.html">a preventive maintenance schedule in Excel</a>, <a href="../posts/home-maintenance-schedule-checklist-excel.html">a home maintenance schedule</a>, <a href="../posts/excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, <a href="../posts/excel-conditional-formatting-formula-rules.html">conditional formatting rules</a>, the <a href="depreciation-calculator.html">depreciation calculator</a>, the <a href="car-cost-of-ownership-calculator.html">car cost of ownership calculator</a>, the <a href="working-days-calculator.html">working days calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="maintenance-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=MaintenanceCalc,D=C.DEFAULTS,IDS=['asOf','soonDays','soonHours'],OUT=['oOverdue','oSoon','oOk','oNext'];
+var LBL={asOf:'the as-of date',soonDays:'the "due soon" days (0 or more)',soonHours:'the "due soon" hours (0 or more)',assets:'the assets (enter at least one)'};
+function n(x){return x==null||!isFinite(x)?'-':(Math.round(x*10)/10).toLocaleString(undefined,{maximumFractionDigits:1})}
+function ds(s){if(!s)return '-';var q=s.split('-');return new Date(Date.UTC(+q[0],+q[1]-1,+q[2])).toLocaleDateString(undefined,{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})}
+function dl(d){return d==null?'-':d<0?(-d)+' overdue':d===0?'due today':String(d)}
+function hl(h){return h==null?'-':h<0?n(-h)+' over':n(h)}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','name'],['d','date','last service date'],['i','number','interval in days'],['h','number','hours at last service'],['j','number','interval in hours'],['c','number','hours now']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Asset '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min=x[0]==='i'?'1':'0';inp.step=x[0]==='i'?'1':'any';inp.inputMode=x[0]==='i'?'numeric':'decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={assets:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.assets.push({name:$('n'+i).value,lastDate:$('d'+i).value,intervalDays:$('i'+i).value,lastHours:$('h'+i).value,intervalHours:$('j'+i).value,currentHours:$('c'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^asset\d/.test(e)?'asset '+e.slice(5)+' (a last service date with a whole-day interval, or hours at last service, an hours interval above 0 and hours now not below the last reading)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oOverdue').textContent=String(r.overdue);$('lOverdue').textContent='Overdue (as of '+ds(r.asOf)+')';
+$('oSoon').textContent=String(r.dueSoon);$('lSoon').textContent='Due soon (within '+n(r.soonDays)+' days or '+n(r.soonHours)+' hours)';
+$('oOk').textContent=String(r.ok);$('lOk').textContent='OK (of '+r.count+' asset'+(r.count===1?'':'s')+')';
+var x=r.next;$('oNext').textContent=x.name;$('lNext').textContent='Most urgent ('+x.status+(x.nextDue?', due '+ds(x.nextDue):'')+(x.effDaysLeft!=null?', '+(x.effDaysLeft<0?(-x.effDaysLeft)+' days ago':x.effDaysLeft===0?'today':'in '+x.effDaysLeft+' days'):x.hoursLeft<0?', '+n(-x.hoursLeft)+' hours over':'')+')';
+r.schedule.forEach(function(a){var tr=document.createElement('tr');[a.name,a.byDate?ds(a.nextDate):'-',dl(a.daysLeft),a.byHours?n(a.nextHours):'-',hl(a.hoursLeft),a.nextDue?ds(a.nextDue)+(a.byDate&&a.byHours||a.dueBy==='hours'?' (by '+a.dueBy+(a.dueBy==='hours'?', est.':'')+')':''):'-',a.status].forEach(function(t){cell(tr,t)});if(a.rank===0)tr.className='warn';tb.appendChild(tr)});
+$('note').textContent=r.overdue?r.overdue+' asset'+(r.overdue===1?' is':'s are')+' overdue: book '+(r.overdue===1?'it':'them')+' in first. Estimated hours dates assume the same average use as since the last service.':'Nothing is overdue as of '+ds(r.asOf)+'.'}
+function localToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var a=(v.assets||[])[i]||{};$('n'+i).value=a.name||'';$('d'+i).value=a.lastDate||'';$('i'+i).value=a.intervalDays==null?'':a.intervalDays;$('h'+i).value=a.lastHours==null?'':a.lastHours;$('j'+i).value=a.intervalHours==null?'':a.intervalHours;$('c'+i).value=a.currentHours==null?'':a.currentHours}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({assets:[]},true)};$('today').onclick=function(){$('asOf').value=localToday();update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

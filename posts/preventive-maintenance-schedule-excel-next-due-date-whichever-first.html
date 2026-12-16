@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preventive Maintenance Schedule in Excel (Next Due Date)</title>
+<meta name="description" content="Build a preventive maintenance schedule in Excel: next due date, hour-based intervals, whichever comes first, and Overdue or Due soon flags.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/preventive-maintenance-schedule-excel-next-due-date-whichever-first.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Preventive Maintenance Schedule in Excel (Next Due Date) | JH Labs">
+<meta property="og:description" content="Build a preventive maintenance schedule in Excel: next due date, hour-based intervals, whichever comes first, and Overdue or Due soon flags.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/preventive-maintenance-schedule-excel-next-due-date-whichever-first.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Build a Preventive Maintenance Schedule in Excel (Next Due Date, Whichever Comes First)",
+ "description": "Build a preventive maintenance schedule in Excel: next due date, hour-based intervals, whichever comes first, and Overdue or Due soon flags.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/preventive-maintenance-schedule-excel-next-due-date-whichever-first.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for the next maintenance due date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the interval in days to the last service date: =B5+C5. For the forklift, 12 October 2026 + 90 days = 10 January 2027. For intervals in months use =EDATE(B5,6) instead, which lands on the same day of the month six months later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate days until the next service?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the as-of date from the due date: =G5-$B$1, with =TODAY() or a fixed date in B1. As of 4 January 2027 the forklift has 10 January - 4 January = 6 days left. A negative result means the service is overdue: the backup generator shows -23."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I schedule by date or hours, whichever comes first?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out both due points and take the earlier date. Estimate when the hours run out from the average use since the last service: =$B$1+INT(J5*($B$1-B5)/(F5-D5)). The air compressor has 80 hours left after running 420 hours in 63 days, so 80 x 63 / 420 = 12 days, giving 16 January, which is earlier than its date-based 1 May. =MIN(G5,K5) returns 16 January."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I mark assets as Overdue or Due soon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use nested IF with OR: =IF(OR(N(H5)<0,N(J5)<0),\"Overdue\",IF(OR(AND(N5<>\"\",N5<=$B$2),AND(J5<>\"\",J5<=$B$3)),\"Due soon\",\"OK\")), with the days threshold in B2 and the hours threshold in B3. With 14 days and 25 hours the forklift (6 days, 20 hours left) is Due soon, and the fire extinguishers (16 days) are OK."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Build a Preventive Maintenance Schedule in Excel (Next Due Date, Whichever Comes First)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Preventive maintenance is simple in principle: service each machine every so many days or every so many running hours, before it breaks. The hard part is knowing what is due next across many assets, some by calendar and some by meter. This guide builds a schedule in Excel that works out the next due date and due hours from the last service, estimates when the hours will run out from recent use, takes whichever comes first, and flags each asset Overdue, Due soon or OK. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the schedule now?</strong> The free <a href="../tools/maintenance-schedule-calculator.html">Maintenance Schedule and Next Service Due Calculator</a> takes up to 15 assets with day and hour intervals and gives the next due date, days and hours left, whichever comes first and a status, sorted by urgency.</p></aside>
+
+<h2>The formulas</h2>
+<pre><code>Due date        = last service date + interval in days
+Days left       = due date - today
+Due at hours    = hours at last service + interval in hours
+Hours left      = due hours - hours now
+Est. hours date = today + hours left / (hours run since last service / days since last service)
+Next due        = the earlier of the due date and the estimated hours date</code></pre>
+<p>"Hours" can be any meter that only goes up: engine hours, kilometres, miles or machine cycles.</p>
+
+<h2>Worked example: six assets as of 4 January 2027</h2>
+<table>
+<thead><tr><th>Asset</th><th>Last service</th><th>Interval</th><th>Hours (last / interval / now)</th><th>Next due</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Backup generator</td><td>15 Jun 2026</td><td>180 days</td><td>410 / 100 / 432</td><td>12 Dec 2026 (by date, 23 days ago)</td><td>Overdue</td></tr>
+<tr><td>Ride-on mower</td><td>1 Sep 2026</td><td>-</td><td>220 / 50 / 274</td><td>4 hours over (about 25 Dec)</td><td>Overdue</td></tr>
+<tr><td>Forklift</td><td>12 Oct 2026</td><td>90 days</td><td>1,250 / 250 / 1,480</td><td>10 Jan 2027 (by date, 6 days)</td><td>Due soon</td></tr>
+<tr><td>Air compressor</td><td>2 Nov 2026</td><td>180 days</td><td>3,100 / 500 / 3,520</td><td>16 Jan 2027 (by hours, 12 days)</td><td>Due soon</td></tr>
+<tr><td>Fire extinguishers</td><td>20 Jan 2026</td><td>365 days</td><td>-</td><td>20 Jan 2027 (16 days)</td><td>OK</td></tr>
+<tr><td>HVAC filters</td><td>1 Dec 2026</td><td>90 days</td><td>-</td><td>1 Mar 2027 (56 days)</td><td>OK</td></tr>
+</tbody>
+</table>
+<p>The air compressor is the one to notice: by the calendar it is not due until 1 May, but it has been running about 6.67 hours a day, so its 80 remaining hours run out around 16 January. A calendar-only schedule would miss it by more than three months.</p>
+
+<h2>Step 1: lay out the schedule</h2>
+<p>Put the as-of date in B1 (<code>=TODAY()</code> for a live schedule, or a fixed date for a report), the "due soon" days in B2 (14) and the "due soon" hours in B3 (25). From row 5, give each asset a row: A Asset, B Last service date, C Interval in days, D Hours at last service, E Interval in hours, F Hours now. Leave C blank for an hours-only asset and D to F blank for a date-only one.</p>
+
+<h2>Step 2: next due by date</h2>
+<pre><code>G5  Due date:    =IF(C5="","",B5+C5)
+H5  Days left:   =IF(G5="","",G5-$B$1)</code></pre>
+<p>For the forklift, 12 October + 90 days = <strong>10 January</strong>, and 10 January &minus; 4 January = 6 days. The generator's 15 June + 180 days = 12 December, so H5 shows &minus;23. If your manufacturer specifies months rather than days, replace the first formula with <code>=IF(C5="","",EDATE(B5,C5))</code> and enter the interval in months: EDATE handles month lengths for you.</p>
+
+<h2>Step 3: next due by hours</h2>
+<pre><code>I5  Due at hours:  =IF(E5="","",D5+E5)
+J5  Hours left:    =IF(I5="","",I5-F5)</code></pre>
+<p>The forklift is due at 1,250 + 250 = 1,500 hours and reads 1,480, so 20 hours are left. The mower is due at 270 and reads 274, so J5 shows &minus;4: it has already gone past its service point.</p>
+
+<h2>Step 4: when will the hours run out?</h2>
+<p>Hours left on their own do not say when to book the service. Divide them by the average use since the last service to get days:</p>
+<pre><code>K5  Est. hours date:  =IF(OR(J5="",B5="",F5&lt;=D5,$B$1&lt;=B5),"",$B$1+INT(J5*($B$1-B5)/(F5-D5)))</code></pre>
+<p>The air compressor has run 3,520 &minus; 3,100 = 420 hours in the 63 days since 2 November. Its 80 hours left therefore last 80 &times; 63 / 420 = 12 days, so K5 is <strong>16 January</strong>. Multiplying before dividing avoids a rounding slip that can turn exactly 12 into 11 after INT. For the mower the same formula runs backwards: &minus;4 &times; 125 / 54 = &minus;9.3, which INT rounds down to &minus;10, so it passed the limit around 25 December.</p>
+
+<h2>Step 5: whichever comes first</h2>
+<pre><code>L5  Next due:       =IF(COUNT(G5,K5)=0,"",MIN(G5,K5))
+M5  Days to next:   =IF(L5="","",L5-$B$1)</code></pre>
+<p>MIN ignores the blank text from the earlier formulas, so an asset tracked only by date or only by hours still gets a result. For the compressor MIN(1 May, 16 January) = 16 January; for the forklift MIN(10 January, 11 January) = 10 January, so the calendar decides there. Add a "Due by" column with <code>=IF(L5="","",IF(L5=G5,"Date","Hours"))</code> if you want to see which rule triggered.</p>
+
+<h2>Step 6: Overdue, Due soon or OK</h2>
+<pre><code>N5  Status:  =IF(OR(N(H5)&lt;0,N(J5)&lt;0),"Overdue",IF(OR(AND(M5&lt;&gt;"",M5&lt;=$B$2),AND(J5&lt;&gt;"",J5&lt;=$B$3)),"Due soon","OK"))</code></pre>
+<p>The N() function turns a blank-text cell into 0, so an empty column cannot trigger Overdue. An asset is Due soon if its next due date is within 14 days or it has 25 hours or fewer left; checking both catches a slow machine that is close on hours but whose estimated date is still weeks away. Then add two conditional formatting rules to A5:N20: <code>=$N5="Overdue"</code> with a red fill and <code>=$N5="Due soon"</code> with an amber fill.</p>
+
+<h2>Step 7: sort by urgency and feed it from a service log</h2>
+<p>In Excel 365, a separate "What's due" view can sort itself: <code>=SORTBY(A5:N20,MATCH(N5:N20,{"Overdue","Due soon","OK"},0),1,M5:M20,1)</code> puts overdue assets first and then the soonest due.</p>
+<p>Instead of typing the last service by hand, keep a log table called Log with the columns Asset, Date, Hours, Work done and Cost, one row per service. Then the schedule reads the latest entry for each asset:</p>
+<pre><code>B5  Last service date:      =MAXIFS(Log[Date],Log[Asset],A5)
+D5  Hours at last service:  =MAXIFS(Log[Hours],Log[Asset],A5)</code></pre>
+<p>Because a meter only goes up, the largest hours reading is also the latest one. When a service is done, you add one row to the log and the whole schedule moves forward by itself. The log doubles as a record of the work and its cost.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for the next maintenance due date?</h3>
+<p>Add the interval in days to the last service date: =B5+C5. For the forklift, 12 October 2026 + 90 days = 10 January 2027. For intervals in months use =EDATE(B5,6) instead, which lands on the same day of the month six months later.</p>
+<h3>How do I calculate days until the next service?</h3>
+<p>Subtract the as-of date from the due date: =G5-$B$1, with =TODAY() or a fixed date in B1. As of 4 January 2027 the forklift has 10 January - 4 January = 6 days left. A negative result means the service is overdue: the backup generator shows -23.</p>
+<h3>How do I schedule by date or hours, whichever comes first?</h3>
+<p>Work out both due points and take the earlier date. Estimate when the hours run out from the average use since the last service: =$B$1+INT(J5*($B$1-B5)/(F5-D5)). The air compressor has 80 hours left after running 420 hours in 63 days, so 80 x 63 / 420 = 12 days, giving 16 January, which is earlier than its date-based 1 May. =MIN(G5,K5) returns 16 January.</p>
+<h3>How do I mark assets as Overdue or Due soon?</h3>
+<p>Use nested IF with OR: =IF(OR(N(H5)&lt;0,N(J5)&lt;0),"Overdue",IF(OR(AND(N5&lt;&gt;"",N5&lt;=$B$2),AND(J5&lt;&gt;"",J5&lt;=$B$3)),"Due soon","OK")), with the days threshold in B2 and the hours threshold in B3. With 14 days and 25 hours the forklift (6 days, 20 hours left) is Due soon, and the fire extinguishers (16 days) are OK.</p>
+
+<h2>Check your schedule in seconds</h2>
+<p>To try your own assets and thresholds without building the sheet, use the free <a href="../tools/maintenance-schedule-calculator.html">Maintenance Schedule and Next Service Due Calculator</a>. To keep an asset register, a dated service log with costs and a schedule that flags what is due, the <a href="https://jhlabs.gumroad.com/" data-product="equipment">Equipment Maintenance Log &amp; Service Schedule</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The assets, intervals and readings are illustrative examples. Estimated hours dates assume the same average use as since the last service. Follow the manufacturer's service intervals and any inspection rules that apply to your equipment.</p>
+
+<aside class="note"><p>Related: <a href="home-maintenance-schedule-checklist-excel.html">a home maintenance schedule and checklist</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas: DATEDIF, NETWORKDAYS and EDATE</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting formula rules</a>, <a href="excel-if-ifs-nested-if-and-or-examples.html">IF, nested IF and IFS</a>, <a href="straight-line-vs-declining-balance-depreciation-excel.html">depreciation in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

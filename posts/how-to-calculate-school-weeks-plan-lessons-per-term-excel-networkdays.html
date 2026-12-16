@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Weeks and Lessons per Term in Excel (NETWORKDAYS)</title>
+<meta name="description" content="Calculate school weeks and plan lessons per term in Excel: teaching days with NETWORKDAYS and a holiday list, lessons per term and the current school week.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-school-weeks-plan-lessons-per-term-excel-networkdays.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="School Weeks and Lessons per Term in Excel (NETWORKDAYS) | JH Labs">
+<meta property="og:description" content="Calculate school weeks and plan lessons per term in Excel: teaching days with NETWORKDAYS and a holiday list, lessons per term and the current school week.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-school-weeks-plan-lessons-per-term-excel-networkdays.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate School Weeks and Plan Lessons per Term in Excel (NETWORKDAYS)",
+ "description": "Calculate school weeks and plan lessons per term in Excel: teaching days with NETWORKDAYS and a holiday list, lessons per term and the current school week.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-school-weeks-plan-lessons-per-term-excel-networkdays.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I count teaching days in a term in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =NETWORKDAYS(B6,C6,Holidays), with the first day of term in B6, the last day in C6 and the closure dates in a range named Holidays. For 1 February to 9 April 2027 with closures on 26 and 29 March, it returns 50 - 2 = 48. Both the first and last day are counted."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the school week is not Monday to Friday?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use NETWORKDAYS.INTL with a 7-character weekend code that starts on Monday, where 1 means a day off. For a Monday to Thursday week, =NETWORKDAYS.INTL(B6,C6,\"0000111\",Holidays). Term 1 then has 40 school days minus 1 closure on Monday 29 March = 39, because the Friday closure on 26 March is already a day off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show the current school week in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the year start in B1 and the date in B2, use =INT(((B2-WEEKDAY(B2,3))-(B1-WEEKDAY(B1,3)))/7)+1. WEEKDAY(date,3) is 0 on a Monday, so each date is moved back to its Monday first. For 19 May 2027 and a year starting 1 February 2027 it returns 105 / 7 + 1 = 16. Use =TODAY() in B2 to keep it current."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many lessons does a class get if it meets 3 times a week?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Estimate it as lessons per week x teaching days / teaching days per week: =$B$3*D6/5. A term with 48 teaching days gives 3 x 48 / 5 = 28.8, so plan 28 lessons with a possible 29th. The exact number depends on which weekdays the closures fall on, which only the class timetable can settle."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate School Weeks and Plan Lessons per Term in Excel (NETWORKDAYS)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Planning a unit of work starts with a simple question that is surprisingly fiddly to answer: how many lessons will this class actually get this term? Terms have different lengths, public holidays and staff training days take days out, and a class that meets three times a week loses a lesson only if a closure lands on one of its days. This guide builds a small school calendar in Excel with NETWORKDAYS that works for any country's calendar. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the counts now?</strong> The free <a href="../tools/school-term-lesson-calculator.html">School Term &amp; Lesson Count Calculator</a> takes up to four terms, your teaching days, up to 15 closure dates and the lessons per week, and gives teaching days, weeks and lessons per term plus the current school week.</p></aside>
+
+<h2>The example year</h2>
+<p>The example uses four terms in 2027, taught Monday to Friday, and a class with 3 lessons a week:</p>
+<table>
+<thead><tr><th>Term</th><th>First day</th><th>Last day</th><th>Weekdays</th></tr></thead>
+<tbody>
+<tr><td>Term 1</td><td>Mon 1 Feb 2027</td><td>Fri 9 Apr 2027</td><td>50</td></tr>
+<tr><td>Term 2</td><td>Mon 26 Apr 2027</td><td>Fri 2 Jul 2027</td><td>50</td></tr>
+<tr><td>Term 3</td><td>Mon 19 Jul 2027</td><td>Fri 24 Sep 2027</td><td>50</td></tr>
+<tr><td>Term 4</td><td>Mon 11 Oct 2027</td><td>Fri 10 Dec 2027</td><td>45</td></tr>
+</tbody>
+</table>
+<p>The closure list has six dates: public holidays on 26 March, 29 March, 12 April and 14 June, a staff training day on 20 August and a community event on Saturday 16 October. These are example dates; use your own school's published calendar.</p>
+
+<h2>Step 1: settings and a holiday list</h2>
+<p>On a sheet called Calendar, put the school year start in B1, the as-of date in B2 (type a date, or use <code>=TODAY()</code>) and the lessons per week in B3. On a second sheet, list the closure dates in A2:A16, one per cell, and name the range: select A2:A16, click the Name Box to the left of the formula bar, type <code>Holidays</code> and press Enter. Spare blank rows are fine: NETWORKDAYS ignores empty cells.</p>
+
+<h2>Step 2: teaching days per term with NETWORKDAYS</h2>
+<p>List the terms in rows 6 to 9: name in A, first day in B and last day in C. Then:</p>
+<pre><code>D6  Teaching days:   =NETWORKDAYS(B6,C6,Holidays)</code></pre>
+<p>NETWORKDAYS counts Monday to Friday from the first to the last date, both included, and skips any date in Holidays that falls on one of those days. Term 1 has 50 weekdays, and the closures on 26 and 29 March are both weekdays in the term, so it returns <strong>48</strong>. The 12 April holiday (in the break) and 16 October (a Saturday) are ignored. Filled down, the four terms give <strong>48, 49, 49 and 45</strong>, a total of <strong>191</strong> teaching days.</p>
+<p>If your school week is different, use NETWORKDAYS.INTL with a weekend code. The code has seven characters, Monday first, with 1 for a day off. A Monday to Thursday week is <code>=NETWORKDAYS.INTL(B6,C6,"0000111",Holidays)</code>; a Sunday to Thursday week is "0000110".</p>
+
+<h2>Step 3: weeks in each term</h2>
+<pre><code>E6  Weeks:         =(C6-WEEKDAY(C6,3)-(B6-WEEKDAY(B6,3)))/7+1
+F6  Full weeks:    =D6/5</code></pre>
+<p><code>WEEKDAY(date,3)</code> returns 0 for Monday up to 6 for Sunday, so <code>date-WEEKDAY(date,3)</code> is the Monday of that date's week. The first formula counts the weeks from the first Monday to the last, which is <strong>10</strong> for Term 1 and 9 for Term 4. The second turns teaching days into full-week equivalents: 48 days is 9.6 weeks, which is a more honest planning figure than "10 weeks" when two days are missing. For a four-day week, divide by 4 instead of 5.</p>
+
+<h2>Step 4: lessons per term</h2>
+<pre><code>G6  Lessons (estimate):   =$B$3*D6/5
+H6  Whole lessons:        =ROUNDDOWN(G6,0)</code></pre>
+<p>A class with 3 lessons a week gets about 3 &times; 48 / 5 = <strong>28.8</strong> lessons in Term 1. The decimal is real: each closure removes a lesson only if the class meets that day, and on average it does 3 days out of 5. Plan for <strong>28</strong> and treat the 29th as likely. The year totals 3 &times; 191 / 5 = 114.6 lessons, or 28 + 29 + 29 + 27 = 113 whole lessons term by term.</p>
+<p>If you know the class's days, you can count exactly. A class that meets Monday, Wednesday and Friday has a weekend code of "0101011" (Tuesday, Thursday, Saturday and Sunday off), so <code>=NETWORKDAYS.INTL(B6,C6,"0101011",Holidays)</code> counts its lessons directly. In Term 1 that gives 30 days minus the Friday and Monday closures, 28 lessons.</p>
+
+<h2>Step 5: which school week is it?</h2>
+<pre><code>B4  School week:      =INT(((B2-WEEKDAY(B2,3))-(B1-WEEKDAY(B1,3)))/7)+1
+B5  Current term:     =IFERROR(INDEX(A6:A9,MATCH(1,(B2&gt;=B6:B9)*(B2&lt;=C6:C9),0)),"Break")</code></pre>
+<p>For Wednesday 19 May 2027, its Monday is 17 May, 105 days (15 weeks) after Monday 1 February, so it is <strong>school week 16</strong>. The second formula finds the term whose dates contain the as-of date, Term 2 here, or shows "Break". In Excel 365 it works as typed; in older versions confirm it with Ctrl+Shift+Enter. Counting from the start of Term 2 instead, <code>=INT(((B2-WEEKDAY(B2,3))-(B7-WEEKDAY(B7,3)))/7)+1</code> gives <strong>week 4 of Term 2</strong>. Adding Term 1's 10 weeks gives teaching week 14, which leaves out the break.</p>
+
+<h2>Step 6: teaching days left</h2>
+<pre><code>I6  Days left:   =IF(C6&lt;$B$2,0,NETWORKDAYS(MAX($B$2,B6),C6,Holidays))</code></pre>
+<p>For a term that has finished the answer is 0; for the current term it counts from the as-of date; for later terms it counts the whole term. On 19 May 2027 that is 0 + 32 + 49 + 45 = <strong>126</strong> teaching days left in the year, so 65 have been taught. At 3 lessons a week, about 3 &times; 126 / 5 = 75.6 lessons remain, a useful check before deciding whether a unit still fits.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Subtracting dates instead of counting weekdays.</strong> <code>=C6-B6</code> gives calendar days, 67 for Term 1, not 48 teaching days.</li>
+<li><strong>Holidays stored as text.</strong> A date typed as text is ignored by NETWORKDAYS. Check that the cells are right-aligned or use <code>=ISNUMBER(A2)</code>.</li>
+<li><strong>Counting a weekend holiday.</strong> Taking the number of holidays straight off the weekday count removes days that were never school days. Let NETWORKDAYS decide.</li>
+<li><strong>Forgetting other lost time.</strong> Exams, trips and assemblies take lessons too. Treat the lesson count as the most you can have, not what you will have.</li>
+</ul>
+<p>More date formulas are explained in <a href="how-to-count-working-days-between-two-dates-excel.html">how to count working days between two dates in Excel</a> and <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas: DATEDIF, NETWORKDAYS, WORKDAY, EDATE</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I count teaching days in a term in Excel?</h3>
+<p>Use =NETWORKDAYS(B6,C6,Holidays), with the first day of term in B6, the last day in C6 and the closure dates in a range named Holidays. For 1 February to 9 April 2027 with closures on 26 and 29 March, it returns 50 - 2 = 48. Both the first and last day are counted.</p>
+<h3>What if the school week is not Monday to Friday?</h3>
+<p>Use NETWORKDAYS.INTL with a 7-character weekend code that starts on Monday, where 1 means a day off. For a Monday to Thursday week, =NETWORKDAYS.INTL(B6,C6,"0000111",Holidays). Term 1 then has 40 school days minus 1 closure on Monday 29 March = 39, because the Friday closure on 26 March is already a day off.</p>
+<h3>How do I show the current school week in Excel?</h3>
+<p>With the year start in B1 and the date in B2, use =INT(((B2-WEEKDAY(B2,3))-(B1-WEEKDAY(B1,3)))/7)+1. WEEKDAY(date,3) is 0 on a Monday, so each date is moved back to its Monday first. For 19 May 2027 and a year starting 1 February 2027 it returns 105 / 7 + 1 = 16. Use =TODAY() in B2 to keep it current.</p>
+<h3>How many lessons does a class get if it meets 3 times a week?</h3>
+<p>Estimate it as lessons per week x teaching days / teaching days per week: =$B$3*D6/5. A term with 48 teaching days gives 3 x 48 / 5 = 28.8, so plan 28 lessons with a possible 29th. The exact number depends on which weekdays the closures fall on, which only the class timetable can settle.</p>
+
+<h2>Count a year in seconds</h2>
+<p>To try your own term dates without building the sheet, use the free <a href="../tools/school-term-lesson-calculator.html">School Term &amp; Lesson Count Calculator</a>. To plan each week's lessons against the term calendar with a weekly timetable already set up, the <a href="https://jhlabs.gumroad.com/" data-product="lesson">Teacher Lesson Planner &amp; Weekly Schedule</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The term dates and closures are an illustrative example, not any country's official calendar. Lesson counts are estimates.</p>
+
+<aside class="note"><p>Related: <a href="how-to-count-working-days-between-two-dates-excel.html">how to count working days in Excel</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, <a href="excel-gradebook-weighted-grades-missing-work-attendance.html">an Excel gradebook</a>, <a href="how-to-calculate-attendance-percentage-excel.html">how to calculate attendance percentage</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rules</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

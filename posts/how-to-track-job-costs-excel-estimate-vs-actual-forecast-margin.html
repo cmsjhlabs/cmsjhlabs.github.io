@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Job Costs in Excel (Estimate vs Actual)</title>
+<meta name="description" content="Track job costs in Excel: estimate vs actual by category, variance to date, a forecast final cost two ways, forecast margin and an over-budget warning.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Job Costs in Excel (Estimate vs Actual) | JH Labs">
+<meta property="og:description" content="Track job costs in Excel: estimate vs actual by category, variance to date, a forecast final cost two ways, forecast margin and an over-budget warning.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Job Costs in Excel (Estimate vs Actual and Forecast Margin)",
+ "description": "Track job costs in Excel: estimate vs actual by category, variance to date, a forecast final cost two ways, forecast margin and an over-budget warning.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for job cost variance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the estimate in B6, the actual to date in C6 and the job's % complete in B2, the budget to date is =B6*$B$2 and the variance to date is =C6-B6*$B$2. For labour, 9,600 - 14,000 x 60% = +1,200, meaning labour has cost 1,200 more than the work done so far should have."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I forecast the final cost of a job in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either assume the rest of the job goes to estimate, =C6+B6*(1-$B$2), or that it continues at the current rate, =C6/$B$2. For the example job that gives 24,000 + 38,000 x 40% = 39,200 or 24,000 / 0.6 = 40,000. Showing both gives a likely range for the final cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the forecast margin on a job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the forecast final cost from the quote price, =B1-F11, and divide by the quote price for the margin %, =B13/B1. With a quote of 48,000 and a forecast of 39,200 the margin is 8,800, or 18.3%, down from the 10,000 (20.8%) the estimate allowed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I pull actual costs from a list of receipts and timesheets?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep every cost on a Costs sheet with the date, job number, category and amount, then total it per category with SUMIFS: =SUMIFS(Costs!$D:$D,Costs!$B:$B,$B$4,Costs!$C:$C,A6). The job number sits in B4 and the category name in A6, so the same formula works for every row and every job."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Job Costs in Excel (Estimate vs Actual and Forecast Margin)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>Most contractors find out whether a job made money after it is finished, when the last invoice is paid and nothing can be changed. A simple job cost sheet tells you while the job is still running: which cost categories are ahead of the work done, what the job is likely to cost by the end and how much of the quoted margin is left. This guide builds that sheet in Excel. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/job-cost-variance-calculator.html">Job Cost Variance Calculator</a> takes the quote price, the estimate and actual cost for five categories and the % complete, and gives the variance to date, a forecast final cost, the forecast margin and an over-budget warning.</p></aside>
+
+<h2>The example job</h2>
+<p>A job was quoted at <strong>48,000</strong>. The estimate behind the quote was 38,000, which left a margin of 10,000, or 20.8% of the price. The job is now judged to be 60% complete and 24,000 has been spent.</p>
+<table>
+<thead><tr><th>Category</th><th>Estimate</th><th>Actual to date</th></tr></thead>
+<tbody>
+<tr><td>Labour</td><td>14,000</td><td>9,600</td></tr>
+<tr><td>Materials</td><td>12,000</td><td>7,800</td></tr>
+<tr><td>Subcontract</td><td>8,000</td><td>4,000</td></tr>
+<tr><td>Equipment</td><td>3,000</td><td>2,100</td></tr>
+<tr><td>Other</td><td>1,000</td><td>500</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>38,000</strong></td><td><strong>24,000</strong></td></tr>
+</tbody>
+</table>
+<p>At first glance the job looks fine, with 14,000 of the estimate still in hand. That comparison ignores how much of the work is done.</p>
+
+<h2>Step 1: lay out the sheet</h2>
+<p>Put the job details at the top: the quote price in B1, the % complete in B2 (formatted as a percentage), the warning threshold in B3 (5%) and the job number in B4. List the categories in A6:A10, the estimate in B6:B10 and the actual to date in C6:C10, with totals in row 11 using <code>=SUM(B6:B10)</code>.</p>
+
+<h2>Step 2: pull actual costs from a cost log</h2>
+<p>Typing actual totals by hand works for one job, but they drift out of date. A better habit is a Costs sheet with one row per receipt, supplier invoice or timesheet: date in column A, job number in B, category in C and amount in D. Then each actual is a formula:</p>
+<pre><code>C6  Actual to date:   =SUMIFS(Costs!$D:$D,Costs!$B:$B,$B$4,Costs!$C:$C,A6)</code></pre>
+<p>The job number in B4 and the category in A6 pick out the matching rows, so the same formula fills down for every category and works for any job you type into B4. Use a drop-down list (Data &gt; Data Validation &gt; List) for the category column on the Costs sheet, so "Labor", "labour " and "Labour" do not end up as three categories.</p>
+
+<h2>Step 3: budget to date and variance to date</h2>
+<pre><code>D6  Budget to date:      =B6*$B$2
+E6  Variance to date:   =C6-D6</code></pre>
+<p>The budget to date is what the work done so far should have cost. Labour estimated at 14,000 on a job that is 60% complete has a budget to date of 8,400. With 9,600 spent, the variance is <strong>+1,200</strong>: labour is running over, even though it looked 4,400 under the full estimate. Fill the formulas down to row 10:</p>
+<table>
+<thead><tr><th>Category</th><th>Budget to date</th><th>Actual</th><th>Variance to date</th></tr></thead>
+<tbody>
+<tr><td>Labour</td><td>8,400</td><td>9,600</td><td>+1,200</td></tr>
+<tr><td>Materials</td><td>7,200</td><td>7,800</td><td>+600</td></tr>
+<tr><td>Subcontract</td><td>4,800</td><td>4,000</td><td>&minus;800</td></tr>
+<tr><td>Equipment</td><td>1,800</td><td>2,100</td><td>+300</td></tr>
+<tr><td>Other</td><td>600</td><td>500</td><td>&minus;100</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>22,800</strong></td><td><strong>24,000</strong></td><td><strong>+1,200</strong></td></tr>
+</tbody>
+</table>
+<p>Using one % complete for the whole job is a simplification. If the subcontractor has finished but the fit-out has barely started, give each category its own % complete in another column and use it in place of $B$2.</p>
+
+<h2>Step 4: forecast the final cost</h2>
+<p>There are two common ways to estimate what the job will cost by the end. Which is right depends on why costs are running over.</p>
+<pre><code>F6  Forecast (rest to estimate):    =C6+B6*(1-$B$2)
+F6  Forecast (rest at same rate):   =IF($B$2=0,"",C6/$B$2)</code></pre>
+<p><strong>Actual + remaining estimate</strong> assumes the overrun so far is a one-off and the remaining 40% of the work will cost what you estimated. Labour becomes 9,600 + 14,000 &times; 40% = 15,200 and the whole job 24,000 + 38,000 &times; 40% = <strong>39,200</strong>. <strong>Actual / % complete</strong> assumes costs keep running at the same rate. Labour becomes 9,600 / 0.6 = 16,000 and the job 24,000 / 0.6 = <strong>40,000</strong>. If a crew is slower than planned, the second is more realistic; if the overrun was a single extra delivery or a hire charge that will not repeat, the first is. Showing both gives a sensible range. The IF stops a divide-by-zero error before work has started.</p>
+
+<h2>Step 5: forecast variance and the over-budget warning</h2>
+<pre><code>G6  Forecast variance:   =F6-B6
+H6  Variance %:          =IF(B6=0,"",G6/B6)
+I6  Status:              =IF(G6&lt;=0,"OK",IF(G6&gt;$B$3*B6,"Over threshold","Over budget"))</code></pre>
+<p>With the remaining-estimate forecast, labour is +1,200 (8.6%), materials +600 (5.0%), subcontract &minus;800 (&minus;10%), equipment +300 (10%) and other &minus;100 (&minus;10%). With a 5% threshold, labour and equipment show "Over threshold". Materials is exactly 5% over, so it shows "Over budget" without crossing the line. A red conditional format on "Over threshold" makes problems stand out, and the threshold stops small, normal differences from drowning out the ones worth a phone call.</p>
+
+<h2>Step 6: the forecast margin</h2>
+<pre><code>B13  Forecast margin:     =B1-F11
+B14  Margin %:            =B13/B1
+B15  Estimated margin:    =B1-B11
+B16  Margin change:       =B13-B15</code></pre>
+<p>The forecast margin is 48,000 &minus; 39,200 = <strong>8,800</strong>, or <strong>18.3%</strong> of the price. The estimate allowed 10,000 (20.8%), so the job has lost 1,200 of margin, 2.5 percentage points, at the 60% mark. With the same-rate forecast, the margin would be 8,000 (16.7%). Margin is measured on the price, not on the cost, which is why it differs from the markup you may have used to build the quote; the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a> converts between the two.</p>
+
+<p>Note how the subcontract saving of 800 hides part of the labour overrun in the total, which is why the category view matters.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Comparing actual with the whole estimate.</strong> Always compare with the budget for the work done.</li>
+<li><strong>Judging % complete from money spent.</strong> Spending 63% of the budget does not make a job 63% complete. Judge progress from the work finished, such as rooms, metres or stages.</li>
+<li><strong>Costs not yet entered.</strong> Supplier invoices often arrive weeks after the goods. Include committed costs, such as orders placed, or the job will look better than it is.</li>
+<li><strong>Variations not tracked.</strong> Extra work the client asked for should raise both the price and the estimate, or it will look like an overrun.</li>
+</ul>
+<p>For bigger projects with planned value and cost performance indexes, the same ideas are covered in <a href="forecast-project-cost-at-completion-eac-excel.html">forecasting cost at completion (EAC) in Excel</a>, and pricing the job in the first place is covered in <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">a job estimate and quote in Excel</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for job cost variance?</h3>
+<p>With the estimate in B6, the actual to date in C6 and the job's % complete in B2, the budget to date is =B6*$B$2 and the variance to date is =C6-B6*$B$2. For labour, 9,600 - 14,000 x 60% = +1,200, meaning labour has cost 1,200 more than the work done so far should have.</p>
+<h3>How do I forecast the final cost of a job in Excel?</h3>
+<p>Either assume the rest of the job goes to estimate, =C6+B6*(1-$B$2), or that it continues at the current rate, =C6/$B$2. For the example job that gives 24,000 + 38,000 x 40% = 39,200 or 24,000 / 0.6 = 40,000. Showing both gives a likely range for the final cost.</p>
+<h3>How do I calculate the forecast margin on a job?</h3>
+<p>Subtract the forecast final cost from the quote price, =B1-F11, and divide by the quote price for the margin %, =B13/B1. With a quote of 48,000 and a forecast of 39,200 the margin is 8,800, or 18.3%, down from the 10,000 (20.8%) the estimate allowed.</p>
+<h3>How do I pull actual costs from a list of receipts and timesheets?</h3>
+<p>Keep every cost on a Costs sheet with the date, job number, category and amount, then total it per category with SUMIFS: =SUMIFS(Costs!$D:$D,Costs!$B:$B,$B$4,Costs!$C:$C,A6). The job number sits in B4 and the category name in A6, so the same formula works for every row and every job.</p>
+
+<h2>Check a job in seconds</h2>
+<p>To try different progress figures and forecast methods without building the sheet, use the free <a href="../tools/job-cost-variance-calculator.html">Job Cost Variance Calculator</a>. To track every job's estimate, costs by category, progress and forecast margin in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="jobcost">Job Costing &amp; Estimate vs Actual Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The job and its figures are an illustrative example. A forecast is an estimate based on the figures entered, not accounting or financial advice.</p>
+
+<aside class="note"><p>Related: <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">a job estimate and quote in Excel</a>, <a href="forecast-project-cost-at-completion-eac-excel.html">forecasting cost at completion (EAC)</a>, <a href="budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual variance analysis</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, <a href="excel-drop-down-list-data-validation.html">drop-down lists and data validation</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Budget and Gift List in Excel (Spent vs Left per Person)</title>
+<meta name="description" content="Build a gift budget and gift list in Excel: per-person limits by priority or equal split, spent vs left with SUMIFS, over-budget flags and weekly saving.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/gift-budget-gift-list-excel-per-person-spent-vs-left.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Gift Budget and Gift List in Excel (Spent vs Left per Person) | JH Labs">
+<meta property="og:description" content="Build a gift budget and gift list in Excel: per-person limits by priority or equal split, spent vs left with SUMIFS, over-budget flags and weekly saving.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/gift-budget-gift-list-excel-per-person-spent-vs-left.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Gift Budget and Gift List in Excel (Per-Person Limits, Spent vs Left)",
+ "description": "Build a gift budget and gift list in Excel: per-person limits by priority or equal split, spent vs left with SUMIFS, over-budget flags and weekly saving.",
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-16",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/gift-budget-gift-list-excel-per-person-spent-vs-left.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula to split a gift budget by priority?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the total budget in B1 and each person's weight in B4:B11, put =$B$1*B4/SUM($B$4:$B$11) in C4 and fill down. In the example the weights total 12.5, so a weight of 3 gets 1,000 x 3 / 12.5 = 240 and a weight of 0.5 gets 40. For an equal split use =$B$1/COUNTA($A$4:$A$11), which is 1,000 / 8 = 125."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add up what I have spent on each person?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep every gift on a separate list with the person's name and the price, then use SUMIFS. =SUMIFS(Gifts[Price],Gifts[Person],A4,Gifts[Bought],\"Yes\") adds only the gifts already bought for the name in A4. In the example that gives Dad 175 against a budget of 160."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I flag someone who is over budget?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract spent from budget in a Left column (=C4-D4) and test it: =IF(D4=0,\"Not started\",IF(D4>C4,\"Over budget\",IF(D4=C4,\"Fully spent\",\"In progress\"))). Add a conditional formatting rule =$E4<0 with a red fill so the whole row stands out. Dad's row shows -15 and Over budget."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I save each week until the occasion?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract what you have spent and what you have already set aside from the budget, then divide by the whole weeks left: =MAX(0,B1-SUM(D4:D11)-B13)/MAX(1,INT((B15-B14)/7)). With 1,000 budgeted, 515 spent, 200 saved and 56 days to go, that is 285 / 8 = 35.63 a week."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Gift Budget and Gift List in Excel (Per-Person Limits, Spent vs Left)</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-16">16 December 2026</time></p>
+<p>A gift budget fails in a predictable way: you set one total, buy the first few presents without checking it, and discover in the last week that there is not much left for everyone else. The fix: give each person a limit before you shop and record each purchase against a name. This guide builds that in Excel: per-person limits by priority or an equal split, a gift list that adds up spending with SUMIFS, over-budget flags, and the amount to save each week or pay day until the date. It works for birthdays, a holiday season, a wedding or any occasion, in any currency. The example figures were checked with the code behind our free calculator.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/gift-budget-calculator.html">Gift Budget Calculator</a> splits a budget across up to 20 people by priority or equally, shows spent vs left and who is over budget, and works out how much to put aside per week or pay day.</p></aside>
+
+<h2>The formulas</h2>
+<pre><code>Budget per person = total budget x person's weight / sum of all weights
+Left              = budget - spent (below 0 = over budget)
+Save per week     = (total budget - spent - already saved) / whole weeks to the date</code></pre>
+<p>Weights let you say "my partner matters three times as much as the office gift exchange" without working out the amounts by hand. If everyone should get the same, give everyone a weight of 1 and the formula becomes an equal split.</p>
+
+<h2>Worked example: 1,000 across eight people</h2>
+<table>
+<thead><tr><th>Person</th><th>Weight</th><th>Budget</th><th>Spent</th><th>Left</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Partner</td><td>3</td><td>240</td><td>120</td><td>120</td><td>In progress</td></tr>
+<tr><td>Mum</td><td>2</td><td>160</td><td>0</td><td>160</td><td>Not started</td></tr>
+<tr><td>Dad</td><td>2</td><td>160</td><td>175</td><td>-15</td><td>Over budget</td></tr>
+<tr><td>Sister</td><td>1.5</td><td>120</td><td>120</td><td>0</td><td>Fully spent</td></tr>
+<tr><td>Brother</td><td>1.5</td><td>120</td><td>45</td><td>75</td><td>In progress</td></tr>
+<tr><td>Best friend</td><td>1</td><td>80</td><td>0</td><td>80</td><td>Not started</td></tr>
+<tr><td>Niece</td><td>1</td><td>80</td><td>30</td><td>50</td><td>In progress</td></tr>
+<tr><td>Office gift exchange</td><td>0.5</td><td>40</td><td>25</td><td>15</td><td>In progress</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>12.5</strong></td><td><strong>1,000</strong></td><td><strong>515</strong></td><td><strong>485</strong></td><td></td></tr>
+</tbody>
+</table>
+<p>The weights total 12.5, so each point is worth 1,000 / 12.5 = 80. Spending so far is 515, or 51.5% of the budget, leaving 485. Dad is 15 over. The people who still need something have 500 left between them, which is 15 more than the budget has, so something has to give: trim 15 from another person or raise the total.</p>
+
+<h2>Step 1: set up the budget sheet</h2>
+<p>On a sheet called Budget, put the total in B1. List the people in A4:A11 and their weights in B4:B11. Columns C to F will hold the budget, spent, left and status.</p>
+<p>Add a row for the costs that are easy to forget: wrapping paper, cards, postage and any food or decorations for the day. Giving that row a small weight such as 0.5 keeps it inside the total instead of as a surprise at the end.</p>
+
+<h2>Step 2: a limit for each person</h2>
+<pre><code>C4  Budget:   =$B$1*B4/SUM($B$4:$B$11)</code></pre>
+<p>Fill it down to C11. For the partner that is 1,000 &times; 3 / 12.5 = 240. The dollar signs keep the total and the weights range fixed as the formula moves down. For an equal split use <code>=$B$1/COUNTA($A$4:$A$11)</code> instead: 1,000 / 8 = 125 each. If you want whole amounts, wrap it in <code>=ROUND(...,0)</code>, then check that <code>=SUM(C4:C11)</code> still equals B1; rounding eight numbers can leave the total one or two out, and you can adjust the largest row by hand.</p>
+
+<h2>Step 3: the gift list</h2>
+<p>On a second sheet, make a table called Gifts (Insert &gt; Table, then name it on the Table Design tab) with the columns Person, Gift idea, Where, Price, Bought and Date. Each idea or purchase is one row, so you can list three ideas for Mum and mark only the one you buy. Put a drop-down on Person (Data &gt; Data Validation &gt; List, source <code>=Budget!$A$4:$A$11</code>) so the names always match, and another on Bought with Yes and No.</p>
+<pre><code>D4  Spent:     =SUMIFS(Gifts[Price],Gifts[Person],A4,Gifts[Bought],"Yes")
+G4  Planned:   =SUMIFS(Gifts[Price],Gifts[Person],A4,Gifts[Bought],"No")</code></pre>
+<p>Spent adds only what you have actually bought for that person. Planned adds the ideas you have priced but not bought yet, which is useful for spotting a problem before you pay: if Spent plus Planned is more than the budget, pick a cheaper idea now. Record a return as a negative price.</p>
+
+<h2>Step 4: left and the over-budget flag</h2>
+<pre><code>E4  Left:     =C4-D4
+F4  Status:   =IF(D4=0,"Not started",IF(D4&gt;C4,"Over budget",IF(D4=C4,"Fully spent","In progress")))</code></pre>
+<p>For Dad, 160 &minus; 175 = &minus;15 and the status is Over budget. Select A4:F11, choose Home &gt; Conditional Formatting &gt; New Rule &gt; Use a formula, and enter <code>=$E4&lt;0</code> with a light red fill. The whole row then turns red the moment a purchase pushes someone over.</p>
+
+<h2>Step 5: totals that tell the truth</h2>
+<pre><code>Spent so far:        =SUM(D4:D11)                 515
+Left in the budget:  =B1-SUM(D4:D11)              485
+Left for others:     =SUMIF(E4:E11,"&gt;0")         500
+Overspend:           =-SUMIF(E4:E11,"&lt;0")         15</code></pre>
+<p>The plain total says 485 is left, which sounds fine. The two SUMIF lines show the catch: the people still to buy for have 500 of budget between them, and the 15 that Dad went over has to come from somewhere. When "Left for others" is bigger than "Left in the budget", reduce someone's limit or accept a higher total, rather than finding out at the checkout.</p>
+
+<h2>Step 6: how much to save per week or pay day</h2>
+<p>Put what you have already set aside (but not spent) in B13, today's date in B14 (<code>=TODAY()</code> keeps it current) and the occasion date in B15.</p>
+<pre><code>B16  Still to set aside:   =MAX(0,B1-SUM(D4:D11)-B13)
+B17  Whole weeks left:     =MAX(1,INT((B15-B14)/7))
+B18  Save per week:        =B16/B17
+B19  Fortnights left:      =MAX(1,INT((B15-B14)/14))
+B20  Months left:          =MAX(1,DATEDIF(B14,B15,"m"))</code></pre>
+<p>In the example 1,000 &minus; 515 &minus; 200 = 285 still has to be found. From 4 January to 1 March is 56 days, which is 8 whole weeks, so 285 / 8 = <strong>35.63 a week</strong>. If you are paid fortnightly, that is 4 pay days and 285 / 4 = <strong>71.25</strong> each. DATEDIF counts only one full calendar month in that window (4 January to 4 February), so a monthly saver would need the whole 285 from one pay. Rounding down is deliberately cautious: it never counts a pay day after the occasion.</p>
+
+<h2>Step 7: more than one occasion</h2>
+<p>To plan birthdays through the year as well as a holiday season, add an Occasion column to the Gifts table and a matching criterion to SUMIFS: <code>=SUMIFS(Gifts[Price],Gifts[Person],A4,Gifts[Occasion],$H$1,Gifts[Bought],"Yes")</code>, where H1 holds the occasion you are looking at. A one-row-per-occasion summary with <code>=SUMIFS(Gifts[Price],Gifts[Occasion],J4)</code> shows where the year's gift money goes.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula to split a gift budget by priority?</h3>
+<p>With the total budget in B1 and each person's weight in B4:B11, put =$B$1*B4/SUM($B$4:$B$11) in C4 and fill down. In the example the weights total 12.5, so a weight of 3 gets 1,000 x 3 / 12.5 = 240 and a weight of 0.5 gets 40. For an equal split use =$B$1/COUNTA($A$4:$A$11), which is 1,000 / 8 = 125.</p>
+<h3>How do I add up what I have spent on each person?</h3>
+<p>Keep every gift on a separate list with the person's name and the price, then use SUMIFS. =SUMIFS(Gifts[Price],Gifts[Person],A4,Gifts[Bought],"Yes") adds only the gifts already bought for the name in A4. In the example that gives Dad 175 against a budget of 160.</p>
+<h3>How do I flag someone who is over budget?</h3>
+<p>Subtract spent from budget in a Left column (=C4-D4) and test it: =IF(D4=0,"Not started",IF(D4&gt;C4,"Over budget",IF(D4=C4,"Fully spent","In progress"))). Add a conditional formatting rule =$E4&lt;0 with a red fill so the whole row stands out. Dad's row shows -15 and Over budget.</p>
+<h3>How much should I save each week until the occasion?</h3>
+<p>Subtract what you have spent and what you have already set aside from the budget, then divide by the whole weeks left: =MAX(0,B1-SUM(D4:D11)-B13)/MAX(1,INT((B15-B14)/7)). With 1,000 budgeted, 515 spent, 200 saved and 56 days to go, that is 285 / 8 = 35.63 a week.</p>
+
+<h2>Plan your gift budget in a minute</h2>
+<p>To try different weights, totals and dates without building the sheet, use the free <a href="../tools/gift-budget-calculator.html">Gift Budget Calculator</a>. To keep people, ideas, purchases and spent vs left for every occasion in one ready-made workbook, the <a href="https://jhlabs.gumroad.com/" data-product="gifts">Gift &amp; Holiday Budget Planner</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The names, weights and amounts are illustrative examples, and the saving amount is a planning estimate, not financial advice.</p>
+
+<aside class="note"><p>Related: <a href="sinking-funds-excel-savings-goals-monthly-amount.html">sinking funds in Excel</a>, <a href="how-to-make-a-budget-in-excel-step-by-step.html">how to make a budget in Excel</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS examples</a>, <a href="excel-conditional-formatting-formula-rules.html">conditional formatting formula rules</a>, <a href="wedding-budget-spreadsheet-excel-payments-rsvp-tracker.html">a wedding budget spreadsheet</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

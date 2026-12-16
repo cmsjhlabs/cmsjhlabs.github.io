@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Term &amp; Lesson Count Calculator (Teaching Weeks)</title>
+<meta name="description" content="Free school term calculator: teaching days and weeks per term after holidays, lessons per term and year for a class, and the current school week.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/school-term-lesson-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="School Term &amp; Lesson Count Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free school term calculator: teaching days and weeks per term after holidays, lessons per term and year for a class, and the current school week.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/school-term-lesson-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "School Term & Lesson Count Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/school-term-lesson-calculator.html",
+ "description": "Free school term calculator: teaching days and weeks per term after holidays, lessons per term and year for a class, and the current school week.",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you count the teaching days in a term?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count the teaching weekdays from the first day to the last day of term, both included, then take off closure days that fall on those weekdays. Term 1 in the example runs from Monday 1 February to Friday 9 April 2027: 10 weeks x 5 days = 50 weekdays, minus public holidays on 26 and 29 March = 48 teaching days. In Excel, =NETWORKDAYS(B2,C2,Holidays) gives the same 48."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many lessons will a class get in a term?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the lessons per week by the teaching days and divide by the teaching days in a normal week. A class with 3 lessons a week gets about 3 x 48 / 5 = 28.8 lessons in Term 1, so plan for 28 and treat the 29th as likely. Which lessons a closure removes depends on the day the class meets, so the result is an estimate. For the year, 3 x 191 / 5 = 114.6 lessons."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the current school week worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count whole weeks from the Monday of the week the school year starts to the Monday of the as-of week, then add 1. For Wednesday 19 May 2027, that Monday is 17 May, 105 days or 15 weeks after Monday 1 February, so it is school week 16. Counted from the start of Term 2 (Monday 26 April, 3 weeks earlier) it is week 4 of Term 2, and adding Term 1's 10 weeks gives teaching week 14, which leaves out the holiday break."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do holidays on a weekend or during a break reduce the count?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Only closures that fall on a teaching day inside a term are taken off. The example lists 6 dates, but 12 April 2027 is in the break after Term 1 and 16 October 2027 is a Saturday, so 4 are deducted: 4 terms with 50, 50, 50 and 45 weekdays (195) minus 4 = 191 teaching days. NETWORKDAYS in Excel treats the list the same way."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>School Term &amp; Lesson Count Calculator</h1>
+<p>Plan a school year around the days you actually teach. Enter up to four terms with their start and end dates, the weekdays school runs, up to 15 public holidays or closure days and how many lessons a week a class has. The calculator gives the teaching days and teaching weeks in each term, an estimate of the lessons per term and per year, and, for any as-of date, the school week, the week of term and the teaching days left. It works for any country's calendar: use two, three or four terms.</p>
+<section class="tool" aria-label="School term and lesson count calculator">
+<div class="grid2">
+<div><label for="yearStart">School year starts (for week numbers)</label><input id="yearStart" type="date" value="2027-02-01"></div>
+<div><label for="lessonsPerWeek">Lessons per week for the class</label><input id="lessonsPerWeek" type="number" min="0" step="any" inputmode="decimal" value="3"></div>
+<div><label for="asOf">As-of date (which week is it?)</label><input id="asOf" type="date" value="2027-05-19"></div>
+</div>
+<fieldset id="wd" style="border:0;padding:0;margin:.6rem 0 0"><legend style="font-size:.9rem;font-weight:600">Teaching days</legend>
+<label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wd1" value="1" style="width:auto" checked> Mon</label><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wd2" value="2" style="width:auto" checked> Tue</label><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wd3" value="3" style="width:auto" checked> Wed</label><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wd4" value="4" style="width:auto" checked> Thu</label><label style="display:inline;font-weight:400;margin-right:.7rem"><input type="checkbox" id="wd5" value="5" style="width:auto" checked> Fri</label>
+</fieldset>
+<h3>Terms (up to 4)</h3>
+<div class="rows"><table id="terms"><thead><tr><th>Term</th><th>First day</th><th>Last day</th></tr></thead><tbody></tbody></table></div>
+<h3>Holidays and closure days (up to 15)</h3>
+<div class="grid2" id="hols"></div>
+<button type="button" id="today">Use today's date</button> <button type="button" id="clear">Clear terms and holidays</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oDays">-</b><span id="lDays">Teaching days in the year</span></div>
+<div><b id="oWeeks">-</b><span id="lWeeks">Teaching weeks</span></div>
+<div><b id="oLessons">-</b><span id="lLessons">Lessons in the year (estimate)</span></div>
+<div><b id="oWeek">-</b><span id="lWeek">Current school week</span></div>
+<div><b id="oLeft">-</b><span id="lLeft">Teaching days left</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Term</th><th>First day</th><th>Last day</th><th>Weeks</th><th>Teaching days</th><th>Closures</th><th>Full weeks</th><th>Lessons (estimate)</th><th>Whole lessons</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Teaching days</strong> = the days from the first to the last day of a term, both included, that fall on a ticked teaching day and are not a listed holiday or closure. This is what Excel's NETWORKDAYS (or NETWORKDAYS.INTL for other school weeks) returns.</li>
+<li><strong>Weeks</strong> = Monday-to-Sunday weeks in the term that have at least one teaching day. <strong>Full weeks</strong> = teaching days / teaching days per week, so a term with 48 of 50 days is 9.6 full weeks.</li>
+<li><strong>Lessons (estimate)</strong> = lessons per week &times; teaching days / teaching days per week. <strong>Whole lessons</strong> rounds each term down, a safe number to plan for.</li>
+<li><strong>School week</strong> = whole weeks from the Monday of the year's first week to the Monday of the as-of week, + 1. <strong>Week of term</strong> counts the same way from the term's first week, and the <strong>teaching week</strong> adds the weeks of earlier terms, leaving out breaks.</li>
+<li><strong>Teaching days left</strong> counts from the as-of date, including it if it is a teaching day, to the end of the last term.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Four terms in 2027: 1 Feb to 9 Apr, 26 Apr to 2 Jul, 19 Jul to 24 Sep and 11 Oct to 10 Dec, Monday to Friday. That is 50 + 50 + 50 + 45 = 195 weekdays. Of the six closure dates, four fall on teaching days in term (26 and 29 Mar, 14 Jun and 20 Aug), so the terms have <strong>48, 49, 49 and 45</strong> teaching days, <strong>191</strong> in the year, or 38.2 full weeks. At 3 lessons a week, Term 1 has 3 &times; 48 / 5 = 28.8 lessons and the year about <strong>114.6</strong>. On Wednesday 19 May 2027 it is <strong>week 4 of Term 2</strong>, school week 16 since 1 February and teaching week 14, with 65 teaching days done and <strong>126</strong> left (about 75.6 lessons).</p>
+<p class="meta">Lesson counts are estimates: which lessons a closure removes depends on the days a class meets, and assemblies, exams and trips take time too. Check term dates against your school's or education authority's published calendar. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same calendar in a spreadsheet, read <a href="../posts/how-to-calculate-school-weeks-plan-lessons-per-term-excel-networkdays.html">how to calculate school weeks and plan lessons per term in Excel</a>. To count working days between any two dates, use the <a href="working-days-calculator.html">working days calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you count the teaching days in a term?</h3>
+<p>Count the teaching weekdays from the first day to the last day of term, both included, then take off closure days that fall on those weekdays. Term 1 in the example runs from Monday 1 February to Friday 9 April 2027: 10 weeks x 5 days = 50 weekdays, minus public holidays on 26 and 29 March = 48 teaching days. In Excel, =NETWORKDAYS(B2,C2,Holidays) gives the same 48.</p>
+<h3>How many lessons will a class get in a term?</h3>
+<p>Multiply the lessons per week by the teaching days and divide by the teaching days in a normal week. A class with 3 lessons a week gets about 3 x 48 / 5 = 28.8 lessons in Term 1, so plan for 28 and treat the 29th as likely. Which lessons a closure removes depends on the day the class meets, so the result is an estimate. For the year, 3 x 191 / 5 = 114.6 lessons.</p>
+<h3>How is the current school week worked out?</h3>
+<p>Count whole weeks from the Monday of the week the school year starts to the Monday of the as-of week, then add 1. For Wednesday 19 May 2027, that Monday is 17 May, 105 days or 15 weeks after Monday 1 February, so it is school week 16. Counted from the start of Term 2 (Monday 26 April, 3 weeks earlier) it is week 4 of Term 2, and adding Term 1's 10 weeks gives teaching week 14, which leaves out the holiday break.</p>
+<h3>Do holidays on a weekend or during a break reduce the count?</h3>
+<p>No. Only closures that fall on a teaching day inside a term are taken off. The example lists 6 dates, but 12 April 2027 is in the break after Term 1 and 16 October 2027 is a Saturday, so 4 are deducted: 4 terms with 50, 50, 50 and 45 weekdays (195) minus 4 = 191 teaching days. NETWORKDAYS in Excel treats the list the same way.</p>
+<p>To plan each week's lessons against the term calendar with a weekly timetable already set up, the <a href="https://jhlabs.gumroad.com/" data-product="lesson">Teacher Lesson Planner &amp; Weekly Schedule</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-school-weeks-plan-lessons-per-term-excel-networkdays.html">school weeks and lessons per term in Excel</a>, <a href="../posts/how-to-count-working-days-between-two-dates-excel.html">how to count working days in Excel</a>, <a href="../posts/excel-gradebook-weighted-grades-missing-work-attendance.html">an Excel gradebook</a>, the <a href="working-days-calculator.html">working days calculator</a>, the <a href="weighted-grade-calculator.html">weighted grade calculator</a>, the <a href="attendance-percentage-calculator.html">attendance percentage calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="lesson-count-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=LessonCountCalc,D=C.DEFAULTS,IDS=['yearStart','lessonsPerWeek','asOf'],OUT=['oDays','oWeeks','oLessons','oWeek','oLeft'];
+var LBL={yearStart:'the school year start date',asOf:'the as-of date',lessonsPerWeek:'the lessons per week (above 0, or blank)',weekdays:'the teaching days (tick at least one)',overlap:'the term dates (terms must not overlap)',terms:'the terms (enter a first and last day for at least one)'};
+function n1(n){return n==null||!isFinite(n)?'-':(Math.round(n*10+1e-7)/10).toLocaleString(undefined,{maximumFractionDigits:1})}
+function ds(s){var q=s.split('-');return new Date(Date.UTC(+q[0],+q[1]-1,+q[2])).toLocaleDateString(undefined,{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',year:'numeric'})}
+function localToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pl(n,w){return n+' '+w+(n===1?'':'s')}
+var tb0=$('terms').tBodies[0];
+for(var i=0;i<C.MAXT;i++){var tr=document.createElement('tr');[['tn','text','name'],['ts','date','first day'],['te','date','last day']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Term '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});tb0.appendChild(tr)}
+for(i=0;i<C.MAXH;i++){var dv=document.createElement('div'),inp=document.createElement('input');inp.id='h'+i;inp.type='date';inp.setAttribute('aria-label','Holiday or closure day '+(i+1));dv.appendChild(inp);$('hols').appendChild(dv)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={terms:[],holidays:[],weekdays:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var d=1;d<=5;d++)if($('wd'+d).checked)o.weekdays.push(d);
+for(var i=0;i<C.MAXT;i++)o.terms.push({name:$('tn'+i).value,start:$('ts'+i).value,end:$('te'+i).value});for(i=0;i<C.MAXH;i++)o.holidays.push($('h'+i).value);return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^term\d/.test(e)?'term '+e.slice(4)+' (a first day and a last day on or after it)':/^holiday\d/.test(e)?'holiday '+e.slice(7)+' (a valid date or blank)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var L=r.lessonsPerWeek;
+$('oDays').textContent=r.teachingDays.toLocaleString();$('lDays').textContent='Teaching days in '+pl(r.count,'term')+' ('+r.scheduledDays+' '+(r.perWeek===5?'weekdays':'school days')+' minus '+pl(r.closures,'closure')+')';
+$('oWeeks').textContent=n1(r.fullWeeks);$('lWeeks').textContent='Teaching weeks (full-week equivalent at '+r.perWeek+' days; '+r.weeks+' weeks with teaching)';
+if(L==null){$('oLessons').textContent='-';$('lLessons').textContent='Lessons in the year (enter lessons per week)'}else{$('oLessons').textContent=n1(r.lessons);$('lLessons').textContent='Lessons in the year (estimate: '+n1(L)+' a week x '+r.teachingDays+' days / '+r.perWeek+')'}
+var w=r.now;
+if(!w){$('oWeek').textContent='-';$('lWeek').textContent='Current school week (enter an as-of date)';$('oLeft').textContent='-';$('lLeft').textContent='Teaching days left (enter an as-of date)'}
+else{var tail=w.schoolWeek==null?'before the school year starts':'school week '+w.schoolWeek+' since '+ds(r.yearStart);
+if(w.state==='term'){$('oWeek').textContent=w.term+', week '+w.weekOfTerm;$('lWeek').textContent='As of '+ds(w.asOf)+': week '+w.weekOfTerm+' of '+w.weeksInTerm+', '+tail+', teaching week '+w.teachingWeek}
+else if(w.state==='break'){$('oWeek').textContent='Break';$('lWeek').textContent='As of '+ds(w.asOf)+': between '+w.previous+' and '+w.next+' ('+w.next+' starts in '+pl(w.daysToNext,'day')+'), '+tail}
+else if(w.state==='before'){$('oWeek').textContent='Before '+w.next;$('lWeek').textContent='As of '+ds(w.asOf)+': '+w.next+' starts in '+pl(w.daysToNext,'day')}
+else{$('oWeek').textContent='After '+w.previous;$('lWeek').textContent='As of '+ds(w.asOf)+': the last term has ended, '+tail}
+$('oLeft').textContent=w.daysLeft.toLocaleString();$('lLeft').textContent='Teaching days left from '+ds(w.asOf)+' ('+w.daysTaught+' done'+(L==null?'':'; about '+n1(w.lessonsLeft)+' lessons left')+')'}
+r.terms.forEach(function(t){var tr=document.createElement('tr');[t.name,ds(t.start),ds(t.end),t.weeks,t.teachingDays,t.closures,n1(t.fullWeeks),L==null?'-':n1(t.lessons),L==null?'-':t.wholeLessons].forEach(function(x){cell(tr,String(x))});tb.appendChild(tr)});
+var tr=document.createElement('tr');['Total','','',r.weeks,r.teachingDays,r.closures,n1(r.fullWeeks),L==null?'-':n1(r.lessons),L==null?'-':r.wholeLessons].forEach(function(x){cell(tr,String(x))});tf.appendChild(tr);
+var big=r.terms.slice().sort(function(a,b){return b.teachingDays-a.teachingDays})[0],sm=r.terms.slice().sort(function(a,b){return a.teachingDays-b.teachingDays})[0];
+$('note').textContent=(r.count>1?big.name+' is the longest term ('+big.teachingDays+' teaching days) and '+sm.name+' the shortest ('+sm.teachingDays+'). ':'')+'Whole lessons round each term down; plan the last lesson of each term as optional.'}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var d=1;d<=5;d++)$('wd'+d).checked=(v.weekdays||[]).indexOf(d)>=0;
+for(var i=0;i<C.MAXT;i++){var x=(v.terms||[])[i]||{};$('tn'+i).value=x.name||'';$('ts'+i).value=x.start||'';$('te'+i).value=x.end||''}
+for(i=0;i<C.MAXH;i++)$('h'+i).value=(v.holidays||[])[i]||'';update()}
+$('reset').onclick=function(){set(D)};
+$('today').onclick=function(){$('asOf').value=localToday();update()};
+$('clear').onclick=function(){for(var i=0;i<C.MAXT;i++)$('tn'+i).value=$('ts'+i).value=$('te'+i).value='';for(i=0;i<C.MAXH;i++)$('h'+i).value='';update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

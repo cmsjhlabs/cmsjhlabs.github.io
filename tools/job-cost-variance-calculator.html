@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Cost Variance Calculator: Estimate vs Actual and Margin</title>
+<meta name="description" content="Free job cost calculator for contractors: estimate vs actual by category, variance to date, a forecast final cost and the forecast margin on your quote.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/job-cost-variance-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Job Cost Variance Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free job cost calculator for contractors: estimate vs actual by category, variance to date, a forecast final cost and the forecast margin on your quote.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/job-cost-variance-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Job Cost Variance Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/job-cost-variance-calculator.html",
+ "description": "Free job cost calculator for contractors: estimate vs actual by category, variance to date, a forecast final cost and the forecast margin on your quote.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do you calculate job cost variance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Compare the actual cost with the budget for the work done so far, not with the whole estimate. Labour estimated at 14,000 on a job that is 60% complete has a budget to date of 14,000 x 60% = 8,400. With 9,600 spent, the variance to date is 9,600 - 8,400 = +1,200, so labour is running over. Comparing 9,600 with the full 14,000 would make it look 4,400 under budget."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which forecast method should I use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Actual + remaining estimate assumes the rest of the work costs what you estimated: 9,600 + 14,000 x 40% = 15,200 for labour. Actual / % complete assumes the overrun so far continues at the same rate: 9,600 / 0.6 = 16,000. For the whole example job that is 39,200 against 40,000. Use the first when the overrun was a one-off, such as a delivery charge, and the second when it reflects how the job is going, such as slower progress than planned."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the forecast margin worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Forecast margin = quote price - forecast final cost, and margin % = forecast margin / quote price x 100. With a quote of 48,000 and a forecast cost of 39,200, the margin is 8,800, or 18.3%. The estimate of 38,000 allowed a margin of 10,000 (20.8%), so the job has lost 1,200 of margin, 2.5 percentage points, so far."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the over-budget warning threshold work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A category is flagged when its forecast is more than the threshold percentage over its estimate. With 5%, labour (+1,200 / 14,000 = 8.6%) and equipment (+300 / 3,000 = 10%) are flagged. Materials at +600 / 12,000 = exactly 5.0% is over budget but not beyond the threshold, so it shows as over budget without the warning. The whole job is +1,200 / 38,000 = 3.2% over."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Job Cost Variance Calculator</h1>
+<p>Check how a job is tracking against its estimate while there is still time to act. Enter the quote price, the estimate and the actual cost so far for labour, materials, subcontract, equipment and other costs, and how far through the job you are. The calculator gives the variance to date for each category, a forecast final cost by the method you choose, the forecast margin on the quote and a warning for any category that is heading over budget by more than the threshold you set.</p>
+<section class="tool" aria-label="Job cost variance calculator">
+<div class="grid2">
+<div><label for="quote">Quote or contract price</label><input id="quote" type="number" min="0" step="any" inputmode="decimal" value="48000"></div>
+<div><label for="pctComplete">Job % complete</label><input id="pctComplete" type="number" min="0" max="100" step="any" inputmode="decimal" value="60"></div>
+<div><label for="method">Forecast the final cost as</label><select id="method"><option value="remaining" selected>actual + remaining estimate</option><option value="percent">actual / % complete</option></select></div>
+<div><label for="threshold">Warn when a category is over by more than (%)</label><input id="threshold" type="number" min="0" step="any" inputmode="decimal" value="5"></div>
+</div>
+<h3>Costs by category</h3>
+<div class="rows"><table id="lines"><thead><tr><th>Category</th><th>Estimate</th><th>Actual to date</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear costs</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oForecast">-</b><span id="lForecast">Forecast final cost</span></div>
+<div><b id="oMargin">-</b><span id="lMargin">Forecast margin</span></div>
+<div><b id="oChange">-</b><span id="lChange">Change from the estimated margin</span></div>
+<div><b id="oVar">-</b><span id="lVar">Forecast over or under the estimate</span></div>
+<div><b id="oToDate">-</b><span id="lToDate">Spent compared with the budget to date</span></div>
+</div>
+<p id="flag"></p>
+<div class="rows"><table id="tbl"><thead><tr><th>Category</th><th>Estimate</th><th>Budget to date</th><th>Actual to date</th><th>Variance to date</th><th>Forecast final</th><th>Forecast variance</th><th>Variance %</th><th>Status</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Budget to date</strong> = estimate &times; % complete, what the work done so far should have cost.</li>
+<li><strong>Variance to date</strong> = actual to date &minus; budget to date. A positive figure means spending is ahead of progress (over budget).</li>
+<li><strong>Forecast final cost</strong>, by the method you choose: <em>actual + remaining estimate</em> = actual + estimate &times; (1 &minus; % complete), which assumes the rest of the work costs what you estimated; or <em>actual / % complete</em>, which assumes the rest runs at the same rate as the work so far.</li>
+<li><strong>Forecast variance</strong> = forecast final cost &minus; estimate, also shown as a percentage of the estimate. A category is flagged when it is over by <em>more than</em> the warning threshold.</li>
+<li><strong>Forecast margin</strong> = quote price &minus; forecast final cost, and <strong>margin %</strong> = forecast margin / quote price &times; 100. The change is measured against the margin the estimate allowed (quote &minus; total estimate).</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A job quoted at 48,000 with an estimate of 38,000 (labour 14,000, materials 12,000, subcontract 8,000, equipment 3,000, other 1,000) is 60% complete with 24,000 spent. The budget to date is 38,000 &times; 60% = 22,800, so the job is <strong>1,200 over</strong> so far, mostly labour (9,600 spent against 8,400). Forecasting the rest at the estimate gives 24,000 + 38,000 &times; 40% = <strong>39,200</strong>, a forecast margin of 48,000 &minus; 39,200 = <strong>8,800 (18.3%)</strong>, down from the 10,000 (20.8%) the estimate allowed. Labour (+8.6%) and equipment (+10%) are beyond the 5% threshold. With the actual / % complete method the forecast is 24,000 / 0.6 = 40,000 and the margin 8,000 (16.7%).</p>
+<p class="meta">This is an estimate based on the figures you enter, not accounting or financial advice. A forecast is only as good as the % complete figure behind it, so judge progress from the work actually finished rather than from the money spent. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same tracker in a spreadsheet, read <a href="../posts/how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs in Excel</a>. For earned value measures such as CPI and EAC on a larger project, use the <a href="project-cost-forecast-calculator.html">project cost forecast (EAC) calculator</a>; to set the price in the first place, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do you calculate job cost variance?</h3>
+<p>Compare the actual cost with the budget for the work done so far, not with the whole estimate. Labour estimated at 14,000 on a job that is 60% complete has a budget to date of 14,000 x 60% = 8,400. With 9,600 spent, the variance to date is 9,600 - 8,400 = +1,200, so labour is running over. Comparing 9,600 with the full 14,000 would make it look 4,400 under budget.</p>
+<h3>Which forecast method should I use?</h3>
+<p>Actual + remaining estimate assumes the rest of the work costs what you estimated: 9,600 + 14,000 x 40% = 15,200 for labour. Actual / % complete assumes the overrun so far continues at the same rate: 9,600 / 0.6 = 16,000. For the whole example job that is 39,200 against 40,000. Use the first when the overrun was a one-off, such as a delivery charge, and the second when it reflects how the job is going, such as slower progress than planned.</p>
+<h3>How is the forecast margin worked out?</h3>
+<p>Forecast margin = quote price - forecast final cost, and margin % = forecast margin / quote price x 100. With a quote of 48,000 and a forecast cost of 39,200, the margin is 8,800, or 18.3%. The estimate of 38,000 allowed a margin of 10,000 (20.8%), so the job has lost 1,200 of margin, 2.5 percentage points, so far.</p>
+<h3>How does the over-budget warning threshold work?</h3>
+<p>A category is flagged when its forecast is more than the threshold percentage over its estimate. With 5%, labour (+1,200 / 14,000 = 8.6%) and equipment (+300 / 3,000 = 10%) are flagged. Materials at +600 / 12,000 = exactly 5.0% is over budget but not beyond the threshold, so it shows as over budget without the warning. The whole job is +1,200 / 38,000 = 3.2% over.</p>
+<p>To track every job's estimate, costs by category, progress and forecast margin in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="jobcost">Job Costing &amp; Estimate vs Actual Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs in Excel</a>, <a href="../posts/job-estimate-quote-excel-markup-margin-tax-deposit.html">a job estimate and quote in Excel</a>, <a href="../posts/forecast-project-cost-at-completion-eac-excel.html">forecasting cost at completion (EAC)</a>, the <a href="project-cost-forecast-calculator.html">project cost forecast (EAC) calculator</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="budget-variance-calculator.html">budget vs actual variance calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="job-cost-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=JobCostCalc,D=C.DEFAULTS,IDS=['quote','pctComplete','method','threshold'],OUT=['oForecast','oMargin','oChange','oVar','oToDate'];
+var LBL={quote:'the quote price (above 0)',pctComplete:'the % complete (0 to 100)',percentZero:'the % complete (the actual / % complete method needs more than 0%)',threshold:'the warning threshold (0 or more, or blank)',method:'the forecast method',items:'the costs (enter an estimate above 0 for at least one category)'};
+var ST={over:'Over threshold',watch:'Over budget',ok:'On or under budget'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function sf(n){var v=C.r2(n);return v===0?'0.00':(v>0?'+':'-')+f(Math.abs(v))}
+function p1(n){return n==null?'-':(Math.round(n*10+(n>=0?1e-7:-1e-7))/10).toFixed(1)+'%'}
+function sp(n){if(n==null)return '-';var v=Math.round(n*10+(n>=0?1e-7:-1e-7))/10;return (v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(1)+'%'}
+function n1(n){return (Math.round(n*10+(n>=0?1e-7:-1e-7))/10).toLocaleString(undefined,{maximumFractionDigits:1})}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');[['n','text','name'],['e','number','estimate'],['a','number','actual to date']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.id=x[0]+i;inp.type=x[1];inp.setAttribute('aria-label','Category '+(i+1)+' '+x[2]);if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={items:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++)o.items.push({name:$('n'+i).value,estimate:$('e'+i).value,actual:$('a'+i).value});return o}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^item\d/.test(e)?'category '+e.slice(4)+' (an estimate and actual of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('flag').textContent=$('note').textContent='';$('flag').className='';return}
+$('msg').textContent='';
+$('oForecast').textContent=f(r.forecast);$('lForecast').textContent='Forecast final cost ('+(r.method==='percent'?'actual / '+n1(r.pctComplete)+'% complete':'actual + remaining estimate')+')';
+$('oMargin').textContent=f(r.margin);$('lMargin').textContent='Forecast margin ('+p1(r.marginPct)+' of the quote price)';
+$('oChange').textContent=sf(r.marginChange);$('lChange').textContent='Change from the estimated margin of '+f(r.estMargin)+' ('+p1(r.estMarginPct)+'; '+(C.r2(r.marginChangePts)===0?'no change':sp(r.marginChangePts).replace('%',' points'))+')';
+$('oVar').textContent=sf(r.variance);$('lVar').textContent='Forecast '+(r.variance>0?'over':r.variance<0?'under':'against')+' the estimate of '+f(r.estimate)+' ('+sp(r.variancePct)+')';
+$('oToDate').textContent=sf(r.varianceToDate);$('lToDate').textContent='Spent compared with the budget to date ('+f(r.actual)+' actual vs '+f(r.budgetToDate)+' at '+n1(r.pctComplete)+'% complete)';
+var fl=r.items.filter(function(x){return x.status==='over'}),thr=r.threshold==null?'':' by more than '+n1(r.threshold)+'%';
+if(fl.length||r.status==='over'){$('flag').className='warn';$('flag').textContent=(r.status==='over'?'Warning: the whole job is forecast over budget'+thr+'. ':'')+(fl.length?'Over budget'+thr+': '+fl.map(function(x){return x.name+' ('+(x.variancePct==null?'no estimate':sp(x.variancePct))+')'}).join(', ')+'.':'')}
+else{$('flag').className='';$('flag').textContent=r.variance>0?'No category is over budget'+thr+', but the job is forecast '+f(r.variance)+' over the estimate.':'The job is forecast on or under its estimate.'}
+r.items.forEach(function(x){var tr=document.createElement('tr');[x.name,f(x.estimate),f(x.budgetToDate),f(x.actual),sf(x.varianceToDate),f(x.forecast),sf(x.variance),sp(x.variancePct),ST[x.status]].forEach(function(t){cell(tr,t)});tb.appendChild(tr)});
+var tr=document.createElement('tr');['Total',f(r.estimate),f(r.budgetToDate),f(r.actual),sf(r.varianceToDate),f(r.forecast),sf(r.variance),sp(r.variancePct),ST[r.status]].forEach(function(t){cell(tr,t)});tf.appendChild(tr);
+$('note').textContent=(r.worst?r.worst+' has the largest forecast overrun. ':'')+f(r.actual)+' spent is '+n1(r.spentPct)+'% of the estimate at '+n1(r.pctComplete)+'% complete; '+f(r.remaining)+' still to spend on the forecast.'}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.items||[])[i]||{};$('n'+i).value=x.name||C.CATS[i];$('e'+i).value=x.estimate==null?'':x.estimate;$('a'+i).value=x.actual==null?'':x.actual}update()}
+$('reset').onclick=function(){set(D)};
+$('clear').onclick=function(){for(var i=0;i<C.MAX;i++)$('e'+i).value=$('a'+i).value='';update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>
