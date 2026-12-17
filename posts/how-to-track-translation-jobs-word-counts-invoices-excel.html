@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Translation Jobs, Word Counts and Invoices in Excel</title>
+<meta name="description" content="Track translation jobs in Excel: CAT match bands, weighted words, job value, minimum fees, currency conversion, invoices, payments and rate per hour.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-translation-jobs-word-counts-invoices-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Translation Jobs, Word Counts and Invoices in Excel | JH Labs">
+<meta property="og:description" content="Track translation jobs in Excel: CAT match bands, weighted words, job value, minimum fees, currency conversion, invoices, payments and rate per hour.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-translation-jobs-word-counts-invoices-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Translation Jobs, Word Counts and Invoices in Excel",
+ "description": "Track translation jobs in Excel: CAT match bands, weighted words, job value, minimum fees, currency conversion, invoices, payments and rate per hour.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-translation-jobs-word-counts-invoices-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What columns does a translation job log need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Job ID, client, language pair, received and due dates, the word count in each match band, the rate per word, the minimum fee, the currency, hours spent, the invoice number and date, and the date paid. Weighted words, job value, home-currency value and effective rates are formulas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I store a different match grid for each client?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Clients sheet with one row per client and a column for the % paid in each band. The job log looks up the client's grid with XLOOKUP, so a client who pays 25% for repetitions and another who pays 30% are both priced correctly without editing formulas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I convert the job value at the invoice date or the payment date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Record both if you can. Use the rate on the invoice date for an estimate of what you are owed, and the amount that actually arrives in your account when you are paid. The difference shows how much exchange rates and transfer fees cost you over a year."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which invoices are overdue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a due date such as =G2+30 for 30-day terms and a status formula: =IF(J2<>\"\",\"Paid\",IF(TODAY()>K2,\"Overdue\",\"Open\")). Filter or use conditional formatting to colour overdue rows, and total open invoices with SUMIFS on the status column."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Translation Jobs, Word Counts and Invoices in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Freelance translators are paid by the word, but rarely by the simple word count. A CAT tool analysis splits each job into match bands, each client pays a different share of the rate for repetitions and fuzzy matches, some jobs fall under a minimum fee, and many clients pay in another currency. Keeping all of that in a notes file makes it hard to know what you earned, what you are owed and what each job really paid per hour. A small Excel workbook handles it with a few formulas.</p>
+
+<aside class="note"><p><strong>Just want to price one job?</strong> The free <a href="../tools/translation-rate-cat-match-discount-calculator.html">Translation Rate and CAT Match Discount Calculator</a> takes word counts by match band, the % paid per band, your rate, a minimum fee, a conversion rate and hours, and gives weighted words, the job value, the discount given and your effective rates.</p></aside>
+
+<h2>The example job</h2>
+<p>An agency sends a <strong>4,000</strong>-word job. The CAT analysis shows <strong>800</strong> words of repetitions and 100% matches, <strong>400</strong> words of 95-99% matches, <strong>600</strong> words of 75-94% matches and <strong>2,200</strong> new words. The agency pays <strong>30%</strong>, <strong>60%</strong> and <strong>80%</strong> of the full rate for the three match bands and 100% for new words. The full rate is <strong>0.10</strong> a word with a <strong>40.00</strong> minimum fee, and the agency pays in a currency worth <strong>1.10</strong> of the translator's home currency. The job takes <strong>6</strong> hours, including the review.</p>
+
+<h2>Step 1: a Clients sheet with each match grid</h2>
+<p>One row per client with columns A client, B currency, C rate per word, D minimum fee, E % for repetitions and 100%, F % for 95-99%, G % for 75-94%, H % for no match, I payment terms in days. Turn it into a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) and name it Clients. When a client changes their grid, you change it in one place.</p>
+
+<h2>Step 2: the Jobs log</h2>
+<p>One row per job: A job ID, B client (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of client names), C language pair, D received date, E due date, F to I the words in each band, J hours spent. Then work out the weighted words with the client's grid:</p>
+<pre><code>K2  Total words:     =SUM(F2:I2)
+L2  Weighted words:  =F2*XLOOKUP(B2,Clients[Client],Clients[Rep %])+G2*XLOOKUP(B2,Clients[Client],Clients[95-99 %])+H2*XLOOKUP(B2,Clients[Client],Clients[75-94 %])+I2*XLOOKUP(B2,Clients[Client],Clients[No match %])
+M2  Rate per word:   =XLOOKUP(B2,Clients[Client],Clients[Rate])
+N2  Job value:       =MAX(ROUND(L2*M2,2),XLOOKUP(B2,Clients[Client],Clients[Minimum]))</code></pre>
+<p>Format the % columns on the Clients sheet as percentages so 30% is stored as 0.3. For the example the bands work out like this:</p>
+<table>
+<thead><tr><th>Match band</th><th>Words</th><th>% paid</th><th>Weighted words</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Repetitions and 100%</td><td>800</td><td>30%</td><td>240</td><td>24.00</td></tr>
+<tr><td>95-99%</td><td>400</td><td>60%</td><td>240</td><td>24.00</td></tr>
+<tr><td>75-94%</td><td>600</td><td>80%</td><td>480</td><td>48.00</td></tr>
+<tr><td>No match</td><td>2,200</td><td>100%</td><td>2,200</td><td>220.00</td></tr>
+<tr><td>Total</td><td>4,000</td><td>79.0%</td><td>3,160</td><td>316.00</td></tr>
+</tbody>
+</table>
+<p>The job value is 3,160 &times; 0.10 = <strong>316.00</strong>. MAX picks the minimum fee only when it is higher, so a 300-word job worth 30.00 would be billed at 40.00. If you work with SUMPRODUCT, <code>=SUMPRODUCT(F2:I2,Clients!E2:H2)</code> gives the same weighted words when the client row is fixed (see <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT examples</a>).</p>
+
+<h2>Step 3: the discount and your effective rates</h2>
+<p>Add columns that show what the grid costs you and what the job really paid:</p>
+<pre><code>O2  Full-rate value:  =ROUND(K2*M2,2)
+P2  Discount given:   =O2-N2
+Q2  Discount %:       =IF(O2&gt;0,P2/O2,"")
+R2  Rate per word:    =IF(K2&gt;0,ROUND(N2/K2,4),"")
+S2  Rate per hour:    =IF(J2&gt;0,ROUND(N2/J2,2),"")</code></pre>
+<p>The same words at the full rate would be 400.00, so the grid gives away <strong>84.00</strong>, or <strong>21.0%</strong>. Spread over all the words, the job paid <strong>0.0790</strong> a word instead of 0.10, and for 6 hours of work it paid <strong>52.67</strong> an hour. The hourly figure is the one to compare across clients: a job with heavy matches can pay well per hour even when the per-word rate looks low, because matched segments are quicker to check.</p>
+
+<h2>Step 4: invoices, currency and payments</h2>
+<p>Add the billing columns: T invoice number, U invoice date, V conversion rate on the invoice date, W amount received in your home currency, X date paid. Then:</p>
+<pre><code>Y2  Home value (estimate): =ROUND(N2*V2,2)
+Z2  Due date:              =U2+XLOOKUP(B2,Clients[Client],Clients[Terms])
+AA2 Status:                =IF(X2&lt;&gt;"","Paid",IF(U2="","Not invoiced",IF(TODAY()&gt;Z2,"Overdue","Open")))
+AB2 Exchange difference:   =IF(W2="","",W2-Y2)</code></pre>
+<p>For the example, 316.00 at 1.10 is an estimated <strong>347.60</strong> at home, or 57.93 an hour. If the payment lands as 344.10 after a transfer fee and a small rate move, column AB shows &minus;3.50. Number invoices with a simple pattern such as <code>="INV-"&amp;TEXT(ROW()-1,"0000")</code>, and colour overdue rows with <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a>.</p>
+
+<h2>Step 5: a monthly summary</h2>
+<p>On a Summary sheet, total by month and client with SUMIFS (see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a>): words, weighted words, home-currency value, hours and the discount given. Work out the average rate per hour as total value divided by total hours, not as an average of the per-job rates. Open and overdue invoices are <code>=SUMIFS(Jobs!Y:Y,Jobs!AA:AA,"Overdue")</code>. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> with client as rows and value per hour as values quickly shows which clients pay best for your time.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the raw word count for income.</strong> The invoice is based on weighted words, so the raw count overstates what you will be paid.</li>
+<li><strong>Forgetting the minimum fee.</strong> Short jobs often fall under it; MAX makes sure it is applied.</li>
+<li><strong>Not logging hours.</strong> Without hours you cannot compare a heavily matched job with a new-words job.</li>
+<li><strong>Mixing currencies in one total.</strong> Total in your home currency, or keep a separate total per currency.</li>
+<li><strong>Overwriting a client's grid.</strong> Store the job value as a value once invoiced so later grid changes do not change old invoices.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What columns does a translation job log need?</h3>
+<p>Job ID, client, language pair, received and due dates, the word count in each match band, the rate per word, the minimum fee, the currency, hours spent, the invoice number and date, and the date paid. Weighted words, job value, home-currency value and effective rates are formulas.</p>
+<h3>How do I store a different match grid for each client?</h3>
+<p>Keep a Clients sheet with one row per client and a column for the % paid in each band. The job log looks up the client's grid with XLOOKUP, so a client who pays 25% for repetitions and another who pays 30% are both priced correctly without editing formulas.</p>
+<h3>Should I convert the job value at the invoice date or the payment date?</h3>
+<p>Record both if you can. Use the rate on the invoice date for an estimate of what you are owed, and the amount that actually arrives in your account when you are paid. The difference shows how much exchange rates and transfer fees cost you over a year.</p>
+<h3>How do I see which invoices are overdue?</h3>
+<p>Add a due date such as =G2+30 for 30-day terms and a status formula: =IF(J2&lt;&gt;"","Paid",IF(TODAY()&gt;K2,"Overdue","Open")). Filter or use conditional formatting to colour overdue rows, and total open invoices with SUMIFS on the status column.</p>
+
+<h2>Price one job in seconds</h2>
+<p>To price a single job, use the free <a href="../tools/translation-rate-cat-match-discount-calculator.html">Translation Rate and CAT Match Discount Calculator</a>. To keep every job, match grid, invoice and payment in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="translator">Freelance Translator Job, Word Count &amp; Invoice Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The word counts, match grid, rates and conversion rate are an illustrative example. Job values, home-currency amounts and effective rates are estimates; your own grids and rates will differ.</p>
+
+<aside class="note"><p>Related: <a href="track-freelance-hours-invoice-excel.html">tracking freelance hours and invoices in Excel</a>, <a href="how-to-track-freelance-writing-pitches-income-excel.html">tracking freelance writing pitches and income</a>, <a href="freelance-income-tax-set-aside-excel.html">how much tax to set aside as a freelancer</a>, the <a href="../tools/freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

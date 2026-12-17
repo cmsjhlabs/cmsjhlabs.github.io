@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Keep a Homebrew Batch Log and Recipe Cost in Excel</title>
+<meta name="description" content="Keep a homebrew batch log in Excel: gravity readings, ABV and attenuation formulas, ingredient prices, recipe cost, cost per litre and cost per bottle.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-keep-homebrew-batch-log-recipe-cost-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Keep a Homebrew Batch Log and Recipe Cost in Excel | JH Labs">
+<meta property="og:description" content="Keep a homebrew batch log in Excel: gravity readings, ABV and attenuation formulas, ingredient prices, recipe cost, cost per litre and cost per bottle.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-keep-homebrew-batch-log-recipe-cost-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Keep a Homebrew Batch Log and Recipe Cost in Excel",
+ "description": "Keep a homebrew batch log in Excel: gravity readings, ABV and attenuation formulas, ingredient prices, recipe cost, cost per litre and cost per bottle.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-keep-homebrew-batch-log-recipe-cost-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should a homebrew batch log record?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At minimum: batch number, recipe, brew date, volume into the fermenter, original gravity, final gravity, the date you bottled or kegged, litres packaged and bottles filled. Add the yeast, fermentation temperature and tasting notes if you want to repeat a good batch. Excel then works out ABV, attenuation and cost for every row."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which ABV formula should I use in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For most batches =ROUND((B2-C2)*131.25,2) is fine, where B2 is the OG and C2 the FG. For strong batches above about 1.070 many brewers use =ROUND(76.08*(B2-C2)/(1.775-B2)*C2/0.794,2), which usually gives a slightly higher figure. Both are estimates from your readings."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cost a recipe when I buy ingredients in bulk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep an Ingredients sheet with the pack price and pack size, and work out a cost per kg or per gram with =D2/B2. A 25 kg sack of pale malt at 55.00 is 2.20 a kg. Recipes then look up that unit cost, so updating one price updates every recipe that uses it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my cost per bottle differ from my cost per litre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cost per litre divides the batch cost by the litres you packaged, while cost per bottle divides it by whole bottles. The part-bottle left over and the extra caps for small bottles change the result: the example batch costs 1.29 a litre, 0.65 a 500 ml bottle and 0.45 a 330 ml bottle."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Keep a Homebrew Batch Log and Work Out Recipe Cost in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Most home brewers can tell you how a batch tasted, but fewer can say what it cost or how strong it ended up without digging through notes. A simple Excel batch log fixes both. You record the gravity readings and the ingredients once, and formulas work out the ABV, the apparent attenuation, the recipe cost, the cost per litre and the cost per bottle for every batch. Over a year it also shows which recipes are worth brewing again and how much your hobby really costs.</p>
+
+<aside class="note"><p><strong>Just want the numbers for one batch?</strong> The free <a href="../tools/homebrew-abv-batch-cost-calculator.html">Homebrew ABV and Batch Cost Calculator</a> takes OG and FG in SG or Plato, up to 10 ingredients, the batch volume and expected losses, and gives the ABV, attenuation, batch cost, cost per litre and per bottle.</p></aside>
+
+<h2>The example batch</h2>
+<p>A brewer makes a <strong>23-litre</strong> pale ale. The grain bill is <strong>4.5 kg</strong> of pale malt (bought in a 25 kg sack for 55.00, so 2.20 a kg) and <strong>0.3 kg</strong> of crystal malt at 3.50 a kg. There are <strong>60 g</strong> of hops at 0.08 a gram, one pack of yeast at <strong>6.50</strong> and <strong>0.15 kg</strong> of priming sugar at 2.00 a kg. Gas, water and cleaning products come to about <strong>2.00</strong> a batch, and caps and labels to <strong>0.05</strong> a bottle. The original gravity is <strong>1.050</strong>, the final gravity <strong>1.010</strong>, and about <strong>10%</strong> of the volume is lost to trub, dead space and samples. The beer goes into 500 ml bottles.</p>
+
+<h2>Step 1: the Ingredients sheet</h2>
+<p>List everything you buy, with columns A name, B pack size, C unit, D pack price and E cost per unit:</p>
+<pre><code>E2  Cost per unit:  =IF(B2&gt;0,D2/B2,"")</code></pre>
+<p>The pale malt is 55 &divide; 25 = <strong>2.20</strong> a kg and a 100 g bag of hops at 8.00 is <strong>0.08</strong> a gram. Pick one unit per ingredient and stick to it: if you weigh hops in grams, price them in grams. Turn the range into a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) and name it Ingredients. When a price changes, update column D and nothing else.</p>
+
+<h2>Step 2: the Recipes sheet</h2>
+<p>One row per ingredient per recipe: A recipe name, B ingredient, C quantity. Give column B a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> pointing at the ingredient names so the lookups always match, then cost each line:</p>
+<pre><code>D2  Unit cost:  =XLOOKUP(B2,Ingredients[Name],Ingredients[Cost per unit])
+E2  Line cost:  =ROUND(C2*D2,2)</code></pre>
+<table>
+<thead><tr><th>Ingredient</th><th>Quantity</th><th>Cost per unit</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Pale malt</td><td>4.5 kg</td><td>2.20</td><td>9.90</td></tr>
+<tr><td>Crystal malt</td><td>0.3 kg</td><td>3.50</td><td>1.05</td></tr>
+<tr><td>Hops</td><td>60 g</td><td>0.08</td><td>4.80</td></tr>
+<tr><td>Yeast</td><td>1 pack</td><td>6.50</td><td>6.50</td></tr>
+<tr><td>Priming sugar</td><td>0.15 kg</td><td>2.00</td><td>0.30</td></tr>
+<tr><td>Ingredients</td><td></td><td></td><td>22.55</td></tr>
+</tbody>
+</table>
+<p>The recipe total is <code>=SUMIFS(Recipes!E:E,Recipes!A:A,"Pale ale")</code>, or a cell reference in place of the name. The yeast is the second-biggest cost after the base malt, which is why some brewers harvest and reuse it. Without XLOOKUP, use <code>INDEX(Ingredients[Cost per unit],MATCH(B2,Ingredients[Name],0))</code>; the <a href="xlookup-vs-vlookup-index-match.html">lookup guide</a> compares the options.</p>
+
+<h2>Step 3: the Batch log</h2>
+<p>This is the sheet you fill in on brew day and bottling day. Columns: A batch number, B recipe, C brew date, D litres into the fermenter, E OG, F FG, G loss %, H bottle size in ml, I bottling date. Then add the formulas:</p>
+<pre><code>J2  ABV %:          =ROUND((E2-F2)*131.25,2)
+K2  ABV alternate:  =ROUND(76.08*(E2-F2)/(1.775-E2)*F2/0.794,2)
+L2  Attenuation:    =IF(E2&gt;1,(E2-F2)/(E2-1),"")
+M2  Litres packaged:=ROUND(D2*(1-G2),2)
+N2  Bottles:        =ROUNDDOWN(M2*1000/H2,0)
+O2  Days fermenting:=I2-C2</code></pre>
+<p>For the example, ABV is 0.040 &times; 131.25 = <strong>5.25%</strong>, and the alternate formula gives 5.34%. The alternate formula is often preferred for strong beers, wines and meads that start above about 1.070. Attenuation is 0.040 &divide; 0.050 = <strong>80.0%</strong>; format column L as a percentage. Packaged volume is 23 &times; 0.9 = <strong>20.7</strong> litres, which fills <strong>41</strong> bottles of 500 ml with 0.2 litres left over. ROUNDDOWN keeps the count to whole bottles (see <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding in Excel</a>).</p>
+<p>If you measure in degrees Plato, add a converted column: <code>=1+P2/(258.6-P2/258.2*227.1)</code> turns 12.4 Plato into about 1.050. Refractometer readings after fermentation need a correction for alcohol before you use them for FG.</p>
+
+<h2>Step 4: cost per litre and per bottle</h2>
+<p>Add the cost columns to the batch log, with Settings B1 holding the caps and labels per bottle and B2 the other batch costs:</p>
+<pre><code>P2  Ingredients:    =SUMIFS(Recipes!E:E,Recipes!A:A,B2)
+Q2  Batch cost:     =P2+Settings!$B$2+N2*Settings!$B$1
+R2  Cost per litre: =IF(M2&gt;0,ROUND(Q2/M2,2),"")
+S2  Cost per bottle:=IF(N2&gt;0,ROUND(Q2/N2,2),"")</code></pre>
+<p>For the example, the batch cost is 22.55 + 2.00 + 41 &times; 0.05 = <strong>26.60</strong>. That is 26.60 &divide; 20.7 = <strong>1.29</strong> a litre and 26.60 &divide; 41 = <strong>0.65</strong> a bottle. In 330 ml bottles the same beer fills 62 bottles: 3.10 of caps and labels, a batch cost of 27.65 and <strong>0.45</strong> a bottle. If ingredient prices change between batches, copy the ingredient cost into column P as a value when you brew, so old batches keep the cost they were made at.</p>
+
+<h2>Step 5: a yearly summary</h2>
+<p>On a Summary sheet, count batches, litres and spend by year and by recipe with SUMIFS and COUNTIFS (see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a>):</p>
+<pre><code>Litres this year:  =SUMIFS(Log!M:M,Log!C:C,"&gt;="&amp;DATE(2026,1,1),Log!C:C,"&lt;="&amp;DATE(2026,12,31))
+Spend this year:   =SUMIFS(Log!Q:Q,Log!C:C,"&gt;="&amp;DATE(2026,1,1),Log!C:C,"&lt;="&amp;DATE(2026,12,31))
+Average cost/litre:=IFERROR(B3/B2,"")</code></pre>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> with recipe as rows and average ABV, average attenuation and cost per litre as values shows which recipes finish where you expect and which cost the most to make. Twelve batches like the example would be about 248 litres for roughly 319.20.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Mixing units.</strong> Pricing hops per 100 g but entering the quantity in grams gives a cost 100 times too high.</li>
+<li><strong>Ignoring losses.</strong> Dividing the batch cost by the volume in the fermenter makes each bottle look cheaper than it is.</li>
+<li><strong>Reading FG too early.</strong> Take the final gravity when it is stable over a few days, or the ABV and attenuation will be off.</li>
+<li><strong>Forgetting the small costs.</strong> Caps, sanitiser, gas and water are small per batch but add up over a year.</li>
+<li><strong>Overwriting old prices.</strong> Store the batch cost as a value when you brew so later price changes do not rewrite history.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should a homebrew batch log record?</h3>
+<p>At minimum: batch number, recipe, brew date, volume into the fermenter, original gravity, final gravity, the date you bottled or kegged, litres packaged and bottles filled. Add the yeast, fermentation temperature and tasting notes if you want to repeat a good batch. Excel then works out ABV, attenuation and cost for every row.</p>
+<h3>Which ABV formula should I use in Excel?</h3>
+<p>For most batches =ROUND((B2-C2)*131.25,2) is fine, where B2 is the OG and C2 the FG. For strong batches above about 1.070 many brewers use =ROUND(76.08*(B2-C2)/(1.775-B2)*C2/0.794,2), which usually gives a slightly higher figure. Both are estimates from your readings.</p>
+<h3>How do I cost a recipe when I buy ingredients in bulk?</h3>
+<p>Keep an Ingredients sheet with the pack price and pack size, and work out a cost per kg or per gram with =D2/B2. A 25 kg sack of pale malt at 55.00 is 2.20 a kg. Recipes then look up that unit cost, so updating one price updates every recipe that uses it.</p>
+<h3>Why does my cost per bottle differ from my cost per litre?</h3>
+<p>Cost per litre divides the batch cost by the litres you packaged, while cost per bottle divides it by whole bottles. The part-bottle left over and the extra caps for small bottles change the result: the example batch costs 1.29 a litre, 0.65 a 500 ml bottle and 0.45 a 330 ml bottle.</p>
+
+<h2>Work out one batch in seconds</h2>
+<p>To check the ABV and cost of a single batch, use the free <a href="../tools/homebrew-abv-batch-cost-calculator.html">Homebrew ABV and Batch Cost Calculator</a>. To keep every recipe, brew day, gravity reading and ingredient price in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="homebrew">Home Brewing Batch Log, Recipe Cost &amp; Fermentation Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The recipe, prices and readings are an illustrative example. ABV, attenuation and costs are estimates for hobby record keeping; your own readings and prices will differ.</p>
+
+<aside class="note"><p>Related: <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="how-to-compare-unit-prices-excel.html">how to compare unit prices in Excel</a>, <a href="how-to-cost-candle-soap-batches-track-sales-excel.html">how to cost candle and soap batches</a>, the <a href="../tools/unit-price-calculator.html">unit price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

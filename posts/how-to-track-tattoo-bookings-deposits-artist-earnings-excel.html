@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Tattoo Bookings, Deposits and Artist Earnings in Excel</title>
+<meta name="description" content="Track tattoo bookings in Excel: deposits taken, applied and forfeited, session takings, tips, supplies, artist split or booth rent, and earnings by week.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-tattoo-bookings-deposits-artist-earnings-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Track Tattoo Bookings, Deposits and Artist Earnings in Excel | JH Labs">
+<meta property="og:description" content="Track tattoo bookings in Excel: deposits taken, applied and forfeited, session takings, tips, supplies, artist split or booth rent, and earnings by week.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-tattoo-bookings-deposits-artist-earnings-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Track Tattoo Bookings, Deposits and Artist Earnings in Excel",
+ "description": "Track tattoo bookings in Excel: deposits taken, applied and forfeited, session takings, tips, supplies, artist split or booth rent, and earnings by week.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-tattoo-bookings-deposits-artist-earnings-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How should I record deposits in the booking log?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Record the deposit amount and date when it is paid, then one of three outcomes: applied to the final price, refunded, or forfeited. Only the balance after the deposit is collected on the day. A status column with a drop-down list keeps the outcomes consistent so SUMIFS can total them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out what each artist is owed for the week?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total each artist's takings and forfeited deposits for the week with SUMIFS, then apply their deal: takings x split % plus tips for a commission artist, or takings plus tips minus booth rent for a renter. Keep the deal type and % on an Artists sheet so the formula looks it up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do forfeited deposits count as takings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In this workbook, yes: a no-show deposit is income for the booked artist and is shared at the split % under commission. Some studios keep forfeited deposits or share them differently, so change the formula to match the terms you agreed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can the workbook show when booth rent would pay an artist more?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The break-even takings are (booth rent + supplies the studio covers) / (1 - split %), minus forfeited deposits. With 500 rent, 192 of supplies and a 60% split, that is 1,730 including deposits, so an artist taking 2,500 a week would keep more on booth rent."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Tattoo Bookings, Deposits and Artist Earnings in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A tattoo studio runs on bookings and deposits. Clients pay a deposit to hold a slot, most deposits come off the final price, some are refunded, and a few are forfeited when someone does not turn up. At the end of the week each artist needs to know what they took, what they are owed under their split or after their booth rent, and how the deposits fell out. A booking log in Excel with a few SUMIFS formulas answers all of that, for one artist or a whole studio.</p>
+
+<aside class="note"><p><strong>Just want to compare deals?</strong> The free <a href="../tools/tattoo-artist-commission-booth-rent-calculator.html">Tattoo Artist Commission and Booth Rent Calculator</a> takes takings or hours and rate, tips, supplies, forfeited deposits, the split % and booth rent, and gives take-home per week and year under each deal and the break-even takings.</p></aside>
+
+<h2>The example week</h2>
+<p>An artist works <strong>24</strong> hours of sessions in a week at <strong>100</strong> an hour, so session takings are <strong>2,400</strong>. One client does not turn up and forfeits a <strong>100</strong> deposit. Clients tip <strong>150</strong>. Needles, ink, barrier film and other supplies cost about <strong>8</strong> an hour, or 192 for the week. The studio offers a <strong>60%</strong> split with the studio paying supplies, or booth rent of <strong>500</strong> a week with the artist buying their own supplies. The artist expects to work <strong>48</strong> weeks a year.</p>
+
+<h2>Step 1: an Artists sheet</h2>
+<p>One row per artist with columns A artist, B deal (Split or Rent), C artist split %, D booth rent per week, E hourly rate, F who pays supplies. Turn it into a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) and name it Artists. Keeping the deal here means the weekly payout formulas never need editing when a deal changes.</p>
+
+<h2>Step 2: the Bookings log</h2>
+<p>One row per booking: A booking ID, B artist, C client initials, D booked date, E session date, F hours booked, G quoted price, H deposit, I deposit date, J deposit status (Applied, Refunded or Forfeited), K tip. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the artist and the status. Keep client details to the minimum you need. Then:</p>
+<pre><code>L2  Balance due:      =IF(J2="Applied",G2-H2,IF(J2="Forfeited",0,G2))
+M2  Takings:          =IF(J2="Forfeited",H2,G2)
+N2  Week starting:    =E2-WEEKDAY(E2,3)
+O2  Supplies:         =F2*Settings!$B$1</code></pre>
+<p>Column M counts a forfeited deposit as the takings for that slot and a completed session at its full price, whether the deposit was applied or not. Column N gives the Monday of the week so SUMIFS can total by week (see <a href="excel-date-formulas-datedif-networkdays-edate.html">date formulas</a>). Settings B1 holds the supplies cost per hour.</p>
+
+<h2>Step 3: the weekly payout sheet</h2>
+<p>One row per artist per week: A week starting, B artist. Then total the week and apply the deal:</p>
+<pre><code>C2  Takings:        =SUMIFS(Bookings!M:M,Bookings!B:B,B2,Bookings!N:N,A2)
+D2  Tips:           =SUMIFS(Bookings!K:K,Bookings!B:B,B2,Bookings!N:N,A2)
+E2  Supplies:       =SUMIFS(Bookings!O:O,Bookings!B:B,B2,Bookings!N:N,A2)
+F2  Deal:           =XLOOKUP(B2,Artists[Artist],Artists[Deal])
+G2  Artist payout:  =IF(F2="Split",ROUND(C2*XLOOKUP(B2,Artists[Artist],Artists[Split %]),2)+D2,C2+D2-XLOOKUP(B2,Artists[Artist],Artists[Rent])-E2)
+H2  Studio keeps:   =C2+D2-G2-IF(F2="Split",E2,0)</code></pre>
+<table>
+<thead><tr><th>Per week</th><th>60% split</th><th>Booth rent</th></tr></thead>
+<tbody>
+<tr><td>Takings incl. forfeited deposit</td><td>2,500.00</td><td>2,500.00</td></tr>
+<tr><td>Studio share or rent</td><td>&minus;1,000.00</td><td>&minus;500.00</td></tr>
+<tr><td>Supplies</td><td>paid by studio</td><td>&minus;192.00</td></tr>
+<tr><td>Tips</td><td>+150.00</td><td>+150.00</td></tr>
+<tr><td>Artist take-home</td><td>1,650.00</td><td>1,958.00</td></tr>
+<tr><td>Studio keeps</td><td>808.00</td><td>500.00</td></tr>
+</tbody>
+</table>
+<p>For this week booth rent leaves the artist <strong>308</strong> more, and over 48 weeks that is <strong>79,200</strong> against <strong>93,984</strong>. The split shifts the risk to the studio: in a quiet week the artist on a split pays nothing, while the renter still owes 500.</p>
+
+<h2>Step 4: break-even takings</h2>
+<p>To see where the two deals cross, put the split %, rent and weekly supplies in cells and use:</p>
+<pre><code>Break-even takings: =ROUND((Rent+IF(StudioPaysSupplies,Supplies,0))/(1-Split)-Deposits,2)
+Break-even hours:   =ROUND(BreakEven/HourlyRate,1)</code></pre>
+<p>With the example figures that is (500 + 192) &divide; 0.40 &minus; 100 = <strong>1,630</strong> of session takings a week, about <strong>16.3</strong> hours at 100 an hour. Above that, booth rent pays more; below it, the split does. Name the cells with the Name Box so the formula reads like the line above.</p>
+
+<h2>Step 5: deposits and a monthly summary</h2>
+<p>Deposits held for future sessions are money the studio owes back in work, so track them separately: <code>=SUMIFS(Bookings!H:H,Bookings!J:J,"",Bookings!E:E,"&gt;"&amp;TODAY())</code> totals deposits for upcoming sessions with no outcome yet. Count no-shows with <code>=COUNTIFS(Bookings!J:J,"Forfeited",Bookings!B:B,B2)</code> and divide by bookings for a no-show rate. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> with artist as rows, month as columns and payout as values shows earnings over the year, and <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> gives the same totals in a fixed layout.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting a deposit twice.</strong> If the deposit is applied, the takings are the full price, not the price plus the deposit.</li>
+<li><strong>Forgetting quiet weeks.</strong> Booth rent is usually due every week, so compare deals over a full year, not one busy week.</li>
+<li><strong>Leaving supplies out.</strong> On booth rent supplies come out of your pocket; at 8 an hour they are 192 a week here.</li>
+<li><strong>Mixing tips into the split.</strong> Keep tips in their own column so they are not shared by mistake.</li>
+<li><strong>Keeping more client data than needed.</strong> Initials and a booking ID are usually enough for the earnings log.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How should I record deposits in the booking log?</h3>
+<p>Record the deposit amount and date when it is paid, then one of three outcomes: applied to the final price, refunded, or forfeited. Only the balance after the deposit is collected on the day. A status column with a drop-down list keeps the outcomes consistent so SUMIFS can total them.</p>
+<h3>How do I work out what each artist is owed for the week?</h3>
+<p>Total each artist's takings and forfeited deposits for the week with SUMIFS, then apply their deal: takings x split % plus tips for a commission artist, or takings plus tips minus booth rent for a renter. Keep the deal type and % on an Artists sheet so the formula looks it up.</p>
+<h3>Do forfeited deposits count as takings?</h3>
+<p>In this workbook, yes: a no-show deposit is income for the booked artist and is shared at the split % under commission. Some studios keep forfeited deposits or share them differently, so change the formula to match the terms you agreed.</p>
+<h3>Can the workbook show when booth rent would pay an artist more?</h3>
+<p>Yes. The break-even takings are (booth rent + supplies the studio covers) / (1 - split %), minus forfeited deposits. With 500 rent, 192 of supplies and a 60% split, that is 1,730 including deposits, so an artist taking 2,500 a week would keep more on booth rent.</p>
+
+<h2>Compare the deals in seconds</h2>
+<p>To compare a split with booth rent for your own numbers, use the free <a href="../tools/tattoo-artist-commission-booth-rent-calculator.html">Tattoo Artist Commission and Booth Rent Calculator</a>. To keep every booking, deposit, session and payout in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="tattoo">Tattoo Studio Booking, Deposit &amp; Artist Earnings Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The hours, rates, split, rent and deposits are an illustrative example. Take-home, studio share and break-even figures are estimates before tax; your own studio terms will differ.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-salon-clients-services-commission-excel.html">how to track salon clients, services and commission</a>, <a href="customer-order-tracker-excel-deposits-balances.html">tracking deposits and balances in Excel</a>, <a href="freelance-income-tax-set-aside-excel.html">how much tax to set aside when self-employed</a>, the <a href="../tools/salon-commission-service-price-calculator.html">salon commission calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

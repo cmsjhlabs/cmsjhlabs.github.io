@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Sports Club Fees, Fundraising and Budget in Excel</title>
+<meta name="description" content="Run a sports club&#x27;s money in Excel: set break-even member fees, track who has paid, list overdue fees, log fundraising events and compare budget with actual.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-sports-club-fees-fundraising-budget-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Sports Club Fees, Fundraising and Budget in Excel | JH Labs">
+<meta property="og:description" content="Run a sports club&#x27;s money in Excel: set break-even member fees, track who has paid, list overdue fees, log fundraising events and compare budget with actual.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-sports-club-fees-fundraising-budget-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Sports Club Fees, Fundraising and Budget in Excel",
+ "description": "Run a sports club's money in Excel: set break-even member fees, track who has paid, list overdue fees, log fundraising events and compare budget with actual.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-sports-club-fees-fundraising-budget-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I set membership fees so the club breaks even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the season costs, subtract the fundraising and sponsorship you expect, divide by (1 - bad-debt allowance) and then by the weighted members. In the example (18,900.00 - 4,500.00) / 0.96 = 15,000.00, and 80 seniors + 100 juniors x 60% + 20 concessions x 50% = 150 weighted members, so =ROUNDUP(B5/B6,2) gives a break-even senior fee of 100.00, with juniors at 60.00 and concessions at 50.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which members still owe fees?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Look up each member's fee from their category, total their payments with =SUMIFS(Payments!C:C,Payments!B:B,A2), and subtract. A status column such as =IF(G2<=0,\"Paid\",IF(G2<E2,\"Part\",\"Unpaid\")) then lets you filter for everyone who still owes money before the date fees were due."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How should I record fundraising events?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One row per event with its date, income and costs, then profit =C2-D2 and margin =IF(C2=0,\"\",D2/C2). A quiz night that takes 1,400.00 and costs 350.00 makes 1,050.00. Compare the season total with the fundraising figure in the budget so you know early if the fees will need to carry more."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare the club budget with actual spending?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "List each budget category with its season budget, pull the actual with =SUMIFS(Transactions!D:D,Transactions!B:B,A2), and work out the variance =C2-B2 and % used =IF(B2=0,\"\",C2/B2). Flag any line at 90% or more before the season is over so the committee can act in time."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Sports Club Fees, Fundraising and Budget in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A club treasurer juggles three jobs at once. Before the season you have to set fees that cover the costs. During it you have to know who has paid, who still owes and what each fundraising event made. And at every committee meeting someone asks whether the club is on budget. A notebook and a bank statement do not answer those questions quickly; a small Excel workbook does, and it is easy to hand on to the next treasurer.</p>
+
+<aside class="note"><p><strong>Just need to set this season's fees?</strong> The free <a href="../tools/sports-club-membership-fee-calculator.html">Sports Club Membership Fee Calculator</a> takes your season costs, fundraising, sponsorship and members and gives the break-even senior, junior and concession fees, the surplus at your chosen fee and the fee per week.</p></aside>
+
+<h2>The example club</h2>
+<p>A community club runs <strong>6 teams</strong> over a <strong>30-week season</strong>. It expects to spend 7,200.00 on ground hire, 2,100.00 on insurance, 450.00 per team on league and affiliation fees (2,700.00), 1,800.00 on equipment, 1,500.00 on uniforms, 3,000.00 on coaching and 600.00 on admin: <strong>18,900.00</strong> in all. Fundraising should bring in 2,500.00 and sponsorship 2,000.00. It has <strong>80 seniors, 100 juniors and 20 concession members</strong>; juniors pay 60% of the senior fee and concessions 50%. From past seasons, the treasurer expects about <strong>4%</strong> of fees never to be collected.</p>
+
+<h2>Step 1: the Fee Setting sheet</h2>
+<p>Put the figures in one place, with labels in column A:</p>
+<pre><code>B1  Season costs:         =SUM(Budget!B2:B8)
+B2  Fundraising:          2500
+B3  Sponsorship:          2000
+B4  Bad-debt allowance:   4%
+B5  Fees to bill:         =MAX(0,B1-B2-B3)/(1-B4)
+B6  Weighted members:     =80+100*60%+20*50%
+B7  Senior fee:           =ROUNDUP(B5/B6,2)
+B8  Junior fee:           =ROUNDUP(B7*60%,2)
+B9  Concession fee:       =ROUNDUP(B7*50%,2)</code></pre>
+<p>For the example the fees needed are 18,900.00 &minus; 4,500.00 = 14,400.00, and allowing 4% bad debt the club must bill 14,400.00 &divide; 0.96 = <strong>15,000.00</strong>. With 150 weighted members the break-even fees are <strong>100.00</strong> senior, <strong>60.00</strong> junior and <strong>50.00</strong> concession. Replace the member counts in B6 with COUNTIFS on the Members sheet once it is filled in.</p>
+<table>
+<thead><tr><th>Category</th><th>Members</th><th>% of senior</th><th>Break-even fee</th><th>Chosen fee</th><th>Billed</th></tr></thead>
+<tbody>
+<tr><td>Senior</td><td>80</td><td>100%</td><td>100.00</td><td>120.00</td><td>9,600.00</td></tr>
+<tr><td>Junior</td><td>100</td><td>60%</td><td>60.00</td><td>72.00</td><td>7,200.00</td></tr>
+<tr><td>Concession</td><td>20</td><td>50%</td><td>50.00</td><td>60.00</td><td>1,200.00</td></tr>
+<tr><td>Total</td><td>200</td><td></td><td></td><td></td><td>18,000.00</td></tr>
+</tbody>
+</table>
+<p>Charging exactly break-even leaves nothing for a wet season or a broken goal, so the committee picks a senior fee of <strong>120.00</strong>. That bills 18,000.00; after 720.00 of bad debt the club collects 17,280.00, and with 4,500.00 of other income the season shows a surplus of <strong>2,880.00</strong>. Over 30 weeks a senior pays 4.00 a week, which is a useful way to explain the fee to members.</p>
+
+<h2>Step 2: the Members sheet</h2>
+<p>One row per member: A member ID, B name, C team, D category (senior, junior, concession). Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the team and category. List the categories and chosen fees on a small Fees table (A category, B fee), then add:</p>
+<pre><code>E2  Fee:      =XLOOKUP(D2,Fees!A:A,Fees!B:B,0)
+F2  Paid:     =SUMIFS(Payments!C:C,Payments!B:B,A2)
+G2  Balance:  =E2-F2
+H2  Status:   =IF(G2&lt;=0,"Paid",IF(G2&lt;E2,"Part","Unpaid"))</code></pre>
+<p>A junior who has paid 40.00 of a 72.00 fee shows 32.00 still owed and Part. The <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP guide</a> shows the INDEX and MATCH version for older Excel.</p>
+
+<h2>Step 3: the Payments sheet</h2>
+<p>Log every fee payment on the day it arrives: A date, B member ID, C amount, D method, E reference. Never edit a payment to change it; add a correcting row instead, so the history matches the bank. To list overdue members, filter the Members sheet for Part or Unpaid once the due date has passed, or count them with <code>=COUNTIFS(Members!H:H,"&lt;&gt;Paid")</code>. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$H2="Unpaid"</code> shades those rows.</p>
+
+<h2>Step 4: the Fundraising sheet</h2>
+<p>One row per event: A event, B date, C income, D costs, then E profit <code>=C2-D2</code> and F margin <code>=IF(C2=0,"",E2/C2)</code>. A quiz night that takes 1,400.00 and costs 350.00 makes 1,050.00, a 75% margin. Total column E and compare it with the 2,500.00 in the budget: if fundraising is falling behind by mid-season, the committee knows early that fees or spending will have to carry more.</p>
+
+<h2>Step 5: Budget vs actual</h2>
+<p>Log every other money movement on a Transactions sheet (A date, B category, C description, D amount). On the Budget sheet list each category with its season budget in column B, then:</p>
+<pre><code>C2  Actual:    =SUMIFS(Transactions!D:D,Transactions!B:B,A2)
+D2  Variance:  =C2-B2
+E2  % used:    =IF(B2=0,"",C2/B2)
+F2  Status:    =IF(E2="","",IF(E2&gt;1,"OVER BUDGET",IF(E2&gt;=0.9,"90%+ used","On track")))</code></pre>
+<p>If uniforms were budgeted at 1,500.00 and 1,380.00 has already gone, E2 shows 92% and the status is 90%+ used. The <a href="budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual guide</a> explains variance in more depth, and a <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with dates</a> gives the same figures month by month.</p>
+
+<h2>Step 6: the treasurer's report</h2>
+<p>For committee meetings, one short summary is enough: cash in the bank, fees billed and collected, fees still owed, fundraising profit, spending against budget and the expected surplus or deficit. Build it from the totals above with plain cell references, so it updates by itself before each meeting.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Setting fees at exactly break-even.</strong> Allow for bad debt and keep a margin for the unexpected.</li>
+<li><strong>Counting fundraising before it happens.</strong> Budget a cautious figure and update it after each event.</li>
+<li><strong>Forgetting per-team costs.</strong> A new team adds league fees, kit and often ground time.</li>
+<li><strong>Payments recorded only in the bank.</strong> Log each one against a member ID, or chasing fees takes hours.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I set membership fees so the club breaks even?</h3>
+<p>Take the season costs, subtract the fundraising and sponsorship you expect, divide by (1 - bad-debt allowance) and then by the weighted members. In the example (18,900.00 - 4,500.00) / 0.96 = 15,000.00, and 80 seniors + 100 juniors x 60% + 20 concessions x 50% = 150 weighted members, so =ROUNDUP(B5/B6,2) gives a break-even senior fee of 100.00, with juniors at 60.00 and concessions at 50.00.</p>
+<h3>How do I see which members still owe fees?</h3>
+<p>Look up each member's fee from their category, total their payments with =SUMIFS(Payments!C:C,Payments!B:B,A2), and subtract. A status column such as =IF(G2&lt;=0,"Paid",IF(G2&lt;E2,"Part","Unpaid")) then lets you filter for everyone who still owes money before the date fees were due.</p>
+<h3>How should I record fundraising events?</h3>
+<p>One row per event with its date, income and costs, then profit =C2-D2 and margin =IF(C2=0,"",D2/C2). A quiz night that takes 1,400.00 and costs 350.00 makes 1,050.00. Compare the season total with the fundraising figure in the budget so you know early if the fees will need to carry more.</p>
+<h3>How do I compare the club budget with actual spending?</h3>
+<p>List each budget category with its season budget, pull the actual with =SUMIFS(Transactions!D:D,Transactions!B:B,A2), and work out the variance =C2-B2 and % used =IF(B2=0,"",C2/B2). Flag any line at 90% or more before the season is over so the committee can act in time.</p>
+
+<h2>Set your fees in seconds</h2>
+<p>For a quick estimate before the season, use the free <a href="../tools/sports-club-membership-fee-calculator.html">Sports Club Membership Fee Calculator</a>. To keep member fees, payments, overdue lists, fundraising events and the club budget in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="club">Sports Club Treasurer: Member Fees, Fundraising &amp; Budget Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The club, costs and members are an illustrative example. Fee, surplus and budget figures are estimates; your own club will give different results. This is record keeping, not accounting, legal or tax advice: follow your club's rules and any reporting your league or regulator requires.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-club-membership-dues-excel.html">tracking club membership dues in Excel</a>, <a href="how-to-track-event-ticket-sales-budget-excel.html">tracking event ticket sales and budget</a>, <a href="track-volunteer-hours-excel-totals-milestones-value.html">tracking volunteer hours</a>, <a href="how-to-track-grant-applications-deadlines-excel.html">tracking grant applications</a>, the <a href="../tools/fundraising-goal-calculator.html">fundraising goal calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

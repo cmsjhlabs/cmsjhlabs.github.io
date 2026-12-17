@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homebrew ABV and Batch Cost Calculator</title>
+<meta name="description" content="Free homebrew calculator: ABV from OG and FG (SG or Plato), apparent attenuation, batch cost, cost per litre and per bottle, and bottles yielded.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/homebrew-abv-batch-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Homebrew ABV and Batch Cost Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free homebrew calculator: ABV from OG and FG (SG or Plato), apparent attenuation, batch cost, cost per litre and per bottle, and bottles yielded.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/homebrew-abv-batch-cost-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Homebrew ABV and Batch Cost Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/homebrew-abv-batch-cost-calculator.html",
+ "description": "Free homebrew calculator: ABV from OG and FG (SG or Plato), apparent attenuation, batch cost, cost per litre and per bottle, and bottles yielded.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate ABV from my gravity readings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The standard hobby formula is (OG - FG) x 131.25. With an original gravity of 1.050 and a final gravity of 1.010 that is 0.040 x 131.25 = 5.25% ABV. The calculator also shows an alternate formula, 76.08 x (OG - FG) / (1.775 - OG) x FG / 0.794, which gives 5.34% here and is often preferred for strong, high-gravity batches above about 1.070. Both are estimates."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is apparent attenuation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the share of the original sugar reading that the yeast appears to have used: (OG - FG) / (OG - 1). For 1.050 to 1.010 that is 0.040 / 0.050 = 80%. It is called apparent because alcohol is lighter than water and makes the final reading look lower than the real sugar left."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I enter gravity in degrees Plato?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Choose Plato and enter both readings in degrees Plato. The calculator converts them to specific gravity with SG = 1 + P / (258.6 - P / 258.2 x 227.1) before working out ABV, so 12.4 and 2.6 Plato give about 1.050 and 1.010 and an ABV of about 5.24%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does a batch cost per bottle?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the ingredients, any other batch costs such as gas, water and cleaning products, and caps and labels per bottle, then divide by the bottles you fill after losses. In the example 22.55 of ingredients, 2.00 of other costs and 41 caps at 0.05 make 26.60 for 20.7 litres: 1.29 a litre or 0.65 a 500 ml bottle (0.45 a 330 ml bottle)."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Homebrew ABV and Batch Cost Calculator</h1>
+<p>Work out the strength and the real cost of a home brew. Enter your original and final gravity in specific gravity or degrees Plato for an ABV estimate (standard and alternate formula) and the apparent attenuation. Then list up to 10 ingredients with the quantity and the cost per unit, the batch volume, the share you expect to lose to trub, dead space and sampling, and your bottle size. The calculator gives the batch cost, cost per litre and per bottle, and how many 330 ml or 500 ml bottles you can expect to fill. It works in any currency and is meant for hobby brewing records.</p>
+<section class="tool" aria-label="Homebrew ABV and batch cost calculator">
+<h3>1. Gravity readings</h3>
+<div class="grid2">
+<div><label for="gravityUnit">Gravity unit</label><select id="gravityUnit"><option value="sg">Specific gravity (1.050)</option><option value="plato">Degrees Plato (12.4)</option></select></div><div><label for="og">Original gravity (OG)</label><input id="og" type="number" min="0" step="any" inputmode="decimal" value="1.050"></div><div><label for="fg">Final gravity (FG)</label><input id="fg" type="number" min="0" step="any" inputmode="decimal" value="1.010"></div>
+</div>
+<h3>2. Ingredients (up to 10)</h3>
+<p class="meta">Enter the quantity used and the cost per unit in the same unit, for example 4.5 kg at 2.20 per kg. Leave a row empty to skip it.</p>
+<div class="rows"><table id="ings"><thead><tr><th>Ingredient</th><th>Quantity</th><th>Unit</th><th>Cost per unit</th></tr></thead><tbody></tbody></table></div>
+<h3>3. Batch and bottling</h3>
+<div class="grid2">
+<div><label for="batchLitres">Batch volume (litres into the fermenter)</label><input id="batchLitres" type="number" min="0" step="any" inputmode="decimal" value="23"></div><div><label for="lossPct">Expected loss % (trub, dead space, samples)</label><input id="lossPct" type="number" min="0" step="any" inputmode="decimal" value="10"></div><div><label for="bottleMl">Bottle size</label><select id="bottleMl"><option value="500">500 ml</option><option value="330">330 ml</option></select></div><div><label for="perBottle">Caps and labels per bottle</label><input id="perBottle" type="number" min="0" step="any" inputmode="decimal" value="0.05"></div><div><label for="otherCost">Other batch costs (gas, water, cleaning)</label><input id="otherCost" type="number" min="0" step="any" inputmode="decimal" value="2"></div>
+</div>
+<button type="button" id="clear">Clear ingredients</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oAbv">-</b><span id="lAbv">ABV (standard formula)</span></div>
+<div><b id="oAlt">-</b><span id="lAlt">ABV (alternate formula)</span></div>
+<div><b id="oAtt">-</b><span id="lAtt">Apparent attenuation</span></div>
+<div><b id="oBatch">-</b><span id="lBatch">Batch cost</span></div>
+<div><b id="oLitre">-</b><span id="lLitre">Cost per litre</span></div>
+<div><b id="oBottle">-</b><span id="lBottle">Cost per bottle</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Cost line</th><th>Cost</th><th>Share of batch cost</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="btbl"><thead><tr><th>Bottle size</th><th>Bottles</th><th>Left over</th><th>Caps and labels</th><th>Batch cost</th><th>Cost per bottle</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>ABV (standard)</strong> = (OG &minus; FG) &times; 131.25. <strong>ABV (alternate)</strong> = 76.08 &times; (OG &minus; FG) &divide; (1.775 &minus; OG) &times; FG &divide; 0.794, often preferred for strong batches.</li>
+<li><strong>Apparent attenuation</strong> = (OG &minus; FG) &divide; (OG &minus; 1). Plato readings are converted with SG = 1 + P &divide; (258.6 &minus; P &divide; 258.2 &times; 227.1).</li>
+<li><strong>Ingredient cost</strong> = quantity &times; cost per unit, added up for every line.</li>
+<li><strong>Packaged litres</strong> = batch volume &times; (1 &minus; loss %); <strong>bottles</strong> = the whole bottles that fit in the packaged litres.</li>
+<li><strong>Batch cost</strong> = ingredients + other batch costs + caps and labels &times; bottles; <strong>cost per litre</strong> = batch cost &divide; packaged litres; <strong>cost per bottle</strong> = batch cost &divide; bottles.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A pale ale starts at <strong>1.050</strong> and finishes at <strong>1.010</strong>: 0.040 &times; 131.25 = <strong>5.25%</strong> ABV (5.34% with the alternate formula) and 0.040 &divide; 0.050 = <strong>80.0%</strong> apparent attenuation. The grain bill is 4.5 kg of pale malt at 2.20 (<strong>9.90</strong>) and 0.3 kg of crystal malt at 3.50 (1.05), with 60 g of hops at 0.08 a gram (4.80), a 6.50 pack of yeast and 0.15 kg of priming sugar (0.30): <strong>22.55</strong> of ingredients. Of the <strong>23</strong> litres in the fermenter, 10% is lost, leaving <strong>20.7</strong> litres, or <strong>41</strong> bottles of 500 ml (0.2 litres left over). Caps and labels at 0.05 add 2.05 and other costs 2.00, so the batch costs <strong>26.60</strong>: <strong>1.29</strong> a litre and <strong>0.65</strong> a bottle. In 330 ml bottles the same batch fills 62 bottles at 0.45 each.</p>
+<p class="meta">ABV and attenuation are estimates from hydrometer or refractometer readings, and refractometer readings after fermentation need a correction for alcohol. This tool is for hobby record keeping only. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log every batch, read <a href="../posts/how-to-keep-homebrew-batch-log-recipe-cost-excel.html">how to keep a homebrew batch log and work out recipe cost in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate ABV from my gravity readings?</h3>
+<p>The standard hobby formula is (OG - FG) x 131.25. With an original gravity of 1.050 and a final gravity of 1.010 that is 0.040 x 131.25 = 5.25% ABV. The calculator also shows an alternate formula, 76.08 x (OG - FG) / (1.775 - OG) x FG / 0.794, which gives 5.34% here and is often preferred for strong, high-gravity batches above about 1.070. Both are estimates.</p>
+<h3>What is apparent attenuation?</h3>
+<p>It is the share of the original sugar reading that the yeast appears to have used: (OG - FG) / (OG - 1). For 1.050 to 1.010 that is 0.040 / 0.050 = 80%. It is called apparent because alcohol is lighter than water and makes the final reading look lower than the real sugar left.</p>
+<h3>Can I enter gravity in degrees Plato?</h3>
+<p>Yes. Choose Plato and enter both readings in degrees Plato. The calculator converts them to specific gravity with SG = 1 + P / (258.6 - P / 258.2 x 227.1) before working out ABV, so 12.4 and 2.6 Plato give about 1.050 and 1.010 and an ABV of about 5.24%.</p>
+<h3>How much does a batch cost per bottle?</h3>
+<p>Add the ingredients, any other batch costs such as gas, water and cleaning products, and caps and labels per bottle, then divide by the bottles you fill after losses. In the example 22.55 of ingredients, 2.00 of other costs and 41 caps at 0.05 make 26.60 for 20.7 litres: 1.29 a litre or 0.65 a 500 ml bottle (0.45 a 330 ml bottle).</p>
+<p>To keep every recipe, brew day, gravity reading and ingredient price in one workbook with ABV and cost per bottle worked out for you, the <a href="https://jhlabs.gumroad.com/" data-product="homebrew">Home Brewing Batch Log, Recipe Cost &amp; Fermentation Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-keep-homebrew-batch-log-recipe-cost-excel.html">how to keep a homebrew batch log and work out recipe cost in Excel</a>, <a href="../posts/recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="../posts/how-to-compare-unit-prices-excel.html">how to compare unit prices in Excel</a>, the <a href="unit-price-calculator.html">unit price calculator</a>, the <a href="candle-soap-batch-cost-calculator.html">candle and soap batch cost calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="brew-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=BrewCalc,D=C.DEFAULTS,IDS=['gravityUnit','og','fg','batchLitres','lossPct','bottleMl','perBottle','otherCost'],OUT=['oAbv','oAlt','oAtt','oBatch','oLitre','oBottle'];
+var LBL={gravityUnit:'the gravity unit',og:'the original gravity (above 1.000, or above 0 Plato)',fg:'the final gravity (0.980 to 1.200, or -5 to 40 Plato)',fgAbove:'the final gravity (it must be below the original gravity)',batchLitres:'the batch volume (above 0 litres)',lossPct:'the loss % (0 to 99.9)',bottleMl:'the bottle size',perBottle:'the caps and labels per bottle (0 or more)',otherCost:'the other batch costs (0 or more)',cost:'the costs (enter at least one cost)'};
+var GC=[['gn','text','name','name'],['gq','number','qty','quantity'],['gu','text','unit','unit'],['gc','number','unitCost','cost per unit']];
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+'%'}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:3})}
+function sg(n){return n.toFixed(3)}
+(function(tb){for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');GC.forEach(function(c){var td=document.createElement('td'),inp=document.createElement('input');inp.id=c[0]+i;inp.type=c[1];inp.setAttribute('aria-label','Ingredient '+(i+1)+' '+c[3]);if(c[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}})($('ings').tBodies[0]);
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function read(){var o={ingredients:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};GC.forEach(function(c){x[c[2]]=$(c[0]+i).value});o.ingredients.push(x)}return o}
+function update(){var r=C.calculate(read()),a=$('tbl').tBodies[0],af=$('tbl').tFoot,bb=$('btbl').tBodies[0];a.innerHTML='';af.innerHTML='';bb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^ingredient\d/.test(e)?'ingredient '+e.slice(10)+' (a quantity and a cost per unit, 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var pl=r.gravityUnit==='plato';
+$('oAbv').textContent=r.abv.toFixed(2)+'%';$('lAbv').textContent='ABV, standard formula ('+sg(r.ogSg)+' to '+sg(r.fgSg)+(pl?' SG':', '+q(r.ogPlato)+' to '+q(r.fgPlato)+' Plato')+')';
+$('oAlt').textContent=r.abvAlt.toFixed(2)+'%';$('lAlt').textContent='ABV, alternate formula'+(r.highGravity?' (closer for this high-gravity batch)':' (often preferred above 1.070)');
+$('oAtt').textContent=p(r.attenuation);$('lAtt').textContent='Apparent attenuation';
+$('oBatch').textContent=f(r.batch);$('lBatch').textContent='Batch cost ('+r.ingredientsList.length+' ingredient'+(r.ingredientsList.length===1?'':'s')+', '+q(r.packaged)+' litres packaged)';
+$('oLitre').textContent=f(r.perLitre);$('lLitre').textContent='Cost per litre packaged ('+q(r.lostLitres)+' litres lost)';
+$('oBottle').textContent=f(r.perBottle);$('lBottle').textContent=r.bottles?'Cost per '+r.bottleMl+' ml bottle ('+r.bottles+' bottles)':'Cost per bottle (not enough for one bottle)';
+r.ingredientsList.forEach(function(g){row(a,[g.name+' ('+q(g.qty)+(g.unit?' '+g.unit:'')+' at '+f(g.unitCost)+')',f(g.cost),p(g.share)])});
+row(a,['Other batch costs',f(r.otherCost),p(r.shares.other)]);row(a,['Caps and labels ('+r.bottles+' bottles)',f(r.caps),p(r.shares.caps)]);
+row(af,['Batch cost',f(r.batch),'100.0%']);
+r.sizes.forEach(function(s){row(bb,[s.ml+' ml'+(s.ml===r.bottleMl?' (selected)':''),String(s.bottles),q(s.leftover)+' L',f(s.caps),f(s.batch),f(s.perBottle)])});
+$('note').textContent=(r.top?'The biggest ingredient cost is '+r.top.name.toLowerCase()+' at '+f(r.top.cost)+' ('+p(r.top.share)+' of the batch). ':'')+'Ingredients are '+p(r.shares.ingredients)+' of the batch cost. ABV and attenuation are estimates from your readings; this tool is for hobby record keeping.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.ingredients||[])[i]||{};GC.forEach(function(c){var y=x[c[2]];$(c[0]+i).value=y==null?'':y})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({ingredients:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

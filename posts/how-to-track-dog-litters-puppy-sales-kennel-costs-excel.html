@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Dog Litters, Puppy Sales and Costs in Excel</title>
+<meta name="description" content="Track dog litters in Excel: expected whelping and go-home dates, every puppy&#x27;s deposit and balance, costs by litter, cost per puppy and profit per litter.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-dog-litters-puppy-sales-kennel-costs-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Dog Litters, Puppy Sales and Costs in Excel | JH Labs">
+<meta property="og:description" content="Track dog litters in Excel: expected whelping and go-home dates, every puppy&#x27;s deposit and balance, costs by litter, cost per puppy and profit per litter.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-dog-litters-puppy-sales-kennel-costs-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Dog Litters, Puppy Sales and Kennel Costs in Excel",
+ "description": "Track dog litters in Excel: expected whelping and go-home dates, every puppy's deposit and balance, costs by litter, cost per puppy and profit per litter.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-dog-litters-puppy-sales-kennel-costs-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should I record for each litter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The litter ID, dam, sire (your own dog or an outside stud), mating date, actual whelping date, puppies born and puppies raised, and a note. Then one row per puppy with its sex, colour, status, price, deposit paid, balance paid and go-home date, and one row per cost tagged with the litter ID."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the expected whelping and go-home dates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add your planning figure for the pregnancy to the mating date, for example =IF(D2=\"\",\"\",D2+Settings!$B$1) with 63 days in B1, and add the weeks before the puppies leave to the whelping date with =IF(F2=\"\",\"\",F2+Settings!$B$2*7). A mating on 1 March gives an expected whelping date of 3 May; your vet can confirm the real date."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track puppy deposits and balances?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log every payment against the puppy, then the amount still owed is =F2-SUMIFS(Payments!C:C,Payments!B:B,A2). A puppy priced at 2,000.00 with a 500.00 deposit paid shows 1,500.00 owed until the balance comes in, and a filter on that column lists every buyer who still owes money."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the cost per puppy and the profit per litter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total the costs tagged with the litter ID with SUMIFS, divide by the puppies raised for the cost per puppy, and take the costs away from the sales. In the example 3,890.00 of costs over 6 puppies raised is 648.33 a puppy; 5 sold at 2,000.00 bring in 10,000.00, so the litter makes an estimated 6,110.00, and the break-even price is 3,890.00 / 5 = 778.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Dog Litters, Puppy Sales and Kennel Costs in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A litter of puppies is a short, busy project with a lot of money moving in a few weeks. There are stud fees and health tests before the mating, vet checks, vaccinations and microchips for every puppy, food and whelping supplies, advertising, and then deposits and balances coming in from several buyers at once. A small Excel workbook keeps it in one place: when each litter is due, what is still owed, and what each litter cost and earned.</p>
+
+<aside class="note"><p><strong>Just want the numbers for one litter?</strong> The free <a href="../tools/litter-cost-puppy-price-calculator.html">Litter Cost and Puppy Price Calculator</a> takes your costs, the puppies you expect and your price and gives the cost per puppy, profit per litter, the break-even price per puppy and the deposits to collect.</p></aside>
+
+<h2>The example litter</h2>
+<p>A small kennel plans one litter. The outside stud fee is 1,500.00, health tests for this litter cost 400.00, food and whelping supplies 600.00, advertising 150.00 and other costs 250.00. Each puppy needs vet checks and vaccinations (120.00) and a microchip and registration (45.00). The breeder expects <strong>7 puppies</strong>, plans on raising about 90% of them (6), keeps 1 and sells <strong>5 at 2,000.00</strong>, with a <strong>25% deposit</strong> when a puppy is reserved.</p>
+
+<h2>Step 1: the Settings sheet</h2>
+<pre><code>A1 Days from mating to whelping       B1 63
+A2 Weeks until puppies go home        B2 8
+A3 Deposit % of price                 B3 25%
+A4 Standard puppy price               B4 2000</code></pre>
+<p>These are planning figures. Use the numbers you and your vet work with.</p>
+
+<h2>Step 2: the Dogs and Litters sheets</h2>
+<p>On a Dogs sheet list your breeding dogs: A call name, B sex, C breed, D birth date, E status (active or retired), F registration or chip number. On a Litters sheet put one row per litter: A litter ID, B dam, C sire (your own dog or an outside stud), D mating date, F actual whelping date, G puppies born, H puppies raised. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the dam and sire so the names always match. Then add the date columns:</p>
+<pre><code>E2  Expected whelping:  =IF(D2="","",D2+Settings!$B$1)
+I2  Go-home date:       =IF(F2="","",F2+Settings!$B$2*7)
+J2  Status:             =IF(F2&lt;&gt;"","Whelped",IF(D2="","Planned",IF(E2&lt;TODAY(),"OVERDUE","Expected")))</code></pre>
+<p>Format D, E, F and I as dates. A mating on 1 March gives an expected whelping date of 3 May, and a litter whelped on 3 May can go home from 28 June. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$J2="OVERDUE"</code> highlights a litter whose expected date has passed without a whelping date.</p>
+
+<h2>Step 3: the Puppies sheet</h2>
+<p>One row per puppy: A puppy ID, B litter ID, C sex, D colour, E status (available, reserved, sold, kept), F price, G buyer code. Keep buyers' names and contact details somewhere private, not in a sheet you share. Log every payment on a Payments sheet (A date, B puppy ID, C amount, D type: deposit or balance) and pull the totals back:</p>
+<pre><code>H2  Deposit due:  =IF(OR(E2="kept",E2="available"),0,ROUND(F2*Settings!$B$3,2))
+I2  Paid:         =SUMIFS(Payments!C:C,Payments!B:B,A2)
+J2  Owed:         =IF(E2="kept",0,F2-I2)
+K2  Flag:         =IF(AND(E2="reserved",I2&lt;H2),"DEPOSIT DUE",IF(J2&gt;0,"BALANCE DUE",""))</code></pre>
+<p>A reserved puppy at 2,000.00 needs a 500.00 deposit. Once that is in, J2 shows 1,500.00 still owed and K2 shows BALANCE DUE until the final payment arrives. Filter column K to see every buyer who still owes something before the go-home date.</p>
+
+<h2>Step 4: the Costs sheet</h2>
+<p>Log every cost as it happens: A date, B litter ID, C category (stud fee, health tests, vet, microchip and registration, food and supplies, advertising, other), D amount. Costs that are not linked to one litter, such as the year-round food for your breeding dogs, can go in with a litter ID of "Kennel". The <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a> shows how to total them by category and month.</p>
+<table>
+<thead><tr><th>Cost</th><th>Per puppy</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Stud fee</td><td></td><td>1,500.00</td></tr>
+<tr><td>Health tests</td><td></td><td>400.00</td></tr>
+<tr><td>Food and whelping supplies</td><td></td><td>600.00</td></tr>
+<tr><td>Advertising</td><td></td><td>150.00</td></tr>
+<tr><td>Other costs</td><td></td><td>250.00</td></tr>
+<tr><td>Vet checks and vaccinations (6 puppies)</td><td>120.00</td><td>720.00</td></tr>
+<tr><td>Microchip and registration (6 puppies)</td><td>45.00</td><td>270.00</td></tr>
+<tr><td>Total</td><td>648.33</td><td>3,890.00</td></tr>
+</tbody>
+</table>
+<p>The per-puppy costs apply to all 6 puppies raised, including the one the breeder keeps, so the litter costs 3,890.00 even though only 5 puppies are sold.</p>
+
+<h2>Step 5: profit per litter and break-even price</h2>
+<p>Back on the Litters sheet, add the money columns:</p>
+<pre><code>K2  Costs:              =SUMIFS(Costs!D:D,Costs!B:B,A2)
+L2  Puppies for sale:   =COUNTIFS(Puppies!B:B,A2,Puppies!E:E,"&lt;&gt;kept")
+M2  Revenue:            =SUMIFS(Puppies!F:F,Puppies!B:B,A2,Puppies!E:E,"&lt;&gt;kept")
+N2  Profit:             =M2-K2
+O2  Cost per puppy:     =IF(H2=0,"",ROUND(K2/H2,2))
+P2  Break-even price:   =IF(L2=0,"",ROUND(K2/L2,2))</code></pre>
+<p>For the example, 5 puppies at 2,000.00 bring in <strong>10,000.00</strong>. Take off 3,890.00 of costs and the litter makes <strong>6,110.00</strong>, or <strong>1,222.00</strong> per puppy sold. The cost per puppy raised is 3,890.00 &divide; 6 = <strong>648.33</strong>, and the break-even price is 3,890.00 &divide; 5 = <strong>778.00</strong>. Deposits of 500.00 on 5 puppies bring in 2,500.00 early, with 7,500.00 of balances to follow. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of costs by litter and category shows where the money went.</p>
+
+<h2>Step 6: a yearly view</h2>
+<p>A litter's profit looks large on its own, but the breeding dogs eat, see the vet and need insurance all year. On a Yearly sheet, total the sales and costs for each year with SUMIFS on the date columns, and include the "Kennel" costs:</p>
+<pre><code>B2  Sales:            =SUMIFS(Payments!C:C,Payments!A:A,"&gt;="&amp;DATE(A2,1,1),Payments!A:A,"&lt;"&amp;DATE(A2+1,1,1))
+C2  Costs:            =SUMIFS(Costs!D:D,Costs!A:A,"&gt;="&amp;DATE(A2,1,1),Costs!A:A,"&lt;"&amp;DATE(A2+1,1,1))
+D2  Profit:           =B2-C2
+E2  Litters:          =COUNTIFS(Litters!F:F,"&gt;="&amp;DATE(A2,1,1),Litters!F:F,"&lt;"&amp;DATE(A2+1,1,1))
+F2  Profit per litter: =IF(E2=0,"",ROUND(D2/E2,2))</code></pre>
+<p>Put the year in A2 (2026, 2027 and so on). This is the figure to plan with: one good litter can be followed by a small one, a caesarean or a year without a litter at all.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Dividing costs by the puppies born.</strong> Use the puppies raised for cost per puppy and the puppies for sale for the break-even price.</li>
+<li><strong>Leaving out the kept puppy.</strong> It still needs its vet checks, vaccinations and microchip.</li>
+<li><strong>No contingency.</strong> An emergency vet visit can cost more than the rest of the litter; plan for it in other costs.</li>
+<li><strong>Deposits in your head.</strong> Log each payment on the day it arrives, with the puppy ID.</li>
+<li><strong>Ignoring the kennel's year-round costs.</strong> Look at profit per year as well as per litter.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should I record for each litter?</h3>
+<p>The litter ID, dam, sire (your own dog or an outside stud), mating date, actual whelping date, puppies born and puppies raised, and a note. Then one row per puppy with its sex, colour, status, price, deposit paid, balance paid and go-home date, and one row per cost tagged with the litter ID.</p>
+<h3>How do I work out the expected whelping and go-home dates?</h3>
+<p>Add your planning figure for the pregnancy to the mating date, for example =IF(D2="","",D2+Settings!$B$1) with 63 days in B1, and add the weeks before the puppies leave to the whelping date with =IF(F2="","",F2+Settings!$B$2*7). A mating on 1 March gives an expected whelping date of 3 May; your vet can confirm the real date.</p>
+<h3>How do I track puppy deposits and balances?</h3>
+<p>Log every payment against the puppy, then the amount still owed is =F2-SUMIFS(Payments!C:C,Payments!B:B,A2). A puppy priced at 2,000.00 with a 500.00 deposit paid shows 1,500.00 owed until the balance comes in, and a filter on that column lists every buyer who still owes money.</p>
+<h3>How do I calculate the cost per puppy and the profit per litter?</h3>
+<p>Total the costs tagged with the litter ID with SUMIFS, divide by the puppies raised for the cost per puppy, and take the costs away from the sales. In the example 3,890.00 of costs over 6 puppies raised is 648.33 a puppy; 5 sold at 2,000.00 bring in 10,000.00, so the litter makes an estimated 6,110.00, and the break-even price is 3,890.00 / 5 = 778.00.</p>
+
+<h2>Plan your next litter in seconds</h2>
+<p>For a quick estimate before a mating, use the free <a href="../tools/litter-cost-puppy-price-calculator.html">Litter Cost and Puppy Price Calculator</a>. To keep breeding dogs, litters, puppies with deposits and balances, weights and costs by litter in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="breeder">Dog Breeder Litter, Puppy Sales &amp; Kennel Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The litter, prices and costs are an illustrative example. Profit and break-even figures are estimates; your own dogs, litters and buyers will give different results. This is record keeping, not veterinary, legal or financial advice: check the rules on breeding and selling dogs where you live.</p>
+
+<aside class="note"><p>Related: <a href="how-to-keep-livestock-herd-records-track-profit-excel.html">keeping livestock herd records and tracking profit</a>, <a href="how-much-does-a-dog-or-cat-cost-per-year-budget.html">how much a dog or cat costs per year</a>, <a href="how-to-track-pet-sitting-dog-walking-bookings-excel.html">tracking pet sitting and dog walking bookings</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, the <a href="../tools/pet-cost-calculator.html">pet cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
