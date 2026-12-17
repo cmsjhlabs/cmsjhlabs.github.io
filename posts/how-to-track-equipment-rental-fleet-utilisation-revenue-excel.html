@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Equipment Rental Utilisation and Revenue in Excel</title>
+<meta name="description" content="Track an equipment rental fleet in Excel: hires and days on hire, time and dollar utilisation, revenue and repairs by item, payback and break-even days.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Equipment Rental Utilisation and Revenue in Excel | JH Labs">
+<meta property="og:description" content="Track an equipment rental fleet in Excel: hires and days on hire, time and dollar utilisation, revenue and repairs by item, payback and break-even days.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Equipment Rental Utilisation and Revenue in Excel",
+ "description": "Track an equipment rental fleet in Excel: hires and days on hire, time and dollar utilisation, revenue and repairs by item, payback and break-even days.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for time utilisation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Days on hire divided by days available: =SUMIFS(Hires[Days],Hires[Item],A2,Hires[Month],B1)/DaysAvailable. 12 days out of 30 is 40%. Count days the item is in for repair as available unless you want a separate figure for time lost to repairs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate dollar utilisation in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide a year of hire revenue by the item's purchase cost: =SUMIFS(Hires[Hire],Hires[Item],A2,Hires[Date],\">=\"&EDATE(TODAY(),-12))/XLOOKUP(A2,Fleet[Item],Fleet[Cost]). 36,000 / 42,000 = 85.71% in the example."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I handle a hire that runs across two months?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either log it in the month it starts, which is simpler and fine for annual figures, or split it into one row per month with the days in each. Splitting gives accurate monthly utilisation, which matters when you compare months or plan purchases."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is an item worth replacing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When its repairs a year start to approach the depreciation you would take on a new one, or its time utilisation keeps falling because customers prefer newer models. Track repairs by item and compare the last 12 months with the item's hire revenue."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Equipment Rental Fleet Utilisation and Revenue in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>An equipment rental business lives on two questions about every item in the fleet: how often is it out, and does it earn enough for what it cost? A machine that is on hire most of the month can still be a poor buy if its rate is too low or it spends its earnings in the workshop. An Excel workbook with a fleet list, a hire log and a repair log answers both questions for every item, every month, with time utilisation, dollar utilisation, payback and the break-even days on hire.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/equipment-rental-utilisation-payback-calculator.html">Equipment Rental Utilisation and Payback Calculator</a> works out time and dollar utilisation, monthly and annual revenue, payback months, profit over the item's life and break-even days on hire for one item.</p></aside>
+
+<h2>The example</h2>
+<p>A hire company buys a compact excavator for <strong>42,000</strong>. It expects to keep it 7 years and sell it for 14,000. It hires at <strong>320</strong> a day or <strong>1,260</strong> a week, and about half the hire days are billed weekly. Customers pay a <strong>10%</strong> damage waiver on top of the hire. The excavator is out <strong>12</strong> of 30 available days a month on average. Repairs and servicing run about <strong>450</strong> a month and insurance and storage another <strong>300</strong>.</p>
+
+<h2>Step 1: the Fleet sheet</h2>
+<p>One row per item in a table called Fleet (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>): A item ID, B description, C category, D purchase date, E cost, F life in years, G resale value, H day rate, I weekly rate. Add a depreciation column:</p>
+<pre><code>J2  Depreciation a year:  =(E2-G2)/F2                    (28,000 / 7 = 4,000)
+K2  Age in years:         =YEARFRAC(D2,TODAY())</code></pre>
+<p>For other depreciation methods see <a href="straight-line-vs-declining-balance-depreciation-excel.html">straight-line vs declining balance depreciation</a>.</p>
+
+<h2>Step 2: the Hires log</h2>
+<p>Every hire gets a row in a table called Hires: A item ID (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> from Fleet), B customer, C out date, D return date, E rate type (Day or Week). Then:</p>
+<pre><code>F2  Days:     =D2-C2+1
+G2  Hire:     =IF(E2="Week",ROUND(F2/7*XLOOKUP(A2,Fleet[Item],Fleet[Weekly rate]),2),F2*XLOOKUP(A2,Fleet[Item],Fleet[Day rate]))
+H2  Waiver:   =ROUND(G2*WaiverPct,2)
+I2  Month:    =EOMONTH(C2,-1)+1</code></pre>
+<p>A 7-day weekly hire of the excavator earns 1,260, or 180 a day, against 320 for a single day. With half the days billed each way, an average day on hire earns 0.5 &times; 320 + 0.5 &times; 180 = <strong>250</strong>, or 275 with the waiver.</p>
+
+<h2>Step 3: the Repairs log</h2>
+<p>Log every repair, service and part in a table called Repairs: date, item ID, description, cost, days off hire and a Month column with the same EOMONTH formula. It feeds the costs per item and tells you which machines spend most in the workshop. Pair it with a <a href="preventive-maintenance-schedule-excel-next-due-date-whichever-first.html">preventive maintenance schedule</a> so services are booked between hires.</p>
+
+<h2>Step 4: utilisation and revenue by item</h2>
+<p>On a Summary sheet, put the item IDs in column A and the month in B1, then use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>B2  Days on hire:     =SUMIFS(Hires[Days],Hires[Item],A2,Hires[Month],$B$1)
+C2  Time util:        =B2/DaysAvailable
+D2  Revenue:          =SUMIFS(Hires[Hire],Hires[Item],A2,Hires[Month],$B$1)+SUMIFS(Hires[Waiver],Hires[Item],A2,Hires[Month],$B$1)
+E2  Costs:            =SUMIFS(Repairs[Cost],Repairs[Item],A2,Repairs[Month],$B$1)+OtherCostsMonth
+F2  Net:              =D2-E2
+G2  Dollar utilisation: =SUMIFS(Hires[Hire],Hires[Item],A2,Hires[Out],"&gt;="&amp;EDATE($B$1,-11))/XLOOKUP(A2,Fleet[Item],Fleet[Cost])</code></pre>
+<p>For the example month the excavator is on hire 12 days, so time utilisation is <strong>40%</strong>. Hire revenue is 12 &times; 250 = 3,000 and the waiver 300, so revenue is <strong>3,300</strong>. Costs are 750, leaving <strong>2,550</strong>.</p>
+<table>
+<thead><tr><th>Line</th><th>A month</th><th>A year</th></tr></thead>
+<tbody>
+<tr><td>Hire revenue</td><td>3,000</td><td>36,000</td></tr>
+<tr><td>Damage waiver</td><td>300</td><td>3,600</td></tr>
+<tr><td>Repairs, maintenance and other costs</td><td>&minus;750</td><td>&minus;9,000</td></tr>
+<tr><td><strong>Net before depreciation</strong></td><td><strong>2,550</strong></td><td><strong>30,600</strong></td></tr>
+<tr><td>Depreciation</td><td>&minus;333.33</td><td>&minus;4,000</td></tr>
+<tr><td><strong>Profit after depreciation</strong></td><td><strong>2,216.67</strong></td><td><strong>26,600</strong></td></tr>
+</tbody>
+</table>
+<p>Dollar utilisation is a year of hire revenue over cost: 36,000 &divide; 42,000 = <strong>85.71%</strong>. Many hire businesses watch this figure more closely than time utilisation, because a machine that is always out at a low rate can still tie up too much money for what it brings in. Leave the waiver out of it so it measures your rates.</p>
+
+<h2>Step 5: payback, profit over life and break-even days</h2>
+<pre><code>Payback months:     =Cost/Net                                       (42,000 / 2,550 = 16.47)
+Profit over life:   =Net*12*Life+Resale-Cost                        (2,550 x 84 + 14,000 - 42,000 = 186,200)
+Break-even days:    =(Cost-Resale+Costs*12*Life)/(DayRevenue*(1+WaiverPct)*12*Life)</code></pre>
+<p>Break-even days for the excavator are (42,000 &minus; 14,000 + 750 &times; 84) &divide; (275 &times; 84) = 91,000 &divide; 23,100 = <strong>3.94</strong> days a month, or 13.13% time utilisation. Any month below that, the machine is losing value faster than it earns. Add a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$B2&lt;BreakEvenDays</code> to highlight idle items.</p>
+
+<h2>Step 6: decide what to buy and sell</h2>
+<p>Sort the summary by dollar utilisation. Items near the top are candidates for a second unit; items at the bottom with high repair costs are candidates to sell before the next big service. Compare categories too: if every mini excavator is above 70% time utilisation, customers are likely being turned away and another unit may pay back quickly. Run the calculator above on the price of the new unit with the rates and days on hire your current units achieve.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting booked days as hire days.</strong> Use out and return dates, not reservations.</li>
+<li><strong>Ignoring weekly discounts.</strong> A week at 1,260 earns 180 a day, not 320.</li>
+<li><strong>Including the waiver in dollar utilisation.</strong> It covers damage risk, not the rate.</li>
+<li><strong>Forgetting resale.</strong> Profit over life includes what the item sells for at the end.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for time utilisation?</h3>
+<p>Days on hire divided by days available: =SUMIFS(Hires[Days],Hires[Item],A2,Hires[Month],B1)/DaysAvailable. 12 days out of 30 is 40%. Count days the item is in for repair as available unless you want a separate figure for time lost to repairs.</p>
+<h3>How do I calculate dollar utilisation in Excel?</h3>
+<p>Divide a year of hire revenue by the item's purchase cost: =SUMIFS(Hires[Hire],Hires[Item],A2,Hires[Date],"&gt;="&amp;EDATE(TODAY(),-12))/XLOOKUP(A2,Fleet[Item],Fleet[Cost]). 36,000 / 42,000 = 85.71% in the example.</p>
+<h3>How do I handle a hire that runs across two months?</h3>
+<p>Either log it in the month it starts, which is simpler and fine for annual figures, or split it into one row per month with the days in each. Splitting gives accurate monthly utilisation, which matters when you compare months or plan purchases.</p>
+<h3>When is an item worth replacing?</h3>
+<p>When its repairs a year start to approach the depreciation you would take on a new one, or its time utilisation keeps falling because customers prefer newer models. Track repairs by item and compare the last 12 months with the item's hire revenue.</p>
+
+<h2>Check an item in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/equipment-rental-utilisation-payback-calculator.html">Equipment Rental Utilisation and Payback Calculator</a>. To log hires, returns and repairs for a whole fleet and see utilisation, revenue and payback by item and month in one workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="rental">Equipment Rental Fleet Utilisation &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, rates and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="straight-line-vs-declining-balance-depreciation-excel.html">straight-line vs declining balance depreciation in Excel</a>, <a href="preventive-maintenance-schedule-excel-next-due-date-whichever-first.html">a preventive maintenance schedule in Excel</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, the <a href="../tools/depreciation-calculator.html">depreciation calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

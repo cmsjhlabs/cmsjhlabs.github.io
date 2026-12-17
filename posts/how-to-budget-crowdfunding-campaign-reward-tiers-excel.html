@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Budget a Crowdfunding Campaign and Reward Tiers in Excel</title>
+<meta name="description" content="Budget a crowdfunding campaign in Excel: pledges by reward tier, platform and payment fees, fulfilment and shipping, margin per tier and break-even backers.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-budget-crowdfunding-campaign-reward-tiers-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Budget a Crowdfunding Campaign and Reward Tiers in Excel | JH Labs">
+<meta property="og:description" content="Budget a crowdfunding campaign in Excel: pledges by reward tier, platform and payment fees, fulfilment and shipping, margin per tier and break-even backers.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-budget-crowdfunding-campaign-reward-tiers-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Budget a Crowdfunding Campaign and Reward Tiers in Excel",
+ "description": "Budget a crowdfunding campaign in Excel: pledges by reward tier, platform and payment fees, fulfilment and shipping, margin per tier and break-even backers.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-budget-crowdfunding-campaign-reward-tiers-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for net funds after fees?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Pledges-Pledges*(PlatformPct+ProcessingPct)-FixedFee*Backers-Pledges*TaxPct/(1+TaxPct). With 28,950 of pledges from 595 backers, 5% + 3% and 0.20 a pledge and no tax: 28,950 - 2,316 - 119 = 26,515."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find which reward tier makes the least money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the margin per backer for every tier: =B2-(B2*(PlatformPct+ProcessingPct)+FixedFee)-(D2+E2+F2), then divide by the pledge for the margin %. Sort by that column. In the example the 45 standard edition leaves 19.70 (43.78%), the lowest of the four."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many backers do I need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the costs that do not depend on backers (video, design, ads, samples) by what an average backer leaves after fees and fulfilment: =ROUNDUP(OtherCosts/((NetFunds-Fulfilment)/Backers),0). In the example 2,500 / 24.12 gives 104 backers, but you still need to reach the goal for the campaign to fund."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should go into the contingency?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Shipping rate rises, damaged or lost parcels, pledges that fail to collect and minimum order quantities that turn out higher than planned. Many creators hold back 5 to 10% of net funds; in the sheet it is just another line in the other costs."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Budget a Crowdfunding Campaign and Reward Tiers in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A crowdfunding campaign can hit its goal and still lose money. The pledge amount looks like income, but the platform takes a fee, payment processing takes another, and then every reward has to be made, packed and shipped. A few hours with Excel before launch tells you what each reward tier really leaves you, whether the goal is high enough, and how many backers you need before the campaign pays for itself.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/crowdfunding-campaign-reward-tier-profit-calculator.html">Crowdfunding Campaign Net Funds and Reward Tier Profit Calculator</a> works out net funds after fees and tax, fulfilment per tier, margin per backer, profit or loss, break-even backers and % of goal for up to 6 tiers.</p></aside>
+
+<h2>The example</h2>
+<p>A small studio is funding the first print run of a board game. The goal is <strong>20,000</strong>. The platform charges <strong>5%</strong> of pledges and payment processing costs <strong>3% plus 0.20</strong> a pledge. Other campaign costs (the video, artwork for the page, ads and a few prototype copies) come to <strong>2,500</strong>. There are four reward tiers, with shipping included in the pledge:</p>
+<table>
+<thead><tr><th>Tier</th><th>Pledge</th><th>Backers</th><th>Unit cost</th><th>Packaging</th><th>Shipping</th></tr></thead>
+<tbody>
+<tr><td>Thank-you and digital reward</td><td>10</td><td>150</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Standard edition</td><td>45</td><td>300</td><td>12.00</td><td>1.50</td><td>8.00</td></tr>
+<tr><td>Deluxe edition</td><td>85</td><td>120</td><td>22.00</td><td>2.50</td><td>10.00</td></tr>
+<tr><td>Collector bundle</td><td>150</td><td>25</td><td>45.00</td><td>4.00</td><td>14.00</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the campaign-wide figures on one sheet and name each cell (select it and type the name in the Name Box): <code>Goal</code> 20,000, <code>PlatformPct</code> 5%, <code>ProcessingPct</code> 3%, <code>FixedFee</code> 0.20, <code>TaxPct</code> 0% and <code>OtherCosts</code> 2,500. If sales tax or VAT is included in your pledges, enter the rate in <code>TaxPct</code>. Named cells make the formulas below readable and let you test a different fee or goal in one place.</p>
+
+<h2>Step 2: the Tiers table</h2>
+<p>Make the tier list a table called Tiers (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) with A tier name, B pledge, C expected backers, D unit cost, E packaging and F shipping. Then add the calculated columns:</p>
+<pre><code>G2  Pledges:           =B2*C2
+H2  Fees per backer:   =B2*(PlatformPct+ProcessingPct)+FixedFee
+I2  Tax per backer:    =B2*TaxPct/(1+TaxPct)
+J2  Fulfilment each:   =D2+E2+F2
+K2  Margin per backer: =B2-H2-I2-J2
+L2  Margin %:          =IF(B2=0,"",K2/B2)
+M2  Tier margin:       =K2*C2</code></pre>
+<p>For the standard edition: fees are 45 &times; 8% + 0.20 = <strong>3.80</strong>, fulfilment is 12 + 1.50 + 8 = <strong>21.50</strong>, so each backer leaves 45 &minus; 3.80 &minus; 21.50 = <strong>19.70</strong>, a 43.78% margin. 300 backers leave 5,910.</p>
+<table>
+<thead><tr><th>Tier</th><th>Pledges</th><th>Fees each</th><th>Fulfilment each</th><th>Margin each</th><th>Margin %</th><th>Tier margin</th></tr></thead>
+<tbody>
+<tr><td>Thank-you</td><td>1,500</td><td>1.00</td><td>0.00</td><td>9.00</td><td>90.00%</td><td>1,350</td></tr>
+<tr><td>Standard</td><td>13,500</td><td>3.80</td><td>21.50</td><td>19.70</td><td>43.78%</td><td>5,910</td></tr>
+<tr><td>Deluxe</td><td>10,200</td><td>7.00</td><td>34.50</td><td>43.50</td><td>51.18%</td><td>5,220</td></tr>
+<tr><td>Collector</td><td>3,750</td><td>12.20</td><td>63.00</td><td>74.80</td><td>49.87%</td><td>1,870</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>28,950</strong></td><td></td><td></td><td></td><td></td><td><strong>14,350</strong></td></tr>
+</tbody>
+</table>
+<p>Add a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$L2&lt;0.3</code> to flag any tier whose margin falls under 30%. Low-pledge physical rewards with international shipping are the usual offenders: a 25 pledge with 14 of shipping leaves almost nothing.</p>
+
+<h2>Step 3: the campaign summary</h2>
+<p>On a Summary sheet, add up the tiers and take off the fees:</p>
+<pre><code>B1  Backers:        =SUM(Tiers[Backers])
+B2  Pledges:        =SUM(Tiers[Pledges])
+B3  % of goal:      =B2/Goal
+B4  Platform fee:   =ROUND(B2*PlatformPct,2)
+B5  Processing:     =ROUND(B2*ProcessingPct+FixedFee*B1,2)
+B6  Tax:            =ROUND(B2*TaxPct/(1+TaxPct),2)
+B7  Net funds:      =B2-B4-B5-B6
+B8  Fulfilment:     =SUMPRODUCT(Tiers[Fulfilment each],Tiers[Backers])
+B9  Profit:         =B7-B8-OtherCosts</code></pre>
+<p>The example raises <strong>28,950</strong> from 595 backers, <strong>144.75%</strong> of the goal. The platform takes 1,447.50 and processing 868.50 + 119 = 987.50, so net funds are <strong>26,515</strong>. Fulfilment is <strong>12,165</strong>, and after the 2,500 of other costs the profit is <strong>11,850</strong>. Notice how much smaller that is than the headline 28,950: fees and fulfilment take more than half the pledges.</p>
+
+<h2>Step 4: break-even backers and the goal</h2>
+<p>Two different questions matter here. The first is how many backers, at this tier mix, cover the fixed campaign costs:</p>
+<pre><code>B10 Left per backer:     =(B7-B8)/B1                       (14,350 / 595 = 24.12)
+B11 Break-even backers:  =ROUNDUP(OtherCosts/B10,0)         (2,500 / 24.12 = 104)
+B12 Backers for goal:    =ROUNDUP(Goal/(B2/B1),0)           (20,000 / 48.66 = 412)</code></pre>
+<p>The second is whether the campaign funds at all. On an all-or-nothing platform you collect nothing below the goal, so the goal itself needs to be at least the money you must have to deliver: the minimum print run, tooling and shipping for the backers you expect, plus the fees. Set the goal from the budget, not the other way round.</p>
+
+<h2>Step 5: test the risky assumptions</h2>
+<p>Use Goal Seek or a Data Table (Data &gt; What-If Analysis) on the Summary sheet to see what happens when things change. Typical tests:</p>
+<ul>
+<li><strong>Shipping up 30%.</strong> Multiply the shipping column by 1.3: in the example fulfilment rises by 3,950 &times; 0.3 = 1,185 and profit drops to 10,665.</li>
+<li><strong>Failed pledges.</strong> Some cards decline after the campaign ends. Reduce backers by 3 to 5% and see if the profit survives.</li>
+<li><strong>A different mix.</strong> If more backers choose the standard edition than the deluxe, the average margin falls. Move 60 backers between tiers and watch the break-even.</li>
+<li><strong>Stretch goals.</strong> Each stretch goal adds cost to every reward. Add it to the unit cost column before you announce it.</li>
+</ul>
+
+<h2>Step 6: track real pledges and fulfilment</h2>
+<p>Once the campaign is live, add a Pledges log (date, backer, tier, amount, add-ons, shipping zone) and count it with <a href="sumifs-countifs-multiple-criteria-examples.html">COUNTIFS and SUMIFS</a>: <code>=COUNTIFS(Pledges[Tier],A2)</code> gives the real backers per tier to replace your estimates. After the campaign, a Fulfilment sheet with one row per shipment lets you compare the actual packing and postage with the budget, tier by tier.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Treating pledges as income.</strong> Net funds after fees and tax are what you actually receive.</li>
+<li><strong>A flat shipping estimate.</strong> Shipping varies by zone and parcel size; budget each tier separately.</li>
+<li><strong>Forgetting the fixed fee per pledge.</strong> 0.20 on a 10 pledge is 2% on its own.</li>
+<li><strong>Setting the goal too low.</strong> A low goal funds quickly but may not cover the minimum order.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for net funds after fees?</h3>
+<p>=Pledges-Pledges*(PlatformPct+ProcessingPct)-FixedFee*Backers-Pledges*TaxPct/(1+TaxPct). With 28,950 of pledges from 595 backers, 5% + 3% and 0.20 a pledge and no tax: 28,950 - 2,316 - 119 = 26,515.</p>
+<h3>How do I find which reward tier makes the least money?</h3>
+<p>Work out the margin per backer for every tier: =B2-(B2*(PlatformPct+ProcessingPct)+FixedFee)-(D2+E2+F2), then divide by the pledge for the margin %. Sort by that column. In the example the 45 standard edition leaves 19.70 (43.78%), the lowest of the four.</p>
+<h3>How many backers do I need to break even?</h3>
+<p>Divide the costs that do not depend on backers (video, design, ads, samples) by what an average backer leaves after fees and fulfilment: =ROUNDUP(OtherCosts/((NetFunds-Fulfilment)/Backers),0). In the example 2,500 / 24.12 gives 104 backers, but you still need to reach the goal for the campaign to fund.</p>
+<h3>What should go into the contingency?</h3>
+<p>Shipping rate rises, damaged or lost parcels, pledges that fail to collect and minimum order quantities that turn out higher than planned. Many creators hold back 5 to 10% of net funds; in the sheet it is just another line in the other costs.</p>
+
+<h2>Check a campaign in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/crowdfunding-campaign-reward-tier-profit-calculator.html">Crowdfunding Campaign Net Funds and Reward Tier Profit Calculator</a>. To plan tiers, log pledges and track fulfilment and shipping in one workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="crowd">Crowdfunding Campaign Budget, Reward Tiers &amp; Fulfillment Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The campaign, tiers and costs are an illustrative example. The figures are an estimate for planning, not financial or tax advice; fees and terms differ between platforms.</p>
+
+<aside class="note"><p>Related: <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="event-budget-excel-break-even-attendees.html">an event budget with break-even attendees</a>, <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, the <a href="../tools/fundraising-goal-calculator.html">fundraising goal calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

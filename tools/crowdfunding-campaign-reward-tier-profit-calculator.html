@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crowdfunding Campaign Calculator: Net Funds and Tier Profit</title>
+<meta name="description" content="Free crowdfunding calculator: platform and payment fees, tax, reward tier fulfilment costs, margin per tier, profit or loss, break-even backers and % of goal.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/crowdfunding-campaign-reward-tier-profit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Crowdfunding Campaign Calculator: Net Funds and Tier Profit (Free) | JH Labs">
+<meta property="og:description" content="Free crowdfunding calculator: platform and payment fees, tax, reward tier fulfilment costs, margin per tier, profit or loss, break-even backers and % of goal.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/crowdfunding-campaign-reward-tier-profit-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Crowdfunding Campaign Calculator: Net Funds and Tier Profit",
+ "url": "https://cmsjhlabs.github.io/tools/crowdfunding-campaign-reward-tier-profit-calculator.html",
+ "description": "Free crowdfunding calculator: platform and payment fees, tax, reward tier fulfilment costs, margin per tier, profit or loss, break-even backers and % of goal.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much of my pledges will I actually receive?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take off the platform fee, payment processing and any tax included in pledges. With the defaults, 595 backers pledge 28,950. A 5% platform fee is 1,447.50 and processing at 3% plus 0.20 a pledge is 868.50 + 119 = 987.50, so net funds are 26,515, or 91.59% of the pledges."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the margin per reward tier worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Margin per backer = pledge - fees on that pledge - tax in it - unit cost - packaging - shipping. For a 45 standard edition: fees are 45 x 8% + 0.20 = 3.80, fulfilment is 12 + 1.50 + 8 = 21.50, so each backer leaves 19.70, a 43.78% margin. 300 backers leave 5,910."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does break-even backers mean here?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the number of backers, at the same tier mix, whose margins cover the other campaign costs such as the video, design and advertising. The example leaves 14,350 after fees and fulfilment from 595 backers, or 24.12 a backer, so 2,500 of other costs needs 2,500 / 24.12 = 103.7, rounded up to 104 backers. On an all-or-nothing campaign you also have to reach the goal: 20,000 / 48.66 average pledge = 412 backers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should shipping be included in the pledge or charged separately?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either works in the calculator. If backers pay shipping on top, add it to the pledge amount and keep the shipping cost in its column, so fees on the shipping money are counted too. The example includes shipping in the pledge, so the 8.00 for a standard edition comes out of the 45."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Crowdfunding Campaign Net Funds and Reward Tier Profit Calculator</h1>
+<p>Plan a reward-based crowdfunding campaign before you launch it. Enter your funding goal, the platform fee, payment processing (a % plus a fixed fee per pledge), any sales tax or VAT included in pledges and your other campaign costs, then up to 6 reward tiers with the pledge, expected backers, unit cost, packaging and shipping. The calculator shows the pledges total and % of goal, net funds after fees and tax, fulfilment cost per tier and in total, the margin per backer for every tier, the overall profit or loss and the break-even number of backers. You can also enter a pledges total, or backers times an average pledge, instead of using the tiers. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Crowdfunding campaign calculator">
+<h3>1. Campaign</h3>
+<div class="grid2">
+<div><label for="goal">Funding goal</label><input id="goal" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="pledgeMode">Pledges total from</label><select id="pledgeMode"><option value="tiers">The reward tiers below</option><option value="total">A pledges total I enter</option><option value="avg">Backers x average pledge</option></select></div><div><label for="pledgeTotal">Expected pledges total</label><input id="pledgeTotal" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="backers">Expected backers (number of pledges)</label><input id="backers" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="avgPledge">Average pledge</label><input id="avgPledge" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Fees, tax and other costs</h3>
+<div class="grid2">
+<div><label for="platformPct">Platform fee (% of pledges)</label><input id="platformPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="processingPct">Payment processing (% of pledges)</label><input id="processingPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fixedFee">Processing fixed fee per pledge</label><input id="fixedFee" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="taxPct">Sales tax or VAT included in pledges (%)</label><input id="taxPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="otherCosts">Other campaign costs (video, design, ads, samples)</label><input id="otherCosts" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Reward tiers (up to 6)</h3>
+<p class="meta">Unit cost is the cost to make or buy one reward. Packaging and shipping are per backer. Use 0 for a reward with nothing to send. Leave a row empty to skip it.</p>
+<div class="rows"><table id="tiers"><thead><tr><th>Reward tier</th><th>Pledge</th><th>Backers</th><th>Unit cost</th><th>Packaging</th><th>Shipping</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear tiers</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oPledges">-</b><span id="lPledges">Pledges total</span></div>
+<div><b id="oGoal">-</b><span id="lGoal">% of goal</span></div>
+<div><b id="oNet">-</b><span id="lNet">Net funds after fees and tax</span></div>
+<div><b id="oFulfil">-</b><span id="lFulfil">Fulfilment cost</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit after all costs</span></div>
+<div><b id="oBreak">-</b><span id="lBreak">Break-even backers</span></div>
+</div>
+<div class="rows"><table id="ttbl"><thead><tr><th>Reward tier</th><th>Pledge</th><th>Backers</th><th>Pledges</th><th>Fees and tax per backer</th><th>Fulfilment per backer</th><th>Margin per backer</th><th>Margin %</th><th>Tier margin</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="stbl"><thead><tr><th>Campaign</th><th>Amount</th><th>% of pledges</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Pledges total</strong> = the sum of pledge &times; backers for each tier (or the total you enter, or backers &times; average pledge). <strong>% of goal</strong> = pledges &divide; goal.</li>
+<li><strong>Platform fee</strong> = pledges &times; platform %. <strong>Processing</strong> = pledges &times; processing % + fixed fee &times; number of backers.</li>
+<li><strong>Tax</strong> (if included in pledges) = pledges &times; tax % &divide; (100 + tax %). <strong>Net funds</strong> = pledges &minus; platform fee &minus; processing &minus; tax.</li>
+<li><strong>Fulfilment per backer</strong> = unit cost + packaging + shipping; tier fulfilment = that &times; backers.</li>
+<li><strong>Margin per backer</strong> = pledge &minus; fees and tax on that pledge &minus; fulfilment per backer; <strong>margin %</strong> = margin &divide; pledge.</li>
+<li><strong>Profit</strong> = net funds &minus; total fulfilment &minus; other campaign costs. <strong>Break-even backers</strong> = other costs &divide; (net funds &minus; fulfilment) per backer, rounded up.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A campaign with a <strong>20,000</strong> goal has four tiers: a 10 thank-you and digital reward (150 backers), a 45 standard edition (300), an 85 deluxe edition (120) and a 150 collector bundle (25). That is <strong>595</strong> backers and <strong>28,950</strong> of pledges, <strong>144.75%</strong> of the goal. The 5% platform fee is 1,447.50 and processing at 3% plus 0.20 a pledge is 987.50, so net funds are <strong>26,515</strong>. Fulfilment is 300 &times; 21.50 + 120 &times; 34.50 + 25 &times; 63 = <strong>12,165</strong>. After 2,500 of other costs the profit is <strong>11,850</strong>. The standard edition has the thinnest margin: 45 &minus; 3.80 fees &minus; 21.50 fulfilment = <strong>19.70</strong> a backer (43.78%). Each backer leaves 14,350 &divide; 595 = 24.12 on average, so <strong>104</strong> backers cover the other costs.</p>
+<p class="meta">This is an estimate for planning, not financial or tax advice. Platform and payment fees, failed pledges and shipping rates vary, so check your own platform's terms and get real shipping quotes. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the full budget with every reward, add-on and shipping zone, read <a href="../posts/how-to-budget-crowdfunding-campaign-reward-tiers-excel.html">how to budget a crowdfunding campaign and reward tiers in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How much of my pledges will I actually receive?</h3>
+<p>Take off the platform fee, payment processing and any tax included in pledges. With the defaults, 595 backers pledge 28,950. A 5% platform fee is 1,447.50 and processing at 3% plus 0.20 a pledge is 868.50 + 119 = 987.50, so net funds are 26,515, or 91.59% of the pledges.</p>
+<h3>How is the margin per reward tier worked out?</h3>
+<p>Margin per backer = pledge - fees on that pledge - tax in it - unit cost - packaging - shipping. For a 45 standard edition: fees are 45 x 8% + 0.20 = 3.80, fulfilment is 12 + 1.50 + 8 = 21.50, so each backer leaves 19.70, a 43.78% margin. 300 backers leave 5,910.</p>
+<h3>What does break-even backers mean here?</h3>
+<p>It is the number of backers, at the same tier mix, whose margins cover the other campaign costs such as the video, design and advertising. The example leaves 14,350 after fees and fulfilment from 595 backers, or 24.12 a backer, so 2,500 of other costs needs 2,500 / 24.12 = 103.7, rounded up to 104 backers. On an all-or-nothing campaign you also have to reach the goal: 20,000 / 48.66 average pledge = 412 backers.</p>
+<h3>Should shipping be included in the pledge or charged separately?</h3>
+<p>Either works in the calculator. If backers pay shipping on top, add it to the pledge amount and keep the shipping cost in its column, so fees on the shipping money are counted too. The example includes shipping in the pledge, so the 8.00 for a standard edition comes out of the 45.</p>
+<p>To plan tiers, track pledges and backers, and follow fulfilment and shipping costs through to delivery in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="crowd">Crowdfunding Campaign Budget, Reward Tiers &amp; Fulfillment Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-budget-crowdfunding-campaign-reward-tiers-excel.html">how to budget a crowdfunding campaign and reward tiers in Excel</a>, <a href="../posts/break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="../posts/markup-vs-margin-difference-formula.html">markup vs margin explained</a>, the <a href="fundraising-goal-calculator.html">fundraising goal calculator</a>, the <a href="handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, the <a href="landed-cost-calculator.html">landed cost calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="crowd-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=CrowdCalc,D=C.DEFAULTS,IDS=['goal','pledgeMode','pledgeTotal','backers','avgPledge','platformPct','processingPct','fixedFee','taxPct','otherCosts'],OUT=['oPledges','oGoal','oNet','oFulfil','oProfit','oBreak'];
+var COLS=[['n','text','name'],['p','number','pledge'],['b','number','backers'],['u','number','unit cost'],['k','number','packaging'],['s','number','shipping']],KEYS={n:'name',p:'pledge',b:'backers',u:'unit',k:'packaging',s:'shipping'};
+var LBL={goal:'the funding goal (more than 0)',pledgeMode:'where the pledges total comes from',pledgeTotal:'the pledges total (more than 0)',backers:'the backers (a whole number above 0)',avgPledge:'the average pledge (more than 0)',platformPct:'the platform fee (0 to 50%)',processingPct:'the processing % (0 to 50%)',fixedFee:'the fixed fee per pledge',taxPct:'the tax (0 to 50%)',otherCosts:'the other campaign costs',tiers:'the reward tiers (at least one with backers)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString()}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+var lb=$('tiers').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.type=x[1];
+if(x[1]==='number'){inp.min='0';inp.step=x[0]==='b'?'1':'any';inp.inputMode=x[0]==='b'?'numeric':'decimal'}
+inp.id=x[0]+i;inp.setAttribute('aria-label','Tier '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={tiers:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[KEYS[c[0]]]=$(c[0]+i).value});o.tiers.push(x)}return o}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function modes(){var md=$('pledgeMode').value;$('pledgeTotal').parentNode.hidden=md!=='total';$('avgPledge').parentNode.hidden=md!=='avg';$('backers').parentNode.hidden=md==='tiers'}
+function update(){modes();var r=C.calculate(read()),tb=$('ttbl').tBodies[0],tf=$('ttbl').tFoot,sb=$('stbl').tBodies[0];tb.innerHTML='';tf.innerHTML='';sb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^tier\d/.test(e)?'tier '+e.slice(4)+' (a pledge above 0, whole backers and costs of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oPledges').textContent=m(r.pledges);$('lPledges').textContent='Pledges total ('+q(r.backers)+' backers, average '+m(r.avgPledge)+')';
+$('oGoal').textContent=pc(r.pctOfGoal);$('lGoal').textContent=r.funded?'% of the '+m(r.goal)+' goal (funded)':'% of the '+m(r.goal)+' goal ('+q(r.backersForGoal)+' backers needed at this average)';
+$('oNet').textContent=m(r.net);$('lNet').textContent='Net funds after '+m(r.fees)+' of fees'+(r.tax?' and '+m(r.tax)+' of tax':'')+' ('+pc(r.netPct)+')';
+$('oFulfil').textContent=m(r.fulfil);$('lFulfil').textContent='Fulfilment cost: rewards, packaging and shipping ('+pc(r.fulfilPct)+' of pledges)';
+$('oProfit').textContent=m(r.profit);$('lProfit').textContent=(r.isLoss?'Loss':'Profit')+' after '+m(r.otherCosts)+' of other costs';
+$('oBreak').textContent=r.breakEvenBackers==null?'Never':q(r.breakEvenBackers);$('lBreak').textContent=r.breakEvenBackers==null?'Break-even backers: each backer costs more than they leave':'Break-even backers at this tier mix ('+m(r.contributionPerBacker)+' left per backer)';
+r.tiers.forEach(function(t){row(tb,[t.name,m(t.pledge),q(t.backers),m(t.pledges),m(t.feesPerBacker+t.taxPerBacker),m(t.perBacker),m(t.marginPerBacker),pc(t.marginPct),m(t.margin)])});
+row(tf,['Tiers total','',q(r.tierBackers),m(r.tierPledges),'','','','',m(c2(r.tiers))],true);
+[['Pledges',r.pledges],['Platform fee',-r.platform],['Payment processing',-r.processing],['Tax included in pledges',-r.tax],['Net funds',r.net],['Fulfilment',-r.fulfil],['Other campaign costs',-r.otherCosts],[r.isLoss?'Loss':'Profit',r.profit]].forEach(function(x){var a=x[1]||0;row(sb,[x[0],m(a),pc(Math.round(a/r.pledges*10000)/100||0)])});
+var n='';if(r.pledgeMode!=='tiers'){if(r.unrewardedBackers<0)n+='The tiers have more backers than the '+q(r.backers)+' you entered. ';else if(r.unrewarded>0)n+=m(r.unrewarded)+' of pledges from '+q(r.unrewardedBackers)+' backers is not in a tier, so it has no fulfilment cost. '}
+if(r.worst&&r.worst.marginPerBacker<0)n+=r.worst.name+' loses '+m(-r.worst.marginPerBacker)+' on every backer. ';else if(r.worst)n+=r.worst.name+' has the thinnest margin ('+pc(r.worst.marginPct)+'). ';
+if(!r.funded)n+='The pledges are below the goal: on an all-or-nothing campaign nothing would be collected. ';
+$('note').textContent=n+'This is an estimate from the figures you entered.'}
+function c2(ts){var s=0;ts.forEach(function(t){s+=t.margin});return Math.round(s*100)/100}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.tiers||[])[i]||{};COLS.forEach(function(c){var val=x[KEYS[c[0]]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({tiers:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

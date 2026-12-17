@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self Storage Occupancy and Revenue Calculator: Rent Roll</title>
+<meta name="description" content="Free self storage calculator: physical, area and economic occupancy, monthly rent roll, vacancy loss, revenue per m2 or ft2 and revenue at a target occupancy.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/self-storage-occupancy-revenue-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Self Storage Occupancy and Revenue Calculator: Rent Roll (Free) | JH Labs">
+<meta property="og:description" content="Free self storage calculator: physical, area and economic occupancy, monthly rent roll, vacancy loss, revenue per m2 or ft2 and revenue at a target occupancy.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/self-storage-occupancy-revenue-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Self Storage Occupancy and Revenue Calculator: Rent Roll",
+ "url": "https://cmsjhlabs.github.io/tools/self-storage-occupancy-revenue-calculator.html",
+ "description": "Free self storage calculator: physical, area and economic occupancy, monthly rent roll, vacancy loss, revenue per m2 or ft2 and revenue at a target occupancy.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the difference between physical and economic occupancy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Physical occupancy counts units: 169 of 200 units rented is 84.5%. Economic occupancy compares the rent you actually collect with what every unit would bring at the street rate: 36,012 / 47,300 = 76.14%. The gap comes from empty units (9,030 of vacancy loss) and from tenants paying less than the street rate (2,258 of discounts and older rates)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is area occupancy lower than unit occupancy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the empty units are bigger. In the example 6 of 60 small units are empty but 6 of 20 drive-up units are too, and each drive-up unit is 12 times the size. Occupied area is 1,687.5 of 2,115 m2, so area occupancy is 79.79% while unit occupancy is 84.5%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is revenue per available square metre worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the monthly rent roll by all rentable area, rented or not: 36,012 / 2,115 m2 = 17.03 a month, or 204.32 a year. It works the same in square feet. Because it counts empty space, it rises when you fill units or raise rents, so it is a good single figure to compare months or sites."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does revenue at a target occupancy show?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It applies the target to every unit type at the rent its tenants pay now (or the street rate for a type with no tenants). At 92% the example's rent roll would be 41,013.60 a month, 5,001.60 more than today, or 60,019.20 a year. It is an estimate: filling the last units can take discounts."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Self Storage Occupancy and Revenue Calculator</h1>
+<p>Check how full a self storage facility really is and what it earns. Enter up to 6 unit types with the number of units, the area of one unit, the street rate (your current advertised monthly rent), units occupied and the average rent occupied units actually pay. The calculator shows physical (unit) occupancy, area occupancy, economic occupancy (achieved rent &divide; potential rent at street rates), the monthly and annual rent roll, vacancy loss, rate gap, revenue per available m&sup2; or ft&sup2; and the rent roll at a target occupancy. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Self storage occupancy and revenue calculator">
+<h3>1. Settings</h3>
+<div class="grid2">
+<div><label for="areaUnit">Area unit</label><select id="areaUnit"><option value="m2">Square metres (m²)</option><option value="ft2">Square feet (ft²)</option></select></div><div><label for="targetPct">Target occupancy (% of units, optional)</label><input id="targetPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Unit types (up to 6)</h3>
+<p class="meta">Area is the size of one unit. Street rate is what you advertise a unit for each month now. Average achieved rent is what occupied units pay on average each month, after discounts and older rates. Leave a row empty to skip it.</p>
+<div class="rows"><table id="types"><thead><tr><th>Unit type</th><th>Units</th><th id="hArea">Area per unit (m²)</th><th>Street rate a month</th><th>Units occupied</th><th>Average achieved rent</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear unit types</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oPhys">-</b><span id="lPhys">Physical occupancy</span></div>
+<div><b id="oArea">-</b><span id="lArea">Area occupancy</span></div>
+<div><b id="oEcon">-</b><span id="lEcon">Economic occupancy</span></div>
+<div><b id="oRoll">-</b><span id="lRoll">Monthly rent roll</span></div>
+<div><b id="oRevArea">-</b><span id="lRevArea">Revenue per available m²</span></div>
+<div><b id="oVac">-</b><span id="lVac">Vacancy loss a month</span></div>
+<div><b id="oTarget">-</b><span id="lTarget">Rent roll at target occupancy</span></div>
+</div>
+<div class="rows"><table id="rtbl"><thead><tr><th>Unit type</th><th>Units</th><th>Occupied</th><th>Physical %</th><th>Economic %</th><th>Rent roll</th><th>Vacancy loss</th><th>Rate gap</th><th id="hRev">Revenue per m²</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Physical occupancy</strong> = units occupied &divide; units. <strong>Area occupancy</strong> = occupied area &divide; rentable area (area per unit &times; units).</li>
+<li><strong>Potential rent</strong> = units &times; street rate. <strong>Rent roll</strong> = units occupied &times; average achieved rent.</li>
+<li><strong>Economic occupancy</strong> = rent roll &divide; potential rent.</li>
+<li><strong>Vacancy loss</strong> = empty units &times; street rate. <strong>Rate gap</strong> = occupied units &times; (street rate &minus; achieved rent). Rent roll + vacancy loss + rate gap = potential rent.</li>
+<li><strong>Revenue per available m&sup2; (or ft&sup2;)</strong> = rent roll &divide; all rentable area, a month and &times; 12 for a year.</li>
+<li><strong>Rent roll at target</strong> = the sum of units &times; target % &times; achieved rent (street rate for a type with no tenants).</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A facility has <strong>200</strong> units in four sizes: 60 small (2.25 m&sup2;, street rate 95), 80 medium (9 m&sup2;, 210), 40 large (18 m&sup2;, 360) and 20 drive-up (27 m&sup2;, 520). <strong>169</strong> are rented, so physical occupancy is <strong>84.5%</strong>. Occupied area is 1,687.5 of 2,115 m&sup2;, <strong>79.79%</strong>. At street rates the facility could bill <strong>47,300</strong> a month; tenants actually pay <strong>36,012</strong> (54 &times; 88 + 70 &times; 195 + 31 &times; 340 + 14 &times; 505), so economic occupancy is <strong>76.14%</strong>. The missing 11,288 is <strong>9,030</strong> of vacancy loss and 2,258 of rate gap. Revenue per available m&sup2; is 36,012 &divide; 2,115 = <strong>17.03</strong> a month (204.32 a year), and at 92% occupancy the rent roll would be <strong>41,013.60</strong>.</p>
+<p class="meta">This is an estimate for planning, not financial advice. Changing the area unit relabels the fields but does not convert the figures you entered. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep a unit-by-unit rent roll and track occupancy each month, read <a href="../posts/how-to-track-self-storage-occupancy-rent-roll-excel.html">how to track self storage occupancy and rent roll in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between physical and economic occupancy?</h3>
+<p>Physical occupancy counts units: 169 of 200 units rented is 84.5%. Economic occupancy compares the rent you actually collect with what every unit would bring at the street rate: 36,012 / 47,300 = 76.14%. The gap comes from empty units (9,030 of vacancy loss) and from tenants paying less than the street rate (2,258 of discounts and older rates).</p>
+<h3>Why is area occupancy lower than unit occupancy?</h3>
+<p>Because the empty units are bigger. In the example 6 of 60 small units are empty but 6 of 20 drive-up units are too, and each drive-up unit is 12 times the size. Occupied area is 1,687.5 of 2,115 m2, so area occupancy is 79.79% while unit occupancy is 84.5%.</p>
+<h3>How is revenue per available square metre worked out?</h3>
+<p>Divide the monthly rent roll by all rentable area, rented or not: 36,012 / 2,115 m2 = 17.03 a month, or 204.32 a year. It works the same in square feet. Because it counts empty space, it rises when you fill units or raise rents, so it is a good single figure to compare months or sites.</p>
+<h3>What does revenue at a target occupancy show?</h3>
+<p>It applies the target to every unit type at the rent its tenants pay now (or the street rate for a type with no tenants). At 92% the example's rent roll would be 41,013.60 a month, 5,001.60 more than today, or 60,019.20 a year. It is an estimate: filling the last units can take discounts.</p>
+<p>To keep every unit, tenant, rent and move-in or move-out date in one place and see occupancy, rent roll and revenue by month, the <a href="https://jhlabs.gumroad.com/" data-product="storage">Self Storage Occupancy, Rent Roll &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-self-storage-occupancy-rent-roll-excel.html">how to track self storage occupancy and rent roll in Excel</a>, <a href="../posts/occupancy-rate-adr-revpar-formula.html">occupancy rate, ADR and RevPAR formulas explained</a>, <a href="../posts/rental-property-income-expenses-excel-rent-arrears-yield.html">tracking rental income, expenses and yield in Excel</a>, the <a href="rental-occupancy-calculator.html">rental occupancy calculator</a>, the <a href="rental-property-calculator.html">rental property cash flow and cap rate calculator</a>, the <a href="percentage-change-calculator.html">percentage change calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="storage-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=StorageCalc,D=C.DEFAULTS,OUT=['oPhys','oArea','oEcon','oRoll','oRevArea','oVac','oTarget'];
+var COLS=[['n','text','name'],['u','number','units'],['a','number','area per unit'],['s','number','street rate a month'],['o','number','units occupied'],['r','number','average achieved rent']],KEYS={n:'name',u:'count',a:'area',s:'street',o:'occupied',r:'achieved'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+var lb=$('types').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.type=x[1];
+if(x[1]==='number'){var w=x[0]==='u'||x[0]==='o';inp.min='0';inp.step=w?'1':'any';inp.inputMode=w?'numeric':'decimal'}
+inp.id=x[0]+i;inp.setAttribute('aria-label','Unit type '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={areaUnit:$('areaUnit').value,targetPct:$('targetPct').value,types:[]};for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[KEYS[c[0]]]=$(c[0]+i).value});o.types.push(x)}return o}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function update(){var u=$('areaUnit').value==='ft2'?'ft²':'m²';$('hArea').textContent='Area per unit ('+u+')';$('hRev').textContent='Revenue per '+u;
+var r=C.calculate(read()),tb=$('rtbl').tBodies[0],tf=$('rtbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^type\d/.test(e)?'unit type '+e.slice(4)+' (whole units above 0, an area above 0, occupied units no more than the units and rents of 0 or more)':e==='targetPct'?'the target occupancy (0 to 100%, or leave it empty)':e==='areaUnit'?'the area unit':'the unit types (at least one)'}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oPhys').textContent=pc(r.physical);$('lPhys').textContent='Physical occupancy ('+q(r.occupied)+' of '+q(r.units)+' units rented)';
+$('oArea').textContent=pc(r.areaOcc);$('lArea').textContent='Area occupancy ('+q(r.occArea)+' of '+q(r.area)+' '+u+')';
+$('oEcon').textContent=pc(r.economic);$('lEcon').textContent='Economic occupancy (rent roll ÷ '+m(r.potential)+' at street rates)';
+$('oRoll').textContent=m(r.roll);$('lRoll').textContent='Monthly rent roll ('+m(r.rollYear)+' a year; average '+m(r.avgRent)+' a unit)';
+$('oRevArea').textContent=m(r.revPerArea);$('lRevArea').textContent='Revenue per available '+u+' a month ('+m(r.revPerAreaYear)+' a year)';
+$('oVac').textContent=m(r.vacancy);$('lVac').textContent='Vacancy loss a month at street rates ('+q(r.vacant)+' empty units; rate gap '+m(r.gap)+')';
+$('oTarget').textContent=r.target===null?'-':m(r.atTarget);$('lTarget').textContent=r.target===null?'Rent roll at a target occupancy (enter a target)':'Rent roll a month at '+q(r.target)+'% occupancy ('+(r.uplift<0?'':'+')+m(r.uplift)+' a month)';
+r.types.forEach(function(t){row(tb,[t.name,q(t.count),q(t.occupied),pc(t.physical),pc(t.economic),m(t.roll),m(t.vacancy),m(t.gap),m(t.revPerArea)])});
+row(tf,['Total',q(r.units),q(r.occupied),pc(r.physical),pc(r.economic),m(r.roll),m(r.vacancy),m(r.gap),m(r.revPerArea)],true);
+var lo=r.types.slice().sort(function(a,b){return a.physical-b.physical})[0];
+$('note').textContent=(r.types.length>1?lo.name+' has the lowest occupancy ('+pc(lo.physical)+'). ':'')+(r.gap<0?'Some tenants pay more than the street rate, so the rate gap is negative. ':'')+'Revenue per '+u+' counts empty space too. Rent roll is before operating costs, bad debt and any fees. This is an estimate from the figures you entered.'}
+function set(v,keep){if(!keep){$('areaUnit').value=v.areaUnit||'m2';$('targetPct').value=v.targetPct==null?'':v.targetPct}for(var i=0;i<C.MAX;i++){var x=(v.types||[])[i]||{};COLS.forEach(function(c){var val=x[KEYS[c[0]]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({types:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

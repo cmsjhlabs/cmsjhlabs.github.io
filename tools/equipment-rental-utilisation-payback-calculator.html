@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment Rental Utilisation and Payback Calculator</title>
+<meta name="description" content="Free equipment rental calculator: time and dollar utilisation, monthly and annual revenue, payback months, profit over life and break-even days on hire.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/equipment-rental-utilisation-payback-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Equipment Rental Utilisation and Payback Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free equipment rental calculator: time and dollar utilisation, monthly and annual revenue, payback months, profit over life and break-even days on hire.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/equipment-rental-utilisation-payback-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Equipment Rental Utilisation and Payback Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/equipment-rental-utilisation-payback-calculator.html",
+ "description": "Free equipment rental calculator: time and dollar utilisation, monthly and annual revenue, payback months, profit over life and break-even days on hire.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the difference between time and dollar utilisation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Time utilisation is the share of available days an item is out on hire: 12 of 30 days is 40%. Dollar utilisation compares a year of hire revenue with what the item cost: 36,000 / 42,000 = 85.71%. Time utilisation shows demand; dollar utilisation shows whether your rates earn enough for the money tied up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the blended day rate worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hires billed at the weekly rate earn the weekly rate / 7 for each day on hire. With half the days on a 320 day rate and half on a 1,260 weekly rate (180 a day), an average hire day earns 0.5 x 320 + 0.5 x 180 = 250, or 275 with a 10% damage waiver."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does the item take to pay for itself?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the purchase cost by what it clears each month. In the example 12 days at 250 is 3,000 of hire plus 300 of damage waiver, less 450 for repairs and 300 of other costs, leaving 2,550 a month: 42,000 / 2,550 = 16.47 months. The resale value is not counted in payback."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many days on hire does it need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enough to cover the loss in value plus running costs over its life: (42,000 - 14,000 + 750 x 84 months) / (275 x 84) = 91,000 / 23,100 = 3.94 days a month, or 13.13% time utilisation. Anything above that adds profit, before finance costs and tax."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Equipment Rental Utilisation and Payback Calculator</h1>
+<p>Check whether a piece of hire equipment earns its keep. Enter the purchase cost, the day rate and weekly rate with the share of hire days billed weekly, days on hire and days available a month, repair and maintenance and other monthly costs, the damage waiver % you charge on top of hire, the expected life in years and the resale value. The calculator shows time utilisation, monthly and annual revenue, dollar utilisation (annual hire revenue &divide; cost), payback in months, profit a year after depreciation, profit over the life of the item and the break-even days on hire a month. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Equipment rental utilisation and payback calculator">
+<h3>1. The item</h3>
+<div class="grid2">
+<div><label for="cost">Purchase cost</label><input id="cost" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="lifeYears">Expected life (years)</label><input id="lifeYears" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="resale">Resale value at the end of its life</label><input id="resale" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Rates and hire days</h3>
+<div class="grid2">
+<div><label for="dayRate">Day rate</label><input id="dayRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="weekRate">Weekly rate (7 days on hire)</label><input id="weekRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="weeklyPct">Hire days billed at the weekly rate (%)</label><input id="weeklyPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="daysOnHire">Days on hire per month</label><input id="daysOnHire" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="daysAvailable">Days available per month</label><input id="daysAvailable" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="waiverPct">Damage waiver charged (% of hire)</label><input id="waiverPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Running costs per month</h3>
+<div class="grid2">
+<div><label for="maintenance">Repairs and maintenance per month</label><input id="maintenance" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="otherCosts">Other costs per month (insurance, storage, finance)</label><input id="otherCosts" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTime">-</b><span id="lTime">Time utilisation</span></div>
+<div><b id="oMonth">-</b><span id="lMonth">Revenue a month</span></div>
+<div><b id="oYear">-</b><span id="lYear">Revenue a year</span></div>
+<div><b id="oDollar">-</b><span id="lDollar">Dollar utilisation</span></div>
+<div><b id="oPayback">-</b><span id="lPayback">Payback</span></div>
+<div><b id="oLife">-</b><span id="lLife">Profit over its life</span></div>
+<div><b id="oBreak">-</b><span id="lBreak">Break-even days on hire a month</span></div>
+</div>
+<div class="rows"><table id="ptbl"><thead><tr><th>Line</th><th>A month</th><th>A year</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Revenue per day on hire</strong> = day rate &times; (1 &minus; weekly share) + weekly rate &divide; 7 &times; weekly share.</li>
+<li><strong>Hire revenue</strong> = days on hire &times; revenue per day; <strong>damage waiver</strong> = hire &times; waiver %. <strong>Time utilisation</strong> = days on hire &divide; days available.</li>
+<li><strong>Net a month</strong> = hire + waiver &minus; repairs and maintenance &minus; other costs.</li>
+<li><strong>Dollar utilisation</strong> = hire revenue a year (waiver not included) &divide; purchase cost.</li>
+<li><strong>Payback</strong> = purchase cost &divide; net a month. <strong>Depreciation</strong> = (cost &minus; resale) &divide; life; profit a year = net &times; 12 &minus; depreciation.</li>
+<li><strong>Profit over life</strong> = net &times; 12 &times; life + resale &minus; cost. <strong>Break-even days</strong> = (cost &minus; resale + monthly costs &times; months of life) &divide; (revenue per day with waiver &times; months of life).</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A compact excavator costs <strong>42,000</strong> and should last 7 years and sell for 14,000. It hires at <strong>320</strong> a day or <strong>1,260</strong> a week (180 a day), with half the hire days billed weekly, so an average hire day earns <strong>250</strong>. On hire <strong>12</strong> of 30 days a month, time utilisation is <strong>40%</strong>. Hire revenue is 3,000 a month and a 10% damage waiver adds 300, so revenue is <strong>3,300</strong> a month or <strong>39,600</strong> a year. Dollar utilisation is 36,000 &divide; 42,000 = <strong>85.71%</strong>. After 450 of repairs and 300 of other costs it clears <strong>2,550</strong> a month, so it pays back in <strong>16.47</strong> months. Depreciation is 4,000 a year, leaving 26,600 a year, and <strong>186,200</strong> over its life. It breaks even at <strong>3.94</strong> days on hire a month.</p>
+<p class="meta">This is an estimate for planning, not financial or tax advice. It leaves out transport, operator and delivery charges, finance interest unless you add it to other costs, and income tax. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To track a whole fleet item by item and month by month, read <a href="../posts/how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">how to track equipment rental fleet utilisation and revenue in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between time and dollar utilisation?</h3>
+<p>Time utilisation is the share of available days an item is out on hire: 12 of 30 days is 40%. Dollar utilisation compares a year of hire revenue with what the item cost: 36,000 / 42,000 = 85.71%. Time utilisation shows demand; dollar utilisation shows whether your rates earn enough for the money tied up.</p>
+<h3>How is the blended day rate worked out?</h3>
+<p>Hires billed at the weekly rate earn the weekly rate / 7 for each day on hire. With half the days on a 320 day rate and half on a 1,260 weekly rate (180 a day), an average hire day earns 0.5 x 320 + 0.5 x 180 = 250, or 275 with a 10% damage waiver.</p>
+<h3>How long does the item take to pay for itself?</h3>
+<p>Divide the purchase cost by what it clears each month. In the example 12 days at 250 is 3,000 of hire plus 300 of damage waiver, less 450 for repairs and 300 of other costs, leaving 2,550 a month: 42,000 / 2,550 = 16.47 months. The resale value is not counted in payback.</p>
+<h3>How many days on hire does it need to break even?</h3>
+<p>Enough to cover the loss in value plus running costs over its life: (42,000 - 14,000 + 750 x 84 months) / (275 x 84) = 91,000 / 23,100 = 3.94 days a month, or 13.13% time utilisation. Anything above that adds profit, before finance costs and tax.</p>
+<p>To log every hire, return and repair for a whole fleet and see time and dollar utilisation, revenue and payback by item and by month, the <a href="https://jhlabs.gumroad.com/" data-product="rental">Equipment Rental Fleet Utilisation &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">how to track equipment rental fleet utilisation and revenue in Excel</a>, <a href="../posts/straight-line-vs-declining-balance-depreciation-excel.html">straight-line vs declining balance depreciation in Excel</a>, <a href="../posts/preventive-maintenance-schedule-excel-next-due-date-whichever-first.html">a preventive maintenance schedule in Excel</a>, the <a href="depreciation-calculator.html">depreciation calculator</a>, the <a href="maintenance-schedule-calculator.html">maintenance schedule calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, the <a href="investment-return-calculator.html">investment return calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="equiprental-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=EquipRentalCalc,D=C.DEFAULTS,IDS=['cost','lifeYears','resale','dayRate','weekRate','weeklyPct','daysOnHire','daysAvailable','waiverPct','maintenance','otherCosts'],OUT=['oTime','oMonth','oYear','oDollar','oPayback','oLife','oBreak'];
+var LBL={cost:'the purchase cost (more than 0)',lifeYears:'the expected life (more than 0, up to 50 years)',resale:'the resale value (no more than the cost)',dayRate:'the day rate (needed unless every day is billed weekly)',weekRate:'the weekly rate (needed when some days are billed weekly)',weeklyPct:'the weekly share (0 to 100%)',daysOnHire:'the days on hire (0 to 31, no more than the days available)',daysAvailable:'the days available (1 to 31)',waiverPct:'the damage waiver (0 to 50%)',maintenance:'the repairs and maintenance',otherCosts:'the other costs'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function update(){var r=C.calculate(read()),tb=$('ptbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oTime').textContent=pc(r.timeUtil);$('lTime').textContent='Time utilisation ('+q(r.days)+' of '+q(r.daysAvailable)+' days on hire)';
+$('oMonth').textContent=m(r.revenue);$('lMonth').textContent='Revenue a month ('+m(r.perDay)+' a hire day plus '+m(r.waiver)+' damage waiver)';
+$('oYear').textContent=m(r.revenueYear);$('lYear').textContent='Revenue a year ('+m(r.netYear)+' after running costs)';
+$('oDollar').textContent=pc(r.dollarUtil);$('lDollar').textContent='Dollar utilisation ('+m(r.hireYear)+' hire a year ÷ '+m(r.cost)+' cost)';
+$('oPayback').textContent=r.payback===null?'Never':q(r.payback)+' months';$('lPayback').textContent=r.payback===null?'Payback: running costs are more than revenue':'Payback on the purchase cost ('+m(r.net)+' a month'+(r.paybackWithinLife?')':', longer than its life)');
+$('oLife').textContent=m(r.lifeProfit);$('lLife').textContent=(r.lifeProfit<0?'Loss':'Profit')+' over '+q(r.lifeYears)+' years, with resale ('+m(r.profitYear)+' a year after depreciation)';
+$('oBreak').textContent=r.breakEvenDays===null?'-':q(r.breakEvenDays);$('lBreak').textContent='Break-even days on hire a month ('+pc(r.breakEvenUtil)+' time utilisation)';
+[['Hire revenue',r.hire,r.hireYear],['Damage waiver',r.waiver,c2(r.waiver*12)],['Repairs, maintenance and other costs',-r.costs,-r.costsYear],['Net before depreciation',r.net,r.netYear],['Depreciation',-c2(r.depreciation/12),-r.depreciation],[r.profitYear<0?'Loss after depreciation':'Profit after depreciation',c2(r.profitYear/12),r.profitYear]].forEach(function(x){row(tb,[x[0],m(x[1]||0),m(x[2]||0)])});
+$('note').textContent=(r.days<r.breakEvenDays?'At '+q(r.days)+' days a month the item does not cover its loss in value and running costs. ':'')+'Revenue per hire day with waiver is '+m(r.dayGross)+'. This is an estimate from the figures you entered, before finance interest (unless included in other costs) and tax.'}
+function c2(x){return Math.round(x*100)/100}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

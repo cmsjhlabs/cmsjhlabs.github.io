@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Self Storage Occupancy and Rent Roll in Excel</title>
+<meta name="description" content="Track self storage in Excel: a unit-by-unit rent roll, physical, area and economic occupancy, vacancy loss, rate gap and revenue per square metre or foot.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-self-storage-occupancy-rent-roll-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Self Storage Occupancy and Rent Roll in Excel | JH Labs">
+<meta property="og:description" content="Track self storage in Excel: a unit-by-unit rent roll, physical, area and economic occupancy, vacancy loss, rate gap and revenue per square metre or foot.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-self-storage-occupancy-rent-roll-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Self Storage Occupancy and Rent Roll in Excel",
+ "description": "Track self storage in Excel: a unit-by-unit rent roll, physical, area and economic occupancy, vacancy loss, rate gap and revenue per square metre or foot.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-self-storage-occupancy-rent-roll-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for economic occupancy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the rent you actually charge by the rent every unit would bring at the street rate: =SUM(Units[Rent])/SUMPRODUCT(Units[Street rate]). In the example that is 36,012 / 47,300 = 76.14%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count occupied units in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use a Status column with Occupied or Vacant and count it: =COUNTIFS(Units[Status],\"Occupied\") for the whole facility, or add Units[Type],A2 as a second condition for one unit type. 169 of 200 units gives 84.5%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show the rent roll for a past month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep move-in and move-out dates on each unit row and count a unit as occupied in a month if it moved in on or before the month end and has not moved out before the month start: =SUMIFS(Units[Rent charged],Units[Move in],\"<=\"&EOMONTH(A2,0),Units[Move out],\"\")+SUMIFS(Units[Rent charged],Units[Move in],\"<=\"&EOMONTH(A2,0),Units[Move out],\">=\"&A2)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I update the street rates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Whenever you change your advertised rents, usually monthly or when occupancy of a size passes a threshold. Keep the street rate on a Rates sheet by unit type so every unit row picks it up with XLOOKUP and the potential rent updates by itself."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Self Storage Occupancy and Rent Roll in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Self storage occupancy sounds like one number, but owners and managers track at least three. Unit occupancy tells you how many doors are rented. Area occupancy tells you how much of the floor is earning. Economic occupancy tells you how much of the possible rent you actually collect. A facility can be 90% full by units and still be leaving a fifth of its income on the table. An Excel rent roll with one row per unit gives you all three, plus vacancy loss and revenue per square metre or foot, every month.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/self-storage-occupancy-revenue-calculator.html">Self Storage Occupancy and Revenue Calculator</a> works out physical, area and economic occupancy, rent roll, vacancy loss, revenue per m&sup2; or ft&sup2; and the rent roll at a target occupancy for up to 6 unit types.</p></aside>
+
+<h2>The example</h2>
+<p>A facility has <strong>200</strong> units in four sizes. Rents are monthly, and the street rate is today's advertised price for each size.</p>
+<table>
+<thead><tr><th>Unit type</th><th>Units</th><th>Area each (m&sup2;)</th><th>Street rate</th><th>Occupied</th><th>Average achieved rent</th></tr></thead>
+<tbody>
+<tr><td>Small (1.5 x 1.5)</td><td>60</td><td>2.25</td><td>95</td><td>54</td><td>88</td></tr>
+<tr><td>Medium (3 x 3)</td><td>80</td><td>9</td><td>210</td><td>70</td><td>195</td></tr>
+<tr><td>Large (3 x 6)</td><td>40</td><td>18</td><td>360</td><td>31</td><td>340</td></tr>
+<tr><td>Drive-up (3 x 9)</td><td>20</td><td>27</td><td>520</td><td>14</td><td>505</td></tr>
+</tbody>
+</table>
+<p>The achieved rents are lower than the street rates because of move-in discounts and long-standing tenants on older rates. That difference is normal in self storage, but it needs to be measured, because it is income you could collect without renting a single extra unit.</p>
+
+<h2>Step 1: a Rates sheet</h2>
+<p>List each unit type once with its area and street rate in a table called Rates: A type, B area per unit, C street rate. When you change the advertised price, change it here only. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> based on the type column so unit rows can only use a valid type.</p>
+
+<h2>Step 2: the Units sheet (the rent roll)</h2>
+<p>Give every unit its own row in a table called Units (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>): A unit number, B type, C tenant, D move-in date, E move-out date (empty while rented), F rent charged (a month). Then add the calculated columns:</p>
+<pre><code>G2  Status:       =IF(AND(D2&lt;&gt;"",E2=""),"Occupied","Vacant")
+H2  Area:         =XLOOKUP(B2,Rates[Type],Rates[Area])
+I2  Street rate:  =XLOOKUP(B2,Rates[Type],Rates[Street rate])
+J2  Rent:         =IF(G2="Occupied",F2,0)
+K2  Rate gap:     =IF(G2="Occupied",I2-F2,0)</code></pre>
+<p>This is your rent roll: who is in each unit, what they pay and how far below the street rate they are. Filter column K to find tenants due a rent review. See <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a> if you use an older version of Excel.</p>
+
+<h2>Step 3: occupancy by unit type</h2>
+<p>On a Summary sheet, list the four types in column A and count with <a href="sumifs-countifs-multiple-criteria-examples.html">COUNTIFS and SUMIFS</a>:</p>
+<pre><code>B2  Units:         =COUNTIFS(Units[Type],A2)
+C2  Occupied:      =COUNTIFS(Units[Type],A2,Units[Status],"Occupied")
+D2  Physical %:    =IF(B2=0,"",C2/B2)
+E2  Potential:     =SUMIFS(Units[Street rate],Units[Type],A2)
+F2  Rent roll:     =SUMIFS(Units[Rent],Units[Type],A2)
+G2  Economic %:    =IF(E2=0,"",F2/E2)
+H2  Vacancy loss:  =SUMIFS(Units[Street rate],Units[Type],A2,Units[Status],"Vacant")</code></pre>
+<table>
+<thead><tr><th>Type</th><th>Physical %</th><th>Potential</th><th>Rent roll</th><th>Economic %</th><th>Vacancy loss</th></tr></thead>
+<tbody>
+<tr><td>Small</td><td>90.00%</td><td>5,700</td><td>4,752</td><td>83.37%</td><td>570</td></tr>
+<tr><td>Medium</td><td>87.50%</td><td>16,800</td><td>13,650</td><td>81.25%</td><td>2,100</td></tr>
+<tr><td>Large</td><td>77.50%</td><td>14,400</td><td>10,540</td><td>73.19%</td><td>3,240</td></tr>
+<tr><td>Drive-up</td><td>70.00%</td><td>10,400</td><td>7,070</td><td>67.98%</td><td>3,120</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>84.50%</strong></td><td><strong>47,300</strong></td><td><strong>36,012</strong></td><td><strong>76.14%</strong></td><td><strong>9,030</strong></td></tr>
+</tbody>
+</table>
+<p>The totals row uses SUM for the money and divides the totals for the percentages; never average the percentages, because the types have different numbers of units.</p>
+
+<h2>Step 4: area occupancy and revenue per square metre</h2>
+<pre><code>Area occupancy:        =SUMIFS(Units[Area],Units[Status],"Occupied")/SUM(Units[Area])
+Revenue per m2 (month): =SUM(Units[Rent])/SUM(Units[Area])</code></pre>
+<p>In the example the rented units cover 1,687.5 of 2,115 m&sup2;, so area occupancy is <strong>79.79%</strong>, lower than the 84.5% unit figure because the empty units are the big ones. Revenue per available m&sup2; is 36,012 &divide; 2,115 = <strong>17.03</strong> a month, or 204.32 a year. It works the same in square feet; just keep every area in one unit.</p>
+
+<h2>Step 5: where the missing rent goes</h2>
+<p>Potential rent of 47,300 minus the rent roll of 36,012 leaves <strong>11,288</strong> a month. Split it in two: vacancy loss (empty units at street rate) is <strong>9,030</strong>, and the rate gap (<code>=SUM(Units[Rate gap])</code>) is <strong>2,258</strong>. The check is that rent roll + vacancy loss + rate gap = potential rent. Vacancy loss is a marketing and pricing question; the rate gap is a rent review question. Here most of the loss is in large and drive-up units, so that is where a promotion or a price test would pay most.</p>
+
+<h2>Step 6: a target occupancy and the monthly trend</h2>
+<p>To estimate the rent roll at a target, apply it to every type at today's achieved rent: <code>=SUMPRODUCT(B2:B5*Target*F2:F5/C2:C5)</code>. At 92% the example would bill <strong>41,013.60</strong> a month, 5,001.60 more than now. Then keep a Monthly sheet with one row per month and paste the totals at each month end (or calculate them from move-in and move-out dates), and add a line chart of physical and economic occupancy. A widening gap between the two lines means rents are slipping even if units are full. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$G2&lt;0.8</code> highlights the weak sizes.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Reporting only unit occupancy.</strong> Pair it with economic occupancy, or discounts hide behind a full building.</li>
+<li><strong>Averaging percentages.</strong> Divide totals instead.</li>
+<li><strong>Old street rates.</strong> Potential rent is only meaningful at today's advertised prices.</li>
+<li><strong>Counting reserved units as rented.</strong> Use a separate status until the tenant moves in and pays.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for economic occupancy?</h3>
+<p>Divide the rent you actually charge by the rent every unit would bring at the street rate: =SUM(Units[Rent])/SUMPRODUCT(Units[Street rate]). In the example that is 36,012 / 47,300 = 76.14%.</p>
+<h3>How do I count occupied units in Excel?</h3>
+<p>Use a Status column with Occupied or Vacant and count it: =COUNTIFS(Units[Status],"Occupied") for the whole facility, or add Units[Type],A2 as a second condition for one unit type. 169 of 200 units gives 84.5%.</p>
+<h3>How do I show the rent roll for a past month?</h3>
+<p>Keep move-in and move-out dates on each unit row and count a unit as occupied in a month if it moved in on or before the month end and has not moved out before the month start: =SUMIFS(Units[Rent charged],Units[Move in],"&lt;="&amp;EOMONTH(A2,0),Units[Move out],"")+SUMIFS(Units[Rent charged],Units[Move in],"&lt;="&amp;EOMONTH(A2,0),Units[Move out],"&gt;="&amp;A2).</p>
+<h3>How often should I update the street rates?</h3>
+<p>Whenever you change your advertised rents, usually monthly or when occupancy of a size passes a threshold. Keep the street rate on a Rates sheet by unit type so every unit row picks it up with XLOOKUP and the potential rent updates by itself.</p>
+
+<h2>Check a facility in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/self-storage-occupancy-revenue-calculator.html">Self Storage Occupancy and Revenue Calculator</a>. To keep a unit-by-unit rent roll with tenants, move-ins and move-outs and see occupancy and revenue by month in one workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="storage">Self Storage Occupancy, Rent Roll &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The facility, units and rents are an illustrative example. The figures are an estimate for planning and record-keeping, not financial advice.</p>
+
+<aside class="note"><p>Related: <a href="occupancy-rate-adr-revpar-formula.html">occupancy rate, ADR and RevPAR formulas explained</a>, <a href="rental-property-income-expenses-excel-rent-arrears-yield.html">tracking rental income, expenses and yield in Excel</a>, <a href="excel-percentage-formulas-increase-of-total.html">Excel percentage formulas</a>, the <a href="../tools/rental-occupancy-calculator.html">rental occupancy calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
