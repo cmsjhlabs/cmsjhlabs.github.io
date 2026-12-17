@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Delivery and Rideshare Driver Income in Excel</title>
+<meta name="description" content="Track delivery and rideshare driving in Excel: a shift log with earnings, tips, hours and km, vehicle cost per km, net per hour and a tax set-aside estimate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-delivery-rideshare-driver-income-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Delivery and Rideshare Driver Income in Excel | JH Labs">
+<meta property="og:description" content="Track delivery and rideshare driving in Excel: a shift log with earnings, tips, hours and km, vehicle cost per km, net per hour and a tax set-aside estimate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-delivery-rideshare-driver-income-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Delivery and Rideshare Driver Income in Excel",
+ "description": "Track delivery and rideshare driving in Excel: a shift log with earnings, tips, hours and km, vehicle cost per km, net per hour and a tax set-aside estimate.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-delivery-rideshare-driver-income-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should I record for every shift?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The date, the app, online hours, trips, kilometres driven (including to the first pickup and back home), earnings, tips, incentives, and tolls or parking. Everything else, from vehicle cost to net per hour, can be calculated from those nine columns."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which formula gives the vehicle cost per km?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On a Settings sheet: =B1*B2/100+B3+B4, where B1 is the fuel price per litre, B2 litres per 100 km, B3 maintenance per km and B4 depreciation per km. With 1.90, 7.5, 0.06 and 0.10 that is 0.3025 a km. Each shift's vehicle cost is then =ROUND(F2*Settings!$B$5,2)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which app or time of day pays best?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use AVERAGEIFS or a pivot table on the net per hour column. For example =SUMIFS(N:N,B:B,\"App A\")/SUMIFS(C:C,B:B,\"App A\") gives the net per hour for one app across all shifts, which is fairer than averaging each shift's hourly rate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the tax set-aside the tax I will owe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is an estimate to keep money aside as you go. What you owe depends on your total income, the costs you are allowed to claim and the rules where you live. Keep the shift log and your receipts so the real figures are easy to work out at the end of the year."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Delivery and Rideshare Driver Income in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Driving for delivery and rideshare apps pays every week, but the app screen only shows half the story. It shows what you were paid, not what the car cost you to earn it. A simple Excel workbook fixes that: one row per shift, one settings block for your car, and a few formulas that turn the totals into net pay per hour, per kilometre and per trip. This guide builds it and checks it against one real-looking week.</p>
+
+<aside class="note"><p><strong>Just want the numbers for one week?</strong> The free <a href="../tools/delivery-rideshare-driver-earnings-calculator.html">Delivery and Rideshare Driver Earnings Calculator</a> takes your pay, hours, trips and kilometres and gives the net per hour, per km, per trip, a tax set-aside and a yearly projection.</p></aside>
+
+<h2>The example week</h2>
+<p>Over five shifts a driver logged <strong>38 online hours</strong>, <strong>95 trips</strong> and <strong>760 km</strong>. The apps paid <strong>820</strong> in earnings, <strong>145</strong> in tips and <strong>60</strong> in incentives, and the driver paid <strong>24</strong> in tolls and parking. Fuel is <strong>1.90</strong> a litre, the car uses <strong>7.5 L/100 km</strong>, and the driver allows <strong>0.06</strong> a km for maintenance and <strong>0.10</strong> a km for depreciation. They set aside <strong>20%</strong> of net for tax.</p>
+
+<h2>Step 1: the Settings sheet</h2>
+<p>Put the car's numbers in one place so every shift uses the same rates:</p>
+<pre><code>A1 Fuel price per litre    B1 1.90
+A2 Litres per 100 km       B2 7.5
+A3 Maintenance per km      B3 0.06
+A4 Depreciation per km     B4 0.10
+A5 Vehicle cost per km     B5 =B1*B2/100+B3+B4
+A6 Tax set-aside %         B6 20%</code></pre>
+<p>B5 gives 1.90 &times; 7.5 &divide; 100 = 0.1425 for fuel, plus 0.06 and 0.10, so <strong>0.3025</strong> a km. To estimate maintenance, divide a year of servicing, tyres and repairs by the kilometres driven that year. For depreciation, take (price paid &minus; expected resale value) &divide; kilometres you expect to drive; the <a href="how-much-does-it-cost-to-own-a-car-formula.html">cost of owning a car guide</a> walks through it, and the <a href="fuel-consumption-formula-l-100km-mpg.html">fuel consumption guide</a> shows how to measure L/100 km from fill-ups.</p>
+
+<h2>Step 2: the Shifts sheet</h2>
+<p>One row per shift, with these input columns: A date, B app, C online hours, D trips, E km, F earnings, G tips, H incentives, I tolls and parking. Turn it into a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) and use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the app so the names stay consistent. Then add the formula columns:</p>
+<pre><code>J2  Gross:          =F2+G2+H2
+K2  Vehicle cost:   =ROUND(E2*Settings!$B$5,2)
+L2  Net:            =J2-K2-I2
+M2  Net per hour:   =IF(C2&gt;0,ROUND(L2/C2,2),"")
+N2  Net per km:     =IF(E2&gt;0,ROUND(L2/E2,2),"")
+O2  Net per trip:   =IF(D2&gt;0,ROUND(L2/D2,2),"")
+P2  Set-aside:      =IF(L2&gt;0,ROUND(L2*Settings!$B$6,2),0)
+Q2  After set-aside: =L2-P2</code></pre>
+<p>Count kilometres from when you leave home to when you get back, not only the paid part of each trip. Driving to the first pickup and back home is still wear on the car.</p>
+
+<h2>Step 3: the weekly summary</h2>
+<p>Add up the week with SUMIFS on the date column (the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a> explains the pattern). With the week's Monday in A2:</p>
+<pre><code>=SUMIFS(Shifts!J:J,Shifts!A:A,"&gt;="&amp;A2,Shifts!A:A,"&lt;"&amp;A2+7)</code></pre>
+<p>Repeat for hours, trips, km, vehicle cost, tolls and net. Then work out the rates from the totals, not by averaging each shift's rate. For the example week:</p>
+<table>
+<thead><tr><th>Line</th><th>Week</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Gross</td><td>1,025.00</td><td>820 + 145 + 60</td></tr>
+<tr><td>Fuel</td><td>108.30</td><td>760 &times; 0.1425</td></tr>
+<tr><td>Maintenance</td><td>45.60</td><td>760 &times; 0.06</td></tr>
+<tr><td>Depreciation</td><td>76.00</td><td>760 &times; 0.10</td></tr>
+<tr><td>Tolls and parking</td><td>24.00</td><td>receipts</td></tr>
+<tr><td>Net</td><td>771.10</td><td>1,025 &minus; 253.90</td></tr>
+<tr><td>Tax set-aside (20%)</td><td>154.22</td><td>771.10 &times; 20%</td></tr>
+<tr><td>After set-aside</td><td>616.88</td><td>771.10 &minus; 154.22</td></tr>
+</tbody>
+</table>
+<p>The rates follow: net per hour is 771.10 &divide; 38 = <strong>20.29</strong>, against 26.97 if you only looked at gross. Net per km is <strong>1.01</strong> and net per trip <strong>8.12</strong>. Vehicle costs and tolls took 24.8% of what the apps paid, which is why the gross figure flatters every shift.</p>
+
+<h2>Step 4: compare apps, days and hours</h2>
+<p>The most useful question the log answers is where your time pays best. Net per hour by app:</p>
+<pre><code>=ROUND(SUMIFS(Shifts!L:L,Shifts!B:B,A2)/SUMIFS(Shifts!C:C,Shifts!B:B,A2),2)</code></pre>
+<p>Add a weekday column with <code>=TEXT(A2,"ddd")</code> and use the same formula by day, or build a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> with app and weekday as rows and the sums of net and hours as values. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> on column M can colour any shift that paid less than your target hourly rate.</p>
+
+<h2>Step 5: a yearly projection</h2>
+<p>Multiply a typical week by the weeks you expect to drive: <code>=ROUND(B10*48,2)</code>. For the example, 771.10 &times; 48 = <strong>37,012.80</strong> net, or 29,610.24 after the set-aside. Use the average of your last eight or so weeks rather than one good week, and leave out weeks you will not drive for holidays or repairs. The <a href="freelance-income-tax-set-aside-excel.html">tax set-aside guide</a> shows how to move the money aside as it comes in.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only fuel.</strong> In the example, maintenance and depreciation were 121.60 of the 229.90 vehicle cost, more than the fuel.</li>
+<li><strong>Using paid kilometres only.</strong> Empty kilometres between jobs cost the same as paid ones.</li>
+<li><strong>Using driving time instead of online time.</strong> Time spent waiting for a request is still time you are working.</li>
+<li><strong>Averaging shift rates.</strong> A two-hour shift at 30 an hour and an eight-hour shift at 15 do not average 22.50; divide total net by total hours.</li>
+<li><strong>Forgetting insurance and phone costs.</strong> Add them as a weekly line if you want the net to include them.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should I record for every shift?</h3>
+<p>The date, the app, online hours, trips, kilometres driven (including to the first pickup and back home), earnings, tips, incentives, and tolls or parking. Everything else, from vehicle cost to net per hour, can be calculated from those nine columns.</p>
+<h3>Which formula gives the vehicle cost per km?</h3>
+<p>On a Settings sheet: =B1*B2/100+B3+B4, where B1 is the fuel price per litre, B2 litres per 100 km, B3 maintenance per km and B4 depreciation per km. With 1.90, 7.5, 0.06 and 0.10 that is 0.3025 a km. Each shift's vehicle cost is then =ROUND(F2*Settings!$B$5,2).</p>
+<h3>How do I see which app or time of day pays best?</h3>
+<p>Use AVERAGEIFS or a pivot table on the net per hour column. For example =SUMIFS(N:N,B:B,"App A")/SUMIFS(C:C,B:B,"App A") gives the net per hour for one app across all shifts, which is fairer than averaging each shift's hourly rate.</p>
+<h3>Is the tax set-aside the tax I will owe?</h3>
+<p>No. It is an estimate to keep money aside as you go. What you owe depends on your total income, the costs you are allowed to claim and the rules where you live. Keep the shift log and your receipts so the real figures are easy to work out at the end of the year.</p>
+
+<h2>Check a week in seconds</h2>
+<p>To check one week or shift without building the workbook, use the free <a href="../tools/delivery-rideshare-driver-earnings-calculator.html">Delivery and Rideshare Driver Earnings Calculator</a>. To keep every shift, app, kilometre and expense in one place with weekly and monthly totals, the <a href="https://jhlabs.gumroad.com/" data-product="driver">Delivery &amp; Rideshare Driver Income Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The pay, costs and rates are an illustrative example. Net pay and the tax set-aside are estimates; check your own records and the tax rules where you live.</p>
+
+<aside class="note"><p>Related: <a href="business-expense-mileage-tracker-excel-tax-time.html">a business mileage tracker in Excel</a>, <a href="fuel-consumption-formula-l-100km-mpg.html">fuel consumption formulas</a>, <a href="how-much-does-it-cost-to-own-a-car-formula.html">the cost of owning a car</a>, <a href="freelance-income-tax-set-aside-excel.html">a freelance tax set-aside</a>, the <a href="../tools/fuel-cost-calculator.html">fuel cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

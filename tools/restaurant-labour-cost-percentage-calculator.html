@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Labour Cost % Calculator (with Prime Cost)</title>
+<meta name="description" content="Free restaurant labour cost % calculator: labour cost with on-costs, labour %, prime cost %, sales per labour hour, spend per cover and hours to add or cut.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/restaurant-labour-cost-percentage-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Restaurant Labour Cost % Calculator (with Prime Cost) | JH Labs">
+<meta property="og:description" content="Free restaurant labour cost % calculator: labour cost with on-costs, labour %, prime cost %, sales per labour hour, spend per cover and hours to add or cut.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/restaurant-labour-cost-percentage-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Restaurant Labour Cost % Calculator (with Prime Cost)",
+ "url": "https://cmsjhlabs.github.io/tools/restaurant-labour-cost-percentage-calculator.html",
+ "description": "Free restaurant labour cost % calculator: labour cost with on-costs, labour %, prime cost %, sales per labour hour, spend per cover and hours to add or cut.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate labour cost percentage for a restaurant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the hours for each role times the hourly rate, plus on-costs such as payroll tax, holiday pay and retirement contributions, then divide by sales for the same period. A day with 80 staff hours costing 2,404.26 including on-costs, against 8,000.00 of sales, has a labour cost of 2,404.26 / 8,000.00 = 30.1% of sales."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is prime cost and why does it matter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Prime cost is labour plus the cost of food and drink, the two biggest costs you control day to day. In the example, 2,200.00 of food and 560.00 of beverage purchases make 2,760.00, so prime cost is 2,404.26 + 2,760.00 = 5,164.26, or 64.6% of 8,000.00 of sales. Many operators watch it against a target, because a cheap roster does not help if food cost is running high, and the other way round."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many hours should I cut to hit my labour target?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the labour cost the target allows, then divide the difference by your average cost per hour. A 28% target on 8,000.00 of sales allows 2,240.00. The roster costs 2,404.26, which is 164.26 over, and the average hour costs 2,404.26 / 80 = 30.05, so cutting about 164.26 / 30.05 = 5.5 hours brings it to target. If you are under target, the same sum shows how many hours you could add."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is sales per labour hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sales per labour hour is sales divided by all the staff hours worked: 8,000.00 / 80 = 100.00 in the example. It shows how productive a shift was, and unlike labour % it does not move when pay rates change, so it is useful for comparing days. Spend per cover, sales divided by guests, is 8,000.00 / 180 = 44.44."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Restaurant Labour Cost % Calculator</h1>
+<p>Check whether a day or a week of rostered hours fits your sales. Enter the sales and covers, the hours worked by up to 6 roles with each hourly rate and on-cost percentage (payroll tax, holiday pay, retirement contributions and similar), the food and beverage purchases for the same period, and your targets for labour % and prime cost %. The calculator gives the labour cost, labour %, prime cost %, sales per labour hour, spend per cover and how many hours you could add or would need to cut to hit the labour target. It works in any currency.</p>
+<section class="tool" aria-label="Restaurant labour cost percentage calculator">
+<h3>1. Sales</h3>
+<div class="grid2">
+<div><label for="period">Period</label><select id="period"><option value="day">One day</option><option value="week">One week</option></select></div>
+<div><label for="sales">Sales (before tax)</label><input id="sales" type="number" min="0" step="any" inputmode="decimal" value="8000"></div>
+<div><label for="covers">Covers (guests served)</label><input id="covers" type="number" min="0" step="any" inputmode="decimal" value="180"></div>
+</div>
+<h3>2. Staff hours by role (up to 6)</h3>
+<p class="meta">On-cost % is what you pay on top of the hourly rate, such as payroll tax, holiday pay and retirement contributions. Leave a row empty to skip it.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Role</th><th>Hours</th><th>Hourly rate</th><th>On-cost %</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear roles</button>
+<h3>3. Purchases and targets</h3>
+<div class="grid2">
+<div><label for="food">Food purchases</label><input id="food" type="number" min="0" step="any" inputmode="decimal" value="2200"></div>
+<div><label for="beverage">Beverage purchases</label><input id="beverage" type="number" min="0" step="any" inputmode="decimal" value="560"></div>
+<div><label for="targetLabour">Target labour % of sales</label><input id="targetLabour" type="number" min="0" step="any" inputmode="decimal" value="28"></div>
+<div><label for="targetPrime">Target prime cost % of sales</label><input id="targetPrime" type="number" min="0" step="any" inputmode="decimal" value="62"></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oLabour">-</b><span id="lLabour">Labour cost</span></div>
+<div><b id="oPct">-</b><span id="lPct">Labour % of sales</span></div>
+<div><b id="oPrime">-</b><span id="lPrime">Prime cost %</span></div>
+<div><b id="oSplh">-</b><span id="lSplh">Sales per labour hour</span></div>
+<div><b id="oCover">-</b><span id="lCover">Spend per cover</span></div>
+<div><b id="oHours">-</b><span id="lHours">Hours to hit the labour target</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Role</th><th>Hours</th><th>Rate with on-costs</th><th>Labour cost</th><th>Share of labour</th><th>% of sales</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Role cost</strong> = hours &times; hourly rate &times; (1 + on-cost %). <strong>Labour cost</strong> is the total for all roles, and <strong>labour %</strong> = labour cost &divide; sales.</li>
+<li><strong>Cost of goods</strong> = food purchases + beverage purchases. <strong>Prime cost</strong> = labour cost + cost of goods, and <strong>prime cost %</strong> = prime cost &divide; sales.</li>
+<li><strong>Sales per labour hour</strong> = sales &divide; total hours. <strong>Spend per cover</strong> = sales &divide; covers.</li>
+<li><strong>Hours to hit the target</strong> = (sales &times; target labour % &minus; labour cost) &divide; average labour cost per hour. A positive number is hours you could add; a negative one is hours to cut. The prime cost target is checked the same way, using the labour left after cost of goods.</li>
+<li>Use sales before tax, and purchases for the same day or week. Purchases are a stand-in for food cost: over a week or a month they come close to what you used, but a single day can swing with deliveries.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A busy Saturday takes <strong>8,000.00</strong> from 180 covers. Six roles work 80 hours: the head chef 10 hours at 32.00 with 15% on-costs costs 368.00, the cooks 460.00, kitchen hands 295.68, floor staff 645.12, bar staff 232.96 and the manager 402.50, so labour is <strong>2,404.26</strong>, or <strong>30.1%</strong> of sales. Food and beverage purchases of 2,760.00 take prime cost to 5,164.26, <strong>64.6%</strong> of sales. The day made <strong>100.00</strong> of sales per labour hour and <strong>44.44</strong> per cover. A 28% labour target allows 2,240.00, so the roster is 164.26 over: at an average of 30.05 an hour, that is about <strong>5.5 hours to cut</strong>. Against a 62% prime cost target, labour could be at most 2,200.00, about 6.8 hours less.</p>
+<p class="meta">This is an estimate built from the figures you enter. It does not check award or minimum wage rules, breaks or overtime rates, and your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log every trading day and see weekday averages and monthly totals, read <a href="../posts/how-to-track-restaurant-labour-cost-percentage-excel.html">how to track restaurant labour cost percentage in Excel</a>. The <a href="food-cost-calculator.html">food cost calculator</a> prices a single dish, and the <a href="employee-cost-calculator.html">employee cost calculator</a> helps you set an on-cost %.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate labour cost percentage for a restaurant?</h3>
+<p>Add up the hours for each role times the hourly rate, plus on-costs such as payroll tax, holiday pay and retirement contributions, then divide by sales for the same period. A day with 80 staff hours costing 2,404.26 including on-costs, against 8,000.00 of sales, has a labour cost of 2,404.26 / 8,000.00 = 30.1% of sales.</p>
+<h3>What is prime cost and why does it matter?</h3>
+<p>Prime cost is labour plus the cost of food and drink, the two biggest costs you control day to day. In the example, 2,200.00 of food and 560.00 of beverage purchases make 2,760.00, so prime cost is 2,404.26 + 2,760.00 = 5,164.26, or 64.6% of 8,000.00 of sales. Many operators watch it against a target, because a cheap roster does not help if food cost is running high, and the other way round.</p>
+<h3>How many hours should I cut to hit my labour target?</h3>
+<p>Work out the labour cost the target allows, then divide the difference by your average cost per hour. A 28% target on 8,000.00 of sales allows 2,240.00. The roster costs 2,404.26, which is 164.26 over, and the average hour costs 2,404.26 / 80 = 30.05, so cutting about 164.26 / 30.05 = 5.5 hours brings it to target. If you are under target, the same sum shows how many hours you could add.</p>
+<h3>What is sales per labour hour?</h3>
+<p>Sales per labour hour is sales divided by all the staff hours worked: 8,000.00 / 80 = 100.00 in the example. It shows how productive a shift was, and unlike labour % it does not move when pay rates change, so it is useful for comparing days. Spend per cover, sales divided by guests, is 8,000.00 / 180 = 44.44.</p>
+<p>To log daily covers, sales, purchases and staff hours by role, with labour %, prime cost %, weekday averages and monthly summaries in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="restlabor">Restaurant Daily Sales &amp; Labour Cost Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-restaurant-labour-cost-percentage-excel.html">how to track restaurant labour cost percentage in Excel</a>, the <a href="tip-pool-calculator.html">tip pool calculator</a>, the <a href="par-level-calculator.html">par level calculator</a>, <a href="../posts/employee-shift-schedule-excel-overnight-hours-labour-cost.html">an employee shift schedule with labour cost in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="restaurant-labour-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=RestaurantLabourCalc,D=C.DEFAULTS,IDS=['period','sales','covers','food','beverage','targetLabour','targetPrime'],OUT=['oLabour','oPct','oPrime','oSplh','oCover','oHours'];
+var LBL={sales:'the sales (more than 0)',covers:'the covers (0 or more)',food:'the food purchases (0 or more)',beverage:'the beverage purchases (0 or more)',targetLabour:'the labour target (0.1 to 100%)',targetPrime:'the prime cost target (0.1 to 200%)',roles:'the staff hours (at least one role with hours)'};
+var COLS=[['n','text','role'],['h','number','hours'],['r','number','hourly rate'],['o','number','on-cost %']],KEYS={n:'name',h:'hours',r:'rate',o:'oncost'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+'%'}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.type=x[1];if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}inp.id=x[0]+i;inp.setAttribute('aria-label','Role '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={roles:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[KEYS[c[0]]]=$(c[0]+i).value});o.roles.push(x)}return o}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function hrs(h){return q(Math.abs(h))+(Math.abs(h)===1?' hour':' hours')}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^role\d/.test(e)?'role '+e.slice(4)+' (hours, rate and on-cost of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var per=r.period==='week'?'week':'day';
+$('oLabour').textContent=f(r.labour);$('lLabour').textContent='Labour cost per '+per+' ('+q(r.hours)+' hours, '+f(r.costPerHour)+' an hour)';
+$('oPct').textContent=p(r.labourPct);$('lPct').textContent=r.targetLabour==null?'Labour % of sales':'Labour % of sales (target '+q(r.targetLabour)+'%, '+(r.labourTarget.over?'over':'within')+')';
+$('oPrime').textContent=p(r.primePct);$('lPrime').textContent='Prime cost % ('+f(r.prime)+', cost of goods '+p(r.cogsPct)+')';
+$('oSplh').textContent=f(r.splh);$('lSplh').textContent='Sales per labour hour';
+$('oCover').textContent=f(r.perCover);$('lCover').textContent=r.perCover==null?'Spend per cover (enter the covers)':'Spend per cover ('+q(r.covers)+' covers)';
+if(r.labourTarget==null){$('oHours').textContent='-';$('lHours').textContent='Hours to hit the labour target (enter a target)'}
+else{var h=r.labourTarget.hours;$('oHours').textContent=(h>0?'+':'')+q(h);$('lHours').textContent=h<0?'Hours to cut to reach '+q(r.targetLabour)+'% ('+f(-r.labourTarget.gap)+' over)':'Hours you could add at '+q(r.targetLabour)+'% ('+f(r.labourTarget.gap)+' to spare)'}
+r.roles.forEach(function(o){row(tb,[o.name,q(o.hours),f(o.loaded),f(o.cost),p(o.share),p(o.pctSales)])});
+row(tf,['All roles',q(r.hours),f(r.costPerHour)+' avg',f(r.labour),'100.0%',p(r.labourPct)],true);
+row(tf,['Food and beverage','','',f(r.cogs),'',p(r.cogsPct)],true);row(tf,['Prime cost','','',f(r.prime),'',p(r.primePct)],true);
+var pt=r.primeTarget,n='The biggest labour cost is '+r.top.name+' at '+f(r.top.cost)+' ('+p(r.top.share)+'). ';
+if(pt)n+=pt.over?'Prime cost is '+f(-pt.gap)+' over the '+q(r.targetPrime)+'% target: with this cost of goods, labour could be at most '+f(pt.maxLabour)+', about '+hrs(pt.hours)+' less. ':'Prime cost is '+f(pt.gap)+' under the '+q(r.targetPrime)+'% target. ';
+$('note').textContent=n+'This is an estimate from the figures you entered.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.roles||[])[i]||{};COLS.forEach(function(c){var val=x[KEYS[c[0]]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({roles:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

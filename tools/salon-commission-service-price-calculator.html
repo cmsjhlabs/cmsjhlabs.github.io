@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Commission and Service Price Calculator</title>
+<meta name="description" content="Free salon commission calculator: service revenue, product cost, stylist commission on services and retail, salon profit and a chair rent comparison.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/salon-commission-service-price-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Salon Commission and Service Price Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free salon commission calculator: service revenue, product cost, stylist commission on services and retail, salon profit and a chair rent comparison.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/salon-commission-service-price-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Salon Commission and Service Price Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/salon-commission-service-price-calculator.html",
+ "description": "Free salon commission calculator: service revenue, product cost, stylist commission on services and retail, salon profit and a chair rent comparison.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate a stylist's commission?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the stylist's service revenue by the service commission %, and their retail sales by the retail commission %. In the example Alex takes 1,730 a week in services and sells 200 of retail; at 40% and 10% that is 692 + 20 = 712 of commission. Some salons take the product cost off first: (1,730 - 153) x 40% = 630.80."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is commission or chair rent better for a stylist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Compare what the stylist keeps each way. Renting, Alex keeps the 1,730 of services less 153 of product, plus the retail margin of 100, less 50 of other costs and 300 of rent: 1,327, against 712 on commission. Renting only pays more while the column stays busy: the break-even rent here is 915 a week, and a renter carries quiet weeks, insurance and their own marketing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out revenue per hour for a salon service?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the price by the minutes and multiply by 60. A 65 cut and style that takes 60 minutes earns 65 an hour; a 40 blow-dry in 45 minutes earns 53.33. Across the whole example, 3,300 of services over 53 booked hours is 62.26 an hour. Use the figure to spot services that tie up a chair for too little."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the salon keep after commission?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Salon gross profit = services + retail - product cost - retail stock cost - commission. For the example: 3,300 + 320 - 309 - 160 - 1,352 = 1,799 a week, before rent, wages for other staff, power and other overheads. If both stylists rented chairs at 300 instead, the salon would take 600 in rent."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Salon Commission and Service Price Calculator</h1>
+<p>Work out what each service earns, what each stylist is owed and what the salon keeps. List up to 12 services with the stylist who does them, the price, the time it takes, the product cost per service and how many are booked a week. Add each stylist's retail sales, the commission rates on services and retail and, if you want to compare, a weekly chair rent. The calculator gives service revenue, product cost, commission owed per stylist, salon gross profit and revenue per hour, plus what each stylist would keep renting a chair instead and the rent at which the two come out even. It works in any currency for hair, beauty, nail and barber businesses.</p>
+<section class="tool" aria-label="Salon commission calculator">
+<h3>1. Stylists (up to 6)</h3>
+<div class="rows"><table id="stys"><thead><tr><th>#</th><th>Stylist</th><th>Retail sales per week</th></tr></thead><tbody></tbody></table></div>
+<h3>2. Services (up to 12)</h3>
+<p class="meta">One row per service and stylist. Leave a row empty to skip it.</p>
+<div class="rows"><table id="svcs"><thead><tr><th>Service</th><th>Stylist</th><th>Price</th><th>Minutes</th><th>Product cost</th><th>Booked per week</th></tr></thead><tbody></tbody></table></div>
+<h3>3. Commission and chair rent</h3>
+<div class="grid2">
+<div><label for="servicePct">Commission % on services</label><input id="servicePct" type="number" min="0" step="any" inputmode="decimal" value="40"></div><div><label for="retailPct">Commission % on retail</label><input id="retailPct" type="number" min="0" step="any" inputmode="decimal" value="10"></div>
+<div><label for="base">Service commission is paid on</label><select id="base"><option value="price">The service price</option><option value="net">The price less product cost</option></select></div>
+<div><label for="retailCostPct">Retail stock cost (% of retail sales)</label><input id="retailCostPct" type="number" min="0" step="any" inputmode="decimal" value="50"></div><div><label for="chairRent">Chair rent per week (to compare)</label><input id="chairRent" type="number" min="0" step="any" inputmode="decimal" value="300"></div><div><label for="renterCosts">Other weekly costs a renter pays</label><input id="renterCosts" type="number" min="0" step="any" inputmode="decimal" value="50"></div>
+</div>
+<button type="button" id="clear">Clear services</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oRev">-</b><span id="lRev">Service revenue per week</span></div>
+<div><b id="oComm">-</b><span id="lComm">Commission owed</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Salon gross profit</span></div>
+<div><b id="oHour">-</b><span id="lHour">Revenue per hour</span></div>
+<div><b id="oProd">-</b><span id="lProd">Product cost</span></div>
+<div><b id="oRent">-</b><span id="lRent">Chair rent income instead</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Stylist</th><th>Booked</th><th>Hours</th><th>Services</th><th>Retail</th><th>Commission</th><th>Per hour</th><th>Renting instead</th><th>Better by</th><th>Break-even rent</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="stbl"><thead><tr><th>Service</th><th>Stylist</th><th>Per week</th><th>Revenue</th><th>Product</th><th>Price less product</th><th>Revenue per hour</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Service revenue</strong> = price &times; bookings per week; <strong>product cost</strong> = product cost per service &times; bookings.</li>
+<li><strong>Commission owed</strong> = service revenue (or revenue less product cost) &times; service %, plus retail sales &times; retail %.</li>
+<li><strong>Salon gross profit</strong> = services + retail &minus; product cost &minus; retail stock cost &minus; commission, before rent, other wages and overheads.</li>
+<li><strong>Revenue per hour</strong> = service revenue &divide; (minutes &times; bookings &divide; 60).</li>
+<li><strong>Renting instead</strong> = services &minus; product cost + retail &minus; retail stock cost &minus; other renter costs &minus; chair rent. <strong>Break-even rent</strong> is the rent at which renting and commission pay the stylist the same.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Alex does 12 cuts and styles at 65, 10 short cuts at 35 and 5 full colours at 120 a week: <strong>1,730</strong> of services over 27 hours, using 153 of product. Riley does 10 cuts and styles, 4 highlights at 150 and 8 blow-dries at 40: <strong>1,570</strong> over 26 hours, with 156 of product. At 40% on services and 10% on retail, Alex is owed 692 + 20 = <strong>712</strong> and Riley 628 + 12 = <strong>640</strong>, so <strong>1,352</strong> in all. The salon takes 3,300 of services and 320 of retail, and keeps 3,620 &minus; 309 &minus; 160 &minus; 1,352 = <strong>1,799</strong> before overheads. Services earn <strong>62.26</strong> an hour of chair time. Renting a chair at 300 with 50 of other costs, Alex would keep <strong>1,327</strong> and Riley 1,124; the break-even rents are 915 and 784.</p>
+<p class="meta">The results are estimates for a typical week from the figures you enter, before tax and the salon's other overheads. Busy and quiet weeks will differ, and employment and rental rules vary by place. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log clients, services and commission week by week, read <a href="../posts/how-to-track-salon-clients-services-commission-excel.html">how to track salon clients, services and commission in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate a stylist's commission?</h3>
+<p>Multiply the stylist's service revenue by the service commission %, and their retail sales by the retail commission %. In the example Alex takes 1,730 a week in services and sells 200 of retail; at 40% and 10% that is 692 + 20 = 712 of commission. Some salons take the product cost off first: (1,730 - 153) x 40% = 630.80.</p>
+<h3>Is commission or chair rent better for a stylist?</h3>
+<p>Compare what the stylist keeps each way. Renting, Alex keeps the 1,730 of services less 153 of product, plus the retail margin of 100, less 50 of other costs and 300 of rent: 1,327, against 712 on commission. Renting only pays more while the column stays busy: the break-even rent here is 915 a week, and a renter carries quiet weeks, insurance and their own marketing.</p>
+<h3>How do I work out revenue per hour for a salon service?</h3>
+<p>Divide the price by the minutes and multiply by 60. A 65 cut and style that takes 60 minutes earns 65 an hour; a 40 blow-dry in 45 minutes earns 53.33. Across the whole example, 3,300 of services over 53 booked hours is 62.26 an hour. Use the figure to spot services that tie up a chair for too little.</p>
+<h3>What does the salon keep after commission?</h3>
+<p>Salon gross profit = services + retail - product cost - retail stock cost - commission. For the example: 3,300 + 320 - 309 - 160 - 1,352 = 1,799 a week, before rent, wages for other staff, power and other overheads. If both stylists rented chairs at 300 instead, the salon would take 600 in rent.</p>
+<p>To keep clients, appointments, services, retail sales and commission in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="salon">Hair &amp; Beauty Salon Client &amp; Service Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-salon-clients-services-commission-excel.html">how to track salon clients, services and commission in Excel</a>, <a href="../posts/sales-commission-calculator-excel-tiered-marginal-retroactive.html">a sales commission calculator in Excel</a>, <a href="../posts/markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, the <a href="sales-commission-calculator.html">sales commission calculator</a>, the <a href="tip-pool-calculator.html">tip pool calculator</a>, the <a href="session-package-calculator.html">session package calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="salon-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=SalonCalc,D=C.DEFAULTS,IDS=['servicePct','retailPct','base','retailCostPct','chairRent','renterCosts'],OUT=['oRev','oComm','oProfit','oHour','oProd','oRent'];
+var LBL={servicePct:'the commission % on services (0 to 100)',retailPct:'the commission % on retail (0 to 100)',base:'what commission is paid on',retailCostPct:'the retail stock cost % (0 to 100)',chairRent:'the chair rent (0 or more)',renterCosts:'the other renter costs (0 or more)',services:'the services (enter at least one service with a price and bookings)'};
+var SC=[['sn','text','name','name'],['sr','number','retail','retail sales per week']],VC=[['vn','text','name','name'],['vs','select','stylist','stylist'],['vp','number','price','price'],['vm','number','minutes','minutes'],['vc','number','product','product cost'],['vw','number','perWeek','booked per week']];
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function build(tb,n,cols,what,num){for(var i=0;i<n;i++){var tr=document.createElement('tr');if(num){var th=document.createElement('td');th.textContent=i+1;tr.appendChild(th)}cols.forEach(function(c){var td=document.createElement('td'),inp=document.createElement(c[1]==='select'?'select':'input');inp.id=c[0]+i;
+if(c[1]==='select'){for(var k=1;k<=C.MAXSTY;k++){var o=document.createElement('option');o.value=k;o.textContent=k;inp.appendChild(o)}}else inp.type=c[1];
+inp.setAttribute('aria-label',what+' '+(i+1)+' '+c[3]);if(c[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}}
+build($('stys').tBodies[0],C.MAXSTY,SC,'Stylist',true);build($('svcs').tBodies[0],C.MAX,VC,'Service');
+function names(){for(var i=0;i<C.MAX;i++){var s=$('vs'+i);for(var k=0;k<C.MAXSTY;k++){var n=$('sn'+k).value.trim();s.options[k].textContent=(k+1)+(n?' '+n:'')}}}
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function read(){var o={stylists:[],services:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAXSTY;i++){var x={};SC.forEach(function(c){x[c[2]]=$(c[0]+i).value});o.stylists.push(x)}
+for(i=0;i<C.MAX;i++){var y={};VC.forEach(function(c){y[c[2]]=$(c[0]+i).value});o.services.push(y)}return o}
+function update(){names();var r=C.calculate(read()),a=$('tbl').tBodies[0],af=$('tbl').tFoot,sb=$('stbl').tBodies[0];a.innerHTML='';af.innerHTML='';sb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^service\d/.test(e)?'service '+e.slice(7)+' (a price and bookings per week of 0 or more)':/^stylist\d/.test(e)?'stylist '+e.slice(7)+' (retail sales of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var n=r.stylists.length,nm={};r.stylists.forEach(function(s){nm[s.slot]=s.name});
+$('oRev').textContent=f(r.revenue);$('lRev').textContent='Service revenue per week ('+q(r.appointments)+' bookings, '+f(r.avgTicket)+' average)';
+$('oComm').textContent=f(r.commission);$('lComm').textContent='Commission owed ('+f(r.serviceComm)+' services, '+f(r.retailComm)+' retail)';
+$('oProfit').textContent=f(r.grossProfit);$('lProfit').textContent='Salon gross profit ('+(r.grossMargin==null?'-':r.grossMargin.toFixed(1)+'%')+' of '+f(r.sales)+' sales)';
+$('oHour').textContent=f(r.perHour);$('lHour').textContent=r.perHour==null?'Revenue per hour (enter the minutes)':'Revenue per hour ('+q(r.hours)+' booked hours)';
+$('oProd').textContent=f(r.productCost);$('lProd').textContent='Product cost (plus '+f(r.retailCost)+' retail stock)';
+$('oRent').textContent=f(r.rentIncome);$('lRent').textContent='Chair rent income instead ('+n+' stylist'+(n===1?'':'s')+' x '+f(r.chairRent)+')';
+r.stylists.forEach(function(s){row(a,[s.name,q(s.appointments),q(s.hours),f(s.revenue),f(s.retail),f(s.commission),f(s.perHour),f(s.rentEarnings),s.better==='same'?'Same':(s.better==='rent'?'Renting ':'Commission ')+f(Math.abs(s.difference)),f(s.breakEvenRent)])});
+row(af,['Total',q(r.appointments),q(r.hours),f(r.revenue),f(r.retail),f(r.commission),f(r.perHour),'','','']);
+r.services.forEach(function(s){row(sb,[s.name,nm[s.stylist],q(s.perWeek),f(s.revenue),f(s.productCost),f(s.profitPerService),f(s.perHour)])});
+$('note').textContent='"Renting instead" is what the stylist would keep from the same week after product, retail stock, other costs and rent. These are estimates before tax; a renter also carries quiet weeks and their own insurance and marketing.'}
+function set(v,keep){if(!keep){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAXSTY;i++){var x=(v.stylists||[])[i]||{};SC.forEach(function(c){var y=x[c[2]];$(c[0]+i).value=y==null?'':y})}}
+for(i=0;i<C.MAX;i++){var z=(v.services||[])[i]||{};VC.forEach(function(c){var y=z[c[2]];$(c[0]+i).value=y==null?(c[1]==='select'?'1':''):y})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({services:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

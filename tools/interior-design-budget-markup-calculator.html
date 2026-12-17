@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interior Design Budget and Markup Calculator</title>
+<meta name="description" content="Free interior design budget calculator: client prices from trade cost and markup, totals and budget left by room, designer margin and the deposit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/interior-design-budget-markup-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Interior Design Budget and Markup Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free interior design budget calculator: client prices from trade cost and markup, totals and budget left by room, designer margin and the deposit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/interior-design-budget-markup-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Interior Design Budget and Markup Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/interior-design-budget-markup-calculator.html",
+ "description": "Free interior design budget calculator: client prices from trade cost and markup, totals and budget left by room, designer margin and the deposit.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the client price with a markup?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the trade cost by one plus the markup. Two armchairs at 650 trade are 1,300; with a 25% markup the client price is 1,300 x 1.25 = 1,625 before tax, and with 10% tax the client pays 1,787.50. Put a different markup on any item, such as 15% on a coffee table that the client could easily price elsewhere: 700 x 1.15 = 805."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between my markup and my margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Markup is the margin as a share of trade cost; margin is the same money as a share of the client price. A 25% markup gives a 20% margin. In the example the designer earns 2,612.50 on 10,800 of trade cost, an average markup of 24.2% and a margin of 19.5% of the 13,412.50 client price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track the budget room by room?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up each room's client totals, including tax, and take them from the room's budget. The living room's five items come to 7,705.50 against a 9,000 budget, leaving 1,294.50. The home office comes to 2,890.25 against 2,500, so it is 390.25 over, which is the room to discuss with the client before ordering."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much deposit should I ask for on furniture orders?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many designers ask for 50% to 100% of the furnishings total before they place orders, because custom and made-to-order pieces often cannot be returned. At 50% the example's 14,753.75 total needs a deposit of 7,376.88, with 7,376.87 due later. Set out your deposit and cancellation terms in the client agreement."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Interior Design Budget and Markup Calculator</h1>
+<p>Turn a list of furniture, lighting and decor into a client budget. Enter up to 25 items with the room, quantity and your trade cost, and a markup % for any item that differs from your default. Add the tax rate, each room's budget and the deposit you ask for. The calculator gives the client price of every item, totals by room, how much is left (or over) in each room's budget, your designer margin and the deposit to request. It works in any currency for residential and small commercial projects.</p>
+<section class="tool" aria-label="Interior design budget calculator">
+<h3>1. Settings</h3>
+<div class="grid2">
+<div><label for="markupPct">Default markup % (on trade cost)</label><input id="markupPct" type="number" min="0" step="any" inputmode="decimal" value="25"></div><div><label for="taxPct">Tax % (on the client price)</label><input id="taxPct" type="number" min="0" step="any" inputmode="decimal" value="10"></div><div><label for="depositPct">Deposit %</label><input id="depositPct" type="number" min="0" step="any" inputmode="decimal" value="50"></div>
+</div>
+<h3>2. Client budget by room (up to 8)</h3>
+<div class="rows"><table id="rooms"><thead><tr><th>Room</th><th>Budget (with tax)</th></tr></thead><tbody></tbody></table></div>
+<h3>3. Items (up to 25)</h3>
+<p class="meta">Leave the markup blank to use the default. A room name must match the budget table to be checked against it. Leave a row empty to skip it.</p>
+<datalist id="roomNames"></datalist>
+<div class="rows"><table id="items"><thead><tr><th>Room</th><th>Item</th><th>Qty</th><th>Unit trade cost</th><th>Markup % (optional)</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear items</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTotal">-</b><span id="lTotal">Client total with tax</span></div>
+<div><b id="oPrice">-</b><span id="lPrice">Client price before tax</span></div>
+<div><b id="oMargin">-</b><span id="lMargin">Designer margin</span></div>
+<div><b id="oCost">-</b><span id="lCost">Trade cost</span></div>
+<div><b id="oLeft">-</b><span id="lLeft">Budget remaining</span></div>
+<div><b id="oDep">-</b><span id="lDep">Deposit required</span></div>
+</div>
+<div class="rows"><table id="rtbl"><thead><tr><th>Room</th><th>Items</th><th>Trade cost</th><th>Client price</th><th>Tax</th><th>Client total</th><th>Budget</th><th>Remaining or over</th><th>Used</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="itbl"><thead><tr><th>Room</th><th>Item</th><th>Qty</th><th>Trade cost</th><th>Markup</th><th>Client price</th><th>Margin</th><th>With tax</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Trade cost</strong> = quantity &times; unit trade cost. <strong>Client price</strong> = trade cost &times; (1 + markup %), using the item's markup or the default.</li>
+<li><strong>Tax</strong> = client price &times; tax %. <strong>Client total</strong> = client price + tax.</li>
+<li><strong>Designer margin</strong> = client price &minus; trade cost (tax is passed on, not earned).</li>
+<li><strong>By room</strong>: budget &minus; client totals with tax = remaining (or over, when negative).</li>
+<li><strong>Deposit</strong> = client total &times; deposit %; the rest is the balance.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Three rooms with eleven items and a 25% default markup. The living room has a sofa (2,400), two armchairs (650 each), a rug (900), two floor lamps (180 each) and a coffee table at 700 with a 15% markup: <strong>5,660</strong> of trade cost becomes <strong>7,005</strong> for the client, or 7,705.50 with 10% tax, leaving <strong>1,294.50</strong> of the 9,000 budget. The main bedroom comes to 4,158 against 4,500 (342 left). The home office (desk, task chair at 15% and shelving) comes to <strong>2,890.25</strong> against 2,500, so it is <strong>390.25 over</strong>. In total 10,800 of trade cost becomes <strong>13,412.50</strong> before tax and <strong>14,753.75</strong> with it; the designer margin is <strong>2,612.50</strong> (19.5% of the client price), 1,246.25 of the 16,000 budget is left, and a 50% deposit is <strong>7,376.88</strong>.</p>
+<p class="meta">The results are estimates from the figures you enter. Freight, delivery, installation and any fees are not included unless you add them as items, and tax rules vary by place. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To track quotes, orders, deliveries and payments for a whole project, read <a href="../posts/how-to-track-interior-design-project-budget-excel.html">how to track an interior design project budget in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the client price with a markup?</h3>
+<p>Multiply the trade cost by one plus the markup. Two armchairs at 650 trade are 1,300; with a 25% markup the client price is 1,300 x 1.25 = 1,625 before tax, and with 10% tax the client pays 1,787.50. Put a different markup on any item, such as 15% on a coffee table that the client could easily price elsewhere: 700 x 1.15 = 805.</p>
+<h3>What is the difference between my markup and my margin?</h3>
+<p>Markup is the margin as a share of trade cost; margin is the same money as a share of the client price. A 25% markup gives a 20% margin. In the example the designer earns 2,612.50 on 10,800 of trade cost, an average markup of 24.2% and a margin of 19.5% of the 13,412.50 client price.</p>
+<h3>How do I track the budget room by room?</h3>
+<p>Add up each room's client totals, including tax, and take them from the room's budget. The living room's five items come to 7,705.50 against a 9,000 budget, leaving 1,294.50. The home office comes to 2,890.25 against 2,500, so it is 390.25 over, which is the room to discuss with the client before ordering.</p>
+<h3>How much deposit should I ask for on furniture orders?</h3>
+<p>Many designers ask for 50% to 100% of the furnishings total before they place orders, because custom and made-to-order pieces often cannot be returned. At 50% the example's 14,753.75 total needs a deposit of 7,376.88, with 7,376.87 due later. Set out your deposit and cancellation terms in the client agreement.</p>
+<p>To keep every item, supplier quote, order, delivery and client payment for a project in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="interior">Interior Design Project Budget &amp; Procurement Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-interior-design-project-budget-excel.html">how to track an interior design project budget in Excel</a>, <a href="../posts/home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a home renovation budget in Excel</a>, <a href="../posts/markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="budget-variance-calculator.html">budget variance calculator</a>, the <a href="gst-vat-calculator.html">GST and VAT calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="interior-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=InteriorCalc,D=C.DEFAULTS,IDS=['markupPct','taxPct','depositPct'],OUT=['oTotal','oPrice','oMargin','oCost','oLeft','oDep'];
+var LBL={markupPct:'the default markup % (0 to 1,000)',taxPct:'the tax % (0 to 100)',depositPct:'the deposit % (0 to 100)',items:'the items (enter at least one item with a unit cost)'};
+var RC=[['rn','text','room','room'],['rb','number','budget','budget']],IC=[['ir','text','room','room'],['in','text','item','item'],['iq','number','qty','quantity'],['ic','number','unitCost','unit trade cost'],['im','number','markupPct','markup %']];
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function build(tb,n,cols,what){for(var i=0;i<n;i++){var tr=document.createElement('tr');cols.forEach(function(c){var td=document.createElement('td'),inp=document.createElement('input');inp.id=c[0]+i;inp.type=c[1];inp.setAttribute('aria-label',what+' '+(i+1)+' '+c[3]);if(c[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}if(c[0]==='ir')inp.setAttribute('list','roomNames');td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}}
+build($('rooms').tBodies[0],C.MAXROOMS,RC,'Room');build($('items').tBodies[0],C.MAX,IC,'Item');
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function read(){var o={rooms:[],items:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAXROOMS;i++){var x={};RC.forEach(function(c){x[c[2]]=$(c[0]+i).value});o.rooms.push(x)}
+for(i=0;i<C.MAX;i++){var y={};IC.forEach(function(c){y[c[2]]=$(c[0]+i).value});o.items.push(y)}return o}
+function update(){var dl=$('roomNames');dl.innerHTML='';for(var k=0;k<C.MAXROOMS;k++){var v=$('rn'+k).value.trim();if(v){var o=document.createElement('option');o.value=v;dl.appendChild(o)}}
+var r=C.calculate(read()),a=$('rtbl').tBodies[0],af=$('rtbl').tFoot,ib=$('itbl').tBodies[0];a.innerHTML='';af.innerHTML='';ib.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^item\d/.test(e)?'item '+e.slice(4)+' (a quantity above 0, a unit cost and a markup of 0 or more)':/^room\d/.test(e)?'budget room '+e.slice(4)+' (a room name used once and a budget of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var rl=function(n){return n<0?f(-n)+' over':f(n)+' left'};
+$('oTotal').textContent=f(r.total);$('lTotal').textContent='Client total with tax ('+r.count+' item'+(r.count===1?'':'s')+', tax '+f(r.tax)+')';
+$('oPrice').textContent=f(r.price);$('lPrice').textContent='Client price before tax ('+q(r.markupPct)+'% default markup)';
+$('oMargin').textContent=f(r.margin);$('lMargin').textContent='Designer margin ('+(r.marginPct==null?'-':r.marginPct.toFixed(1)+'%')+' of price, '+(r.markupAvg==null?'-':r.markupAvg.toFixed(1)+'%')+' average markup)';
+$('oCost').textContent=f(r.cost);$('lCost').textContent='Trade cost';
+if(r.budget==null){$('oLeft').textContent='-';$('lLeft').textContent='Budget remaining (enter room budgets)'}else{$('oLeft').textContent=f(r.remaining);$('lLeft').textContent=(r.remaining<0?'Over budget':'Budget remaining')+' (of '+f(r.budget)+(r.overRooms.length?'; over in '+r.overRooms.join(', '):'; every room within budget')+')'}
+$('oDep').textContent=f(r.deposit);$('lDep').textContent='Deposit required at '+q(r.depositPct)+'% ('+f(r.balance)+' balance)';
+r.rooms.forEach(function(g){row(a,[g.room,g.count,f(g.cost),f(g.price),f(g.tax),f(g.total),g.budget==null?'-':f(g.budget),g.budget==null?'No budget':rl(g.remaining),g.used==null?'-':g.used.toFixed(1)+'%'])});
+row(af,['Total',r.count,f(r.cost),f(r.price),f(r.tax),f(r.total),r.budget==null?'-':f(r.budget),r.budget==null?'-':rl(r.remaining),'']);
+r.items.forEach(function(it){row(ib,[it.room,it.item,q(it.qty),f(it.cost),q(it.markupPct)+'%'+(it.override?' (own)':''),f(it.price),f(it.margin),f(it.total)])});
+$('note').textContent='Budgets are compared with client totals including tax. Freight, delivery and installation are not included unless you add them as items. These are estimates from the figures you entered.'}
+function set(v,keep){if(!keep){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAXROOMS;i++){var x=(v.rooms||[])[i]||{};RC.forEach(function(c){var y=x[c[2]];$(c[0]+i).value=y==null?'':y})}}
+for(i=0;i<C.MAX;i++){var z=(v.items||[])[i]||{};IC.forEach(function(c){var y=z[c[2]];$(c[0]+i).value=y==null?'':y})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({items:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

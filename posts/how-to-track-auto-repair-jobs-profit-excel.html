@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Auto Repair Jobs and Profit in Excel</title>
+<meta name="description" content="Track auto repair jobs in Excel: labour, parts and sublet markup, tax, gross profit per job, days in shop, unpaid jobs and hours and revenue by mechanic.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-auto-repair-jobs-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Auto Repair Jobs and Profit in Excel | JH Labs">
+<meta property="og:description" content="Track auto repair jobs in Excel: labour, parts and sublet markup, tax, gross profit per job, days in shop, unpaid jobs and hours and revenue by mechanic.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-auto-repair-jobs-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Auto Repair Jobs and Profit in Excel",
+ "description": "Track auto repair jobs in Excel: labour, parts and sublet markup, tax, gross profit per job, days in shop, unpaid jobs and hours and revenue by mechanic.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-auto-repair-jobs-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What Excel formula adds a markup to parts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the cost by one plus the markup: =ROUND(G2*(1+Settings!$B$2),2), with the markup stored as a percentage in Settings!B2. Parts costing 280.00 with a 40% markup are charged at 392.00. Keep the cost and the charge in separate columns, so the profit on parts is always the charge minus the cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate gross profit per repair job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the subtotal before tax and subtract what you paid for parts and sublet work: =Q2-G2-H2. For the brake and alignment job that is 993.00 - 280.00 - 150.00 = 563.00. Divide by the subtotal with =IF(Q2>0,T2/Q2,\"\") for the margin, 56.7%. Tax is collected for the government, so it is not part of the profit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I list jobs that are finished but not paid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a balance column with =S2-L2 (total minus paid), then count the problem jobs with =COUNTIFS(J:J,\"Done\",X:X,\">0\") and total them with =SUMIFS(X:X,J:J,\"Done\",X:X,\">0\"). In the example one job, the clutch replacement, is done with 1,478.40 still owed. Use a filter on the balance column to see the list."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see hours and revenue for each mechanic?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the mechanic names down a column on a Summary sheet and use =SUMIFS(Jobs!F:F,Jobs!E:E,$A12,Jobs!V:V,$B$1) for hours and the same formula on column Q for revenue, where B1 holds the month. In November Sam billed 14 hours and 3,288.00, and Lee billed 3 hours and 511.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Auto Repair Jobs and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A busy workshop can be flat out all month and still be short of cash at the end of it. The usual reasons are easy to miss on a pile of paper job cards: parts sold at cost, labour discounted to win a job, sublet work passed on with no margin, and finished cars collected before the invoice is paid. A simple Excel job log fixes that. Each job gets one row, formulas work out the charge, tax and profit, and a summary shows the month, each mechanic and the money still owed. This guide builds it step by step, with formulas you can copy and an example you can check by hand.</p>
+
+<aside class="note"><p><strong>Pricing one job right now?</strong> The free <a href="../tools/auto-repair-job-quote-calculator.html">Auto Repair Job Quote Calculator</a> gives the labour, parts and sublet charges, tax, total, gross profit, margin and effective labour rate for a single job.</p></aside>
+
+<h2>The example</h2>
+<p>A small two-bay workshop with two mechanics, Sam and Lee, charges <strong>120.00</strong> an hour for labour. It marks parts up by <strong>40%</strong>, sublet work by <strong>20%</strong>, adds shop supplies of <strong>5%</strong> of labour and charges <strong>10%</strong> tax. The mechanics are paid <strong>35.00</strong> an hour. The jobs are from November 2026, in one currency, and are an illustrative example.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Keep the rates in one place so a price change is one edit, not five hundred. On a sheet called Settings put the labour rate in B1, the parts markup in B2, the sublet markup in B3, the shop supplies rate in B4, the tax rate in B5 and the mechanic wage in B6. Format B2 to B5 as percentages. List the mechanics, job types and statuses (Quoted, In progress, Waiting parts, Done, Collected) further down and use them as dropdown lists with Data Validation, so a typo never splits one mechanic into two.</p>
+
+<h2>Step 2: the job log</h2>
+<p>On a sheet called Jobs, give each job one row. Type these in by hand: A date in, B job number, C customer, D job type, E mechanic, F labour hours billed, G parts cost (what you paid), H sublet cost, I discount, J status, K date out and L amount paid. Everything else is a formula:</p>
+<pre><code>M2  Labour:          =ROUND(F2*Settings!$B$1,2)
+N2  Parts charged:   =ROUND(G2*(1+Settings!$B$2),2)
+O2  Sublet charged:  =ROUND(H2*(1+Settings!$B$3),2)
+P2  Shop supplies:   =ROUND(M2*Settings!$B$4,2)
+Q2  Subtotal:        =M2+N2+O2+P2-I2
+R2  Tax:             =ROUND(Q2*Settings!$B$5,2)
+S2  Total:           =Q2+R2</code></pre>
+<p>Take the first job, a front brake job with a wheel alignment sent to a tyre shop: 3.5 hours, 280.00 of parts, a 150.00 alignment and a 20.00 discount. Labour is 3.5 &times; 120.00 = <strong>420.00</strong>, parts are charged at 280.00 &times; 1.40 = <strong>392.00</strong>, the alignment at 150.00 &times; 1.20 = <strong>180.00</strong> and supplies at 5% of labour are 21.00. The subtotal is 420.00 + 392.00 + 180.00 + 21.00 &minus; 20.00 = <strong>993.00</strong>, tax is 99.30 and the customer pays <strong>1,092.30</strong>.</p>
+
+<h2>Step 3: profit, margin and days in the shop</h2>
+<pre><code>T2  Gross profit:  =Q2-G2-H2
+U2  Margin:        =IF(Q2&gt;0,T2/Q2,"")
+V2  Month:         =DATE(YEAR(A2),MONTH(A2),1)
+W2  Days in shop:  =IF(K2="","",K2-A2)
+X2  Balance due:   =S2-L2</code></pre>
+<p>The brake job makes 993.00 &minus; 280.00 &minus; 150.00 = <strong>563.00</strong> gross profit, a <strong>56.7%</strong> margin. It came in on 3 November and went out on the 4th, so it spent 1 day in the shop. Gross profit here is before wages and overheads; Step 5 takes wages off. Here is the month:</p>
+<table>
+<thead><tr><th>Job</th><th>Mechanic</th><th>Hours</th><th>Subtotal</th><th>Total</th><th>Gross profit</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1001 Brakes and alignment</td><td>Sam</td><td>3.5</td><td>993.00</td><td>1,092.30</td><td>563.00</td><td>Collected</td></tr>
+<tr><td>1002 Service</td><td>Lee</td><td>2</td><td>385.00</td><td>423.50</td><td>290.00</td><td>Collected</td></tr>
+<tr><td>1003 Clutch</td><td>Sam</td><td>6</td><td>1,344.00</td><td>1,478.40</td><td>924.00</td><td>Done</td></tr>
+<tr><td>1004 Warning light check</td><td>Lee</td><td>1</td><td>126.00</td><td>138.60</td><td>126.00</td><td>Collected</td></tr>
+<tr><td>1005 Timing belt</td><td>Sam</td><td>4.5</td><td>951.00</td><td>1,046.10</td><td>641.00</td><td>Waiting parts</td></tr>
+</tbody>
+</table>
+<p>The service used 95.00 of parts and no sublet work, the clutch 420.00 of parts, the warning light check none, and the timing belt 310.00 of parts with a 50.00 discount.</p>
+
+<h2>Step 4: a monthly summary</h2>
+<p>On a Summary sheet put the first day of the month in B1, for example 2026-11-01, and total the log with SUMIFS on the month column:</p>
+<pre><code>Jobs:            =COUNTIFS(Jobs!V:V,$B$1)
+Hours:           =SUMIFS(Jobs!F:F,Jobs!V:V,$B$1)
+Revenue:         =SUMIFS(Jobs!Q:Q,Jobs!V:V,$B$1)
+Gross profit:    =SUMIFS(Jobs!T:T,Jobs!V:V,$B$1)
+Average job:     =IF(B2&gt;0,ROUND(B4/B2,2),"")
+Effective rate:  =IF(B3&gt;0,ROUND((SUMIFS(Jobs!M:M,Jobs!V:V,$B$1)-SUMIFS(Jobs!I:I,Jobs!V:V,$B$1))/B3,2),"")</code></pre>
+<p>November has 5 jobs and 17 billed hours. Revenue before tax is <strong>3,799.00</strong>: 2,040.00 of labour, 1,547.00 of parts, 180.00 of sublet and 102.00 of supplies, less 70.00 of discounts. Parts cost 1,105.00 and sublet 150.00, so gross profit is <strong>2,544.00</strong>, a 67.0% margin. The average job is worth <strong>759.80</strong> before tax. The effective labour rate is (2,040.00 &minus; 70.00) &divide; 17 = <strong>115.88</strong> an hour against a posted 120.00, so discounts cost about 4.12 an hour.</p>
+
+<h2>Step 5: mechanics, wages and money owed</h2>
+<pre><code>Mechanic hours:    =SUMIFS(Jobs!F:F,Jobs!E:E,$A12,Jobs!V:V,$B$1)
+Mechanic revenue:  =SUMIFS(Jobs!Q:Q,Jobs!E:E,$A12,Jobs!V:V,$B$1)
+After wages:       =B5-B3*Settings!$B$6
+Done, not paid:    =SUMIFS(Jobs!X:X,Jobs!J:J,"Done",Jobs!X:X,"&gt;0")
+Average days:      =IFERROR(AVERAGE(Jobs!W:W),"")</code></pre>
+<p>Sam billed 14 hours and 3,288.00, and Lee 3 hours and 511.00. Seventeen hours at 35.00 is 595.00 of wages, which leaves <strong>1,949.00</strong> towards rent, tools and other overheads. Comparing hours billed with hours paid shows how much of each mechanic's day turns into invoices. The clutch job is done but unpaid, so <strong>1,478.40</strong> is owed. The four finished jobs averaged 1 day in the shop; the timing belt is still waiting for parts. These are estimates for planning, not accounts.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Charging parts at cost.</strong> Ordering, fitting and warranty all take time; a fixed markup covers them.</li>
+<li><strong>Mixing markup and margin.</strong> A 40% markup is only a 28.6% margin. See the <a href="markup-vs-margin-difference-formula.html">markup vs margin guide</a>.</li>
+<li><strong>Counting tax as income.</strong> Profit comes from the subtotal, never the total.</li>
+<li><strong>Letting cars leave unpaid.</strong> Filter the balance column every week.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What Excel formula adds a markup to parts?</h3>
+<p>Multiply the cost by one plus the markup: =ROUND(G2*(1+Settings!$B$2),2), with the markup stored as a percentage in Settings!B2. Parts costing 280.00 with a 40% markup are charged at 392.00. Keep the cost and the charge in separate columns, so the profit on parts is always the charge minus the cost.</p>
+<h3>How do I calculate gross profit per repair job?</h3>
+<p>Take the subtotal before tax and subtract what you paid for parts and sublet work: =Q2-G2-H2. For the brake and alignment job that is 993.00 - 280.00 - 150.00 = 563.00. Divide by the subtotal with =IF(Q2&gt;0,T2/Q2,"") for the margin, 56.7%. Tax is collected for the government, so it is not part of the profit.</p>
+<h3>How do I list jobs that are finished but not paid?</h3>
+<p>Add a balance column with =S2-L2 (total minus paid), then count the problem jobs with =COUNTIFS(J:J,"Done",X:X,"&gt;0") and total them with =SUMIFS(X:X,J:J,"Done",X:X,"&gt;0"). In the example one job, the clutch replacement, is done with 1,478.40 still owed. Use a filter on the balance column to see the list.</p>
+<h3>How do I see hours and revenue for each mechanic?</h3>
+<p>Put the mechanic names down a column on a Summary sheet and use =SUMIFS(Jobs!F:F,Jobs!E:E,$A12,Jobs!V:V,$B$1) for hours and the same formula on column Q for revenue, where B1 holds the month. In November Sam billed 14 hours and 3,288.00, and Lee billed 3 hours and 511.00.</p>
+<h2>Check a quote in seconds</h2>
+<p>To price one job with different hours, markups or discounts without building the sheet, use the free <a href="../tools/auto-repair-job-quote-calculator.html">Auto Repair Job Quote Calculator</a>. To log every job card with labour hours, parts, sublet, status and payments, and see profit by job, mechanic and month in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="autorepair">Auto Repair Shop Job Card &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The workshop, jobs and figures are an illustrative example. Profits here are estimates for planning; they leave out rent, tools, insurance and warranty comebacks.</p>
+
+<aside class="note"><p>Related: <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">a job estimate and quote in Excel</a>, <a href="how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">tracking job costs, estimate vs actual</a>, <a href="accounts-receivable-aging-report-excel.html">an accounts receivable aging report</a>, <a href="how-much-does-an-employee-really-cost-formula.html">what an employee really costs</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

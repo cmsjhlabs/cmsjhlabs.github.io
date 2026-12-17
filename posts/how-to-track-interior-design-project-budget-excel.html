@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track an Interior Design Project Budget in Excel</title>
+<meta name="description" content="Track an interior design project budget in Excel: an item schedule with trade cost and markup, client prices with tax, budget left by room and the deposit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-interior-design-project-budget-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track an Interior Design Project Budget in Excel | JH Labs">
+<meta property="og:description" content="Track an interior design project budget in Excel: an item schedule with trade cost and markup, client prices with tax, budget left by room and the deposit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-interior-design-project-budget-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track an Interior Design Project Budget in Excel",
+ "description": "Track an interior design project budget in Excel: an item schedule with trade cost and markup, client prices with tax, budget left by room and the deposit.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-interior-design-project-budget-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should an interior design item schedule include?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For each item: room, description, supplier, quantity, unit trade cost, markup %, client price, tax and client total, plus status columns for quoted, approved, ordered and delivered. The cost and price columns drive the budget; the status columns drive procurement."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I apply a default markup but allow exceptions?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep the default markup in a Settings cell and leave the item's own markup column blank unless it differs. The client price formula then uses whichever applies: =ROUND(E2*(1+IF(F2=\"\",Settings!$B$1,F2)),2). With a 25% default, a 2,400 sofa becomes 3,000; with 15% on a 700 coffee table, 805."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should a room budget include tax?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Clients usually think of a budget as the amount they will pay, so compare it with the client total including tax. The example's home office is 2,627.50 before tax, which looks fine against 2,500 only until the 10% tax takes it to 2,890.25. Agree with the client which figure the budget means."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show the client a budget without showing my trade prices?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Build a separate Client view sheet that pulls only room, item, quantity, client price, tax and total with simple references or FILTER, and leave out the trade cost, markup and margin columns. Share or print that sheet, not the whole workbook."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track an Interior Design Project Budget in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>An interior design project can have dozens of pieces from many suppliers, each with a trade price, a markup and a client who has a budget per room. Keeping that in emails and quotes is how a room ends up over budget after the order is placed. One Excel item schedule with a few formulas keeps the client price, the budget left in each room and your margin in view all the time. This guide builds it with a worked example.</p>
+
+<aside class="note"><p><strong>Just want the totals?</strong> The free <a href="../tools/interior-design-budget-markup-calculator.html">Interior Design Budget and Markup Calculator</a> takes up to 25 items and 8 room budgets and gives client prices, totals and budget left by room, your margin and the deposit.</p></aside>
+
+<h2>The example project</h2>
+<p>Three rooms: a <strong>living room</strong> with a budget of <strong>9,000</strong>, a <strong>main bedroom</strong> at <strong>4,500</strong> and a <strong>home office</strong> at <strong>2,500</strong>, all including tax. The designer marks up trade prices by <strong>25%</strong> as a default, uses 15% on pieces the client could easily price elsewhere and 30% on custom curtains. Tax is <strong>10%</strong>, and the designer asks for a <strong>50%</strong> deposit before ordering.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<pre><code>A1 Default markup %   B1 25%
+A2 Tax %              B2 10%
+A3 Deposit %          B3 50%</code></pre>
+<p>Next to it, a small room table: room names in D2:D4 and budgets in E2:E4. Use the room names as a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on the item schedule so every item's room matches exactly.</p>
+
+<h2>Step 2: the item schedule</h2>
+<p>On an <code>Items</code> sheet: A room, B item, C supplier, D quantity, E unit trade cost, F markup % (blank for the default). Then:</p>
+<pre><code>G2  Trade cost:     =D2*E2
+H2  Markup used:    =IF(F2="",Settings!$B$1,F2)
+I2  Client price:   =ROUND(G2*(1+H2),2)
+J2  Margin:         =I2-G2
+K2  Tax:            =ROUND(I2*Settings!$B$2,2)
+L2  Client total:   =I2+K2</code></pre>
+<p>Make it a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) so new items pick up the formulas. The living room works out like this:</p>
+<table>
+<thead><tr><th>Item</th><th>Qty</th><th>Trade cost</th><th>Markup</th><th>Client price</th><th>With tax</th></tr></thead>
+<tbody>
+<tr><td>Sofa</td><td>1</td><td>2,400.00</td><td>25%</td><td>3,000.00</td><td>3,300.00</td></tr>
+<tr><td>Armchair</td><td>2</td><td>1,300.00</td><td>25%</td><td>1,625.00</td><td>1,787.50</td></tr>
+<tr><td>Rug</td><td>1</td><td>900.00</td><td>25%</td><td>1,125.00</td><td>1,237.50</td></tr>
+<tr><td>Floor lamp</td><td>2</td><td>360.00</td><td>25%</td><td>450.00</td><td>495.00</td></tr>
+<tr><td>Coffee table</td><td>1</td><td>700.00</td><td>15%</td><td>805.00</td><td>885.50</td></tr>
+<tr><td><strong>Living room</strong></td><td></td><td>5,660.00</td><td></td><td>7,005.00</td><td>7,705.50</td></tr>
+</tbody>
+</table>
+<p>The margin column shows what each piece earns you: 600 on the sofa, but only 105 on the coffee table at 15%. Lower markups on easy-to-compare items keep the client's trust, and the schedule shows exactly what they cost you in margin.</p>
+
+<h2>Step 3: budget by room</h2>
+<p>On a <code>Rooms</code> sheet, list each room with its budget and add up the items with SUMIFS (the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a> explains the pattern):</p>
+<pre><code>C2  Client total:   =SUMIFS(Items!L:L,Items!A:A,A2)
+D2  Remaining:      =B2-C2
+E2  Used:           =IF(B2&gt;0,C2/B2,"")
+F2  Status:         =IF(D2&lt;0,"Over by "&amp;TEXT(-D2,"#,##0.00"),"Within")</code></pre>
+<p>For the example the living room has <strong>1,294.50</strong> left (85.6% used) and the main bedroom 342 left: a 1,500 bed frame, two 320 bedside tables and 850 custom curtains at 30% come to 3,780 before tax and 4,158 with it. The home office is the problem. A 1,100 desk, a 600 task chair at 15% and 450 of shelving come to 2,627.50 before tax and <strong>2,890.25</strong> with it, <strong>390.25 over</strong> its 2,500 budget. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> on column D, <code>=$D2&lt;0</code>, colours it red so it is the first thing you discuss with the client.</p>
+
+<h2>Step 4: margin and deposit</h2>
+<p>Below the room table, total the project:</p>
+<pre><code>Trade cost:       =SUM(Items!G:G)          10,800.00
+Client price:     =SUM(Items!I:I)          13,412.50
+Designer margin:  =SUM(Items!J:J)           2,612.50
+Margin %:         =B12/B11                     19.5%
+Client total:     =SUM(Items!L:L)          14,753.75
+Deposit:          =ROUND(B14*Settings!$B$3,2)  7,376.88</code></pre>
+<p>A 25% markup is only a 20% margin, and the lower markups on the coffee table and chair pull the average down to 24.2% on cost. The <a href="markup-vs-margin-difference-formula.html">markup vs margin guide</a> has the conversions. Across all rooms, 14,753.75 against a 16,000 budget leaves 1,246.25, but that total hides the overspend in one room, which is why the room view matters.</p>
+
+<h2>Step 5: procurement status</h2>
+<p>Add columns for Quoted, Approved, Ordered, Delivered and Installed with dates, and a status column that reads them from right to left:</p>
+<pre><code>=IF(R2&lt;&gt;"","Installed",IF(Q2&lt;&gt;"","Delivered",IF(P2&lt;&gt;"","Ordered",IF(O2&lt;&gt;"","Approved","Quoted"))))</code></pre>
+<p>A COUNTIFS on that column shows how many items are waiting at each stage, and a SUMIFS on approved items shows how much of the deposit you will need before ordering. Add freight, delivery and installation as their own items so they count against the room budget too. The <a href="home-renovation-budget-spreadsheet-excel-quotes-contingency.html">renovation budget guide</a> shows how to add a contingency line.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Comparing budgets before tax.</strong> The office looked fine at 2,627.50 until tax was added.</li>
+<li><strong>Forgetting freight and delivery.</strong> They can add a noticeable amount to large pieces.</li>
+<li><strong>Room names that don't match.</strong> "Office" and "Home office" are different to SUMIFS; use a drop-down.</li>
+<li><strong>Sharing the full workbook.</strong> Give the client a view without trade costs and margins.</li>
+<li><strong>Leaving old quotes in place.</strong> Supplier prices can change between the quote and the order. Update the unit cost when you order, and the client price and room budget update with it, so you can raise any change with the client before the invoice does.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should an interior design item schedule include?</h3>
+<p>For each item: room, description, supplier, quantity, unit trade cost, markup %, client price, tax and client total, plus status columns for quoted, approved, ordered and delivered. The cost and price columns drive the budget; the status columns drive procurement.</p>
+<h3>How do I apply a default markup but allow exceptions?</h3>
+<p>Keep the default markup in a Settings cell and leave the item's own markup column blank unless it differs. The client price formula then uses whichever applies: =ROUND(E2*(1+IF(F2="",Settings!$B$1,F2)),2). With a 25% default, a 2,400 sofa becomes 3,000; with 15% on a 700 coffee table, 805.</p>
+<h3>Should a room budget include tax?</h3>
+<p>Clients usually think of a budget as the amount they will pay, so compare it with the client total including tax. The example's home office is 2,627.50 before tax, which looks fine against 2,500 only until the 10% tax takes it to 2,890.25. Agree with the client which figure the budget means.</p>
+<h3>How do I show the client a budget without showing my trade prices?</h3>
+<p>Build a separate Client view sheet that pulls only room, item, quantity, client price, tax and total with simple references or FILTER, and leave out the trade cost, markup and margin columns. Share or print that sheet, not the whole workbook.</p>
+
+<h2>Check a budget in seconds</h2>
+<p>To check client prices and room budgets without building the workbook, use the free <a href="../tools/interior-design-budget-markup-calculator.html">Interior Design Budget and Markup Calculator</a>. To keep every item, supplier quote, order, delivery and client payment for a project in one place, the <a href="https://jhlabs.gumroad.com/" data-product="interior">Interior Design Project Budget &amp; Procurement Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The items, prices and rates are an illustrative example. Client prices, margins and budgets are estimates; check supplier quotes, delivery costs and the tax rules where you work.</p>
+
+<aside class="note"><p>Related: <a href="home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a home renovation budget in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">a job estimate with markup, tax and deposit</a>, <a href="budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual variance</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

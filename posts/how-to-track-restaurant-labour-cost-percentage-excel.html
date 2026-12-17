@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Restaurant Labour Cost Percentage in Excel</title>
+<meta name="description" content="Track restaurant labour cost % in Excel: a daily log with staff hours by role, on-costs, labour % and prime cost %, sales per labour hour and weekday averages.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-restaurant-labour-cost-percentage-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Restaurant Labour Cost Percentage in Excel | JH Labs">
+<meta property="og:description" content="Track restaurant labour cost % in Excel: a daily log with staff hours by role, on-costs, labour % and prime cost %, sales per labour hour and weekday averages.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-restaurant-labour-cost-percentage-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Restaurant Labour Cost Percentage in Excel",
+ "description": "Track restaurant labour cost % in Excel: a daily log with staff hours by role, on-costs, labour % and prime cost %, sales per labour hour and weekday averages.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-restaurant-labour-cost-percentage-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for labour cost percentage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the labour cost by sales for the same day: =IF(M2>0,O2/M2,\"\") and format the cell as a percentage. With 2,404.26 of labour against 8,000.00 of sales the answer is 30.1%. Work out the labour cost first with =SUMPRODUCT(G2:L2,Settings!$B$4:$G$4), which multiplies the hours for each role by that role's rate including on-costs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include payroll tax and other on-costs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Store each role's hourly rate and on-cost percentage on a Settings sheet and work out a loaded rate with =ROUND(B2*(1+B3),2). A head chef on 32.00 an hour with 15% on-costs costs 36.80 an hour. Using loaded rates in the daily log means labour % reflects what the staff really cost you, not just their pay."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare labour % by day of the week?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a weekday column with =TEXT(A2,\"ddd\") and divide the labour cost by sales for each weekday: =SUMIFS(O:O,V:V,\"Mon\")/SUMIFS(M:M,V:V,\"Mon\"). This weights each day by its sales, which is more accurate than averaging the daily percentages. In the example week Monday runs at 34.9% and Saturday at 30.1%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many hours should I cut to hit my target?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =IF(AND(M2>0,N2>0,O2>0),ROUND((M2*Settings!$B$6-O2)/(O2/N2),1),\"\"). It takes the labour cost the target allows, subtracts the actual cost and divides by the average cost per hour. On the example Saturday a 28% target allows 2,240.00, the roster cost 2,404.26, and an average hour cost 30.05, so the answer is -5.5: about five and a half hours too many. A positive answer means you had room to add hours."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Restaurant Labour Cost Percentage in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Labour is the cost that moves most from day to day in a cafe, restaurant or bar. Food cost changes slowly, rent is fixed, but a roster written for a busy night that turns out quiet can push labour from 28% of sales to 40% in a single shift. Watching labour cost percentage daily, alongside prime cost (labour plus food and drink), tells you which days are over-staffed and by how much. This guide builds a daily log in Excel that does the sums for you, with formulas to copy and a worked example you can check by hand.</p>
+
+<aside class="note"><p><strong>Checking one day or week now?</strong> The free <a href="../tools/restaurant-labour-cost-percentage-calculator.html">Restaurant Labour Cost % Calculator</a> takes sales, covers, hours for up to 6 roles and purchases, and gives labour %, prime cost %, sales per labour hour, spend per cover and the hours to add or cut.</p></aside>
+
+<h2>The example</h2>
+<p>A 60-seat restaurant open seven days has six roles on the roster: head chef, cooks, kitchen hands, floor staff, bar staff and a manager. It aims for labour at <strong>28%</strong> of sales and prime cost at <strong>62%</strong>. The figures are for one week in November 2026, in one currency, and are an illustrative example.</p>
+
+<h2>Step 1: roles, rates and on-costs</h2>
+<p>On a sheet called Settings, put the role names across B1:G1, the hourly rates in B2:G2 and the on-cost percentage in B3:G3. On-costs are what you pay on top of the rate: payroll tax, holiday pay, retirement contributions and workers' insurance, for example. Row 4 holds the loaded rate:</p>
+<pre><code>B4  Loaded rate:  =ROUND(B2*(1+B3),2)    (copy across to G4)
+B6  Labour target:      28%
+B7  Prime cost target:  62%</code></pre>
+<table>
+<thead><tr><th>Role</th><th>Rate</th><th>On-cost</th><th>Loaded rate</th></tr></thead>
+<tbody>
+<tr><td>Head chef</td><td>32.00</td><td>15%</td><td>36.80</td></tr>
+<tr><td>Cooks</td><td>25.00</td><td>15%</td><td>28.75</td></tr>
+<tr><td>Kitchen hands</td><td>22.00</td><td>12%</td><td>24.64</td></tr>
+<tr><td>Floor staff</td><td>24.00</td><td>12%</td><td>26.88</td></tr>
+<tr><td>Bar staff</td><td>26.00</td><td>12%</td><td>29.12</td></tr>
+<tr><td>Manager</td><td>35.00</td><td>15%</td><td>40.25</td></tr>
+</tbody>
+</table>
+<p>Keeping the roles across a row, in the same order as the hour columns in the log, lets one SUMPRODUCT price a whole day.</p>
+
+<h2>Step 2: the daily log</h2>
+<p>On a sheet called Daily, give each trading day one row: A date, B covers, C food sales, D beverage sales, E food purchases, F beverage purchases and G to L the hours worked by each role, in the same order as Settings. Take hours from the time sheets, not the roster, so that early finishes and extra shifts count. Then add the formulas:</p>
+<pre><code>M2  Sales:       =C2+D2
+N2  Hours:       =SUM(G2:L2)
+O2  Labour cost: =SUMPRODUCT(G2:L2,Settings!$B$4:$G$4)
+P2  Labour %:    =IF(M2&gt;0,O2/M2,"")
+Q2  Prime %:     =IF(M2&gt;0,(O2+E2+F2)/M2,"")</code></pre>
+<p>On Saturday the restaurant served 180 covers and took 6,300.00 of food and 1,700.00 of drinks, <strong>8,000.00</strong> in all. The roster was 10, 16, 12, 24, 8 and 10 hours, 80 hours in total. The labour cost is 10 &times; 36.80 + 16 &times; 28.75 + 12 &times; 24.64 + 24 &times; 26.88 + 8 &times; 29.12 + 10 &times; 40.25 = 368.00 + 460.00 + 295.68 + 645.12 + 232.96 + 402.50 = <strong>2,404.26</strong>, which is <strong>30.1%</strong> of sales. Purchases were 2,200.00 of food and 560.00 of drinks, so prime cost is 2,404.26 + 2,760.00 = 5,164.26, or <strong>64.6%</strong>.</p>
+
+<h2>Step 3: productivity and the target</h2>
+<pre><code>R2  Sales per labour hour:  =IF(N2&gt;0,ROUND(M2/N2,2),"")
+S2  Spend per cover:        =IF(B2&gt;0,ROUND(M2/B2,2),"")
+T2  Hours to target:        =IF(AND(M2&gt;0,N2&gt;0,O2&gt;0),ROUND((M2*Settings!$B$6-O2)/(O2/N2),1),"")
+U2  Flag:                   =IF(P2="","",IF(P2&gt;Settings!$B$6,"Over","OK"))
+V2  Weekday:                =TEXT(A2,"ddd")
+W2  Month:                  =DATE(YEAR(A2),MONTH(A2),1)</code></pre>
+<p>Saturday made 8,000.00 &divide; 80 = <strong>100.00</strong> per labour hour and 8,000.00 &divide; 180 = <strong>44.44</strong> per cover. The 28% target allows 2,240.00 of labour, so the day was 164.26 over. At an average of 2,404.26 &divide; 80 = 30.05 an hour, that is <strong>&minus;5.5</strong> hours. Add a conditional format with the rule =$U2="Over" to shade those days.</p>
+
+<h2>Step 4: the week at a glance</h2>
+<table>
+<thead><tr><th>Day</th><th>Sales</th><th>Hours</th><th>Labour</th><th>Labour %</th><th>Prime %</th><th>Hours to target</th></tr></thead>
+<tbody>
+<tr><td>Mon</td><td>3,200.00</td><td>35</td><td>1,116.26</td><td>34.9%</td><td>69.9%</td><td>&minus;6.9</td></tr>
+<tr><td>Tue</td><td>3,500.00</td><td>35</td><td>1,116.26</td><td>31.9%</td><td>65.9%</td><td>&minus;4.3</td></tr>
+<tr><td>Wed</td><td>4,100.00</td><td>42</td><td>1,322.02</td><td>32.2%</td><td>65.9%</td><td>&minus;5.5</td></tr>
+<tr><td>Thu</td><td>4,800.00</td><td>47</td><td>1,462.40</td><td>30.5%</td><td>64.4%</td><td>&minus;3.8</td></tr>
+<tr><td>Fri</td><td>7,200.00</td><td>72</td><td>2,189.96</td><td>30.4%</td><td>65.4%</td><td>&minus;5.7</td></tr>
+<tr><td>Sat</td><td>8,000.00</td><td>80</td><td>2,404.26</td><td>30.1%</td><td>64.6%</td><td>&minus;5.5</td></tr>
+<tr><td>Sun</td><td>5,600.00</td><td>60</td><td>1,859.92</td><td>33.2%</td><td>67.1%</td><td>&minus;9.4</td></tr>
+</tbody>
+</table>
+<p>For a weekly or monthly total, sum the columns rather than averaging the percentages:</p>
+<pre><code>Week labour %:  =SUM(O2:O8)/SUM(M2:M8)
+Month labour %: =SUMIFS(O:O,W:W,$B$1)/SUMIFS(M:M,W:W,$B$1)
+Weekday %:      =SUMIFS(O:O,V:V,"Mon")/SUMIFS(M:M,V:V,"Mon")</code></pre>
+<p>The week took <strong>36,400.00</strong> from 868 covers over 371 hours. Labour came to 11,471.08, or <strong>31.5%</strong>, and with 12,500.00 of purchases prime cost was <strong>65.9%</strong>. Sales per labour hour averaged 98.11 and spend per cover 41.94. Every day was over the 28% target, but Monday and Sunday were furthest off: the head chef and manager work much the same hours whatever the sales, so quiet days carry a higher share. These figures are estimates for planning; check rosters against award or minimum wage rules before you change them.</p>
+
+<h2>What to do with the numbers</h2>
+<ul>
+<li><strong>Trim quiet days first.</strong> A later start for floor staff on Monday and Sunday saves hours where sales per labour hour is lowest.</li>
+<li><strong>Look at prime cost too.</strong> If labour is on target but prime cost is high, the problem is food cost or waste; see <a href="food-cost-percentage-formula-menu-price.html">the food cost percentage formula</a>.</li>
+<li><strong>Chart it.</strong> A column chart of daily sales with labour % as a line on a second axis shows the pattern quickly.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for labour cost percentage?</h3>
+<p>Divide the labour cost by sales for the same day: =IF(M2&gt;0,O2/M2,"") and format the cell as a percentage. With 2,404.26 of labour against 8,000.00 of sales the answer is 30.1%. Work out the labour cost first with =SUMPRODUCT(G2:L2,Settings!$B$4:$G$4), which multiplies the hours for each role by that role's rate including on-costs.</p>
+<h3>How do I include payroll tax and other on-costs?</h3>
+<p>Store each role's hourly rate and on-cost percentage on a Settings sheet and work out a loaded rate with =ROUND(B2*(1+B3),2). A head chef on 32.00 an hour with 15% on-costs costs 36.80 an hour. Using loaded rates in the daily log means labour % reflects what the staff really cost you, not just their pay.</p>
+<h3>How do I compare labour % by day of the week?</h3>
+<p>Add a weekday column with =TEXT(A2,"ddd") and divide the labour cost by sales for each weekday: =SUMIFS(O:O,V:V,"Mon")/SUMIFS(M:M,V:V,"Mon"). This weights each day by its sales, which is more accurate than averaging the daily percentages. In the example week Monday runs at 34.9% and Saturday at 30.1%.</p>
+<h3>How many hours should I cut to hit my target?</h3>
+<p>Use =IF(AND(M2&gt;0,N2&gt;0,O2&gt;0),ROUND((M2*Settings!$B$6-O2)/(O2/N2),1),""). It takes the labour cost the target allows, subtracts the actual cost and divides by the average cost per hour. On the example Saturday a 28% target allows 2,240.00, the roster cost 2,404.26, and an average hour cost 30.05, so the answer is -5.5: about five and a half hours too many. A positive answer means you had room to add hours.</p>
+<h2>Check a day in seconds</h2>
+<p>To test a roster or a sales forecast without building the sheet, use the free <a href="../tools/restaurant-labour-cost-percentage-calculator.html">Restaurant Labour Cost % Calculator</a>. To log daily covers, sales, purchases and staff hours by role, with labour %, prime cost %, weekday averages and monthly summaries in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="restlabor">Restaurant Daily Sales &amp; Labour Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The restaurant, roster and figures are an illustrative example. Labour and prime cost figures here are estimates for planning; they do not check award or minimum wage rules, breaks or overtime.</p>
+
+<aside class="note"><p>Related: <a href="employee-shift-schedule-excel-overnight-hours-labour-cost.html">an employee shift schedule with labour cost</a>, <a href="how-to-split-tip-pool-excel-hours-points.html">splitting a tip pool in Excel</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing and menu pricing</a>, <a href="how-to-do-daily-cash-up-till-reconciliation-excel.html">a daily cash-up</a>, the <a href="../tools/food-cost-calculator.html">food cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

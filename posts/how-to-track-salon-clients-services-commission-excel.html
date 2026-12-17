@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Salon Clients, Services and Commission in Excel</title>
+<meta name="description" content="Track a salon in Excel: a service price list, an appointment log by stylist, commission on services and retail, salon profit and a chair rent comparison.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-salon-clients-services-commission-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Salon Clients, Services and Commission in Excel | JH Labs">
+<meta property="og:description" content="Track a salon in Excel: a service price list, an appointment log by stylist, commission on services and retail, salon profit and a chair rent comparison.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-salon-clients-services-commission-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Salon Clients, Services and Commission in Excel",
+ "description": "Track a salon in Excel: a service price list, an appointment log by stylist, commission on services and retail, salon profit and a chair rent comparison.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-salon-clients-services-commission-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What columns does a salon appointment log need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Date, client, stylist, service, price charged, minutes, product cost and any retail sold. The price list fills in the standard price, time and product cost with a lookup, and you overwrite the price when a client gets a discount or an add-on."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate commission per stylist in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use SUMIFS by stylist and date range, then multiply by the rate: =ROUND(SUMIFS(Log!E:E,Log!C:C,A2,Log!A:A,\">=\"&$B$1,Log!A:A,\"<=\"&$C$1)*Settings!$B$1,2) for services, and the same on the retail column with the retail rate. For Alex in the example week that is 1,730 x 40% = 692 plus 200 x 10% = 20."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I keep client details private?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Store only what you need to book and serve the client: a name or initials, a contact number and service notes. Keep the file on a device with a password, do not share the whole workbook with staff who only need their own figures, and follow the privacy rules where you work."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should commission be worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Match your pay cycle, usually weekly or fortnightly. Put the start and end dates of the pay period in two cells and point every SUMIFS at them, so the same sheet works for every period. Check the totals against the till or booking system before paying out."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Salon Clients, Services and Commission in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A salon's busy week does not always mean a good week. Commission, product and retail stock come out of every service, and some services tie up a chair for a long time for little money. A small Excel workbook shows exactly where the money goes: a price list, an appointment log, and a commission summary per stylist. This guide builds all three and checks them against one example week, then compares commission with chair rent.</p>
+
+<aside class="note"><p><strong>Just want the numbers?</strong> The free <a href="../tools/salon-commission-service-price-calculator.html">Salon Commission and Service Price Calculator</a> takes up to 12 services and 6 stylists and gives service revenue, commission owed, salon gross profit, revenue per hour and a chair rent comparison.</p></aside>
+
+<h2>The example week</h2>
+<p>Two stylists. <strong>Alex</strong> does 12 cuts and styles, 10 short cuts and 5 full colours and sells <strong>200</strong> of retail. <strong>Riley</strong> does 10 cuts and styles, 4 highlights and 8 blow-dries and sells <strong>120</strong> of retail. Commission is <strong>40%</strong> on services and <strong>10%</strong> on retail, retail stock costs <strong>50%</strong> of its price, and the salon is weighing up chair rent of <strong>300</strong> a week instead.</p>
+
+<h2>Step 1: the service price list</h2>
+<p>On a <code>Services</code> sheet, list each service once with its price, the minutes it takes and the product it uses:</p>
+<table>
+<thead><tr><th>Service</th><th>Price</th><th>Minutes</th><th>Product</th><th>Per hour</th></tr></thead>
+<tbody>
+<tr><td>Cut and style</td><td>65</td><td>60</td><td>4.00</td><td>65.00</td></tr>
+<tr><td>Short cut</td><td>35</td><td>30</td><td>1.50</td><td>70.00</td></tr>
+<tr><td>Full colour</td><td>120</td><td>120</td><td>18.00</td><td>60.00</td></tr>
+<tr><td>Highlights</td><td>150</td><td>150</td><td>25.00</td><td>60.00</td></tr>
+<tr><td>Blow-dry</td><td>40</td><td>45</td><td>2.00</td><td>53.33</td></tr>
+</tbody>
+</table>
+<p>The per hour column is <code>=ROUND(B2/C2*60,2)</code>. It is the quickest way to see which services pay for the chair time: the blow-dry earns 53.33 an hour, the short cut 70. Product cost is what the colour, foils and treatments used on one service cost you; weigh a few typical services once to get a fair figure.</p>
+
+<h2>Step 2: the appointment log</h2>
+<p>On a <code>Log</code> sheet, add one row per appointment: A date, B client, C stylist, D service, then lookups for the price, minutes and product, and a column for retail sold. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the stylist and service so the names always match the price list:</p>
+<pre><code>E2  Price:    =XLOOKUP(D2,Services!A:A,Services!B:B)
+F2  Minutes:  =XLOOKUP(D2,Services!A:A,Services!C:C)
+G2  Product:  =XLOOKUP(D2,Services!A:A,Services!D:D)
+H2  Retail sold (typed in)</code></pre>
+<p>When a client gets a discount, type over the price in E for that row. Older versions of Excel can use INDEX and MATCH instead of XLOOKUP, as the <a href="xlookup-vs-vlookup-index-match.html">lookup guide</a> explains. Keep client details to what you need for bookings and notes.</p>
+
+<h2>Step 3: commission per stylist</h2>
+<p>On a <code>Summary</code> sheet, put the pay period's start date in B1 and end date in C1, the stylist names in A3 down, and the rates on a <code>Settings</code> sheet (B1 service %, B2 retail %). Then:</p>
+<pre><code>B3  Services:      =SUMIFS(Log!E:E,Log!C:C,A3,Log!A:A,"&gt;="&amp;$B$1,Log!A:A,"&lt;="&amp;$C$1)
+C3  Product:       =SUMIFS(Log!G:G,Log!C:C,A3,Log!A:A,"&gt;="&amp;$B$1,Log!A:A,"&lt;="&amp;$C$1)
+D3  Retail:        =SUMIFS(Log!H:H,Log!C:C,A3,Log!A:A,"&gt;="&amp;$B$1,Log!A:A,"&lt;="&amp;$C$1)
+E3  Hours:         =SUMIFS(Log!F:F,Log!C:C,A3,Log!A:A,"&gt;="&amp;$B$1,Log!A:A,"&lt;="&amp;$C$1)/60
+F3  Commission:    =ROUND(B3*Settings!$B$1,2)+ROUND(D3*Settings!$B$2,2)
+G3  Per hour:      =ROUND(B3/E3,2)</code></pre>
+<p>Check Alex by hand: services are 12 &times; 65 + 10 &times; 35 + 5 &times; 120 = <strong>1,730</strong> over 27 hours, with 153 of product. Commission is 1,730 &times; 40% = 692 plus 200 &times; 10% = 20, so <strong>712</strong>. Riley takes 1,570 over 26 hours with 156 of product, for 628 + 12 = <strong>640</strong>. If your salon takes product off before commission, change F3 to <code>=ROUND((B3-C3)*Settings!$B$1,2)+ROUND(D3*Settings!$B$2,2)</code>: Alex would then get 630.80 plus the 20 of retail.</p>
+
+<h2>Step 4: what the salon keeps</h2>
+<p>Add a total row and the salon's side:</p>
+<pre><code>Salon gross profit: =B10+D10-C10-ROUND(D10*Settings!$B$3,2)-F10</code></pre>
+<p>where B3 on Settings is the retail stock cost %. For the example: 3,300 of services + 320 of retail &minus; 309 of product &minus; 160 of retail stock &minus; 1,352 of commission = <strong>1,799</strong> for the week. That is before the salon's rent, power, other wages and the booking system, so it is the amount those costs have to come out of. Across both stylists, services earned 3,300 &divide; 53 hours = <strong>62.26</strong> an hour.</p>
+
+<h2>Step 5: commission or chair rent?</h2>
+<p>A stylist who rents a chair keeps all their service income but buys their own product and retail stock and pays the rent and their own costs. Work out what they would keep:</p>
+<pre><code>H3  Renting instead:   =B3-C3+D3-ROUND(D3*Settings!$B$3,2)-Settings!$B$5-Settings!$B$4
+I3  Break-even rent:   =H3+Settings!$B$4-F3</code></pre>
+<p>with B4 the weekly chair rent (300) and B5 other renter costs (50). Alex would keep 1,730 &minus; 153 + 200 &minus; 100 &minus; 50 &minus; 300 = <strong>1,327</strong> against 712 on commission, and the rent at which the two are equal is <strong>915</strong>. Riley would keep 1,124 against 640, with a break-even rent of 784. For the salon, two chairs at 300 bring in 600 a week against 1,799 of gross profit on commission. The comparison is only as good as the week you base it on, so use an average of several weeks, including quiet ones. The <a href="sales-commission-calculator-excel-tiered-marginal-retroactive.html">sales commission guide</a> covers tiered rates if your salon pays more above a target.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Ignoring product cost.</strong> Colour work uses far more product than a cut; 18 on a 120 colour is 15% of the price.</li>
+<li><strong>Pricing by the service, not the hour.</strong> Compare services by revenue per hour of chair time.</li>
+<li><strong>Mixing up pay periods.</strong> Point every SUMIFS at the same start and end cells.</li>
+<li><strong>Comparing chair rent on a busy week.</strong> A renter pays the same rent in a quiet week.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What columns does a salon appointment log need?</h3>
+<p>Date, client, stylist, service, price charged, minutes, product cost and any retail sold. The price list fills in the standard price, time and product cost with a lookup, and you overwrite the price when a client gets a discount or an add-on.</p>
+<h3>How do I calculate commission per stylist in Excel?</h3>
+<p>Use SUMIFS by stylist and date range, then multiply by the rate: =ROUND(SUMIFS(Log!E:E,Log!C:C,A2,Log!A:A,"&gt;="&amp;$B$1,Log!A:A,"&lt;="&amp;$C$1)*Settings!$B$1,2) for services, and the same on the retail column with the retail rate. For Alex in the example week that is 1,730 x 40% = 692 plus 200 x 10% = 20.</p>
+<h3>How do I keep client details private?</h3>
+<p>Store only what you need to book and serve the client: a name or initials, a contact number and service notes. Keep the file on a device with a password, do not share the whole workbook with staff who only need their own figures, and follow the privacy rules where you work.</p>
+<h3>How often should commission be worked out?</h3>
+<p>Match your pay cycle, usually weekly or fortnightly. Put the start and end dates of the pay period in two cells and point every SUMIFS at them, so the same sheet works for every period. Check the totals against the till or booking system before paying out.</p>
+
+<h2>Check a week in seconds</h2>
+<p>To check commission and salon profit for one week without building the workbook, use the free <a href="../tools/salon-commission-service-price-calculator.html">Salon Commission and Service Price Calculator</a>. To keep clients, appointments, services, retail sales and commission in one place, the <a href="https://jhlabs.gumroad.com/" data-product="salon">Hair &amp; Beauty Salon Client &amp; Service Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, bookings and rates are an illustrative example. Commission, profit and the chair rent comparison are estimates; check your agreements and the employment and tax rules where you work.</p>
+
+<aside class="note"><p>Related: <a href="sales-commission-calculator-excel-tiered-marginal-retroactive.html">a sales commission calculator in Excel</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with multiple criteria</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, <a href="excel-pivot-table-beginners-summarise-data.html">pivot tables for beginners</a>, the <a href="../tools/sales-commission-calculator.html">sales commission calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
