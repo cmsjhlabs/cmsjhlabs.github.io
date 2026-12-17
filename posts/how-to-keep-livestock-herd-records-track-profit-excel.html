@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Keep Livestock Herd Records and Track Profit in Excel</title>
+<meta name="description" content="Keep livestock herd records in Excel: an animal register, weights and daily gain, treatments due, costs per head and profit per animal sold, with formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-keep-livestock-herd-records-track-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Keep Livestock Herd Records and Track Profit in Excel | JH Labs">
+<meta property="og:description" content="Keep livestock herd records in Excel: an animal register, weights and daily gain, treatments due, costs per head and profit per animal sold, with formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-keep-livestock-herd-records-track-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Keep Livestock Herd Records and Track Profit in Excel",
+ "description": "Keep livestock herd records in Excel: an animal register, weights and daily gain, treatments due, costs per head and profit per animal sold, with formulas.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-keep-livestock-herd-records-track-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should a livestock herd record include?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One row per animal with its tag, species, breed, sex, birth date, date bought, purchase price, status (On hand, Sold or Died), sale or death date and sale price. Keep weights, treatments and costs on their own sheets, each row linked to the animal by its tag, so one animal can have many weighings and costs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate daily weight gain in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the latest weight, subtract the first, and divide by the days between the two weighings: =IF(P2>O2,(M2-N2)/(P2-O2),\"\"). A steer weighed at 312 kg on 2 Apr 2026 and 404 kg on 15 Aug 2026 gained 92 kg in 135 days, or 0.68 kg a day."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I share feed and other group costs across animals?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Record group costs against a species with no tag, then divide by the number of animals of that species: =SUMIFS(Costs!D:D,Costs!F:F,B2,Costs!E:E,\"\")/COUNTIFS(B:B,B2). In the example 5,600.00 of feed, 500.00 of vet and drench and 1,200.00 of shared costs across 20 steers is 365.00 a head, on top of the 800.00 purchase price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does one dead animal reduce profit so much?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "An animal that dies has already cost its purchase price and its share of feed and care, and it brings in nothing. In the example each steer cost 1,165.00. The 19 sold made 1,536.00 - 1,165.00 = 371.00 each, or 7,049.00, but the one that died takes 1,165.00 off, leaving 5,884.00, which is 309.68 per head sold."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Keep Livestock Herd Records and Track Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>On a small farm, the records that matter are spread across a notebook in the shed, receipts in the truck and the stock agent's sale statements. That works until you need to know when a mob is due for a drench, whether the steers are putting on weight, or whether the last lot made any money after feed. An Excel workbook with one sheet each for animals, weights, treatments and costs keeps it together, and a few formulas turn it into ages, daily gain, a due list and profit per animal. This guide builds it with a worked example.</p>
+
+<aside class="note"><p><strong>Planning a group now?</strong> The free <a href="../tools/livestock-cost-per-head-break-even-calculator.html">Livestock Cost per Head and Break-Even Calculator</a> takes head, purchase price, months, feed, vet, shared costs, losses and the expected sale weight and price, and gives the cost per head, break-even price per kg and expected profit.</p></aside>
+
+<h2>The example</h2>
+<p>A small farm buys <strong>20 steers</strong> at <strong>800.00</strong> a head, keeps them for <strong>8 months</strong> and sells them at about <strong>480 kg</strong>. Feed averages 35.00 a head a month, vet and drench costs are 25.00 a head over the period, and fencing, water, fuel and agistment for the group add 150.00 a month. One steer dies. The figures are in one currency, but the workbook works in any, and the same layout suits sheep, goats or pigs.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<pre><code>A1 Today            B1 12/12/2026   (or =TODAY())
+A2 Due-soon days    B2 30
+A4:A7 Species       Cattle, Sheep, Goats, Pigs
+A9:A14 Categories   Purchase, Feed, Vet &amp; drench, Fencing, Water, Fuel</code></pre>
+<p>Use the species and cost categories as <a href="excel-drop-down-list-data-validation.html">drop-down lists</a> on the other sheets so the totals match exactly.</p>
+
+<h2>Step 2: the animal register</h2>
+<p>On an <code>Animals</code> sheet, one row per animal: A tag, B species, C breed, D sex, E birth date, F date bought, G purchase price, H status (On hand, Sold, Died), I sale or death date and J sale price. Then add calculated columns:</p>
+<pre><code>K2  Age (months):  =IF(E2="","",DATEDIF(E2,IF(I2&lt;&gt;"",I2,Settings!$B$1),"m"))
+L2  Days on farm:  =IF(F2="","",IF(I2&lt;&gt;"",I2,Settings!$B$1)-F2)</code></pre>
+<p>Both stop counting at the sale or death date, so a sold animal keeps the age and days it had when it left. The <a href="excel-calculate-age-years-of-service.html">age formula guide</a> explains DATEDIF.</p>
+
+<h2>Step 3: weights and daily gain</h2>
+<p>On a <code>Weights</code> sheet, add a row each time you weigh: A date, B tag, C weight in kg, entered in date order. Back on the register, pull the first and latest weighing for each tag:</p>
+<pre><code>N2  First kg:      =IFERROR(INDEX(Weights!C:C,MATCH(A2,Weights!B:B,0)),"")
+O2  First date:    =IFERROR(INDEX(Weights!A:A,MATCH(A2,Weights!B:B,0)),"")
+M2  Latest kg:     =IFERROR(LOOKUP(2,1/(Weights!$B$2:$B$2000=A2),Weights!$C$2:$C$2000),"")
+P2  Latest date:   =IFERROR(LOOKUP(2,1/(Weights!$B$2:$B$2000=A2),Weights!$A$2:$A$2000),"")
+Q2  Daily gain:    =IF(P2&gt;O2,(M2-N2)/(P2-O2),"")</code></pre>
+<p>MATCH finds the first row for the tag and the LOOKUP(2,1/...) pattern finds the last, so it works in Excel 2016 without newer functions. Steer T104 was 312 kg on 2 April and 404 kg on 15 August: 92 kg in 135 days is <strong>0.68 kg a day</strong>. Sorting the register by daily gain shows which animals are not doing well while there is still time to act.</p>
+
+<h2>Step 4: treatments and what is due</h2>
+<p>On an <code>Events</code> sheet: A date, B tag or group (such as "All Cattle"), C type (Vaccination, Drench, Treatment, Move), D product or details and E next due date. A status column flags what needs doing:</p>
+<pre><code>F2  Due status:    =IF(E2="","",IF(E2&lt;Settings!$B$1,"OVERDUE",IF(E2-Settings!$B$1&lt;=Settings!$B$2,"DUE SOON","")))</code></pre>
+<p>Filter on DUE SOON and OVERDUE for a working list. Follow the product label and your vet's advice for the intervals; the workbook only remembers the dates you give it.</p>
+
+<h2>Step 5: costs and cost per head</h2>
+<p>On a <code>Costs</code> sheet: A date, B category, C description, D amount, E tag (for a cost that belongs to one animal) and F species (for a group cost). On the register, each animal gets its own costs plus a share of its species' group costs:</p>
+<pre><code>R2  Direct costs:  =SUMIFS(Costs!D:D,Costs!E:E,A2)
+S2  Group share:   =SUMIFS(Costs!D:D,Costs!F:F,B2,Costs!E:E,"")/COUNTIFS(B:B,B2)
+T2  Profit:        =IF(J2="",IF(H2="Died",-(G2+R2+S2),""),J2-G2-R2-S2)</code></pre>
+<p>This simple share divides group costs evenly across every animal of the species in the register. If you buy and sell through the year, divide by animal-days instead, using the days on farm column, so a steer kept for two months carries less feed than one kept for eight. For the example group the costs work out like this:</p>
+<table>
+<thead><tr><th>Cost</th><th>Total</th><th>Per head bought</th><th>Per head sold (19)</th></tr></thead>
+<tbody>
+<tr><td>Purchase</td><td>16,000.00</td><td>800.00</td><td>842.11</td></tr>
+<tr><td>Feed</td><td>5,600.00</td><td>280.00</td><td>294.74</td></tr>
+<tr><td>Vet and drench</td><td>500.00</td><td>25.00</td><td>26.32</td></tr>
+<tr><td>Shared costs</td><td>1,200.00</td><td>60.00</td><td>63.16</td></tr>
+<tr><td><strong>Total</strong></td><td>23,300.00</td><td>1,165.00</td><td>1,226.32</td></tr>
+</tbody>
+</table>
+<p>Purchase is about 69% of the cost and feed 24%, which is why the buying price and the feed bill decide most of the result. Divided over 8 months, the group costs <strong>145.63</strong> a head a month.</p>
+
+<h2>Step 6: profit per animal and break-even</h2>
+<p>The 19 survivors sell at 480 kg for 3.20 a kg, <strong>1,536.00</strong> each. Each carried 1,165.00 of cost, so the profit column shows <strong>371.00</strong> for every steer sold and <strong>-1,165.00</strong> for the one that died. Summed with <code>=SUM(T:T)</code>, the group made 7,049.00 - 1,165.00 = <strong>5,884.00</strong>, a 20.2% margin on 29,184.00 of sales, or 309.68 per head sold.</p>
+<p>The break-even price is the total cost divided by the head you actually sell: 23,300.00 &divide; 19 = <strong>1,226.32</strong> a head, or 1,226.32 &divide; 480 = <strong>2.555 a kg</strong>. Keep that figure beside the sale price per kg when you are deciding whether to sell now or hold on. A species summary, <code>=SUMIFS(Animals!T:T,Animals!B:B,"Cattle",Animals!H:H,"Sold")</code>, adds up the profit on animals sold. The <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis guide</a> covers the general idea.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out dead animals.</strong> Deleting their rows hides real costs; mark them Died and keep the loss.</li>
+<li><strong>Forgetting shared costs.</strong> Fencing, water, fuel and agistment are easy to miss and can add up across a year.</li>
+<li><strong>Tags that don't match.</strong> "T104" and "t-104" are different to SUMIFS; use the register as a drop-down.</li>
+<li><strong>Selling costs missing.</strong> Commission, yard fees and freight come off the sale price; record them as costs.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should a livestock herd record include?</h3>
+<p>One row per animal with its tag, species, breed, sex, birth date, date bought, purchase price, status (On hand, Sold or Died), sale or death date and sale price. Keep weights, treatments and costs on their own sheets, each row linked to the animal by its tag, so one animal can have many weighings and costs.</p>
+<h3>How do I calculate daily weight gain in Excel?</h3>
+<p>Take the latest weight, subtract the first, and divide by the days between the two weighings: =IF(P2&gt;O2,(M2-N2)/(P2-O2),""). A steer weighed at 312 kg on 2 Apr 2026 and 404 kg on 15 Aug 2026 gained 92 kg in 135 days, or 0.68 kg a day.</p>
+<h3>How do I share feed and other group costs across animals?</h3>
+<p>Record group costs against a species with no tag, then divide by the number of animals of that species: =SUMIFS(Costs!D:D,Costs!F:F,B2,Costs!E:E,"")/COUNTIFS(B:B,B2). In the example 5,600.00 of feed, 500.00 of vet and drench and 1,200.00 of shared costs across 20 steers is 365.00 a head, on top of the 800.00 purchase price.</p>
+<h3>Why does one dead animal reduce profit so much?</h3>
+<p>An animal that dies has already cost its purchase price and its share of feed and care, and it brings in nothing. In the example each steer cost 1,165.00. The 19 sold made 1,536.00 - 1,165.00 = 371.00 each, or 7,049.00, but the one that died takes 1,165.00 off, leaving 5,884.00, which is 309.68 per head sold.</p>
+<h2>Check a group in seconds</h2>
+<p>To test a purchase price, feed bill or sale price before you buy, use the free <a href="../tools/livestock-cost-per-head-break-even-calculator.html">Livestock Cost per Head and Break-Even Calculator</a>. To keep records for every animal, with weights and daily gain, vaccinations and drenches due, costs by category and species, and profit per animal sold in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="livestock">Small Farm Livestock Herd Records &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The farm, animals and figures are an illustrative example. Costs, break-even prices and profits here are estimates for planning, not financial or veterinary advice; follow product labels, your vet and the livestock identification rules where you farm.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-egg-production-sales-excel.html">tracking egg production and sales</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS examples</a>, the <a href="../tools/egg-cost-per-dozen-calculator.html">egg cost per dozen calculator</a>, <a href="./">all JH Labs tutorials</a></p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

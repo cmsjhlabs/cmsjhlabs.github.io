@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Mobile Car Detailing Jobs and Profit in Excel</title>
+<meta name="description" content="Track mobile car detailing in Excel: a job log by vehicle size with add-ons, products and travel, profit per job and per hour, and minimum prices by size.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-mobile-car-detailing-jobs-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Mobile Car Detailing Jobs and Profit in Excel | JH Labs">
+<meta property="og:description" content="Track mobile car detailing in Excel: a job log by vehicle size with add-ons, products and travel, profit per job and per hour, and minimum prices by size.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-mobile-car-detailing-jobs-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Mobile Car Detailing Jobs and Profit in Excel",
+ "description": "Track mobile car detailing in Excel: a job log by vehicle size with add-ons, products and travel, profit per job and per hour, and minimum prices by size.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-mobile-car-detailing-jobs-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should I record for every detailing job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The date, customer, vehicle size, service, price charged, add-ons sold, product cost, kilometres driven, start and finish times, travel minutes and whether it has been paid. Profit per job and per hour are calculated from those columns."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate job time from start and finish times?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Excel stores times as fractions of a day, so =(G2-F2)*24*60 gives the minutes between a start time in F2 and a finish time in G2. Add the travel minutes and divide by 60 for hours. Format the time columns as h:mm so they are easy to enter."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I update the minimum prices?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Whenever a cost changes (products, fuel, insurance) and every few months from your own job log. Use AVERAGEIFS on the minutes column for each size so the minimum price is based on how long jobs really take, not on how long you hoped they would."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is monthly profit the same as my income?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is an estimate of what is left before tax and before paying yourself. If you employ helpers, add their wages to the direct costs of the jobs they work on so the profit per hour reflects the whole job."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Mobile Car Detailing Jobs and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Mobile detailing looks simple to price: pick a number for each car size and go. But a large SUV can take twice as long as a small hatchback, every job has a drive in front of it, and the products, insurance and equipment have to be paid for somehow. Without a log of real jobs it is hard to tell which sizes pay well and which ones only keep you busy. This guide builds a small Excel workbook that tracks every job and turns it into profit per job, profit per hour and a minimum price for each vehicle size.</p>
+
+<aside class="note"><p><strong>Just want to check your prices?</strong> The free <a href="../tools/mobile-car-detailing-price-profit-calculator.html">Mobile Car Detailing Price and Profit Calculator</a> takes your prices, times and costs by vehicle size and gives the profit per job and per hour, the monthly profit and the minimum price for each size.</p></aside>
+
+<h2>The example business</h2>
+<p>A one-person mobile detailer charges <strong>120</strong> for a small car, <strong>150</strong> medium, <strong>180</strong> large and <strong>190</strong> for an SUV. The jobs take <strong>120, 150, 180 and 210 minutes</strong> and use <strong>8, 10, 12 and 14</strong> of products. Each job has about <strong>15 km</strong> and <strong>20 minutes</strong> of driving, at <strong>0.40</strong> a km. Customers add an average of <strong>20</strong> of extras (pet hair, headlight restoration, fragrance) that use <strong>4</strong> of supplies. The detailer does <strong>3 jobs a day</strong> on <strong>20 days</strong> a month, has <strong>900</strong> a month of fixed costs, and wants at least <strong>45</strong> an hour of profit.</p>
+
+<h2>Step 1: the Sizes sheet</h2>
+<p>Put the prices and standard costs in a small table that the job log can look up:</p>
+<pre><code>     A        B       C        D
+1    Size     Price   Minutes  Products
+2    Small    120     120      8
+3    Medium   150     150      10
+4    Large    180     180      12
+5    SUV      190     210      14</code></pre>
+<p>Below it, add the shared settings: G1 cost per km <strong>0.40</strong>, G2 monthly fixed costs <strong>900</strong>, G3 jobs per month <code>=3*20</code>, G4 fixed costs per job <code>=ROUND(G2/G3,2)</code> (<strong>15.00</strong>) and G5 target per hour <strong>45</strong>.</p>
+
+<h2>Step 2: the Jobs sheet</h2>
+<p>One row per job: A date, B customer, C size, D price, E add-ons, F start, G finish, H travel minutes, I km, J products, K add-on supplies, L paid (Yes/No). Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the size and fill the price and product cost from the Sizes table with XLOOKUP (see <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a>), overwriting them when a job is quoted differently:</p>
+<pre><code>D2  Price:            =XLOOKUP(C2,Sizes!$A$2:$A$5,Sizes!$B$2:$B$5)
+J2  Products:         =XLOOKUP(C2,Sizes!$A$2:$A$5,Sizes!$D$2:$D$5)
+M2  Hours:            =ROUND(((G2-F2)*24*60+H2)/60,2)
+N2  Direct costs:     =J2+K2+ROUND(I2*Sizes!$G$1,2)
+O2  Profit per job:   =D2+E2-N2-Sizes!$G$4
+P2  Profit per hour:  =IF(M2&gt;0,ROUND(O2/M2,2),"")</code></pre>
+<p>Make the range a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) so new rows pick up the formulas automatically.</p>
+
+<h2>Step 3: check one job by hand</h2>
+<p>A medium car at 150 with 20 of add-ons brings in 170. Direct costs are 10 + 4 + 15 &times; 0.40 = <strong>20.00</strong>, and the job carries 15.00 of fixed costs, so the profit is 170 &minus; 20 &minus; 15 = <strong>135.00</strong>. The job takes 150 minutes plus 20 of travel, 2.83 hours, so it earns <strong>47.65</strong> an hour. The same sums for every size:</p>
+<table>
+<thead><tr><th>Size</th><th>Profit per job</th><th>Hours</th><th>Per hour</th><th>Minimum price at 45</th></tr></thead>
+<tbody>
+<tr><td>Small</td><td>107.00</td><td>2.33</td><td>45.86</td><td>118.00</td></tr>
+<tr><td>Medium</td><td>135.00</td><td>2.83</td><td>47.65</td><td>142.50</td></tr>
+<tr><td>Large</td><td>163.00</td><td>3.33</td><td>48.90</td><td>167.00</td></tr>
+<tr><td>SUV</td><td>171.00</td><td>3.83</td><td>44.61</td><td>191.50</td></tr>
+</tbody>
+</table>
+
+<h2>Step 4: minimum price by size</h2>
+<p>The minimum price pays the target hourly profit plus every cost, less what add-ons bring in. On the Sizes sheet, with the average add-ons in G6, add-on supplies in G7, km per job in G8 and travel minutes in G9:</p>
+<pre><code>E2  Minimum price:  =ROUND(Sizes!$G$5*(C2+$G$9)/60+D2+$G$7+$G$8*$G$1+$G$4-$G$6,2)</code></pre>
+<p>For the SUV: 45 &times; 230 &divide; 60 = 172.50, plus 14 + 4 + 6 = 24 of direct costs and 15 of fixed costs, less 20 of add-ons, is <strong>191.50</strong>. At 190 it is 1.50 short, which is why it is the only size below 45 an hour. Once the log has a few months of jobs, replace the standard minutes in column C with the real average, <code>=AVERAGEIFS(Jobs!M:M,Jobs!C:C,A2)*60-$G$9</code>, so the prices follow how long jobs really take.</p>
+
+<h2>Step 5: the monthly summary</h2>
+<p>Total each month with SUMIFS on the date column (see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a>), then subtract the fixed costs once rather than per job. With the first day of the month in A2, monthly profit in F2 and hours in G2:</p>
+<pre><code>Revenue:          =SUMIFS(Jobs!D:D,Jobs!A:A,"&gt;="&amp;A2,Jobs!A:A,"&lt;="&amp;EOMONTH(A2,0))+SUMIFS(Jobs!E:E,Jobs!A:A,"&gt;="&amp;A2,Jobs!A:A,"&lt;="&amp;EOMONTH(A2,0))
+Profit per hour:  =ROUND(F2/G2,2)</code></pre>
+<p>With the example mix of 15 small, 21 medium, 12 large and 12 SUV jobs, the month brings <strong>10,590.00</strong> of revenue and 1,242.00 of direct costs. After the 900 of fixed costs the monthly profit is <strong>8,448.00</strong> over 180.5 hours: <strong>46.80</strong> an hour, or 140.80 a job. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> with size as rows shows how many of each you did and their average profit per hour.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out travel.</strong> Twenty minutes and 6.00 of driving on every job adds up to 20 hours and 360 a month in the example.</li>
+<li><strong>Pricing by guesswork for large cars.</strong> The bigger the vehicle, the more the time grows; check minutes for each size.</li>
+<li><strong>Forgetting fixed costs.</strong> Insurance, phone and equipment are paid whether you do 40 jobs or 80.</li>
+<li><strong>Counting unpaid jobs as profit.</strong> Filter on column L and chase anything still marked No.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should I record for every detailing job?</h3>
+<p>The date, customer, vehicle size, service, price charged, add-ons sold, product cost, kilometres driven, start and finish times, travel minutes and whether it has been paid. Profit per job and per hour are calculated from those columns.</p>
+<h3>How do I calculate job time from start and finish times?</h3>
+<p>Excel stores times as fractions of a day, so =(G2-F2)*24*60 gives the minutes between a start time in F2 and a finish time in G2. Add the travel minutes and divide by 60 for hours. Format the time columns as h:mm so they are easy to enter.</p>
+<h3>How often should I update the minimum prices?</h3>
+<p>Whenever a cost changes (products, fuel, insurance) and every few months from your own job log. Use AVERAGEIFS on the minutes column for each size so the minimum price is based on how long jobs really take, not on how long you hoped they would.</p>
+<h3>Is monthly profit the same as my income?</h3>
+<p>No. It is an estimate of what is left before tax and before paying yourself. If you employ helpers, add their wages to the direct costs of the jobs they work on so the profit per hour reflects the whole job.</p>
+
+<h2>Check your prices in seconds</h2>
+<p>To test prices for each vehicle size without building the workbook, use the free <a href="../tools/mobile-car-detailing-price-profit-calculator.html">Mobile Car Detailing Price and Profit Calculator</a>. To log every job, add-on, product cost and payment with profit per job, per hour and per month, the <a href="https://jhlabs.gumroad.com/" data-product="detailing">Mobile Car Detailing &amp; Car Wash Job and Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, times and costs are an illustrative example. Profit figures are estimates before tax; your own jobs and costs will differ.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-a-cleaning-job-excel-hours-rates-margin.html">pricing a cleaning job in Excel</a>, <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">pricing lawn mowing jobs and routes</a>, <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>, the <a href="../tools/cleaning-job-price-calculator.html">cleaning job price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

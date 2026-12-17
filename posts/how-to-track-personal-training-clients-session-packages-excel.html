@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Personal Training Clients and Packages in Excel</title>
+<meta name="description" content="Track personal training clients in Excel: packages sold, sessions used and remaining, rate per session and hour, monthly income and sessions for a target.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-personal-training-clients-session-packages-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Personal Training Clients and Packages in Excel | JH Labs">
+<meta property="og:description" content="Track personal training clients in Excel: packages sold, sessions used and remaining, rate per session and hour, monthly income and sessions for a target.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-personal-training-clients-session-packages-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Personal Training Clients and Packages in Excel",
+ "description": "Track personal training clients in Excel: packages sold, sessions used and remaining, rate per session and hour, monthly income and sessions for a target.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-personal-training-clients-session-packages-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should the workbook track for each client?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each package sold (date, client, sessions, price paid) and each session used (date, client, attended or cancelled). Sessions remaining is then the sessions bought minus the sessions used, which you can count with SUMIFS and COUNTIFS."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count sessions remaining in a package?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On a Clients sheet: =SUMIFS(Packages!D:D,Packages!B:B,A2)-COUNTIFS(Sessions!B:B,A2,Sessions!C:C,\"Attended\"), where Packages!D holds the sessions in each package. A conditional formatting rule can colour any client with 2 or fewer sessions left so you know who to rebook."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should late cancellations count as a used session?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is your policy to set, but write it down and apply it consistently. If late cancellations are charged, give them their own status (for example \"Late cancel\") and include it in the COUNTIFS for sessions used."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the monthly profit what I will take home?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is an estimate before tax and before any costs you have not listed. Cancellations, holidays and clients who do not renew all lower the real figure, so compare the estimate with what actually arrived in your account each month."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Personal Training Clients and Session Packages in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Personal trainers usually sell sessions in packages: pay for ten up front, get a discount, use them over five weeks. That is good for cash flow, but it makes the numbers harder to see. How much is a session really worth after the discount? How many sessions does each client have left? And how many sessions a week do you need to reach the income you want? A small Excel workbook answers all three: a Settings block, a Packages sheet, a Sessions sheet and a monthly summary.</p>
+
+<aside class="note"><p><strong>Just want to price a package?</strong> The free <a href="../tools/personal-trainer-package-price-calculator.html">Personal Trainer Package Price Calculator</a> gives the package price, your rate per session and per hour, monthly revenue and profit, and the sessions a week you need for a target income.</p></aside>
+
+<h2>The example trainer</h2>
+<p>A trainer charges <strong>70</strong> for a single session and sells packs of <strong>10</strong> at a <strong>10%</strong> discount. Each session takes <strong>1.25 hours</strong> once travel and setup are included. There are <strong>12</strong> active clients, each training <strong>twice a week</strong>. The gym charges <strong>600</strong> a month in rent and other costs (insurance, booking software, marketing) are <strong>250</strong> a month. The trainer's goal is <strong>5,000</strong> a month of net profit.</p>
+
+<h2>Step 1: the Settings sheet</h2>
+<pre><code>A1 Single-session price      B1 70
+A2 Sessions per package      B2 10
+A3 Package discount %        B3 10%
+A4 Package price             B4 =ROUND(B1*B2*(1-B3),2)
+A5 Rate per session          B5 =B4/B2
+A6 Hours per session         B6 1.25
+A7 Rate per hour             B7 =ROUND(B5/B6,2)
+A8 Gym rent per month        B8 600
+A9 Other monthly costs       B9 250
+A10 Target monthly profit    B10 5000</code></pre>
+<p>B4 gives 70 &times; 10 &times; 0.9 = <strong>630</strong>, B5 <strong>63</strong> a session and B7 <strong>50.40</strong> an hour. If you sell several package sizes (5, 10 and 20 sessions, say), put each in its own row with its own discount and look up the right one with XLOOKUP (see <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a>).</p>
+
+<h2>Step 2: the Packages sheet</h2>
+<p>One row per package sold: A date, B client, C package name, D sessions, E price paid. Make it a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) and add a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of client names so spelling stays consistent. Add two formula columns:</p>
+<pre><code>F2  Rate per session:  =ROUND(E2/D2,2)
+G2  Expires:           =EDATE(A2,3)</code></pre>
+<p>Recording the price actually paid, rather than the list price, means a client who got a special offer still shows their true rate.</p>
+
+<h2>Step 3: the Sessions sheet</h2>
+<p>One row per booked session: A date, B client, C status (Attended, Cancelled, Late cancel, No-show). Then on a Clients sheet with each name in column A:</p>
+<pre><code>B2  Sessions bought:     =SUMIFS(Packages!D:D,Packages!B:B,A2)
+C2  Sessions used:       =COUNTIFS(Sessions!B:B,A2,Sessions!C:C,"Attended")+COUNTIFS(Sessions!B:B,A2,Sessions!C:C,"Late cancel")
+D2  Sessions remaining:  =B2-C2
+E2  Paid in total:       =SUMIFS(Packages!E:E,Packages!B:B,A2)</code></pre>
+<p>A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$D2&lt;=2</code> highlights clients who are nearly out of sessions, which is the right moment to offer the next package. The <a href="how-to-track-client-session-packages-excel.html">client session packages guide</a> covers this sheet in more detail for any service business.</p>
+
+<h2>Step 4: the monthly summary</h2>
+<p>For planning, start from clients and sessions per week. A month has 52 &divide; 12 = 4.333 weeks on average:</p>
+<pre><code>B1  Sessions per week:    =12*2
+B2  Sessions per month:   =ROUND(B1*52/12,2)
+B3  Revenue:              =ROUND(B2*Settings!B5,2)
+B4  Costs:                =Settings!B8+Settings!B9
+B5  Net profit:           =B3-B4
+B6  Hours per month:      =B2*Settings!B6
+B7  Net profit per hour:  =ROUND(B5/B6,2)</code></pre>
+<table>
+<thead><tr><th>Line</th><th>Per month</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Sessions</td><td>104</td><td>24 &times; 52 &divide; 12</td></tr>
+<tr><td>Revenue</td><td>6,552.00</td><td>104 &times; 63</td></tr>
+<tr><td>Gym rent</td><td>600.00</td><td>Settings</td></tr>
+<tr><td>Other costs</td><td>250.00</td><td>Settings</td></tr>
+<tr><td>Net profit</td><td>5,702.00</td><td>6,552 &minus; 850</td></tr>
+<tr><td>Hours</td><td>130</td><td>104 &times; 1.25</td></tr>
+<tr><td>Net profit per hour</td><td>43.86</td><td>5,702 &divide; 130</td></tr>
+</tbody>
+</table>
+<p>To compare against what really happened, total the month's packages with SUMIFS on the date (see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a>). Cash received from packages and revenue earned from sessions used can differ a lot in a month when many clients renew at once.</p>
+
+<h2>Step 5: sessions needed for a target</h2>
+<p>Each session leaves the rate per session after any per-session costs. With a flat monthly rent, the sessions a week needed for a target are:</p>
+<pre><code>=ROUNDUP((Settings!B10+Settings!B8+Settings!B9)/(Settings!B5*52/12),0)</code></pre>
+<p>For the example: (5,000 + 600 + 250) &divide; (63 &times; 4.333) = 21.4, rounded up to <strong>22 sessions a week</strong>, or 11 clients at two sessions each. The trainer has 24, so the target is covered with a little room for cancellations. If the gym charges per session instead, take that fee off the 63 in the formula and leave it out of the fixed costs. The <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding guide</a> explains ROUNDUP.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the list price.</strong> After a 10% discount a 70 session is 63; plan with the effective rate.</li>
+<li><strong>Counting only session time.</strong> Travel, setup and programme writing are part of the hour.</li>
+<li><strong>Treating a package payment as one month's income.</strong> It pays for sessions spread over several weeks.</li>
+<li><strong>Planning at 100% attendance.</strong> Allow for holidays and cancellations, or compare the plan with real sessions each month.</li>
+<li><strong>Ignoring expiry dates.</strong> If packages expire, sort the Packages sheet by column G every week and remind clients with unused sessions before the date passes, so nobody feels they paid for nothing.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should the workbook track for each client?</h3>
+<p>Each package sold (date, client, sessions, price paid) and each session used (date, client, attended or cancelled). Sessions remaining is then the sessions bought minus the sessions used, which you can count with SUMIFS and COUNTIFS.</p>
+<h3>How do I count sessions remaining in a package?</h3>
+<p>On a Clients sheet: =SUMIFS(Packages!D:D,Packages!B:B,A2)-COUNTIFS(Sessions!B:B,A2,Sessions!C:C,"Attended"), where Packages!D holds the sessions in each package. A conditional formatting rule can colour any client with 2 or fewer sessions left so you know who to rebook.</p>
+<h3>Should late cancellations count as a used session?</h3>
+<p>That is your policy to set, but write it down and apply it consistently. If late cancellations are charged, give them their own status (for example "Late cancel") and include it in the COUNTIFS for sessions used.</p>
+<h3>Is the monthly profit what I will take home?</h3>
+<p>No. It is an estimate before tax and before any costs you have not listed. Cancellations, holidays and clients who do not renew all lower the real figure, so compare the estimate with what actually arrived in your account each month.</p>
+
+<h2>Price a package in seconds</h2>
+<p>To test a package price or a new rent deal without building the workbook, use the free <a href="../tools/personal-trainer-package-price-calculator.html">Personal Trainer Package Price Calculator</a>. To track every client, package, session and payment in one workbook with monthly income and sessions remaining, the <a href="https://jhlabs.gumroad.com/" data-product="ptclients">Personal Trainer Client, Session Package &amp; Income Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, clients and costs are an illustrative example. Monthly profit and income targets are estimates before tax; your own figures will differ.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-client-session-packages-excel.html">tracking client session packages</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with multiple criteria</a>, the <a href="../tools/session-package-calculator.html">session package calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

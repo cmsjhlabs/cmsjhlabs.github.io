@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Bookkeeping Clients, Deadlines and Billing in Excel</title>
+<meta name="description" content="Track bookkeeping clients in Excel: recurring tasks with due dates and OVERDUE flags, unbilled work, invoices by age and effective hourly rate per client.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-bookkeeping-clients-deadlines-billing-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Bookkeeping Clients, Deadlines and Billing in Excel | JH Labs">
+<meta property="og:description" content="Track bookkeeping clients in Excel: recurring tasks with due dates and OVERDUE flags, unbilled work, invoices by age and effective hourly rate per client.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-bookkeeping-clients-deadlines-billing-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Bookkeeping Clients, Deadlines and Billing in Excel",
+ "description": "Track bookkeeping clients in Excel: recurring tasks with due dates and OVERDUE flags, unbilled work, invoices by age and effective hourly rate per client.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-bookkeeping-clients-deadlines-billing-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I flag overdue bookkeeping tasks in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each task a due date and a done date, keep today's date in a Settings cell, and use =IF(F2<>\"\",\"Done\",IF(D2<Settings!$B$1,\"OVERDUE\",IF(D2-Settings!$B$1<=Settings!$B$2,\"DUE SOON\",\"Open\"))). With today at 11 Dec 2026 and a 7-day window, November bookkeeping due on 10 Dec shows OVERDUE and payroll due on 14 Dec shows DUE SOON."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the effective hourly rate for each client?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total what you invoiced the client and the hours you logged for the same period, then divide: =IF(B2>0,C2/B2,\"\"), where B2 is =SUMIFS(Tasks!E:E,Tasks!A:A,A2) and C2 is =SUMIFS(Invoices!D:D,Invoices!B:B,A2). In the example, 1,350.00 for 24.5 hours is 55.10 an hour, well below a 75.00 target."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see work that is done but not invoiced?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add an Invoiced column to the task list and a formula that returns the task value only when it is done and not yet billed: =IF(AND(F2<>\"\",G2=\"\"),H2,0). A SUMIFS on that column by client shows what to bill at month end. In the example a finished 3-hour catch-up job worth 225.00 is still unbilled."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I age unpaid invoices?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For each unpaid invoice, subtract the invoice date from today: =IF(E2=\"\",Settings!$B$1-C2,\"\"). Then group the age with =IF(G2=\"\",\"\",IF(G2<=30,\"0-30\",IF(G2<=60,\"31-60\",\"60+\"))). An invoice dated 31 Oct 2026 is 41 days old on 11 Dec 2026, so it falls in 31-60."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Bookkeeping Clients, Deadlines and Billing in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A bookkeeper with twenty or thirty clients is juggling hundreds of small deadlines: monthly bookkeeping, pay runs, quarterly GST, VAT or sales tax returns and year-end packs, each with a different due date. Add invoices that go out monthly and clients who pay late, and it is easy to miss a deadline or to keep doing work for a fee that no longer covers the hours. One Excel workbook with a client list, a task list and an invoice list answers the three questions that matter each week: what is due, what is unbilled and which clients pay their way. This guide builds it with a worked example.</p>
+
+<aside class="note"><p><strong>Pricing a new client?</strong> The free <a href="../tools/bookkeeping-fixed-fee-pricing-calculator.html">Bookkeeping Fixed Fee Pricing Calculator</a> turns transactions, payroll, reconciliations, returns and year-end work into estimated hours and a fixed monthly fee.</p></aside>
+
+<h2>The example practice</h2>
+<p>A sole bookkeeper has three clients in this example: <strong>Harbour Cafe</strong> on a fixed fee of 695.00 a month, <strong>Ridge Plumbing</strong> on 450.00 and <strong>Northside Physio</strong> on 320.00. The target rate is <strong>75.00</strong> an hour, and the date used for "today" is <strong>11 December 2026</strong>. The figures are in one currency, but the workbook works in any.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<pre><code>A1 Today              B1 11/12/2026   (or =TODAY())
+A2 Due-soon days      B2 7
+A3 Target hourly rate B3 75</code></pre>
+<p>Keeping today's date in one cell lets you test the workbook against a fixed date and then switch it to <code>=TODAY()</code>. Everything that says overdue, due soon or days old reads from B1.</p>
+
+<h2>Step 2: the client list</h2>
+<p>On a <code>Clients</code> sheet: A client name, B entity type, C monthly fee, D days after the period end that work is due, E assigned staff and F status (Active or Ended). Column D lets each client have its own deadline, for example 10 days after month end for bookkeeping. Use the client names as a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on the other sheets so every row matches exactly.</p>
+
+<h2>Step 3: the task list with due dates</h2>
+<p>On a <code>Tasks</code> sheet, one row per job and period: A client, B service (Monthly bookkeeping, Payroll, Quarterly return, Year-end), C the first day of the period, then D due date, E hours, F done date, G invoiced (the invoice number, or blank) and H value. The due date comes from the period and the client's days:</p>
+<pre><code>D2  Due date:     =EOMONTH(C2,0)+INDEX(Clients!D:D,MATCH(A2,Clients!A:A,0))
+I2  Status:       =IF(F2&lt;&gt;"","Done",IF(D2&lt;Settings!$B$1,"OVERDUE",IF(D2-Settings!$B$1&lt;=Settings!$B$2,"DUE SOON","Open")))
+J2  Days to due:  =IF(F2&lt;&gt;"","",D2-Settings!$B$1)
+K2  Unbilled:     =IF(AND(F2&lt;&gt;"",G2=""),H2,0)</code></pre>
+<p>For a quarterly return, set the period to the first month of the quarter and use <code>=EOMONTH(C2,2)+28</code> or whatever your deadline rule is. The <a href="excel-date-formulas-datedif-networkdays-edate.html">date formulas guide</a> covers EOMONTH and EDATE. On 11 December the example's open tasks look like this:</p>
+<table>
+<thead><tr><th>Client</th><th>Task</th><th>Due</th><th>Days to due</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Ridge Plumbing</td><td>Nov bookkeeping</td><td>10 Dec 2026</td><td>-1</td><td>OVERDUE</td></tr>
+<tr><td>Harbour Cafe</td><td>Nov payroll</td><td>14 Dec 2026</td><td>3</td><td>DUE SOON</td></tr>
+<tr><td>Northside Physio</td><td>Nov bookkeeping</td><td>15 Dec 2026</td><td>4</td><td>DUE SOON</td></tr>
+<tr><td>Harbour Cafe</td><td>Oct&ndash;Dec quarterly return</td><td>28 Jan 2027</td><td>48</td><td>Open</td></tr>
+</tbody>
+</table>
+<p>Sort by days to due, or add a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$I2="OVERDUE"</code> to colour the row red. A count at the top, <code>=COUNTIF(Tasks!I:I,"OVERDUE")</code>, tells you at a glance whether the week is under control.</p>
+
+<h2>Step 4: invoices and money owed</h2>
+<p>On an <code>Invoices</code> sheet: A invoice number, B client, C date, D amount and E paid date. Then:</p>
+<pre><code>F2  Outstanding:  =IF(E2="",D2,0)
+G2  Age (days):   =IF(E2="",Settings!$B$1-C2,"")
+H2  Bucket:       =IF(G2="","",IF(G2&lt;=30,"0-30",IF(G2&lt;=60,"31-60","60+")))
+I2  Days to pay:  =IF(E2="","",E2-C2)</code></pre>
+<p>In the example Ridge Plumbing has not paid its October invoice of 450.00 dated 31 October, now <strong>41 days</strong> old, or its November invoice of 450.00 dated 30 November, 11 days old. That is <strong>900.00</strong> owed, half of it in the 31-60 bucket. Harbour Cafe paid its November invoice of 695.00 in 5 days. A summary with <code>=SUMIFS(Invoices!F:F,Invoices!B:B,A2,Invoices!H:H,"31-60")</code> per client gives a small aged receivables table; the <a href="accounts-receivable-aging-report-excel.html">accounts receivable aging guide</a> builds a fuller one.</p>
+
+<h2>Step 5: effective hourly rate per client</h2>
+<p>This is the sheet that pays for the workbook. On a <code>Profitability</code> sheet, list each client and add up hours and invoices for the same period, here October to December 2026:</p>
+<pre><code>B2  Hours:        =SUMIFS(Tasks!E:E,Tasks!A:A,A2)
+C2  Invoiced:     =SUMIFS(Invoices!D:D,Invoices!B:B,A2)
+D2  Rate:         =IF(B2&gt;0,C2/B2,"")
+E2  vs target:    =IF(D2="","",D2/Settings!$B$3-1)</code></pre>
+<p>Add date conditions to both SUMIFS (see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a>) so the hours and invoices cover the same months. The example quarter:</p>
+<table>
+<thead><tr><th>Client</th><th>Hours</th><th>Invoiced</th><th>Rate per hour</th><th>vs 75.00 target</th></tr></thead>
+<tbody>
+<tr><td>Harbour Cafe</td><td>26.0</td><td>2,085.00</td><td>80.19</td><td>+6.9%</td></tr>
+<tr><td>Ridge Plumbing</td><td>24.5</td><td>1,350.00</td><td>55.10</td><td>-26.5%</td></tr>
+<tr><td>Northside Physio</td><td>10.0</td><td>960.00</td><td>96.00</td><td>+28.0%</td></tr>
+<tr><td><strong>All clients</strong></td><td>60.5</td><td>4,395.00</td><td>72.64</td><td>-3.1%</td></tr>
+</tbody>
+</table>
+<p>Ridge Plumbing takes almost as long as the cafe for two thirds of the fee. At 24.5 hours a quarter, about 8.17 hours a month, the fee would need to be around 24.5 &divide; 3 &times; 75.00 = <strong>612.50</strong> a month to reach the target. That is the conversation to have at the next fee review, with the hours as evidence, or the scope to cut. If a fee includes software you pass on, take it off the invoiced amount before dividing.</p>
+
+<h2>Step 6: unbilled work</h2>
+<p>Fixed fees cover the agreed scope; catch-up work, extra pay runs and one-off reports should be billed on top. Column K on the task list shows the value of finished work with no invoice number. In the example a 3-hour catch-up of Northside Physio's old receipts, valued at 3 &times; 75.00 = <strong>225.00</strong>, was done on 2 December and is still unbilled. A per-client total, <code>=SUMIFS(Tasks!K:K,Tasks!A:A,A2)</code>, is your month-end billing list.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Not logging hours on fixed-fee clients.</strong> Without hours you cannot see which fees have drifted below your rate.</li>
+<li><strong>Comparing different periods.</strong> Hours for a quarter against invoices for a year make every rate look wrong; filter both by the same dates.</li>
+<li><strong>Typing due dates by hand.</strong> Work them out from the period so a new month is one copied row.</li>
+<li><strong>Client names that don't match.</strong> "Ridge Plumbing" and "Ridge Plumbing Pty" are different to SUMIFS; use a drop-down.</li>
+<li><strong>Forgetting the quiet months.</strong> Year-end and quarterly returns make some months heavy; judge a client on at least a full quarter.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I flag overdue bookkeeping tasks in Excel?</h3>
+<p>Give each task a due date and a done date, keep today's date in a Settings cell, and use =IF(F2&lt;&gt;"","Done",IF(D2&lt;Settings!$B$1,"OVERDUE",IF(D2-Settings!$B$1&lt;=Settings!$B$2,"DUE SOON","Open"))). With today at 11 Dec 2026 and a 7-day window, November bookkeeping due on 10 Dec shows OVERDUE and payroll due on 14 Dec shows DUE SOON.</p>
+<h3>How do I work out the effective hourly rate for each client?</h3>
+<p>Total what you invoiced the client and the hours you logged for the same period, then divide: =IF(B2&gt;0,C2/B2,""), where B2 is =SUMIFS(Tasks!E:E,Tasks!A:A,A2) and C2 is =SUMIFS(Invoices!D:D,Invoices!B:B,A2). In the example, 1,350.00 for 24.5 hours is 55.10 an hour, well below a 75.00 target.</p>
+<h3>How do I see work that is done but not invoiced?</h3>
+<p>Add an Invoiced column to the task list and a formula that returns the task value only when it is done and not yet billed: =IF(AND(F2&lt;&gt;"",G2=""),H2,0). A SUMIFS on that column by client shows what to bill at month end. In the example a finished 3-hour catch-up job worth 225.00 is still unbilled.</p>
+<h3>How do I age unpaid invoices?</h3>
+<p>For each unpaid invoice, subtract the invoice date from today: =IF(E2="",Settings!$B$1-C2,""). Then group the age with =IF(G2="","",IF(G2&lt;=30,"0-30",IF(G2&lt;=60,"31-60","60+"))). An invoice dated 31 Oct 2026 is 41 days old on 11 Dec 2026, so it falls in 31-60.</p>
+<h2>Price a client in seconds</h2>
+<p>To estimate hours and a fixed monthly fee for a new or existing client, use the free <a href="../tools/bookkeeping-fixed-fee-pricing-calculator.html">Bookkeeping Fixed Fee Pricing Calculator</a>. To track clients, recurring jobs and lodgement deadlines, staff workload, invoices, money owed by age and effective hourly rate per client in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="bookkeeper">Bookkeeper &amp; BAS Agent Client Workload and Billing Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The practice, clients and figures are an illustrative example. Rates and fees here are estimates for planning, not accounting, tax or legal advice; check the lodgement deadlines that apply where you work.</p>
+
+<aside class="note"><p>Related: <a href="track-freelance-hours-invoice-excel.html">tracking freelance hours and invoices</a>, <a href="accounts-receivable-aging-report-excel.html">an accounts receivable aging report</a>, <a href="how-to-track-sales-tax-vat-gst-collected-paid-excel.html">tracking sales tax, VAT and GST</a>, <a href="how-to-build-month-end-close-checklist-excel.html">a month-end close checklist</a>, the <a href="../tools/freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, <a href="./">all JH Labs tutorials</a></p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
