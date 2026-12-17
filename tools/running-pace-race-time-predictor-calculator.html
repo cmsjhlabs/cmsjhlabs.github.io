@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Pace and Race Time Predictor Calculator</title>
+<meta name="description" content="Free running pace calculator: pace per km and per mile, speed, race time predictions for 5K to marathon (Riegel) and even splits for a goal time.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/running-pace-race-time-predictor-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Running Pace and Race Time Predictor Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free running pace calculator: pace per km and per mile, speed, race time predictions for 5K to marathon (Riegel) and even splits for a goal time.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/running-pace-race-time-predictor-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Running Pace and Race Time Predictor Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/running-pace-race-time-predictor-calculator.html",
+ "description": "Free running pace calculator: pace per km and per mile, speed, race time predictions for 5K to marathon (Riegel) and even splits for a goal time.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out my running pace?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the time by the distance. 10 km in 50:00 is 3,000 seconds / 10 = 300 seconds, or 5:00 per km. A mile is 1.609344 km, so the same run is 6.21 miles at 8:03 per mile, and the speed is 10 / (50 / 60) = 12.00 km/h or 7.46 mph."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the race time predictor work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It uses the Riegel formula T2 = T1 x (D2 / D1)^1.06, which assumes you slow down a little as the distance grows. From 50:00 for 10K it predicts 50:00 x (21.0975 / 10)^1.06 = 1:50:19 for a half marathon, 3:50:01 for a marathon and 23:59 for 5K. It is a general estimate that assumes similar training and conditions; long-distance predictions need the endurance training to match."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What pace do I need for a goal time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the goal time by the race distance. A 1:45:00 half marathon is 6,300 seconds / 21.0975 km = 298.6 seconds, or 4:59 per km (8:01 per mile). The splits table then shows the elapsed time at every km or mile at that even pace: 24:53 at 5 km, 49:46 at 10 km and 1:44:31 at 21 km."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I enter my race in miles?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Switch the distance unit to miles and enter, for example, 3.1 miles in 25:00. The calculator converts it to 4.99 km and gives the pace both per km and per mile, and you can show the goal splits per km or per mile whichever unit you entered the race in."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Running Pace and Race Time Predictor Calculator</h1>
+<p>Turn a recent run or race into a pace, a speed and a set of race time predictions. Enter the distance in km or miles and your time as h:mm:ss or mm:ss, and the calculator gives the pace per km and per mile, the speed, and predicted times for 5K, 10K, the half marathon and the marathon using the Riegel formula. Add an optional goal time for one of those races to get the pace you need and an even splits table per km or per mile. The predictions are a general fitness estimate, not a training prescription.</p>
+<section class="tool" aria-label="Running pace and race time predictor">
+<h3>1. A recent run or race</h3>
+<div class="grid2">
+<div><label for="distUnit">Distance unit</label><select id="distUnit"><option value="km">Kilometres</option><option value="mi">Miles</option></select></div><div><label for="distance">Distance</label><input id="distance" type="number" min="0" step="any" inputmode="decimal" value="10"></div><div><label for="time">Time (h:mm:ss or mm:ss)</label><input id="time" type="text" inputmode="numeric" autocomplete="off" placeholder="50:00" value="50:00"></div>
+</div>
+<h3>2. Goal race (optional)</h3>
+<div class="grid2">
+<div><label for="goalEvent">Goal race</label><select id="goalEvent"><option value="5k">5K</option><option value="10k">10K</option><option value="half">Half marathon</option><option value="marathon">Marathon</option></select></div><div><label for="goalTime">Goal time (h:mm:ss, blank for none)</label><input id="goalTime" type="text" inputmode="numeric" autocomplete="off" placeholder="1:45:00" value="1:45:00"></div><div><label for="splitUnit">Splits per</label><select id="splitUnit"><option value="km">Kilometre</option><option value="mi">Mile</option></select></div>
+</div>
+<button type="button" id="clear">Clear</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oPaceKm">-</b><span id="lPaceKm">Pace per km</span></div>
+<div><b id="oPaceMi">-</b><span id="lPaceMi">Pace per mile</span></div>
+<div><b id="oSpeed">-</b><span id="lSpeed">Speed</span></div>
+<div><b id="oPred">-</b><span id="lPred">Predicted time for the goal race</span></div>
+<div><b id="oGoalPace">-</b><span id="lGoalPace">Goal pace per km</span></div>
+<div><b id="oGoalDiff">-</b><span id="lGoalDiff">Goal vs prediction</span></div>
+</div>
+<div class="rows"><table id="ptbl"><thead><tr><th>Race</th><th>Distance</th><th>Predicted time</th><th>Pace per km</th><th>Pace per mile</th></tr></thead><tbody></tbody></table></div>
+<div class="rows"><table id="stbl"><thead><tr><th>Split</th><th id="sHead">Distance</th><th>Split time</th><th>Elapsed time</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Pace per km</strong> = time &divide; distance in km; <strong>pace per mile</strong> = time &divide; distance in miles (1 mile = 1.609344 km).</li>
+<li><strong>Speed</strong> = distance &divide; time in hours, in km/h and mph.</li>
+<li><strong>Predicted time</strong> (Riegel) = your time &times; (race distance &divide; your distance)<sup>1.06</sup>, for 5K, 10K, the half marathon (21.0975 km) and the marathon (42.195 km).</li>
+<li><strong>Goal pace</strong> = goal time &divide; race distance; <strong>even splits</strong> = split number &times; split length &times; goal pace, with the last split running to the finish.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A runner did a <strong>10 km</strong> race in <strong>50:00</strong>: 3,000 seconds &divide; 10 = <strong>5:00 per km</strong>, 3,000 &divide; 6.21 miles = <strong>8:03 per mile</strong>, and 10 &divide; 0.8333 hours = <strong>12.00 km/h</strong> (7.46 mph). Riegel predicts 3,000 &times; (21.0975 &divide; 10)<sup>1.06</sup> = 3,000 &times; 2.2064 = 6,619 seconds, or <strong>1:50:19</strong> for a half marathon, as well as 23:59 for 5K and 3:50:01 for a marathon. Their goal is a <strong>1:45:00</strong> half: 6,300 &divide; 21.0975 = 298.6 seconds, so <strong>4:59 per km</strong> (8:01 per mile), which is <strong>5:19 faster</strong> than the prediction (4.8%). At that pace they pass 5 km in 24:53, 10 km in 49:46 and 21 km in 1:44:31.</p>
+<p class="meta">Race predictions are a general fitness estimate. They assume similar training, terrain and weather, and they are less reliable when the race is more than about four times the distance you entered. This is not medical or coaching advice. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log every run and see your pace over time, read <a href="../posts/how-to-keep-running-training-log-predict-race-times-excel.html">how to keep a running training log and predict race times in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out my running pace?</h3>
+<p>Divide the time by the distance. 10 km in 50:00 is 3,000 seconds / 10 = 300 seconds, or 5:00 per km. A mile is 1.609344 km, so the same run is 6.21 miles at 8:03 per mile, and the speed is 10 / (50 / 60) = 12.00 km/h or 7.46 mph.</p>
+<h3>How does the race time predictor work?</h3>
+<p>It uses the Riegel formula T2 = T1 x (D2 / D1)^1.06, which assumes you slow down a little as the distance grows. From 50:00 for 10K it predicts 50:00 x (21.0975 / 10)^1.06 = 1:50:19 for a half marathon, 3:50:01 for a marathon and 23:59 for 5K. It is a general estimate that assumes similar training and conditions; long-distance predictions need the endurance training to match.</p>
+<h3>What pace do I need for a goal time?</h3>
+<p>Divide the goal time by the race distance. A 1:45:00 half marathon is 6,300 seconds / 21.0975 km = 298.6 seconds, or 4:59 per km (8:01 per mile). The splits table then shows the elapsed time at every km or mile at that even pace: 24:53 at 5 km, 49:46 at 10 km and 1:44:31 at 21 km.</p>
+<h3>Can I enter my race in miles?</h3>
+<p>Yes. Switch the distance unit to miles and enter, for example, 3.1 miles in 25:00. The calculator converts it to 4.99 km and gives the pace both per km and per mile, and you can show the goal splits per km or per mile whichever unit you entered the race in.</p>
+<p>To log every run with weekly distance, pace trends and race predictions worked out for you, the <a href="https://jhlabs.gumroad.com/" data-product="running">Running Training Log, Pace &amp; Race Plan Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-keep-running-training-log-predict-race-times-excel.html">how to keep a running training log and predict race times in Excel</a>, <a href="../posts/habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker in Excel</a>, <a href="../posts/track-goal-progress-excel-straight-line-plan.html">tracking goal progress in Excel</a>, the <a href="one-rep-max-calculator.html">one rep max calculator</a>, the <a href="weight-loss-goal-calculator.html">weight loss goal calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="run-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=RunCalc,D=C.DEFAULTS,T=C.fmtTime,IDS=['distUnit','distance','time','goalEvent','goalTime','splitUnit'],OUT=['oPaceKm','oPaceMi','oSpeed','oPred','oGoalPace','oGoalDiff'];
+var LBL={distUnit:'the distance unit',distance:'the distance (above 0, up to 1,000)',time:'the time (h:mm:ss or mm:ss, for example 50:00)',goalTime:'the goal time (h:mm:ss, for example 1:45:00, or leave it blank)',goalEvent:'the goal race',splitUnit:'the split unit'};
+function f(n,d){return n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function q4(n){return n.toLocaleString(undefined,{maximumFractionDigits:4})}
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function update(){var r=C.calculate(read()),pb=$('ptbl').tBodies[0],sb=$('stbl').tBodies[0];pb.innerHTML='';sb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var mi=r.distUnit==='mi',dist=mi?q(r.distance)+' miles':q(r.distance)+' km';
+$('oPaceKm').textContent=T(r.paceKm);$('lPaceKm').textContent='Pace per km ('+dist+' in '+T(r.seconds)+')';
+$('oPaceMi').textContent=T(r.paceMi);$('lPaceMi').textContent='Pace per mile ('+(mi?q(r.km)+' km':q(r.miles)+' miles')+')';
+$('oSpeed').textContent=f(r.kmh,2)+' km/h';$('lSpeed').textContent='Speed ('+f(r.mph,2)+' mph)';
+r.predictions.forEach(function(p){row(pb,[p.name,q4(p.km)+' km ('+q(p.km/C.KM_PER_MILE)+' mi)',T(p.time),T(p.paceKm),T(p.paceMi)])});
+var g=r.goal,ev=$('goalEvent').value,pr=r.predictions.filter(function(p){return p.key===ev})[0];
+$('oPred').textContent=T(pr.time);$('lPred').textContent='Predicted '+pr.name.replace('Half','half').replace('Marathon','marathon')+' time (Riegel estimate)';
+if(!g){['oGoalPace','oGoalDiff'].forEach(function(i){$(i).textContent='-'});$('lGoalPace').textContent='Goal pace (enter a goal time)';$('lGoalDiff').textContent='Goal vs prediction';$('note').textContent='Predictions are a general fitness estimate from one run, assuming similar training and conditions.'+(pr.stretch?' The goal race is more than four times your distance, so treat this prediction with extra caution.':'');return}
+var su=g.splitUnit==='mi';$('sHead').textContent=su?'Distance (miles)':'Distance (km)';
+$('oGoalPace').textContent=T(g.paceKm);$('lGoalPace').textContent='Goal pace per km for a '+T(g.seconds)+' '+g.name.toLowerCase()+' ('+T(g.paceMi)+' per mile, '+f(g.kmh,2)+' km/h)';
+var ad=Math.abs(g.diff);$('oGoalDiff').textContent=Math.round(ad)?T(ad)+(g.diff<0?' faster':' slower'):'Same';$('lGoalDiff').textContent='Goal vs predicted '+T(g.predicted)+(Math.round(ad)?' ('+f(Math.abs(g.diffPct),1)+'% '+(g.diff<0?'faster':'slower')+')':'');
+g.splits.forEach(function(s){row(sb,[s.label,q4(s.dist),T(s.split),T(s.time)])});
+$('note').textContent=(g.diff<0?'Your goal is '+f(Math.abs(g.diffPct),1)+'% faster than the prediction from your recent run. ':'Your goal is within the prediction from your recent run. ')+'Predictions are a general fitness estimate, assuming similar training and conditions.'+(pr.stretch?' The goal race is more than four times your distance, so treat this prediction with extra caution.':'')}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({distUnit:$('distUnit').value,goalEvent:$('goalEvent').value,splitUnit:$('splitUnit').value})};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

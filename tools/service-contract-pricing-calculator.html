@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Contract Pricing Calculator: Price, Margin and Term</title>
+<meta name="description" content="Free maintenance contract price calculator: visits, labour, travel, parts and overhead to an annual price at your margin, billing amount and term value.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/service-contract-pricing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Service Contract Pricing Calculator: Price, Margin and Term | JH Labs">
+<meta property="og:description" content="Free maintenance contract price calculator: visits, labour, travel, parts and overhead to an annual price at your margin, billing amount and term value.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/service-contract-pricing-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Service Contract Pricing Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/service-contract-pricing-calculator.html",
+ "description": "Free maintenance contract price calculator: visits, labour, travel, parts and overhead to an annual price at your margin, billing amount and term value.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price a maintenance service contract?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cost one visit, multiply by the visits in a year, then price for the margin you want. In the example a visit takes 120 minutes on site and 30 minutes of travel at a technician cost of 60.00 an hour (120.00 + 30.00), plus 30.00 of parts: 180.00 direct. Overhead at 25% adds 45.00, so a visit costs 225.00 and 4 visits cost 900.00 a year. For a 25% margin the annual price is 900.00 / (1 - 0.25) = 1,200.00, which is 300.00 a visit or 100.00 a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between margin and markup on a service contract?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Margin is profit as a share of the price; markup is profit as a share of the cost. A 25% margin on a 900.00 cost needs a price of 1,200.00 (300.00 profit is 25% of 1,200.00), while a 25% markup gives only 1,125.00. This calculator works in margin, so divide the cost by (1 - margin %) rather than multiplying by (1 + margin %)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What margin do I make if I quote a lower price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the annual cost from the quoted price and divide by the quote. If a customer agrees to 1,100.00 a year instead of 1,200.00, the profit is 1,100.00 - 900.00 = 200.00 and the margin is 200.00 / 1,100.00 = 18.2%. Below 900.00 every visit loses money, so the calculator flags a quote under cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much is a multi-year contract worth with an annual price increase?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Raise each year's price by the increase on the year before and add the years up. Over 3 years with a 4% increase the contract is worth 1,200.00 + 1,248.00 + 1,297.92 = 3,745.92, and the monthly billing goes from 100.00 to 104.00 and then 108.16. Costs are held at today's figures, so check the increase covers rising wages and parts."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Service Contract Pricing Calculator</h1>
+<p>Price a planned maintenance or service contract from the cost of the work. Enter the visits per year, the labour and travel minutes for each visit, what a technician costs you per hour, parts and consumables per visit, your overhead % and the margin you want. The calculator gives the annual cost, the annual contract price for that margin, the price per visit, the amount to bill each month, quarter or year, the margin at a price you have quoted, and the total value of the contract over its term with an annual price increase. It works in any currency.</p>
+<section class="tool" aria-label="Service contract pricing calculator">
+<h3>1. Each visit</h3>
+<div class="grid2">
+<div><label for="visits">Visits per year</label><input id="visits" type="number" min="1" max="365" step="1" inputmode="numeric"></div>
+<div><label for="labourMin">Labour minutes per visit (on site)</label><input id="labourMin" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="travelMin">Travel minutes per visit</label><input id="travelMin" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="rate">Technician cost per hour (wages and on-costs)</label><input id="rate" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="parts">Parts and consumables per visit</label><input id="parts" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="overheadPct">Overhead % (vehicle, tools, admin, insurance)</label><input id="overheadPct" type="number" min="0" max="500" step="any" inputmode="decimal"></div>
+</div>
+<h3>2. Price and term</h3>
+<div class="grid2">
+<div><label for="marginPct">Target margin % (profit as a share of the price)</label><input id="marginPct" type="number" min="0" max="95" step="any" inputmode="decimal"></div>
+<div><label for="years">Contract term (years)</label><input id="years" type="number" min="1" max="20" step="1" inputmode="numeric"></div>
+<div><label for="increasePct">Annual price increase %</label><input id="increasePct" type="number" min="0" max="50" step="any" inputmode="decimal"></div>
+<div><label for="billing">Billing</label><select id="billing"><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="annual">Annual</option></select></div>
+<div><label for="quote">Annual price you have quoted (optional)</label><input id="quote" type="number" min="0" step="any" inputmode="decimal"></div>
+</div>
+<button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oCost">-</b><span id="lCost">Annual cost</span></div>
+<div><b id="oPrice">-</b><span id="lPrice">Annual contract price</span></div>
+<div><b id="oVisit">-</b><span id="lVisit">Price per visit</span></div>
+<div><b id="oBill">-</b><span id="lBill">Billing amount</span></div>
+<div><b id="oQuote">-</b><span id="lQuote">Margin at your quoted price</span></div>
+<div><b id="oTotal">-</b><span id="lTotal">Total contract value</span></div>
+</div>
+<div class="rows"><table id="ctbl"><thead><tr><th>Cost</th><th>Per visit</th><th>Per year</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="ytbl"><thead><tr><th>Year</th><th>Annual price</th><th>Billing</th><th>Per visit</th><th>Profit at today's cost</th><th>Value to date</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Labour</strong> = labour minutes &divide; 60 &times; technician cost per hour; <strong>travel</strong> = travel minutes &divide; 60 &times; the same rate. <strong>Direct cost per visit</strong> = labour + travel + parts and consumables.</li>
+<li><strong>Cost per visit</strong> = direct cost &times; (1 + overhead %). <strong>Annual cost</strong> = cost per visit &times; visits per year.</li>
+<li><strong>Annual contract price</strong> = annual cost &divide; (1 &minus; target margin %), rounded up to the cent. <strong>Price per visit</strong> = price &divide; visits; <strong>billing amount</strong> = price &divide; 12, 4 or 1.</li>
+<li><strong>Margin at a quoted price</strong> = (quote &minus; annual cost) &divide; quote.</li>
+<li><strong>Each later year</strong> = the year before &times; (1 + annual increase %); <strong>total contract value</strong> = the sum of the yearly prices over the term. Costs are held at today's figures.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A contract covers <strong>4 visits a year</strong>. Each visit is 120 minutes on site and 30 minutes of travel at a technician cost of 60.00 an hour (120.00 + 30.00), plus 30.00 of filters and consumables: 180.00 direct. Overhead at 25% adds 45.00, so a visit costs <strong>225.00</strong> and the year costs <strong>900.00</strong>. For a 25% margin the annual price is 900.00 &divide; 0.75 = <strong>1,200.00</strong>: <strong>300.00 a visit</strong>, or <strong>100.00 a month</strong>. A quote of 1,100.00 would leave 200.00 of profit, an <strong>18.2%</strong> margin. Over a 3-year term with a 4% yearly increase the contract is worth 1,200.00 + 1,248.00 + 1,297.92 = <strong>3,745.92</strong>.</p>
+<p class="meta">This is an estimate from the figures you enter, not financial advice. Real visits run long, callouts happen between visits and wages rise, so test a few extra minutes per visit before you quote. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep every contract, visit and renewal date in one place, read <a href="../posts/how-to-track-maintenance-service-contracts-visits-renewals-excel.html">how to track maintenance service contracts, visits and renewals in Excel</a>. For margin and markup on their own, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a> shows both side by side.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I price a maintenance service contract?</h3>
+<p>Cost one visit, multiply by the visits in a year, then price for the margin you want. In the example a visit takes 120 minutes on site and 30 minutes of travel at a technician cost of 60.00 an hour (120.00 + 30.00), plus 30.00 of parts: 180.00 direct. Overhead at 25% adds 45.00, so a visit costs 225.00 and 4 visits cost 900.00 a year. For a 25% margin the annual price is 900.00 / (1 - 0.25) = 1,200.00, which is 300.00 a visit or 100.00 a month.</p>
+<h3>What is the difference between margin and markup on a service contract?</h3>
+<p>Margin is profit as a share of the price; markup is profit as a share of the cost. A 25% margin on a 900.00 cost needs a price of 1,200.00 (300.00 profit is 25% of 1,200.00), while a 25% markup gives only 1,125.00. This calculator works in margin, so divide the cost by (1 - margin %) rather than multiplying by (1 + margin %).</p>
+<h3>What margin do I make if I quote a lower price?</h3>
+<p>Take the annual cost from the quoted price and divide by the quote. If a customer agrees to 1,100.00 a year instead of 1,200.00, the profit is 1,100.00 - 900.00 = 200.00 and the margin is 200.00 / 1,100.00 = 18.2%. Below 900.00 every visit loses money, so the calculator flags a quote under cost.</p>
+<h3>How much is a multi-year contract worth with an annual price increase?</h3>
+<p>Raise each year's price by the increase on the year before and add the years up. Over 3 years with a 4% increase the contract is worth 1,200.00 + 1,248.00 + 1,297.92 = 3,745.92, and the monthly billing goes from 100.00 to 104.00 and then 108.16. Costs are held at today's figures, so check the increase covers rising wages and parts.</p>
+<p>To track contracts, scheduled and completed visits, hours and parts against each contract, and renewals coming up, the <a href="https://jhlabs.gumroad.com/" data-product="contracts">Maintenance Service Contract &amp; Renewal Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-maintenance-service-contracts-visits-renewals-excel.html">how to track maintenance service contracts, visits and renewals in Excel</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="maintenance-schedule-calculator.html">maintenance schedule calculator</a>, the <a href="cleaning-job-price-calculator.html">cleaning job price calculator</a>, the <a href="freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, <a href="../posts/preventive-maintenance-schedule-excel-next-due-date-whichever-first.html">preventive maintenance schedules in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="contract-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=ContractCalc,D=C.DEFAULTS,IDS=['visits','labourMin','travelMin','rate','parts','overheadPct','marginPct','years','increasePct','billing','quote'],OUT=['oCost','oPrice','oVisit','oBill','oQuote','oTotal'];
+var LBL={visits:'the visits per year (a whole number from 1 to 365)',labourMin:'the labour minutes (0 or more)',travelMin:'the travel minutes (0 or more)',rate:'the technician cost per hour (0 or more)',parts:'the parts and consumables (0 or more)',overheadPct:'the overhead % (0 to 500)',marginPct:'the target margin % (0 to 95)',years:'the contract term (a whole number of years from 1 to 20)',increasePct:'the annual increase % (0 to 50)',billing:'the billing',quote:'the quoted price (above 0, or leave it blank)',cost:'the visit costs (labour, travel or parts above 0)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function update(){var r=C.calculate(read()),cb=$('ctbl').tBodies[0],cf=$('ctbl').tFoot,yb=$('ytbl').tBodies[0],yf=$('ytbl').tFoot;cb.innerHTML='';cf.innerHTML='';yb.innerHTML='';yf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oCost').textContent=f(r.annualCost);$('lCost').textContent='Annual cost ('+f(r.perVisit)+' a visit x '+r.visits+' visits)';
+$('oPrice').textContent=f(r.price);$('lPrice').textContent='Annual contract price for a '+q(r.marginPct)+'% margin ('+f(r.profit)+' profit)';
+$('oVisit').textContent=f(r.pricePerVisit);$('lVisit').textContent='Price per visit (cost '+f(r.perVisit)+')';
+$('oBill').textContent=f(r.billingAmount);$('lBill').textContent=r.billingLabel+' billing amount, year 1 ('+r.periods+(r.periods===1?' payment':' payments')+' a year)';
+if(r.quote==null){$('oQuote').textContent='-';$('lQuote').textContent='Margin at your quoted price (enter a quote)'}
+else{$('oQuote').textContent=r.quoteMargin.toFixed(1)+'%';$('lQuote').textContent=(r.quoteBelowCost?'Below cost: a loss of '+f(-r.quoteProfit):f(r.quoteProfit)+' profit')+' a year at a quote of '+f(r.quote)}
+$('oTotal').textContent=f(r.totalValue);$('lTotal').textContent='Total contract value over '+r.years+(r.years===1?' year':' years')+(r.years>1?' ('+q(r.increasePct)+'% a year increase)':'');
+r.lines.forEach(function(l){row(cb,[l.name,f(l.perVisit),f(l.perYear)])});
+row(cf,['Total cost',f(r.perVisit),f(r.annualCost)],true);row(cf,['Margin ('+q(r.marginPct)+'%)',f(r.pricePerVisit-r.perVisit),f(r.profit)],true);row(cf,['Contract price',f(r.pricePerVisit),f(r.price)],true);
+r.yearRows.forEach(function(y){row(yb,['Year '+y.year,f(y.price),f(y.billing)+' a '+r.per,f(y.perVisit),f(y.profit),f(y.cumulative)])});
+row(yf,['Total',f(r.totalValue),'','',f(r.totalProfit),''],true);
+var n=r.hoursPerVisit+' hours of technician time a visit, '+q(r.hoursPerVisit*r.visits)+' a year. ';
+if(r.quote!=null)n+=r.quoteGap<0?'Your quote is '+f(-r.quoteGap)+' below the target price. ':r.quoteGap>0?'Your quote is '+f(r.quoteGap)+' above the target price. ':'Your quote matches the target price. ';
+if(r.marginPct===0)n+='With a 0% margin the price only covers the costs. ';
+$('note').textContent=n+'This is an estimate from the figures you entered.'}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?(k==='billing'?'monthly':''):v[k]});update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({})};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

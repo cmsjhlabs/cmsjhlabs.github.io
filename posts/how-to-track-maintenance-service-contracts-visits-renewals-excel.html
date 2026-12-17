@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Service Contracts, Visits and Renewals in Excel</title>
+<meta name="description" content="Track maintenance contracts in Excel: price each contract, schedule visits, log hours and parts, check margin per contract and see renewals coming up.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-maintenance-service-contracts-visits-renewals-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Service Contracts, Visits and Renewals in Excel | JH Labs">
+<meta property="og:description" content="Track maintenance contracts in Excel: price each contract, schedule visits, log hours and parts, check margin per contract and see renewals coming up.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-maintenance-service-contracts-visits-renewals-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Maintenance Service Contracts, Visits and Renewals in Excel",
+ "description": "Track maintenance contracts in Excel: price each contract, schedule visits, log hours and parts, check margin per contract and see renewals coming up.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-maintenance-service-contracts-visits-renewals-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price a maintenance contract in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cost one visit, multiply by the visits a year and divide by (1 - target margin). In the example a visit is 120.00 of labour, 30.00 of travel and 30.00 of parts, plus 25% overhead: =(B2+B3+B4)*(1+B5) gives 225.00. Four visits cost 900.00, and =ROUNDUP(B7/(1-B8),2) gives an annual price of 1,200.00 for a 25% margin, or 100.00 a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out when the next service visit is due?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the last visit date and add the months between visits with EDATE. For 4 visits a year, =EDATE(F2,12/D2) moves a visit on 15 January 2027 to 15 April 2027. If there has been no visit yet, start from the contract start date: =IF(F2=\"\",EDATE(C2,12/D2),EDATE(F2,12/D2))."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which contracts are up for renewal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the end date with =EDATE(C2,12*E2)-1 and the days left with =H2-TODAY(). A status such as =IF(I2<0,\"Expired\",IF(I2<=60,\"Renew now\",\"Active\")) gives you 60 days to send the renewal with the new price. Sort or filter by the days left to see the next renewals first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I check whether a contract is actually making money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log every visit against its contract ID with the hours and parts used, then total them with SUMIFS. If a contract priced at 1,200.00 has used 11 hours (660.00 at 60.00 an hour) and 140.00 of parts by the end of the year, the cost with 25% overhead is (660.00 + 140.00) x 1.25 = 1,000.00 and the margin is 200.00 / 1,200.00 = 16.7%, well under the 25% planned. That is the time to re-price at renewal."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Maintenance Service Contracts, Visits and Renewals in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Planned maintenance contracts are steady work: a fixed price for a set number of service visits a year, billed in instalments. They are also easy to lose money on: a contract priced from a guess, a technician who spends twice the planned time on one site, or a renewal that rolls over at last year's price can turn a good customer into a loss. A simple Excel workbook keeps the price, visits and renewal dates for every contract in one place.</p>
+
+<aside class="note"><p><strong>Just need to price a contract?</strong> The free <a href="../tools/service-contract-pricing-calculator.html">Service Contract Pricing Calculator</a> takes visits, labour and travel time, technician cost, parts, overhead and your target margin and gives the annual price, the price per visit, the billing amount and the value over the contract term.</p></aside>
+
+<h2>The example contract</h2>
+<p>A heating and ventilation business offers a planned maintenance contract with <strong>4 visits a year</strong>. Each visit takes about <strong>120 minutes on site</strong> and <strong>30 minutes of travel</strong>. A technician costs the business <strong>60.00 an hour</strong> including on-costs, and each visit uses about <strong>30.00</strong> of filters and consumables. Vehicle, tools, insurance and office time add <strong>25%</strong> to direct costs. The owner wants a <strong>25% margin</strong> (profit as a share of the price) on a <strong>3-year</strong> contract with a <strong>4%</strong> price increase each year, billed monthly.</p>
+
+<h2>Step 1: the Pricing sheet</h2>
+<p>Put the inputs in column B with labels in column A:</p>
+<pre><code>B1  Technician cost per hour:   60
+B2  Labour per visit:           =120/60*B1
+B3  Travel per visit:           =30/60*B1
+B4  Parts per visit:            30
+B5  Overhead %:                 25%
+B6  Cost per visit:             =(B2+B3+B4)*(1+B5)
+B7  Annual cost:                =B6*4
+B8  Target margin:              25%
+B9  Annual price:               =ROUNDUP(B7/(1-B8),2)
+B10 Price per visit:            =B9/4
+B11 Monthly billing:            =B9/12</code></pre>
+<p>Labour is 120.00, travel 30.00 and parts 30.00, so the direct cost of a visit is 180.00. Overhead takes it to <strong>225.00</strong>, and four visits cost <strong>900.00</strong> a year. Dividing by (1 &minus; 25%) gives an annual price of <strong>1,200.00</strong>: 300.00 a visit or <strong>100.00 a month</strong>. Note that this is margin, not markup: adding 25% to the cost would give only 1,125.00 and a 20% margin. The <a href="excel-percentage-formulas-increase-of-total.html">percentage formulas guide</a> explains the difference.</p>
+<p>For the term, list the years in rows: year 1 is the price, and each later year is <code>=ROUND(B14*(1+4%),2)</code> on the year before.</p>
+<table>
+<thead><tr><th>Year</th><th>Annual price</th><th>Monthly billing</th><th>Profit at today's cost</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1,200.00</td><td>100.00</td><td>300.00</td></tr>
+<tr><td>2</td><td>1,248.00</td><td>104.00</td><td>348.00</td></tr>
+<tr><td>3</td><td>1,297.92</td><td>108.16</td><td>397.92</td></tr>
+<tr><td>Total</td><td>3,745.92</td><td></td><td>1,045.92</td></tr>
+</tbody>
+</table>
+<p>Over three years the contract is worth <strong>3,745.92</strong>. The profit column assumes today's costs; if wages rise by more than 4% a year the later years earn less than they show here.</p>
+
+<h2>Step 2: the Contracts sheet</h2>
+<p>One row per contract: A contract ID, B customer and site, C start date, D visits per year, E term in years, F last visit date, G annual price, then the dates the workbook works out for you:</p>
+<pre><code>H2  End date:      =EDATE(C2,12*E2)-1
+I2  Days left:     =H2-TODAY()
+J2  Next visit:    =IF(F2="",EDATE(C2,12/D2),EDATE(F2,12/D2))
+K2  Status:        =IF(I2&lt;0,"Expired",IF(I2&lt;=60,"Renew now","Active"))</code></pre>
+<p>A contract that starts on 1 February 2027 for 3 years ends on 31 January 2030. With 4 visits a year, a visit on 15 January 2027 puts the next one on 15 April 2027. EDATE keeps month ends sensible, and the <a href="excel-date-formulas-datedif-networkdays-edate.html">date formulas guide</a> covers it in more depth. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the contract type or service level so the names stay consistent.</p>
+
+<h2>Step 3: the Visits log</h2>
+<p>Log every visit on the day it happens: A date, B contract ID, C technician, D hours on site, E travel hours, F parts cost, G notes. Then add the cost of each visit:</p>
+<pre><code>H2  Visit cost:    =ROUND(((D2+E2)*Pricing!$B$1+F2)*(1+Pricing!$B$5),2)</code></pre>
+<p>A planned visit of 2 hours on site and half an hour of travel with 30.00 of parts costs (2.5 &times; 60.00 + 30.00) &times; 1.25 = 225.00, exactly the price assumed. A callout between visits goes in the same log, so you can see when a customer is calling more often than the contract allows for.</p>
+
+<h2>Step 4: margin per contract</h2>
+<p>Back on the Contracts sheet, total each contract's visits and costs for the year so far with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a>, using the contract ID and a date range:</p>
+<pre><code>L2  Visits done:   =COUNTIFS(Visits!B:B,A2,Visits!A:A,"&gt;="&amp;DATE(2027,1,1))
+M2  Cost so far:   =SUMIFS(Visits!H:H,Visits!B:B,A2,Visits!A:A,"&gt;="&amp;DATE(2027,1,1))
+N2  Margin:        =IF(G2=0,"",(G2-M2)/G2)</code></pre>
+<p>Suppose a customer's year closes with 4 visits that took 11 hours in all (660.00 at 60.00 an hour) and used 140.00 of parts. With 25% overhead the cost is (660.00 + 140.00) &times; 1.25 = <strong>1,000.00</strong>, and the margin on 1,200.00 is 200.00 &divide; 1,200.00 = <strong>16.7%</strong> instead of 25%. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$N2&lt;20%</code> shades every contract running under target, so you can re-price it at renewal or plan visits better.</p>
+
+<h2>Step 5: renewals</h2>
+<p>Sort the Contracts sheet by days left, or filter the status column for Renew now. Sixty days is enough time to send a renewal letter with the new price and agree any change in visits. Before you renew, compare the margin in column N with your target: if a contract made 16.7% instead of 25%, either the price goes up, the visits go down, or the time on site has to come back to plan. Count the contracts due in the next quarter with <code>=COUNTIFS(I:I,"&gt;=0",I:I,"&lt;=90")</code>. The same next-due-date approach is used in <a href="track-subscriptions-excel-next-due-date-edate.html">tracking subscriptions in Excel</a>.</p>
+
+<h2>Step 6: a summary for the month</h2>
+<p>A small summary sheet answers the questions that matter each month: how many active contracts, the annual contract value (<code>=SUMIFS(Contracts!G:G,Contracts!K:K,"&lt;&gt;Expired")</code>), visits due this month, visits overdue, and contracts under their target margin.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out travel time.</strong> Thirty minutes each way on a two-hour visit is a large share of the cost.</li>
+<li><strong>Pricing on markup instead of margin.</strong> Divide by (1 &minus; margin), do not multiply by (1 + margin).</li>
+<li><strong>Not logging callouts.</strong> Unplanned visits are where contract profit quietly disappears.</li>
+<li><strong>Renewing at the old price.</strong> Check the real margin before every renewal.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I price a maintenance contract in Excel?</h3>
+<p>Cost one visit, multiply by the visits a year and divide by (1 - target margin). In the example a visit is 120.00 of labour, 30.00 of travel and 30.00 of parts, plus 25% overhead: =(B2+B3+B4)*(1+B5) gives 225.00. Four visits cost 900.00, and =ROUNDUP(B7/(1-B8),2) gives an annual price of 1,200.00 for a 25% margin, or 100.00 a month.</p>
+<h3>How do I work out when the next service visit is due?</h3>
+<p>Take the last visit date and add the months between visits with EDATE. For 4 visits a year, =EDATE(F2,12/D2) moves a visit on 15 January 2027 to 15 April 2027. If there has been no visit yet, start from the contract start date: =IF(F2="",EDATE(C2,12/D2),EDATE(F2,12/D2)).</p>
+<h3>How do I see which contracts are up for renewal?</h3>
+<p>Work out the end date with =EDATE(C2,12*E2)-1 and the days left with =H2-TODAY(). A status such as =IF(I2&lt;0,"Expired",IF(I2&lt;=60,"Renew now","Active")) gives you 60 days to send the renewal with the new price. Sort or filter by the days left to see the next renewals first.</p>
+<h3>How do I check whether a contract is actually making money?</h3>
+<p>Log every visit against its contract ID with the hours and parts used, then total them with SUMIFS. If a contract priced at 1,200.00 has used 11 hours (660.00 at 60.00 an hour) and 140.00 of parts by the end of the year, the cost with 25% overhead is (660.00 + 140.00) x 1.25 = 1,000.00 and the margin is 200.00 / 1,200.00 = 16.7%, well under the 25% planned. That is the time to re-price at renewal.</p>
+
+<h2>Price a contract in seconds</h2>
+<p>For a quick estimate before you quote, use the free <a href="../tools/service-contract-pricing-calculator.html">Service Contract Pricing Calculator</a>. To keep contracts, scheduled and completed visits, hours and parts, margin per contract and upcoming renewals in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="contracts">Maintenance Service Contract &amp; Renewal Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, contract and costs are an illustrative example. Prices and margins are estimates; your own work will give different results. This is record keeping, not accounting, legal or tax advice: check contract terms and price changes against your own agreements.</p>
+
+<aside class="note"><p>Related: <a href="preventive-maintenance-schedule-excel-next-due-date-whichever-first.html">preventive maintenance schedules in Excel</a>, <a href="how-to-track-rental-maintenance-requests-excel.html">tracking rental maintenance requests</a>, <a href="how-to-price-a-cleaning-job-excel-hours-rates-margin.html">pricing a cleaning job in Excel</a>, <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">pricing lawn mowing jobs</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

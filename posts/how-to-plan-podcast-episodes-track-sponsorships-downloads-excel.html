@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Plan Podcast Episodes and Track Sponsorships in Excel</title>
+<meta name="description" content="Plan podcast episodes in Excel and track downloads at 30 days, sponsor ad reads, CPM revenue, fill rate, commission and payments, with a worked example.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-plan-podcast-episodes-track-sponsorships-downloads-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Plan Podcast Episodes and Track Sponsorships in Excel | JH Labs">
+<meta property="og:description" content="Plan podcast episodes in Excel and track downloads at 30 days, sponsor ad reads, CPM revenue, fill rate, commission and payments, with a worked example.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-plan-podcast-episodes-track-sponsorships-downloads-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Plan Podcast Episodes and Track Sponsorships in Excel",
+ "description": "Plan podcast episodes in Excel and track downloads at 30 days, sponsor ad reads, CPM revenue, fill rate, commission and payments, with a worked example.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-plan-podcast-episodes-track-sponsorships-downloads-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why track downloads at 30 days?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Downloads keep arriving for months, so a new episode always looks weaker than an old one. Counting every episode at the same age, usually 30 days, makes them comparable, and it is the figure sponsors usually price CPM on. Log the count on the 30th day after release."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a CPM ad read?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With downloads at 30 days in B2 and the CPM in C2, the read is worth =ROUND(B2/1000*C2,2). At 5,000 downloads and a CPM of 25 that is 125.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track whether sponsors have paid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give every ad read a row with the sponsor, episode, amount, invoice date and paid date. A status column =IF(H2<>\"\",\"Paid\",IF(TODAY()-G2>30,\"Overdue\",\"Due\")) flags reads that are unpaid after 30 days, and SUMIFS by sponsor shows what each one owes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many episodes should I plan ahead?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enough to cover your slowest month. Many solo shows keep four to six episodes planned with a guest, topic and target date, so a busy week does not break the schedule. A status column (idea, booked, recorded, edited, published) shows the pipeline at a glance."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Plan Podcast Episodes and Track Sponsorships and Downloads in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A podcast that sells ads is a small business with a content calendar attached. You need to know what is coming out when, how many people listen to each episode, which sponsor bought which slot, and whether they have paid. Excel handles all of it in four sheets: an episode planner, a downloads log, a sponsorship log and a summary. This guide builds each one with formulas and a worked example.</p>
+
+<aside class="note"><p><strong>Just want to price an ad read?</strong> The free <a href="../tools/podcast-sponsorship-rate-cpm-calculator.html">Podcast Sponsorship Rate and CPM Calculator</a> takes downloads, CPM rates, slots, fill rate and commission, and gives revenue per read, per episode, per month and per year.</p></aside>
+
+<h2>The example</h2>
+<p>A weekly show releases <strong>4 episodes</strong> a month and averages <strong>5,000 downloads</strong> per episode at 30 days. It runs one pre-roll, two mid-rolls and one post-roll per episode, priced at CPMs of <strong>18</strong>, <strong>25</strong> and <strong>10</strong>. About <strong>75%</strong> of slots sell, and a network takes <strong>30%</strong> commission on the ads it sells. The host wants to know what this earns and how big the show needs to grow to bring in 2,000.00 a month.</p>
+
+<h2>Step 1: the episode planner</h2>
+<p>One row per episode: A episode number, B title, C guest, D topic, E status, F record date, G release date, H ad slots booked. Give column E a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Idea, Booked, Recorded, Edited and Published, and add two helper columns:</p>
+<pre><code>I2  Days to release:  =IF(G2="","",G2-TODAY())
+J2  Behind schedule:  =IF(AND(E2&lt;&gt;"Published",I2&lt;&gt;"",I2&lt;7,E2&lt;&gt;"Edited"),"Check","")</code></pre>
+<p>A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> on J shades any episode due within a week that is not edited yet. Count the pipeline with <code>=COUNTIFS(Episodes[Status],"Recorded")</code> and its siblings, so you can see at a glance how many episodes are ready.</p>
+
+<h2>Step 2: downloads at 30 days</h2>
+<p>Downloads keep arriving for months, so compare episodes at the same age. Add a Downloads sheet with A episode, B release date, C downloads at 7 days, D downloads at 30 days and E downloads now. Pull the release date from the planner and flag when the 30-day count is due:</p>
+<pre><code>B2  Release:     =XLOOKUP(A2,Episodes[Episode],Episodes[Release date])
+F2  30-day due:  =B2+30
+G2  7 to 30:     =IF(AND(C2&gt;0,D2&gt;0),D2/C2,"")</code></pre>
+<p>Column G shows how much an episode grows after its first week; a steady ratio lets you estimate the 30-day count early. The average of the last 8 episodes, <code>=AVERAGE(TAKE(FILTER(Downloads[30 days],Downloads[30 days]&lt;&gt;""),-8))</code> in Excel 365, is the number to quote to sponsors. For the example it is <strong>5,000</strong>.</p>
+
+<h2>Step 3: what an ad read is worth</h2>
+<p>CPM is the price per 1,000 downloads. On a Rates sheet, list each position with its CPM and slots per episode, and put the average downloads in B1, the fill rate in B2, the commission in B3 and episodes per month in B4:</p>
+<pre><code>D6  Per read:         =ROUND($B$1/1000*B6,2)
+E6  Per episode:      =D6*C6
+F6  At fill:          =ROUND(E6*$B$2,2)
+G6  Net per month:    =ROUND(F6*(1-$B$3)*$B$4,2)</code></pre>
+<table>
+<thead><tr><th>Position</th><th>CPM</th><th>Slots</th><th>Per read</th><th>At 75% fill</th><th>Net per month</th></tr></thead>
+<tbody>
+<tr><td>Pre-roll</td><td>18</td><td>1</td><td>90.00</td><td>67.50</td><td>189.00</td></tr>
+<tr><td>Mid-roll</td><td>25</td><td>2</td><td>125.00</td><td>187.50</td><td>525.00</td></tr>
+<tr><td>Post-roll</td><td>10</td><td>1</td><td>50.00</td><td>37.50</td><td>105.00</td></tr>
+<tr><td>Total</td><td></td><td>4</td><td>390.00</td><td>292.50</td><td>819.00</td></tr>
+</tbody>
+</table>
+<p>All four slots in an episode are worth <strong>390.00</strong>, which is also the flat-fee equivalent if a sponsor wants a fixed price per episode. At a 75% fill rate the episode brings in 292.50, the network keeps 87.75, and the show keeps <strong>204.75</strong>. Over 4 episodes that is <strong>819.00</strong> a month, and <code>=G9*12</code> gives <strong>9,828.00</strong> a year. The <a href="excel-percentage-formulas-increase-of-total.html">percentage formulas guide</a> covers the fill and commission maths.</p>
+
+<h2>Step 4: downloads needed for a target</h2>
+<p>Work out what 1,000 downloads per episode earns in a month, then scale it to the target in B10:</p>
+<pre><code>B11  Net per 1,000:     =SUMPRODUCT(B6:B8,C6:C8)*$B$2*(1-$B$3)*$B$4
+B12  Downloads needed:  =ROUNDUP(B10/B11*1000,0)
+B13  Growth needed:     =B12/$B$1</code></pre>
+<p>The CPMs times the slots add up to 78, so each 1,000 downloads earns 78 &times; 0.75 &times; 0.70 &times; 4 = <strong>163.80</strong> a month. A target of 2,000.00 needs 2,000 &divide; 163.80 &times; 1,000 = 12,210.01, rounded up to <strong>12,211</strong> downloads per episode: about 2.44 times today's audience. Selling more of the slots or selling direct without commission moves the target as much as growth does: at 100% fill and no commission the same 2,000.00 needs 6,411 downloads.</p>
+
+<h2>Step 5: the sponsorship log</h2>
+<p>Every booked read gets a row: A sponsor, B episode, C position, D downloads at 30 days, E CPM or flat fee, F amount, G invoice date, H paid date, I status.</p>
+<pre><code>F2  Amount:  =IF(E2="","",ROUND(D2/1000*E2,2))
+I2  Status:  =IF(H2&lt;&gt;"","Paid",IF(G2="","Not invoiced",IF(TODAY()-G2&gt;30,"Overdue","Due")))</code></pre>
+<p>For flat-fee deals, type the amount in F directly. Many sponsors pay on the 30-day downloads, so invoice once column D is filled in. A summary of each sponsor's total, paid and outstanding uses SUMIFS (see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a>):</p>
+<pre><code>Booked:       =SUMIFS(Ads[Amount],Ads[Sponsor],A2)
+Outstanding:  =SUMIFS(Ads[Amount],Ads[Sponsor],A2,Ads[Status],"&lt;&gt;Paid")</code></pre>
+
+<h2>Step 6: the monthly summary</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on the sponsorship log with the month of the invoice date in rows and the sum of amount as values gives revenue by month. Next to it, divide the slots sold by the slots available to get your real fill rate, and compare it with the 75% you planned on. A line chart of the average 30-day downloads shows whether the audience is heading towards the 12,211 target.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Quoting all-time downloads.</strong> Sponsors usually price on a fixed window such as 30 days.</li>
+<li><strong>Assuming every slot sells.</strong> Plan with a realistic fill rate.</li>
+<li><strong>Forgetting commission.</strong> A network's share comes off the gross before you see it.</li>
+<li><strong>Not chasing invoices.</strong> An overdue flag catches reads that were never paid for.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Why track downloads at 30 days?</h3>
+<p>Downloads keep arriving for months, so a new episode always looks weaker than an old one. Counting every episode at the same age, usually 30 days, makes them comparable, and it is the figure sponsors usually price CPM on. Log the count on the 30th day after release.</p>
+<h3>What is the Excel formula for a CPM ad read?</h3>
+<p>With downloads at 30 days in B2 and the CPM in C2, the read is worth =ROUND(B2/1000*C2,2). At 5,000 downloads and a CPM of 25 that is 125.00.</p>
+<h3>How do I track whether sponsors have paid?</h3>
+<p>Give every ad read a row with the sponsor, episode, amount, invoice date and paid date. A status column =IF(H2&lt;&gt;"","Paid",IF(TODAY()-G2&gt;30,"Overdue","Due")) flags reads that are unpaid after 30 days, and SUMIFS by sponsor shows what each one owes.</p>
+<h3>How many episodes should I plan ahead?</h3>
+<p>Enough to cover your slowest month. Many solo shows keep four to six episodes planned with a guest, topic and target date, so a busy week does not break the schedule. A status column (idea, booked, recorded, edited, published) shows the pipeline at a glance.</p>
+
+<h2>Price a read in seconds</h2>
+<p>To check a rate or a target quickly, use the free <a href="../tools/podcast-sponsorship-rate-cpm-calculator.html">Podcast Sponsorship Rate and CPM Calculator</a>. To plan episodes and track downloads, sponsors and payments in one ready-made workbook, the <a href="https://jhlabs.gumroad.com/" data-product="podcast">Podcast Episode Planner, Sponsorship &amp; Download Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The show, rates and downloads are an illustrative example. Revenue figures are estimates for planning, not financial advice; real CPM rates and fill depend on your audience and the deals you close.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-brand-deals-sponsorship-income-excel.html">how to track brand deals and sponsorship income</a>, <a href="how-to-track-content-creator-income-expenses-excel.html">how to track content creator income and expenses</a>, <a href="social-media-content-calendar-excel-index-aggregate.html">a social media content calendar in Excel</a>, the <a href="../tools/sponsorship-rate-deal-value-calculator.html">sponsorship rate calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

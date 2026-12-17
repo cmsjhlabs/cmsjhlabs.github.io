@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Keep a Running Training Log and Predict Race Times</title>
+<meta name="description" content="Keep a running training log in Excel: pace per km and per mile from h:mm:ss times, weekly distance, Riegel race time predictions and goal splits.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-keep-running-training-log-predict-race-times-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Keep a Running Training Log and Predict Race Times | JH Labs">
+<meta property="og:description" content="Keep a running training log in Excel: pace per km and per mile from h:mm:ss times, weekly distance, Riegel race time predictions and goal splits.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-keep-running-training-log-predict-race-times-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Keep a Running Training Log and Predict Race Times",
+ "description": "Keep a running training log in Excel: pace per km and per mile from h:mm:ss times, weekly distance, Riegel race time predictions and goal splits.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-keep-running-training-log-predict-race-times-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I enter run times in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Type them as h:mm:ss, for example 0:50:00 for fifty minutes, so Excel stores them as a fraction of a day. Always include the hour, because 50:00 on its own is read as 50 hours. Format the column as [h]:mm:ss so long runs over 24 hours of weekly total still add up correctly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for pace?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the time by the distance and format the result as [m]:ss. With the time in C2 and kilometres in B2, =C2/B2 gives 0:05:00 for 10 km in 50:00. For pace per mile use =C2/(B2/1.609344), which gives 8:03."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I predict a race time in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the Riegel formula =C2*(D2/B2)^1.06, where C2 is your time, B2 the distance you ran and D2 the race distance. From 50:00 for 10 km it predicts 1:50:19 for a 21.0975 km half marathon. It is an estimate that assumes similar training and conditions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total my weekly distance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a week column with =A2-WEEKDAY(A2,3), which gives the Monday of each run's week, and then use SUMIFS on the distance column for each Monday. A pivot table with the week in rows and the sum of distance and time as values does the same with no formulas."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Keep a Running Training Log and Predict Race Times in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A training log is the simplest way to see whether your running is going anywhere. In a spreadsheet, a distance and a time become a pace, a weekly total, a trend and a race prediction. This guide builds a running log in Excel step by step: how to enter times so Excel can do maths with them, the pace and speed formulas, weekly totals, a race time predictor and a table of even splits for a goal race.</p>
+
+<aside class="note"><p><strong>Just want one answer?</strong> The free <a href="../tools/running-pace-race-time-predictor-calculator.html">Running Pace and Race Time Predictor</a> takes a distance in km or miles and a time, and gives the pace, speed, predictions for 5K to the marathon and goal splits.</p></aside>
+
+<h2>The example</h2>
+<p>A runner has just run a <strong>10 km</strong> race in <strong>50:00</strong>. They want to know their pace per km and per mile, what that suggests for a half marathon, and what pace they need to run a <strong>1:45:00</strong> half marathon in the spring. They also want a log of their weekly runs to see if their distance is building steadily.</p>
+
+<h2>Step 1: set up the log</h2>
+<p>Create a sheet called Log with these columns: A date, B distance in km, C time, D type of run (easy, long, tempo, intervals, race), E route or notes, and F how it felt on a 1&ndash;10 scale. Turn the range into a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) so formulas fill down automatically, and give column D a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> so the run types stay consistent.</p>
+<p>The time column is where most logs go wrong. Type times as <code>0:50:00</code>, with the hours, so Excel stores them as a fraction of a day. If you type <code>50:00</code> Excel reads it as fifty hours. Format column C as <code>[h]:mm:ss</code>; the brackets around the h stop the hours wrapping round after 24 when you add times up.</p>
+
+<h2>Step 2: pace and speed</h2>
+<p>Add three calculated columns:</p>
+<pre><code>G2  Pace per km:    =IF(B2&gt;0,C2/B2,"")
+H2  Pace per mile:  =IF(B2&gt;0,C2/(B2/1.609344),"")
+I2  Speed km/h:     =IF(C2&gt;0,ROUND(B2/(C2*24),2),"")</code></pre>
+<p>Format G and H as <code>[m]:ss</code>. Because Excel times are fractions of a day, dividing a time by a distance gives a time per km, and multiplying by 24 turns a time into hours for the speed. For the example, 50:00 &divide; 10 = <strong>5:00 per km</strong>, 50:00 &divide; 6.21 miles = <strong>8:03 per mile</strong>, and 10 &divide; 0.8333 hours = <strong>12.00 km/h</strong> (7.46 mph). If you log in miles, swap the conversion round: pace per km is <code>=C2/(B2*1.609344)</code>.</p>
+
+<h2>Step 3: weekly totals</h2>
+<p>Add a week-start column so every run knows which week it belongs to:</p>
+<pre><code>J2  Week starting:  =A2-WEEKDAY(A2,3)</code></pre>
+<p><code>WEEKDAY(A2,3)</code> returns 0 for Monday up to 6 for Sunday, so subtracting it always lands on the Monday. On a Weeks sheet, list the Mondays in column A and total each one with SUMIFS (see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a>):</p>
+<pre><code>B2  Distance:  =SUMIFS(Log[Distance],Log[Week starting],A2)
+C2  Time:      =SUMIFS(Log[Time],Log[Week starting],A2)
+D2  Runs:      =COUNTIFS(Log[Week starting],A2)
+E2  Avg pace:  =IF(B2&gt;0,C2/B2,"")
+F2  Change:    =IF(B1&gt;0,B2/B1-1,"")</code></pre>
+<table>
+<thead><tr><th>Week starting</th><th>Distance</th><th>Time</th><th>Runs</th><th>Avg pace</th></tr></thead>
+<tbody>
+<tr><td>2 Nov</td><td>24.0 km</td><td>2:06:00</td><td>3</td><td>5:15</td></tr>
+<tr><td>9 Nov</td><td>26.5 km</td><td>2:18:30</td><td>4</td><td>5:14</td></tr>
+<tr><td>16 Nov</td><td>28.0 km</td><td>2:24:40</td><td>4</td><td>5:10</td></tr>
+<tr><td>23 Nov</td><td>21.0 km</td><td>1:47:00</td><td>3</td><td>5:06</td></tr>
+</tbody>
+</table>
+<p>Column F shows the week-on-week change as a percentage. Many runners build distance gradually and take a lighter week every few weeks, like the fourth week above; a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> that shades big jumps makes them easy to spot.</p>
+
+<h2>Step 4: predict race times</h2>
+<p>The Riegel formula estimates a time over a new distance from one you have run: T2 = T1 &times; (D2 &divide; D1)<sup>1.06</sup>. The exponent slightly above 1 builds in the slowing down that comes with longer races. On a Predict sheet, put your recent race distance in B1 and time in B2, then list the race distances in column A from row 5:</p>
+<pre><code>B5  Predicted time:  =$B$2*(A5/$B$1)^1.06
+C5  Pace per km:     =B5/A5
+D5  Pace per mile:   =B5/(A5/1.609344)</code></pre>
+<table>
+<thead><tr><th>Race</th><th>Distance</th><th>Predicted time</th><th>Pace per km</th><th>Pace per mile</th></tr></thead>
+<tbody>
+<tr><td>5K</td><td>5 km</td><td>23:59</td><td>4:48</td><td>7:43</td></tr>
+<tr><td>10K</td><td>10 km</td><td>50:00</td><td>5:00</td><td>8:03</td></tr>
+<tr><td>Half marathon</td><td>21.0975 km</td><td>1:50:19</td><td>5:14</td><td>8:25</td></tr>
+<tr><td>Marathon</td><td>42.195 km</td><td>3:50:01</td><td>5:27</td><td>8:46</td></tr>
+</tbody>
+</table>
+<p>For the half, 21.0975 &divide; 10 = 2.10975, and 2.10975<sup>1.06</sup> = 2.2064, so 50:00 &times; 2.2064 = <strong>1:50:19</strong>. Format column B as <code>[h]:mm:ss</code>. Treat the marathon figure with care: it assumes you have done the long runs to match, and predictions over more than about four times your race distance are the least reliable. To always use your latest race, look it up with <code>=XLOOKUP("Race",Log[Type],Log[Time],,0,-1)</code>, which searches from the bottom of the log up (see the <a href="xlookup-vs-vlookup-index-match.html">lookup guide</a>).</p>
+
+<h2>Step 5: goal pace and even splits</h2>
+<p>Now the goal: a <strong>1:45:00</strong> half marathon. Put the goal time in B1 and the distance in B2 on a Splits sheet:</p>
+<pre><code>B3  Goal pace per km:  =B1/B2
+B4  Per mile:          =B3*1.609344
+B5  Faster by:         =Predict!B7-B1
+A8  Split:             =SEQUENCE(ROUNDDOWN(B2,0))
+B8  Elapsed:           =A8*$B$3</code></pre>
+<p>The goal pace is 1:45:00 &divide; 21.0975 = <strong>4:59 per km</strong>, or 8:01 per mile. It is 5:19 quicker than the 1:50:19 prediction (format B5 as <code>[m]:ss</code>), about <strong>4.8%</strong> faster: a sign that the goal needs some training, not just a good day. The splits column gives the elapsed time at every km: 24:53 at 5 km, 49:46 at 10 km and 1:44:31 at 21 km, with the last 0.0975 km to the finish at 1:45:00. For mile splits, use 13 rows and multiply by the pace per mile instead.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Typing 50:00 for fifty minutes.</strong> Excel reads it as fifty hours. Use 0:50:00.</li>
+<li><strong>Formatting pace as hh:mm.</strong> A 5:00 pace then shows as 0:05. Use [m]:ss.</li>
+<li><strong>Averaging the pace column.</strong> A simple average gives a short run the same weight as a long one. Divide total time by total distance instead, as in Step 3.</li>
+<li><strong>Mixing km and miles.</strong> Pick one unit for the log and convert in formulas.</li>
+<li><strong>Trusting a long prediction too far.</strong> A 5K time says little about a marathon if your longest run is 10 km.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I enter run times in Excel?</h3>
+<p>Type them as h:mm:ss, for example 0:50:00 for fifty minutes, so Excel stores them as a fraction of a day. Always include the hour, because 50:00 on its own is read as 50 hours. Format the column as [h]:mm:ss so long runs over 24 hours of weekly total still add up correctly.</p>
+<h3>What is the Excel formula for pace?</h3>
+<p>Divide the time by the distance and format the result as [m]:ss. With the time in C2 and kilometres in B2, =C2/B2 gives 0:05:00 for 10 km in 50:00. For pace per mile use =C2/(B2/1.609344), which gives 8:03.</p>
+<h3>How do I predict a race time in Excel?</h3>
+<p>Use the Riegel formula =C2*(D2/B2)^1.06, where C2 is your time, B2 the distance you ran and D2 the race distance. From 50:00 for 10 km it predicts 1:50:19 for a 21.0975 km half marathon. It is an estimate that assumes similar training and conditions.</p>
+<h3>How do I total my weekly distance?</h3>
+<p>Add a week column with =A2-WEEKDAY(A2,3), which gives the Monday of each run's week, and then use SUMIFS on the distance column for each Monday. A pivot table with the week in rows and the sum of distance and time as values does the same with no formulas.</p>
+
+<h2>Check one run in seconds</h2>
+<p>For a quick pace, prediction or splits table, use the free <a href="../tools/running-pace-race-time-predictor-calculator.html">Running Pace and Race Time Predictor</a>. To log every run with weekly distance, pace trends and race predictions already set up, the <a href="https://jhlabs.gumroad.com/" data-product="running">Running Training Log, Pace &amp; Race Plan Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The runs and times are an illustrative example. Race predictions are a general fitness estimate, not medical or coaching advice; your own results will depend on training, terrain and conditions.</p>
+
+<aside class="note"><p>Related: <a href="habit-tracker-excel-streaks-conditional-formatting.html">a habit tracker in Excel</a>, <a href="track-weight-loss-7-day-moving-average-excel.html">tracking weight with a 7-day moving average</a>, <a href="how-to-calculate-hours-worked-time-card.html">adding up hours and minutes in Excel</a>, the <a href="../tools/one-rep-max-calculator.html">one rep max calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

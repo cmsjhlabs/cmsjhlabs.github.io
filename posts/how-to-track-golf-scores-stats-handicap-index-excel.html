@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Golf Scores, Stats and a Handicap Index in Excel</title>
+<meta name="description" content="Track golf rounds in Excel: score differentials, a rolling handicap index estimate from your last 20 rounds, course handicap, fairways, greens and putts.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-golf-scores-stats-handicap-index-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Golf Scores, Stats and a Handicap Index in Excel | JH Labs">
+<meta property="og:description" content="Track golf rounds in Excel: score differentials, a rolling handicap index estimate from your last 20 rounds, course handicap, fairways, greens and putts.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-golf-scores-stats-handicap-index-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Golf Scores, Stats and a Handicap Index in Excel",
+ "description": "Track golf rounds in Excel: score differentials, a rolling handicap index estimate from your last 20 rounds, course handicap, fairways, greens and putts.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-golf-scores-stats-handicap-index-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a score differential?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the adjusted gross score in D2, the course rating in E2 and the slope in F2, use =ROUND(113/F2*(D2-E2),1). A score of 87 on a 71.2 / 128 course gives 13.9."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I average only the lowest differentials in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use SMALL with an array of positions inside AVERAGE. For the lowest 3 of the differentials in H2:H11, =AVERAGE(SMALL(H2:H11,{1,2,3})) returns 14.9 for the example. In Excel 365, =AVERAGE(SMALL(H2:H11,SEQUENCE(B1))) takes the count from a cell, so the formula follows the number of rounds."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I use only my most recent 20 rounds?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep the log in date order and point the formula at the last 20 rows. In Excel 365, =TAKE(Rounds[Differential],-20) returns the last 20 differentials, and SMALL and COUNT work on that result. In older versions, use OFFSET from the last row, or copy the last 20 differentials to a helper range."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a spreadsheet handicap the same as an official one?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is an unofficial estimate. An official index from a club or association also applies the playing conditions calculation, the exceptional score reduction and caps, so expect the two to differ slightly. The spreadsheet is useful for tracking your trend between official updates."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Golf Scores, Stats and a Handicap Index in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Most golfers know their handicap, but far fewer know why it moves, which part of their game costs them the most strokes, or what score they need on Saturday to play to it. A simple Excel workbook answers all three. You enter each round once, and formulas work out the score differential, a rolling handicap index estimate from your recent rounds, your course handicap for any set of tees, and stats such as fairways hit, greens in regulation and putts per round.</p>
+
+<aside class="note"><p><strong>Just want a quick estimate?</strong> The free <a href="../tools/golf-handicap-index-estimator-calculator.html">Golf Handicap Index Estimator</a> takes up to 20 rounds with score, rating and slope, and gives the differentials, an index estimate and your course handicap.</p></aside>
+
+<h2>The example</h2>
+<p>A golfer plays two courses: Course A, rated <strong>71.2</strong> with a slope of <strong>128</strong> and a par of 72, and Course B, rated <strong>69.8</strong> with a slope of <strong>121</strong>. Over the season they have <strong>10 rounds</strong> logged with scores between 86 and 95. They want an estimate of their index, their course handicap for Course A and a sense of where the strokes go.</p>
+
+<h2>Step 1: a Courses sheet</h2>
+<p>List each course and set of tees once, with A the name, B the course rating, C the slope rating and D the par. The rating and slope are printed on the scorecard or published by the club. Turn the range into a table called Courses (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>), so you never type a rating twice and a change only needs making in one place.</p>
+
+<h2>Step 2: the Rounds log</h2>
+<p>One row per 18-hole round: A date, B course (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of the course names), C gross score, D adjusted gross score (after the maximum score per hole), then the stats: I fairways hit, J fairways possible, K greens in regulation, L putts. Look up the rating and slope, and work out the differential:</p>
+<pre><code>E2  Rating:        =XLOOKUP(B2,Courses[Course],Courses[Rating])
+F2  Slope:         =XLOOKUP(B2,Courses[Course],Courses[Slope])
+G2  Par:           =XLOOKUP(B2,Courses[Course],Courses[Par])
+H2  Differential:  =ROUND(113/F2*(D2-E2),1)</code></pre>
+<p>113 is the slope of a course of average difficulty, so 113 &divide; slope scales your score down on harder courses and up on easier ones. For an 87 on Course A: 113 &divide; 128 &times; (87 &minus; 71.2) = 0.8828 &times; 15.8 = <strong>13.9</strong>. Without XLOOKUP, use INDEX and MATCH (see the <a href="xlookup-vs-vlookup-index-match.html">lookup guide</a>).</p>
+<table>
+<thead><tr><th>Round</th><th>Course</th><th>Score</th><th>Differential</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>92</td><td>18.4</td></tr>
+<tr><td>2</td><td>B</td><td>88</td><td>17.0</td></tr>
+<tr><td>3</td><td>A</td><td>95</td><td>21.0</td></tr>
+<tr><td>4</td><td>A</td><td>90</td><td>16.6</td></tr>
+<tr><td>5</td><td>B</td><td>86</td><td>15.1</td></tr>
+<tr><td>6</td><td>B</td><td>93</td><td>21.7</td></tr>
+<tr><td>7</td><td>A</td><td>89</td><td>15.7</td></tr>
+<tr><td>8</td><td>B</td><td>91</td><td>19.8</td></tr>
+<tr><td>9</td><td>A</td><td>87</td><td>13.9</td></tr>
+<tr><td>10</td><td>B</td><td>94</td><td>22.6</td></tr>
+</tbody>
+</table>
+
+<h2>Step 3: how many differentials count</h2>
+<p>The World Handicap System uses only your better rounds, and how many depends on how many you have. Put this lookup table on a Settings sheet, with rounds in A, the number used in B and the adjustment in C:</p>
+<table>
+<thead><tr><th>Rounds</th><th>Lowest used</th><th>Adjustment</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>1</td><td>&minus;2.0</td></tr>
+<tr><td>4</td><td>1</td><td>&minus;1.0</td></tr>
+<tr><td>5</td><td>1</td><td>0</td></tr>
+<tr><td>6</td><td>2</td><td>&minus;1.0</td></tr>
+<tr><td>7&ndash;8</td><td>2</td><td>0</td></tr>
+<tr><td>9&ndash;11</td><td>3</td><td>0</td></tr>
+<tr><td>12&ndash;14</td><td>4</td><td>0</td></tr>
+<tr><td>15&ndash;16</td><td>5</td><td>0</td></tr>
+<tr><td>17&ndash;18</td><td>6</td><td>0</td></tr>
+<tr><td>19</td><td>7</td><td>0</td></tr>
+<tr><td>20</td><td>8</td><td>0</td></tr>
+</tbody>
+</table>
+<p>In the sheet itself, give each round count its own row (3 to 20) so a lookup finds an exact match.</p>
+
+<h2>Step 4: the index estimate</h2>
+<p>On a Summary sheet, count the rounds (at most 20), look up the rule and average the lowest differentials:</p>
+<pre><code>B1  Rounds:      =MIN(20,COUNT(Rounds[Differential]))
+B2  Used:        =XLOOKUP(B1,Settings!A:A,Settings!B:B)
+B3  Adjustment:  =XLOOKUP(B1,Settings!A:A,Settings!C:C)
+B4  Last 20:     =TAKE(Rounds[Differential],-B1)
+B5  Index:       =IF(B1&lt;3,"",MIN(54,ROUND(AVERAGE(SMALL(B4#,SEQUENCE(B2)))+B3,1)))</code></pre>
+<p>With 10 rounds, the lowest <strong>3</strong> count: 13.9, 15.1 and 15.7, which average <strong>14.9</strong>. There is no adjustment at 10 rounds, so the index estimate is <strong>14.9</strong>. TAKE and SEQUENCE need Excel 365; in older versions, use <code>=AVERAGE(SMALL(H2:H11,{1,2,3}))</code> with the positions typed in. Notice that the average differential is 18.18: an index measures your potential, not your average round.</p>
+
+<h2>Step 5: course handicap</h2>
+<p>Before a round, pick the course in D1 from the same drop-down list and turn the index into strokes for those tees:</p>
+<pre><code>D2  Rating:           =XLOOKUP(D1,Courses[Course],Courses[Rating])
+D3  Slope:            =XLOOKUP(D1,Courses[Course],Courses[Slope])
+D4  Par:              =XLOOKUP(D1,Courses[Course],Courses[Par])
+D5  Course handicap:  =IF(B5="","",ROUND(B5*D3/113+(D2-D4),0))
+D6  Target score:     =IF(D5="","",D4+D5)</code></pre>
+<p>For Course A: 14.9 &times; 128 &divide; 113 = 16.88, plus (71.2 &minus; 72) = &minus;0.8, gives 16.08, which rounds to <strong>16</strong> strokes. Playing to the handicap on that course means a score of about <strong>88</strong>.</p>
+
+<h2>Step 6: stats that explain the score</h2>
+<p>Add per-round percentages to the log and season averages on the Summary sheet:</p>
+<pre><code>M2  Fairways %:  =IF(J2&gt;0,I2/J2,"")
+N2  GIR %:       =K2/18
+Avg putts:       =AVERAGE(Rounds[Putts])
+Course avg:      =AVERAGEIFS(Rounds[Score],Rounds[Course],"A")</code></pre>
+<p>Plot the differential by date with a line chart to see your form, and use a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> to highlight the rounds that are currently counting. If your putts per round are high but greens in regulation are steady, practice time is better spent on the green.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using gross instead of adjusted gross scores.</strong> One blow-up hole inflates the differential.</li>
+<li><strong>Using the wrong tees.</strong> Each set of tees has its own rating and slope.</li>
+<li><strong>Averaging all rounds.</strong> The index uses only the lowest few, so it sits well below your average.</li>
+<li><strong>Treating the estimate as official.</strong> Your club applies extra adjustments, so small differences are normal.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for a score differential?</h3>
+<p>With the adjusted gross score in D2, the course rating in E2 and the slope in F2, use =ROUND(113/F2*(D2-E2),1). A score of 87 on a 71.2 / 128 course gives 13.9.</p>
+<h3>How do I average only the lowest differentials in Excel?</h3>
+<p>Use SMALL with an array of positions inside AVERAGE. For the lowest 3 of the differentials in H2:H11, =AVERAGE(SMALL(H2:H11,{1,2,3})) returns 14.9 for the example. In Excel 365, =AVERAGE(SMALL(H2:H11,SEQUENCE(B1))) takes the count from a cell, so the formula follows the number of rounds.</p>
+<h3>How do I use only my most recent 20 rounds?</h3>
+<p>Keep the log in date order and point the formula at the last 20 rows. In Excel 365, =TAKE(Rounds[Differential],-20) returns the last 20 differentials, and SMALL and COUNT work on that result. In older versions, use OFFSET from the last row, or copy the last 20 differentials to a helper range.</p>
+<h3>Is a spreadsheet handicap the same as an official one?</h3>
+<p>No. It is an unofficial estimate. An official index from a club or association also applies the playing conditions calculation, the exceptional score reduction and caps, so expect the two to differ slightly. The spreadsheet is useful for tracking your trend between official updates.</p>
+
+<h2>Estimate it in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/golf-handicap-index-estimator-calculator.html">Golf Handicap Index Estimator</a>. To log every round with fairways, greens, putts and a rolling index estimate already set up, the <a href="https://jhlabs.gumroad.com/" data-product="golf">Golf Score, Stats &amp; Handicap Index Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The courses and scores are an illustrative example. The index here is an unofficial estimate; an official handicap index is issued by your club or association.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-sports-club-fees-fundraising-budget-excel.html">how to track sports club fees in Excel</a>, <a href="how-to-track-club-membership-dues-excel.html">how to track club membership dues</a>, <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT and weighted averages</a>, the <a href="../tools/membership-dues-calculator.html">membership dues calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

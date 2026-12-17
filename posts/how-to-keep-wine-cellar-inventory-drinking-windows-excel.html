@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Keep a Wine Cellar Inventory with Drinking Windows</title>
+<meta name="description" content="Keep a wine cellar list in Excel: bottles on hand by location, drinking windows, what is ready or past peak, value at cost and estimate, cost per glass.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-keep-wine-cellar-inventory-drinking-windows-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Keep a Wine Cellar Inventory with Drinking Windows | JH Labs">
+<meta property="og:description" content="Keep a wine cellar list in Excel: bottles on hand by location, drinking windows, what is ready or past peak, value at cost and estimate, cost per glass.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-keep-wine-cellar-inventory-drinking-windows-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Keep a Wine Cellar Inventory with Drinking Windows in Excel",
+ "description": "Keep a wine cellar list in Excel: bottles on hand by location, drinking windows, what is ready or past peak, value at cost and estimate, cost per glass.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-keep-wine-cellar-inventory-drinking-windows-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I keep count of the bottles left in my cellar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Record each wine once with the bottles bought, and log every bottle you open on a separate sheet. Bottles on hand are then =F2-SUMIFS(Drunk!C:C,Drunk!B:B,A2). If you bought 12 bottles of a cabernet and the log shows 6 opened, the cellar list shows 6 left without you ever editing the count by hand."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I flag wines that are ready to drink or past their peak?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Compare this year with each wine's drink-from and drink-by years: =IF(K2=0,\"Finished\",IF(YEAR(TODAY())>J2,\"Past peak\",IF(YEAR(TODAY())<I2,\"Not yet\",\"Ready\"))). In January 2027 a 2020 to 2026 shiraz shows Past peak, a 2024 to 2028 cabernet Ready and a fortified wine from 2031 Not yet. Shade Past peak rows so they are opened first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out what a glass of wine cost me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the price per bottle by the glasses it pours: =ROUND(G2/L2,2), where L2 is 5 for a 750 ml bottle, 10 for a 1.5 L magnum and 2.5 for a 375 ml half bottle (150 ml glasses). A 40.00 bottle is 8.00 a glass. Across the example cellar 870.00 over 130 glasses is 6.69 a glass."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track the value of a wine collection in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep the price you paid and a current estimate per bottle in separate columns and multiply each by the bottles on hand. The example cellar cost 870.00 and is estimated at 1,136.00, a gain of 266.00 or 30.6%. Treat the estimate as a note for your records and insurance discussions, not a sale price: update it from recent prices for the same wine and vintage, and expect many wines to be worth about what they cost."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Keep a Wine Cellar Inventory with Drinking Windows in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A cellar starts with a few bottles on a rack and grows quietly. A few years later nobody remembers which wines are ready, which ones were meant to be drunk two summers ago, or what the collection cost. A simple Excel list fixes that: one row per wine with its location, drinking window and price, a log of every bottle opened, and a few formulas that show what to drink next, what each glass cost and what the cellar is worth.</p>
+
+<aside class="note"><p><strong>Just want the numbers?</strong> The free <a href="../tools/wine-cellar-value-cost-per-glass-calculator.html">Wine Cellar Value and Cost per Glass Calculator</a> takes up to 15 wines and gives the value at cost and at your estimate, the gain or loss, the cost per glass, the bottles ready or past peak and how many bottles to open a month.</p></aside>
+
+<h2>The example cellar</h2>
+<p>It is <strong>January 2027</strong>. A home cellar holds five wines: 6 bottles of a 2018 cabernet blend (bought 12, 6 already opened) at 40.00, 4 bottles of a 2015 shiraz at 30.00, 6 bottles of a non-vintage sparkling wine at 25.00, 2 magnums of a 2011 fortified wine at 90.00 and 12 half bottles of a 2021 riesling at 15.00. Each wine has a drinking window noted from the producer, a review or the owner's own tasting.</p>
+
+<h2>Step 1: the Cellar sheet</h2>
+<p>One row per wine (one line per wine and vintage, not per bottle): A wine ID, B wine, C vintage, D size, E location, F bottles bought, G paid per bottle, H current value per bottle (your estimate), I drink from, J drink by. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the size (750 ml, 1.5 L, 375 ml) and for the rack or bin so locations stay consistent. Then add the working columns:</p>
+<pre><code>K2  On hand:          =F2-SUMIFS(Drunk!C:C,Drunk!B:B,A2)
+L2  Glasses/bottle:   =IF(D2="1.5 L",10,IF(D2="375 ml",2.5,5))
+M2  Cost per glass:   =ROUND(G2/L2,2)
+N2  Value at cost:    =K2*G2
+O2  Estimated value:  =K2*IF(H2="",G2,H2)</code></pre>
+<p>The glasses assume a 150 ml pour; change the 5, 10 and 2.5 if you pour more or less, or if a sweet or fortified wine is served in smaller glasses.</p>
+
+<h2>Step 2: the Drunk log</h2>
+<p>Every time a bottle leaves the cellar, add a row: A date, B wine ID, C bottles, D occasion, E rating out of 5, F tasting notes. Never change the bottles bought on the Cellar sheet; the log does the counting. The cabernet was bought as a case of 12 and the log shows 6 opened, so K2 shows <strong>6 on hand</strong>. The notes column becomes the most useful part of the workbook: a line such as "still firm, give it another year" tells you whether to move the drink-from year.</p>
+
+<h2>Step 3: drinking windows</h2>
+<p>Add a status column that compares this year with the window, and the months left for wines that are ready:</p>
+<pre><code>P2  Window:       =IF(K2=0,"Finished",IF(YEAR(TODAY())&gt;J2,"Past peak",IF(YEAR(TODAY())&lt;I2,"Not yet","Ready")))
+Q2  Months left:  =IF(P2="Ready",(J2-YEAR(TODAY()))*12+13-MONTH(TODAY()),"")
+R2  Per month:    =IF(Q2="","",ROUND(K2/Q2,2))</code></pre>
+<p>Months left counts this month to the end of the drink-by year, so in January 2027 a wine to drink by 2028 has 24 months. Here is the example cellar:</p>
+<table>
+<thead><tr><th>Wine</th><th>On hand</th><th>Window</th><th>Status</th><th>Cost per glass</th><th>Months left</th><th>Per month</th></tr></thead>
+<tbody>
+<tr><td>Cabernet blend 2018</td><td>6</td><td>2024&ndash;2028</td><td>Ready</td><td>8.00</td><td>24</td><td>0.25</td></tr>
+<tr><td>Shiraz 2015</td><td>4</td><td>2020&ndash;2026</td><td>Past peak</td><td>6.00</td><td></td><td></td></tr>
+<tr><td>Sparkling NV</td><td>6</td><td>2025&ndash;2027</td><td>Ready</td><td>5.00</td><td>12</td><td>0.50</td></tr>
+<tr><td>Fortified 2011 (1.5 L)</td><td>2</td><td>2031&ndash;2050</td><td>Not yet</td><td>9.00</td><td></td><td></td></tr>
+<tr><td>Riesling 2021 (375 ml)</td><td>12</td><td>2023&ndash;2028</td><td>Ready</td><td>6.00</td><td>24</td><td>0.50</td></tr>
+</tbody>
+</table>
+<p><strong>24 bottles</strong> are ready, <strong>4</strong> are past peak and 2 are not ready until 2031. To finish the ready wines within their windows the owner needs to open <code>=SUM(R2:R50)</code> = <strong>1.25 bottles a month</strong>, plus the 4 shiraz as soon as possible. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$P2="Past peak"</code> shades those rows so they stand out.</p>
+
+<h2>Step 4: value and cost</h2>
+<p>At the bottom of the sheet, or on a Summary sheet, total the columns:</p>
+<pre><code>Bottles on hand:     =SUM(K2:K50)
+Value at cost:       =SUM(N2:N50)
+Estimated value:     =SUM(O2:O50)
+Gain or loss:        =SUM(O2:O50)-SUM(N2:N50)
+Average per glass:   =ROUND(SUM(N2:N50)/SUMPRODUCT(K2:K50,L2:L50),2)
+Bottles ready:       =SUMIFS(K2:K50,P2:P50,"Ready")</code></pre>
+<p>For the example, 30 bottles cost <strong>870.00</strong> and are estimated at <strong>1,136.00</strong>, a gain of <strong>266.00</strong> (30.6% on cost). They pour 130 glasses, an average of <strong>6.69 a glass</strong>. Most of the gain comes from the two magnums (an estimated 150.00 each against 90.00 paid); the sparkling wine is worth exactly what it cost. The estimate is only as good as the prices you enter, so note where each one came from and when.</p>
+
+<h2>Step 5: where is it?</h2>
+<p>With a location in column E, finding a bottle is a filter away. For a larger cellar, sort by location so the sheet matches the racks, and use <code>=SUMIFS(K:K,E:E,"Rack 2")</code> to count what is on each rack. If you buy the same wine in several vintages, give each vintage its own ID so its window and price stay separate. The <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP guide</a> shows how to pull a wine's name into the Drunk log from its ID.</p>
+
+<h2>Step 6: a yearly review</h2>
+<p>Once a year, read through the tasting notes and adjust the drink-from and drink-by years, update the value estimates, and check how many bottles a month the ready wines need. If the figure is higher than you really drink, the next purchase can wait; if it is very low, the cellar is mostly wines for later.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Editing the bottle count by hand.</strong> Log each bottle opened and let the formula count.</li>
+<li><strong>One row for several vintages.</strong> Each vintage has its own window and price.</li>
+<li><strong>Treating the estimate as a sale price.</strong> It is a note for your records, not a valuation.</li>
+<li><strong>Ignoring past-peak bottles.</strong> Shade them and open them first.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I keep count of the bottles left in my cellar?</h3>
+<p>Record each wine once with the bottles bought, and log every bottle you open on a separate sheet. Bottles on hand are then =F2-SUMIFS(Drunk!C:C,Drunk!B:B,A2). If you bought 12 bottles of a cabernet and the log shows 6 opened, the cellar list shows 6 left without you ever editing the count by hand.</p>
+<h3>How do I flag wines that are ready to drink or past their peak?</h3>
+<p>Compare this year with each wine's drink-from and drink-by years: =IF(K2=0,"Finished",IF(YEAR(TODAY())&gt;J2,"Past peak",IF(YEAR(TODAY())&lt;I2,"Not yet","Ready"))). In January 2027 a 2020 to 2026 shiraz shows Past peak, a 2024 to 2028 cabernet Ready and a fortified wine from 2031 Not yet. Shade Past peak rows so they are opened first.</p>
+<h3>How do I work out what a glass of wine cost me?</h3>
+<p>Divide the price per bottle by the glasses it pours: =ROUND(G2/L2,2), where L2 is 5 for a 750 ml bottle, 10 for a 1.5 L magnum and 2.5 for a 375 ml half bottle (150 ml glasses). A 40.00 bottle is 8.00 a glass. Across the example cellar 870.00 over 130 glasses is 6.69 a glass.</p>
+<h3>How do I track the value of a wine collection in Excel?</h3>
+<p>Keep the price you paid and a current estimate per bottle in separate columns and multiply each by the bottles on hand. The example cellar cost 870.00 and is estimated at 1,136.00, a gain of 266.00 or 30.6%. Treat the estimate as a note for your records and insurance discussions, not a sale price: update it from recent prices for the same wine and vintage, and expect many wines to be worth about what they cost.</p>
+
+<h2>Check your cellar in seconds</h2>
+<p>For a quick look at value, cost per glass and drinking windows, use the free <a href="../tools/wine-cellar-value-cost-per-glass-calculator.html">Wine Cellar Value and Cost per Glass Calculator</a>. To keep every bottle, its location, drinking window, value and tasting notes in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="wine">Wine Cellar Inventory, Drinking Window &amp; Value Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The cellar, prices and windows are an illustrative example. Values are your own estimates for collector record keeping, not a valuation, investment or financial advice. Drinking windows are guides; storage conditions change how a wine ages.</p>
+
+<aside class="note"><p>Related: <a href="how-to-keep-homebrew-batch-log-recipe-cost-excel.html">keeping a homebrew batch log</a>, <a href="simple-inventory-tracking-excel-reorder-points.html">simple inventory tracking in Excel</a>, <a href="how-to-track-warranties-receipts-excel.html">tracking warranties and receipts</a>, the <a href="../tools/unit-price-calculator.html">unit price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
