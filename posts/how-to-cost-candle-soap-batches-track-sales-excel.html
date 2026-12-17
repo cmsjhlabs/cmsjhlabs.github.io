@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Candle and Soap Batches and Track Sales in Excel</title>
+<meta name="description" content="Cost candle and soap batches in Excel: ingredient cost per gram, packaging and labour, cost per unit, retail and wholesale margins and sales by product.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-candle-soap-batches-track-sales-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Candle and Soap Batches and Track Sales in Excel | JH Labs">
+<meta property="og:description" content="Cost candle and soap batches in Excel: ingredient cost per gram, packaging and labour, cost per unit, retail and wholesale margins and sales by product.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-candle-soap-batches-track-sales-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Candle and Soap Batches and Track Sales in Excel",
+ "description": "Cost candle and soap batches in Excel: ingredient cost per gram, packaging and labour, cost per unit, retail and wholesale margins and sales by product.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-candle-soap-batches-track-sales-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What sheets does a candle or soap costing workbook need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Four is enough: Ingredients (what you buy and the cost per gram or piece), Recipes (what one batch uses), Batches (each batch you make, with its date and units) and Sales (what you sold, where and at what price). A Summary sheet then totals sales and profit by product and month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I update costs when an ingredient price changes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Change the price on the Ingredients sheet only. The cost per gram recalculates, every recipe that looks it up changes, and new batches pick up the new cost. If you want old batches to keep the cost they were made at, copy the batch cost into the Batches sheet as a value when you log the batch."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the minimum price for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cost per unit by one minus the margin: =ROUNDUP(CostPerUnit/(1-Margin),2). With a cost of 6.82 and a 60% target, that is 6.82 / 0.40 = 17.04. Use the same formula with a lower margin to check your wholesale price still covers the cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I include my time in the cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if you want the profit to be what is left after paying yourself a fair rate. In the example 90 minutes at 20 an hour is 30.00 a batch, more than a third of the cost. Leaving it out makes the margin look better than it is and makes it hard to tell if growing the business is worth it."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Candle and Soap Batches and Track Sales in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Candle and soap makers often know what a jar of wax or a bottle of fragrance cost, but not what one finished candle or bar costs. The difference matters when a shop asks for a wholesale price, or when a price rise on jars quietly eats the margin. A small Excel workbook fixes that: an Ingredients sheet with a cost per gram, a Recipes sheet that costs one batch, and Batches and Sales sheets that show profit by product and channel.</p>
+
+<aside class="note"><p><strong>Just want to cost one batch?</strong> The free <a href="../tools/candle-soap-batch-cost-calculator.html">Candle and Soap Batch Cost Calculator</a> takes up to 10 ingredients, packaging and labour and gives the batch cost, cost per unit, retail and wholesale margins and the minimum price for your target margin.</p></aside>
+
+<h2>The example batch</h2>
+<p>A maker pours <strong>12</strong> soy candles in a batch. Each batch uses <strong>2,400 g</strong> of soy wax (bought at <strong>45.00</strong> for 10 kg), <strong>192 g</strong> of fragrance oil (<strong>28.00</strong> for 500 g, an 8% load), <strong>12</strong> wicks (12.00 for 100), <strong>12</strong> jars with lids (36.00 for 24) and <strong>2</strong> dye chips (6.00 for 20). Labels and boxes cost <strong>0.85</strong> per candle. Melting, pouring, wicking and labelling take <strong>90 minutes</strong>, paid at <strong>20</strong> an hour. Candles sell for <strong>22.00</strong> retail and <strong>11.00</strong> wholesale, and the maker wants at least a <strong>60%</strong> margin at retail.</p>
+
+<h2>Step 1: the Ingredients sheet</h2>
+<p>List everything you buy with columns A name, B purchase quantity, C unit, D purchase cost and E cost per unit:</p>
+<pre><code>E2  Cost per unit:  =IF(B2&gt;0,D2/B2,"")</code></pre>
+<p>Soy wax is 45 &divide; 10,000 = <strong>0.0045</strong> a gram and fragrance oil 28 &divide; 500 = <strong>0.056</strong> a gram. Keep jars, wicks and lids in pieces. When a supplier changes a price, update column D here and nothing else. Turn the range into a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) and name it Ingredients.</p>
+
+<h2>Step 2: the Recipes sheet</h2>
+<p>One row per ingredient per recipe: A recipe, B ingredient, C quantity per batch. Give column B a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> that points at the ingredient names so the lookups always match. Then cost each line:</p>
+<pre><code>D2  Unit cost:  =XLOOKUP(B2,Ingredients[Name],Ingredients[Cost per unit])
+E2  Line cost:  =ROUND(C2*D2,2)</code></pre>
+<table>
+<thead><tr><th>Ingredient</th><th>Bought</th><th>Per batch</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Soy wax</td><td>45.00 for 10,000 g</td><td>2,400 g</td><td>10.80</td></tr>
+<tr><td>Fragrance oil</td><td>28.00 for 500 g</td><td>192 g</td><td>10.75</td></tr>
+<tr><td>Wicks</td><td>12.00 for 100</td><td>12</td><td>1.44</td></tr>
+<tr><td>Jars with lids</td><td>36.00 for 24</td><td>12</td><td>18.00</td></tr>
+<tr><td>Dye chips</td><td>6.00 for 20</td><td>2</td><td>0.60</td></tr>
+<tr><td>Ingredients</td><td></td><td></td><td>41.59</td></tr>
+</tbody>
+</table>
+<p>The jars cost more than the wax, which is common with candles in containers. Without XLOOKUP, use <code>INDEX(Ingredients[Cost per unit],MATCH(B2,Ingredients[Name],0))</code>; the <a href="xlookup-vs-vlookup-index-match.html">lookup guide</a> compares the options.</p>
+
+<h2>Step 3: the recipe cost card</h2>
+<p>On a Products sheet, one row per recipe: A recipe, B units per batch, C packaging per unit, D labour minutes, E retail price, F wholesale price. Then:</p>
+<pre><code>G2  Ingredients:     =SUMIFS(Recipes!E:E,Recipes!A:A,A2)
+H2  Packaging:       =ROUND(B2*C2,2)
+I2  Labour:          =ROUND(D2/60*Settings!$B$1,2)
+J2  Batch cost:      =G2+H2+I2
+K2  Cost per unit:   =ROUND(J2/B2,2)
+L2  Retail margin:   =IF(E2&gt;0,(E2-J2/B2)/E2,"")
+M2  Wholesale margin:=IF(F2&gt;0,(F2-J2/B2)/F2,"")
+N2  Minimum retail:  =ROUNDUP(J2/B2/(1-Settings!$B$2),2)</code></pre>
+<p>Settings B1 holds the labour rate (20) and B2 the target margin (60%). For the example the batch cost is 41.59 + 10.20 + 30.00 = <strong>81.79</strong> and the cost per candle <strong>6.82</strong>. The retail margin is (22 &minus; 6.82) &divide; 22 = <strong>69.0%</strong> and the wholesale margin (11 &minus; 6.82) &divide; 11 = <strong>38.0%</strong>. The minimum retail price for 60% is 6.82 &divide; 0.40 = <strong>17.04</strong>. Format L and M as percentages. The <a href="markup-vs-margin-difference-formula.html">markup vs margin guide</a> explains why the same 15.18 of profit is a 69.0% margin but a 222.8% markup.</p>
+
+<h2>Step 4: log batches and sales</h2>
+<p>On a Batches sheet, record A date, B recipe, C batch number and D units made, with the cost per unit pulled in as a value when you make the batch, so later price changes do not rewrite history. On a Sales sheet, record A date, B recipe, C channel (market, online, shop), D units, E price per unit. Then:</p>
+<pre><code>F2  Revenue:   =D2*E2
+G2  Cost:      =ROUND(D2*XLOOKUP(B2,Products!A:A,Products!K:K),2)
+H2  Profit:    =F2-G2</code></pre>
+<p>Stock on hand for a recipe is made minus sold: <code>=SUMIFS(Batches!D:D,Batches!B:B,A2)-SUMIFS(Sales!D:D,Sales!B:B,A2)</code>. For soap, add the date each batch is ready to sell, such as <code>=A2+42</code> for a six-week cure, so you do not count bars that are still curing as stock.</p>
+
+<h2>Step 5: profit by product and channel</h2>
+<p>On a Summary sheet, total revenue and profit by recipe and channel with SUMIFS (see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a>), or build a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> with recipe as rows, channel as columns and profit as values. Selling all 12 example candles at retail makes 182.21 a batch; selling them wholesale makes 50.21. Seeing the two side by side is how you decide how many wholesale orders to take.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing only the wax.</strong> Jars, lids, wicks and labels often cost more than the wax itself.</li>
+<li><strong>Mixing units.</strong> Buying fragrance in millilitres and weighing it in grams breaks the line cost; pick one unit per ingredient.</li>
+<li><strong>Forgetting wastage.</strong> Wax left in the pitcher and test candles are real costs; add a few percent to the quantity per batch.</li>
+<li><strong>Pricing wholesale last.</strong> If the wholesale margin is thin, the retail price is probably too low.</li>
+<li><strong>Leaving out your time.</strong> Labour is part of the cost even when you pay yourself later.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What sheets does a candle or soap costing workbook need?</h3>
+<p>Four is enough: Ingredients (what you buy and the cost per gram or piece), Recipes (what one batch uses), Batches (each batch you make, with its date and units) and Sales (what you sold, where and at what price). A Summary sheet then totals sales and profit by product and month.</p>
+<h3>How do I update costs when an ingredient price changes?</h3>
+<p>Change the price on the Ingredients sheet only. The cost per gram recalculates, every recipe that looks it up changes, and new batches pick up the new cost. If you want old batches to keep the cost they were made at, copy the batch cost into the Batches sheet as a value when you log the batch.</p>
+<h3>How do I find the minimum price for a target margin?</h3>
+<p>Divide the cost per unit by one minus the margin: =ROUNDUP(CostPerUnit/(1-Margin),2). With a cost of 6.82 and a 60% target, that is 6.82 / 0.40 = 17.04. Use the same formula with a lower margin to check your wholesale price still covers the cost.</p>
+<h3>Should I include my time in the cost?</h3>
+<p>Yes, if you want the profit to be what is left after paying yourself a fair rate. In the example 90 minutes at 20 an hour is 30.00 a batch, more than a third of the cost. Leaving it out makes the margin look better than it is and makes it hard to tell if growing the business is worth it.</p>
+
+<h2>Cost a batch in seconds</h2>
+<p>To cost a single batch, use the free <a href="../tools/candle-soap-batch-cost-calculator.html">Candle and Soap Batch Cost Calculator</a>. To keep every recipe, batch, ingredient price and sale in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="candle">Candle &amp; Soap Making Batch Costing and Sales Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The ingredient prices, quantities and selling prices are an illustrative example. Costs, margins and minimum prices are estimates; your own supplies and prices will differ.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list</a>, <a href="how-to-track-market-stall-craft-fair-sales-excel.html">tracking market stall sales in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, the <a href="../tools/wholesale-price-margin-calculator.html">wholesale price and margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

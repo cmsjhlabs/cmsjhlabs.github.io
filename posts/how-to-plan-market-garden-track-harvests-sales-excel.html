@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Plan a Market Garden and Track Harvests and Sales in Excel</title>
+<meta name="description" content="Plan a market garden in Excel: beds, successions and expected yield per crop, a harvest log and sales log, and revenue and net per square metre by crop.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-plan-market-garden-track-harvests-sales-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Plan a Market Garden and Track Harvests and Sales in Excel | JH Labs">
+<meta property="og:description" content="Plan a market garden in Excel: beds, successions and expected yield per crop, a harvest log and sales log, and revenue and net per square metre by crop.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-plan-market-garden-track-harvests-sales-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Plan a Market Garden and Track Harvests and Sales in Excel",
+ "description": "Plan a market garden in Excel: beds, successions and expected yield per crop, a harvest log and sales log, and revenue and net per square metre by crop.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-plan-market-garden-track-harvests-sales-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should a market garden plan in Excel include?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One row per crop with the bed area, expected yield per m² for each planting, the unit you sell in, the price, the number of successions, an expected loss % and the seed and input cost per m². From those the sheet works out the sellable yield, revenue, cost, net and net per m², and ranks the crops."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I rank crops by net per square metre in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the net per m² in a column, for example =IF(C2>0,ROUND(L2/C2,2),\"\") in M2, then rank it with =RANK.EQ(M2,$M$2:$M$13). In the example salad mix ranks first at 102.00 per m² and winter squash last at 6.10."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare the plan with what I actually harvested?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log every harvest with the date, crop and quantity, and total each crop with SUMIFS. Divide the actual harvest by the planned sellable yield to see the percentage of plan. If the tomatoes were planned at 192 kg and you picked 150 kg, the formula shows 78%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are the per square metre figures my profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. They are revenue after seed and inputs only, an estimate before your own time, water, tools, packaging, market fees and other overheads. Subtract those from the garden total on a Summary sheet to see what the season really leaves you."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Plan a Market Garden and Track Harvests and Sales in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A market garden has more crops than most small businesses have products, and each one competes for the same scarce thing: bed space. Some crops look busy and bring in little; others quietly pay for the whole garden. A simple Excel workbook makes the difference visible. You plan each crop by area, yield and successions, log what you harvest and sell, and compare revenue and net per square metre so next season's beds go to the crops that earn them.</p>
+
+<aside class="note"><p><strong>Just want the numbers for this season?</strong> The free <a href="../tools/market-garden-revenue-per-square-metre-calculator.html">Market Garden Revenue per Square Metre Calculator</a> takes up to 12 crops and gives the yield, revenue, cost and net for each, the revenue and net per m² and per bed, and a ranking of crops by net per m².</p></aside>
+
+<h2>The example garden</h2>
+<p>A grower has <strong>112 m²</strong> of beds, in standard beds of 10 m², and plans six crops for the season. Salad mix goes on 20 m² and is sown four times. Radishes take 10 m² and three sowings, sold by the bunch. Tomatoes take 30 m², carrots 15 m² over two sowings, garlic 12 m² sold by the head, and winter squash 25 m². Each crop has its own expected yield per m², price, loss % for pests, weather and culls, and a seed and input cost per m² for seed, compost, fertiliser and covers.</p>
+
+<h2>Step 1: the Settings sheet</h2>
+<p>Keep the figures that apply to the whole garden in one place:</p>
+<pre><code>A1 Standard bed size (m²)     B1 10
+A2 Season start               B2 01/09/2026
+A3 Overheads for the season   B3 1,200</code></pre>
+<p>B1 turns the per m² figures into per-bed figures, which are easier to picture when you plan the beds. B3 holds the season's overheads, such as water, tools and market fees, for the Summary sheet.</p>
+
+<h2>Step 2: the Crops sheet</h2>
+<p>One row per crop with these inputs: A crop, B unit (kg, bunch or each), C bed area m², D yield per m² per planting, E successions, F loss %, G price per unit, H seed and inputs per m². Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the unit so the spelling stays the same, and turn the range into a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>). Then add the formula columns:</p>
+<pre><code>I2  Sellable yield:   =C2*D2*E2*(1-F2)
+J2  Revenue:          =ROUND(I2*G2,2)
+K2  Seed and inputs:  =ROUND(C2*H2*E2,2)
+L2  Net:              =J2-K2
+M2  Net per m²:       =IF(C2&gt;0,ROUND(L2/C2,2),"")
+N2  Net per bed:      =IF(C2&gt;0,ROUND(L2/C2*Settings!$B$1,2),"")
+O2  Rank:             =RANK.EQ(M2,$M$2:$M$13)</code></pre>
+<p>Successions multiply both the yield and the cost, because every sowing needs seed and compost again. The loss % is taken off the yield, not the cost: you pay for the whole planting even if a fifth of it is eaten or split.</p>
+
+<h2>Step 3: check the example</h2>
+<table>
+<thead><tr><th>Crop</th><th>Sellable yield</th><th>Revenue</th><th>Seed and inputs</th><th>Net</th><th>Net per m²</th></tr></thead>
+<tbody>
+<tr><td>Salad mix</td><td>108 kg</td><td>2,160.00</td><td>120.00</td><td>2,040.00</td><td>102.00</td></tr>
+<tr><td>Radishes</td><td>306 bunches</td><td>765.00</td><td>24.00</td><td>741.00</td><td>74.10</td></tr>
+<tr><td>Garlic</td><td>456 heads</td><td>684.00</td><td>72.00</td><td>612.00</td><td>51.00</td></tr>
+<tr><td>Tomatoes</td><td>192 kg</td><td>1,152.00</td><td>120.00</td><td>1,032.00</td><td>34.40</td></tr>
+<tr><td>Carrots</td><td>135 kg</td><td>540.00</td><td>36.00</td><td>504.00</td><td>33.60</td></tr>
+<tr><td>Winter squash</td><td>67.5 kg</td><td>202.50</td><td>50.00</td><td>152.50</td><td>6.10</td></tr>
+</tbody>
+</table>
+<p>Salad mix is 20 &times; 1.5 &times; 4 = 120 kg, less 10% = 108 kg, at 20.00 a kg. The garden as a whole brings in <strong>5,503.50</strong> and nets <strong>5,081.50</strong> after 422.00 of seed and inputs: <strong>45.37 per m²</strong>, or 453.71 per 10 m² bed. Notice that tomatoes make more money in total than radishes but earn less than half as much per square metre, because they hold 30 m² for the whole season.</p>
+
+<h2>Step 4: the Plantings sheet</h2>
+<p>Plan each sowing on its own row: A crop, B bed, C sow date, D days to maturity, E harvest weeks. The first and last harvest dates follow from the sow date:</p>
+<pre><code>F2  First harvest:  =C2+D2
+G2  Last harvest:   =F2+E2*7
+H2  Bed free from:  =G2+1</code></pre>
+<p>Sort by bed and sow date to check that one planting ends before the next begins in the same bed. Conditional formatting on F with a rule such as <code>=AND(F2&gt;=TODAY(),F2&lt;=TODAY()+7)</code> highlights what is ready next week (see <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>), and the <a href="excel-date-formulas-datedif-networkdays-edate.html">date formulas guide</a> covers adding days and weeks.</p>
+
+<h2>Step 5: the Harvests and Sales logs</h2>
+<p>Log each harvest on a Harvests sheet: A date, B crop, C bed, D quantity. The unit comes from the Crops sheet so nobody types it twice:</p>
+<pre><code>E2  Unit:  =INDEX(Crops!B:B,MATCH(B2,Crops!A:A,0))</code></pre>
+<p>Log each sale on a Sales sheet: A date, B channel (market, veg box, restaurant), C crop, D quantity, E price per unit and F amount <code>=ROUND(D2*E2,2)</code>. Then add actual columns to the Crops sheet:</p>
+<pre><code>P2  Harvested:       =SUMIFS(Harvests!D:D,Harvests!B:B,A2)
+Q2  % of plan:       =IF(I2&gt;0,P2/I2,"")
+R2  Sold:            =SUMIFS(Sales!D:D,Sales!C:C,A2)
+S2  Actual revenue:  =SUMIFS(Sales!F:F,Sales!C:C,A2)
+T2  Actual per m²:   =IF(C2&gt;0,ROUND((S2-K2)/C2,2),"")
+U2  Unsold:          =P2-R2</code></pre>
+<p>If the tomatoes were planned at 192 kg and you picked 150 kg, Q2 shows 78%. A large unsold figure in U2 is often the most useful number of the season: it tells you to grow less of that crop, or find another channel for it. The <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a> shows how to add a date range so you can compare months, and a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of the Sales sheet gives revenue by crop and channel in a few clicks.</p>
+
+<h2>Step 6: the Summary</h2>
+<p>On a Summary sheet, put the labels in A1:A4 and these formulas in B1:B4 to total the plan and the actuals and take off the overheads:</p>
+<pre><code>Planned net:       =SUM(Crops!L:L)
+Actual net:        =SUM(Crops!S:S)-SUM(Crops!K:K)
+After overheads:   =B2-Settings!$B$3
+Net per m²:        =ROUND(B2/SUM(Crops!C:C),2)</code></pre>
+<p>For the example, 5,081.50 less 1,200 of overheads leaves 3,881.50 for the grower's time, about 34.66 per m². That is the honest figure to compare with what the same hours would earn elsewhere.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Ranking by total revenue.</strong> Big crops win on totals; rank by net per m² instead.</li>
+<li><strong>Counting the bed once for several sowings.</strong> Put successions in their own column so the yield and the cost both multiply.</li>
+<li><strong>No loss allowance.</strong> Pests, weather, culls and unsold stock are part of every crop; start with 10% and adjust from your logs.</li>
+<li><strong>Mixing units.</strong> Keep each crop in one unit for both harvest and sales, or the % of plan is meaningless.</li>
+<li><strong>Forgetting overheads.</strong> Seed and inputs are only part of the cost of a season.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should a market garden plan in Excel include?</h3>
+<p>One row per crop with the bed area, expected yield per m² for each planting, the unit you sell in, the price, the number of successions, an expected loss % and the seed and input cost per m². From those the sheet works out the sellable yield, revenue, cost, net and net per m², and ranks the crops.</p>
+<h3>How do I rank crops by net per square metre in Excel?</h3>
+<p>Put the net per m² in a column, for example =IF(C2&gt;0,ROUND(L2/C2,2),"") in M2, then rank it with =RANK.EQ(M2,$M$2:$M$13). In the example salad mix ranks first at 102.00 per m² and winter squash last at 6.10.</p>
+<h3>How do I compare the plan with what I actually harvested?</h3>
+<p>Log every harvest with the date, crop and quantity, and total each crop with SUMIFS. Divide the actual harvest by the planned sellable yield to see the percentage of plan. If the tomatoes were planned at 192 kg and you picked 150 kg, the formula shows 78%.</p>
+<h3>Are the per square metre figures my profit?</h3>
+<p>No. They are revenue after seed and inputs only, an estimate before your own time, water, tools, packaging, market fees and other overheads. Subtract those from the garden total on a Summary sheet to see what the season really leaves you.</p>
+
+<h2>Compare your crops in seconds</h2>
+<p>To check this season's crops quickly, use the free <a href="../tools/market-garden-revenue-per-square-metre-calculator.html">Market Garden Revenue per Square Metre Calculator</a>. To plan beds and successions, log harvests and sales by crop and channel, and see yield and revenue per m² against the plan, the <a href="https://jhlabs.gumroad.com/" data-product="garden">Market Garden Crop Planning, Harvest &amp; Sales Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The crops, yields, prices and costs are an illustrative example. Yield, revenue and net figures are estimates; your own beds, weather and markets will give different results.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-market-stall-craft-fair-sales-excel.html">tracking market stall sales in Excel</a>, <a href="how-to-track-egg-production-sales-excel.html">tracking egg production and sales</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, the <a href="../tools/market-stall-profit-calculator.html">market stall profit calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

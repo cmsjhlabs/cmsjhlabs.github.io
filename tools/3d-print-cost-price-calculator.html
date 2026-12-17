@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Print Cost and Price Calculator</title>
+<meta name="description" content="Free 3D print cost calculator: filament or resin, electricity, machine wear, post-processing and failures give cost per item, a suggested price and profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/3d-print-cost-price-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="3D Print Cost and Price Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free 3D print cost calculator: filament or resin, electricity, machine wear, post-processing and failures give cost per item, a suggested price and profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/3d-print-cost-price-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "3D Print Cost and Price Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/3d-print-cost-price-calculator.html",
+ "description": "Free 3D print cost calculator: filament or resin, electricity, machine wear, post-processing and failures give cost per item, a suggested price and profit.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the material cost of a 3D print?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the spool or bottle price by its weight and multiply by the grams the slicer says the print uses. A 1,000 g spool at 25.00 costs 0.025 a gram, so a 120 g print uses 3.00 of filament. For resin, use the bottle price and the millilitres or grams of the print in the same way, as long as both figures use the same unit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much electricity does a 3D printer use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the print hours by the printer's average power in watts and divide by 1,000 to get kWh, then multiply by your electricity price. A 6-hour print at 150 W uses 0.9 kWh, which is 0.27 at 0.30 a kWh. The average draw is usually well below the power supply rating once the bed is up to temperature, so a plug-in meter gives the best figure."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why add a failure allowance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some prints fail, warp or need a reprint, and the material, power and machine time for those come out of the jobs that succeed. A 10% allowance on the example's 4.53 of material, power and wear adds 0.45 per item. Use your own failure rate: count failed prints against good ones over a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What markup should I use on a 3D print?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the work and the market, so treat any figure as a starting point. In the example a 50% markup turns a cost of 9.98 into a suggested 14.97, a 33.3% margin. Quoting 18.00 instead gives a profit of 8.02 per item and a 44.6% margin on an order of 4. Check what similar prints sell for near you before you settle on a price."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>3D Print Cost and Price Calculator</h1>
+<p>Price a 3D print from what it really costs to make. Enter the grams of filament or resin, the spool cost and weight, the print time and printer power, your electricity price, the printer price and its expected life, maintenance, post-processing time and labour rate, and a failure allowance. Add a markup, the quantity and shipping, and the calculator gives the material, power, wear and labour cost, the total cost per item and per order, a suggested price, and the profit and margin at a price you quote. It works in any currency and for FDM or resin printers.</p>
+<section class="tool" aria-label="3D print cost and price calculator">
+<h3>1. Material and print time (per item)</h3>
+<div class="grid2">
+<div><label for="grams">Material used per item (g or ml)</label><input id="grams" type="number" min="0" step="any" inputmode="decimal" value="120"></div><div><label for="spoolCost">Spool or bottle cost</label><input id="spoolCost" type="number" min="0" step="any" inputmode="decimal" value="25"></div><div><label for="spoolGrams">Spool or bottle size (g or ml)</label><input id="spoolGrams" type="number" min="0" step="any" inputmode="decimal" value="1000"></div><div><label for="printHours">Print time per item (hours)</label><input id="printHours" type="number" min="0" step="any" inputmode="decimal" value="6"></div>
+</div>
+<h3>2. Printer and electricity</h3>
+<div class="grid2">
+<div><label for="watts">Printer average power (watts)</label><input id="watts" type="number" min="0" step="any" inputmode="decimal" value="150"></div><div><label for="kwhPrice">Electricity price per kWh</label><input id="kwhPrice" type="number" min="0" step="any" inputmode="decimal" value="0.30"></div><div><label for="printerPrice">Printer price</label><input id="printerPrice" type="number" min="0" step="any" inputmode="decimal" value="800"></div><div><label for="lifeHours">Expected printer life (print hours)</label><input id="lifeHours" type="number" min="0" step="any" inputmode="decimal" value="5000"></div><div><label for="maintPerHour">Maintenance per print hour (nozzles, belts, FEP)</label><input id="maintPerHour" type="number" min="0" step="any" inputmode="decimal" value="0.05"></div>
+</div>
+<h3>3. Labour, failures and pricing</h3>
+<div class="grid2">
+<div><label for="postMinutes">Post-processing minutes per item</label><input id="postMinutes" type="number" min="0" step="any" inputmode="decimal" value="15"></div><div><label for="labourRate">Labour rate per hour</label><input id="labourRate" type="number" min="0" step="any" inputmode="decimal" value="20"></div><div><label for="failurePct">Failure allowance %</label><input id="failurePct" type="number" min="0" step="any" inputmode="decimal" value="10"></div><div><label for="markupPct">Markup % on cost</label><input id="markupPct" type="number" min="0" step="any" inputmode="decimal" value="50"></div><div><label for="quantity">Quantity in the order</label><input id="quantity" type="number" min="0" step="1" inputmode="numeric" value="4"></div><div><label for="shipping">Shipping cost for the order</label><input id="shipping" type="number" min="0" step="any" inputmode="decimal" value="8"></div>
+<div><label for="shipMode">Shipping</label><select id="shipMode"><option value="charge">Charged to the customer at cost</option><option value="absorb">Free shipping (you pay it)</option></select></div>
+<div><label for="quote">Your quoted price per item (optional)</label><input id="quote" type="number" min="0" step="any" inputmode="decimal" value="18"></div>
+</div>
+<button type="button" id="clear">Clear amounts</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oCost">-</b><span id="lCost">Total cost per item</span></div>
+<div><b id="oPrice">-</b><span id="lPrice">Suggested price per item</span></div>
+<div><b id="oOrder">-</b><span id="lOrder">Suggested order total</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit at the suggested price</span></div>
+<div><b id="oQProfit">-</b><span id="lQProfit">Profit at your quoted price</span></div>
+<div><b id="oQMargin">-</b><span id="lQMargin">Margin at your quoted price</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Cost line</th><th>Per item</th><th>Per order</th><th>Share of cost</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Material</strong> = grams per item &times; spool cost &divide; spool grams (use millilitres for both if you price resin by volume).</li>
+<li><strong>Electricity</strong> = print hours &times; watts &divide; 1,000 &times; price per kWh.</li>
+<li><strong>Machine wear</strong> = printer price &divide; expected life hours &times; print hours, plus maintenance per hour &times; print hours.</li>
+<li><strong>Labour</strong> = post-processing minutes &divide; 60 &times; labour rate. <strong>Failure allowance</strong> = (material + electricity + wear) &times; failure %.</li>
+<li><strong>Cost per item</strong> = the five lines added up; <strong>suggested price</strong> = cost &times; (1 + markup %). At your quoted price, <strong>profit</strong> = quote &times; quantity &minus; cost &times; quantity (&minus; shipping if you offer free shipping) and <strong>margin</strong> = profit &divide; revenue.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A 120 g PLA part from a 1,000 g spool at 25.00 uses <strong>3.00</strong> of filament. It prints for 6 hours on a 150 W printer: 0.9 kWh at 0.30 is <strong>0.27</strong>. The 800 printer is expected to last 5,000 print hours, so wear is 0.16 an hour plus 0.05 maintenance: 6 &times; 0.21 = <strong>1.26</strong>. Fifteen minutes of support removal and sanding at 20 an hour is <strong>5.00</strong>, and a 10% failure allowance on the 4.53 of material, power and wear adds <strong>0.45</strong>. Each part costs <strong>9.98</strong>; an order of 4 costs <strong>39.92</strong> before shipping. A 50% markup suggests <strong>14.97</strong> each (a 33.3% margin), or <strong>67.88</strong> for the order with 8.00 shipping passed on. Quoting <strong>18.00</strong> each brings in 72.00, a profit of <strong>32.08</strong> (<strong>8.02</strong> per part) and a <strong>44.6%</strong> margin.</p>
+<p class="meta">The results are estimates from the figures you enter. Slicer times and weights, real power draw and failure rates vary by printer and material, so check them against a few finished jobs. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log every order with its print time, material and price, read <a href="../posts/how-to-track-3d-print-orders-costs-pricing-excel.html">how to track 3D print orders, costs and pricing in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the material cost of a 3D print?</h3>
+<p>Divide the spool or bottle price by its weight and multiply by the grams the slicer says the print uses. A 1,000 g spool at 25.00 costs 0.025 a gram, so a 120 g print uses 3.00 of filament. For resin, use the bottle price and the millilitres or grams of the print in the same way, as long as both figures use the same unit.</p>
+<h3>How much electricity does a 3D printer use?</h3>
+<p>Multiply the print hours by the printer's average power in watts and divide by 1,000 to get kWh, then multiply by your electricity price. A 6-hour print at 150 W uses 0.9 kWh, which is 0.27 at 0.30 a kWh. The average draw is usually well below the power supply rating once the bed is up to temperature, so a plug-in meter gives the best figure.</p>
+<h3>Why add a failure allowance?</h3>
+<p>Some prints fail, warp or need a reprint, and the material, power and machine time for those come out of the jobs that succeed. A 10% allowance on the example's 4.53 of material, power and wear adds 0.45 per item. Use your own failure rate: count failed prints against good ones over a month.</p>
+<h3>What markup should I use on a 3D print?</h3>
+<p>It depends on the work and the market, so treat any figure as a starting point. In the example a 50% markup turns a cost of 9.98 into a suggested 14.97, a 33.3% margin. Quoting 18.00 instead gives a profit of 8.02 per item and a 44.6% margin on an order of 4. Check what similar prints sell for near you before you settle on a price.</p>
+<p>To log every print order, spool, cost and price in one workbook and see profit by order, customer and month, the <a href="https://jhlabs.gumroad.com/" data-product="print3d">3D Print Shop Order, Cost &amp; Pricing Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-3d-print-orders-costs-pricing-excel.html">how to track 3D print orders, costs and pricing in Excel</a>, <a href="../posts/how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="../posts/markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, the <a href="handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="print3d-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=Print3DCalc,D=C.DEFAULTS,IDS=['grams','spoolCost','spoolGrams','printHours','watts','kwhPrice','printerPrice','lifeHours','maintPerHour','postMinutes','labourRate','failurePct','markupPct','quantity','shipping','shipMode','quote'],OUT=['oCost','oPrice','oOrder','oProfit','oQProfit','oQMargin'];
+var AMT=['grams','spoolCost','spoolGrams','printHours','watts','kwhPrice','printerPrice','lifeHours','maintPerHour','postMinutes','labourRate','failurePct','markupPct','shipping','quote'];
+var LBL={grams:'the material per item (0 or more)',spoolCost:'the spool cost (0 or more)',spoolGrams:'the spool size (above 0 when the item uses material)',printHours:'the print time (0 to 2,000 hours)',watts:'the printer power (0 or more)',kwhPrice:'the electricity price (0 to 100)',printerPrice:'the printer price (0 or more)',lifeHours:'the printer life (above 0 when you enter a printer price)',maintPerHour:'the maintenance per hour (0 or more)',postMinutes:'the post-processing minutes (0 or more)',labourRate:'the labour rate (0 or more)',failurePct:'the failure allowance (0 to 100%)',markupPct:'the markup % (0 or more)',quantity:'the quantity (a whole number, 1 or more)',shipping:'the shipping cost (0 or more)',shipMode:'the shipping option',quote:'the quoted price (0 or more)',cost:'the costs (enter at least one cost)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+'%'}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function update(){var r=C.calculate(read()),a=$('tbl').tBodies[0],af=$('tbl').tFoot;a.innerHTML='';af.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var ab=r.shipMode==='absorb';
+$('oCost').textContent=f(r.cost);$('lCost').textContent='Total cost per item ('+f(r.itemsCost)+' for '+r.quantity+')';
+$('oPrice').textContent=f(r.price);$('lPrice').textContent='Suggested price per item ('+q(r.markupPct)+'% markup, '+p(r.margin)+' margin)';
+$('oOrder').textContent=f(r.orderTotal);$('lOrder').textContent=ab?'Suggested order total (free shipping)':'Suggested order total (incl. '+f(r.shipping)+' shipping)';
+$('oProfit').textContent=f(r.profit);$('lProfit').textContent=(r.profit<0?'Loss':'Profit')+' at the suggested price'+(ab&&r.shipping>0?' (after shipping)':'');
+var z=r.atQuote;
+if(z){$('oQProfit').textContent=f(z.profit);$('lQProfit').textContent=(z.loss?'Loss':'Profit')+' at '+f(z.price)+' each ('+f(z.perItem)+' per item)';$('oQMargin').textContent=p(z.margin);$('lQMargin').textContent='Margin at your quoted price ('+p(z.markup)+' markup on cost)'}
+else{$('oQProfit').textContent='-';$('lQProfit').textContent='Profit at your quoted price (enter a price)';$('oQMargin').textContent='-';$('lQMargin').textContent='Margin at your quoted price'}
+r.lines.forEach(function(l){row(a,[l.name,f(l.perItem),f(l.perOrder),p(l.share)])});
+row(af,['Cost per item',f(r.cost),f(r.itemsCost),'100.0%']);row(af,['Shipping'+(ab?' (you pay)':' (charged at cost)'),'',f(r.shipping),'']);row(af,['Order cost','',f(r.orderCost),'']);
+var big=r.lines.slice().sort(function(x,y){return y.perItem-x.perItem})[0];
+$('note').textContent='The biggest cost is '+big.name.toLowerCase()+' at '+f(big.perItem)+' per item ('+p(big.share)+'). '+(r.costPerPrintHour!=null?'Each print hour costs about '+f(r.costPerPrintHour)+' all in; the order needs '+q(r.printHours)+' print hours. ':'')+(z?(z.vsSuggested>=0?'Your quote is '+f(z.vsSuggested)+' above':'Your quote is '+f(-z.vsSuggested)+' below')+' the suggested price. ':'')+'These are estimates from the figures you entered.'}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':(k==='kwhPrice'||k==='maintPerHour'||k==='quote')&&typeof v[k]==='number'?v[k].toFixed(2):v[k]});update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){AMT.forEach(function(k){$(k).value=''});update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

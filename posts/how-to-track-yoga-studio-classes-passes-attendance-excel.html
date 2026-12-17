@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Yoga Studio Classes, Passes and Attendance in Excel</title>
+<meta name="description" content="Track a yoga or pilates studio in Excel: class packs, memberships, visits, revenue per visit, attendance, fill rate, instructor pay and profit per class.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-yoga-studio-classes-passes-attendance-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Yoga Studio Classes, Passes and Attendance in Excel | JH Labs">
+<meta property="og:description" content="Track a yoga or pilates studio in Excel: class packs, memberships, visits, revenue per visit, attendance, fill rate, instructor pay and profit per class.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-yoga-studio-classes-passes-attendance-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Yoga Studio Classes, Passes and Attendance in Excel",
+ "description": "Track a yoga or pilates studio in Excel: class packs, memberships, visits, revenue per visit, attendance, fill rate, instructor pay and profit per class.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-yoga-studio-classes-passes-attendance-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What sheets does a yoga studio tracker need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Five keep it simple: Passes (the pass types and prices), Sales (each pass sold), Classes (each class with its instructor, room and capacity), Visits (who came to which class with which pass) and Summary. The Visits sheet is the heart of it: every check-in becomes one row."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count classes left on a client's pack?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the pack size from the sale minus the visits booked against it: =Sales!D2-COUNTIFS(Visits!C:C,Sales!A2). Format it so zero or below turns red, and add an expiry date so unused classes on expired packs drop out of the count."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the revenue per visit for each pass?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the price by the classes it covers: a 10-class pack at 160 is 16.00 a visit. For unlimited members, divide the monthly price by their visits that month, from the Visits sheet with COUNTIFS. The average for the studio is total pass revenue divided by total visits, and it is usually well below the drop-in price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What fill rate should a studio aim for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no single right figure, but the break-even attendance tells you the floor. In the example a class needs 7 of 20 spots (35%) to cover the instructor and rent, and runs at 60%. Classes that sit near break-even month after month are the ones to move, merge or drop."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Yoga Studio Classes, Passes and Attendance in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A small yoga or pilates studio sells several things that look alike but earn very different amounts: drop-ins, class packs of different sizes and unlimited memberships. On a busy evening it is hard to tell whether a class full of members on a cheap rate actually paid the instructor and the rent. A small Excel workbook answers that: a list of pass types, a log of every visit, and a few formulas for revenue per visit, attendance, fill rate and profit per class.</p>
+
+<aside class="note"><p><strong>Just want to check your prices?</strong> The free <a href="../tools/yoga-studio-class-pass-price-calculator.html">Yoga Studio Class Pass Price Calculator</a> takes your drop-in price, class packs, membership, instructor pay, room rent and attendance and gives the value per visit of each pass, revenue and profit per class, fill rate and break-even attendance.</p></aside>
+
+<h2>The example studio</h2>
+<p>A studio charges <strong>20.00</strong> for a drop-in class. It sells a 5-class pack for <strong>90</strong>, a 10-class pack for <strong>160</strong>, a 20-class pack for <strong>280</strong> and an unlimited membership for <strong>150</strong> a month; a typical member comes <strong>10</strong> times a month. Instructors are paid <strong>60</strong> a class and the room costs <strong>40</strong> a class. A typical class has <strong>12</strong> people in a room for <strong>20</strong>. About 15% of visits are drop-ins, 15% use the 5-class pack, 30% the 10-class pack, 15% the 20-class pack and 25% are members.</p>
+
+<h2>Step 1: the Passes sheet</h2>
+<p>List each pass type with columns A name, B classes (or expected visits for a membership), C price, D value per visit and E discount against drop-in:</p>
+<pre><code>D2  Value per visit:  =ROUND(C2/B2,2)
+E2  Discount:         =1-D2/Settings!$B$1</code></pre>
+<table>
+<thead><tr><th>Pass</th><th>Price</th><th>Per visit</th><th>Discount</th></tr></thead>
+<tbody>
+<tr><td>Drop-in</td><td>20.00</td><td>20.00</td><td>0%</td></tr>
+<tr><td>5-class pack</td><td>90.00</td><td>18.00</td><td>10%</td></tr>
+<tr><td>10-class pack</td><td>160.00</td><td>16.00</td><td>20%</td></tr>
+<tr><td>20-class pack</td><td>280.00</td><td>14.00</td><td>30%</td></tr>
+<tr><td>Unlimited (10 visits)</td><td>150.00</td><td>15.00</td><td>25%</td></tr>
+</tbody>
+</table>
+<p>Settings B1 holds the drop-in price. Notice the membership: at 10 visits it sits between the 10- and 20-class packs, but a member who comes 15 times pays only 10.00 a visit, half the drop-in price.</p>
+
+<h2>Step 2: the Sales and Classes sheets</h2>
+<p>On a Sales sheet, record every pass sold: A sale ID, B date, C client, D pass type, E classes, F price, G expiry date. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the pass type and look up the size and price with XLOOKUP so they always match the Passes sheet. On a Classes sheet, give each class a row: A class ID, B date, C time, D class name, E instructor, F capacity, G room rent. Turn both ranges into tables with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>).</p>
+
+<h2>Step 3: the Visits sheet</h2>
+<p>Every check-in is one row: A date, B class ID, C sale ID (empty for a drop-in), D client. The value of that visit comes from the pass it used:</p>
+<pre><code>E2  Pass:    =IF(C2="","Drop-in",XLOOKUP(C2,Sales[Sale ID],Sales[Pass]))
+F2  Value:   =XLOOKUP(E2,Passes[Name],Passes[Value per visit])</code></pre>
+<p>Classes left on a pack go back on the Sales sheet: <code>=E2-COUNTIFS(Visits!C:C,A2)</code>. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> can shade a client when they have one class left, so the front desk can offer the next pack.</p>
+
+<h2>Step 4: attendance, revenue and profit per class</h2>
+<p>Back on the Classes sheet, add the formula columns:</p>
+<pre><code>H2  Attendance:   =COUNTIFS(Visits!B:B,A2)
+I2  Fill rate:    =IF(F2&gt;0,H2/F2,"")
+J2  Revenue:      =SUMIFS(Visits!F:F,Visits!B:B,A2)
+K2  Instructor:   =Settings!$B$2
+L2  Profit:       =J2-K2-G2
+M2  Break-even:   =ROUNDUP((K2+G2)/Settings!$B$3,0)</code></pre>
+<p>Settings B2 holds the instructor pay (60) and B3 the average revenue per visit. If instructors earn a share instead, use <code>=ROUND(J2*Settings!$B$4,2)</code> in K2 and <code>=ROUNDUP(G2/(Settings!$B$3*(1-Settings!$B$4)),0)</code> for break-even. For the example class of 12, the weighted average visit is 0.15 &times; 20 + 0.15 &times; 18 + 0.30 &times; 16 + 0.15 &times; 14 + 0.25 &times; 15 = <strong>16.35</strong>, so revenue is <strong>196.20</strong>, profit <strong>96.20</strong>, the fill rate <strong>60%</strong> and break-even 100 &divide; 16.35 = 6.1, rounded up to <strong>7</strong> people. The <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding guide</a> explains ROUNDUP.</p>
+
+<h2>Step 5: the monthly summary</h2>
+<p>On a Summary sheet, total by month and by class name with SUMIFS and AVERAGEIFS (see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a>):</p>
+<pre><code>Visits:            =COUNTIFS(Visits!A:A,"&gt;="&amp;A2,Visits!A:A,"&lt;="&amp;EOMONTH(A2,0))
+Revenue per visit: =ROUND(SUMIFS(Visits!F:F,Visits!A:A,"&gt;="&amp;A2,Visits!A:A,"&lt;="&amp;EOMONTH(A2,0))/B2,2)
+Average fill:      =AVERAGEIFS(Classes!I:I,Classes!D:D,"Evening flow")</code></pre>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> with class name and time as rows and average attendance, fill rate and profit as values shows which slots carry the timetable. For unlimited members, divide the membership price by their visits that month to see what each visit really earned; the <a href="how-to-calculate-attendance-percentage-excel.html">attendance percentage guide</a> covers the same counting pattern.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Valuing every visit at the drop-in price.</strong> The example studio earns 16.35 a visit, not 20.00.</li>
+<li><strong>Forgetting unused classes.</strong> Pack money is paid up front; count it as earned when the class is used or the pack expires.</li>
+<li><strong>Guessing member visits.</strong> Count them from the Visits sheet every month.</li>
+<li><strong>Judging classes by headcount alone.</strong> A full class of members on a cheap rate can earn less than a half-full class of drop-ins.</li>
+<li><strong>Leaving out rent and pay.</strong> Profit per class is what shows which classes to keep.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What sheets does a yoga studio tracker need?</h3>
+<p>Five keep it simple: Passes (the pass types and prices), Sales (each pass sold), Classes (each class with its instructor, room and capacity), Visits (who came to which class with which pass) and Summary. The Visits sheet is the heart of it: every check-in becomes one row.</p>
+<h3>How do I count classes left on a client's pack?</h3>
+<p>Use the pack size from the sale minus the visits booked against it: =Sales!D2-COUNTIFS(Visits!C:C,Sales!A2). Format it so zero or below turns red, and add an expiry date so unused classes on expired packs drop out of the count.</p>
+<h3>How do I find the revenue per visit for each pass?</h3>
+<p>Divide the price by the classes it covers: a 10-class pack at 160 is 16.00 a visit. For unlimited members, divide the monthly price by their visits that month, from the Visits sheet with COUNTIFS. The average for the studio is total pass revenue divided by total visits, and it is usually well below the drop-in price.</p>
+<h3>What fill rate should a studio aim for?</h3>
+<p>There is no single right figure, but the break-even attendance tells you the floor. In the example a class needs 7 of 20 spots (35%) to cover the instructor and rent, and runs at 60%. Classes that sit near break-even month after month are the ones to move, merge or drop.</p>
+
+<h2>Check your pass prices in seconds</h2>
+<p>To check your passes and one typical class, use the free <a href="../tools/yoga-studio-class-pass-price-calculator.html">Yoga Studio Class Pass Price Calculator</a>. To log every class, pass sale, visit and instructor payment with fill rates and profit by class and month, the <a href="https://jhlabs.gumroad.com/" data-product="yoga">Yoga &amp; Pilates Studio Class, Pass &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, visit mix and costs are an illustrative example. Revenue, profit and break-even figures are estimates; your own studio's figures will differ.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-client-session-packages-excel.html">how to track client session packages in Excel</a>, <a href="how-to-track-personal-training-clients-session-packages-excel.html">how to track personal training clients and packages</a>, <a href="how-to-track-club-membership-dues-excel.html">how to track membership dues in Excel</a>, <a href="how-to-calculate-attendance-percentage-excel.html">attendance percentage in Excel</a>, the <a href="../tools/personal-trainer-package-price-calculator.html">personal trainer package price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

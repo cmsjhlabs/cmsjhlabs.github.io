@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Keep Hive Records and Track Honey Sales in Excel</title>
+<meta name="description" content="Keep beekeeping records in Excel: hive inspections, next visit due, mite counts, honey harvest per hive, jars by size, honey sales, profit per hive.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-keep-beekeeping-hive-records-track-honey-sales-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Keep Hive Records and Track Honey Sales in Excel | JH Labs">
+<meta property="og:description" content="Keep beekeeping records in Excel: hive inspections, next visit due, mite counts, honey harvest per hive, jars by size, honey sales, profit per hive.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-keep-beekeeping-hive-records-track-honey-sales-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Keep Beekeeping Hive Records and Track Honey Sales in Excel",
+ "description": "Keep beekeeping records in Excel: hive inspections, next visit due, mite counts, honey harvest per hive, jars by size, honey sales, profit per hive.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-keep-beekeeping-hive-records-track-honey-sales-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should I record at each hive inspection?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The date, the hive, whether you saw the queen or eggs, the frames of brood and of stores, the temper, any mite count and the number of bees sampled, any treatment or feed given, and a short note. One row per hive per visit keeps the history easy to filter."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show when each hive is next due for an inspection?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Find the latest inspection with =MAXIFS(Inspections!A:A,Inspections!B:B,A2), add your interval with =IF(F2=0,\"\",F2+Settings!$B$1), and flag it with =IF(G2=\"\",\"\",IF(G2<TODAY(),\"OVERDUE\",\"OK\")). With a 9-day interval, a hive last opened on 2 December is due on 11 December."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out how many jars my honey will fill?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the honey to sell by the share for each jar size and by 1000, divide by the jar size in grams and keep whole jars with INT. In the example 230 kg of honey fills 230 jars of 500 g, 276 jars of 250 g and 46 jars of 1 kg: 552 jars."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the break-even price for my honey?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the hive costs plus jars and labels, subtract wax and other income, and divide by the kg in jars times (1 - market fee %). In the example (1,100.00 + 565.80 - 150.00) / (230 x 0.95) = 6.94 a kg. It is an estimate: next year's harvest and costs will differ."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Keep Beekeeping Hive Records and Track Honey Sales in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Beekeeping records do two jobs. During the season they tell you which hive you looked at last, what you saw and when each one is due again. After the harvest they tell you how much honey each hive gave, how many jars it filled and whether the year paid for the treatments, feed, queens and equipment. A notebook handles the first job until you have more than a few hives; a small Excel workbook handles both and turns the numbers into profit per hive.</p>
+
+<aside class="note"><p><strong>Just want this year's numbers?</strong> The free <a href="../tools/honey-harvest-beekeeping-profit-calculator.html">Honey Harvest and Beekeeping Profit Calculator</a> takes your hives, kg per hive, jar sizes, prices and costs and gives the jars filled, sales, profit per hive and the break-even honey price per kg.</p></aside>
+
+<h2>The example apiary</h2>
+<p>A beekeeper runs <strong>10 hives</strong> and expects <strong>25 kg</strong> of honey from each, about 250 kg. Around <strong>8%</strong> is lost in extraction or kept back for the bees, leaving 230 kg to sell. Half goes into 500 g jars at 12.00, 30% into 250 g jars at 7.00 and 20% into 1 kg jars at 20.00. Each hive costs 25.00 a year in treatments, 30.00 in feed, 15.00 towards replacement queens and 40.00 of equipment depreciation. Wax and other sales bring in 150.00 and the markets take a 5% fee.</p>
+
+<h2>Step 1: the Settings sheet</h2>
+<pre><code>A1 Inspection interval (days)        B1 9
+A2 Mite count to check (per 100)     B2 3
+A3 Market fee % of sales             B3 5%
+A4 Wax and other income              B4 150
+A5 Honey lost or kept back %         B5 8%</code></pre>
+<p>Use the interval and mite figure that your own practice and local guidance suggest; the sheet only compares your counts with the number you enter.</p>
+
+<h2>Step 2: the Hives sheet</h2>
+<p>One row per hive: A hive ID, B apiary, C queen year, D date set up, E status (active, combined, lost). Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the apiary and status. Then add the formula columns:</p>
+<pre><code>F2  Last inspection:  =MAXIFS(Inspections!A:A,Inspections!B:B,A2)
+G2  Next due:         =IF(F2=0,"",F2+Settings!$B$1)
+H2  Status:           =IF(G2="","",IF(G2&lt;TODAY(),"OVERDUE","OK"))
+I2  Honey this year:  =SUMIFS(Harvests!D:D,Harvests!B:B,A2)</code></pre>
+<p>Format F and G as dates. A hive last opened on 2 December is due on 11 December, and the day after that H2 shows OVERDUE. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$H2="OVERDUE"</code> shades the whole row.</p>
+
+<h2>Step 3: the Inspections log</h2>
+<p>One row per hive per visit: A date, B hive, C queen seen, D eggs seen, E brood frames, F frames of stores, G temper (1 to 5), H mites counted, I bees sampled, J treatment or feed given, K notes. Two formula columns turn the count into something you can compare:</p>
+<pre><code>L2  Mites per 100 bees:  =IF(I2&gt;0,ROUND(H2/I2*100,1),"")
+M2  Flag:                =IF(L2="","",IF(L2&gt;=Settings!$B$2,"Check","OK"))</code></pre>
+<p>Nine mites in a 300-bee sample is 3.0 per 100, which reaches the figure in Settings and shows Check. Filter by hive to see its history, or build a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of brood frames by hive and month to spot a colony that is falling behind.</p>
+
+<h2>Step 4: harvests and jars</h2>
+<p>Log each harvest on a Harvests sheet: A date, B hive, C supers taken, D kg extracted. Column I on the Hives sheet then shows the kg per hive, and the best and worst hives stand out at the end of the season. On a Jars sheet, list each jar size: A size in grams, B share of the honey, C price per jar, D jar and label cost. Put the honey to sell in a single cell, H1 <code>=SUM(Harvests!D:D)*(1-Settings!$B$5)</code>, then:</p>
+<pre><code>E2  Honey (kg):       =ROUND($H$1*B2,2)
+F2  Jars:             =INT($H$1*B2*1000/A2)
+G2  Sales:            =ROUND(F2*C2,2)
+I2  Jars and labels:  =ROUND(F2*D2,2)</code></pre>
+<table>
+<thead><tr><th>Jar</th><th>Share</th><th>Honey</th><th>Jars</th><th>Sales</th><th>Jars and labels</th></tr></thead>
+<tbody>
+<tr><td>500 g</td><td>50%</td><td>115 kg</td><td>230</td><td>2,760.00</td><td>253.00</td></tr>
+<tr><td>250 g</td><td>30%</td><td>69 kg</td><td>276</td><td>1,932.00</td><td>248.40</td></tr>
+<tr><td>1 kg</td><td>20%</td><td>46 kg</td><td>46</td><td>920.00</td><td>64.40</td></tr>
+<tr><td>Total</td><td>100%</td><td>230 kg</td><td>552</td><td>5,612.00</td><td>565.80</td></tr>
+</tbody>
+</table>
+<p>INT keeps whole jars only, so honey left in a part-filled jar is not counted as sold. Small jars earn more per kg (28.00 for the 250 g against 20.00 for the 1 kg) but cost more in jars and labels and take longer to fill.</p>
+
+<h2>Step 5: the Sales log</h2>
+<p>Log each sale: A date, B channel (market, shop, direct), C jar size, D jars sold, E price per jar, then F amount <code>=ROUND(D2*E2,2)</code> and G fee <code>=IF(B2="market",ROUND(F2*Settings!$B$3,2),0)</code>. Back on the Jars sheet, the stock left is:</p>
+<pre><code>J2  Jars left:  =F2-SUMIFS(Sales!D:D,Sales!C:C,A2)</code></pre>
+<p>The <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a> shows how to total sales by channel and month as well.</p>
+
+<h2>Step 6: profit per hive and break-even</h2>
+<p>On a Summary sheet, with labels in column A:</p>
+<pre><code>B1  Hive costs:        =10*(25+30+15+40)
+B2  Jars and labels:   =SUM(Jars!I:I)
+B3  Other income:      =Settings!$B$4
+B4  Kg in jars:        =SUMPRODUCT(Jars!A2:A5,Jars!F2:F5)/1000
+B5  Market fee %:      =Settings!$B$3
+B6  Profit:            =SUM(Jars!G:G)+B3-B1-B2-ROUND(SUM(Jars!G:G)*B5,2)
+B7  Profit per hive:   =ROUND(B6/10,2)
+B8  Break-even per kg: =ROUND((B1+B2-B3)/(B4*(1-B5)),2)</code></pre>
+<p>Replace the 10 and the cost figures with references to your own cells once the Costs sheet is in place. For the example, sales of 5,612.00 plus 150.00 of wax, less 1,100.00 of hive costs, 565.80 of jars and labels and 280.60 of fees, leave <strong>3,815.60</strong>: <strong>381.56 per hive</strong>. Break-even is 1,515.80 &divide; 218.5 = <strong>6.94 a kg</strong>, far below the 24.40 a kg the jars sell for on average. The <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis guide</a> explains the idea in more depth.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out depreciation.</strong> Boxes, frames and the extractor wear out; spread their cost over the years they last.</li>
+<li><strong>Counting every kg as sold.</strong> Allow for honey lost in extraction, kept back for the bees and left in part-filled jars.</li>
+<li><strong>Forgetting jars and labels.</strong> On small jars they can be a large share of the price.</li>
+<li><strong>One good year as the plan.</strong> Harvests vary a lot; try a poor-year kg per hive too.</li>
+<li><strong>Records only in your head.</strong> Log each visit the same day, while you still remember it.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should I record at each hive inspection?</h3>
+<p>The date, the hive, whether you saw the queen or eggs, the frames of brood and of stores, the temper, any mite count and the number of bees sampled, any treatment or feed given, and a short note. One row per hive per visit keeps the history easy to filter.</p>
+<h3>How do I show when each hive is next due for an inspection?</h3>
+<p>Find the latest inspection with =MAXIFS(Inspections!A:A,Inspections!B:B,A2), add your interval with =IF(F2=0,"",F2+Settings!$B$1), and flag it with =IF(G2="","",IF(G2&lt;TODAY(),"OVERDUE","OK")). With a 9-day interval, a hive last opened on 2 December is due on 11 December.</p>
+<h3>How do I work out how many jars my honey will fill?</h3>
+<p>Multiply the honey to sell by the share for each jar size and by 1000, divide by the jar size in grams and keep whole jars with INT. In the example 230 kg of honey fills 230 jars of 500 g, 276 jars of 250 g and 46 jars of 1 kg: 552 jars.</p>
+<h3>How do I calculate the break-even price for my honey?</h3>
+<p>Take the hive costs plus jars and labels, subtract wax and other income, and divide by the kg in jars times (1 - market fee %). In the example (1,100.00 + 565.80 - 150.00) / (230 x 0.95) = 6.94 a kg. It is an estimate: next year's harvest and costs will differ.</p>
+
+<h2>Check your apiary in seconds</h2>
+<p>For a quick estimate of this year, use the free <a href="../tools/honey-harvest-beekeeping-profit-calculator.html">Honey Harvest and Beekeeping Profit Calculator</a>. To keep inspection records, treatments, harvests by hive and honey sales by jar size in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="bees">Beekeeping Hive Inspection, Honey Harvest &amp; Sales Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The hives, harvest, prices and costs are an illustrative example. Profit and break-even figures are estimates; your own colonies, seasons and markets will give different results. This is record keeping, not veterinary advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-egg-production-sales-excel.html">tracking egg production and sales</a>, <a href="how-to-keep-livestock-herd-records-track-profit-excel.html">keeping livestock herd records and tracking profit</a>, <a href="how-to-track-market-stall-craft-fair-sales-excel.html">tracking market stall sales in Excel</a>, the <a href="../tools/unit-price-calculator.html">unit price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

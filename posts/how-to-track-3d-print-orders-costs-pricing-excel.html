@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track 3D Print Orders, Costs and Pricing in Excel</title>
+<meta name="description" content="Track 3D print orders in Excel: material per gram, electricity, machine wear, post-processing and failures per print, then price, profit and margin by order.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-3d-print-orders-costs-pricing-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track 3D Print Orders, Costs and Pricing in Excel | JH Labs">
+<meta property="og:description" content="Track 3D print orders in Excel: material per gram, electricity, machine wear, post-processing and failures per print, then price, profit and margin by order.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-3d-print-orders-costs-pricing-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track 3D Print Orders, Costs and Pricing in Excel",
+ "description": "Track 3D print orders in Excel: material per gram, electricity, machine wear, post-processing and failures per print, then price, profit and margin by order.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-3d-print-orders-costs-pricing-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should I record for every 3D print order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The order date, customer, item, quantity, printer, material, grams per item, print hours per item, post-processing minutes, the price you charged, shipping and whether the order is paid. The spool prices, electricity price, printer life and labour rate live on a Settings sheet so every order uses the same rates."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate cost per gram in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Materials sheet with the spool price in column C and the spool weight in column D, then =C2/D2 in column E. A 1,000 g spool at 25.00 is 0.025 a gram. The order sheet then looks up the rate with XLOOKUP or INDEX/MATCH and multiplies it by the grams used."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I spread the cost of the printer over each print?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the printer price by the print hours you expect it to last, then multiply by each print's hours. An 800 printer expected to run 5,000 hours costs 0.16 an hour; add maintenance such as nozzles and belts per hour on top. It is an estimate, so update the life figure if the printer wears out sooner."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I count failed prints?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Either log failed prints as their own rows with no price, so their material and time show up in the month's costs, or add a failure allowance % to every job. Logging them is more accurate once you have a few months of data; the allowance is quicker when you are starting out."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track 3D Print Orders, Costs and Pricing in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Pricing 3D prints by feel usually means charging for the plastic and forgetting everything else. A print also uses electricity, wears out nozzles, belts and the printer itself, needs time to remove supports and sand, and sometimes fails halfway. A small Excel workbook puts all of that in one place: a Settings sheet for your rates, a Materials sheet with the cost per gram of each spool, and an Orders sheet that works out the cost, a suggested price and the profit on every job.</p>
+
+<aside class="note"><p><strong>Just want to price one print?</strong> The free <a href="../tools/3d-print-cost-price-calculator.html">3D Print Cost and Price Calculator</a> takes the grams, print hours, printer power, wear, post-processing time and a failure allowance and gives the cost per item, a suggested price and the profit and margin at your quote.</p></aside>
+
+<h2>The example order</h2>
+<p>A customer orders <strong>4</strong> identical PLA brackets. The slicer says each one uses <strong>120 g</strong> and prints in <strong>6 hours</strong>. The filament costs <strong>25.00</strong> for a 1,000 g spool. The printer draws about <strong>150 W</strong> on average and electricity costs <strong>0.30</strong> a kWh. The printer cost <strong>800</strong> and is expected to last <strong>5,000</strong> print hours, with about <strong>0.05</strong> an hour of maintenance parts. Each bracket needs <strong>15 minutes</strong> of support removal and sanding, paid at <strong>20</strong> an hour. The maker adds a <strong>10%</strong> failure allowance and a <strong>50%</strong> markup, charges shipping of <strong>8.00</strong> at cost, and is thinking of quoting <strong>18.00</strong> each.</p>
+
+<h2>Step 1: the Settings sheet</h2>
+<p>Put the rates that apply to every job in one column so you can change them in one place:</p>
+<pre><code>A1 Electricity price per kWh    B1 0.30
+A2 Printer price                B2 800
+A3 Printer life (print hours)   B3 5000
+A4 Maintenance per print hour   B4 0.05
+A5 Labour rate per hour         B5 20
+A6 Failure allowance %          B6 10%
+A7 Markup %                     B7 50%
+A8 Printer average watts        B8 150
+A9 Wear per print hour          B9 =B2/B3+B4</code></pre>
+<p>B9 gives 800 &divide; 5,000 + 0.05 = <strong>0.21</strong> an hour. If you run more than one printer, give each its own row on a Printers sheet with its price, life and watts, and look them up by name in the same way as the materials below.</p>
+
+<h2>Step 2: the Materials sheet</h2>
+<p>List every spool or bottle you buy with columns A material, B colour, C price, D weight in grams and E cost per gram:</p>
+<pre><code>E2  Cost per gram:  =IF(D2&gt;0,C2/D2,"")</code></pre>
+<p>The example spool is 25 &divide; 1,000 = <strong>0.025</strong> a gram. For resin, use millilitres or grams in both columns; it does not matter which, as long as the order sheet uses the same unit. Give the material column a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on the Orders sheet so every row matches a name on this sheet.</p>
+
+<h2>Step 3: the Orders sheet</h2>
+<p>One row per order with these input columns: A date, B customer, C item, D quantity, E material, F grams per item, G print hours per item, H post-processing minutes per item, I price per item, J shipping, K paid? Turn the range into a table with Ctrl+T (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) so new rows pick up the formulas. Then add the cost columns:</p>
+<pre><code>L2  Material:      =ROUND(F2*XLOOKUP(E2,Materials!A:A,Materials!E:E),2)
+M2  Electricity:   =ROUND(G2*Settings!$B$8/1000*Settings!$B$1,2)
+N2  Wear:          =ROUND(G2*Settings!$B$9,2)
+O2  Labour:        =ROUND(H2/60*Settings!$B$5,2)
+P2  Failures:      =ROUND((L2+M2+N2)*Settings!$B$6,2)
+Q2  Cost per item: =SUM(L2:P2)
+R2  Suggested:     =ROUND(Q2*(1+Settings!$B$7),2)
+S2  Revenue:       =I2*D2
+T2  Profit:        =S2-Q2*D2
+U2  Margin:        =IF(S2&gt;0,T2/S2,"")</code></pre>
+<p>If you offer free shipping, change T2 to <code>=S2-Q2*D2-J2</code> so the postage comes off the profit. In older versions of Excel without XLOOKUP, use <code>INDEX(Materials!E:E,MATCH(E2,Materials!A:A,0))</code> instead; the <a href="xlookup-vs-vlookup-index-match.html">lookup guide</a> compares the options.</p>
+
+<h2>Step 4: check the example</h2>
+<table>
+<thead><tr><th>Line</th><th>Per item</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Material</td><td>3.00</td><td>120 g &times; 0.025</td></tr>
+<tr><td>Electricity</td><td>0.27</td><td>6 h &times; 150 W &divide; 1,000 &times; 0.30</td></tr>
+<tr><td>Machine wear</td><td>1.26</td><td>6 h &times; 0.21</td></tr>
+<tr><td>Post-processing</td><td>5.00</td><td>15 &divide; 60 &times; 20</td></tr>
+<tr><td>Failure allowance</td><td>0.45</td><td>4.53 &times; 10%</td></tr>
+<tr><td>Cost per item</td><td>9.98</td><td>the sum</td></tr>
+</tbody>
+</table>
+<p>The order of 4 costs <strong>39.92</strong>. A 50% markup suggests <strong>14.97</strong> each, a 33.3% margin. At the quoted <strong>18.00</strong>, revenue is 72.00 and the profit is 72.00 &minus; 39.92 = <strong>32.08</strong>, or <strong>8.02</strong> a bracket and a <strong>44.6%</strong> margin. Labour is half the cost, which is common for small parts: a faster finishing process saves more than cheaper filament. The <a href="markup-vs-margin-difference-formula.html">markup vs margin guide</a> explains why a 50% markup is only a 33.3% margin.</p>
+
+<h2>Step 5: monthly summary and spool use</h2>
+<p>On a Summary sheet, put the first day of each month in column A and total the orders with SUMIFS (see the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS guide</a>):</p>
+<pre><code>Revenue:      =SUMIFS(Orders[Revenue],Orders[Date],"&gt;="&amp;A2,Orders[Date],"&lt;="&amp;EOMONTH(A2,0))
+Profit:       =SUMIFS(Orders[Profit],Orders[Date],"&gt;="&amp;A2,Orders[Date],"&lt;="&amp;EOMONTH(A2,0))
+Print hours:  =SUMPRODUCT((Orders[Date]&gt;=A2)*(Orders[Date]&lt;=EOMONTH(A2,0))*Orders[Quantity]*Orders[Print hours])
+Profit/hour:  =IF(D2&gt;0,ROUND(C2/D2,2),"")</code></pre>
+<p>Profit per print hour is the figure that tells you which jobs to chase, because printer time is what runs out first when you are busy. To see how much of each spool is left, total the grams by material with <code>=SUMPRODUCT((Orders[Material]=A2)*Orders[Quantity]*Orders[Grams])</code> and subtract it from what you bought. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by customer or item shows which repeat jobs earn the most.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing only the plastic.</strong> In the example the filament is less than a third of the cost.</li>
+<li><strong>Using the power supply rating.</strong> A 350 W supply does not mean 350 W all the time; measure the average with a plug-in meter.</li>
+<li><strong>Forgetting your own time.</strong> Supports, sanding, painting and packing are part of the job, even if you enjoy them.</li>
+<li><strong>Ignoring failures.</strong> Log them or add an allowance, or the good prints quietly pay for the bad ones.</li>
+<li><strong>Quoting a margin when you mean markup.</strong> Decide which one your Settings cell holds and label it.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should I record for every 3D print order?</h3>
+<p>The order date, customer, item, quantity, printer, material, grams per item, print hours per item, post-processing minutes, the price you charged, shipping and whether the order is paid. The spool prices, electricity price, printer life and labour rate live on a Settings sheet so every order uses the same rates.</p>
+<h3>How do I calculate cost per gram in Excel?</h3>
+<p>Keep a Materials sheet with the spool price in column C and the spool weight in column D, then =C2/D2 in column E. A 1,000 g spool at 25.00 is 0.025 a gram. The order sheet then looks up the rate with XLOOKUP or INDEX/MATCH and multiplies it by the grams used.</p>
+<h3>How do I spread the cost of the printer over each print?</h3>
+<p>Divide the printer price by the print hours you expect it to last, then multiply by each print's hours. An 800 printer expected to run 5,000 hours costs 0.16 an hour; add maintenance such as nozzles and belts per hour on top. It is an estimate, so update the life figure if the printer wears out sooner.</p>
+<h3>Should I count failed prints?</h3>
+<p>Yes. Either log failed prints as their own rows with no price, so their material and time show up in the month's costs, or add a failure allowance % to every job. Logging them is more accurate once you have a few months of data; the allowance is quicker when you are starting out.</p>
+
+<h2>Price a print in seconds</h2>
+<p>To price a single job, use the free <a href="../tools/3d-print-cost-price-calculator.html">3D Print Cost and Price Calculator</a>. To log every order, spool and price with profit by order, customer and month, the <a href="https://jhlabs.gumroad.com/" data-product="print3d">3D Print Shop Order, Cost &amp; Pricing Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, weights and rates are an illustrative example. Costs, prices and profit figures are estimates; your own printer, materials and electricity prices will differ.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis</a>, <a href="how-to-track-market-stall-craft-fair-sales-excel.html">tracking market stall sales in Excel</a>, the <a href="../tools/handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
