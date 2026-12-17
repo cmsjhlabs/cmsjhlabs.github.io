@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Money Lent to Friends and Family in Excel (IOU)</title>
+<meta name="description" content="Build an IOU tracker in Excel: log loans and repayments, balances with SUMIFS, a repayment schedule with interest, payoff dates and who still owes what.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-money-lent-friends-family-iou-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Money Lent to Friends and Family in Excel (IOU) | JH Labs">
+<meta property="og:description" content="Build an IOU tracker in Excel: log loans and repayments, balances with SUMIFS, a repayment schedule with interest, payoff dates and who still owes what.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-money-lent-friends-family-iou-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Money Lent to Friends and Family (IOU Tracker) in Excel",
+ "description": "Build an IOU tracker in Excel: log loans and repayments, balances with SUMIFS, a repayment schedule with interest, payoff dates and who still owes what.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-money-lent-friends-family-iou-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I track who owes me money in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give every loan a row with an ID, the person, whether you lent or borrowed, the date and the amount, and log each repayment on a second sheet with the loan ID. Then =SUMIFS(Repayments!C:C,Repayments!B:B,A2) gives what has been repaid on a loan and =E2-H2 what is still owed. In the example Priya borrowed 450.00 and has repaid 300.00, so 150.00 is still owed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add interest to an IOU in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Charge simple interest on what is still owed each repayment: =ROUND(C8*$B$2/$B$3,2), where C8 is the balance, B2 the yearly rate and B3 the repayments a year. On 3,000.00 at 5% a year paid monthly the first month is 12.50. Repaid at 260.00 a month it takes 12 repayments and adds 80.98 in interest. Leave the rate at 0 for an interest-free loan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the repayment to clear a loan by a date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count the repayments with =DATEDIF(B5,B7,\"m\") for monthly payments, then use =ROUNDUP(PMT(B2/B3,B6,-B1),2). From 15 January 2027 to 15 December 2027 is 11 months, so 3,000.00 at 5% needs 279.60 a month. With no interest it is =ROUNDUP(B1/B6,2), or 272.73."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I write down a loan to a friend or family member?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Writing down the amount, the date, the repayments and what happens if one is missed avoids most arguments later, and both people can keep a copy. A spreadsheet is a record of what was agreed and paid; it is not a legal agreement or legal advice. Rules on lending, interest and gifts differ by country, so check them for larger amounts."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Money Lent to Friends and Family (IOU Tracker) in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Lending money to a friend or family member is easy; remembering exactly what was lent, what has come back and what is still owed is not. Months later a few transfers, some cash and a forgotten repayment turn into an awkward conversation. A small Excel workbook keeps one record both people can trust: every loan, every repayment, the balance, the next due date and, if you agreed on it, the interest.</p>
+
+<aside class="note"><p><strong>Just want the schedule?</strong> The free <a href="../tools/iou-personal-loan-repayment-calculator.html">IOU and Personal Loan Repayment Calculator</a> takes the amount, the date, an optional interest rate and either a weekly, fortnightly or monthly repayment or a target payoff date, and gives the number of repayments, the payoff date, the total interest and the balance after each repayment.</p></aside>
+
+<h2>The example</h2>
+<p>You lend Sam <strong>3,000.00</strong> on 15 January 2027 for a car repair, at <strong>5% a year</strong> simple interest, repaid at <strong>260.00 a month</strong> from 15 February. You also lend Priya 450.00 interest-free on 29 January, repaid at 150.00 a fortnight, and on 1 March you borrow 200.00 from your brother for a deposit, to repay at 50.00 a month. That is three loans, two directions and two kinds of repayment: enough to show every part of the workbook.</p>
+
+<h2>Step 1: the Loans sheet</h2>
+<p>One row per loan, never per person, because the same person may borrow twice. Columns: A loan ID, B person, C direction (Lent or Borrowed), D date, E amount, F interest % a year, G repayment, H frequency (Week, Fortnight or Month). Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for C and H so the formulas always find the words they expect. Then the working columns:</p>
+<pre><code>I2  Repaid:        =SUMIFS(Repayments!C:C,Repayments!B:B,A2)
+J2  Still owed:    =E2-I2
+K2  Next due:      =IF(H2="Month",EDATE(D2,COUNTIFS(Repayments!B:B,A2)+1),D2+IF(H2="Week",7,14)*(COUNTIFS(Repayments!B:B,A2)+1))
+L2  Status:        =IF(J2&lt;=0,"Paid",IF(K2&lt;TODAY(),"Overdue",IF(K2-TODAY()&lt;=7,"Due soon","OK")))</code></pre>
+<p>The next due date counts the repayments already logged and moves one period on from the loan date for each. EDATE keeps monthly repayments on the same day of the month, as explained in the <a href="excel-date-formulas-datedif-networkdays-edate.html">date formulas guide</a>. For an interest-free loan, Still owed is simply the amount less what has come back; for a loan with interest, take the balance from the schedule in Step 3 instead.</p>
+
+<h2>Step 2: the Repayments log</h2>
+<p>Log every repayment on the day it arrives: A date, B loan ID, C amount, D how it was paid, E note. Never edit the Loans sheet to record a payment; the log is the history, and the Loans sheet only adds it up. After Priya's first two fortnightly repayments and the first month from Sam, the workbook looks like this:</p>
+<table>
+<thead><tr><th>Loan</th><th>Person</th><th>Direction</th><th>Amount</th><th>Repaid</th><th>Still owed</th><th>Next due</th></tr></thead>
+<tbody>
+<tr><td>L1</td><td>Sam</td><td>Lent</td><td>3,000.00</td><td>260.00</td><td>2,752.50 (schedule)</td><td>15 Mar 2027</td></tr>
+<tr><td>L2</td><td>Priya</td><td>Lent</td><td>450.00</td><td>300.00</td><td>150.00</td><td>12 Mar 2027</td></tr>
+<tr><td>L3</td><td>Brother</td><td>Borrowed</td><td>200.00</td><td>0.00</td><td>200.00</td><td>1 Apr 2027</td></tr>
+</tbody>
+</table>
+<p>Priya's loan was made on 29 January 2027, so two fortnightly repayments put the next one on 12 March. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$L2="Overdue"</code> colours anything late, so a missed repayment is noticed while it is still easy to talk about.</p>
+
+<h2>Step 3: a repayment schedule with interest</h2>
+<p>For a loan with interest, a Schedule sheet shows the balance after every repayment. Put the amount in B1, the yearly rate in B2, the repayments a year (52, 26 or 12) in B3, the repayment in B4 and the loan date in B5. Number the rows from 1 in column A starting at row 8, then:</p>
+<pre><code>B8  Date:          =EDATE($B$5,A8)        (weekly: =$B$5+7*A8)
+C8  Owed before:   =$B$1                   (C9 onwards: =G8)
+D8  Interest:      =ROUND(C8*$B$2/$B$3,2)
+E8  Repayment:     =MIN($B$4,C8+D8)
+F8  Paid off:      =E8-D8
+G8  Balance:       =C8+D8-E8</code></pre>
+<p>The MIN makes the last repayment exactly what is left, and once the balance reaches zero every later row shows zero. For Sam, the first month's interest is 3,000.00 &times; 0.05 &divide; 12 = <strong>12.50</strong>, so after 260.00 the balance is <strong>2,752.50</strong>. The second month is 2,752.50 &times; 0.05 &divide; 12 = 11.47, leaving 2,503.97.</p>
+<table>
+<thead><tr><th>#</th><th>Date</th><th>Repayment</th><th>Interest</th><th>Balance</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>15 Feb 2027</td><td>260.00</td><td>12.50</td><td>2,752.50</td></tr>
+<tr><td>2</td><td>15 Mar 2027</td><td>260.00</td><td>11.47</td><td>2,503.97</td></tr>
+<tr><td>6</td><td>15 Jul 2027</td><td>260.00</td><td>7.30</td><td>1,499.44</td></tr>
+<tr><td>11</td><td>15 Dec 2027</td><td>260.00</td><td>1.99</td><td>220.06</td></tr>
+<tr><td>12</td><td>15 Jan 2028</td><td>220.98</td><td>0.92</td><td>0.00</td></tr>
+</tbody>
+</table>
+<p>Three summary cells answer the questions people actually ask:</p>
+<pre><code>Repayments:     =COUNTIF(E8:E127,"&gt;0")
+Payoff date:    =INDEX(B8:B127,MATCH(0,G8:G127,0))
+Total interest: =SUM(D8:D127)</code></pre>
+<p>Sam's loan takes <strong>12 repayments</strong>, is paid off on <strong>15 January 2028</strong> with a last repayment of 220.98, and adds <strong>80.98</strong> in interest, so 3,080.98 comes back in total. The <a href="loan-amortization-schedule-excel-extra-payments.html">loan amortization schedule guide</a> shows the same layout with extra payments.</p>
+
+<h2>Step 4: the repayment needed to finish by a date</h2>
+<p>Sometimes the question is the other way round: Sam would like to be clear by Christmas. Put the target date in B7, then count the repayments and work out the amount:</p>
+<pre><code>B6  Repayments to target:   =DATEDIF(B5,B7,"m")      (weekly: =INT((B7-B5)/7))
+B8  With interest:          =ROUNDUP(PMT(B2/B3,B6,-B1),2)
+B9  Interest-free:          =ROUNDUP(B1/B6,2)</code></pre>
+<p>From 15 January to 15 December 2027 is 11 months, so Sam would need <strong>279.60 a month</strong>, with a slightly smaller last repayment of 279.53 and 75.53 in interest. Without interest it would be 272.73. ROUNDUP matters: rounding down leaves a few cents owing after the last repayment. The <a href="excel-pmt-ipmt-ppmt-loan-payment-formulas.html">PMT, IPMT and PPMT guide</a> explains the payment formula.</p>
+
+<h2>Step 5: who owes what, by person</h2>
+<p>On a People sheet with names in column A, one formula nets off money in both directions:</p>
+<pre><code>B2  They owe me:   =SUMIFS(Loans!J:J,Loans!B:B,A2,Loans!C:C,"Lent")
+C2  I owe them:    =SUMIFS(Loans!J:J,Loans!B:B,A2,Loans!C:C,"Borrowed")
+D2  Net:           =B2-C2</code></pre>
+<p>A positive net means the person owes you; a negative one means you owe them. If friends often lend small amounts back and forth, as on a shared trip, the <a href="split-trip-expenses-who-owes-whom.html">who owes whom guide</a> shows how to settle many small debts with the fewest transfers.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>One row per person.</strong> A second loan to the same person gets lost. Use one row per loan.</li>
+<li><strong>Typing the balance by hand.</strong> Let SUMIFS add up the log so the balance always matches the payments.</li>
+<li><strong>Interest that was never agreed.</strong> Only charge interest both people agreed to, and write the rate down.</li>
+<li><strong>No dates.</strong> Without the loan date and each payment date, nobody can work out what is overdue.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I track who owes me money in Excel?</h3>
+<p>Give every loan a row with an ID, the person, whether you lent or borrowed, the date and the amount, and log each repayment on a second sheet with the loan ID. Then =SUMIFS(Repayments!C:C,Repayments!B:B,A2) gives what has been repaid on a loan and =E2-H2 what is still owed. In the example Priya borrowed 450.00 and has repaid 300.00, so 150.00 is still owed.</p>
+<h3>How do I add interest to an IOU in Excel?</h3>
+<p>Charge simple interest on what is still owed each repayment: =ROUND(C8*$B$2/$B$3,2), where C8 is the balance, B2 the yearly rate and B3 the repayments a year. On 3,000.00 at 5% a year paid monthly the first month is 12.50. Repaid at 260.00 a month it takes 12 repayments and adds 80.98 in interest. Leave the rate at 0 for an interest-free loan.</p>
+<h3>How do I work out the repayment to clear a loan by a date?</h3>
+<p>Count the repayments with =DATEDIF(B5,B7,"m") for monthly payments, then use =ROUNDUP(PMT(B2/B3,B6,-B1),2). From 15 January 2027 to 15 December 2027 is 11 months, so 3,000.00 at 5% needs 279.60 a month. With no interest it is =ROUNDUP(B1/B6,2), or 272.73.</p>
+<h3>Should I write down a loan to a friend or family member?</h3>
+<p>Writing down the amount, the date, the repayments and what happens if one is missed avoids most arguments later, and both people can keep a copy. A spreadsheet is a record of what was agreed and paid; it is not a legal agreement or legal advice. Rules on lending, interest and gifts differ by country, so check them for larger amounts.</p>
+
+<h2>Get the schedule in seconds</h2>
+<p>For a quick answer before you agree on terms, use the free <a href="../tools/iou-personal-loan-repayment-calculator.html">IOU and Personal Loan Repayment Calculator</a>. To track several loans and people with a repayment log, balances by person and overdue or due-soon flags in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="iou">Money Lent &amp; IOU Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The people, loans and amounts are an illustrative example. Balances and interest are estimates for personal record keeping, not legal or financial advice, and a spreadsheet is not a loan agreement.</p>
+
+<aside class="note"><p>Related: <a href="split-trip-expenses-who-owes-whom.html">splitting trip expenses: who owes whom</a>, <a href="loan-amortization-schedule-excel-extra-payments.html">a loan amortization schedule in Excel</a>, <a href="excel-pmt-ipmt-ppmt-loan-payment-formulas.html">PMT, IPMT and PPMT explained</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS examples</a>, the <a href="../tools/loan-payment-calculator.html">loan payment calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

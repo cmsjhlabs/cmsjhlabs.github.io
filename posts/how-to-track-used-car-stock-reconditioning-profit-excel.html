@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Used Car Stock, Reconditioning and Profit in Excel</title>
+<meta name="description" content="Track used car stock in Excel: purchase and reconditioning costs per vehicle, days in stock and holding cost, net profit, margin, ROI and the max buy price.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-used-car-stock-reconditioning-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Used Car Stock, Reconditioning and Profit in Excel | JH Labs">
+<meta property="og:description" content="Track used car stock in Excel: purchase and reconditioning costs per vehicle, days in stock and holding cost, net profit, margin, ROI and the max buy price.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-used-car-stock-reconditioning-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Used Car Stock, Reconditioning and Profit in Excel",
+ "description": "Track used car stock in Excel: purchase and reconditioning costs per vehicle, days in stock and holding cost, net profit, margin, ROI and the max buy price.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-used-car-stock-reconditioning-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for profit per car?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total the costs for the car from a Costs table with SUMIFS by stock number, add the purchase and holding cost, then subtract from the sale price: =Sale-Purchase-SUMIFS(Costs[Amount],Costs[Stock no],A2)-Days*HoldPerDay. For the example, 12,500 - 10,500 = 2,000 gross, and 1,800 after a 10% commission."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out days in stock?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=IF(SoldDate=\"\",TODAY()-BoughtDate,SoldDate-BoughtDate). It keeps counting for unsold cars, so a conditional formatting rule such as =AND($J2=\"\",$K2>60) can flag stock that has sat for more than 60 days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the most I can pay for a car?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ExpectedSale-OtherCosts-Target/(1-Commission). With an expected 12,500 sale, 2,500 of other costs, a 1,500 target and 10% commission, the most you can pay is 12,500 - 2,500 - 1,666.67 = 8,333.33. If tax applies to the margin only, divide the costs and target by (1 - tax/(1 + tax)) and subtract from the sale price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should reconditioning be logged per car?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Log each repair, part and detail against the stock number rather than in one expense list, so every car carries its own cost. That shows which cars, models and sources need too much work, which a monthly total hides."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Used Car Stock, Reconditioning and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>On a used car lot the profit is made or lost long before the sale: in what you pay at auction, how much the car needs, and how long it sits. A sale price of 12,500 on a car bought for 8,000 looks like 4,500 of profit, but after fees, transport, reconditioning, holding costs and commission it can be less than half of that. A small Excel workbook with one row per car keeps every cost attached to the vehicle and shows the real profit, margin and return.</p>
+
+<aside class="note"><p><strong>Checking one car right now?</strong> The free <a href="../tools/used-car-flip-profit-calculator.html">Used Car Flip Profit Calculator</a> works out total cost, gross and net profit, margin, ROI, the maximum purchase price for a target profit and how profit falls with days to sell.</p></aside>
+
+<h2>The example</h2>
+<p>A small dealer buys a hatchback at auction for <strong>8,000</strong>, pays <strong>400</strong> in buyer fees and <strong>150</strong> to transport it. It needs a service and brake work (650), a bumper respray (300), a full detail (150) and two tyres (400). Inspection and registration cost 200 and online advertising 100. Holding costs, mostly floorplan interest, run at about <strong>5 a day</strong>, and the car sells after <strong>30 days</strong> for <strong>12,500</strong>. The salesperson earns <strong>10%</strong> of the gross profit.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name a few cells that apply to every car: <code>HoldPerDay</code> 5, <code>Commission</code> 10% and, if you need it, <code>TaxRate</code>. Holding cost per day is easiest to estimate as the floorplan interest rate &times; the purchase price &divide; 365, plus a share of lot insurance and rent; 8,000 at 18% a year is about 3.95 a day before the lot costs.</p>
+
+<h2>Step 2: the Stock sheet</h2>
+<p>One row per vehicle in a table called Stock (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>): A stock number, B make and model, C year, D source (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of auctions, trade-ins and private buys), E bought date, F purchase, G fees, H transport. Then:</p>
+<pre><code>I2  Recon:       =SUMIFS(Costs[Amount],Costs[Stock no],[@[Stock no]])
+J2  Sold date:   (typed when sold)
+K2  Days:        =IF(J2="",TODAY()-E2,J2-E2)
+L2  Holding:     =K2*HoldPerDay
+M2  Total cost:  =F2+G2+H2+I2+L2
+N2  Sale price:  (typed when sold)
+O2  Gross:       =IF(N2="","",N2-M2)
+P2  Commission:  =IF(N2="","",ROUND(MAX(0,O2)*Commission,2))
+Q2  Net profit:  =IF(N2="","",O2-P2)
+R2  Margin:      =IF(N2="","",Q2/N2)
+S2  ROI:         =IF(N2="","",Q2/M2)</code></pre>
+<p>Because column K uses TODAY() until a sold date is entered, unsold cars keep building up holding cost, which is exactly what happens in real life.</p>
+
+<h2>Step 3: the Costs log</h2>
+<p>Every reconditioning cost goes in a Costs table: date, stock number, category (Mechanical, Bodywork, Detailing, Tyres, Inspection and registration, Advertising) and amount. Logging against the stock number is the key: the SUMIFS in column I pulls each car's total, and a <a href="excel-pivot-table-beginners-summarise-data.html">PivotTable</a> by category shows where the money goes. For the example car the log totals 1,500 of reconditioning plus 300 for inspection, registration and advertising.</p>
+<table>
+<thead><tr><th>Line</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Purchase, fees and transport</td><td>8,550.00</td></tr>
+<tr><td>Reconditioning (650 + 300 + 150 + 400)</td><td>1,500.00</td></tr>
+<tr><td>Inspection, registration and advertising</td><td>300.00</td></tr>
+<tr><td>Holding (30 days &times; 5)</td><td>150.00</td></tr>
+<tr><td><strong>Total cost</strong></td><td><strong>10,500.00</strong></td></tr>
+<tr><td>Sale price</td><td>12,500.00</td></tr>
+<tr><td>Gross profit</td><td>2,000.00</td></tr>
+<tr><td>Commission (10%)</td><td>&minus;200.00</td></tr>
+<tr><td><strong>Net profit</strong></td><td><strong>1,800.00</strong></td></tr>
+</tbody>
+</table>
+<p>The margin is 1,800 &divide; 12,500 = <strong>14.4%</strong> and the ROI is 1,800 &divide; 10,500 = <strong>17.14%</strong>. Note that commission is on the gross profit, so a car sold at a loss pays none; the MAX(0, ...) handles that.</p>
+
+<h2>Step 4: tax in the sale price</h2>
+<p>If your sale price includes tax, work with the net sale instead. When tax is included in the whole price, the tax is <code>=ROUND(N2*TaxRate/(1+TaxRate),2)</code>. Some places tax used goods on the margin only, in which case it is <code>=ROUND(MAX(0,N2-F2)*TaxRate/(1+TaxRate),2)</code>: at 10% on the example, 4,500 &times; 10/110 = 409.09, which leaves a net profit of 1,431.82. Subtract the tax in column O. Which treatment applies, and what can be claimed back, depends on local rules, so check with an adviser.</p>
+
+<h2>Step 5: the maximum purchase price</h2>
+<p>Before bidding, estimate the sale price and the work needed, then work backwards from the profit you want:</p>
+<pre><code>Other costs:   =Fees+Transport+ReconEstimate+Inspection+Advertising+ExpectedDays*HoldPerDay
+Max purchase:  =ExpectedSale-OtherCosts-Target/(1-Commission)</code></pre>
+<p>For the example: other costs are 2,500, and a 1,500 net profit needs 1,500 &divide; 0.9 = 1,666.67 of gross profit, so the most to pay is 12,500 &minus; 2,500 &minus; 1,666.67 = <strong>8,333.33</strong>. Bidding over that means the car is unlikely to make the target, however well it sells.</p>
+
+<h2>Step 6: monthly results and aged stock</h2>
+<p>On a Summary sheet, with the first day of the month in A2, total sold cars and their profit with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>Cars sold:    =COUNTIFS(Stock[Sold date],"&gt;="&amp;A2,Stock[Sold date],"&lt;"&amp;EDATE(A2,1))
+Net profit:   =SUMIFS(Stock[Net profit],Stock[Sold date],"&gt;="&amp;A2,Stock[Sold date],"&lt;"&amp;EDATE(A2,1))
+Avg days:     =AVERAGEIFS(Stock[Days],Stock[Sold date],"&gt;="&amp;A2,Stock[Sold date],"&lt;"&amp;EDATE(A2,1))
+In stock:     =COUNTIFS(Stock[Sold date],"")</code></pre>
+<p>Add a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> to the Stock sheet such as <code>=AND($J2="",$K2&gt;60)</code> to highlight cars that have sat for more than 60 days. At 5 a day, the example car would make 1,665 at 60 days and 1,395 at 120 days, so aged stock is often worth repricing.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving holding costs out.</strong> Floorplan interest and lot costs are real and grow every day.</li>
+<li><strong>One expense list for the whole lot.</strong> Log costs against the stock number so every car shows its own profit.</li>
+<li><strong>Comparing the sale price with the purchase price only.</strong> Fees, transport and reconditioning often add 20&ndash;30% to the cost.</li>
+<li><strong>Commission on the sale price.</strong> If your plan pays on gross profit, base it on the gross, not the price.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for profit per car?</h3>
+<p>Total the costs for the car from a Costs table with SUMIFS by stock number, add the purchase and holding cost, then subtract from the sale price: =Sale-Purchase-SUMIFS(Costs[Amount],Costs[Stock no],A2)-Days*HoldPerDay. For the example, 12,500 - 10,500 = 2,000 gross, and 1,800 after a 10% commission.</p>
+<h3>How do I work out days in stock?</h3>
+<p>=IF(SoldDate="",TODAY()-BoughtDate,SoldDate-BoughtDate). It keeps counting for unsold cars, so a conditional formatting rule such as =AND($J2="",$K2&gt;60) can flag stock that has sat for more than 60 days.</p>
+<h3>How do I find the most I can pay for a car?</h3>
+<p>=ExpectedSale-OtherCosts-Target/(1-Commission). With an expected 12,500 sale, 2,500 of other costs, a 1,500 target and 10% commission, the most you can pay is 12,500 - 2,500 - 1,666.67 = 8,333.33. If tax applies to the margin only, divide the costs and target by (1 - tax/(1 + tax)) and subtract from the sale price.</p>
+<h3>Should reconditioning be logged per car?</h3>
+<p>Yes. Log each repair, part and detail against the stock number rather than in one expense list, so every car carries its own cost. That shows which cars, models and sources need too much work, which a monthly total hides.</p>
+
+<h2>Check a car in seconds</h2>
+<p>For a single car, use the free <a href="../tools/used-car-flip-profit-calculator.html">Used Car Flip Profit Calculator</a>. To log every vehicle from purchase to sale, with reconditioning, days in stock, holding cost and profit per car and per month in one workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="usedcar">Used Car Dealer Stock, Reconditioning &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The dealer, car and costs are an illustrative example. The figures are an estimate for buying and record-keeping, not financial, tax or legal advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-reselling-profit-inventory-excel.html">how to track reselling profit and inventory</a>, <a href="how-to-analyze-house-flip-excel-70-percent-rule-profit-roi.html">how to analyse a house flip in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, the <a href="../tools/house-flip-calculator.html">house flip calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

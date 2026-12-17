@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOU and Personal Loan Repayment Calculator with Schedule</title>
+<meta name="description" content="Free IOU calculator for money lent to or borrowed from friends and family: repayments, payoff date, simple interest and a balance schedule, or a target date.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/iou-personal-loan-repayment-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="IOU and Personal Loan Repayment Calculator with Schedule | JH Labs">
+<meta property="og:description" content="Free IOU calculator for money lent to or borrowed from friends and family: repayments, payoff date, simple interest and a balance schedule, or a target date.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/iou-personal-loan-repayment-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "IOU and Personal Loan Repayment Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/iou-personal-loan-repayment-calculator.html",
+ "description": "Free IOU calculator for money lent to or borrowed from friends and family: repayments, payoff date, simple interest and a balance schedule, or a target date.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How long will it take to pay back money I lent a friend?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide what is owed by the repayment and round up, then add any interest. In the example 3,000.00 is lent on 15 January 2027 at 5% a year, repaid at 260.00 a month. Interest on what is still owed adds 80.98 in total, so it takes 12 repayments: 11 of 260.00 and a last one of 220.98 on 15 January 2028. With no interest, 3,000.00 at 260.00 a month takes 12 repayments too, with a last one of 140.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is simple interest worked out on a personal loan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each repayment, multiply what is still owed by the yearly rate divided by the repayments in a year. At 5% a year paid monthly, the first month on 3,000.00 is 3,000.00 x 0.05 / 12 = 12.50, so after a 260.00 repayment the balance is 3,000.00 + 12.50 - 260.00 = 2,752.50. The next month is 2,752.50 x 0.05 / 12 = 11.47. Because the balance falls, so does the interest. Interest is optional: leave it blank for an interest-free IOU."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should each repayment be to finish by a certain date?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count the repayment dates up to the target, then divide the loan between them. From 15 January 2027 to 15 December 2027 there are 11 monthly repayments. With no interest that is 3,000.00 / 11 = 272.73 rounded up. At 5% a year the payment formula gives 279.60 a month, with a last repayment of 279.53, and 75.53 interest in total."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this a legal loan agreement?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The calculator is a personal record-keeping estimate that helps two people agree on an amount, a date and a schedule. It is not legal or financial advice, and it does not create an agreement. Many people write down the amount, the repayments and what happens if one is missed, and both sign and keep a copy. Rules on lending and interest differ by country, so check them for larger amounts."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>IOU and Personal Loan Repayment Calculator</h1>
+<p>Lent money to a friend or family member, or borrowed some? Enter the amount, the date it changed hands, an optional simple interest rate and either the repayment amount and how often it is paid (weekly, fortnightly or monthly) or the date it should be paid off by. The calculator gives the number of repayments, the payoff date, the total interest, the repayment needed to finish by a target date and a schedule of the balance after each repayment (up to 120 rows). It is a personal record-keeping estimate in any currency, not legal or financial advice.</p>
+<section class="tool" aria-label="IOU and personal loan repayment calculator">
+<h3>1. The loan</h3>
+<div class="grid2">
+<div><label for="role">This is money I</label><select id="role"><option value="lent">Lent to someone (they repay me)</option><option value="borrowed">Borrowed from someone (I repay them)</option></select></div>
+<div><label for="amount">Amount lent or borrowed</label><input id="amount" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="start">Date the money was lent</label><input id="start" type="date"></div>
+<div><label for="ratePct">Simple interest % a year (optional)</label><input id="ratePct" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+</div>
+<h3>2. Repayments</h3>
+<div class="grid2">
+<div><label for="frequency">Repaid every</label><select id="frequency"><option value="weekly">Week</option><option value="fortnightly">Fortnight</option><option value="monthly">Month</option></select></div>
+<div><label for="mode">Plan the schedule by</label><select id="mode"><option value="amount">The repayment amount</option><option value="date">The target payoff date</option></select></div>
+<div><label for="repayment">Repayment amount</label><input id="repayment" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="target">Target payoff date</label><input id="target" type="date"></div>
+</div>
+<button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p class="meta">The first repayment is one week, fortnight or month after the date the money was lent. The target date is optional when you plan by the repayment amount.</p>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oCount">-</b><span id="lCount">Number of repayments</span></div>
+<div><b id="oPayoff">-</b><span id="lPayoff">Payoff date</span></div>
+<div><b id="oInterest">-</b><span id="lInterest">Total interest</span></div>
+<div><b id="oTotal">-</b><span id="lTotal">Total repaid</span></div>
+<div><b id="oNeed">-</b><span id="lNeed">Repayment to finish by the target date</span></div>
+<div><b id="oLast">-</b><span id="lLast">Last repayment</span></div>
+</div>
+<div class="rows"><table id="stbl"><thead><tr><th>#</th><th>Date</th><th>Repayment</th><th>Interest</th><th>Paid off</th><th>Balance</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Repayment dates</strong> are one week, two weeks or one calendar month apart, starting one period after the date the money was lent. A loan made on the 31st is repaid on the last day of shorter months.</li>
+<li><strong>Interest per repayment</strong> = the balance still owed &times; yearly rate &divide; repayments a year (52, 26 or 12). This is simple interest on what is left, so it falls as the loan is repaid. With no rate, there is no interest.</li>
+<li><strong>Balance after a repayment</strong> = balance before + interest &minus; repayment. The <strong>last repayment</strong> is whatever is left, so it is usually smaller.</li>
+<li><strong>Repayment to finish by a date</strong> = the amount &divide; the repayment dates up to that date, or with interest the standard payment formula, amount &times; r &divide; (1 &minus; (1 + r)<sup>&minus;n</sup>), rounded up to the cent.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> <strong>3,000.00</strong> is lent on 15 January 2027 at <strong>5% a year</strong>, repaid at <strong>260.00 a month</strong>. The first month's interest is 3,000.00 &times; 0.05 &divide; 12 = 12.50, leaving 2,752.50 after the first repayment. It takes <strong>12 repayments</strong>: 11 of 260.00 and a last one of <strong>220.98</strong> on <strong>15 January 2028</strong>. Interest adds <strong>80.98</strong>, so <strong>3,080.98</strong> is repaid in total. To finish by 15 December 2027 instead, the 11 monthly repayments would need to be <strong>279.60</strong>.</p>
+<p class="meta">This is a personal record-keeping estimate from the figures you entered, not legal or financial advice, and it does not create a loan agreement. Write the terms down and have both people sign, and check local rules on lending and interest for larger amounts. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To record every loan, each repayment as it arrives and who still owes what, read <a href="../posts/how-to-track-money-lent-friends-family-iou-excel.html">how to track money lent to friends and family in Excel</a>. For a bank-style loan with a fixed term, the <a href="loan-payment-calculator.html">loan payment calculator</a> works out the payment and the <a href="loan-payoff-calculator.html">loan payoff calculator</a> shows the effect of extra payments.</p>
+<h2>Frequently asked questions</h2>
+<h3>How long will it take to pay back money I lent a friend?</h3>
+<p>Divide what is owed by the repayment and round up, then add any interest. In the example 3,000.00 is lent on 15 January 2027 at 5% a year, repaid at 260.00 a month. Interest on what is still owed adds 80.98 in total, so it takes 12 repayments: 11 of 260.00 and a last one of 220.98 on 15 January 2028. With no interest, 3,000.00 at 260.00 a month takes 12 repayments too, with a last one of 140.00.</p>
+<h3>How is simple interest worked out on a personal loan?</h3>
+<p>Each repayment, multiply what is still owed by the yearly rate divided by the repayments in a year. At 5% a year paid monthly, the first month on 3,000.00 is 3,000.00 x 0.05 / 12 = 12.50, so after a 260.00 repayment the balance is 3,000.00 + 12.50 - 260.00 = 2,752.50. The next month is 2,752.50 x 0.05 / 12 = 11.47. Because the balance falls, so does the interest. Interest is optional: leave it blank for an interest-free IOU.</p>
+<h3>How much should each repayment be to finish by a certain date?</h3>
+<p>Count the repayment dates up to the target, then divide the loan between them. From 15 January 2027 to 15 December 2027 there are 11 monthly repayments. With no interest that is 3,000.00 / 11 = 272.73 rounded up. At 5% a year the payment formula gives 279.60 a month, with a last repayment of 279.53, and 75.53 interest in total.</p>
+<h3>Is this a legal loan agreement?</h3>
+<p>No. The calculator is a personal record-keeping estimate that helps two people agree on an amount, a date and a schedule. It is not legal or financial advice, and it does not create an agreement. Many people write down the amount, the repayments and what happens if one is missed, and both sign and keep a copy. Rules on lending and interest differ by country, so check them for larger amounts.</p>
+<p>To track several loans and people, log repayments as they arrive, see balances by person and flag overdue or due-soon repayments in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="iou">Money Lent &amp; IOU Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-money-lent-friends-family-iou-excel.html">how to track money lent to friends and family in Excel</a>, the <a href="loan-payment-calculator.html">loan payment calculator</a>, the <a href="loan-payoff-calculator.html">loan payoff calculator</a>, the <a href="trip-expense-split-calculator.html">trip expense split calculator</a>, <a href="../posts/split-trip-expenses-who-owes-whom.html">splitting trip expenses: who owes whom</a>, <a href="../posts/loan-amortization-schedule-excel-extra-payments.html">a loan amortization schedule in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="iou-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=IouCalc,D=C.DEFAULTS,IDS=['role','amount','start','ratePct','frequency','mode','repayment','target'],OUT=['oCount','oPayoff','oInterest','oTotal','oNeed','oLast'];
+var LBL={amount:'the amount lent or borrowed (above 0)',start:'the date the money was lent',ratePct:'the interest % a year (0 to 100)',repayment:'the repayment amount (above 0)',target:'the target payoff date (at least one repayment after the date lent)'};
+var EVERY={weekly:'week',fortnightly:'fortnight',monthly:'month'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function update(){var v=read(),r=C.calculate(v),sb=$('stbl').tBodies[0],sf=$('stbl').tFoot;sb.innerHTML='';sf.innerHTML='';
+$('repayment').disabled=v.mode==='date';
+if(!r.valid){var m='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';
+if(r.minRepayment)m='The repayment must be more than the interest each '+EVERY[v.frequency]+': at least '+f(r.minRepayment)+', or the balance never goes down.';
+else if(r.tooLong)m='At that repayment the loan takes more than '+C.MAX_REPAYMENTS.toLocaleString()+' repayments. Check the repayment amount.';
+$('msg').textContent=m;OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var they=r.role==='lent',ev=EVERY[r.frequency];
+$('oCount').textContent=r.count;$('lCount').textContent='Repayments of '+f(r.repayment)+' a '+ev+(r.mode==='date'?' (to finish by the target date)':'');
+$('oPayoff').textContent=C.fmtDate(r.payoffDate);$('lPayoff').textContent='Payoff date (first repayment '+C.fmtDate(r.firstDate)+')';
+$('oInterest').textContent=f(r.totalInterest);$('lInterest').textContent=r.ratePct?'Total interest at '+q(r.ratePct)+'% a year':'Total interest (interest-free)';
+$('oTotal').textContent=f(r.totalRepaid);$('lTotal').textContent=they?'Total they repay you':'Total you repay';
+$('oNeed').textContent=r.target?f(r.needed):'-';$('lNeed').textContent=r.target?'Repayment a '+ev+' to finish by '+C.fmtDate(r.target)+' ('+r.targetCount+' repayments)':'Repayment to finish by a target date (enter one)';
+$('oLast').textContent=f(r.lastRepayment);$('lLast').textContent='Last repayment, on '+C.fmtDate(r.payoffDate);
+r.rows.forEach(function(x){row(sb,[x.n,C.fmtDate(x.date),f(x.repayment),f(x.interest),f(x.principal),f(x.balance)])});
+row(sf,['Total','',f(r.totalRepaid),f(r.totalInterest),f(r.amount),''],true);
+var n=(they?'They repay you ':'You repay ')+f(r.totalRepaid)+' over '+r.count+' repayments, finishing on '+C.fmtDate(r.payoffDate)+'.';
+if(r.target&&r.mode==='amount')n+=r.onTime?' That is on or before your target date.':' That is after your target of '+C.fmtDate(r.target)+'; '+f(r.needed)+' a '+ev+' would finish on time.';
+if(r.truncated)n+=' The table shows the first '+C.SHOW_ROWS+' repayments.';
+$('note').textContent=n+' This is an estimate from the figures you entered, not legal or financial advice.'}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});if(!v.role)$('role').value='lent';if(!v.frequency)$('frequency').value='monthly';if(!v.mode)$('mode').value='amount';update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({})};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

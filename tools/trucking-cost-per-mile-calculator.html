@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trucking Cost per Mile Calculator: Break-Even Rate and Profit</title>
+<meta name="description" content="Free trucking cost per mile calculator: fixed and variable costs, fuel, driver pay, deadhead and fees, profit per mile and the break-even rate per loaded mile.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/trucking-cost-per-mile-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Trucking Cost per Mile Calculator: Break-Even Rate and Profit (Free) | JH Labs">
+<meta property="og:description" content="Free trucking cost per mile calculator: fixed and variable costs, fuel, driver pay, deadhead and fees, profit per mile and the break-even rate per loaded mile.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/trucking-cost-per-mile-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Trucking Cost per Mile Calculator: Break-Even Rate and Profit",
+ "url": "https://cmsjhlabs.github.io/tools/trucking-cost-per-mile-calculator.html",
+ "description": "Free trucking cost per mile calculator: fixed and variable costs, fuel, driver pay, deadhead and fees, profit per mile and the break-even rate per loaded mile.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is the cost per mile worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up a month of costs and divide by every mile driven, loaded or empty. With the defaults, fixed costs are 4,500 and variable costs 15,214 (fuel 6,250, maintenance 1,500, tyres 500, tolls 250, driver pay 6,000 and a 714 factoring fee), so 19,714 over 10,000 miles is 1.971 a mile: 0.450 fixed and 1.521 variable."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does deadhead matter so much?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You pay for every mile but are only paid for loaded miles. With 15% deadhead, 10,000 miles a month means 8,500 loaded miles, so a 2.80 rate earns 23,800, which is only 2.38 per total mile. The cost of 1,971 a mile has to be covered by that 2.38, leaving a profit of 0.409 a mile, or 4,086 a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the break-even rate per loaded mile?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the rate that makes profit zero. Costs that do not depend on revenue (19,000 in the example) are divided by the loaded miles times what is left after the 3% factoring fee: 19,000 / (8,500 x 0.97) = 2.304 a loaded mile. Any load paying less than that loses money at this mileage."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the rate I need for a target profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the target profit per mile times all miles to the costs, then divide the same way. For 0.50 a mile: (19,000 + 0.50 x 10,000) / 8,245 = 2.911 a loaded mile. Use it as a floor when you compare load offers, and rerun the numbers when fuel prices or miles change."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Trucking Cost per Mile Calculator</h1>
+<p>Work out what each mile really costs an owner-operator and what a load has to pay. Enter a month of fixed costs (truck and trailer payments, insurance, permits and plates), fuel price and fuel economy, maintenance and tyres per mile, tolls, driver pay per mile or as a % of revenue, miles per month, deadhead %, your average rate per loaded mile and any factoring or broker fee. The calculator shows fixed, variable and total cost per mile, revenue and profit per mile and per month, the break-even rate per loaded mile and the rate you need for a target profit. Switch to kilometres and litres if you work in km. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Trucking cost per mile calculator">
+<div class="grid2">
+<div><label for="unit">Distance unit</label><select id="unit"><option value="mi">Miles (fuel in gallons, MPG)</option><option value="km">Kilometres (fuel in litres, L/100km)</option></select></div>
+</div>
+<h3>1. Fixed costs per month</h3>
+<div class="grid2">
+<div><label for="truck">Truck payment or lease</label><input id="truck" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="trailer">Trailer payment or lease</label><input id="trailer" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="insurance">Insurance</label><input id="insurance" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="permits">Permits, plates and licences</label><input id="permits" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="otherFixed">Other fixed (phone, ELD, parking, accounting)</label><input id="otherFixed" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Running costs</h3>
+<div class="grid2">
+<div><label for="fuelPrice">Fuel price per gallon</label><input id="fuelPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="economy">Fuel economy (MPG)</label><input id="economy" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="maintPerMile">Maintenance per mile</label><input id="maintPerMile" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="tyresPerMile">Tyres per mile</label><input id="tyresPerMile" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="tolls">Tolls per month</label><input id="tolls" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="driverMode">Driver pay</label><select id="driverMode"><option value="perMile">Per mile driven</option><option value="pct">% of revenue</option></select></div><div><label for="driverPay">Driver pay per mile</label><input id="driverPay" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="driverPct">Driver pay (% of revenue)</label><input id="driverPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Miles and rates</h3>
+<div class="grid2">
+<div><label for="miles">Miles driven per month (loaded and empty)</label><input id="miles" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="deadheadPct">Deadhead (empty) miles (%)</label><input id="deadheadPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="rate">Average rate per loaded mile</label><input id="rate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="feePct">Factoring or broker fee (% of revenue)</label><input id="feePct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="targetPerMile">Target profit per mile (optional)</label><input id="targetPerMile" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oFixed">-</b><span id="lFixed">Fixed cost per mile</span></div>
+<div><b id="oVar">-</b><span id="lVar">Variable cost per mile</span></div>
+<div><b id="oCost">-</b><span id="lCost">Total cost per mile</span></div>
+<div><b id="oRev">-</b><span id="lRev">Revenue per total mile</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit per mile</span></div>
+<div><b id="oMonth">-</b><span id="lMonth">Profit per month</span></div>
+<div><b id="oBreak">-</b><span id="lBreak">Break-even rate per loaded mile</span></div>
+<div><b id="oTarget">-</b><span id="lTarget">Rate needed for your target</span></div>
+</div>
+<div class="rows"><table id="btbl"><thead><tr><th>Cost</th><th>Per month</th><th id="hPer">Per mile</th><th>Share of cost</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Fixed costs</strong> = truck + trailer + insurance + permits and plates + other, per month. <strong>Fixed cost per mile</strong> = fixed costs &divide; all miles driven.</li>
+<li><strong>Loaded miles</strong> = miles &times; (1 &minus; deadhead %); <strong>revenue</strong> = loaded miles &times; rate per loaded mile.</li>
+<li><strong>Fuel per mile</strong> = fuel price per gallon &divide; MPG (in km: price per litre &times; L/100km &divide; 100).</li>
+<li><strong>Variable costs</strong> = fuel + maintenance + tyres (each per mile &times; all miles) + tolls + driver pay + factoring fee (revenue &times; fee %).</li>
+<li><strong>Total cost per mile</strong> = (fixed + variable) &divide; all miles; <strong>profit</strong> = revenue &minus; fixed &minus; variable.</li>
+<li><strong>Break-even rate per loaded mile</strong> = costs that do not depend on revenue &divide; (loaded miles &times; (1 &minus; fee % &minus; driver % of revenue)). The <strong>target rate</strong> adds target profit per mile &times; all miles to those costs.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> An owner-operator pays <strong>4,500</strong> a month in fixed costs (truck 2,200, trailer 600, insurance 1,100, permits 250, other 350) and drives <strong>10,000 miles</strong> a month with <strong>15%</strong> deadhead, so 8,500 miles are loaded. Fuel at 4.00 a gallon and 6.4 MPG is 0.625 a mile, or <strong>6,250</strong>. Maintenance (0.15 a mile) is 1,500, tyres (0.05) 500, tolls 250 and driver pay at 0.60 a mile 6,000. At <strong>2.80</strong> a loaded mile the truck earns <strong>23,800</strong>, and a 3% factoring fee is 714. Costs are 19,714, or <strong>1.971</strong> a mile (0.450 fixed and 1.521 variable). Revenue is 2.380 per total mile, so profit is <strong>0.409</strong> a mile and <strong>4,086</strong> a month. Break-even is 19,000 &divide; (8,500 &times; 0.97) = <strong>2.304</strong> a loaded mile, and a 0.50-a-mile target needs <strong>2.911</strong>.</p>
+<p class="meta">This is an estimate for pricing and planning, not financial or tax advice. Changing the unit relabels the fields but does not convert the figures you entered. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log every load, fuel stop and cost by month, read <a href="../posts/how-to-track-trucking-cost-per-mile-load-profit-excel.html">how to track trucking cost per mile and load profit in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is the cost per mile worked out?</h3>
+<p>Add up a month of costs and divide by every mile driven, loaded or empty. With the defaults, fixed costs are 4,500 and variable costs 15,214 (fuel 6,250, maintenance 1,500, tyres 500, tolls 250, driver pay 6,000 and a 714 factoring fee), so 19,714 over 10,000 miles is 1.971 a mile: 0.450 fixed and 1.521 variable.</p>
+<h3>Why does deadhead matter so much?</h3>
+<p>You pay for every mile but are only paid for loaded miles. With 15% deadhead, 10,000 miles a month means 8,500 loaded miles, so a 2.80 rate earns 23,800, which is only 2.38 per total mile. The cost of 1,971 a mile has to be covered by that 2.38, leaving a profit of 0.409 a mile, or 4,086 a month.</p>
+<h3>What is the break-even rate per loaded mile?</h3>
+<p>It is the rate that makes profit zero. Costs that do not depend on revenue (19,000 in the example) are divided by the loaded miles times what is left after the 3% factoring fee: 19,000 / (8,500 x 0.97) = 2.304 a loaded mile. Any load paying less than that loses money at this mileage.</p>
+<h3>How do I find the rate I need for a target profit?</h3>
+<p>Add the target profit per mile times all miles to the costs, then divide the same way. For 0.50 a mile: (19,000 + 0.50 x 10,000) / 8,245 = 2.911 a loaded mile. Use it as a floor when you compare load offers, and rerun the numbers when fuel prices or miles change.</p>
+<p>To log loads, rates, deadhead, fuel and maintenance and see cost per mile and profit per load and per month in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="trucking">Owner-Operator Trucking Cost per Mile &amp; Load Profit Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-trucking-cost-per-mile-load-profit-excel.html">how to track trucking cost per mile and load profit in Excel</a>, <a href="../posts/fuel-consumption-formula-l-100km-mpg.html">fuel consumption formulas for L/100km and mpg</a>, <a href="../posts/business-expense-mileage-tracker-excel-tax-time.html">a business expense and mileage tracker</a>, the <a href="fuel-cost-calculator.html">fuel cost calculator</a>, the <a href="delivery-rideshare-driver-earnings-calculator.html">delivery and rideshare driver earnings calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="trucking-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=TruckCalc,D=C.DEFAULTS,IDS=['unit','truck','trailer','insurance','permits','otherFixed','fuelPrice','economy','maintPerMile','tyresPerMile','tolls','driverMode','driverPay','driverPct','miles','deadheadPct','rate','feePct','targetPerMile'],OUT=['oFixed','oVar','oCost','oRev','oProfit','oMonth','oBreak','oTarget'];
+var LBL={unit:'the distance unit',truck:'the truck payment',trailer:'the trailer payment',insurance:'the insurance',permits:'the permits and plates',otherFixed:'the other fixed costs',fuelPrice:'the fuel price',economy:'the fuel economy (more than 0)',maintPerMile:'the maintenance per mile',tyresPerMile:'the tyres per mile',tolls:'the tolls',driverMode:'the driver pay type',driverPay:'the driver pay per mile',driverPct:'the driver pay % (0 to 90)',miles:'the miles per month (more than 0)',deadheadPct:'the deadhead % (0 to 99)',rate:'the rate per loaded mile',feePct:'the factoring fee (0 to 50%)',targetPerMile:'the target profit per mile'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:3,maximumFractionDigits:3})}
+function lab(id,t){document.querySelector('label[for="'+id+'"]').textContent=t}
+function labels(){var k=$('unit').value==='km',u=k?'km':'mile',pct=$('driverMode').value==='pct';
+lab('fuelPrice',k?'Fuel price per litre':'Fuel price per gallon');lab('economy',k?'Fuel use (L/100km)':'Fuel economy (MPG)');lab('maintPerMile','Maintenance per '+u);lab('tyresPerMile','Tyres per '+u);lab('driverPay','Driver pay per '+u);
+lab('miles',(k?'Kilometres':'Miles')+' driven per month (loaded and empty)');lab('deadheadPct','Deadhead (empty) '+(k?'km':'miles')+' (%)');lab('rate','Average rate per loaded '+u);lab('targetPerMile','Target profit per '+u+' (optional)');
+$('driverPay').parentNode.hidden=pct;$('driverPct').parentNode.hidden=!pct;$('hPer').textContent='Per '+u;return u}
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function update(){var u=labels(),r=C.calculate(read()),tb=$('btbl').tBodies[0];tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var dist=r.unit==='km'?'km':'miles';
+$('oFixed').textContent=p(r.fixedPerMile);$('lFixed').textContent='Fixed cost per '+u+' ('+m(r.fixed)+' a month)';
+$('oVar').textContent=p(r.variablePerMile);$('lVar').textContent='Variable cost per '+u+' ('+m(r.variable)+' a month; fuel '+p(r.fuelPerMile)+' per '+u+')';
+$('oCost').textContent=p(r.costPerMile);$('lCost').textContent='Total cost per '+u+' ('+m(r.total)+' a month'+(r.costPerLoaded!==null?'; '+p(r.costPerLoaded)+' per loaded '+u:'')+')';
+$('oRev').textContent=p(r.revenuePerMile);$('lRev').textContent='Revenue per total '+u+' ('+m(r.revenue)+' from '+r.loaded.toLocaleString()+' loaded '+dist+')';
+$('oProfit').textContent=p(r.profitPerMile);$('lProfit').textContent=(r.profit<0?'Loss':'Profit')+' per '+u;
+$('oMonth').textContent=m(r.profit);$('lMonth').textContent=(r.profit<0?'Loss':'Profit')+' per month (about '+m(r.profitPerYear)+' a year)';
+$('oBreak').textContent=p(r.breakEven);$('lBreak').textContent='Break-even rate per loaded '+u+(r.breakEven!==null&&r.rate<r.breakEven?' (your rate is below it)':'');
+$('oTarget').textContent=r.targetRate===null?'-':p(r.targetRate);$('lTarget').textContent=r.target===null?'Rate needed for a target profit (enter a target)':'Rate per loaded '+u+' for '+p(r.target)+' profit per '+u;
+r.items.forEach(function(x){if(x.month||x.type==='fixed')row(tb,[x.name+(x.type==='fixed'?' (fixed)':''),m(x.month),p(x.perMile),x.pctOfCost===null?'-':x.pctOfCost+'%'])});
+row(tb,['Total cost',m(r.total),p(r.costPerMile),r.total>0?'100%':'-']);row(tb,['Revenue',m(r.revenue),p(r.revenuePerMile),'']);row(tb,[r.profit<0?'Loss':'Profit',m(r.profit),p(r.profitPerMile),'']);
+$('note').textContent=(r.profit<0?'At this rate and mileage the truck loses money: raise the rate, cut deadhead or costs. ':'')+'This is an estimate from the figures you entered; per-'+u+' figures are rounded to 3 decimals.'}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

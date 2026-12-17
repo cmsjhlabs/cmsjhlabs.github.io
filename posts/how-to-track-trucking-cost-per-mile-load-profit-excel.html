@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Trucking Cost per Mile and Load Profit in Excel</title>
+<meta name="description" content="Track trucking cost per mile in Excel: fixed and variable costs, fuel, deadhead, profit per load and per month, and the break-even rate per loaded mile.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-trucking-cost-per-mile-load-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Trucking Cost per Mile and Load Profit in Excel | JH Labs">
+<meta property="og:description" content="Track trucking cost per mile in Excel: fixed and variable costs, fuel, deadhead, profit per load and per month, and the break-even rate per loaded mile.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-trucking-cost-per-mile-load-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Trucking Cost per Mile and Load Profit in Excel",
+ "description": "Track trucking cost per mile in Excel: fixed and variable costs, fuel, deadhead, profit per load and per month, and the break-even rate per loaded mile.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-trucking-cost-per-mile-load-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for cost per mile?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide a month of costs by every mile driven, loaded and empty: =(FixedMonth+SUMIFS(Costs[Amount],Costs[Month],A2))/SUMIFS(Loads[Total miles],Loads[Month],A2). With 19,714 of costs over 10,000 miles, that is 1.971 a mile."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out profit per load?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each load its own row with the rate, loaded miles and deadhead miles to reach it. Profit = rate x loaded miles - fee - (loaded + deadhead miles) x cost per mile. A 600-mile load at 2.80 with 90 deadhead miles earns 1,680, less a 50.40 fee, less 690 x 1.971 = 1,359.99, a profit of about 270."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the formula for the break-even rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=CostsBeforeRevenue/(LoadedMiles*(1-FeePct)). In the example, 19,000 / (8,500 x 0.97) = 2.304 a loaded mile. If driver pay is a % of revenue, subtract that % too, and leave driver pay out of the costs on top."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use MPG or L/100km?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either, as long as the fuel price matches: price per gallon / MPG gives fuel per mile, and price per litre x L/100km / 100 gives fuel per km. Track fuel from receipts too, because real fuel economy changes with load weight, weather and idling."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Trucking Cost per Mile and Load Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>An owner-operator can book plenty of loads and still lose money, because the rate on the rate confirmation is not the whole story. Every empty mile to the next pickup, every fuel stop and every month of truck payments has to be covered by the loaded miles. A small Excel workbook turns that into three numbers you can check before you accept a load: your cost per mile, your profit per mile and the lowest rate per loaded mile that breaks even.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/trucking-cost-per-mile-calculator.html">Trucking Cost per Mile Calculator</a> works out fixed, variable and total cost per mile, revenue and profit per mile and per month, the break-even rate per loaded mile and the rate for a target profit, in miles or kilometres.</p></aside>
+
+<h2>The example</h2>
+<p>A one-truck operator has fixed costs of <strong>4,500</strong> a month: truck payment 2,200, trailer 600, insurance 1,100, permits and plates 250 and 350 for a phone, logging device and parking. The truck runs <strong>10,000 miles</strong> a month, <strong>15%</strong> of them empty (deadhead). Diesel is 4.00 a gallon and the truck averages <strong>6.4 MPG</strong>. Maintenance is set aside at 0.15 a mile, tyres at 0.05 a mile, tolls are about 250 a month and the driver is paid <strong>0.60 a mile</strong>. Loads average <strong>2.80 per loaded mile</strong>, and a factoring company takes <strong>3%</strong>.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the figures that rarely change on one sheet and name the cells (select a cell, type the name in the Name Box): <code>FixedMonth</code> 4,500, <code>FuelPrice</code> 4.00, <code>MPG</code> 6.4, <code>MaintPerMile</code> 0.15, <code>TyresPerMile</code> 0.05, <code>DriverPerMile</code> 0.60, <code>FeePct</code> 3%. List the fixed costs above <code>FixedMonth</code> and add them with SUM, so the total updates when the insurance renews.</p>
+<p>Fuel per mile is simply the price divided by the fuel economy:</p>
+<pre><code>FuelPerMile:  =FuelPrice/MPG                 (4.00 / 6.4 = 0.625)
+In km:        =PricePerLitre*L100km/100</code></pre>
+
+<h2>Step 2: the Loads sheet</h2>
+<p>One row per load in a table called Loads (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>): A date, B broker or customer, C origin, D destination, E loaded miles, F deadhead miles to reach the pickup, G rate per loaded mile, H extra pay (detention, lumper refunds). Then the money:</p>
+<pre><code>I2  Total miles:   =E2+F2
+J2  Revenue:       =E2*G2+H2
+K2  Fee:           =ROUND(J2*FeePct,2)
+L2  Rate per mile: =IF(I2=0,"",J2/I2)
+M2  Month:         =EOMONTH(A2,-1)+1</code></pre>
+<p>Column L is the number that matters most: what the load pays across every mile it costs you, including the empty run to the pickup. A load paying 2.80 a loaded mile with 20% deadhead only pays 2.33 a total mile.</p>
+
+<h2>Step 3: the Costs log</h2>
+<p>Record fuel and every other running cost as it happens in a Costs table: date, category (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Fuel, Maintenance, Tyres, Tolls, Driver pay, Other), gallons and amount. At month end you can compare the real fuel economy with your setting: <code>=SUMIFS(Loads[Total miles],Loads[Month],A2)/SUMIFS(Costs[Gallons],Costs[Month],A2)</code>.</p>
+
+<h2>Step 4: the monthly summary</h2>
+<p>On a Summary sheet, put the first day of each month in column A and total each part with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>B2  Miles:          =SUMIFS(Loads[Total miles],Loads[Month],A2)
+C2  Loaded miles:   =SUMIFS(Loads[Loaded miles],Loads[Month],A2)
+D2  Revenue:        =SUMIFS(Loads[Revenue],Loads[Month],A2)
+E2  Variable costs: =SUMIFS(Costs[Amount],Costs[Month],A2)+SUMIFS(Loads[Fee],Loads[Month],A2)
+F2  Total cost:     =FixedMonth+E2
+G2  Cost per mile:  =IF(B2=0,"",F2/B2)
+H2  Profit:         =D2-F2
+I2  Deadhead %:     =IF(B2=0,"",1-C2/B2)</code></pre>
+<p>For the example month, fuel is 10,000 &times; 0.625 = <strong>6,250</strong>, maintenance 1,500, tyres 500, tolls 250, driver pay 6,000 and the factoring fee 3% of 23,800 = 714, so variable costs are <strong>15,214</strong>. With the fixed 4,500, the month costs 19,714.</p>
+<table>
+<thead><tr><th>Line</th><th>Per month</th><th>Per mile</th></tr></thead>
+<tbody>
+<tr><td>Fixed costs</td><td>4,500.00</td><td>0.450</td></tr>
+<tr><td>Variable costs</td><td>15,214.00</td><td>1.521</td></tr>
+<tr><td><strong>Total cost</strong></td><td><strong>19,714.00</strong></td><td><strong>1.971</strong></td></tr>
+<tr><td>Revenue (8,500 loaded miles &times; 2.80)</td><td>23,800.00</td><td>2.380</td></tr>
+<tr><td><strong>Profit</strong></td><td><strong>4,086.00</strong></td><td><strong>0.409</strong></td></tr>
+</tbody>
+</table>
+<p>Notice that the cost per mile (1.971) is well under the 2.80 rate, but the profit is only 0.409 a mile. The gap is deadhead: 1,500 empty miles earn nothing but still burn fuel and wear tyres.</p>
+
+<h2>Step 5: the break-even and target rates</h2>
+<p>Before you accept a load, you want the lowest rate per loaded mile that covers your costs. The factoring fee grows with the rate, so take it out of the divisor rather than adding it to the costs:</p>
+<pre><code>CostsBeforeFee:  =FixedMonth+Miles*(FuelPerMile+MaintPerMile+TyresPerMile+DriverPerMile)+Tolls
+BreakEvenRate:   =CostsBeforeFee/(LoadedMiles*(1-FeePct))
+TargetRate:      =(CostsBeforeFee+TargetPerMile*Miles)/(LoadedMiles*(1-FeePct))</code></pre>
+<p>In the example the costs before the fee are 19,000, and 8,500 loaded miles keep 97% of their revenue, so the break-even rate is 19,000 &divide; 8,245 = <strong>2.304</strong> a loaded mile. For a target of 0.50 profit per mile, add 5,000: 24,000 &divide; 8,245 = <strong>2.911</strong>. If you pay the driver a % of revenue instead of per mile, leave driver pay out of the costs and subtract the % in the divisor too: <code>=(Costs)/(LoadedMiles*(1-FeePct-DriverPct))</code>.</p>
+
+<h2>Step 6: profit per load</h2>
+<p>Back on the Loads sheet, use the month's cost per mile to estimate what each load really made:</p>
+<pre><code>N2  Est. cost:   =I2*XLOOKUP(M2,Summary!A:A,Summary!G:G)
+O2  Est. profit: =J2-K2-N2</code></pre>
+<p>A 600-mile load at 2.80 with 90 deadhead miles earns 1,680, less a 50.40 fee and 690 &times; 1.971 = 1,359.99 of cost, so it makes about <strong>270</strong>. Sort or filter by column O, or use a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$O2&lt;0</code>, to see which lanes and brokers lose money once deadhead is counted.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Dividing by loaded miles only.</strong> Cost per mile uses every mile driven; revenue is earned only on loaded miles.</li>
+<li><strong>Forgetting fixed costs in a slow month.</strong> The truck payment is the same at 6,000 miles as at 12,000, so cost per mile rises when miles fall.</li>
+<li><strong>Using the brochure fuel economy.</strong> Check it each month from real gallons and miles.</li>
+<li><strong>Treating the fee as a fixed cost.</strong> A % fee grows with the rate, so divide by (1 &minus; fee %) instead.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for cost per mile?</h3>
+<p>Divide a month of costs by every mile driven, loaded and empty: =(FixedMonth+SUMIFS(Costs[Amount],Costs[Month],A2))/SUMIFS(Loads[Total miles],Loads[Month],A2). With 19,714 of costs over 10,000 miles, that is 1.971 a mile.</p>
+<h3>How do I work out profit per load?</h3>
+<p>Give each load its own row with the rate, loaded miles and deadhead miles to reach it. Profit = rate x loaded miles - fee - (loaded + deadhead miles) x cost per mile. A 600-mile load at 2.80 with 90 deadhead miles earns 1,680, less a 50.40 fee, less 690 x 1.971 = 1,359.99, a profit of about 270.</p>
+<h3>What is the formula for the break-even rate?</h3>
+<p>=CostsBeforeRevenue/(LoadedMiles*(1-FeePct)). In the example, 19,000 / (8,500 x 0.97) = 2.304 a loaded mile. If driver pay is a % of revenue, subtract that % too, and leave driver pay out of the costs on top.</p>
+<h3>Should I use MPG or L/100km?</h3>
+<p>Either, as long as the fuel price matches: price per gallon / MPG gives fuel per mile, and price per litre x L/100km / 100 gives fuel per km. Track fuel from receipts too, because real fuel economy changes with load weight, weather and idling.</p>
+
+<h2>Check a rate in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/trucking-cost-per-mile-calculator.html">Trucking Cost per Mile Calculator</a>. To log loads, deadhead, fuel and maintenance and see cost per mile and profit per load and per month in one workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="trucking">Owner-Operator Trucking Cost per Mile &amp; Load Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The operator, costs and loads are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="fuel-consumption-formula-l-100km-mpg.html">fuel consumption formulas for L/100km and mpg</a>, <a href="how-to-track-delivery-rideshare-driver-income-excel.html">how to track delivery and rideshare driver income</a>, <a href="business-expense-mileage-tracker-excel-tax-time.html">a business expense and mileage tracker</a>, the <a href="../tools/fuel-cost-calculator.html">fuel cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

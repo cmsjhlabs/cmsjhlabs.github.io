@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development Feasibility and Residual Land Value Calculator</title>
+<meta name="description" content="Free development feasibility calculator: total development cost, profit, margin on cost, residual land value for a target margin and break-even sale price.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/development-feasibility-residual-land-value-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Development Feasibility and Residual Land Value Calculator | JH Labs">
+<meta property="og:description" content="Free development feasibility calculator: total development cost, profit, margin on cost, residual land value for a target margin and break-even sale price.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/development-feasibility-residual-land-value-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Development Feasibility and Residual Land Value Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/development-feasibility-residual-land-value-calculator.html",
+ "description": "Free development feasibility calculator: total development cost, profit, margin on cost, residual land value for a target margin and break-even sale price.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out profit on a small property development?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the net revenue (sales less selling costs and any tax included in the prices) and subtract the total development cost: land and acquisition costs, construction, contingency, professional fees, authority fees and finance interest. In the example 4 dwellings at 1,000,000.00 each give 4,000,000.00, less 3% selling costs is 3,880,000.00 net. The total development cost is 3,271,701.60, so the estimated profit is 608,298.40."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is margin on cost and what margin should I target?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Margin on cost is profit divided by the total development cost. In the example 608,298.40 / 3,271,701.60 = 18.59%. Margin on revenue divides by the net revenue instead: 608,298.40 / 3,880,000.00 = 15.68%. Many small developers and lenders look for something around 15% to 25% on cost depending on risk, size and the market, so use the target your lender or partners expect. The calculator only does the arithmetic."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the residual land value?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work backwards from the target margin. At 20% on cost the net revenue must equal 1.2 times the total development cost, so 3,880,000.00 / 1.2 = 3,233,333.33 is the most the project can cost. Take off the building costs and their finance (1,822,800.00 x 1.042 = 1,899,357.60), leaving 1,333,975.73, then divide by 1.055 for acquisition costs and 1.084 for finance on the land: 1,166,450.16. That is about 33,549.84 below the 1,200,000.00 asking price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the finance cost estimated with straight-line drawdown?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The loan is a share of the costs (the loan to cost ratio). Land is borrowed on day one and charged interest for the whole project, while building costs are drawn evenly, so on average about half is outstanding. At 70% loan to cost, 8% interest and 18 months, the factor is 0.7 x 0.08 x 18 / 12 = 0.084: 1,266,000.00 x 0.084 = 106,344.00 on the land and 1,822,800.00 x 0.042 = 76,557.60 on the building, 182,901.60 in all. A month-by-month cash flow will give a more exact figure."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Development Feasibility and Residual Land Value Calculator</h1>
+<p>A quick first-pass feasibility for a small residential development, such as a few townhouses or units. Enter the number of dwellings and the average sale price, selling costs and any tax included in the prices, the land price and acquisition costs, construction as a cost per dwelling or a rate per m&sup2;, contingency, professional and authority fees, and a simple finance estimate. The calculator gives the total development cost, net revenue, profit, margin on cost and on revenue, the residual land value for your target margin and the break-even sale price per dwelling. It works in any currency and is an estimate for a first look, not financial advice or a valuation.</p>
+<section class="tool" aria-label="Development feasibility calculator">
+<h3>1. Sales</h3>
+<div class="grid2">
+<div><label for="dwellings">Number of dwellings</label><input id="dwellings" type="number" min="1" step="1" inputmode="numeric"></div>
+<div><label for="salePrice">Average sale price per dwelling</label><input id="salePrice" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="sellingPct">Selling costs % (agent, marketing, legal)</label><input id="sellingPct" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<div><label for="taxPct">Tax included in sale prices % (optional)</label><input id="taxPct" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+</div>
+<h3>2. Land</h3>
+<div class="grid2">
+<div><label for="land">Land price</label><input id="land" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="acqPct">Acquisition costs % of land (transfer tax, legal)</label><input id="acqPct" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+</div>
+<h3>3. Construction and fees</h3>
+<div class="grid2">
+<div><label for="buildMode">Construction cost entered as</label><select id="buildMode"><option value="m2">A rate per m&sup2; &times; floor area</option><option value="dwelling">A cost per dwelling</option></select></div>
+<div><label for="perDwelling">Construction cost per dwelling</label><input id="perDwelling" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="ratePerM2">Construction rate per m&sup2;</label><input id="ratePerM2" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="areaM2">Total floor area, m&sup2;</label><input id="areaM2" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="contingencyPct">Contingency % of construction</label><input id="contingencyPct" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<div><label for="feesPct">Professional fees % of construction</label><input id="feesPct" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<div><label for="authority">Authority fees and charges (total)</label><input id="authority" type="number" min="0" step="any" inputmode="decimal"></div>
+</div>
+<h3>4. Finance and target</h3>
+<div class="grid2">
+<div><label for="ltcPct">Loan to cost %</label><input id="ltcPct" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<div><label for="interestPct">Interest rate % a year</label><input id="interestPct" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<div><label for="months">Project length in months</label><input id="months" type="number" min="0" max="120" step="any" inputmode="decimal"></div>
+<div><label for="targetPct">Target margin on cost %</label><input id="targetPct" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+</div>
+<button type="button" id="clear">Clear all</button> <button type="button" id="reset">Reset example</button>
+<p class="meta">Leave optional percentages blank for 0. With a loan to cost of 0 the interest rate and months are not needed.</p>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTdc">-</b><span id="lTdc">Total development cost</span></div>
+<div><b id="oNet">-</b><span id="lNet">Net revenue</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit</span></div>
+<div><b id="oMoc">-</b><span id="lMoc">Margin on cost</span></div>
+<div><b id="oRlv">-</b><span id="lRlv">Residual land value</span></div>
+<div><b id="oBe">-</b><span id="lBe">Break-even sale price per dwelling</span></div>
+</div>
+<div class="rows"><table id="ctbl"><thead><tr><th>Cost</th><th>Amount</th><th>Per dwelling</th><th>Share of cost</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="rtbl"><thead><tr><th>Revenue and profit</th><th>Amount</th><th>Per dwelling</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Net revenue</strong> = dwellings &times; average sale price, less selling costs % and any tax included in the prices (price &times; tax % &divide; (100 + tax %)).</li>
+<li><strong>Land costs</strong> = land price &times; (1 + acquisition %). <strong>Building costs</strong> = construction + contingency % and professional fees % of construction + authority fees.</li>
+<li><strong>Finance</strong> uses a straight-line drawdown approximation: with k = loan to cost % &times; interest % &times; months &divide; 12, land costs are charged k (borrowed from day one) and building costs k &divide; 2 (drawn evenly, so half is outstanding on average).</li>
+<li><strong>Total development cost</strong> = land costs + building costs + finance. <strong>Profit</strong> = net revenue &minus; total development cost. <strong>Margin on cost</strong> = profit &divide; total cost; <strong>margin on revenue</strong> = profit &divide; net revenue.</li>
+<li><strong>Residual land value</strong> = (net revenue &divide; (1 + target margin) &minus; building costs &times; (1 + k &divide; 2)) &divide; ((1 + acquisition %) &times; (1 + k)): the land price that gives exactly your target margin. <strong>Break-even price</strong> = total cost &divide; (dwellings &times; the share of each sale you keep).</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> <strong>4 townhouses</strong> selling at <strong>1,000,000.00</strong> each give 4,000,000.00; 3% selling costs leave <strong>3,880,000.00</strong>. The land costs 1,200,000.00 plus 5.5% acquisition costs (66,000.00). Construction is 600 m&sup2; at 2,600.00 a m&sup2; (<strong>1,560,000.00</strong>), plus 5% contingency (78,000.00), 8% professional fees (124,800.00) and 60,000.00 in authority fees. At 70% loan to cost, 8% interest and 18 months, finance is about <strong>182,901.60</strong>. The total development cost is <strong>3,271,701.60</strong> and the profit <strong>608,298.40</strong>: <strong>18.59%</strong> on cost and 15.68% on revenue. For a 20% margin on cost, the residual land value is <strong>1,166,450.16</strong>, 33,549.84 under the asking price, and the break-even sale price is <strong>843,222.07</strong> a dwelling.</p>
+<p class="meta">This is a simplified estimate from the figures you entered, not financial, tax or valuation advice. A real feasibility adds a month-by-month cash flow, holding costs such as rates and insurance, and tax rules for your location. Get quotes, a valuation and advice from a qualified professional before you commit to a site. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same feasibility in a spreadsheet with a sensitivity table, read <a href="../posts/how-to-do-property-development-feasibility-residual-land-value-excel.html">how to do a property development feasibility and residual land value in Excel</a>. For buying, renovating and reselling one property, the <a href="house-flip-calculator.html">house flip calculator</a> is the simpler tool.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out profit on a small property development?</h3>
+<p>Take the net revenue (sales less selling costs and any tax included in the prices) and subtract the total development cost: land and acquisition costs, construction, contingency, professional fees, authority fees and finance interest. In the example 4 dwellings at 1,000,000.00 each give 4,000,000.00, less 3% selling costs is 3,880,000.00 net. The total development cost is 3,271,701.60, so the estimated profit is 608,298.40.</p>
+<h3>What is margin on cost and what margin should I target?</h3>
+<p>Margin on cost is profit divided by the total development cost. In the example 608,298.40 / 3,271,701.60 = 18.59%. Margin on revenue divides by the net revenue instead: 608,298.40 / 3,880,000.00 = 15.68%. Many small developers and lenders look for something around 15% to 25% on cost depending on risk, size and the market, so use the target your lender or partners expect. The calculator only does the arithmetic.</p>
+<h3>How do I calculate the residual land value?</h3>
+<p>Work backwards from the target margin. At 20% on cost the net revenue must equal 1.2 times the total development cost, so 3,880,000.00 / 1.2 = 3,233,333.33 is the most the project can cost. Take off the building costs and their finance (1,822,800.00 x 1.042 = 1,899,357.60), leaving 1,333,975.73, then divide by 1.055 for acquisition costs and 1.084 for finance on the land: 1,166,450.16. That is about 33,549.84 below the 1,200,000.00 asking price.</p>
+<h3>How is the finance cost estimated with straight-line drawdown?</h3>
+<p>The loan is a share of the costs (the loan to cost ratio). Land is borrowed on day one and charged interest for the whole project, while building costs are drawn evenly, so on average about half is outstanding. At 70% loan to cost, 8% interest and 18 months, the factor is 0.7 x 0.08 x 18 / 12 = 0.084: 1,266,000.00 x 0.084 = 106,344.00 on the land and 1,822,800.00 x 0.042 = 76,557.60 on the building, 182,901.60 in all. A month-by-month cash flow will give a more exact figure.</p>
+<p>To run the numbers for a site with a dwelling mix, a month-by-month cash flow and finance, and residual land value in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="devfeas">Property Development Feasibility &amp; Residual Land Value Calculator</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-do-property-development-feasibility-residual-land-value-excel.html">how to do a property development feasibility in Excel</a>, the <a href="house-flip-calculator.html">house flip calculator</a>, the <a href="rental-property-calculator.html">rental property calculator</a>, the <a href="loan-payment-calculator.html">loan payment calculator</a>, <a href="../posts/how-to-analyze-house-flip-excel-70-percent-rule-profit-roi.html">analysing a house flip in Excel</a>, <a href="../posts/how-to-calculate-cap-rate-cash-on-cash-return.html">cap rate and cash-on-cash return</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="devfeas-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=DevFeasCalc,D=C.DEFAULTS,IDS=['dwellings','salePrice','sellingPct','taxPct','land','acqPct','buildMode','perDwelling','ratePerM2','areaM2','contingencyPct','feesPct','authority','ltcPct','interestPct','months','targetPct'],OUT=['oTdc','oNet','oProfit','oMoc','oRlv','oBe'];
+var LBL={dwellings:'the number of dwellings (a whole number from 1 to 1,000)',salePrice:'the average sale price (above 0)',sellingPct:'the selling costs % (0 to 20)',taxPct:'the tax % (0 to 30)',land:'the land price (0 or more)',acqPct:'the acquisition costs % (0 to 20)',perDwelling:'the construction cost per dwelling (above 0)',ratePerM2:'the construction rate per m² (above 0)',areaM2:'the total floor area (above 0)',contingencyPct:'the contingency % (0 to 50)',feesPct:'the professional fees % (0 to 50)',authority:'the authority fees (0 or more)',ltcPct:'the loan to cost % (0 to 100)',interestPct:'the interest rate % (0 to 30)',months:'the project length (1 to 120 months)',targetPct:'the target margin on cost % (0 to 100)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function update(){var v=read(),r=C.calculate(v),cb=$('ctbl').tBodies[0],cf=$('ctbl').tFoot,rb=$('rtbl').tBodies[0],rf=$('rtbl').tFoot;cb.innerHTML='';cf.innerHTML='';rb.innerHTML='';rf.innerHTML='';
+var m2=v.buildMode!=='dwelling';$('perDwelling').disabled=m2;$('ratePerM2').disabled=!m2;$('areaM2').disabled=!m2;
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var n=r.dwellings,pd=function(x){return f(x/n)};
+$('oTdc').textContent=f(r.tdc);$('lTdc').textContent='Total development cost ('+f(r.tdcPerDwelling)+' a dwelling)';
+$('oNet').textContent=f(r.net);$('lNet').textContent='Net revenue from '+n+(n===1?' dwelling':' dwellings')+' after selling costs'+(r.tax?' and tax':'');
+$('oProfit').textContent=f(r.profit);$('lProfit').textContent=r.isLoss?'Estimated loss':'Estimated profit ('+q(r.marginOnRevenue)+'% on revenue)';
+$('oMoc').textContent=r.marginOnCost==null?'-':r.marginOnCost.toFixed(2)+'%';$('lMoc').textContent='Margin on cost ('+(r.meetsTarget?'meets':'below')+' your '+q(r.targetPct)+'% target)';
+$('oRlv').textContent=f(r.residual);$('lRlv').textContent=r.residual<0?'Residual land value: negative, so the target margin is out of reach even with free land':'Residual land value for a '+q(r.targetPct)+'% margin ('+f(Math.abs(r.residualGap))+(r.residualGap<0?' under':' over')+' the land price)';
+$('oBe').textContent=f(r.breakEven);$('lBe').textContent='Break-even sale price per dwelling ('+f(r.targetPrice)+' for your target)';
+r.costRows.forEach(function(x){if(x.amount>0)row(cb,[x.name,f(x.amount),f(x.perDwelling),x.pct.toFixed(2)+'%'])});
+row(cf,['Total development cost',f(r.tdc),f(r.tdcPerDwelling),'100.00%'],true);
+row(rb,['Gross sales',f(r.gross),pd(r.gross)]);row(rb,['Selling costs',f(-r.selling),pd(-r.selling)]);if(r.tax)row(rb,['Tax included in prices',f(-r.tax),pd(-r.tax)]);
+row(rb,['Net revenue',f(r.net),pd(r.net)]);row(rb,['Total development cost',f(-r.tdc),pd(-r.tdc)]);
+row(rf,[r.isLoss?'Loss':'Profit',f(r.profit),pd(r.profit)],true);
+$('note').textContent='Peak loan about '+f(r.loanPeak)+' and your own money about '+f(r.equity)+', before finance interest. '+(r.meetsTarget?'The margin meets your target.':'To reach your target the land would need to cost no more than '+f(Math.max(r.residual,0))+', or the average sale price would need to be '+f(r.targetPrice)+'.')+' This is an estimate from the figures you entered, not financial advice.'}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});if(!v.buildMode)$('buildMode').value='m2';update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({})};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

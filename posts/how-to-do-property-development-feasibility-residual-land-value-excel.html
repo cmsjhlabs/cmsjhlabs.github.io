@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property Development Feasibility and Residual Land Value in Excel</title>
+<meta name="description" content="Build a quick development feasibility in Excel: total development cost, profit, margin on cost, finance, residual land value and a sensitivity table.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-do-property-development-feasibility-residual-land-value-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Property Development Feasibility and Residual Land Value in Excel | JH Labs">
+<meta property="og:description" content="Build a quick development feasibility in Excel: total development cost, profit, margin on cost, finance, residual land value and a sensitivity table.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-do-property-development-feasibility-residual-land-value-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Do a Property Development Feasibility and Residual Land Value in Excel",
+ "description": "Build a quick development feasibility in Excel: total development cost, profit, margin on cost, finance, residual land value and a sensitivity table.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-do-property-development-feasibility-residual-land-value-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What goes into a development feasibility?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Revenue from the sales less selling costs and any tax in the prices, and every cost: land and acquisition costs, construction, contingency, professional fees, authority fees and finance interest. Profit is net revenue less the total development cost. In the example 4 townhouses at 1,000,000.00 give 3,880,000.00 net, the total development cost is 3,271,701.60 and the profit is 608,298.40, or 18.59% on cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate residual land value in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rearrange the profit formula so land is the unknown: =ROUNDDOWN((E4/(1+B15)-E7*(1+E8/2))/((1+B6)*(1+E8)),2), where E4 is net revenue, B15 the target margin, E7 the building costs, E8 the finance factor and B6 the acquisition costs %. In the example it gives 1,166,450.16 for a 20% margin on cost, 33,549.84 below the asking price. Goal Seek on the land price gives the same answer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I estimate development finance interest in a spreadsheet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For a first look, multiply the loan to cost ratio, the interest rate and the years: =B12*B13*B14/12 gives 0.7 x 0.08 x 18 / 12 = 0.084. Charge that on the land, which is borrowed from day one, and half of it on the building costs, which are drawn evenly: =E5*E8+E7*E8/2 gives 182,901.60. A month-by-month cash flow is more accurate once the project gets serious."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a sensitivity table and why does it matter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It shows how the margin changes when the main inputs move. In the example a 5% lower sale price and 200.00 more a square metre for construction cut the margin on cost from 18.59% to 8.00%, while a 5% higher price at the same build rate lifts it to 24.52%. Excel builds it with What-If Analysis and Data Table. A project that only works in one corner of the table is a risky one."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Do a Property Development Feasibility and Residual Land Value in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Before anyone spends money on plans, a small development starts with one question: if I buy this site and build, what is left at the end? A feasibility answers it on one page. It adds up the sales, takes off every cost and the finance, and shows the profit and margin. Turned around, it tells you the most you can pay for the land and still hit your target, the <strong>residual land value</strong>. Excel does all of it with a dozen formulas.</p>
+
+<aside class="note"><p><strong>Just want the numbers?</strong> The free <a href="../tools/development-feasibility-residual-land-value-calculator.html">Development Feasibility and Residual Land Value Calculator</a> gives the total development cost, profit, margin on cost and on revenue, residual land value for a target margin and the break-even sale price per dwelling.</p></aside>
+
+<h2>The example project</h2>
+<p>A site for <strong>4 townhouses</strong>, each expected to sell for about <strong>1,000,000.00</strong>, with 3% selling costs for the agent, marketing and legal work. The land is on the market at <strong>1,200,000.00</strong>, with acquisition costs (transfer tax and legal fees) of 5.5%. The townhouses total 600 m&sup2; at a construction rate of 2,600.00 a m&sup2;, plus a 5% contingency, 8% professional fees (design, engineering, surveying) and 60,000.00 in authority fees and charges. A lender funds 70% of costs at 8% a year over an 18-month project. The target is a <strong>20% margin on cost</strong>.</p>
+
+<h2>Step 1: the inputs</h2>
+<p>Keep every assumption in one column so you can change it without touching a formula. On a Feasibility sheet put the labels in column A and the values in B1 to B15: dwellings, sale price, selling costs %, tax in prices %, land price, acquisition %, construction rate, floor area, contingency %, fees %, authority fees, loan to cost %, interest %, months and target margin.</p>
+
+<h2>Step 2: revenue</h2>
+<pre><code>E1  Gross sales:      =B1*B2
+E2  Selling costs:    =E1*B3
+E3  Tax in prices:    =E1*B4/(1+B4)
+E4  Net revenue:      =E1-E2-E3</code></pre>
+<p>Four townhouses at 1,000,000.00 give <strong>4,000,000.00</strong>; 3% selling costs are 120,000.00, so the net revenue is <strong>3,880,000.00</strong>. If your sale prices include a sales tax, E3 takes out the tax share; at 10% that is one eleventh of the price. Whether and how tax applies depends on where you build and how the project is set up, so ask an accountant before you rely on that line.</p>
+
+<h2>Step 3: costs and finance</h2>
+<pre><code>E5  Land costs:       =B5*(1+B6)
+E6  Construction:     =B7*B8
+E7  Building costs:   =E6*(1+B9+B10)+B11
+E8  Finance factor:   =B12*B13*B14/12
+E9  Finance:          =E5*E8+E7*E8/2
+E10 Total cost:       =E5+E7+E9</code></pre>
+<p>The finance line is a <strong>straight-line drawdown approximation</strong>. The land is bought on day one, so the borrowed share of it pays interest for the whole 18 months. Construction is paid in stages, so on average only about half of it is drawn. With 0.7 &times; 0.08 &times; 18 &divide; 12 = 0.084, finance is 1,266,000.00 &times; 0.084 = 106,344.00 on the land plus 1,822,800.00 &times; 0.042 = 76,557.60 on the building: <strong>182,901.60</strong>.</p>
+<table>
+<thead><tr><th>Cost</th><th>Amount</th><th>Per dwelling</th><th>Share</th></tr></thead>
+<tbody>
+<tr><td>Land and acquisition costs</td><td>1,266,000.00</td><td>316,500.00</td><td>38.70%</td></tr>
+<tr><td>Construction</td><td>1,560,000.00</td><td>390,000.00</td><td>47.68%</td></tr>
+<tr><td>Contingency and professional fees</td><td>202,800.00</td><td>50,700.00</td><td>6.20%</td></tr>
+<tr><td>Authority fees</td><td>60,000.00</td><td>15,000.00</td><td>1.83%</td></tr>
+<tr><td>Finance interest</td><td>182,901.60</td><td>45,725.40</td><td>5.59%</td></tr>
+<tr><td>Total development cost</td><td>3,271,701.60</td><td>817,925.40</td><td>100%</td></tr>
+</tbody>
+</table>
+<p>Holding costs such as rates, land tax and insurance during the project are left out of this quick version and belong in the detailed one.</p>
+
+<h2>Step 4: profit and margins</h2>
+<pre><code>E11 Profit:              =E4-E10
+E12 Margin on cost:      =E11/E10
+E13 Margin on revenue:   =E11/E4</code></pre>
+<p>The example makes <strong>608,298.40</strong>, which is <strong>18.59% on cost</strong> and 15.68% on revenue. Margin on cost is the figure most small developers and lenders quote; margin on revenue is always lower. Many look for something like 15% to 25% on cost depending on the size and risk of the project, so 18.59% is below the 20% target here.</p>
+
+<h2>Step 5: residual land value</h2>
+<p>The residual land value is the land price that gives exactly the target margin. Since every cost but the building costs depends on the land, the formula can be rearranged directly:</p>
+<pre><code>E14 Residual land value:  =ROUNDDOWN((E4/(1+B15)-E7*(1+E8/2))/((1+B6)*(1+E8)),2)
+E15 Break-even price:     =ROUNDUP(E10/(B1*(1-B3-B4/(1+B4))),2)</code></pre>
+<p>At 20% the net revenue of 3,880,000.00 supports a total cost of 3,880,000.00 &divide; 1.2 = 3,233,333.33. Take off the building costs with their finance, 1,822,800.00 &times; 1.042 = 1,899,357.60, and divide what is left by 1.055 &times; 1.084 for the acquisition costs and land finance: <strong>1,166,450.16</strong>. That is 33,549.84 below the asking price. To check it, copy the sheet, use Data, What-If Analysis, <strong>Goal Seek</strong> to set E12 to 20% by changing B5, and you get the same land price.</p>
+<p>The break-even price is where profit is zero: 3,271,701.60 &divide; (4 &times; 0.97) = <strong>843,222.07</strong> a townhouse. If sale prices fell by more than about 15.7%, the project would lose money.</p>
+
+<h2>Step 6: a sensitivity table</h2>
+<p>Sale prices and building costs are the two numbers most likely to be wrong. A two-way Data Table shows the margin on cost for each combination: put sale prices down a column, construction rates across a row, <code>=E12</code> in the corner, then choose What-If Analysis, Data Table with B7 as the row input and B2 as the column input.</p>
+<table>
+<thead><tr><th>Sale price</th><th>2,400 a m&sup2;</th><th>2,600 a m&sup2;</th><th>2,800 a m&sup2;</th></tr></thead>
+<tbody>
+<tr><td>950,000</td><td>17.75%</td><td>12.66%</td><td>8.00%</td></tr>
+<tr><td>1,000,000</td><td>23.95%</td><td>18.59%</td><td>13.68%</td></tr>
+<tr><td>1,050,000</td><td>30.14%</td><td>24.52%</td><td>19.37%</td></tr>
+</tbody>
+</table>
+<p>A 5% fall in prices and a 200.00 a m&sup2; rise in costs takes the margin to 8.00%. If the project only meets the target in the top-right of the table, the land price is too high. The <a href="how-to-analyze-house-flip-excel-70-percent-rule-profit-roi.html">house flip guide</a> uses the same idea for a single property.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out acquisition costs.</strong> Transfer tax and legal fees on the land can be several percent of the price.</li>
+<li><strong>No contingency.</strong> Building projects rarely finish on the first quote.</li>
+<li><strong>Interest on the whole loan for the whole project.</strong> That overstates finance; interest on nothing understates it.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What goes into a development feasibility?</h3>
+<p>Revenue from the sales less selling costs and any tax in the prices, and every cost: land and acquisition costs, construction, contingency, professional fees, authority fees and finance interest. Profit is net revenue less the total development cost. In the example 4 townhouses at 1,000,000.00 give 3,880,000.00 net, the total development cost is 3,271,701.60 and the profit is 608,298.40, or 18.59% on cost.</p>
+<h3>How do I calculate residual land value in Excel?</h3>
+<p>Rearrange the profit formula so land is the unknown: =ROUNDDOWN((E4/(1+B15)-E7*(1+E8/2))/((1+B6)*(1+E8)),2), where E4 is net revenue, B15 the target margin, E7 the building costs, E8 the finance factor and B6 the acquisition costs %. In the example it gives 1,166,450.16 for a 20% margin on cost, 33,549.84 below the asking price. Goal Seek on the land price gives the same answer.</p>
+<h3>How do I estimate development finance interest in a spreadsheet?</h3>
+<p>For a first look, multiply the loan to cost ratio, the interest rate and the years: =B12*B13*B14/12 gives 0.7 x 0.08 x 18 / 12 = 0.084. Charge that on the land, which is borrowed from day one, and half of it on the building costs, which are drawn evenly: =E5*E8+E7*E8/2 gives 182,901.60. A month-by-month cash flow is more accurate once the project gets serious.</p>
+<h3>What is a sensitivity table and why does it matter?</h3>
+<p>It shows how the margin changes when the main inputs move. In the example a 5% lower sale price and 200.00 more a square metre for construction cut the margin on cost from 18.59% to 8.00%, while a 5% higher price at the same build rate lifts it to 24.52%. Excel builds it with What-If Analysis and Data Table. A project that only works in one corner of the table is a risky one.</p>
+
+<h2>Test a site in seconds</h2>
+<p>For a quick first look at a site, use the free <a href="../tools/development-feasibility-residual-land-value-calculator.html">Development Feasibility and Residual Land Value Calculator</a>. For a dwelling mix, a month-by-month cash flow and finance, and residual land value in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="devfeas">Property Development Feasibility &amp; Residual Land Value Calculator</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The site, prices and costs are an illustrative example; your own figures will differ. The results are estimates for a first look, not financial, tax or valuation advice. Get quotes, a valuation and professional advice before you commit to a site.</p>
+
+<aside class="note"><p>Related: <a href="how-to-analyze-house-flip-excel-70-percent-rule-profit-roi.html">analysing a house flip in Excel</a>, <a href="home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a renovation budget with contingency</a>, <a href="how-to-calculate-cap-rate-cash-on-cash-return.html">cap rate and cash-on-cash return</a>, <a href="excel-pmt-ipmt-ppmt-loan-payment-formulas.html">PMT, IPMT and PPMT loan formulas</a>, the <a href="../tools/house-flip-calculator.html">house flip calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

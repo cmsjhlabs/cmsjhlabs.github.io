@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make a Film Production Budget and Cost Report in Excel</title>
+<meta name="description" content="Make a film production budget in Excel: budget lines by account, fringes, a top sheet with contingency, insurance and fee, and a cost report against budget.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-make-film-production-budget-cost-report-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Film Production Budget and Cost Report in Excel | JH Labs">
+<meta property="og:description" content="Make a film production budget in Excel: budget lines by account, fringes, a top sheet with contingency, insurance and fee, and a cost report against budget.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-make-film-production-budget-cost-report-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Film Production Budget and Cost Report in Excel",
+ "description": "Make a film production budget in Excel: budget lines by account, fringes, a top sheet with contingency, insurance and fee, and a cost report against budget.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-make-film-production-budget-cost-report-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a budget top sheet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the one-page summary at the front of a production budget: one line per section (above-the-line, production, post-production, other), then fringes, the subtotal, contingency, insurance, fee or overhead and the grand total. In Excel each line is a SUMIFS over the detailed budget lines, so the top sheet updates itself."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add fringes in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a Fringe column to the budget lines that is Yes for payroll labour, then =SUMIFS(Lines[Total],Lines[Fringe],\"Yes\")*FringePct. With 16,000 of crew labour at 20%, the fringes are 3,200."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What goes in a cost report?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For each budget line: the budget, actual costs to date, costs committed but not yet paid, an estimate to complete and the variance. Estimate at completion = actual + committed + to complete, and variance = budget - estimate at completion, so a negative number is an overrun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much contingency should a film budget have?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the risk: many budgets use about 10% of the subtotal, more for complex shoots, stunts, weather-exposed locations or a new team. Track overruns against it; in the example, 4,500 of overruns use 61.48% of a 7,320 contingency."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Film Production Budget and Cost Report in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A production budget has to do two jobs. Before the shoot, it shows what the film will cost and what to ask a client, funder or investor for. During and after the shoot, it becomes the yardstick for the cost report: what has been spent, what is committed and whether the contingency will hold. Excel handles both well if the detailed lines, the top sheet and the cost report all read from one table.</p>
+
+<aside class="note"><p><strong>Need a top sheet right now?</strong> The free <a href="../tools/film-production-budget-top-sheet-calculator.html">Film Production Budget Top Sheet Calculator</a> works out crew labour, fringes, contingency, insurance, fee and tax, the grand total, cost per shoot day and per finished minute, and the contingency left after an overrun.</p></aside>
+
+<h2>The example</h2>
+<p>A 12-minute short film shoots for <strong>5 days</strong>. Above-the-line costs (writer, producer, director and cast) are <strong>12,000</strong>; production costs such as locations, camera and lighting hire, art department, transport and catering are <strong>30,000</strong>; post-production is <strong>9,000</strong> and other costs (festival fees, legal, admin) <strong>3,000</strong>. A crew of 8 averages <strong>400</strong> a day. Payroll fringes run at 20% of crew labour, and the producer adds 10% contingency, 2% insurance and a 10% production fee, with 10% tax on top.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name the percentages so every formula reads clearly: <code>FringePct</code> 20%, <code>Contingency</code> 10%, <code>Insurance</code> 2%, <code>Fee</code> 10%, <code>TaxRate</code> 10%, plus <code>ShootDays</code> 5 and <code>Runtime</code> 12. Changing one cell then reprices the whole budget.</p>
+
+<h2>Step 2: the budget lines</h2>
+<p>Put every line in a table called Lines (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>): A account code, B section (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Above-the-line, Production, Post-production and Other), C description, D quantity, E unit (days, weeks, flat), F rate, G fringe (Yes or No). Then:</p>
+<pre><code>H2  Total:   =D2*F2
+I2  Fringes: =IF(G2="Yes",ROUND(H2*FringePct,2),0)</code></pre>
+<p>For crew, one line per role keeps it honest: a camera operator for 5 days at 450, a gaffer for 5 days at 400 and so on. The 8 crew roles in the example average 400 a day, so crew labour is 8 &times; 400 &times; 5 = <strong>16,000</strong> and the fringes on it are <strong>3,200</strong>. Account codes such as 2100 for camera or 3200 for sound make it easy to sort and to match invoices later.</p>
+
+<h2>Step 3: the top sheet</h2>
+<p>On a Top Sheet, list the four sections in A2:A5 and total each one with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>B2  Section:      =SUMIFS(Lines[Total],Lines[Section],A2)
+B6  Fringes:      =SUM(Lines[Fringes])
+B7  Subtotal:     =SUM(B2:B6)
+B8  Contingency:  =ROUND(B7*Contingency,2)
+B9  Insurance:    =ROUND(B7*Insurance,2)
+B10 Fee:          =ROUND(B7*Fee,2)
+B11 Before tax:   =SUM(B7:B10)
+B12 Tax:          =ROUND(B11*TaxRate,2)
+B13 Grand total:  =B11+B12
+B14 Per day:      =B11/ShootDays
+B15 Per minute:   =B11/Runtime</code></pre>
+<table>
+<thead><tr><th>Top sheet</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Above-the-line</td><td>12,000.00</td></tr>
+<tr><td>Production (incl. 16,000 crew labour)</td><td>46,000.00</td></tr>
+<tr><td>Post-production</td><td>9,000.00</td></tr>
+<tr><td>Other</td><td>3,000.00</td></tr>
+<tr><td>Fringes (20% of crew labour)</td><td>3,200.00</td></tr>
+<tr><td><strong>Subtotal</strong></td><td><strong>73,200.00</strong></td></tr>
+<tr><td>Contingency (10%)</td><td>7,320.00</td></tr>
+<tr><td>Insurance (2%)</td><td>1,464.00</td></tr>
+<tr><td>Production fee (10%)</td><td>7,320.00</td></tr>
+<tr><td><strong>Total before tax</strong></td><td><strong>89,304.00</strong></td></tr>
+<tr><td>Tax (10%)</td><td>8,930.40</td></tr>
+<tr><td><strong>Grand total</strong></td><td><strong>98,234.40</strong></td></tr>
+</tbody>
+</table>
+<p>That is <strong>17,860.80</strong> per shoot day and <strong>7,442</strong> per finished minute, both before tax. Some producers work out insurance and fee on the subtotal plus contingency instead; whichever you choose, write it on the top sheet so everyone reads the numbers the same way.</p>
+
+<h2>Step 4: actuals and commitments</h2>
+<p>Log every invoice, receipt and purchase order in a Costs table: date, account code, supplier, amount and status (Paid or Committed). A purchase order counts as committed as soon as it is signed, even though nothing has been paid, because the money is already spoken for.</p>
+
+<h2>Step 5: the cost report</h2>
+<p>Add these columns to the Lines table, or to a Cost Report sheet with one row per account:</p>
+<pre><code>J2  Actual:       =SUMIFS(Costs[Amount],Costs[Account],[@Account],Costs[Status],"Paid")
+K2  Committed:    =SUMIFS(Costs[Amount],Costs[Account],[@Account],Costs[Status],"Committed")
+L2  To complete:  (your estimate of what is still to come)
+M2  Est. final:   =J2+K2+L2
+N2  Variance:     =[@Total]+[@Fringes]-M2</code></pre>
+<p>A negative variance is an overrun. Use a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$N2&lt;0</code> to turn those lines red. The total of the negative variances, <code>=-SUMIFS(Lines[Variance],Lines[Variance],"&lt;0")</code>, is what is eating into the contingency.</p>
+
+<h2>Step 6: watching the contingency</h2>
+<p>On the top sheet, compare the overruns with the contingency:</p>
+<pre><code>Overrun:           =-SUMIFS(Lines[Variance],Lines[Variance],"&lt;0")
+Contingency left:  =B8-Overrun
+Used %:            =IF(B8=0,"",Overrun/B8)</code></pre>
+<p>Suppose location fees and an extra half day of crew put the production lines <strong>4,500</strong> over budget. The contingency of 7,320 still has <strong>2,820</strong> left, with 61.48% used. If the overruns pass the contingency, the project is over budget and the producer needs savings elsewhere or more money. Lines that come in under budget can offset overruns, so some producers net them; others keep the savings as a cushion. For a bigger picture of where the final cost will land, see <a href="forecast-project-cost-at-completion-eac-excel.html">forecasting project cost at completion</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Fringes on everything.</strong> Apply them only to payroll labour, not to equipment hire or rights.</li>
+<li><strong>Ignoring commitments.</strong> A cost report that shows only paid invoices looks better than reality.</li>
+<li><strong>Spending the contingency on wish-list items.</strong> Keep it for real overruns and record what it is used for.</li>
+<li><strong>Typing totals onto the top sheet.</strong> Use SUMIFS from the lines so it can never disagree with the detail.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a budget top sheet?</h3>
+<p>It is the one-page summary at the front of a production budget: one line per section (above-the-line, production, post-production, other), then fringes, the subtotal, contingency, insurance, fee or overhead and the grand total. In Excel each line is a SUMIFS over the detailed budget lines, so the top sheet updates itself.</p>
+<h3>How do I add fringes in Excel?</h3>
+<p>Add a Fringe column to the budget lines that is Yes for payroll labour, then =SUMIFS(Lines[Total],Lines[Fringe],"Yes")*FringePct. With 16,000 of crew labour at 20%, the fringes are 3,200.</p>
+<h3>What goes in a cost report?</h3>
+<p>For each budget line: the budget, actual costs to date, costs committed but not yet paid, an estimate to complete and the variance. Estimate at completion = actual + committed + to complete, and variance = budget - estimate at completion, so a negative number is an overrun.</p>
+<h3>How much contingency should a film budget have?</h3>
+<p>It depends on the risk: many budgets use about 10% of the subtotal, more for complex shoots, stunts, weather-exposed locations or a new team. Track overruns against it; in the example, 4,500 of overruns use 61.48% of a 7,320 contingency.</p>
+
+<h2>Build a top sheet in seconds</h2>
+<p>For a quick top sheet, use the free <a href="../tools/film-production-budget-top-sheet-calculator.html">Film Production Budget Top Sheet Calculator</a>. To keep a detailed budget, a top sheet that updates itself and a cost report of actuals, commitments and estimate to complete in one workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="film">Film &amp; Video Production Budget &amp; Cost Report Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The production, rates and overruns are an illustrative example. The figures are an estimate for planning and record-keeping, not financial, tax or legal advice.</p>
+
+<aside class="note"><p>Related: <a href="forecast-project-cost-at-completion-eac-excel.html">forecasting project cost at completion</a>, <a href="home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a budget with quotes and contingency</a>, <a href="budget-vs-actual-variance-analysis-formulas-examples.html">budget vs actual variance analysis</a>, the <a href="../tools/project-cost-forecast-calculator.html">project cost forecast calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
