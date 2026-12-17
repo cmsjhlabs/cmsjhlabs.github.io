@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vending Machine Profit Calculator (Route of up to 15)</title>
+<meta name="description" content="Free vending machine profit calculator: net profit per machine per month, profit per visit, hourly rate, payback months and machines below your target.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/vending-machine-route-profit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Vending Machine Profit Calculator (Route of up to 15) | JH Labs">
+<meta property="og:description" content="Free vending machine profit calculator: net profit per machine per month, profit per visit, hourly rate, payback months and machines below your target.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/vending-machine-route-profit-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Vending Machine Profit Calculator (Route of up to 15)",
+ "url": "https://cmsjhlabs.github.io/tools/vending-machine-route-profit-calculator.html",
+ "description": "Free vending machine profit calculator: net profit per machine per month, profit per visit, hourly rate, payback months and machines below your target.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the profit of one vending machine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the monthly sales and subtract the cost of the stock, the location commission, any fixed fee and the cost of driving to it. A gym snack machine selling 900.00 a month with stock at 45% of sales costs 405.00 in goods, and a 15% commission is 135.00. Four visits of 12 km at 0.30 per km add 14.40 of travel. The net profit is 900.00 - 405.00 - 135.00 - 14.40 = 345.60 a month, or 345.60 / 4 = 86.40 per visit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a good hourly rate for a vending route?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the net profit by the hours spent restocking and collecting. The gym machine takes 4 visits of 30 minutes, 2 hours a month, so it earns 345.60 / 2 = 172.80 an hour. A car wash machine selling 420.00 with 50% goods, 20% commission and a 25.00 fee, visited 4 times at 20 km and 30 minutes, nets 77.00 and earns only 38.50 an hour. Whether that is good depends on what else you could do with the time, so compare machines rather than chase one number."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does a vending machine take to pay for itself?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the machine price by its monthly net profit. A 3,000.00 gym machine netting 345.60 a month pays back in 3,000.00 / 345.60 = 8.7 months. A 2,800.00 car wash machine netting 77.00 takes 2,800.00 / 77.00 = 36.4 months, which is three years. This is an estimate: it assumes sales stay the same and leaves out repairs and stock that expires."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which machines should I move or drop?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Set a target monthly profit and flag the machines below it. With a target of 150.00, the example route of 5 machines nets 1,191.60 a month, but the car wash (77.00) and the apartment lobby (111.00) fall short. Before moving one, try a lower commission, fewer visits or a better product mix: cutting the car wash visits from 4 to 2 saves 12.00 of travel and halves the time."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Vending Machine Profit Calculator</h1>
+<p>See which machines on a vending route earn their keep. Enter up to 15 machines with the monthly sales, the cost of goods as a percentage of sales, the commission paid to the location, any fixed monthly fee, the visits per month, the kilometres and minutes per visit and the price you paid for the machine. Add your cost per kilometre and a target monthly profit. The calculator gives the net profit per machine per month, the profit per visit, the effective hourly rate, the payback months, the machines below your target and the totals for the whole route. It works in any currency, and you can type miles instead of kilometres if your cost is per mile.</p>
+<section class="tool" aria-label="Vending machine route profit calculator">
+<h3>1. Route settings</h3>
+<div class="grid2">
+<div><label for="costPerKm">Vehicle cost per km (fuel, wear, insurance)</label><input id="costPerKm" type="number" min="0" step="any" inputmode="decimal" value="0.3"></div>
+<div><label for="target">Target net profit per machine per month</label><input id="target" type="number" step="any" inputmode="decimal" value="150"></div>
+</div>
+<h3>2. Machines (up to 15)</h3>
+<p class="meta">Sales are the cash and card takings for a month. Cost of goods is the stock cost as a % of sales. Commission is the % of sales paid to the location, and the fixed fee is any flat monthly rent or card-reader fee. Km and minutes are per visit, including the drive. Leave a row empty to skip it.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Machine and location</th><th>Monthly sales</th><th>Cost of goods %</th><th>Commission %</th><th>Fixed fee</th><th>Visits</th><th>Km per visit</th><th>Minutes per visit</th><th>Machine price</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear machines</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oNet">-</b><span id="lNet">Route net profit per month</span></div>
+<div><b id="oVisit">-</b><span id="lVisit">Profit per visit</span></div>
+<div><b id="oHour">-</b><span id="lHour">Effective hourly rate</span></div>
+<div><b id="oPay">-</b><span id="lPay">Payback (months)</span></div>
+<div><b id="oBelow">-</b><span id="lBelow">Machines below target</span></div>
+<div><b id="oBest">-</b><span id="lBest">Best machine</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Machine</th><th>Sales</th><th>Goods</th><th>Commission and fee</th><th>Travel</th><th>Net profit</th><th>Per visit</th><th>Per hour</th><th>Payback months</th><th>Target</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Cost of goods</strong> = sales &times; cost of goods %. <strong>Commission</strong> = sales &times; commission %. <strong>Travel</strong> = visits &times; km per visit &times; cost per km.</li>
+<li><strong>Net profit per machine</strong> = sales &minus; cost of goods &minus; commission &minus; fixed fee &minus; travel, per month.</li>
+<li><strong>Profit per visit</strong> = net profit &divide; visits. <strong>Hourly rate</strong> = net profit &divide; (visits &times; minutes per visit &divide; 60).</li>
+<li><strong>Payback months</strong> = machine price &divide; monthly net profit, shown only when the machine makes a profit. The route payback uses the total of all machine prices.</li>
+<li>A machine is <strong>below target</strong> when its net profit is less than the target you set. The route totals add every machine.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Five machines sell <strong>3,370.00</strong> a month. Goods cost 1,585.00, commissions 479.00, fees 25.00 and 298 km of driving 89.40, which leaves a route net profit of <strong>1,191.60</strong> (35.4% of sales). Twenty visits take 10.17 hours, so the route makes <strong>59.58</strong> per visit and <strong>117.21</strong> an hour. The machines cost 13,800.00 together and pay back in about <strong>11.6</strong> months. The warehouse machine is the best at 407.60 a month, and <strong>2</strong> machines, the car wash (77.00) and the apartment lobby (111.00), are below the 150.00 target.</p>
+<p class="meta">This is an estimate built from the figures you enter. It leaves out repairs, expired stock, card processing fees you have not typed in, tax and the cost of money tied up in stock, and your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep a visit log and monthly totals yourself, read <a href="../posts/how-to-track-vending-machine-route-profit-excel.html">how to track vending machine route profit in Excel</a>. For driving costs, the <a href="fuel-cost-calculator.html">fuel cost calculator</a> helps you set a cost per km, and the <a href="break-even-calculator.html">break-even calculator</a> works for any product.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the profit of one vending machine?</h3>
+<p>Take the monthly sales and subtract the cost of the stock, the location commission, any fixed fee and the cost of driving to it. A gym snack machine selling 900.00 a month with stock at 45% of sales costs 405.00 in goods, and a 15% commission is 135.00. Four visits of 12 km at 0.30 per km add 14.40 of travel. The net profit is 900.00 - 405.00 - 135.00 - 14.40 = 345.60 a month, or 345.60 / 4 = 86.40 per visit.</p>
+<h3>What is a good hourly rate for a vending route?</h3>
+<p>Divide the net profit by the hours spent restocking and collecting. The gym machine takes 4 visits of 30 minutes, 2 hours a month, so it earns 345.60 / 2 = 172.80 an hour. A car wash machine selling 420.00 with 50% goods, 20% commission and a 25.00 fee, visited 4 times at 20 km and 30 minutes, nets 77.00 and earns only 38.50 an hour. Whether that is good depends on what else you could do with the time, so compare machines rather than chase one number.</p>
+<h3>How long does a vending machine take to pay for itself?</h3>
+<p>Divide the machine price by its monthly net profit. A 3,000.00 gym machine netting 345.60 a month pays back in 3,000.00 / 345.60 = 8.7 months. A 2,800.00 car wash machine netting 77.00 takes 2,800.00 / 77.00 = 36.4 months, which is three years. This is an estimate: it assumes sales stay the same and leaves out repairs and stock that expires.</p>
+<h3>Which machines should I move or drop?</h3>
+<p>Set a target monthly profit and flag the machines below it. With a target of 150.00, the example route of 5 machines nets 1,191.60 a month, but the car wash (77.00) and the apartment lobby (111.00) fall short. Before moving one, try a lower commission, fewer visits or a better product mix: cutting the car wash visits from 4 to 2 saves 12.00 of travel and halves the time.</p>
+<p>To log every service visit, cash and card takings, restocks, spoilage and kilometres with profit per machine per month in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="vending">Vending Machine Route Profit Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-vending-machine-route-profit-excel.html">how to track vending machine route profit in Excel</a>, the <a href="lawn-mowing-price-route-profit-calculator.html">lawn mowing route profit calculator</a>, the <a href="market-stall-profit-calculator.html">market stall profit calculator</a>, <a href="../posts/break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="vending-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=VendingCalc,D=C.DEFAULTS,IDS=['costPerKm','target'],OUT=['oNet','oVisit','oHour','oPay','oBelow','oBest'];
+var LBL={costPerKm:'the cost per km (0 or more)',target:'the target profit',machines:'the machines (at least one row)'};
+var COLS=[['n','text','machine and location'],['s','number','monthly sales'],['g','number','cost of goods %'],['c','number','commission %'],['f','number','fixed fee'],['v','number','visits per month'],['k','number','km per visit'],['m','number','minutes per visit'],['p','number','machine price']],KEYS={n:'name',s:'sales',g:'cogs',c:'commission',f:'fee',v:'visits',k:'km',m:'minutes',p:'price'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function mo(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.type=x[1];if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}inp.id=x[0]+i;inp.setAttribute('aria-label','Machine '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={machines:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[KEYS[c[0]]]=$(c[0]+i).value});o.machines.push(x)}return o}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^machine\d/.test(e)?'machine '+e.slice(7)+' (amounts of 0 or more, percentages from 0 to 100, up to 100 visits)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oNet').textContent=f(r.net);$('lNet').textContent=(r.loss?'Route net loss per month (':'Route net profit per month (')+r.count+(r.count===1?' machine, ':' machines, ')+f(r.sales)+' of sales)';
+$('oVisit').textContent=f(r.perVisit);$('lVisit').textContent=r.perVisit==null?'Profit per visit (enter the visits)':'Profit per visit ('+q(r.visits)+' visits a month)';
+$('oHour').textContent=f(r.perHour);$('lHour').textContent=r.perHour==null?'Effective hourly rate (enter the minutes per visit)':'Effective hourly rate ('+q(r.hours)+' hours a month)';
+$('oPay').textContent=mo(r.payback);$('lPay').textContent=r.payback==null?(r.price>0?'Payback months (the route makes no profit)':'Payback months (enter the machine prices)'):'Payback months for '+f(r.price)+' of machines';
+$('oBelow').textContent=r.target==null?'-':String(r.belowCount);$('lBelow').textContent=r.target==null?'Machines below target (enter a target)':'Machines below '+f(r.target)+' a month';
+$('oBest').textContent=f(r.best.net);$('lBest').textContent='Best machine: '+r.best.name;
+r.machines.forEach(function(m){row(tb,[m.name,f(m.sales),f(m.goods),f(m.commission+m.fee),f(m.travel),f(m.net),f(m.perVisit),f(m.perHour),mo(m.payback),r.target==null?'':m.below?'Below':'OK'])});
+row(tf,['Route total',f(r.sales),f(r.goods),f(r.commission+r.fees),f(r.travel),f(r.net),f(r.perVisit),f(r.perHour),mo(r.payback),r.target==null?'':r.belowCount+' below'],true);
+$('note').textContent=(r.belowCount?'Below target: '+r.below.join(', ')+'. ':'')+(r.count>1?'Lowest: '+r.worst.name+' at '+f(r.worst.net)+' a month. ':'')+'Driving '+q(r.km)+' km a month costs '+f(r.travel)+'. Over a year at this rate the route would net about '+f(r.year.net)+'. This is an estimate from the figures you entered.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.machines||[])[i]||{};COLS.forEach(function(c){var val=x[KEYS[c[0]]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({machines:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

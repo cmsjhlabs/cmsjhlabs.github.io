@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Childcare Fees and Attendance in Excel</title>
+<meta name="description" content="Track home daycare fees and attendance in Excel: a daily register, weekly fees with sibling discounts and late pickup fees, monthly invoices and balances.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-childcare-fees-attendance-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Childcare Fees and Attendance in Excel | JH Labs">
+<meta property="og:description" content="Track home daycare fees and attendance in Excel: a daily register, weekly fees with sibling discounts and late pickup fees, monthly invoices and balances.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-childcare-fees-attendance-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Childcare Fees and Attendance in Excel",
+ "description": "Track home daycare fees and attendance in Excel: a daily register, weekly fees with sibling discounts and late pickup fees, monthly invoices and balances.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-childcare-fees-attendance-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What sheets does a childcare fee tracker need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Four is enough: Settings (rates, discount, late fee, closure weeks), Children (one row per child with family code, care type and booked days), Register (one row per child per day with arrival, departure and late minutes) and Fees (weekly or monthly fees, payments and balance per family). Keep the rates in Settings so a price change is one edit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I apply a sibling discount in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count how many times the family code has appeared so far with an expanding range: =IF(COUNTIF($B$2:B2,B2)>1,Settings!$B$4,0) gives the discount % for the second and later child. Multiply the base fee by it. For Leo, booked 3 full days at 60, that is 180 x 10% = 18 off, so he pays 162 a week."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I charge late pickup in 15-minute blocks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Round the late minutes up to whole blocks with CEILING or ROUNDUP: =ROUNDUP(F2/15,0)*Settings!$B$5. Twenty late minutes is ROUNDUP(20/15,0) = 2 blocks, which at 5 a block is 10. Ten minutes is 1 block, 5. Record the minutes on the register each day, then total them per child per week with SUMIFS."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should monthly fees be weekly x 4 or weekly x 52 / 12?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weekly x 52 / 12 bills every month the same and adds up to the full year: 162 a week is 702 a month. Weekly x 4 undercharges by about four weeks a year. If you do not charge for closure weeks, either take them off the yearly total before dividing by 12 or credit them in the months they fall. Either way, it is an estimate until payments come in."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Childcare Fees and Attendance in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Running a home daycare means two kinds of record: who was there each day, and what each family owes. Keeping them in one Excel workbook lets the register feed the fees, so sibling discounts, half days, hourly children and late pickups are charged the same way every time. This guide builds the workbook step by step and checks it against a worked example with six children.</p>
+
+<aside class="note"><p><strong>Just want the numbers?</strong> The free <a href="../tools/home-daycare-childcare-fee-calculator.html">Home Daycare Childcare Fee Calculator</a> takes up to 10 children and gives weekly and monthly fees per child and family, sibling discounts, late fees and a yearly income estimate.</p></aside>
+
+<h2>The example</h2>
+<p>A childminder charges <strong>60</strong> for a full day, <strong>35</strong> for a half day and <strong>8</strong> an hour for hourly care. The second and later child from a family gets <strong>10%</strong> off, late pickups cost <strong>5</strong> per started 15 minutes, and the setting closes for <strong>2 weeks</strong> a year without charging. Six children from four families (codes A to D) attend. The names are made up.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<pre><code>B1  Full-day rate:        60
+B2  Half-day rate:        35
+B3  Hourly rate:          8
+B4  Sibling discount:     10%
+B5  Late fee per 15 min:  5
+B6  Weeks per year:       52
+B7  Closure weeks:        2</code></pre>
+<p>Protect the sheet once it is set up so a stray click does not change a rate; <a href="excel-lock-cells-protect-sheet-formulas.html">locking cells and protecting a sheet</a> shows how.</p>
+
+<h2>Step 2: the Children sheet</h2>
+<p>One row per child: A name, B family code, C care type, D booked days per week and E hours per day (hourly children only). Make column C a drop-down with the list <code>Full day,Half day,Hourly</code> so the formulas always see the same words (see <a href="excel-drop-down-list-data-validation.html">drop-down lists with data validation</a>). List the child who pays the full fee first in each family. Then add the fee columns:</p>
+<pre><code>F2  Base fee:   =IF(C2="Full day",D2*Settings!$B$1,IF(C2="Half day",D2*Settings!$B$2,D2*E2*Settings!$B$3))
+G2  Discount:   =IF(COUNTIF($B$2:B2,B2)&gt;1,ROUND(F2*Settings!$B$4,2),0)
+H2  Base weekly:=F2-G2</code></pre>
+<p>The expanding range <code>$B$2:B2</code> is the trick in G2: on Leo's row it counts family A twice, so he is a sibling, while Mia, listed above him, is counted once and pays the full fee.</p>
+
+<h2>Step 3: the daily register</h2>
+<p>On a <code>Register</code> sheet, add one row per child per day they attend: A date, B child, C arrival, D departure, E agreed pickup time and F late minutes. Calculate the late minutes rather than typing them:</p>
+<pre><code>F2  Late minutes: =MAX(0,ROUND((D2-E2)*1440,0))
+G2  Hours:        =ROUND((D2-C2)*24,2)</code></pre>
+<p>Times in Excel are fractions of a day, so multiplying by 1,440 gives minutes and by 24 gives hours. Ava was collected at 12:45 and 12:35 against a 12:30 pickup, so the register shows 15 and 5 late minutes, 20 for the week. The register also gives you attendance: <code>=COUNTIFS(Register!B:B,A2,Register!A:A,"&gt;="&amp;$J$1,Register!A:A,"&lt;"&amp;$J$1+7)</code> counts the days a child attended in the week starting in J1. Compare it with the booked days to spot absences, or follow <a href="how-to-calculate-attendance-percentage-excel.html">how to calculate attendance percentage in Excel</a> for a percentage.</p>
+
+<h2>Step 4: late fees from the register</h2>
+<p>Back on the Children sheet, total each child's late minutes for the week and turn them into a fee:</p>
+<pre><code>I2  Late minutes: =SUMIFS(Register!F:F,Register!B:B,A2,Register!A:A,"&gt;="&amp;$J$1,Register!A:A,"&lt;"&amp;$J$1+7)
+J2  Late fee:     =ROUNDUP(I2/15,0)*Settings!$B$5
+K2  Weekly fee:   =H2+J2
+L2  Monthly fee:  =ROUND(K2*52/12,2)</code></pre>
+<p>ROUNDUP charges each started block: 20 minutes becomes 2 blocks and 10. Late fees are added after the discount, so they are never discounted. The <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding guide</a> covers CEILING and MROUND if you bill in other steps.</p>
+
+<h2>Step 5: check the example by hand</h2>
+<table>
+<thead><tr><th>Child</th><th>Family</th><th>Care</th><th>Base</th><th>Discount</th><th>Late</th><th>Weekly</th><th>Monthly</th></tr></thead>
+<tbody>
+<tr><td>Mia</td><td>A</td><td>5 full days</td><td>300.00</td><td>-</td><td>-</td><td>300.00</td><td>1,300.00</td></tr>
+<tr><td>Leo</td><td>A</td><td>3 full days</td><td>180.00</td><td>18.00</td><td>-</td><td>162.00</td><td>702.00</td></tr>
+<tr><td>Ava</td><td>B</td><td>5 half days</td><td>175.00</td><td>-</td><td>10.00</td><td>185.00</td><td>801.67</td></tr>
+<tr><td>Noah</td><td>C</td><td>4 days x 6 h</td><td>192.00</td><td>-</td><td>-</td><td>192.00</td><td>832.00</td></tr>
+<tr><td>Ella</td><td>C</td><td>2 half days</td><td>70.00</td><td>7.00</td><td>-</td><td>63.00</td><td>273.00</td></tr>
+<tr><td>Sam</td><td>D</td><td>2 full days</td><td>120.00</td><td>-</td><td>5.00</td><td>125.00</td><td>541.67</td></tr>
+</tbody>
+</table>
+<p>Noah is the hourly child: 4 &times; 6 &times; 8 = 192. Ella is the second child in family C, so her 70 drops by 7 to 63. Sam was 10 minutes late, one block, 5. The base fees add up to 1,037, discounts to 25 and late fees to 15, so the week brings in 1,037 &minus; 25 + 15 = <strong>1,027</strong>.</p>
+
+<h2>Step 6: family totals, invoices and balances</h2>
+<p>Families pay, not children, so total by family code on a <code>Fees</code> sheet with one row per family:</p>
+<pre><code>B2  Weekly fee:   =SUMIFS(Children!K:K,Children!B:B,A2)
+C2  Monthly fee:  =ROUND(B2*52/12,2)
+D2  Paid:         =SUMIFS(Payments!C:C,Payments!B:B,A2)
+E2  Balance:      =C2-D2</code></pre>
+<p>Family A pays 300 + 162 = <strong>462</strong> a week, 2,002 a month; family B 185 (801.67); family C 192 + 63 = 255 (1,105.00); family D 125 (541.67). Log every payment on a <code>Payments</code> sheet and the balance shows who is behind. If families pay late regularly, an <a href="accounts-receivable-aging-report-excel.html">aging report</a> shows how long each amount has been owed.</p>
+
+<h2>Step 7: yearly income</h2>
+<p>On the Settings sheet, estimate the year from the weekly total and the open weeks:</p>
+<pre><code>B9   Weekly fees:      =SUM(Fees!B:B)
+B10  Monthly fees:     =ROUND(B9*52/12,2)
+B11  Yearly estimate:  =B9*(B6-B7)
+B12  Avg per child:    =ROUND(B9/COUNTA(Children!A2:A11),2)</code></pre>
+<p>For the example: 1,027 a week, <strong>4,450.33</strong> a month when billed evenly, and 1,027 &times; 50 = <strong>51,350</strong> for the year, which averages 4,279.17 a month once the two closure weeks are taken out. The average child pays 1,027 &divide; 6 = <strong>171.17</strong> a week. Treat this as an estimate of fee income, not profit: food, supplies, insurance and tax come out of it, and <a href="freelance-income-tax-set-aside-excel.html">setting aside money for tax</a> is worth doing every month.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Billing months as four weeks.</strong> Weekly &times; 4 loses about four weeks of fees a year. Use 52 &divide; 12.</li>
+<li><strong>Discounting late fees.</strong> Apply the sibling discount to the base fee only.</li>
+<li><strong>Changing old rates.</strong> When fees rise, start a new rate from a date rather than overwriting the old one, or past months will change.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What sheets does a childcare fee tracker need?</h3>
+<p>Four is enough: Settings (rates, discount, late fee, closure weeks), Children (one row per child with family code, care type and booked days), Register (one row per child per day with arrival, departure and late minutes) and Fees (weekly or monthly fees, payments and balance per family). Keep the rates in Settings so a price change is one edit.</p>
+<h3>How do I apply a sibling discount in Excel?</h3>
+<p>Count how many times the family code has appeared so far with an expanding range: =IF(COUNTIF($B$2:B2,B2)&gt;1,Settings!$B$4,0) gives the discount % for the second and later child. Multiply the base fee by it. For Leo, booked 3 full days at 60, that is 180 x 10% = 18 off, so he pays 162 a week.</p>
+<h3>How do I charge late pickup in 15-minute blocks?</h3>
+<p>Round the late minutes up to whole blocks with CEILING or ROUNDUP: =ROUNDUP(F2/15,0)*Settings!$B$5. Twenty late minutes is ROUNDUP(20/15,0) = 2 blocks, which at 5 a block is 10. Ten minutes is 1 block, 5. Record the minutes on the register each day, then total them per child per week with SUMIFS.</p>
+<h3>Should monthly fees be weekly x 4 or weekly x 52 / 12?</h3>
+<p>Weekly x 52 / 12 bills every month the same and adds up to the full year: 162 a week is 702 a month. Weekly x 4 undercharges by about four weeks a year. If you do not charge for closure weeks, either take them off the yearly total before dividing by 12 or credit them in the months they fall. Either way, it is an estimate until payments come in.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To test a week of bookings without building the workbook, use the free <a href="../tools/home-daycare-childcare-fee-calculator.html">Home Daycare Childcare Fee Calculator</a>. To keep a daily register, fees, payments and balances for every family in one place, the <a href="https://jhlabs.gumroad.com/" data-product="daycare">Home Daycare &amp; Childcare Fees and Attendance Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The children, families, rates and times are an illustrative example. Income figures are estimates before costs and tax; check the rules on fees, ratios and records where you live.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-attendance-percentage-excel.html">how to calculate attendance percentage in Excel</a>, <a href="how-to-track-tutoring-lessons-payments-package-hours-excel.html">how to track tutoring lessons and payments in Excel</a>, <a href="customer-order-tracker-excel-deposits-balances.html">tracking deposits and balances</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS examples</a>, the <a href="../tools/attendance-percentage-calculator.html">attendance percentage calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

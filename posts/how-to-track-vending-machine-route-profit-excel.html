@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Vending Machine Route Profit in Excel</title>
+<meta name="description" content="Track a vending route in Excel: a visit log, monthly sales, stock cost, commission and travel per machine, profit per visit, hourly rate and payback months.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-vending-machine-route-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Vending Machine Route Profit in Excel | JH Labs">
+<meta property="og:description" content="Track a vending route in Excel: a visit log, monthly sales, stock cost, commission and travel per machine, profit per visit, hourly rate and payback months.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-vending-machine-route-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Vending Machine Route Profit in Excel",
+ "description": "Track a vending route in Excel: a visit log, monthly sales, stock cost, commission and travel per machine, profit per visit, hourly rate and payback months.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-vending-machine-route-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What Excel formula gives the monthly sales for one machine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a Month column to the visit log with =DATE(YEAR(A2),MONTH(A2),1) and a Sales column with =C2+D2 for cash plus card. Then total one machine for one month with =SUMIFS(Visits!I:I,Visits!B:B,$A5,Visits!H:H,$B$3), where A5 is the machine ID and B3 is the first day of the month. In the example the gym machine took 900.00 in November 2026."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include commission and driving costs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Commission is a percentage of sales, so use =ROUND(E5*B5,2): 900.00 x 15% = 135.00 for the gym. Driving is the kilometres logged for that machine times your cost per km, =ROUND(I5*$B$1,2): 48 km x 0.30 = 14.40. The net profit is then =E5-G5-H5-C5-J5, which is 900.00 - 405.00 - 135.00 - 0.00 - 14.40 = 345.60."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the best and worst machine on the route?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use INDEX and MATCH on the net profit column: =INDEX(A5:A19,MATCH(MAX(K5:K19),K5:K19,0)) returns the best machine and the same formula with MIN returns the worst. In the example that is the warehouse break room at 407.60 and the car wash at 77.00. RANK(K5,$K$5:$K$19) gives each machine its place."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I flag machines below a target profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the target in B2 and use =IF(K5=\"\",\"\",IF(K5<$B$2,\"Below\",\"OK\")), then count them with =COUNTIF(P5:P19,\"Below\"). With a target of 150.00, two machines are flagged: the car wash at 77.00 and the apartment lobby at 111.00. Add a conditional format with the rule =$P5=\"Below\" so they stand out."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Vending Machine Route Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A vending route looks simple from the outside: fill the machines, collect the money, repeat. The profit hides in the details. One machine can bring in the most cash and still earn the least once the location takes its commission and you count the drive. A spreadsheet that logs every service visit and rolls it up by machine and month shows which machines pay for your time, which ones to renegotiate or move, and how long each machine takes to pay for itself. This guide builds that sheet in Excel with formulas you can copy and a worked example you can check by hand.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/vending-machine-route-profit-calculator.html">Vending Machine Profit Calculator</a> takes up to 15 machines and gives the net profit per machine per month, the profit per visit, the hourly rate, payback months and the machines below your target.</p></aside>
+
+<h2>The example</h2>
+<p>A part-time operator runs <strong>5</strong> machines: a snack machine in a gym foyer, a drinks machine in an office, a combo machine at a car wash, one in an apartment lobby and one in a warehouse break room. Each location takes a commission on sales, and the car wash also charges a fixed fee of 25.00 a month. The car costs about <strong>0.30</strong> per km to run, and the operator wants every machine to net at least <strong>150.00</strong> a month. The figures are for November 2026, in one currency, and are an illustrative example.</p>
+
+<h2>Step 1: a sheet for each machine</h2>
+<p>On a sheet called Summary, put the cost per km in B1, the target monthly profit in B2 and the first day of the month you are looking at in B3, for example 2026-11-01. Headers go in row 4 and one machine per row from row 5: A the machine ID, B the commission %, C the fixed monthly fee and D the price you paid for the machine.</p>
+<table>
+<thead><tr><th>Machine</th><th>Commission</th><th>Fixed fee</th><th>Machine price</th></tr></thead>
+<tbody>
+<tr><td>Gym foyer snack</td><td>15%</td><td>0.00</td><td>3,000.00</td></tr>
+<tr><td>Office drinks</td><td>10%</td><td>0.00</td><td>2,500.00</td></tr>
+<tr><td>Car wash combo</td><td>20%</td><td>25.00</td><td>2,800.00</td></tr>
+<tr><td>Apartment lobby</td><td>10%</td><td>0.00</td><td>2,000.00</td></tr>
+<tr><td>Warehouse break room</td><td>15%</td><td>0.00</td><td>3,500.00</td></tr>
+</tbody>
+</table>
+
+<h2>Step 2: the visit log</h2>
+<p>On a sheet called Visits, log every service visit on its own row: A the date, B the machine (use Data Validation with a list pointing at Summary!A5:A19 so the names always match), C the cash collected, D the card sales, E the cost of the stock you put in, F the kilometres driven for that visit and G the minutes it took, including the drive. Then add two helper columns:</p>
+<pre><code>H2  Month:  =DATE(YEAR(A2),MONTH(A2),1)
+I2  Sales:  =C2+D2</code></pre>
+<p>Copy them down the whole log. The month column turns any date into the first of its month, so one SUMIFS can pick out a whole month. In November the gym machine had 4 visits of 12 km and 30 minutes each, and its cash and card sales came to 900.00, with 405.00 of stock put back in.</p>
+
+<h2>Step 3: sales, visits and costs per machine</h2>
+<pre><code>E5  Sales:       =SUMIFS(Visits!I:I,Visits!B:B,$A5,Visits!H:H,$B$3)
+F5  Visits:      =COUNTIFS(Visits!B:B,$A5,Visits!H:H,$B$3)
+G5  Stock cost:  =SUMIFS(Visits!E:E,Visits!B:B,$A5,Visits!H:H,$B$3)
+H5  Commission:  =ROUND(E5*B5,2)
+I5  Km:          =SUMIFS(Visits!F:F,Visits!B:B,$A5,Visits!H:H,$B$3)
+J5  Travel:      =ROUND(I5*$B$1,2)</code></pre>
+<p>For the gym machine that gives sales of <strong>900.00</strong>, 4 visits, stock of 405.00 (45% of sales), a commission of 900.00 &times; 15% = <strong>135.00</strong>, 48 km and 48 &times; 0.30 = <strong>14.40</strong> of travel. Counting the stock you put in each month is a fair stand-in for the cost of what was sold, as long as you keep roughly the same amount in each machine.</p>
+
+<h2>Step 4: net profit, per visit and per hour</h2>
+<pre><code>K5  Net profit:  =E5-G5-H5-C5-J5
+L5  Per visit:   =IF(F5&gt;0,ROUND(K5/F5,2),"")
+M5  Minutes:     =SUMIFS(Visits!G:G,Visits!B:B,$A5,Visits!H:H,$B$3)
+N5  Per hour:    =IF(M5&gt;0,ROUND(K5/(M5/60),2),"")</code></pre>
+<p>The gym machine nets 900.00 &minus; 405.00 &minus; 135.00 &minus; 0.00 &minus; 14.40 = <strong>345.60</strong>, which is 86.40 a visit and, over 120 minutes, <strong>172.80</strong> an hour. Here is the whole route:</p>
+<table>
+<thead><tr><th>Machine</th><th>Sales</th><th>Net profit</th><th>Per visit</th><th>Per hour</th></tr></thead>
+<tbody>
+<tr><td>Gym foyer snack</td><td>900.00</td><td>345.60</td><td>86.40</td><td>172.80</td></tr>
+<tr><td>Office drinks</td><td>650.00</td><td>250.40</td><td>62.60</td><td>150.24</td></tr>
+<tr><td>Car wash combo</td><td>420.00</td><td>77.00</td><td>19.25</td><td>38.50</td></tr>
+<tr><td>Apartment lobby</td><td>300.00</td><td>111.00</td><td>55.50</td><td>111.00</td></tr>
+<tr><td>Warehouse break room</td><td>1,100.00</td><td>407.60</td><td>67.93</td><td>116.46</td></tr>
+</tbody>
+</table>
+<p>The car wash sells more than the apartment lobby but earns less, because it pays a 20% commission, a 25.00 fee and 24.00 of travel for 80 km of driving.</p>
+
+<h2>Step 5: payback and the target flag</h2>
+<pre><code>O5  Payback months:  =IF(AND(D5&gt;0,K5&gt;0),ROUND(D5/K5,1),"")
+P5  Target:          =IF(K5="","",IF(K5&lt;$B$2,"Below","OK"))</code></pre>
+<p>The gym machine cost 3,000.00 and pays back in 3,000.00 &divide; 345.60 = <strong>8.7</strong> months. The car wash machine needs 2,800.00 &divide; 77.00 = <strong>36.4</strong> months, three years at today's sales. With a target of 150.00 it shows <strong>Below</strong>, and so does the apartment lobby at 111.00. Payback is an estimate: it assumes this month repeats and leaves out repairs.</p>
+
+<h2>Step 6: route totals</h2>
+<pre><code>Total net:       =SUM(K5:K19)
+Per visit:       =IF(SUM(F5:F19)&gt;0,ROUND(SUM(K5:K19)/SUM(F5:F19),2),"")
+Per hour:        =IF(SUM(M5:M19)&gt;0,ROUND(SUM(K5:K19)/(SUM(M5:M19)/60),2),"")
+Route payback:   =IF(SUM(K5:K19)&gt;0,ROUND(SUM(D5:D19)/SUM(K5:K19),1),"")
+Best machine:    =INDEX(A5:A19,MATCH(MAX(K5:K19),K5:K19,0))
+Below target:    =COUNTIF(P5:P19,"Below")</code></pre>
+<p>The five machines sell 3,370.00. Stock costs 1,585.00, commissions 479.00, fees 25.00 and 298 km of driving 89.40, which leaves a route net profit of <strong>1,191.60</strong>, or 35.4% of sales. The 20 visits took 610 minutes, so the route makes <strong>59.58</strong> per visit and <strong>117.21</strong> an hour. Together the machines cost 13,800.00 and pay back in about <strong>11.6</strong> months.</p>
+
+<h2>What to do with the numbers</h2>
+<ul>
+<li><strong>Renegotiate before you move.</strong> If the car wash cut its commission to 10%, the machine would net 119.00, still short of the target but much closer.</li>
+<li><strong>Visit less often where you can.</strong> Two visits a month to the car wash instead of four would save 12.00 of driving and an hour of time.</li>
+<li><strong>Watch the trend.</strong> Copy the Summary sheet for each month, or change B3, and chart the net profit per machine over time.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out the drive.</strong> Travel and time are real costs, and they hit far-away machines hardest.</li>
+<li><strong>Counting card fees twice.</strong> If card sales are paid out after the reader fee, log the amount you receive and do not add the fee again as a cost.</li>
+<li><strong>Typing machine names freehand.</strong> "Gym " with a space will not match; use a dropdown.</li>
+<li><strong>Judging by sales alone.</strong> The machine with the most cash is not always the most profitable one.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What Excel formula gives the monthly sales for one machine?</h3>
+<p>Add a Month column to the visit log with =DATE(YEAR(A2),MONTH(A2),1) and a Sales column with =C2+D2 for cash plus card. Then total one machine for one month with =SUMIFS(Visits!I:I,Visits!B:B,$A5,Visits!H:H,$B$3), where A5 is the machine ID and B3 is the first day of the month. In the example the gym machine took 900.00 in November 2026.</p>
+<h3>How do I include commission and driving costs?</h3>
+<p>Commission is a percentage of sales, so use =ROUND(E5*B5,2): 900.00 x 15% = 135.00 for the gym. Driving is the kilometres logged for that machine times your cost per km, =ROUND(I5*$B$1,2): 48 km x 0.30 = 14.40. The net profit is then =E5-G5-H5-C5-J5, which is 900.00 - 405.00 - 135.00 - 0.00 - 14.40 = 345.60.</p>
+<h3>How do I find the best and worst machine on the route?</h3>
+<p>Use INDEX and MATCH on the net profit column: =INDEX(A5:A19,MATCH(MAX(K5:K19),K5:K19,0)) returns the best machine and the same formula with MIN returns the worst. In the example that is the warehouse break room at 407.60 and the car wash at 77.00. RANK(K5,$K$5:$K$19) gives each machine its place.</p>
+<h3>How do I flag machines below a target profit?</h3>
+<p>Put the target in B2 and use =IF(K5="","",IF(K5&lt;$B$2,"Below","OK")), then count them with =COUNTIF(P5:P19,"Below"). With a target of 150.00, two machines are flagged: the car wash at 77.00 and the apartment lobby at 111.00. Add a conditional format with the rule =$P5="Below" so they stand out.</p>
+<h2>Check the numbers in seconds</h2>
+<p>To try other commissions, visit counts or driving costs without building the sheet, use the free <a href="../tools/vending-machine-route-profit-calculator.html">Vending Machine Profit Calculator</a>. To log every service visit, cash and card takings, restocks, spoilage and kilometres with profit per machine per month in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="vending">Vending Machine Route Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The machines and figures are an illustrative example. Profits and payback periods here are estimates for planning; they leave out tax, repairs and stock that expires before it sells.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">pricing lawn mowing jobs and planning routes in Excel</a>, <a href="how-to-track-market-stall-craft-fair-sales-excel.html">tracking market stall sales in Excel</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="business-expense-mileage-tracker-excel-tax-time.html">a business expense and mileage tracker</a>, the <a href="../tools/fuel-cost-calculator.html">fuel cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

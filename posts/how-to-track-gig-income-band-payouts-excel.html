@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Gig Income and Band Payouts in Excel</title>
+<meta name="description" content="Track gig income and band payouts in Excel: a gig log with fees, door share, merch, travel and agent fees, net to split, member payouts and pay per hour.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-gig-income-band-payouts-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Gig Income and Band Payouts in Excel | JH Labs">
+<meta property="og:description" content="Track gig income and band payouts in Excel: a gig log with fees, door share, merch, travel and agent fees, net to split, member payouts and pay per hour.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-gig-income-band-payouts-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Gig Income and Band Payouts in Excel",
+ "description": "Track gig income and band payouts in Excel: a gig log with fees, door share, merch, travel and agent fees, net to split, member payouts and pay per hour.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-gig-income-band-payouts-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What columns does a gig income spreadsheet need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One row per gig with: date, venue, fee, door takings, door share %, merch sales, merch cost, tips, expenses, km, agent fee %, gig hours and travel hours. Then formula columns for the door share, agent fee, travel cost, gross, costs and net. Keep the cost per km and the member split on a Settings sheet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I split gig money by percentage in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put each member's split % on a Settings sheet and multiply the net by it: =ROUND(Gigs!$S2*Settings!B5,2). Add a check cell, =SUM(Settings!B5:B8), and a warning: =IF(ROUND(SUM(Settings!B5:B8),4)<>1,\"Split must total 100%\",\"\"). With 30/25/25/20 the 668 net becomes 200.40, 167.00, 167.00 and 133.60."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track mileage for gigs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log the round-trip km on each gig row and multiply by a cost per km in Settings: =ROUND(L2*Settings!$B$1,2). For 160 km at 0.35 that is 56.00. The yearly total, =SUM(Gigs!P:P), is useful at tax time; check the rate and rules that apply to you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which gigs are worth playing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a net per member per hour column: =IF((M2+N2)>0,ROUND(S2/Settings!$B$3/(M2+N2),2),\"\"). The example earns 668 / 4 / 8 = 20.88 an hour. Sort or filter by it to compare venues, and remember rehearsal time is not included, so it is an estimate."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Gig Income and Band Payouts in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A gig can look like a good night when the fee is 300 and the door does well, but by the time the agent, the van, the merch stock and the food are paid, each player may take home much less. A simple Excel gig log shows the real number for every show, splits it fairly between members and tells you which gigs pay best per hour. This guide builds one and checks it against a worked example.</p>
+
+<aside class="note"><p><strong>Just want the split?</strong> The free <a href="../tools/band-gig-payout-calculator.html">Band Gig Payout Calculator</a> turns one gig's fee, door share, merch, tips, travel and agent fee into the net to split, each member's payout and pay per hour.</p></aside>
+
+<h2>The example</h2>
+<p>A four-piece band (the names are made up) plays a club show for a <strong>300</strong> guarantee plus <strong>70%</strong> of a <strong>500</strong> door. They sell <strong>240</strong> of shirts and CDs that cost <strong>96</strong> to make, collect <strong>40</strong> in tips, spend <strong>45</strong> on food and parking and drive a <strong>160 km</strong> round trip. Their agent takes <strong>10%</strong> of the fee and door share. The night takes <strong>5 hours</strong> from load-in to load-out plus <strong>3 hours</strong> of driving.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<pre><code>B1  Cost per km:   0.35
+B3  Members:       4
+A5:B8  Member and split %:  Jess 30%, Marco 25%, Priya 25%, Tom 20%
+B9  Split check:   =SUM(B5:B8)</code></pre>
+<p>Use a cost per km that reflects fuel and wear on the vehicle, and agree it with whoever drives. If the band splits equally, set every split % to 25% and the same formulas work.</p>
+
+<h2>Step 2: the gig log</h2>
+<p>On a <code>Gigs</code> sheet, one row per show. Input columns: A date, B venue, C fee, D door takings, E door share %, F merch sales, G merch cost, H tips, I expenses, J agent fee %, K status, L km, M gig hours, N travel hours. Then the formulas:</p>
+<pre><code>O2  Door share:  =ROUND(D2*E2,2)
+P2  Travel:      =ROUND(L2*Settings!$B$1,2)
+Q2  Agent fee:   =ROUND((C2+O2)*J2,2)
+R2  Gross:       =C2+O2+F2+H2
+S2  Net:         =R2-G2-I2-P2-Q2</code></pre>
+<p>The agent fee in Q2 is charged on the fee and the door share only, which is the usual arrangement; if your agent also takes a cut of merch, add F2 inside the brackets. Turn the range into a table with Ctrl+T so new gigs copy the formulas (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>).</p>
+
+<h2>Step 3: check the example by hand</h2>
+<table>
+<thead><tr><th>Line</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Gig fee</td><td>300.00</td></tr>
+<tr><td>Door share (500 x 70%)</td><td>350.00</td></tr>
+<tr><td>Merch sales</td><td>240.00</td></tr>
+<tr><td>Tips</td><td>40.00</td></tr>
+<tr><td><strong>Gross takings</strong></td><td><strong>930.00</strong></td></tr>
+<tr><td>Merch stock cost</td><td>-96.00</td></tr>
+<tr><td>Expenses on the night</td><td>-45.00</td></tr>
+<tr><td>Travel (160 km x 0.35)</td><td>-56.00</td></tr>
+<tr><td>Agent fee (650 x 10%)</td><td>-65.00</td></tr>
+<tr><td><strong>Net to split</strong></td><td><strong>668.00</strong></td></tr>
+</tbody>
+</table>
+<p>Merch made 240 &minus; 96 = 144, more than a third of the fee, which is why it is worth tracking separately. The agent fee is 10% of 300 + 350, not of the whole 930.</p>
+
+<h2>Step 4: member payouts</h2>
+<p>On a <code>Payouts</code> sheet, put the gig date in A2 and one column per member. Look up the net and multiply by each split:</p>
+<pre><code>B2  Net:    =XLOOKUP(A2,Gigs!A:A,Gigs!S:S)
+C2  Jess:   =ROUND($B2*Settings!$B$5,2)
+D2  Marco:  =ROUND($B2*Settings!$B$6,2)
+G2  Check:  =B2-SUM(C2:F2)</code></pre>
+<p>On the equal split each member gets 668 &divide; 4 = <strong>167.00</strong>. On the custom 30/25/25/20 split, Jess gets 668 &times; 30% = <strong>200.40</strong>, Marco and Priya 167.00 each and Tom <strong>133.60</strong>. The check column catches rounding: when a net does not divide evenly, a cent or two is left over, so decide who absorbs it, for example the band fund. Guard against a split that does not add up with <code>=IF(ROUND(Settings!B9,4)&lt;&gt;1,"Split must total 100%","")</code> next to the table.</p>
+
+<h2>Step 5: pay per hour and the year</h2>
+<p>Add a column to the gig log for the net per member per hour:</p>
+<pre><code>T2  Per member per hour: =IF((M2+N2)&gt;0,ROUND(S2/Settings!$B$3/(M2+N2),2),"")</code></pre>
+<p>For the example, 668 &divide; 4 &divide; 8 = <strong>20.88</strong> an hour. A local show with a 150 fee and 20 km of driving may pay more per hour than a bigger out-of-town gig, and this column makes that visible. For a yearly summary, use SUMIFS on the date:</p>
+<pre><code>=SUMIFS(Gigs!S:S,Gigs!A:A,"&gt;="&amp;DATE(2026,1,1),Gigs!A:A,"&lt;"&amp;DATE(2027,1,1))</code></pre>
+<p>Total the travel column for the year as well; a mileage record is useful at tax time, as the <a href="business-expense-mileage-tracker-excel-tax-time.html">expense and mileage tracker guide</a> explains. Use the status column (Booked, Played, Paid) and a <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with two criteria</a> to see money still owed by venues.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Splitting the gross.</strong> Pay costs first, then split the net, or the driver ends up paying for the fuel.</li>
+<li><strong>Forgetting merch stock.</strong> Shirts sold were paid for earlier; count their cost against the sales.</li>
+<li><strong>Leaving out travel time.</strong> A two-hour drive each way halves the hourly pay of a short set.</li>
+<li><strong>Paying members before the venue pays.</strong> Mark each gig Booked, Played or Paid, and only pay out once the money is in, or keep a small band float for the gap.</li>
+<li><strong>Not agreeing the split in advance.</strong> Write down the split % and the cost per km before the tour starts, so nobody argues over it at two in the morning.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What columns does a gig income spreadsheet need?</h3>
+<p>One row per gig with: date, venue, fee, door takings, door share %, merch sales, merch cost, tips, expenses, km, agent fee %, gig hours and travel hours. Then formula columns for the door share, agent fee, travel cost, gross, costs and net. Keep the cost per km and the member split on a Settings sheet.</p>
+<h3>How do I split gig money by percentage in Excel?</h3>
+<p>Put each member's split % on a Settings sheet and multiply the net by it: =ROUND(Gigs!$S2*Settings!B5,2). Add a check cell, =SUM(Settings!B5:B8), and a warning: =IF(ROUND(SUM(Settings!B5:B8),4)&lt;&gt;1,"Split must total 100%",""). With 30/25/25/20 the 668 net becomes 200.40, 167.00, 167.00 and 133.60.</p>
+<h3>How do I track mileage for gigs?</h3>
+<p>Log the round-trip km on each gig row and multiply by a cost per km in Settings: =ROUND(L2*Settings!$B$1,2). For 160 km at 0.35 that is 56.00. The yearly total, =SUM(Gigs!P:P), is useful at tax time; check the rate and rules that apply to you.</p>
+<h3>How do I see which gigs are worth playing?</h3>
+<p>Add a net per member per hour column: =IF((M2+N2)&gt;0,ROUND(S2/Settings!$B$3/(M2+N2),2),""). The example earns 668 / 4 / 8 = 20.88 an hour. Sort or filter by it to compare venues, and remember rehearsal time is not included, so it is an estimate.</p>
+
+<h2>Split a gig in seconds</h2>
+<p>To work out one night's payouts without building the sheet, use the free <a href="../tools/band-gig-payout-calculator.html">Band Gig Payout Calculator</a>. To log every gig, payment, mileage claim and member payout across the year, the <a href="https://jhlabs.gumroad.com/" data-product="gig">Musician &amp; Performer Gig Income Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The band, venue and amounts are an illustrative example. Payouts are estimates before tax; check your own agreements and the tax rules where you live.</p>
+
+<aside class="note"><p>Related: <a href="split-trip-expenses-who-owes-whom.html">splitting trip expenses: who owes whom</a>, <a href="how-to-split-tip-pool-excel-hours-points.html">how to split a tip pool in Excel</a>, <a href="how-to-calculate-mileage-per-diem-reimbursement.html">how to calculate mileage reimbursement</a>, <a href="freelance-income-tax-set-aside-excel.html">how much tax to set aside</a>, the <a href="../tools/trip-expense-split-calculator.html">trip expense split calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

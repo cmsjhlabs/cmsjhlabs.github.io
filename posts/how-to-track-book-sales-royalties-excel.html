@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Book Sales and Royalties in Excel</title>
+<meta name="description" content="Track book sales and royalties in Excel: royalty per copy by format, print costs, page reads, ad ROI, net income and when a book earns back its costs.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-book-sales-royalties-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Book Sales and Royalties in Excel | JH Labs">
+<meta property="og:description" content="Track book sales and royalties in Excel: royalty per copy by format, print costs, page reads, ad ROI, net income and when a book earns back its costs.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-book-sales-royalties-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Book Sales and Royalties in Excel",
+ "description": "Track book sales and royalties in Excel: royalty per copy by format, print costs, page reads, ad ROI, net income and when a book earns back its costs.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-book-sales-royalties-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What Excel formula works out the royalty per copy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the fixed royalty when a channel pays one, and otherwise the list price times the rate minus any print cost: =IF(D5<>\"\",D5,ROUND(B5*C5-E5,3)). A 14.99 paperback at 60% with a 4.20 print cost earns 14.99 x 0.60 - 4.20 = 4.794 a copy. Leave the print cost blank for ebooks, so a 4.99 ebook at 70% earns 3.493."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total royalties by format or by channel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log each month, book, format and channel on its own row of a Sales sheet, then use SUMIFS: =SUMIFS(Sales!F:F,Sales!C:C,\"Paperback\",Sales!A:A,$B$1) gives the paperback royalties for the month in B1. Swap the format column for the channel column to total by channel. In the example the ebook brings in 419.16 of the 720.45 total, or 58.2%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the return on my ad spend?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the ad spend off the royalties and divide by the ad spend: =IF(B14>0,(B13-B14)/B14,\"\"), formatted as a percentage. With 720.45 of royalties and 250.00 of ads that is 188.2%, or 2.88 of royalties for every 1.00 spent. It assumes every sale came from the ads, so it is an upper estimate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see when a book has earned back its production costs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the one-off costs by the monthly net: =IF(B15>0,ROUND(B22/B15,1),\"\"). Editing at 900.00, a cover at 350.00 and narration at 1,200.00 total 2,450.00, and at 470.45 a month that takes 5.2 months. To track it as it happens, keep a running total of the net each month and subtract the costs: the book has earned back its costs in the first month the total turns positive."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Book Sales and Royalties in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Self-published books are paid in small pieces: a few cents for pages read, a different rate for each format, a print cost taken off every paperback, and channel reports that arrive at different times. On top of that sit the ads you pay for each month and the editing, cover and narration you paid for once. A simple workbook pulls it together and answers the questions that matter: what each format really earns per copy, whether the ads pay for themselves, and how many months until the book has earned back what it cost to make. This guide builds it in Excel with formulas you can copy and a worked example you can check by hand.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/book-royalty-calculator-self-published-authors.html">Book Royalty Calculator</a> takes the price, royalty rate, print cost and copies for four formats, plus page reads, ads and production costs, and gives the monthly royalties, ad return and months to break even.</p></aside>
+
+<h2>The example</h2>
+<p>An author has one novel out as an ebook, a paperback, a hardcover and an audiobook. In a typical month they sell <strong>120</strong> ebooks, <strong>30</strong> paperbacks, <strong>5</strong> hardcovers and <strong>10</strong> audiobooks, and readers in a subscription library read <strong>15,000</strong> pages. They spend <strong>250.00</strong> a month on ads and paid <strong>2,450.00</strong> up front for editing, the cover and narration. Channel names are left generic, all figures are in one currency, and it is an illustrative example: check the current royalty terms for your own channels.</p>
+
+<h2>Step 1: the formats table</h2>
+<p>On a sheet called Royalties, put headers in row 4 and one format per row from row 5: A the format, B the list price, C the royalty rate, D a fixed royalty per copy if the channel pays one, E the print cost per copy for print books and F the copies sold this month.</p>
+<table>
+<thead><tr><th>Format</th><th>List price</th><th>Rate</th><th>Fixed royalty</th><th>Print cost</th><th>Copies</th></tr></thead>
+<tbody>
+<tr><td>Ebook</td><td>4.99</td><td>70%</td><td></td><td></td><td>120</td></tr>
+<tr><td>Paperback</td><td>14.99</td><td>60%</td><td></td><td>4.20</td><td>30</td></tr>
+<tr><td>Hardcover</td><td>24.99</td><td>60%</td><td></td><td>7.50</td><td>5</td></tr>
+<tr><td>Audiobook</td><td>19.99</td><td></td><td>5.25</td><td></td><td>10</td></tr>
+</tbody>
+</table>
+
+<h2>Step 2: royalty per copy and per format</h2>
+<pre><code>G5  Royalty per copy:  =IF(D5&lt;&gt;"",D5,ROUND(B5*C5-E5,3))
+H5  Royalties:         =ROUND(F5*G5,2)</code></pre>
+<p>Copy both down to row 8. The ebook earns 4.99 &times; 70% = <strong>3.493</strong> a copy, or 120 &times; 3.493 = <strong>419.16</strong>. The paperback earns 14.99 &times; 60% &minus; 4.20 = <strong>4.794</strong>, so 30 copies make <strong>143.82</strong>. The hardcover has a higher price but a higher print cost too: 24.99 &times; 60% &minus; 7.50 = 7.494 a copy, or <strong>37.47</strong> for 5. The audiobook channel pays a fixed 5.25 a copy, <strong>52.50</strong> for 10. If G turns negative, the print cost is more than the royalty and every copy loses money: raise the price.</p>
+
+<h2>Step 3: page reads and total royalties</h2>
+<pre><code>B10  Pages read:        15000
+B11  Rate per page:     0.0045
+B12  Page royalties:    =ROUND(B10*B11,2)
+B13  Total royalties:   =SUM(H5:H8)+B12</code></pre>
+<p>Fifteen thousand pages at 0.0045 earn <strong>67.50</strong>. The rate per page changes every month, so type in the latest one when the report arrives. Altogether the book earns 419.16 + 143.82 + 37.47 + 52.50 + 67.50 = <strong>720.45</strong> a month. Add a share column with <code>=H5/$B$13</code> to see that the ebook brings in 58.2% and page reads 9.4%.</p>
+
+<h2>Step 4: ads, net income and ROI</h2>
+<pre><code>B14  Ad spend:     250
+B15  Net:          =B13-B14
+B16  Ad ROI:       =IF(B14&gt;0,(B13-B14)/B14,"")
+B17  Per 1 of ads: =IF(B14&gt;0,ROUND(B13/B14,2),"")</code></pre>
+<p>After 250.00 of ads the book nets <strong>470.45</strong> a month. The ad return is (720.45 &minus; 250.00) &divide; 250.00 = <strong>188.2%</strong>, or 2.88 of royalties for each 1.00 of ads. That counts every sale as coming from the ads, which flatters them. A fairer check is to compare months with and without ads, or to track ad spend and royalties per book so one strong title does not hide a weak campaign.</p>
+
+<h2>Step 5: production costs and break-even</h2>
+<pre><code>B19  Editing:            900
+B20  Cover:              350
+B21  Narration:          1200
+B22  Production costs:   =SUM(B19:B21)
+B23  Months to break even: =IF(B15&gt;0,ROUND(B22/B15,1),"")</code></pre>
+<p>Production cost <strong>2,450.00</strong>, so at 470.45 a month the book earns it back in 2,450.00 &divide; 470.45 = <strong>5.2</strong> months: it moves into profit during month 6. If the ads rose to 600.00 a month, the net would drop to 120.45 and the wait would stretch to 20.3 months, which is why it pays to check ad spend against royalties every month.</p>
+
+<h2>Step 6: a monthly log and running total</h2>
+<p>Once the book has been out for a while, log the real figures each month on a Sales sheet: A the month (the first of the month), B the book, C the format, D the channel, E the copies and F the royalty from the channel report. Then build a Monthly sheet with one row per month:</p>
+<pre><code>B2  Royalties:   =SUMIFS(Sales!F:F,Sales!A:A,$A2)
+C2  Ads:         (type the ad spend for the month)
+D2  Net:         =B2-C2
+E2  Running:     =SUM($D$2:D2)-Royalties!$B$22
+F2  Status:      =IF(E2&gt;=0,"Earned back","Still to earn back")</code></pre>
+<table>
+<thead><tr><th>Month</th><th>Royalties</th><th>Ads</th><th>Net</th><th>Running</th></tr></thead>
+<tbody>
+<tr><td>Month 1</td><td>720.45</td><td>250.00</td><td>470.45</td><td>-1,979.55</td></tr>
+<tr><td>Month 3</td><td>720.45</td><td>250.00</td><td>470.45</td><td>-1,038.65</td></tr>
+<tr><td>Month 5</td><td>720.45</td><td>250.00</td><td>470.45</td><td>-97.75</td></tr>
+<tr><td>Month 6</td><td>720.45</td><td>250.00</td><td>470.45</td><td>372.70</td></tr>
+</tbody>
+</table>
+<p>Real months will not be this even: launches spike and older books fade. Total by channel with <code>=SUMIFS(Sales!F:F,Sales!D:D,"Channel A",Sales!A:A,$A2)</code>, and add a book column to the criteria when you have a series.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the list price as income.</strong> The royalty, after the print cost, is what you earn.</li>
+<li><strong>Mixing up sale month and payment month.</strong> Channels often pay 60 days or more later; log by sale month and note payments separately.</li>
+<li><strong>Forgetting returns.</strong> Some reports show returned copies as negative units; keep them in.</li>
+<li><strong>Counting production costs as monthly costs.</strong> They are one-off; keep them apart so the monthly net stays honest.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What Excel formula works out the royalty per copy?</h3>
+<p>Use the fixed royalty when a channel pays one, and otherwise the list price times the rate minus any print cost: =IF(D5&lt;&gt;"",D5,ROUND(B5*C5-E5,3)). A 14.99 paperback at 60% with a 4.20 print cost earns 14.99 x 0.60 - 4.20 = 4.794 a copy. Leave the print cost blank for ebooks, so a 4.99 ebook at 70% earns 3.493.</p>
+<h3>How do I total royalties by format or by channel?</h3>
+<p>Log each month, book, format and channel on its own row of a Sales sheet, then use SUMIFS: =SUMIFS(Sales!F:F,Sales!C:C,"Paperback",Sales!A:A,$B$1) gives the paperback royalties for the month in B1. Swap the format column for the channel column to total by channel. In the example the ebook brings in 419.16 of the 720.45 total, or 58.2%.</p>
+<h3>How do I work out the return on my ad spend?</h3>
+<p>Take the ad spend off the royalties and divide by the ad spend: =IF(B14&gt;0,(B13-B14)/B14,""), formatted as a percentage. With 720.45 of royalties and 250.00 of ads that is 188.2%, or 2.88 of royalties for every 1.00 spent. It assumes every sale came from the ads, so it is an upper estimate.</p>
+<h3>How do I see when a book has earned back its production costs?</h3>
+<p>Divide the one-off costs by the monthly net: =IF(B15&gt;0,ROUND(B22/B15,1),""). Editing at 900.00, a cover at 350.00 and narration at 1,200.00 total 2,450.00, and at 470.45 a month that takes 5.2 months. To track it as it happens, keep a running total of the net each month and subtract the costs: the book has earned back its costs in the first month the total turns positive.</p>
+<h2>Check the numbers in seconds</h2>
+<p>To try other prices, royalty rates or ad budgets without building the sheet, use the free <a href="../tools/book-royalty-calculator-self-published-authors.html">Book Royalty Calculator</a>. To log monthly sales by book, format and channel, page reads, ad spend and production costs, with royalties by month, series totals and break-even status per book in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="author">Book Sales &amp; Royalties Tracker for Self-Published Authors</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The book, channels and figures are an illustrative example. Royalties, returns on ads and break-even months here are estimates for planning; they leave out tax, currency conversion and payment delays.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-freelance-writing-pitches-income-excel.html">tracking freelance writing pitches and income in Excel</a>, <a href="how-to-track-content-creator-income-expenses-excel.html">tracking content creator income and expenses</a>, <a href="marketing-roi-roas-cac-formulas.html">ROI, ROAS and CAC formulas</a>, <a href="freelance-income-tax-set-aside-excel.html">how much tax to set aside as a freelancer</a>, the <a href="../tools/marketing-roi-calculator.html">marketing ROI calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

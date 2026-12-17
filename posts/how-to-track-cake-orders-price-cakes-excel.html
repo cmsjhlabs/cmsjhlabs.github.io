@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Cake Orders and Price Cakes in Excel</title>
+<meta name="description" content="Price custom cakes and track orders in Excel: recipe costs from pack prices, labour and overhead, a margin-based price, deposits, balances and due dates.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-cake-orders-price-cakes-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Cake Orders and Price Cakes in Excel | JH Labs">
+<meta property="og:description" content="Price custom cakes and track orders in Excel: recipe costs from pack prices, labour and overhead, a margin-based price, deposits, balances and due dates.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-cake-orders-price-cakes-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Cake Orders and Price Cakes in Excel",
+ "description": "Price custom cakes and track orders in Excel: recipe costs from pack prices, labour and overhead, a margin-based price, deposits, balances and due dates.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-cake-orders-price-cakes-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I cost a recipe in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep an Ingredients sheet with the pack price and pack size of everything you buy, and a cost per unit column: =B2/C2. On each recipe row, look up that unit cost and multiply by the amount used: =XLOOKUP(A2,Ingredients!A:A,Ingredients!D:D)*B2. Butter at 3.50 for 250 g costs 0.014 a gram, so 500 g is 7.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What formula gives a price from a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the total cost by one minus the margin: =ROUND(B10/(1-B11),2). A cake costing 92.30 at a 30% margin is 92.30 / 0.70 = 131.86. Check it with =(B12-B10)/B12, which gives 30.0%. If you prefer a markup, use =ROUND(B10*(1+B11),2) instead; a 40% markup gives 129.22."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I pay myself in the cake price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Count your hours at an hourly rate as a cost before adding the margin. Otherwise a cake that seems to make 40 of profit may be paying you less than 10 an hour. In the example, 4 hours at 15 is 60.00 of labour and the profit adds 39.56, so the effective pay is (60 + 39.56) / 4 = 24.89 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track deposits and balances on cake orders?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add Deposit paid and Balance paid columns to the order log, then Balance due: =F2-G2-H2. Flag unpaid balances close to the collection date with =IF(AND(I2>0,D2-TODAY()<=3),\"Chase\",\"\") so nothing is collected unpaid."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Cake Orders and Price Cakes in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Most home bakers price cakes by feel, then wonder why a busy month did not make much money. The fix is two small Excel sheets: one that costs a cake from the real pack prices of its ingredients, your time and your overheads, and an order log that tracks the date, the deposit and the balance. This guide builds both and works through one cake with real numbers.</p>
+
+<aside class="note"><p><strong>Just want the price?</strong> The free <a href="../tools/cake-pricing-calculator.html">Cake Pricing Calculator</a> costs up to 12 ingredients with packaging, add-ons, labour and overhead, then gives a suggested price, profit, price per serving and deposit.</p></aside>
+
+<h2>The example</h2>
+<p>A two-layer celebration cake for <strong>20 servings</strong>, covered in fondant, with a topper and fresh flowers. It takes <strong>4 hours</strong> from baking to cleaning up, and the baker pays themselves <strong>15</strong> an hour. They add <strong>10%</strong> overhead on ingredients and packaging, price for a <strong>30% margin</strong> and take a <strong>50% deposit</strong>.</p>
+
+<h2>Step 1: an Ingredients sheet</h2>
+<p>List everything you buy once, with what you paid and the pack size in the unit you measure in:</p>
+<pre><code>A Ingredient   B Pack cost   C Pack size   D Cost per unit
+Butter         3.50          250           =B2/C2</code></pre>
+<p>Column D gives 3.50 &divide; 250 = 0.014 a gram. Keep eggs in eggs (4.20 &divide; 12 = 0.35 each) and vanilla in millilitres. When a price changes, update it here and every recipe follows. Turn the range into a table with Ctrl+T so new ingredients pick up the formula (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>).</p>
+
+<h2>Step 2: cost the recipe</h2>
+<p>On a <code>Recipe</code> sheet, list the ingredients a cake uses and the amount, then look up the unit cost:</p>
+<pre><code>C2  Line cost: =ROUND(XLOOKUP(A2,Ingredients!A:A,Ingredients!D:D)*B2,2)</code></pre>
+<p>With older versions of Excel, use <code>INDEX</code> and <code>MATCH</code> instead, as the <a href="xlookup-vs-vlookup-index-match.html">lookup guide</a> explains. For the example:</p>
+<table>
+<thead><tr><th>Ingredient</th><th>Pack</th><th>Used</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Flour</td><td>1.80 for 1,500 g</td><td>450 g</td><td>0.54</td></tr>
+<tr><td>Caster sugar</td><td>2.20 for 1,000 g</td><td>400 g</td><td>0.88</td></tr>
+<tr><td>Butter</td><td>3.50 for 250 g</td><td>500 g</td><td>7.00</td></tr>
+<tr><td>Eggs</td><td>4.20 for 12</td><td>8</td><td>2.80</td></tr>
+<tr><td>Icing sugar</td><td>2.00 for 1,000 g</td><td>600 g</td><td>1.20</td></tr>
+<tr><td>Vanilla extract</td><td>6.00 for 100 ml</td><td>10 ml</td><td>0.60</td></tr>
+<tr><td>Fondant</td><td>5.50 for 1,000 g</td><td>500 g</td><td>2.75</td></tr>
+</tbody>
+</table>
+<p>The ingredients total <strong>15.77</strong>. Butter alone is almost half of that, which is why a buttercream-heavy design costs more than it looks.</p>
+
+<h2>Step 3: total cost and price</h2>
+<p>Below the recipe, add the other costs and the pricing:</p>
+<pre><code>B4   Ingredients:   =SUM(C2:C8)
+B5   Packaging:     4.50
+B6   Add-ons:       10.00
+B7   Labour:        =4*15
+B8   Overhead %:    10%
+B9   Overhead:      =ROUND((B4+B5)*B8,2)
+B10  Total cost:    =B4+B5+B6+B7+B9
+B11  Target margin: 30%
+B12  Price:         =ROUND(B10/(1-B11),2)
+B13  Profit:        =B12-B10
+B14  Per serving:   =ROUND(B12/20,2)
+B15  Deposit:       =ROUND(B12*50%,2)</code></pre>
+<p>Check it by hand. Overhead is (15.77 + 4.50) &times; 10% = 2.03. The total cost is 15.77 + 4.50 + 10.00 + 60.00 + 2.03 = <strong>92.30</strong>. The price is 92.30 &divide; 0.70 = <strong>131.86</strong>, so the profit is <strong>39.56</strong>: 30.0% of the price, or a 42.9% markup on the cost. Each of the 20 servings sells for <strong>6.59</strong> and costs 4.62, and the deposit is <strong>65.93</strong>.</p>
+<p>Margin and markup are easy to mix up. A 40% markup gives 92.30 &times; 1.40 = 129.22, which is only a 28.6% margin. The <a href="markup-vs-margin-difference-formula.html">markup vs margin guide</a> has the conversions. Many bakers also round the result up, for example with <code>=CEILING(B12,5)</code> to reach 135; the <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding guide</a> covers the options.</p>
+
+<h2>Step 4: the order log</h2>
+<p>On an <code>Orders</code> sheet, add one row per order: A order date, B customer, C cake, D collection date, E servings, F price, G deposit paid, H balance paid. Then the formula columns:</p>
+<pre><code>I2  Balance due:  =F2-G2-H2
+J2  Days to go:   =D2-TODAY()
+K2  Status:       =IF(I2&lt;=0,"Paid",IF(G2=0,"No deposit",IF(J2&lt;=3,"Chase","Deposit in")))</code></pre>
+<p>Sort by collection date so the week ahead is at the top, and add a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> to colour "Chase" rows. A monthly summary with SUMIFS on the collection date gives sales and orders per month:</p>
+<pre><code>=SUMIFS(Orders!F:F,Orders!D:D,"&gt;="&amp;A2,Orders!D:D,"&lt;"&amp;EDATE(A2,1))</code></pre>
+
+<h2>Step 5: what the hours really pay</h2>
+<p>Because labour is already a cost, the profit is extra. Add an effective hourly pay line: <code>=(B7+B13)/4</code>. For the example that is (60 + 39.56) &divide; 4 = <strong>24.89</strong> an hour. If a design takes 7 hours instead of 4 at the same price, the pay drops quickly, so log your actual hours on each order and compare. The <a href="customer-order-tracker-excel-deposits-balances.html">customer order tracker guide</a> shows a fuller version of the deposit and balance columns.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing from ingredients only.</strong> Ingredients were 15.77 of a 92.30 cost; labour was 60.</li>
+<li><strong>Forgetting boxes and boards.</strong> They are a real cost on every order.</li>
+<li><strong>Using old pack prices.</strong> Update the Ingredients sheet when you shop.</li>
+<li><strong>Skipping the deposit.</strong> A cake made for a customer who cancels the day before is hard to sell to anyone else, so take a deposit on every custom order and write down your cancellation terms.</li>
+<li><strong>Pricing every size the same way.</strong> A cake for 40 does not take twice the time of a cake for 20. Cost each size once and keep a price list for the sizes you make most.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I cost a recipe in Excel?</h3>
+<p>Keep an Ingredients sheet with the pack price and pack size of everything you buy, and a cost per unit column: =B2/C2. On each recipe row, look up that unit cost and multiply by the amount used: =XLOOKUP(A2,Ingredients!A:A,Ingredients!D:D)*B2. Butter at 3.50 for 250 g costs 0.014 a gram, so 500 g is 7.00.</p>
+<h3>What formula gives a price from a target margin?</h3>
+<p>Divide the total cost by one minus the margin: =ROUND(B10/(1-B11),2). A cake costing 92.30 at a 30% margin is 92.30 / 0.70 = 131.86. Check it with =(B12-B10)/B12, which gives 30.0%. If you prefer a markup, use =ROUND(B10*(1+B11),2) instead; a 40% markup gives 129.22.</p>
+<h3>Should I pay myself in the cake price?</h3>
+<p>Yes. Count your hours at an hourly rate as a cost before adding the margin. Otherwise a cake that seems to make 40 of profit may be paying you less than 10 an hour. In the example, 4 hours at 15 is 60.00 of labour and the profit adds 39.56, so the effective pay is (60 + 39.56) / 4 = 24.89 an hour.</p>
+<h3>How do I track deposits and balances on cake orders?</h3>
+<p>Add Deposit paid and Balance paid columns to the order log, then Balance due: =F2-G2-H2. Flag unpaid balances close to the collection date with =IF(AND(I2&gt;0,D2-TODAY()&lt;=3),"Chase","") so nothing is collected unpaid.</p>
+
+<h2>Price a cake in seconds</h2>
+<p>To price one cake without building the workbook, use the free <a href="../tools/cake-pricing-calculator.html">Cake Pricing Calculator</a>. To keep every order, recipe cost, deposit and collection date in one place, the <a href="https://jhlabs.gumroad.com/" data-product="cake">Bakery &amp; Custom Cake Order Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The recipe, pack prices and rates are an illustrative example. Prices and profit are estimates; check local prices for similar cakes and any food business rules where you live.</p>
+
+<aside class="note"><p>Related: <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, <a href="customer-order-tracker-excel-deposits-balances.html">a customer order tracker with deposits</a>, the <a href="../tools/handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
