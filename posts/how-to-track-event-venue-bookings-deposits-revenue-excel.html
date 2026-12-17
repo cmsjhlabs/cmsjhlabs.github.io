@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Event Venue Bookings, Deposits and Revenue in Excel</title>
+<meta name="description" content="Track venue bookings in Excel: quotes with room hire, catering and add-ons, deposits and balances due, cancellation refunds, and revenue by room and month.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-event-venue-bookings-deposits-revenue-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Event Venue Bookings, Deposits and Revenue in Excel | JH Labs">
+<meta property="og:description" content="Track venue bookings in Excel: quotes with room hire, catering and add-ons, deposits and balances due, cancellation refunds, and revenue by room and month.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-event-venue-bookings-deposits-revenue-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Event Venue Bookings, Deposits and Revenue in Excel",
+ "description": "Track venue bookings in Excel: quotes with room hire, catering and add-ons, deposits and balances due, cancellation refunds, and revenue by room and month.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-event-venue-bookings-deposits-revenue-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for room hire with a day rate cap?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With hours in C2, the hourly rate in D2 and the day rate in E2, use =IF(E2=\"\",C2*D2,MIN(C2*D2,E2)). Add the weekend uplift with =F2*(1+IF(WEEKDAY(B2,2)>5,Uplift,0)), where B2 is the event date. 8 hours at 150 with a 1,000 day rate gives 1,000, and 1,200 on a Saturday with a 20% uplift."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I look up the cancellation refund %?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the bands in ascending order of days (0, 30, 90) with the refund % next to them, then use =XLOOKUP(Days,Bands[Days],Bands[Refund],0,-1). The -1 finds the largest band at or below the days given, so 45 days returns the 30-day band, 50%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which balances are due soon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a balance due date, for example 14 days before the event with =B2-14, and an amount outstanding of total minus payments. Filter or use SUMIFS for balances due in the next 30 days: =SUMIFS(Bookings[Outstanding],Bookings[Balance due],\"<=\"&TODAY()+30)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should cancelled bookings count as revenue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count only what you keep. Change the status to Cancelled, record the refund, and let revenue formulas use the amount kept, so a cancelled 5,940 booking with a 742.50 refund on a 1,485 deposit adds 742.50, not 5,940. Check how tax applies to kept deposits under local rules."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Event Venue Bookings, Deposits and Revenue in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A venue lives on its calendar, but the money is in the details: which bookings have paid a deposit, which balances are due this month, what was agreed for the add-ons, and how much is kept when a client cancels. A small Excel workbook turns each enquiry into a quote with the same formulas every time, and keeps bookings, payments and revenue together.</p>
+
+<aside class="note"><p><strong>Need a quote right now?</strong> The free <a href="../tools/venue-hire-price-quote-calculator.html">Venue Hire Price Calculator</a> works out room hire with a day rate and weekend uplift, catering, add-ons, fees, discount, tax, deposit, balance, price per guest and a cancellation refund table.</p></aside>
+
+<h2>The example</h2>
+<p>A function room charges <strong>150</strong> an hour, capped at a <strong>1,000</strong> day rate, with a <strong>20%</strong> uplift at weekends. Catering is <strong>45</strong> a head, cleaning is 200 and security 300 per event, tax is <strong>10%</strong> and a <strong>25%</strong> deposit secures the date. A client wants the room for 8 hours on a Saturday for <strong>80 guests</strong>, with AV (250), a dance floor (200), table styling (150) and extra bar staff (100), and has been offered a 10% discount. The venue's terms refund 100% of payments 90 days or more before the event, 50% from 30 to 89 days and nothing under 30 days.</p>
+
+<h2>Step 1: a Rates sheet</h2>
+<p>Put the prices in one place and name the cells (select a cell, type the name in the Name Box): <code>Hourly</code> 150, <code>DayRate</code> 1,000, <code>Uplift</code> 20%, <code>PerHead</code> 45, <code>Cleaning</code> 200, <code>Security</code> 300, <code>TaxRate</code> 10%, <code>Deposit</code> 25%. Add an Add-ons table with each add-on and its price, and a Bands table for the cancellation terms, sorted by days ascending:</p>
+<table>
+<thead><tr><th>Days or more before</th><th>Refund</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0%</td></tr>
+<tr><td>30</td><td>50%</td></tr>
+<tr><td>90</td><td>100%</td></tr>
+</tbody>
+</table>
+
+<h2>Step 2: the Bookings sheet</h2>
+<p>One row per booking in a table called Bookings (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>): A client, B event date, C hours, D guests, E add-ons total, F discount %, G status (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Enquiry, Confirmed, Completed and Cancelled). Then the quote:</p>
+<pre><code>H2  Room:       =MIN(C2*Hourly,DayRate)*(1+IF(WEEKDAY(B2,2)&gt;5,Uplift,0))
+I2  Catering:   =D2*PerHead
+J2  Subtotal:   =H2+I2+E2+Cleaning+Security
+K2  Discount:   =ROUND(J2*F2,2)
+L2  Tax:        =ROUND((J2-K2)*TaxRate,2)
+M2  Total:      =J2-K2+L2
+N2  Deposit:    =ROUND(M2*Deposit,2)
+O2  Per guest:  =IF(D2=0,"",M2/D2)</code></pre>
+<p>WEEKDAY with a 2 numbers Monday as 1, so 6 and 7 are the weekend. For the example: MIN(8 &times; 150, 1,000) = 1,000, plus 20% = <strong>1,200</strong>; catering 80 &times; 45 = <strong>3,600</strong>; add-ons 700 and fees 500, a subtotal of <strong>6,000</strong>. The discount is 600, tax on 5,400 is 540, and the total is <strong>5,940</strong>, which is <strong>74.25</strong> a guest. The deposit is <strong>1,485</strong>, leaving a balance of 4,455.</p>
+<table>
+<thead><tr><th>Line</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Room hire (day rate + 20% weekend)</td><td>1,200.00</td></tr>
+<tr><td>Catering (80 &times; 45)</td><td>3,600.00</td></tr>
+<tr><td>Add-ons</td><td>700.00</td></tr>
+<tr><td>Cleaning and security</td><td>500.00</td></tr>
+<tr><td>Discount (10%)</td><td>&minus;600.00</td></tr>
+<tr><td>Tax (10%)</td><td>540.00</td></tr>
+<tr><td><strong>Total quote</strong></td><td><strong>5,940.00</strong></td></tr>
+</tbody>
+</table>
+
+<h2>Step 3: a Payments log</h2>
+<p>Record every payment as its own row: date, client, booking, amount and type (deposit, balance, refund as a negative amount). Back on Bookings, total what each booking has paid and what is still owed:</p>
+<pre><code>P2  Paid:         =SUMIFS(Payments[Amount],Payments[Booking],[@Client])
+Q2  Outstanding:  =IF([@Status]="Cancelled",0,M2-P2)
+R2  Balance due:  =B2-14
+S2  Overdue:      =AND(Q2&gt;0,TODAY()&gt;R2)</code></pre>
+<p>Use a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> on <code>=$S2</code> to highlight overdue balances, and another to flag confirmed bookings with no deposit yet: <code>=AND($G2="Confirmed",$P2=0)</code>. A unique booking number is safer than the client name if a client books twice.</p>
+
+<h2>Step 4: cancellation refunds</h2>
+<p>When a client cancels, work out the notice and look up the refund % from the Bands table:</p>
+<pre><code>Days before:  =B2-[Cancelled on]
+Refund %:     =XLOOKUP([Days before],Bands[Days],Bands[Refund],0,-1)
+Refund:       =ROUND(P2*[Refund %],2)
+Kept:         =P2-[Refund]</code></pre>
+<p>The -1 match mode returns the largest band at or below the days given. For a cancellation 45 days before the event, the 30-day band applies: 50% of the 1,485 deposit, a refund of <strong>742.50</strong>, and the venue keeps 742.50. Your written terms and local consumer rules decide what can really be kept.</p>
+
+<h2>Step 5: revenue by month and room</h2>
+<p>On a Summary sheet, with the first day of a month in A2, total the confirmed and completed bookings for that month, plus what was kept from cancellations:</p>
+<pre><code>Booked:     =SUMIFS(Bookings[Total],Bookings[Status],"&lt;&gt;Cancelled",Bookings[Status],"&lt;&gt;Enquiry",Bookings[Event date],"&gt;="&amp;A2,Bookings[Event date],"&lt;"&amp;EDATE(A2,1))
+Kept:       =SUMIFS(Bookings[Kept],Bookings[Status],"Cancelled",Bookings[Event date],"&gt;="&amp;A2,Bookings[Event date],"&lt;"&amp;EDATE(A2,1))
+Events:     =COUNTIFS(Bookings[Status],"Completed",Bookings[Event date],"&gt;="&amp;A2,Bookings[Event date],"&lt;"&amp;EDATE(A2,1))</code></pre>
+<p>Add a Room column if you have more than one space, and a PivotTable of total by room and month shows which room earns the most and which weekends are still free. Revenue here includes tax; subtract the tax column if you report revenue before tax.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Charging hourly past the day rate.</strong> Use MIN so long events never cost more than the day rate.</li>
+<li><strong>Forgetting the weekend uplift.</strong> Work it out from the date with WEEKDAY instead of typing it.</li>
+<li><strong>Counting cancelled bookings as revenue.</strong> Only the amount kept is income.</li>
+<li><strong>Unsorted cancellation bands.</strong> The lookup needs the days in ascending order.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for room hire with a day rate cap?</h3>
+<p>With hours in C2, the hourly rate in D2 and the day rate in E2, use =IF(E2="",C2*D2,MIN(C2*D2,E2)). Add the weekend uplift with =F2*(1+IF(WEEKDAY(B2,2)&gt;5,Uplift,0)), where B2 is the event date. 8 hours at 150 with a 1,000 day rate gives 1,000, and 1,200 on a Saturday with a 20% uplift.</p>
+<h3>How do I look up the cancellation refund %?</h3>
+<p>Put the bands in ascending order of days (0, 30, 90) with the refund % next to them, then use =XLOOKUP(Days,Bands[Days],Bands[Refund],0,-1). The -1 finds the largest band at or below the days given, so 45 days returns the 30-day band, 50%.</p>
+<h3>How do I see which balances are due soon?</h3>
+<p>Add a balance due date, for example 14 days before the event with =B2-14, and an amount outstanding of total minus payments. Filter or use SUMIFS for balances due in the next 30 days: =SUMIFS(Bookings[Outstanding],Bookings[Balance due],"&lt;="&amp;TODAY()+30).</p>
+<h3>Should cancelled bookings count as revenue?</h3>
+<p>Count only what you keep. Change the status to Cancelled, record the refund, and let revenue formulas use the amount kept, so a cancelled 5,940 booking with a 742.50 refund on a 1,485 deposit adds 742.50, not 5,940. Check how tax applies to kept deposits under local rules.</p>
+
+<h2>Quote a booking in seconds</h2>
+<p>For a single quote, use the free <a href="../tools/venue-hire-price-quote-calculator.html">Venue Hire Price Calculator</a>. To keep bookings, quotes, deposits, balances due, cancellations and revenue by room and month in one workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="venue">Event Venue Booking, Deposit &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The venue, rates and booking are an illustrative example. The figures are an estimate for quoting and record-keeping, not legal or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="event-budget-excel-break-even-attendees.html">an event budget with break-even attendees</a>, <a href="how-to-track-event-ticket-sales-budget-excel.html">how to track event ticket sales and budget</a>, <a href="customer-order-tracker-excel-deposits-balances.html">a customer order tracker with deposits and balances</a>, the <a href="../tools/event-ticket-break-even-calculator.html">event ticket break-even calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

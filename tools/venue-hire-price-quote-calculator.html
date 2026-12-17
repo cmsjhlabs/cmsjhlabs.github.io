@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venue Hire Price Calculator: Quote, Deposit and Refunds</title>
+<meta name="description" content="Free venue hire calculator: room hire by the hour or day, weekend uplift, catering per head, add-ons, fees, discount and tax, deposit, balance and refunds.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/venue-hire-price-quote-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Venue Hire Price Calculator: Quote, Deposit and Refunds (Free) | JH Labs">
+<meta property="og:description" content="Free venue hire calculator: room hire by the hour or day, weekend uplift, catering per head, add-ons, fees, discount and tax, deposit, balance and refunds.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/venue-hire-price-quote-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Venue Hire Price Calculator: Quote, Deposit and Refunds",
+ "url": "https://cmsjhlabs.github.io/tools/venue-hire-price-quote-calculator.html",
+ "description": "Free venue hire calculator: room hire by the hour or day, weekend uplift, catering per head, add-ons, fees, discount and tax, deposit, balance and refunds.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is the room hire worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hours x hourly rate, capped at the day rate when you enter one. With the defaults, 8 hours x 150 = 1,200 is more than the 1,000 day rate, so the room is 1,000. A Saturday booking adds the 20% weekend uplift: 1,000 x 20% = 200, so the room hire is 1,200."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the example quote come to?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Room 1,200 + catering 80 guests x 45 = 3,600 + add-ons 700 + cleaning and security 500 = a subtotal of 6,000. The 10% discount takes off 600, tax at 10% adds 540, and the total quote is 5,940, or 74.25 a guest. A 25% deposit is 1,485 and the balance 4,455."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do the cancellation bands work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each band gives the refund % for a cancellation at least that many days before the event, and the largest band that is met applies. With 100% at 90 days or more, 50% at 30 to 89 days and nothing under 30 days, a cancellation 45 days out refunds 50% of the 1,485 deposit paid, so 742.50, and the venue keeps 742.50."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the discount apply to the fees too?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In this calculator the discount % applies to the whole subtotal, fees included, and tax is worked out after the discount. If you only discount the room hire, enter a lower rate instead, or set the discount to 0 and lower the room rate. Check how tax applies to deposits and cancellation fees under local rules."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Venue Hire Price Calculator</h1>
+<p>Price a venue booking in one go. Enter the room hourly rate and day rate, hours, weekday or weekend with an uplift, guests and catering per head, up to 8 add-ons, cleaning and security fees, discount, tax and deposit %. The calculator shows the room hire, catering, add-ons, subtotal, tax, total quote, deposit and balance and the price per guest, and turns your cancellation terms into a refund table. It is an estimate from your figures; your own terms and conditions decide the real refund.</p>
+<section class="tool" aria-label="Venue hire price calculator">
+<h3>1. Room</h3>
+<div class="grid2">
+<div><label for="hourly">Room hourly rate</label><input id="hourly" type="number" min="0" step="any" inputmode="decimal" value="150"></div><div><label for="dayRate">Day rate (cap, optional)</label><input id="dayRate" type="number" min="0" step="any" inputmode="decimal" value="1000"></div><div><label for="hours">Hours booked</label><input id="hours" type="number" min="0" step="any" inputmode="decimal" value="8"></div><div><label for="weekend">Day of the event</label><select id="weekend"><option value="weekday">Weekday</option><option value="weekend">Weekend</option></select></div><div><label for="upliftPct">Weekend uplift on room hire (%)</label><input id="upliftPct" type="number" min="0" step="any" inputmode="decimal" value="20"></div>
+</div>
+<h3>2. Guests, catering and fees</h3>
+<div class="grid2">
+<div><label for="guests">Guests</label><input id="guests" type="number" min="0" step="1" inputmode="numeric" value="80"></div><div><label for="perHead">Catering per head</label><input id="perHead" type="number" min="0" step="any" inputmode="decimal" value="45"></div><div><label for="cleaning">Cleaning fee</label><input id="cleaning" type="number" min="0" step="any" inputmode="decimal" value="200"></div><div><label for="security">Security fee</label><input id="security" type="number" min="0" step="any" inputmode="decimal" value="300"></div>
+</div>
+<p class="meta">Add-ons (up to 8): leave a row empty to skip it.</p>
+<div class="rows"><table id="addons"><thead><tr><th>#</th><th>Add-on</th><th>Price</th></tr></thead><tbody></tbody></table></div>
+<h3>3. Discount, tax and deposit</h3>
+<div class="grid2">
+<div><label for="discountPct">Discount (%)</label><input id="discountPct" type="number" min="0" step="any" inputmode="decimal" value="10"></div><div><label for="taxPct">Tax (%)</label><input id="taxPct" type="number" min="0" step="any" inputmode="decimal" value="10"></div><div><label for="depositPct">Deposit (%)</label><input id="depositPct" type="number" min="0" step="any" inputmode="decimal" value="25"></div>
+</div>
+<h3>4. Cancellation terms</h3>
+<p class="meta">Refund % for a cancellation at least this many days before the event (up to 5 bands). The largest band that is met applies.</p>
+<div class="rows"><table id="bands"><thead><tr><th>#</th><th>Days or more before</th><th>Refund (%)</th></tr></thead><tbody></tbody></table></div>
+<div class="grid2">
+<div><label for="daysBefore">Cancelled this many days before (optional)</label><input id="daysBefore" type="number" min="0" step="1" inputmode="numeric" value="45"></div><div><label for="paid">Amount paid so far (empty = the deposit)</label><input id="paid" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oRoom">-</b><span id="lRoom">Room hire</span></div>
+<div><b id="oCater">-</b><span id="lCater">Catering</span></div>
+<div><b id="oAddons">-</b><span id="lAddons">Add-ons</span></div>
+<div><b id="oSub">-</b><span id="lSub">Subtotal</span></div>
+<div><b id="oTax">-</b><span id="lTax">Tax</span></div>
+<div><b id="oTotal">-</b><span id="lTotal">Total quote</span></div>
+<div><b id="oDeposit">-</b><span id="lDeposit">Deposit</span></div>
+<div><b id="oGuest">-</b><span id="lGuest">Price per guest</span></div>
+<div><b id="oRefund">-</b><span id="lRefund">Cancellation refund</span></div>
+</div>
+<div class="rows"><table id="qtbl"><thead><tr><th>Quote</th><th>Amount</th></tr></thead><tbody></tbody></table></div>
+<div class="rows"><table id="rtbl"><thead><tr><th>Cancellation notice</th><th>Refund</th><th>Refund of the deposit</th><th>Refund if paid in full</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Room hire</strong> = hours &times; hourly rate, capped at the day rate if you enter one, plus the <strong>weekend uplift</strong> % for weekend events.</li>
+<li><strong>Catering</strong> = guests &times; catering per head; <strong>add-ons</strong> = the sum of the add-on prices; <strong>fixed fees</strong> = cleaning + security.</li>
+<li><strong>Subtotal</strong> = room hire + catering + add-ons + fees; <strong>discount</strong> = subtotal &times; discount %.</li>
+<li><strong>Tax</strong> = (subtotal &minus; discount) &times; tax %; <strong>total quote</strong> = subtotal &minus; discount + tax.</li>
+<li><strong>Deposit</strong> = total &times; deposit %; <strong>balance</strong> = total &minus; deposit; <strong>price per guest</strong> = total &divide; guests.</li>
+<li><strong>Cancellation refund</strong> = amount paid &times; the refund % of the largest &ldquo;days or more before&rdquo; band that is met.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A Saturday party for <strong>80 guests</strong> books the room for 8 hours. 8 &times; 150 = 1,200 is more than the 1,000 day rate, so the room is <strong>1,000</strong>, plus a 20% weekend uplift of 200: <strong>1,200</strong>. Catering is 80 &times; 45 = <strong>3,600</strong>, four add-ons come to <strong>700</strong> and cleaning and security add 500, a subtotal of <strong>6,000</strong>. A 10% discount takes off 600, and 10% tax on 5,400 adds 540, so the total quote is <strong>5,940</strong>, or <strong>74.25</strong> a guest. The 25% deposit is <strong>1,485</strong> and the balance <strong>4,455</strong>. If the client cancels 45 days before, the 30-day band applies: 50% of the 1,485 paid, a refund of <strong>742.50</strong>.</p>
+<p class="meta">This is an estimate for quoting, not legal or tax advice: your written terms and local consumer rules decide what can be kept on a cancellation. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep every booking, deposit and balance in one workbook, read <a href="../posts/how-to-track-event-venue-bookings-deposits-revenue-excel.html">how to track event venue bookings, deposits and revenue in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is the room hire worked out?</h3>
+<p>Hours x hourly rate, capped at the day rate when you enter one. With the defaults, 8 hours x 150 = 1,200 is more than the 1,000 day rate, so the room is 1,000. A Saturday booking adds the 20% weekend uplift: 1,000 x 20% = 200, so the room hire is 1,200.</p>
+<h3>What does the example quote come to?</h3>
+<p>Room 1,200 + catering 80 guests x 45 = 3,600 + add-ons 700 + cleaning and security 500 = a subtotal of 6,000. The 10% discount takes off 600, tax at 10% adds 540, and the total quote is 5,940, or 74.25 a guest. A 25% deposit is 1,485 and the balance 4,455.</p>
+<h3>How do the cancellation bands work?</h3>
+<p>Each band gives the refund % for a cancellation at least that many days before the event, and the largest band that is met applies. With 100% at 90 days or more, 50% at 30 to 89 days and nothing under 30 days, a cancellation 45 days out refunds 50% of the 1,485 deposit paid, so 742.50, and the venue keeps 742.50.</p>
+<h3>Does the discount apply to the fees too?</h3>
+<p>In this calculator the discount % applies to the whole subtotal, fees included, and tax is worked out after the discount. If you only discount the room hire, enter a lower rate instead, or set the discount to 0 and lower the room rate. Check how tax applies to deposits and cancellation fees under local rules.</p>
+<p>To keep a booking calendar, quotes, deposits and balances due, cancellations and revenue by room and month in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="venue">Event Venue Booking, Deposit &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-event-venue-bookings-deposits-revenue-excel.html">how to track event venue bookings, deposits and revenue in Excel</a>, <a href="../posts/event-budget-excel-break-even-attendees.html">an event budget with break-even attendees</a>, <a href="../posts/customer-order-tracker-excel-deposits-balances.html">a customer order tracker with deposits and balances</a>, the <a href="event-ticket-break-even-calculator.html">event ticket break-even calculator</a>, the <a href="wedding-budget-calculator.html">wedding budget calculator</a>, the <a href="food-truck-event-profit-calculator.html">food truck event profit calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="venue-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=VenueCalc,D=C.DEFAULTS,IDS=['hourly','dayRate','hours','weekend','upliftPct','guests','perHead','cleaning','security','discountPct','taxPct','depositPct','daysBefore','paid'],OUT=['oRoom','oCater','oAddons','oSub','oTax','oTotal','oDeposit','oGuest','oRefund'];
+var LBL={hourly:'the hourly rate',dayRate:'the day rate',hours:'the hours booked (more than 0, up to 24)',weekend:'the day of the event',upliftPct:'the weekend uplift (0 to 500%)',guests:'the guests (a whole number)',perHead:'the catering per head',cleaning:'the cleaning fee',security:'the security fee',discountPct:'the discount (0 to 100%)',taxPct:'the tax rate (0 to 100%)',depositPct:'the deposit (0 to 100%)',daysBefore:'the days before the event (a whole number)',paid:'the amount paid',room:'the room rate (enter an hourly rate, a day rate or both)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function mk(tb,n,cols,lab){for(var i=0;i<n;i++){var tr=document.createElement('tr'),th=document.createElement('td');th.textContent=String(i+1);tr.appendChild(th);cols.forEach(function(c){var td=document.createElement('td'),inp=document.createElement('input');inp.id=c[0]+i;inp.type=c[2];if(c[2]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}else inp.autocomplete='off';inp.setAttribute('aria-label',lab+' '+(i+1)+' '+c[1]);td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}}
+var AC=[['an','name','text'],['ap','price','number']],BC=[['bd','days','number'],['bp','pct','number']];
+mk($('addons').tBodies[0],C.MAX_ADDONS,AC,'Add-on');mk($('bands').tBodies[0],C.MAX_BANDS,BC,'Band');
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function rd(cols,n){var a=[];for(var i=0;i<n;i++){var x={};cols.forEach(function(c){x[c[1]]=$(c[0]+i).value});a.push(x)}return a}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});o.addons=rd(AC,C.MAX_ADDONS);o.bands=rd(BC,C.MAX_BANDS);return o}
+function update(){var r=C.calculate(read()),qt=$('qtbl').tBodies[0],rt=$('rtbl').tBodies[0];qt.innerHTML='';rt.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^addon\d/.test(e)?'add-on '+e.slice(5)+' (a price of 0 or more)':/^band\d/.test(e)?'cancellation band '+e.slice(4)+' (whole days, not repeated, and a refund of 0 to 100%)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oRoom').textContent=m(r.roomTotal);$('lRoom').textContent='Room hire ('+(r.usedDay?'day rate'+(r.byHour!==null?' instead of '+m(r.byHour)+' by the hour':''):r.hours+' hours')+(r.weekend?', incl. '+m(r.uplift)+' weekend uplift':'')+')';
+$('oCater').textContent=m(r.catering);$('lCater').textContent='Catering ('+r.guests+' guests)';
+$('oAddons').textContent=m(r.addonTotal);$('lAddons').textContent='Add-ons ('+r.addons.length+') and '+m(r.fees)+' of fees';
+$('oSub').textContent=m(r.subtotal);$('lSub').textContent='Subtotal (less '+m(r.discount)+' discount = '+m(r.afterDiscount)+')';
+$('oTax').textContent=m(r.tax);$('oTotal').textContent=m(r.total);
+$('oDeposit').textContent=m(r.deposit);$('lDeposit').textContent='Deposit (balance '+m(r.balance)+')';
+$('oGuest').textContent=r.perGuest===null?'-':m(r.perGuest);
+if(!r.cancel){$('oRefund').textContent='-';$('lRefund').textContent='Cancellation refund (enter the days before)'}
+else{$('oRefund').textContent=m(r.cancel.refund);$('lRefund').textContent='Refund for a cancellation '+r.cancel.days+' days before ('+r.cancel.pct+'% of '+m(r.cancel.paid)+' paid; '+m(r.cancel.kept)+' kept)'}
+var L=[['Room hire'+(r.usedDay?' (day rate)':' ('+r.hours+' hours)'),r.room]];if(r.weekend)L.push(['Weekend uplift',r.uplift]);L.push(['Catering',r.catering]);r.addons.forEach(function(a){L.push([a.name,a.price])});
+L=L.concat([['Cleaning fee',r.cleaning],['Security fee',r.security],['Subtotal',r.subtotal],['Discount',-r.discount],['Tax',r.tax],['Total quote',r.total],['Deposit',r.deposit],['Balance',r.balance]]);L.forEach(function(x){row(qt,[x[0],m(x[1])])});
+r.bands.forEach(function(b){row(rt,[(b.below===null?b.days+' days or more':b.days+' to '+(b.below-1)+' days'),b.pct+'%',m(b.refundDeposit),m(b.refundFull)])});
+$('note').textContent=(r.cancel&&!r.cancel.matched?'No band covers '+r.cancel.days+' days, so no refund is shown. ':'')+'This is an estimate from the figures you entered; your written terms decide the real refund.'}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});[[AC,v.addons,C.MAX_ADDONS],[BC,v.bands,C.MAX_BANDS]].forEach(function(z){for(var i=0;i<z[2];i++){var x=(z[1]||[])[i]||{};z[0].forEach(function(c){var y=x[c[1]];$(c[0]+i).value=y==null?'':y})}});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

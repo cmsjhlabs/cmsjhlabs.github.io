@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Real Estate Listings and Commission in Excel</title>
+<meta name="description" content="Track real estate listings in Excel: a pipeline from appraisal to settlement, commission splits with referral and office fees, and sales needed for a target.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-real-estate-listings-commission-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Real Estate Listings and Commission in Excel | JH Labs">
+<meta property="og:description" content="Track real estate listings in Excel: a pipeline from appraisal to settlement, commission splits with referral and office fees, and sales needed for a target.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-real-estate-listings-commission-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Real Estate Listings and Commission in Excel",
+ "description": "Track real estate listings in Excel: a pipeline from appraisal to settlement, commission splits with referral and office fees, and sales needed for a target.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-real-estate-listings-commission-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for a commission split?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the gross commission in F2, the referral % in G2, the office fee % in H2, marketing in I2 and the agent split % in J2, the pool is =F2*(1-G2-H2)-I2 and the agent share is =MAX(0,K2)*J2. For a 16,250 commission with 10%, 8%, 1,325 and 60%, that is 12,000 and 7,200."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate a tiered commission in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the band floors in A2:A4 (0, 500,000, 1,000,000) and the rates in B2:B4, then use =SUMPRODUCT((C1>A2:A4)*(C1-A2:A4)*(B2:B4-B1:B3)) with B1 empty or 0. Each term adds the change in rate on the part of the price above each floor, so a 650,000 sale gives 15,500."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I forecast commission from listings not yet sold?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each stage a probability (for example appraisal 10%, listed 40%, under offer 80%, sold 100%) and multiply the expected commission by it. =SUMPRODUCT(Listings[Agent share],Listings[Probability]) gives a weighted forecast; it is an estimate, so review the probabilities against your own past results."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the tax on commission be in the split?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually not. Tax collected on the commission is passed on to the tax authority, so record it in its own column and split only the commission before tax. Check your agreement and local rules, as practice varies."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Real Estate Listings and Commission in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>An agent's income depends on two things: how many listings turn into sales, and how much of each commission is left after referral fees, franchise or office fees, marketing and the agency split. Both are easy to lose track of when the figures live in emails and settlement statements. A small Excel workbook keeps every listing in one place, works out the split on each sale and tells you how many more sales you need this year.</p>
+
+<aside class="note"><p><strong>Just want the split on one sale?</strong> The free <a href="../tools/real-estate-commission-split-calculator.html">Real Estate Commission Split Calculator</a> works out the gross commission (flat or tiered), tax, referral and office fees, the agent share and take-home, and the sales needed for a target.</p></aside>
+
+<h2>The example</h2>
+<p>An agent lists a home that sells for <strong>650,000</strong> at a commission of <strong>2.5%</strong> plus 10% tax. The lead came from another agent, who is paid a <strong>10%</strong> referral fee. The franchise takes <strong>8%</strong> of the gross commission, the agency recovers <strong>1,325</strong> of marketing from the commission, and the agent's split is <strong>60%</strong> of what is left. The agent spends about 200 of their own money on each sale and wants to take home <strong>120,000</strong> this year.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the figures that rarely change on one sheet and name the cells (select a cell, type a name in the Name Box): <code>TaxRate</code> 10%, <code>OfficeFee</code> 8%, <code>AgentSplit</code> 60%, <code>AgentCosts</code> 200 and <code>Target</code> 120,000. When the split changes at the start of a new year, you change one cell. Add a small table of pipeline stages with a probability for each: Appraisal 10%, Listed 40%, Under offer 80%, Sold 100%.</p>
+
+<h2>Step 2: the Listings sheet</h2>
+<p>One row per listing, turned into a table called Listings (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>). Columns: A address, B seller, C stage (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of the stages), D listed date, E sale price (or the expected price while it is listed), F commission rate, G referral %, H marketing recovered, I settlement date. The working columns follow:</p>
+<pre><code>J2  Gross commission:  =E2*F2
+K2  Tax:               =ROUND(J2*TaxRate,2)
+L2  Referral fee:      =ROUND(J2*G2,2)
+M2  Office fee:        =ROUND(J2*OfficeFee,2)
+N2  Pool:              =J2-L2-M2-H2
+O2  Agent share:       =ROUND(MAX(0,N2)*AgentSplit,2)
+P2  Net to agency:     =N2-O2
+Q2  Take-home:         =O2-AgentCosts</code></pre>
+<p>For the example: 650,000 &times; 2.5% = <strong>16,250</strong> gross, with 1,625 of tax charged on top. The referral fee is 1,625 and the office fee 1,300, so the pool is 16,250 &minus; 1,625 &minus; 1,300 &minus; 1,325 = <strong>12,000</strong>. The agent's 60% is <strong>7,200</strong>, the agency keeps <strong>4,800</strong> and the agent's take-home after their own costs is <strong>7,000</strong>.</p>
+<table>
+<thead><tr><th>Item</th><th>Amount</th><th>% of gross</th></tr></thead>
+<tbody>
+<tr><td>Gross commission</td><td>16,250.00</td><td>100%</td></tr>
+<tr><td>Referral fee (10%)</td><td>&minus;1,625.00</td><td>10%</td></tr>
+<tr><td>Office fee (8%)</td><td>&minus;1,300.00</td><td>8%</td></tr>
+<tr><td>Marketing recovered</td><td>&minus;1,325.00</td><td>8.15%</td></tr>
+<tr><td>Pool to split</td><td>12,000.00</td><td>73.85%</td></tr>
+<tr><td>Agent share (60%)</td><td>7,200.00</td><td>44.31%</td></tr>
+<tr><td>Net to agency</td><td>4,800.00</td><td>29.54%</td></tr>
+</tbody>
+</table>
+
+<h2>Step 3: tiered commission</h2>
+<p>Some agreements pay a lower rate on the more expensive part of the price, for example 2.5% up to 500,000, 2% from 500,000 to 1,000,000 and 1.5% above. Each rate applies only to the part of the price inside its band. Put the band floors in a small table (A2:A4 = 0, 500,000, 1,000,000) with the rates next to them (B2:B4), leave B1 empty, and with the price in C1 use:</p>
+<pre><code>=SUMPRODUCT((C1&gt;A2:A4)*(C1-A2:A4)*(B2:B4-B1:B3))</code></pre>
+<p>Each term adds the change in rate on the part of the price above each floor. For 650,000: 650,000 &times; 2.5% &minus; 150,000 &times; 0.5% = 16,250 &minus; 750 = <strong>15,500</strong>, the same as 500,000 &times; 2.5% + 150,000 &times; 2%. The effective rate is 15,500 &divide; 650,000 = 2.38%. This is the marginal method; for the difference from a rate that applies to the whole price, see <a href="sales-commission-tiered-calculation-marginal-vs-retroactive.html">tiered commission: marginal vs retroactive</a>.</p>
+
+<h2>Step 4: the pipeline and a weighted forecast</h2>
+<p>Look up each listing's stage probability and multiply the expected take-home by it:</p>
+<pre><code>R2  Probability:  =XLOOKUP(C2,Stages[Stage],Stages[Probability])
+S2  Weighted:     =Q2*R2</code></pre>
+<p>On a Summary sheet, count listings by stage with <code>=COUNTIFS(Listings[Stage],"Listed")</code>, and add up the forecast with <code>=SUM(Listings[Weighted])</code>. A listing under offer with a 7,000 take-home adds 5,600 to the forecast; a fresh appraisal adds only 700. The forecast is an estimate: compare the probabilities with your own past conversion rates every few months. The same idea is used in a <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">simple CRM with a weighted sales forecast</a>.</p>
+
+<h2>Step 5: settled income and sales still needed</h2>
+<p>Commission is usually paid at settlement, so total the take-home by settlement date for the year in B1:</p>
+<pre><code>B2  Take-home this year:  =SUMIFS(Listings[Take-home],Listings[Stage],"Sold",Listings[Settlement],"&gt;="&amp;DATE(B1,1,1),Listings[Settlement],"&lt;="&amp;DATE(B1,12,31))
+B3  Sales this year:      =COUNTIFS(Listings[Stage],"Sold",Listings[Settlement],"&gt;="&amp;DATE(B1,1,1),Listings[Settlement],"&lt;="&amp;DATE(B1,12,31))
+B4  Average take-home:    =IF(B3=0,7000,B2/B3)
+B5  Sales needed a year:  =ROUNDUP(Target/B4,0)
+B6  Still to go:          =MAX(0,B5-B3)</code></pre>
+<p>With a take-home of 7,000 a sale, 120,000 &divide; 7,000 = 17.1, so the agent needs <strong>18 sales</strong> a year, about 1.5 a month. If 6 sales have settled by mid-year, 12 are still to go. Use a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> to flag listings that have been on the market for more than 60 days, for example <code>=AND($C2="Listed",TODAY()-$D2&gt;60)</code>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Splitting the tax.</strong> Tax on commission is usually passed on, not shared. Keep it in its own column.</li>
+<li><strong>Taking fees off the wrong figure.</strong> Check whether referral and office fees come off the gross commission or the agent's share; the order changes the result.</li>
+<li><strong>Counting sales before settlement.</strong> A sale can fall over; keep it under offer until it settles.</li>
+<li><strong>Forgetting your own costs.</strong> Signboards, fuel and subscriptions you pay yourself come out of your take-home.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for a commission split?</h3>
+<p>With the gross commission in F2, the referral % in G2, the office fee % in H2, marketing in I2 and the agent split % in J2, the pool is =F2*(1-G2-H2)-I2 and the agent share is =MAX(0,K2)*J2. For a 16,250 commission with 10%, 8%, 1,325 and 60%, that is 12,000 and 7,200.</p>
+<h3>How do I calculate a tiered commission in Excel?</h3>
+<p>Put the band floors in A2:A4 (0, 500,000, 1,000,000) and the rates in B2:B4, then use =SUMPRODUCT((C1&gt;A2:A4)*(C1-A2:A4)*(B2:B4-B1:B3)) with B1 empty or 0. Each term adds the change in rate on the part of the price above each floor, so a 650,000 sale gives 15,500.</p>
+<h3>How do I forecast commission from listings not yet sold?</h3>
+<p>Give each stage a probability (for example appraisal 10%, listed 40%, under offer 80%, sold 100%) and multiply the expected commission by it. =SUMPRODUCT(Listings[Agent share],Listings[Probability]) gives a weighted forecast; it is an estimate, so review the probabilities against your own past results.</p>
+<h3>Should the tax on commission be in the split?</h3>
+<p>Usually not. Tax collected on the commission is passed on to the tax authority, so record it in its own column and split only the commission before tax. Check your agreement and local rules, as practice varies.</p>
+
+<h2>Check one sale in seconds</h2>
+<p>For a quick split, use the free <a href="../tools/real-estate-commission-split-calculator.html">Real Estate Commission Split Calculator</a>. To track every listing from appraisal to settlement with commission splits, referral fees and a weighted pipeline already set up, the <a href="https://jhlabs.gumroad.com/" data-product="realestate">Real Estate Agent Listing Pipeline &amp; Commission Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The sale and the fees are an illustrative example. Every figure is an estimate for planning; your agency agreement and local rules decide the real split. This is not financial, tax or legal advice.</p>
+
+<aside class="note"><p>Related: <a href="sales-commission-calculator-excel-tiered-marginal-retroactive.html">how to calculate sales commission in Excel</a>, <a href="simple-crm-excel-sales-pipeline-weighted-forecast.html">a simple CRM with a weighted forecast</a>, <a href="how-to-analyze-house-flip-excel-70-percent-rule-profit-roi.html">how to analyze a house flip in Excel</a>, the <a href="../tools/sales-commission-calculator.html">sales commission calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

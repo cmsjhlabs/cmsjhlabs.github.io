@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Meal Prep Orders, Menu Costs and Deliveries in Excel</title>
+<meta name="description" content="Run a meal prep business from one Excel workbook: cost each menu item, check food cost %, total weekly orders, plan deliveries and see weekly profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-meal-prep-orders-menu-costs-deliveries-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Meal Prep Orders, Menu Costs and Deliveries in Excel | JH Labs">
+<meta property="og:description" content="Run a meal prep business from one Excel workbook: cost each menu item, check food cost %, total weekly orders, plan deliveries and see weekly profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-meal-prep-orders-menu-costs-deliveries-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Meal Prep Orders, Menu Costs and Deliveries in Excel",
+ "description": "Run a meal prep business from one Excel workbook: cost each menu item, check food cost %, total weekly orders, plan deliveries and see weekly profit.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-meal-prep-orders-menu-costs-deliveries-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate food cost % for meal prep in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the ingredient cost of one portion by the price the customer pays for one meal. With a plan of 5 meals for 75.00, put =B1/B2 in the Settings sheet to get 15.00 a meal, then =B2/Settings!$B$8 on the Menu sheet. A chicken rice bowl with 3.80 of ingredients is 25.3%, and a salmon dish with 5.60 is 37.3%, over a 30% target."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total the portions to cook each week from customer orders?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log one row per subscriber, item and week on an Orders sheet, then add the portions for each item with SUMIFS: =SUMIFS(Orders!D:D,Orders!C:C,A2,Orders!A:A,Settings!$B$10). In the example week that gives 60 chicken rice bowls, 50 beef chilli, 40 salmon and 50 vegetable curry: 200 meals for 40 subscribers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the break-even number of subscribers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the fixed weekly costs by what one plan leaves after its own food, packaging and delivery, and round up. In the example labour and rent are 1,050.00 a week and each 75.00 plan uses 21.80 of food and packaging and 3.00 of delivery, leaving 50.20: =ROUNDUP(1050/50.2,0) gives 21 subscribers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What plan price do I need for a 30% food cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the average ingredient cost per meal across what you actually sold, multiply by the meals in a plan and divide by the target. The example averages 3.91 a meal, so =ROUNDUP(3.91*5/30%,2) gives 65.17 a week. The current 75.00 plan is above it, with an overall food cost of 26.1%."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Meal Prep Orders, Menu Costs and Deliveries in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A weekly meal prep business lives on thin numbers. Each meal carries only a small amount of ingredients and packaging, a customer pays one price for a plan of several meals, and labour, kitchen rent and delivery all have to come out of what is left. Prices drift as ingredient costs rise, and a popular dish can quietly be the one losing money. A simple Excel workbook keeps menu costs, weekly orders and deliveries in one place so you see food cost % and profit every week.</p>
+
+<aside class="note"><p><strong>Just need the numbers?</strong> The free <a href="../tools/meal-prep-pricing-food-cost-calculator.html">Meal Prep Pricing and Food Cost Calculator</a> takes up to 12 menu items, your plan price, delivery, labour and rent, and gives the cost per meal, food cost % per item, weekly profit, break-even subscribers and the lowest plan price for your target.</p></aside>
+
+<h2>The example business</h2>
+<p>A small kitchen sells one plan: <strong>5 meals for 75.00 a week</strong>, delivered once a week. It costs <strong>3.00</strong> to deliver each plan, the cook and packer work <strong>30 hours</strong> a week at <strong>25.00</strong> an hour, and the shared commercial kitchen is <strong>300.00</strong> a week. The owner wants food cost (ingredients as a share of the meal price) at or under <strong>30%</strong>. This week there are four dishes on the menu, each in a container and sleeve costing 0.45.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Keep the figures that change rarely in one place, so every formula points at the same cell:</p>
+<pre><code>B1  Plan price per week:       75
+B2  Meals per plan:            5
+B3  Delivery cost per plan:    3
+B4  Labour hours per week:     30
+B5  Labour rate per hour:      25
+B6  Kitchen rent per week:     300
+B7  Target food cost %:        30%
+B8  Price per meal:            =B1/B2
+B10 Week starting:             (the Monday of the week you are looking at)</code></pre>
+<p>The price per meal is <strong>15.00</strong>. When you change the plan price or move to a 7-meal plan, every food cost % in the workbook updates.</p>
+
+<h2>Step 2: the Menu sheet</h2>
+<p>One row per menu item: A item name, B ingredient cost per portion, C packaging per portion. Work out B from the recipe: add the cost of each ingredient in the batch and divide by the portions it makes. The <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing guide</a> shows a full ingredient sheet for that. Then add:</p>
+<pre><code>D2  Cost per meal:             =B2+C2
+E2  Food cost %:               =B2/Settings!$B$8
+F2  Over target?:              =IF(E2&gt;Settings!$B$7,"Over target","")
+G2  Meal price for target:     =ROUNDUP(B2/Settings!$B$7,2)
+H2  Portions this week:        =SUMIFS(Orders!D:D,Orders!C:C,A2,Orders!A:A,Settings!$B$10)</code></pre>
+<table>
+<thead><tr><th>Item</th><th>Ingredients</th><th>Cost per meal</th><th>Food cost %</th><th>Price for 30%</th><th>Portions</th></tr></thead>
+<tbody>
+<tr><td>Chicken rice bowl</td><td>3.80</td><td>4.25</td><td>25.3%</td><td>12.67</td><td>60</td></tr>
+<tr><td>Beef chilli</td><td>4.20</td><td>4.65</td><td>28.0%</td><td>14.00</td><td>50</td></tr>
+<tr><td>Salmon and greens</td><td>5.60</td><td>6.05</td><td>37.3%</td><td>18.67</td><td>40</td></tr>
+<tr><td>Vegetable curry</td><td>2.40</td><td>2.85</td><td>16.0%</td><td>8.00</td><td>50</td></tr>
+</tbody>
+</table>
+<p>The salmon dish is the one to watch: at 15.00 a meal its ingredients take 37.3% of the price. That need not mean dropping it, since the cheaper curry balances it out, but you can see the trade-off. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$E2&gt;Settings!$B$7</code> shades any item over target as soon as an ingredient price rises.</p>
+
+<h2>Step 3: the Orders sheet</h2>
+<p>Log one row for every subscriber, item and week: A week starting, B subscriber ID, C item, D portions. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the item column, pointing at the Menu sheet, so a typo never splits one dish into two. The SUMIFS in column H of the Menu sheet then counts what to cook for the week in Settings!B10. Count the subscribers who ordered that week with:</p>
+<pre><code>Subscribers this week:   =ROWS(UNIQUE(FILTER(Orders!B2:B2000,Orders!A2:A2000=Settings!B10)))</code></pre>
+<p>That needs a version of Excel with dynamic arrays; in older versions, count the rows for the week on the Deliveries sheet below instead, since each subscriber gets one delivery. In the example week there are <strong>200 portions</strong>: 60 + 50 + 40 + 50, which is <strong>40 plans</strong> of 5 meals.</p>
+
+<h2>Step 4: the Deliveries sheet</h2>
+<p>One row per plan delivered: A week starting, B subscriber ID, C suburb or route, D delivery day, E delivered (Yes or No), F notes such as the gate code or a cool box at the door. Sort by route before you leave. Two useful checks:</p>
+<pre><code>Deliveries planned:   =COUNTIFS(Deliveries!A:A,Settings!B10)
+Not yet delivered:    =COUNTIFS(Deliveries!A:A,Settings!B10,Deliveries!E:E,"No")</code></pre>
+<p>The delivery cost for the week is the plans delivered times the cost per plan: 40 &times; 3.00 = <strong>120.00</strong>. <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a> also give plans per route or per day.</p>
+
+<h2>Step 5: the weekly profit summary</h2>
+<p>A Summary sheet pulls it together for the week in Settings!B10:</p>
+<pre><code>B1  Portions:            =SUM(Menu!H2:H13)
+B2  Plans:               =B1/Settings!B2
+B3  Revenue:             =B2*Settings!B1
+B4  Ingredients:         =SUMPRODUCT(Menu!B2:B13,Menu!H2:H13)
+B5  Packaging:           =SUMPRODUCT(Menu!C2:C13,Menu!H2:H13)
+B6  Delivery:            =B2*Settings!B3
+B7  Gross profit:        =B3-B4-B5-B6
+B8  Labour and rent:     =Settings!B4*Settings!B5+Settings!B6
+B9  Net profit:          =B7-B8
+B10 Food cost %:         =B4/B3
+B11 Cost per meal:       =(B4+B5+B6+B8)/B1
+B12 Break-even plans:    =ROUNDUP(B8/(Settings!B1-(B4+B5)/B1*Settings!B2-Settings!B3),0)
+B13 Plan price for target: =ROUNDUP(B4/B1*Settings!B2/Settings!B7,2)</code></pre>
+<p>For the example week revenue is <strong>3,000.00</strong>. Ingredients are 782.00, so the food cost is <strong>26.1%</strong>, comfortably inside the 30% target even with the salmon dish over it. Packaging is 90.00 and delivery 120.00, leaving a gross profit of <strong>2,008.00</strong>. Labour (750.00) and rent (300.00) come to 1,050.00, so the week's net profit is <strong>958.00</strong>. Spread over 200 meals, everything costs <strong>10.21 a meal</strong>, against only 4.36 for food and packaging.</p>
+<p>Each plan leaves 75.00 &minus; 21.80 &minus; 3.00 = 50.20 towards labour and rent, so <strong>21 subscribers</strong> is the break-even point. Below that the week runs at a loss. The plan price for a 30% food cost is <strong>65.17</strong>. The <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis guide</a> explains the idea in more depth.</p>
+
+<h2>Step 6: week by week</h2>
+<p>Copy the summary into a Weeks sheet each Monday: week, subscribers, revenue, food cost % and net profit. A chart of food cost % shows ingredient prices creeping up early.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving packaging out of the cost.</strong> Containers, sleeves and labels can add 0.40 or more to every meal.</li>
+<li><strong>Pricing from ingredients only.</strong> Labour and rent are usually more than the food. Check the all-in cost per meal.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate food cost % for meal prep in Excel?</h3>
+<p>Divide the ingredient cost of one portion by the price the customer pays for one meal. With a plan of 5 meals for 75.00, put =B1/B2 in the Settings sheet to get 15.00 a meal, then =B2/Settings!$B$8 on the Menu sheet. A chicken rice bowl with 3.80 of ingredients is 25.3%, and a salmon dish with 5.60 is 37.3%, over a 30% target.</p>
+<h3>How do I total the portions to cook each week from customer orders?</h3>
+<p>Log one row per subscriber, item and week on an Orders sheet, then add the portions for each item with SUMIFS: =SUMIFS(Orders!D:D,Orders!C:C,A2,Orders!A:A,Settings!$B$10). In the example week that gives 60 chicken rice bowls, 50 beef chilli, 40 salmon and 50 vegetable curry: 200 meals for 40 subscribers.</p>
+<h3>How do I work out the break-even number of subscribers?</h3>
+<p>Divide the fixed weekly costs by what one plan leaves after its own food, packaging and delivery, and round up. In the example labour and rent are 1,050.00 a week and each 75.00 plan uses 21.80 of food and packaging and 3.00 of delivery, leaving 50.20: =ROUNDUP(1050/50.2,0) gives 21 subscribers.</p>
+<h3>What plan price do I need for a 30% food cost?</h3>
+<p>Take the average ingredient cost per meal across what you actually sold, multiply by the meals in a plan and divide by the target. The example averages 3.91 a meal, so =ROUNDUP(3.91*5/30%,2) gives 65.17 a week. The current 75.00 plan is above it, with an overall food cost of 26.1%.</p>
+
+<h2>Price your plan in seconds</h2>
+<p>For a quick check before you change prices, use the free <a href="../tools/meal-prep-pricing-food-cost-calculator.html">Meal Prep Pricing and Food Cost Calculator</a>. To keep subscribers, weekly orders, recipe costs and delivery routes in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="mealprep">Meal Prep Business Order, Menu Cost &amp; Delivery Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, menu and costs are an illustrative example; your own figures will give different results. Profit and food cost figures are estimates for planning and record keeping, not accounting or tax advice, and nothing here is a claim about the food itself.</p>
+
+<aside class="note"><p>Related: <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="food-cost-percentage-formula-menu-price.html">food cost percentage and menu prices</a>, <a href="how-to-track-food-truck-sales-event-profit-excel.html">tracking food truck sales and event profit</a>, <a href="weekly-meal-planner-excel-grocery-list-sumif-roundup.html">a weekly meal planner with a grocery list</a>, the <a href="../tools/food-cost-calculator.html">food cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

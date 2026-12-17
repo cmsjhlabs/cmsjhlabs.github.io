@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction Progress Claim and Retention Calculator</title>
+<meta name="description" content="Free progress claim calculator: value to date from a schedule of values, this claim, retention held with a cap, tax, total due and retention to release.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/construction-progress-claim-retention-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Construction Progress Claim and Retention Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free progress claim calculator: value to date from a schedule of values, this claim, retention held with a cap, tax, total due and retention to release.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/construction-progress-claim-retention-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Construction Progress Claim and Retention Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/construction-progress-claim-retention-calculator.html",
+ "description": "Free progress claim calculator: value to date from a schedule of values, this claim, retention held with a cap, tax, total due and retention to release.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is the amount of a progress claim worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Value each schedule-of-values line at its % complete, add the approved variations completed, and take off everything claimed before. With the defaults the lines are worth 244,500 to date and half of the 20,000 of variations adds 10,000, so the gross value to date is 254,500. Minus 180,000 claimed before, this claim is 74,500 before retention."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does retention with a cap work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Retention is held back from each claim at a set rate until it reaches a cap. At 10% with a cap of 5% of the 520,000 revised contract sum (26,000), the retention held after this claim is MIN(254,500 x 10%, 26,000) = 25,450. 18,000 was held before, so 7,450 is held from this claim and the net claim is 74,500 - 7,450 = 67,050. Once the cap is reached, no more is held."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is retention released?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Often part at practical completion and the rest at the end of the defects liability period. With a 26,000 cap and 50% released at practical completion, 13,000 is released then and 13,000 at the end of the defects period. Your contract sets the rates, the cap and the release dates; this calculator is an estimate, not legal advice."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is tax charged on the retention?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In this calculator tax is added to the net claim, the amount actually payable now, so 67,050 x 10% = 6,705 and the total due is 73,755. Retention released later is shown before tax. How tax applies to retention depends on local rules, so check with your accountant."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Construction Progress Claim and Retention Calculator</h1>
+<p>Work out a progress claim from a schedule of values. Enter the contract sum, approved variations, up to 15 lines with their value and % complete to date, the total claimed before, and the retention rate and cap. The calculator shows the gross value to date, this claim before retention, the retention held to date and from this claim, the net claim, tax and the total due, plus what is left to claim and the retention to release at practical completion and at the end of the defects period. It is an estimate from your figures, not legal or contract advice.</p>
+<section class="tool" aria-label="Construction progress claim and retention calculator">
+<h3>1. Contract</h3>
+<div class="grid2">
+<div><label for="contractSum">Contract sum (before tax)</label><input id="contractSum" type="number" min="0" step="any" inputmode="decimal" value="500000"></div><div><label for="variations">Approved variations (total value)</label><input id="variations" type="number" min="0" step="any" inputmode="decimal" value="20000"></div><div><label for="variationsPct">Variations complete to date (%)</label><input id="variationsPct" type="number" min="0" step="any" inputmode="decimal" value="50"></div><div><label for="previous">Previous claims total (gross, before retention)</label><input id="previous" type="number" min="0" step="any" inputmode="decimal" value="180000"></div>
+</div>
+<h3>2. Schedule of values (up to 15 lines)</h3>
+<p class="meta">Enter each line's value and the % complete to date (not this period). Leave a row empty to skip it.</p>
+<div class="rows"><table id="sov"><thead><tr><th>Line</th><th>Description</th><th>Value</th><th>% complete</th><th>Value to date</th></tr></thead><tbody></tbody><tfoot><tr><td></td><td>Total</td><td id="sovTotal"></td><td id="sovPct"></td><td id="sovDate"></td></tr></tfoot></table></div>
+<h3>3. Retention and tax</h3>
+<div class="grid2">
+<div><label for="retentionPct">Retention rate (% of each claim)</label><input id="retentionPct" type="number" min="0" step="any" inputmode="decimal" value="10"></div><div><label for="capPct">Retention cap (% of revised contract sum)</label><input id="capPct" type="number" min="0" step="any" inputmode="decimal" value="5"></div><div><label for="releasePct">Retention released at practical completion (%)</label><input id="releasePct" type="number" min="0" step="any" inputmode="decimal" value="50"></div><div><label for="taxPct">Tax on the claim (%)</label><input id="taxPct" type="number" min="0" step="any" inputmode="decimal" value="10"></div>
+</div>
+<button type="button" id="clear">Clear lines</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oToDate">-</b><span id="lToDate">Gross value to date</span></div>
+<div><b id="oThis">-</b><span id="lThis">This claim (gross)</span></div>
+<div><b id="oRet">-</b><span id="lRet">Retention held from this claim</span></div>
+<div><b id="oNet">-</b><span id="lNet">Net this claim</span></div>
+<div><b id="oTax">-</b><span id="lTax">Tax</span></div>
+<div><b id="oDue">-</b><span id="lDue">Total due this claim</span></div>
+<div><b id="oRemain">-</b><span id="lRemain">Remaining to claim</span></div>
+<div><b id="oRelease">-</b><span id="lRelease">Retention to release</span></div>
+</div>
+<div class="rows"><table id="ctbl"><thead><tr><th>Claim summary</th><th>Amount</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Revised contract sum</strong> = contract sum + approved variations.</li>
+<li><strong>Gross value to date</strong> = sum of (line value &times; % complete) + variations &times; variations % complete.</li>
+<li><strong>This claim (gross)</strong> = gross value to date &minus; previous claims total.</li>
+<li><strong>Retention held to date</strong> = MIN(gross value to date &times; retention %, revised contract sum &times; cap %); the retention held from this claim is that minus the retention held on the previous claims.</li>
+<li><strong>Net this claim</strong> = this claim &minus; retention this claim; <strong>tax</strong> = net &times; tax %; <strong>total due</strong> = net + tax.</li>
+<li><strong>Retention to release</strong>: the retention held at completion (capped), with the release % at practical completion and the rest at the end of the defects period.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A <strong>500,000</strong> contract has <strong>20,000</strong> of approved variations, a revised contract sum of <strong>520,000</strong>. Twelve schedule lines are complete to between 0% and 100%: the frame is 75,000 &times; 80% = 60,000 and the roof 45,000 &times; 50% = 22,500, and the lines total <strong>244,500</strong> to date. Half the variations adds 10,000, so the gross value to date is <strong>254,500</strong> (48.94% complete). 180,000 was claimed before, so this claim is <strong>74,500</strong>. Retention at 10% with a 5% cap (26,000): MIN(25,450, 26,000) = 25,450 held to date, minus 18,000 held before, so <strong>7,450</strong> is held from this claim. The net claim is <strong>67,050</strong>, plus 10% tax of 6,705, a total due of <strong>73,755</strong>. 265,500 is left to claim, and the 26,000 of retention is released as <strong>13,000</strong> at practical completion and 13,000 at the end of the defects period.</p>
+<p class="meta">This is an estimate for your own records, not legal or contract advice: your contract and local security of payment rules decide what can be claimed, retained and when. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep every claim, variation and retention amount in one workbook, read <a href="../posts/how-to-track-construction-progress-claims-variations-retention-excel.html">how to track construction progress claims, variations and retention in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is the amount of a progress claim worked out?</h3>
+<p>Value each schedule-of-values line at its % complete, add the approved variations completed, and take off everything claimed before. With the defaults the lines are worth 244,500 to date and half of the 20,000 of variations adds 10,000, so the gross value to date is 254,500. Minus 180,000 claimed before, this claim is 74,500 before retention.</p>
+<h3>How does retention with a cap work?</h3>
+<p>Retention is held back from each claim at a set rate until it reaches a cap. At 10% with a cap of 5% of the 520,000 revised contract sum (26,000), the retention held after this claim is MIN(254,500 x 10%, 26,000) = 25,450. 18,000 was held before, so 7,450 is held from this claim and the net claim is 74,500 - 7,450 = 67,050. Once the cap is reached, no more is held.</p>
+<h3>When is retention released?</h3>
+<p>Often part at practical completion and the rest at the end of the defects liability period. With a 26,000 cap and 50% released at practical completion, 13,000 is released then and 13,000 at the end of the defects period. Your contract sets the rates, the cap and the release dates; this calculator is an estimate, not legal advice.</p>
+<h3>Is tax charged on the retention?</h3>
+<p>In this calculator tax is added to the net claim, the amount actually payable now, so 67,050 x 10% = 6,705 and the total due is 73,755. Retention released later is shown before tax. How tax applies to retention depends on local rules, so check with your accountant.</p>
+<p>To keep a schedule of values, a claim register, variations and retention with release dates in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="claims">Construction Progress Claims, Variations &amp; Retention Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-construction-progress-claims-variations-retention-excel.html">how to track construction progress claims, variations and retention in Excel</a>, <a href="../posts/how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs in Excel</a>, <a href="../posts/how-to-keep-a-construction-site-daily-log-in-excel.html">a construction site daily log in Excel</a>, the <a href="job-cost-variance-calculator.html">job cost variance calculator</a>, the <a href="punch-list-snag-list-progress-calculator.html">punch list progress calculator</a>, the <a href="contractor-bid-win-rate-markup-calculator.html">contractor bid win rate calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="claims-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=ClaimsCalc,D=C.DEFAULTS,IDS=['contractSum','variations','variationsPct','previous','retentionPct','capPct','releasePct','taxPct'],OUT=['oToDate','oThis','oRet','oNet','oTax','oDue','oRemain','oRelease'];
+var LBL={contractSum:'the contract sum',variations:'the approved variations (the revised contract sum must be above 0)',variationsPct:'the variations % complete (0 to 100)',previous:'the previous claims total',retentionPct:'the retention rate (0 to 100%)',capPct:'the retention cap (0 to 100%)',releasePct:'the release at practical completion (0 to 100%)',taxPct:'the tax rate (0 to 100%)'};
+var GC=[['ld','desc','description','text'],['lv','value','value','number'],['lp','pct','% complete','number']];
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})+'%'}
+(function(tb){for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr'),th=document.createElement('td');th.textContent=String(i+1);tr.appendChild(th);GC.forEach(function(c){var td=document.createElement('td'),inp=document.createElement('input');inp.id=c[0]+i;inp.type=c[3];if(c[3]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}else inp.autocomplete='off';inp.setAttribute('aria-label','Line '+(i+1)+' '+c[2]);td.appendChild(inp);tr.appendChild(td)});var o=document.createElement('td');o.id='lt'+i;o.className='td';tr.appendChild(o);tb.appendChild(tr)}})($('sov').tBodies[0]);
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function read(){var o={lines:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};GC.forEach(function(c){x[c[1]]=$(c[0]+i).value});o.lines.push(x)}return o}
+function update(){var r=C.calculate(read()),tb=$('ctbl').tBodies[0];tb.innerHTML='';for(var i=0;i<C.MAX;i++)$('lt'+i).textContent='';['sovTotal','sovPct','sovDate'].forEach(function(i){$(i).textContent=''});
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^line\d/.test(e)?'line '+e.slice(4)+' (a value of 0 or more and a % complete of 0 to 100)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+r.lines.forEach(function(l){$('lt'+(l.row-1)).textContent=m(l.toDate)});$('sovTotal').textContent=m(r.linesTotal);$('sovPct').textContent=r.linesTotal>0?p(Math.round(r.linesToDate/r.linesTotal*10000)/100):'';$('sovDate').textContent=m(r.linesToDate);
+$('oToDate').textContent=m(r.grossToDate);$('lToDate').textContent='Gross value to date ('+p(r.pctComplete)+' of the '+m(r.revised)+' revised contract sum)';
+$('oThis').textContent=m(r.thisGross);$('lThis').textContent='This claim, gross (after '+m(r.previous)+' claimed before)';
+$('oRet').textContent=m(r.retentionThis);$('lRet').textContent='Retention held from this claim ('+m(r.heldToDate)+' held to date'+(r.capReached?', cap of '+m(r.cap)+' reached':' of a '+m(r.cap)+' cap')+')';
+$('oNet').textContent=m(r.net);$('oTax').textContent=m(r.tax);$('oDue').textContent=m(r.totalDue);
+$('oRemain').textContent=m(r.remaining);$('lRemain').textContent='Remaining to claim (before retention)';
+$('oRelease').textContent=m(r.releasePC);$('lRelease').textContent='Retention to release at practical completion ('+m(r.releaseDefects)+' at the end of the defects period)';
+[['Contract sum',r.contractSum],['Approved variations',r.variations],['Revised contract sum',r.revised],['Schedule lines to date',r.linesToDate],['Variations to date',r.variationsToDate],['Gross value to date',r.grossToDate],['Less previous claims',-r.previous],['This claim (gross)',r.thisGross],['Less retention this claim',-r.retentionThis],['Net this claim',r.net],['Tax',r.tax],['Total due this claim',r.totalDue],['Retention held to date',r.heldToDate],['Net certified to date (gross less retention)',r.paidToDate],['Retention held at completion',r.retentionAtCompletion]].forEach(function(x){row(tb,[x[0],m(x[1])])});
+var n=[];if(r.linesMismatch)n.push('The schedule lines total '+m(r.linesTotal)+', '+m(Math.abs(r.linesMismatch))+(r.linesMismatch>0?' more':' less')+' than the contract sum.');if(r.negativeClaim)n.push('The previous claims are more than the value to date, so this claim is negative (a credit).');if(r.overClaimed)n.push('The value to date is more than the revised contract sum.');
+n.push('This is an estimate for your records, not legal or contract advice.');$('note').textContent=n.join(' ')}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.lines||[])[i]||{};GC.forEach(function(c){var y=x[c[1]];$(c[0]+i).value=y==null?'':y})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({lines:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

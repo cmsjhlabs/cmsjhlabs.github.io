@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Estate Commission Split Calculator (Flat or Tiered)</title>
+<meta name="description" content="Free real estate commission split calculator: gross commission (flat or tiered), tax, referral and office fees, agent share, take-home and sales needed.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/real-estate-commission-split-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Real Estate Commission Split Calculator (Flat or Tiered) (Free) | JH Labs">
+<meta property="og:description" content="Free real estate commission split calculator: gross commission (flat or tiered), tax, referral and office fees, agent share, take-home and sales needed.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/real-estate-commission-split-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Real Estate Commission Split Calculator (Flat or Tiered)",
+ "url": "https://cmsjhlabs.github.io/tools/real-estate-commission-split-calculator.html",
+ "description": "Free real estate commission split calculator: gross commission (flat or tiered), tax, referral and office fees, agent share, take-home and sales needed.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is the commission split between the agency and the agent?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start with the gross commission, take off the referral fee, the franchise or office fee and any marketing costs the agency recovers, then split what is left. With the defaults: 650,000 x 2.5% = 16,250; minus a 10% referral (1,625), an 8% office fee (1,300) and 1,325 of marketing leaves a pool of 12,000. A 60% agent split gives the agent 7,200 and the agency 4,800."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a tiered (marginal) commission?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each price band has its own rate, and each rate applies only to the part of the price inside its band. With 2.5% up to 500,000, 2% from 500,000 to 1,000,000 and 1.5% above, a 650,000 sale earns 500,000 x 2.5% = 12,500 plus 150,000 x 2% = 3,000, so 15,500, an effective rate of 2.38%. Some agreements instead apply one rate to the whole price once a threshold is passed; check how yours is worded."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is tax included in the commission rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In this calculator the rate is before tax, and tax on the commission is added on top: 16,250 x 10% = 1,625, so the seller is charged 17,875. The tax is passed on to the tax authority, so it is not part of the commission that is split. If your rate already includes tax, set the tax to 0."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many sales do I need a year for my target income?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the target by your take-home on an average sale. With a 650,000 average price the agent's share is 7,200, minus 200 of the agent's own costs leaves 7,000, so a 120,000 target needs 120,000 / 7,000 = 17.1, rounded up to 18 sales a year, about 1.5 a month. This is before income tax and is an estimate, not financial advice."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Real Estate Commission Split Calculator</h1>
+<p>Work out who gets what from a property sale. Enter the sale price and either a flat commission rate or up to three tiered price bands, then the tax on commission, referral fee, franchise or office fee, marketing costs the agency recovers and the agent split. The calculator shows the gross commission, the tax, the net to the agency, the agent share and take-home, the effective commission rate, and how many sales a year an agent needs for a target income at an average price. It is an estimate from your figures; your agency agreement decides the real split.</p>
+<section class="tool" aria-label="Real estate commission split calculator">
+<h3>1. Sale and commission</h3>
+<div class="grid2">
+<div><label for="price">Sale price</label><input id="price" type="number" min="0" step="any" inputmode="decimal" value="650000"></div><div><label for="mode">Commission type</label><select id="mode"><option value="flat">Flat rate on the whole price</option><option value="tiered">Tiered: a rate for each price band (marginal)</option></select></div><div><label for="ratePct">Flat commission rate (%)</label><input id="ratePct" type="number" min="0" step="any" inputmode="decimal" value="2.5"></div>
+</div>
+<p class="meta">Tiered bands (used when the commission type is tiered): each rate applies only to the part of the price inside its band. Leave the last "up to" empty for everything above.</p>
+<div class="rows"><table id="tiers"><thead><tr><th>Band</th><th>Up to price</th><th>Rate (%)</th></tr></thead><tbody></tbody></table></div>
+<h3>2. Fees and split</h3>
+<div class="grid2">
+<div><label for="taxPct">Tax on commission (%)</label><input id="taxPct" type="number" min="0" step="any" inputmode="decimal" value="10"></div><div><label for="referralPct">Referral fee (% of gross commission)</label><input id="referralPct" type="number" min="0" step="any" inputmode="decimal" value="10"></div><div><label for="franchisePct">Franchise or office fee (% of gross commission)</label><input id="franchisePct" type="number" min="0" step="any" inputmode="decimal" value="8"></div><div><label for="marketing">Marketing costs recovered from the commission</label><input id="marketing" type="number" min="0" step="any" inputmode="decimal" value="1325"></div><div><label for="splitPct">Agent split (% of the pool)</label><input id="splitPct" type="number" min="0" step="any" inputmode="decimal" value="60"></div><div><label for="agentCosts">Agent's own costs per sale</label><input id="agentCosts" type="number" min="0" step="any" inputmode="decimal" value="200"></div>
+</div>
+<h3>3. Income target (optional)</h3>
+<div class="grid2">
+<div><label for="target">Target agent take-home a year</label><input id="target" type="number" min="0" step="any" inputmode="decimal" value="120000"></div><div><label for="avgPrice">Average sale price (empty = the sale price above)</label><input id="avgPrice" type="number" min="0" step="any" inputmode="decimal" value="650000"></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oGross">-</b><span id="lGross">Gross commission</span></div>
+<div><b id="oTax">-</b><span id="lTax">Tax on commission</span></div>
+<div><b id="oReferral">-</b><span id="lReferral">Referral fee paid</span></div>
+<div><b id="oAgency">-</b><span id="lAgency">Net to agency</span></div>
+<div><b id="oAgent">-</b><span id="lAgent">Agent share</span></div>
+<div><b id="oTake">-</b><span id="lTake">Agent take-home</span></div>
+<div><b id="oEff">-</b><span id="lEff">Effective commission rate</span></div>
+<div><b id="oSales">-</b><span id="lSales">Sales needed a year</span></div>
+</div>
+<div class="rows"><table id="btbl"><thead><tr><th>Item</th><th>Amount</th><th>% of gross commission</th></tr></thead><tbody></tbody></table></div>
+<div class="rows"><table id="ttbl"><thead><tr><th>Band</th><th>Price range</th><th>Rate</th><th>Part of price</th><th>Commission</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Gross commission</strong> = sale price &times; rate, or for tiered bands the sum of (part of the price inside each band &times; that band's rate). Any price above the last limit uses the last band's rate.</li>
+<li><strong>Tax on commission</strong> = gross commission &times; tax %, added on top and charged to the seller. It is not split.</li>
+<li><strong>Commission pool</strong> = gross commission &minus; referral fee &minus; franchise or office fee &minus; marketing costs recovered. The referral and office fees are a % of the gross commission.</li>
+<li><strong>Agent share</strong> = pool &times; agent split %; <strong>net to agency</strong> = pool &minus; agent share; <strong>agent take-home</strong> = agent share &minus; the agent's own costs per sale, before income tax.</li>
+<li><strong>Sales needed a year</strong> = target take-home &divide; take-home on a sale at the average price, rounded up.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A home sells for <strong>650,000</strong> at a flat <strong>2.5%</strong>: the gross commission is <strong>16,250</strong>, plus 10% tax of <strong>1,625</strong>, so the seller is charged 17,875. A 10% referral fee (<strong>1,625</strong>), an 8% office fee (1,300) and 1,325 of marketing recovered leave a pool of <strong>12,000</strong>. At a 60% split the agent's share is <strong>7,200</strong> and the agency keeps <strong>4,800</strong>. After 200 of the agent's own costs, the take-home is <strong>7,000</strong>, so a 120,000 target needs 120,000 &divide; 7,000 = 17.1, or <strong>18 sales</strong> a year. Switch to the tiered bands and the same sale earns 12,500 + 3,000 = <strong>15,500</strong>, an effective rate of 2.38%.</p>
+<p class="meta">This is an estimate for planning, not financial, tax or legal advice: your agency agreement, local rules and caps decide the real figures. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep every listing, sale and commission in one workbook, read <a href="../posts/how-to-track-real-estate-listings-commission-excel.html">how to track real estate listings and commission in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is the commission split between the agency and the agent?</h3>
+<p>Start with the gross commission, take off the referral fee, the franchise or office fee and any marketing costs the agency recovers, then split what is left. With the defaults: 650,000 x 2.5% = 16,250; minus a 10% referral (1,625), an 8% office fee (1,300) and 1,325 of marketing leaves a pool of 12,000. A 60% agent split gives the agent 7,200 and the agency 4,800.</p>
+<h3>What is a tiered (marginal) commission?</h3>
+<p>Each price band has its own rate, and each rate applies only to the part of the price inside its band. With 2.5% up to 500,000, 2% from 500,000 to 1,000,000 and 1.5% above, a 650,000 sale earns 500,000 x 2.5% = 12,500 plus 150,000 x 2% = 3,000, so 15,500, an effective rate of 2.38%. Some agreements instead apply one rate to the whole price once a threshold is passed; check how yours is worded.</p>
+<h3>Is tax included in the commission rate?</h3>
+<p>In this calculator the rate is before tax, and tax on the commission is added on top: 16,250 x 10% = 1,625, so the seller is charged 17,875. The tax is passed on to the tax authority, so it is not part of the commission that is split. If your rate already includes tax, set the tax to 0.</p>
+<h3>How many sales do I need a year for my target income?</h3>
+<p>Divide the target by your take-home on an average sale. With a 650,000 average price the agent's share is 7,200, minus 200 of the agent's own costs leaves 7,000, so a 120,000 target needs 120,000 / 7,000 = 17.1, rounded up to 18 sales a year, about 1.5 a month. This is before income tax and is an estimate, not financial advice.</p>
+<p>To track every listing from appraisal to settlement with commission splits, referral fees and a sales pipeline worked out for you, the <a href="https://jhlabs.gumroad.com/" data-product="realestate">Real Estate Agent Listing Pipeline &amp; Commission Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-real-estate-listings-commission-excel.html">how to track real estate listings and commission in Excel</a>, <a href="../posts/sales-commission-tiered-calculation-marginal-vs-retroactive.html">tiered commission: marginal vs retroactive</a>, the <a href="sales-commission-calculator.html">sales commission calculator</a>, the <a href="house-flip-calculator.html">house flip calculator</a>, the <a href="mortgage-affordability-calculator.html">mortgage affordability calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="realestate-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=RealEstateCalc,D=C.DEFAULTS,IDS=['price','mode','ratePct','taxPct','referralPct','franchisePct','marketing','splitPct','agentCosts','target','avgPrice'],OUT=['oGross','oTax','oReferral','oAgency','oAgent','oTake','oEff','oSales'];
+var LBL={price:'the sale price',mode:'the commission type',ratePct:'the flat commission rate (0 to 50%)',tiers:'the tiered bands (a rate of 0 to 50% for each band, "up to" prices rising, only the last one empty)',taxPct:'the tax rate (0 to 100%)',referralPct:'the referral fee (0 to 100%)',franchisePct:'the franchise or office fee (0 to 100%)',fees:'the referral and office fees (together 100% or less)',marketing:'the marketing costs',splitPct:'the agent split (0 to 100%)',agentCosts:"the agent's own costs",target:'the target take-home',avgPrice:'the average sale price'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})+'%'}
+(function(tb){for(var i=0;i<C.MAX_TIERS;i++){var tr=document.createElement('tr'),td=document.createElement('td');td.textContent=String(i+1);tr.appendChild(td);[['tu','up to price'],['tr','rate (%)']].forEach(function(c){var td=document.createElement('td'),inp=document.createElement('input');inp.id=c[0]+i;inp.type='number';inp.min='0';inp.step='any';inp.inputMode='decimal';inp.setAttribute('aria-label','Band '+(i+1)+' '+c[1]);td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}})($('tiers').tBodies[0]);
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function read(){var o={tiers:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX_TIERS;i++)o.tiers.push({upTo:$('tu'+i).value,ratePct:$('tr'+i).value});return o}
+function update(){var r=C.calculate(read()),bt=$('btbl').tBodies[0],tt=$('ttbl').tBodies[0];bt.innerHTML='';tt.innerHTML='';$('ratePct').disabled=$('mode').value==='tiered';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';$('ttbl').hidden=true;return}
+$('msg').textContent='';
+$('oGross').textContent=m(r.gross);$('lGross').textContent='Gross commission ('+(r.mode==='flat'?p(r.ratePct)+' flat':'tiered')+')';
+$('oTax').textContent=m(r.tax);$('lTax').textContent='Tax on commission (seller is charged '+m(r.chargedToSeller)+')';
+$('oReferral').textContent=m(r.referral);$('oAgency').textContent=m(r.agency);$('lAgency').textContent='Net to agency (after the '+m(r.franchise)+' office fee)';
+$('oAgent').textContent=m(r.agent);$('lAgent').textContent='Agent share ('+p(Number($('splitPct').value||0))+' of a '+m(r.pool)+' pool)';
+$('oTake').textContent=m(r.takeHome);$('lTake').textContent='Agent take-home per sale ('+p(r.agentPctOfPrice)+' of the price, before income tax)';
+$('oEff').textContent=p(r.effectivePct);
+if(r.salesNeeded===null){$('oSales').textContent='-';$('lSales').textContent=r.target===null?'Sales needed a year (enter a target)':'Sales needed a year (no take-home per sale at these settings)'}
+else{$('oSales').textContent=String(r.salesNeeded);$('lSales').textContent='Sales needed a year for '+m(r.target)+' at '+m(r.avgPrice)+' each (about '+r.monthlySales.toLocaleString(undefined,{maximumFractionDigits:1})+' a month)'}
+var g=r.gross;function pg(x){return g>0?p(Math.round(x/g*10000)/100):''}
+[['Gross commission',g],['Referral fee',-r.referral],['Franchise or office fee',-r.franchise],['Marketing costs recovered',-r.marketing],['Commission pool to split',r.pool],['Agent share',r.agent],['Net to agency',r.agency],["Agent's own costs",-r.agentCosts],['Agent take-home',r.takeHome]].forEach(function(x){row(bt,[x[0],m(x[1]),pg(Math.abs(x[1]))])});
+$('ttbl').hidden=r.mode!=='tiered';
+r.bands.forEach(function(b){row(tt,[String(b.band),m(b.from)+(b.upTo===null?' and above':' to '+m(b.upTo)),p(b.ratePct),m(b.amount),m(b.commission)])});
+$('note').textContent=(r.negativePool?'The fees and marketing are more than the gross commission, so there is nothing to split. ':'')+(r.mode==='tiered'?'Tiered commission: '+m(r.gross)+' on '+m(r.price)+' is an effective '+p(r.effectivePct)+'. ':'')+'This is an estimate from the figures you entered, not financial advice.'}
+function set(v){IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX_TIERS;i++){var t=(v.tiers||[])[i]||{};$('tu'+i).value=t.upTo==null?'':t.upTo;$('tr'+i).value=t.ratePct==null?'':t.ratePct}update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

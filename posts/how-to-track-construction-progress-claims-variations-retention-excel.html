@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Progress Claims, Variations and Retention in Excel</title>
+<meta name="description" content="Track progress claims in Excel: a schedule of values with % complete, a variations register, retention held with a cap, tax, and retention release dates.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-construction-progress-claims-variations-retention-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Progress Claims, Variations and Retention in Excel | JH Labs">
+<meta property="og:description" content="Track progress claims in Excel: a schedule of values with % complete, a variations register, retention held with a cap, tax, and retention release dates.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-construction-progress-claims-variations-retention-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Progress Claims, Variations and Retention in Excel",
+ "description": "Track progress claims in Excel: a schedule of values with % complete, a variations register, retention held with a cap, tax, and retention release dates.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-construction-progress-claims-variations-retention-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the Excel formula for this claim's value?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With the schedule values in C2:C13 and % complete in D2:D13, the value to date is =SUMPRODUCT(C2:C13,D2:D13) plus the variations to date, and this claim is that minus the previous claims. For the example: 244,500 + 10,000 - 180,000 = 74,500."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cap retention in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use MIN: =MIN(B7*Retention,Revised*Cap) for the retention held to date. With 254,500 to date, 10% retention and a 26,000 cap, that is MIN(25,450, 26,000) = 25,450. Take off the retention held on the previous claim to get this claim's retention."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track variations separately?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Variations sheet with a number, description, status (pending, approved, rejected), value and % complete, and only include approved variations: =SUMIFS(Variations[Value],Variations[Status],\"Approved\"). Pending variations can be listed as a forecast but should not be claimed until approved."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this legal advice on what I can claim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The workbook is for your own records. Your contract and local security of payment rules set the claim dates, what can be claimed, retention rates, caps and release dates; check them, and get advice if a claim is disputed."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Construction Progress Claims, Variations and Retention in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>On a building contract, the money arrives through progress claims: each month you claim the value of work done to date, less what you have claimed before, less retention. Mistakes are easy to make. Lines are claimed twice, approved variations are forgotten, retention keeps being held after the cap is reached, or nobody remembers when it is due back. A small Excel workbook with a schedule of values, a variations register and a claim register keeps every number traceable.</p>
+
+<aside class="note"><p><strong>Just need this month's figures?</strong> The free <a href="../tools/construction-progress-claim-retention-calculator.html">Construction Progress Claim and Retention Calculator</a> takes up to 15 schedule lines with % complete, variations, previous claims, retention and a cap, and gives the net claim, tax, total due and retention to release.</p></aside>
+
+<h2>The example</h2>
+<p>A builder has a <strong>500,000</strong> contract (before tax) with <strong>20,000</strong> of approved variations, so the revised contract sum is <strong>520,000</strong>. The contract holds <strong>10%</strong> retention from each claim up to a cap of <strong>5%</strong> of the revised contract sum, releases half at practical completion and the rest at the end of the defects period, and tax is <strong>10%</strong>. Claims to date total <strong>180,000</strong>, and it is time for the next one.</p>
+
+<h2>Step 1: the Schedule of values</h2>
+<p>Split the contract sum into lines that are easy to measure, and make sure they add up to the contract sum. Turn the range into a table (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) with A line number, B description, C value and D % complete to date. Always enter the % complete to date, not the progress this month:</p>
+<pre><code>E2   Value to date:   =ROUND(C2*D2,2)
+C14  Total:           =SUM(C2:C13)
+E14  Lines to date:   =SUMPRODUCT(C2:C13,D2:D13)
+F14  Check:           =IF(C14=Contract,"OK","Lines do not add up")</code></pre>
+<table>
+<thead><tr><th>Line</th><th>Value</th><th>% complete</th><th>To date</th></tr></thead>
+<tbody>
+<tr><td>Preliminaries and site setup</td><td>40,000</td><td>100%</td><td>40,000</td></tr>
+<tr><td>Demolition and earthworks</td><td>35,000</td><td>100%</td><td>35,000</td></tr>
+<tr><td>Footings and slab</td><td>60,000</td><td>100%</td><td>60,000</td></tr>
+<tr><td>Frame</td><td>75,000</td><td>80%</td><td>60,000</td></tr>
+<tr><td>Roof</td><td>45,000</td><td>50%</td><td>22,500</td></tr>
+<tr><td>Windows and external doors</td><td>30,000</td><td>40%</td><td>12,000</td></tr>
+<tr><td>Plumbing and electrical rough-in</td><td>50,000</td><td>30%</td><td>15,000</td></tr>
+<tr><td>Five lines not started</td><td>165,000</td><td>0%</td><td>0</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>500,000</strong></td><td>48.9%</td><td><strong>244,500</strong></td></tr>
+</tbody>
+</table>
+
+<h2>Step 2: a Variations register</h2>
+<p>Give every variation a number, description, date, status (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Pending, Approved and Rejected), value and % complete. Only approved variations change the contract sum or get claimed:</p>
+<pre><code>Approved total:    =SUMIFS(Variations[Value],Variations[Status],"Approved")
+Approved to date:  =SUMPRODUCT((Variations[Status]="Approved")*Variations[Value]*Variations[Complete])
+Pending:           =SUMIFS(Variations[Value],Variations[Status],"Pending")</code></pre>
+<p>In the example, 20,000 of variations are approved and half done, so <strong>10,000</strong> is claimable. Pending variations are worth tracking because they are money you may be owed, but leave them out of the claim until they are approved.</p>
+
+<h2>Step 3: the claim calculation</h2>
+<p>On a Claim sheet, name the settings cells <code>Contract</code> (500,000), <code>Retention</code> (10%), <code>Cap</code> (5%), <code>Release</code> (50%) and <code>TaxRate</code> (10%), then:</p>
+<pre><code>B1  Revised contract sum:   =Contract+[Approved total]
+B2  Gross value to date:    =Schedule!E14+[Approved to date]
+B3  Previous claims:        =SUM(Claims[Gross])
+B4  This claim (gross):     =B2-B3
+B5  Retention cap:          =B1*Cap
+B6  Retention to date:      =MIN(B2*Retention,B5)
+B7  Retention before:       =MIN(B3*Retention,B5)
+B8  Retention this claim:   =B6-B7
+B9  Net this claim:         =B4-B8
+B10 Tax:                    =ROUND(B9*TaxRate,2)
+B11 Total due:              =B9+B10</code></pre>
+<p>For the example: the gross value to date is 244,500 + 10,000 = <strong>254,500</strong>, so this claim is 254,500 &minus; 180,000 = <strong>74,500</strong>. The cap is 520,000 &times; 5% = 26,000. Retention to date is MIN(25,450, 26,000) = 25,450, and 18,000 was held before, so <strong>7,450</strong> is held from this claim. The net claim is <strong>67,050</strong>, tax adds 6,705 and the total due is <strong>73,755</strong>. On the next claim, retention hits the 26,000 cap as soon as the value to date passes 260,000, and nothing more is held after that.</p>
+
+<h2>Step 4: a Claims register</h2>
+<p>Log every claim as a row: claim number, period end, date submitted, gross to date, gross this claim, retention, net, tax, total, amount certified, date paid and amount paid. Two working columns show what is outstanding:</p>
+<pre><code>Days outstanding:  =IF([@Paid]="",TODAY()-[@Submitted],"")
+Short-paid:        =IF([@Paid]="","",[@Total]-[@[Amount paid]])</code></pre>
+<p>Use a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> to highlight claims unpaid after your payment terms, for example <code>=AND($L2="",TODAY()-$D2&gt;30)</code>. If the certified amount differs from your claim, record the difference and the reason, so the next claim starts from the agreed figures.</p>
+
+<h2>Step 5: retention release dates</h2>
+<p>Retention is money you have earned but not yet been paid, so give it a schedule of its own:</p>
+<pre><code>At completion:            =MIN(B1*Retention,B5)
+Release at PC:            =ROUND([At completion]*Release,2)
+Release after defects:    =[At completion]-[Release at PC]
+Defects period ends:      =EDATE(PCDate,12)</code></pre>
+<p>In the example the retention at completion is the 26,000 cap: <strong>13,000</strong> comes back at practical completion and 13,000 at the end of a 12-month defects period. Put both dates in your calendar, as release claims are easy to forget. Remaining to claim is 520,000 &minus; 254,500 = <strong>265,500</strong> before retention.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Entering progress this month instead of to date.</strong> The schedule always holds the cumulative %.</li>
+<li><strong>Holding retention past the cap.</strong> Use MIN, or you will short-change yourself or a subcontractor.</li>
+<li><strong>Claiming pending variations.</strong> Wait for approval and keep them visible on the register.</li>
+<li><strong>Schedule lines that do not add up.</strong> Check the total against the contract sum every time.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the Excel formula for this claim's value?</h3>
+<p>With the schedule values in C2:C13 and % complete in D2:D13, the value to date is =SUMPRODUCT(C2:C13,D2:D13) plus the variations to date, and this claim is that minus the previous claims. For the example: 244,500 + 10,000 - 180,000 = 74,500.</p>
+<h3>How do I cap retention in Excel?</h3>
+<p>Use MIN: =MIN(B7*Retention,Revised*Cap) for the retention held to date. With 254,500 to date, 10% retention and a 26,000 cap, that is MIN(25,450, 26,000) = 25,450. Take off the retention held on the previous claim to get this claim's retention.</p>
+<h3>How do I track variations separately?</h3>
+<p>Keep a Variations sheet with a number, description, status (pending, approved, rejected), value and % complete, and only include approved variations: =SUMIFS(Variations[Value],Variations[Status],"Approved"). Pending variations can be listed as a forecast but should not be claimed until approved.</p>
+<h3>Is this legal advice on what I can claim?</h3>
+<p>No. The workbook is for your own records. Your contract and local security of payment rules set the claim dates, what can be claimed, retention rates, caps and release dates; check them, and get advice if a claim is disputed.</p>
+
+<h2>Work out a claim in seconds</h2>
+<p>For one claim, use the free <a href="../tools/construction-progress-claim-retention-calculator.html">Construction Progress Claim and Retention Calculator</a>. To keep a schedule of values, variations, a claim register and retention release dates in one workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="claims">Construction Progress Claims, Variations &amp; Retention Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The contract and claims are an illustrative example. The figures are an estimate for your own records, not legal or contract advice; your contract and local security of payment rules decide what can be claimed and retained.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs in Excel</a>, <a href="how-to-keep-a-construction-site-daily-log-in-excel.html">a construction site daily log</a>, <a href="how-to-make-punch-list-snag-list-tracker-excel.html">a punch list tracker</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">a job estimate and quote</a>, the <a href="../tools/job-cost-variance-calculator.html">job cost variance calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

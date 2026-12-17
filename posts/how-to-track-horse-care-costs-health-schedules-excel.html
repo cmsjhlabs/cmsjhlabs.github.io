@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Horse Care, Costs and Health Schedules in Excel</title>
+<meta name="description" content="Keep horse records in Excel: a yearly cost budget by category, a cost log with SUMIFS, farrier and dentist due dates, sharer splits and a 5-year estimate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-horse-care-costs-health-schedules-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Horse Care, Costs and Health Schedules in Excel | JH Labs">
+<meta property="og:description" content="Keep horse records in Excel: a yearly cost budget by category, a cost log with SUMIFS, farrier and dentist due dates, sharer splits and a 5-year estimate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-horse-care-costs-health-schedules-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Horse Care, Costs and Health Schedules in Excel",
+ "description": "Keep horse records in Excel: a yearly cost budget by category, a cost log with SUMIFS, farrier and dentist due dates, sharer splits and a 5-year estimate.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-horse-care-costs-health-schedules-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I budget the yearly cost of a horse in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "List each category with how it is paid: monthly costs times 12, yearly costs as they are, and visits as visits a year times the cost. A farrier every 6 weeks at 90.00 is =52/6*90, or 780.00 a year. In the example the twelve categories add up to 10,960.00 a year, which =B15/12 turns into 913.33 a month and =B15/365 into 30.03 a day."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out when the farrier is next due?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the interval to the last visit date. For a farrier every 6 weeks, =D2+7*C2 moves a visit on 6 January 2027 to 17 February 2027. For tasks counted in months, such as the dentist, use EDATE: =EDATE(D2,C2). A status column with =IF(F2<0,\"Overdue\",IF(F2<=14,\"Due soon\",\"OK\")) shows what to book next."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see what I spent on my horse each month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log every cost with its date and category, then total them with SUMIFS. =SUMIFS(Log!D:D,Log!B:B,A2,Log!A:A,\">=\"&$B$1,Log!A:A,\"<\"&EDATE($B$1,1)) gives the spend in one category for the month that starts in B1. Comparing it with the budget column shows which costs are running over."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I split horse costs with a sharer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the total by the number of people sharing. With one sharer, =ROUND(B16/(1+B17),2) splits the example 913.33 a month into 456.67 each. Many shares are set by riding days instead, so agree the split in writing, and record each payment in the cost log with who paid it."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Horse Care, Costs and Health Schedules in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Owning a horse means a long list of costs that arrive at different times: livery every month, the farrier every six weeks or so, the dentist once or twice a year, insurance once a year, and a vet bill when you least expect it. It also means a care schedule to keep up with. A simple Excel workbook keeps both in one place, so you know what the horse really costs a month, what is due next and how a part-board share should be split.</p>
+
+<aside class="note"><p><strong>Just want the total?</strong> The free <a href="../tools/horse-ownership-cost-calculator.html">Horse Ownership Cost Calculator</a> turns board, feed, bedding, farrier, dentist, worming, vaccinations, vet allowance, insurance, saddlery, lessons and transport into a monthly, yearly and daily estimate, a share for up to 3 sharers and a 5-year total.</p></aside>
+
+<h2>The example horse</h2>
+<p>One horse on part livery at <strong>400.00 a month</strong>, with feed and hay at 120.00 and bedding at 50.00 a month. The farrier comes every <strong>6 weeks</strong> at 90.00 and the dentist once a year at 120.00. Worming costs about 80.00 a year, vaccinations 110.00, insurance 450.00 and saddlery and equipment about 300.00. The owner sets aside 600.00 a year as a vet allowance for check-ups and call-outs, spends about 100.00 a month on lessons and competitions and 40.00 on transport, and has <strong>one sharer</strong> on a part-board.</p>
+
+<h2>Step 1: the Budget sheet</h2>
+<p>One row per category: A category, B amount, C how it is paid (Month, Year or Visit), D how often for visits, then the yearly figure:</p>
+<pre><code>E2  Per year:   =IF(C2="Month",B2*12,IF(C2="Year",B2,B2*D2))
+F2  Per month:  =E2/12
+G2  Share:      =E2/$E$14</code></pre>
+<p>For the farrier, D is the visits a year: <code>=52/6</code>, or 8.67. For the dentist once a year, D is 1. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for column C so the formula always finds Month, Year or Visit. The table below combines some of the twelve rows to save space.</p>
+<table>
+<thead><tr><th>Category</th><th>Per month</th><th>Per year</th><th>Share</th></tr></thead>
+<tbody>
+<tr><td>Board or livery</td><td>400.00</td><td>4,800.00</td><td>43.8%</td></tr>
+<tr><td>Feed and hay</td><td>120.00</td><td>1,440.00</td><td>13.1%</td></tr>
+<tr><td>Bedding</td><td>50.00</td><td>600.00</td><td>5.5%</td></tr>
+<tr><td>Farrier (8.67 visits)</td><td>65.00</td><td>780.00</td><td>7.1%</td></tr>
+<tr><td>Dentist (1 visit)</td><td>10.00</td><td>120.00</td><td>1.1%</td></tr>
+<tr><td>Worming, vaccinations, vet allowance</td><td>65.83</td><td>790.00</td><td>7.2%</td></tr>
+<tr><td>Insurance, saddlery and equipment</td><td>62.50</td><td>750.00</td><td>6.8%</td></tr>
+<tr><td>Lessons, competitions and transport</td><td>140.00</td><td>1,680.00</td><td>15.3%</td></tr>
+<tr><td>Total</td><td>913.33</td><td>10,960.00</td><td>100%</td></tr>
+</tbody>
+</table>
+<p>The total in E14 is <code>=SUM(E2:E13)</code>: <strong>10,960.00 a year</strong>, <strong>913.33 a month</strong> and, with <code>=E14/365</code>, about <strong>30.03 a day</strong>. Board is the biggest single cost at 43.8%, so a change of yard moves the total more than anything else. Going to the farrier every 8 weeks instead of 6 would save 195.00 a year, but how often your horse needs shoeing or trimming is a question for your farrier, not the spreadsheet.</p>
+
+<h2>Step 2: the cost log</h2>
+<p>Log every cost on the day it is paid: A date, B category (the same drop-down list as the Budget sheet), C description, D amount, E paid by (you or the sharer), F notes such as an invoice number. Then on a Monthly sheet put the first day of the month in B1 and the categories down column A:</p>
+<pre><code>B2  Spent this month:  =SUMIFS(Log!D:D,Log!B:B,A2,Log!A:A,"&gt;="&amp;$B$1,Log!A:A,"&lt;"&amp;EDATE($B$1,1))
+C2  Budget:            =INDEX(Budget!F:F,MATCH(A2,Budget!A:A,0))
+D2  Over or under:     =C2-B2</code></pre>
+<p>The farrier will be over budget in a month with two visits and under in a month with none, so the year-to-date column matters more than any one month. Change the start date in the SUMIFS to the first day of the year for that view. The <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS examples</a> cover more ways to slice the log, such as by person or by supplier.</p>
+
+<h2>Step 3: the health and care schedule</h2>
+<p>A Schedule sheet keeps the routine dates in view: A task, B unit (Weeks or Months), C interval, D last done, then:</p>
+<pre><code>E2  Next due:   =IF(B2="Weeks",D2+7*C2,EDATE(D2,C2))
+F2  Days left:  =E2-TODAY()
+G2  Status:     =IF(F2&lt;0,"Overdue",IF(F2&lt;=14,"Due soon","OK"))</code></pre>
+<p>A farrier visit on 6 January 2027 with a 6-week interval puts the next one on <strong>17 February 2027</strong>. A dentist visit on 10 March 2026 with a 12-month interval is next due on 10 March 2027. Enter worming and vaccinations with the intervals your vet recommends for your horse; the sheet only does the date arithmetic. The <a href="excel-date-formulas-datedif-networkdays-edate.html">date formulas guide</a> explains EDATE, and a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$F2&lt;=14</code> highlights anything due in the next two weeks.</p>
+<p>Add a second table for the horse's own record: passport or registration number, microchip, insurance policy number and renewal date, and the vet's and farrier's contact details. When the insurer or a new yard asks, everything is in one place.</p>
+
+<h2>Step 4: splitting the cost with a sharer</h2>
+<p>An equal split is the simplest starting point. With the monthly total in B16 and the number of sharers in B17:</p>
+<pre><code>B18  Each person a month:   =ROUND(B16/(1+B17),2)
+B19  Paid by the sharer:    =SUMIFS(Log!D:D,Log!E:E,"Sharer",Log!A:A,"&gt;="&amp;DATE(2027,1,1))</code></pre>
+<p>With one sharer the example 913.33 a month becomes <strong>456.67 each</strong>; with three sharers and the owner, it is 228.33 each. Many part-boards are priced by riding days or leave some costs, such as insurance or competitions, with the owner, so agree what is included in writing and adjust the formula to match. Logging each payment with who made it means there is never a question about what has been paid.</p>
+
+<h2>Step 5: five years ahead</h2>
+<p>Costs rarely stay still. On a Years sheet put the year number in column A and the cost increase you expect in B1:</p>
+<pre><code>B3  Year cost:     =ROUND(Budget!$E$14*(1+$B$1)^(A3-1),2)
+C3  Total so far:  =SUM($B$3:B3)</code></pre>
+<p>At 3% a year the example 10,960.00 becomes 11,288.80, 11,627.46, 11,976.29 and 12,335.58 in years 2 to 5: <strong>58,188.13</strong> over five years, compared with 54,800.00 if nothing went up. That figure does not include a large vet bill or replacing a saddle, so it is a floor rather than a forecast. The <a href="sinking-fund-calculator-how-much-to-save-per-month.html">sinking fund guide</a> shows how to save towards those one-off costs month by month.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting the farrier as monthly.</strong> Every 6 weeks is 8.67 visits a year, not 12.</li>
+<li><strong>Leaving out the small yearly costs.</strong> Worming, vaccinations and the dentist add up to hundreds a year.</li>
+<li><strong>No vet allowance.</strong> Insurance excesses and call-outs arrive without warning.</li>
+<li><strong>An unwritten share agreement.</strong> Agree what the share covers before the first payment.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I budget the yearly cost of a horse in Excel?</h3>
+<p>List each category with how it is paid: monthly costs times 12, yearly costs as they are, and visits as visits a year times the cost. A farrier every 6 weeks at 90.00 is =52/6*90, or 780.00 a year. In the example the twelve categories add up to 10,960.00 a year, which =B15/12 turns into 913.33 a month and =B15/365 into 30.03 a day.</p>
+<h3>How do I work out when the farrier is next due?</h3>
+<p>Add the interval to the last visit date. For a farrier every 6 weeks, =D2+7*C2 moves a visit on 6 January 2027 to 17 February 2027. For tasks counted in months, such as the dentist, use EDATE: =EDATE(D2,C2). A status column with =IF(F2&lt;0,"Overdue",IF(F2&lt;=14,"Due soon","OK")) shows what to book next.</p>
+<h3>How do I see what I spent on my horse each month?</h3>
+<p>Log every cost with its date and category, then total them with SUMIFS. =SUMIFS(Log!D:D,Log!B:B,A2,Log!A:A,"&gt;="&amp;$B$1,Log!A:A,"&lt;"&amp;EDATE($B$1,1)) gives the spend in one category for the month that starts in B1. Comparing it with the budget column shows which costs are running over.</p>
+<h3>How do I split horse costs with a sharer?</h3>
+<p>Divide the total by the number of people sharing. With one sharer, =ROUND(B16/(1+B17),2) splits the example 913.33 a month into 456.67 each. Many shares are set by riding days instead, so agree the split in writing, and record each payment in the cost log with who paid it.</p>
+
+<h2>Get the total in seconds</h2>
+<p>For a quick estimate before you buy, move yard or take on a sharer, use the free <a href="../tools/horse-ownership-cost-calculator.html">Horse Ownership Cost Calculator</a>. To keep care dates, costs by category, sharer payments and the health schedule for one or more horses in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="horse">Horse Care, Costs &amp; Health Schedule Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The horse, yard and costs are an illustrative example; your own figures will differ. Costs are estimates for record keeping, not veterinary, insurance or financial advice. Ask your vet and farrier about the care and intervals your horse needs.</p>
+
+<aside class="note"><p>Related: <a href="how-much-does-a-dog-or-cat-cost-per-year-budget.html">what a dog or cat costs a year</a>, <a href="how-to-keep-livestock-herd-records-track-profit-excel.html">keeping livestock herd records</a>, <a href="sinking-fund-calculator-how-much-to-save-per-month.html">sinking funds</a>, <a href="monthly-budget-excel-track-spending.html">a monthly budget in Excel</a>, the <a href="../tools/pet-cost-calculator.html">pet cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
