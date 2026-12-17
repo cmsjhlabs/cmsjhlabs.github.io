@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Reselling Profit and Inventory in Excel</title>
+<meta name="description" content="Track reselling profit and inventory in Excel: an item log with fees, net profit, ROI, days to sell, stock on hand and monthly totals, with formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-reselling-profit-inventory-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Reselling Profit and Inventory in Excel | JH Labs">
+<meta property="og:description" content="Track reselling profit and inventory in Excel: an item log with fees, net profit, ROI, days to sell, stock on hand and monthly totals, with formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-reselling-profit-inventory-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Reselling Profit and Inventory in Excel",
+ "description": "Track reselling profit and inventory in Excel: an item log with fees, net profit, ROI, days to sell, stock on hand and monthly totals, with formulas.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-reselling-profit-inventory-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What columns does a reselling spreadsheet need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One row per item with: item, source, date bought, cost, date sold, sold price, shipping charged, shipping paid, packaging, fee %, fixed fee, then formula columns for the sale total, fees, net profit, ROI, days to sell and status. Keep the inputs on the left and the formulas on the right, and turn the range into a table so new rows copy the formulas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate platform fees in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the sale total by the fee % and add the fixed fee, but only when the item has sold: =IF(F2=\"\",\"\",ROUND((F2+G2)*K2+L2,2)). For a sale of 45 plus 6 shipping at 13% and 0.30 that is ROUND(51*13%+0.30,2) = 6.93. Use your own platform's fee rates; they differ by category and change over time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see how much money is tied up in stock?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the cost of every item without a sold date: =SUMIFS(D:D,E:E,\"\"). In the example the desk lamp is the only unsold item, so 6.00 is in stock. Add a days-in-stock column, =IF(E2=\"\",TODAY()-C2,\"\"), and sort by it to find items that need a price drop or a relist."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find my profit per hour from reselling?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log the hours you spend sourcing, photographing, listing and packing on a Time sheet, then divide the month's net profit by the month's hours: =SUMIFS(Items!P:P,Items!E:E,\">=\"&B1,Items!E:E,\"<\"&EDATE(B1,1))/SUMIFS(Time!C:C,Time!A:A,\">=\"&B1,Time!A:A,\"<\"&EDATE(B1,1)). The example makes 162.66 in 10 hours, which is 16.27 an hour as an estimate."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Reselling Profit and Inventory in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Reselling looks profitable on the day an item sells: you paid 8 for a jacket and it went for 45. The real number only appears after the platform fees, the postage, the packaging and the time you spent finding and listing it. A simple item log in Excel shows all of it, item by item, and also tells you what is still sitting in stock. This guide builds one step by step and works through an example with real numbers.</p>
+
+<aside class="note"><p><strong>Just want the numbers?</strong> The free <a href="../tools/reseller-flip-profit-calculator.html">Reseller Flip Profit Calculator</a> takes up to 20 items and gives the fees, net profit, ROI and days to sell for each, with totals, your best and worst flips and profit per hour.</p></aside>
+
+<h2>The example</h2>
+<p>A part-time reseller sources seven items in October and November and sells six of them. Their main platform charges <strong>13%</strong> of the sale total (item price plus the shipping the buyer pays) plus <strong>0.30</strong> per order. They spent <strong>6 hours</strong> sourcing and <strong>4 hours</strong> photographing, listing and packing.</p>
+
+<h2>Step 1: a settings block</h2>
+<p>On a <code>Settings</code> sheet, put the values most sales share:</p>
+<pre><code>B1  Default fee %:     13%
+B2  Default fixed fee: 0.30</code></pre>
+<p>When an item sells on another platform with different fees, you can type its own rate on that row, and the formulas fall back to these cells when the row is blank.</p>
+
+<h2>Step 2: the item log</h2>
+<p>On an <code>Items</code> sheet, add one row per item with these input columns: A item, B source, C date bought, D cost, E date sold, F sold price, G shipping charged, H shipping paid, I packaging, J platform, K fee % and L fixed fee. Press Ctrl+T to turn it into a table so every new row copies the formulas (the <a href="excel-tables-ctrl-t-structured-references.html">Excel tables guide</a> explains why this helps). Then add the formula columns:</p>
+<pre><code>M2  Fee %:       =IF(K2="",Settings!$B$1,K2)
+N2  Sale total:  =IF(F2="","",F2+G2)
+O2  Fees:        =IF(F2="","",ROUND(N2*M2+IF(L2="",Settings!$B$2,L2),2))
+P2  Net profit:  =IF(F2="","",N2-O2-D2-H2-I2)
+Q2  ROI:         =IF(OR(F2="",D2=0),"",P2/D2)
+R2  Days to sell:=IF(E2="","",E2-C2)
+S2  Status:      =IF(F2="","In stock",IF(P2&lt;0,"Loss","Sold"))</code></pre>
+<p>Format column Q as a percentage and R as a number, not a date. The <code>IF(F2="","",...)</code> wrapper keeps unsold items blank instead of showing a fake loss.</p>
+
+<h2>Step 3: check one row by hand</h2>
+<p>The denim jacket cost <strong>8</strong> and sold for <strong>45</strong> with <strong>6</strong> shipping charged, so the sale total is 51. Fees are 51 &times; 13% + 0.30 = <strong>6.93</strong>. Postage cost 7.50 and packaging 1.00, so the profit is 51 &minus; 6.93 &minus; 8 &minus; 7.50 &minus; 1 = <strong>27.57</strong>, an ROI of 27.57 &divide; 8 = <strong>344.6%</strong>. It was bought on 4 October and sold on 19 October, so it took 15 days. Checking one row by hand like this catches most formula mistakes before they spread.</p>
+
+<h2>Step 4: the full example</h2>
+<table>
+<thead><tr><th>Item</th><th>Cost</th><th>Sale total</th><th>Fees</th><th>Net profit</th><th>ROI</th><th>Days</th></tr></thead>
+<tbody>
+<tr><td>Denim jacket</td><td>8.00</td><td>51.00</td><td>6.93</td><td>27.57</td><td>344.6%</td><td>15</td></tr>
+<tr><td>Board game</td><td>5.00</td><td>40.00</td><td>5.50</td><td>19.80</td><td>396.0%</td><td>39</td></tr>
+<tr><td>Ceramic vase</td><td>3.00</td><td>28.00</td><td>3.94</td><td>12.56</td><td>418.7%</td><td>14</td></tr>
+<tr><td>Running shoes</td><td>15.00</td><td>69.00</td><td>9.27</td><td>34.73</td><td>231.5%</td><td>15</td></tr>
+<tr><td>Vintage camera</td><td>20.00</td><td>107.00</td><td>14.21</td><td>58.79</td><td>294.0%</td><td>35</td></tr>
+<tr><td>Book bundle</td><td>4.00</td><td>23.00</td><td>3.29</td><td>9.21</td><td>230.3%</td><td>32</td></tr>
+<tr><td>Desk lamp</td><td>6.00</td><td colspan="5">In stock</td></tr>
+</tbody>
+</table>
+<p>The vase shows why ROI alone can mislead: it has the highest ROI at 418.7% but makes only 12.56, because the free shipping offered to the buyer cost 6.50. The camera has a lower ROI but makes the most money.</p>
+
+<h2>Step 5: the summary</h2>
+<p>On a <code>Summary</code> sheet, total the log. Counting only rows with a sold price keeps stock out of the profit:</p>
+<pre><code>B1  Items sold:        =COUNT(Items!F:F)
+B2  Sales:             =SUM(Items!N:N)
+B3  Fees:              =SUM(Items!O:O)
+B4  Net profit:        =SUM(Items!P:P)
+B5  Avg profit / item: =B4/B1
+B6  ROI on cost:       =B4/SUMIFS(Items!D:D,Items!F:F,"&lt;&gt;")
+B7  Avg days to sell:  =AVERAGE(Items!R:R)
+B8  Best flip:         =INDEX(Items!A:A,MATCH(MAX(Items!P:P),Items!P:P,0))
+B9  Worst flip:        =INDEX(Items!A:A,MATCH(MIN(Items!P:P),Items!P:P,0))
+B10 Stock at cost:     =SUMIFS(Items!D:D,Items!F:F,"")
+B11 Profit per hour:   =B4/(6+4)</code></pre>
+<p>For the example: six items sold for <strong>318.00</strong>, fees were <strong>43.14</strong> and the net profit is <strong>162.66</strong>, or <strong>27.11</strong> per item. The six cost 55.00, so the ROI is 162.66 &divide; 55 = <strong>295.7%</strong>. Average days to sell is (15 + 39 + 14 + 15 + 35 + 32) &divide; 6 = <strong>25</strong>. The best flip is the vintage camera at 58.79, the worst the book bundle at 9.21, <strong>6.00</strong> is in stock, and over 10 hours the profit is <strong>16.27 an hour</strong>. If you prefer to look things up by name, the <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP and INDEX MATCH guide</a> covers the alternatives to B8 and B9.</p>
+
+<h2>Step 6: monthly totals and stale stock</h2>
+<p>To see each month, put the first day of a month in A2 of a monthly table and use SUMIFS on the sold date:</p>
+<pre><code>B2  Profit in month: =SUMIFS(Items!P:P,Items!E:E,"&gt;="&amp;A2,Items!E:E,"&lt;"&amp;EDATE(A2,1))
+C2  Items sold:      =COUNTIFS(Items!E:E,"&gt;="&amp;A2,Items!E:E,"&lt;"&amp;EDATE(A2,1))
+D2  Bought in month: =SUMIFS(Items!D:D,Items!C:C,"&gt;="&amp;A2,Items!C:C,"&lt;"&amp;EDATE(A2,1))</code></pre>
+<p>The example made 40.13 in October (jacket and vase), 54.53 in November (board game and shoes) and 68.00 in December (camera and books). For stock, add a column <code>=IF(E2="",TODAY()-C2,"")</code> for days in stock and a conditional formatting rule that highlights anything over 60 days, as shown in <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>. Those are the items to reprice, bundle or donate. A source column (B) also lets you compare where your best buys come from with SUMIFS by source, as in the <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS examples</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving postage out.</strong> Free shipping offers are paid by you; log the postage on every row.</li>
+<li><strong>Counting unsold stock as a loss.</strong> Keep it as stock at cost until it sells or you write it off.</li>
+<li><strong>Ignoring time.</strong> Ten items that make 5 each can take longer than one that makes 50. Track hours, even roughly.</li>
+<li><strong>Forgetting returns.</strong> If a buyer returns an item, clear its sold price and date (or log the refund) so the profit is not overstated.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What columns does a reselling spreadsheet need?</h3>
+<p>One row per item with: item, source, date bought, cost, date sold, sold price, shipping charged, shipping paid, packaging, fee %, fixed fee, then formula columns for the sale total, fees, net profit, ROI, days to sell and status. Keep the inputs on the left and the formulas on the right, and turn the range into a table so new rows copy the formulas.</p>
+<h3>How do I calculate platform fees in Excel?</h3>
+<p>Multiply the sale total by the fee % and add the fixed fee, but only when the item has sold: =IF(F2="","",ROUND((F2+G2)*K2+L2,2)). For a sale of 45 plus 6 shipping at 13% and 0.30 that is ROUND(51*13%+0.30,2) = 6.93. Use your own platform's fee rates; they differ by category and change over time.</p>
+<h3>How do I see how much money is tied up in stock?</h3>
+<p>Add up the cost of every item without a sold date: =SUMIFS(D:D,E:E,""). In the example the desk lamp is the only unsold item, so 6.00 is in stock. Add a days-in-stock column, =IF(E2="",TODAY()-C2,""), and sort by it to find items that need a price drop or a relist.</p>
+<h3>How do I find my profit per hour from reselling?</h3>
+<p>Log the hours you spend sourcing, photographing, listing and packing on a Time sheet, then divide the month's net profit by the month's hours: =SUMIFS(Items!P:P,Items!E:E,"&gt;="&amp;B1,Items!E:E,"&lt;"&amp;EDATE(B1,1))/SUMIFS(Time!C:C,Time!A:A,"&gt;="&amp;B1,Time!A:A,"&lt;"&amp;EDATE(B1,1)). The example makes 162.66 in 10 hours, which is 16.27 an hour as an estimate.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To test a batch of flips without building the sheet, use the free <a href="../tools/reseller-flip-profit-calculator.html">Reseller Flip Profit Calculator</a>. To track every item from sourcing to sale, with stock on hand and profit by month and by source, the <a href="https://jhlabs.gumroad.com/" data-product="resell">Reseller Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The items, prices and fee rates are an illustrative example. Profit figures are estimates before income tax; check your platform's current fees and your local tax rules.</p>
+
+<aside class="note"><p>Related: <a href="online-shop-profit-tracker-excel-fees-cogs-net-profit.html">tracking online shop profit per order</a>, <a href="simple-inventory-tracking-excel-reorder-points.html">simple inventory tracking in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin formulas</a>, <a href="how-to-track-market-stall-craft-fair-sales-excel.html">how to track market stall sales in Excel</a>, the <a href="../tools/profit-margin-calculator.html">profit margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

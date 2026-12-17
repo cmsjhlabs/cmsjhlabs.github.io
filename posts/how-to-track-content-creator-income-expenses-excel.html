@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Content Creator Income and Expenses in Excel</title>
+<meta name="description" content="Track creator income and expenses in Excel: income by source after fees, monthly totals, income mix, profit, a tax set-aside and an hourly rate, with formulas.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-content-creator-income-expenses-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Content Creator Income and Expenses in Excel | JH Labs">
+<meta property="og:description" content="Track creator income and expenses in Excel: income by source after fees, monthly totals, income mix, profit, a tax set-aside and an hourly rate, with formulas.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-content-creator-income-expenses-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Content Creator Income and Expenses in Excel",
+ "description": "Track creator income and expenses in Excel: income by source after fees, monthly totals, income mix, profit, a tax set-aside and an hourly rate, with formulas.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-content-creator-income-expenses-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I record income that arrives after fees?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log the gross amount and the fee separately, then work out the net with a formula: =C2-D2 for an amount, or =ROUND(C2*(1-E2),2) for a percentage. A 1,500 sponsorship with a 10% agency fee is 1,500 gross, 150.00 fee and 1,350.00 net. Keeping gross and fees apart matches the statements you get and shows how much each platform keeps."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total income by source and month in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use SUMIFS with a type column and a date range: =SUMIFS(Income!$F:$F,Income!$B:$B,$A2,Income!$A:$A,\">=\"&B$1,Income!$A:$A,\"<\"&EDATE(B$1,1)). Put the income types down column A and the first day of each month across row 1. A pivot table on the Income sheet gives the same grid without formulas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What percentage should a creator set aside for tax?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no single answer: it depends on your country, your other income and what you can deduct. Many self-employed people pick a percentage from their tax office's guidance and set aside that share of profit each month. In the example 25% of a 2,690.85 profit is 672.71. Treat it as an estimate and check it with a tax adviser."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I count free products from brands as income?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In many places gifted products or services received for content count as income at their value, so log them on the Income sheet with type Sponsorships, a 0 fee and a note. Rules differ by country, so check your local guidance, but recording them costs nothing and keeps your records complete."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Content Creator Income and Expenses in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Creator income arrives from many places at once: ad revenue from a video platform, a couple of brand deals, affiliate links, memberships, tips during live streams, merch and a few digital products. Each source takes a different cut before you see the money, and the payments arrive on different days. A three-sheet Excel workbook turns that into one clear monthly picture: what came in, what it cost, what you made and how much to put aside. This guide builds it with formulas and a worked example.</p>
+
+<aside class="note"><p><strong>Want a quick estimate first?</strong> The free <a href="../tools/content-creator-income-calculator.html">Content Creator Income Calculator</a> takes a month of income by source, your expenses, a set-aside % and your hours, and gives net income, your income mix, profit, an hourly rate and a yearly projection.</p></aside>
+
+<h2>The example month</h2>
+<p>A creator with a video channel and a members community has seven income lines this month and four regular costs. They set aside <strong>25%</strong> of profit for tax and worked about <strong>80 hours</strong>.</p>
+<table>
+<thead><tr><th>Source</th><th>Type</th><th>Gross</th><th>Fee %</th><th>Net</th></tr></thead>
+<tbody>
+<tr><td>Video channel ads</td><td>Ad revenue</td><td>620.00</td><td>0%</td><td>620.00</td></tr>
+<tr><td>Two brand videos</td><td>Sponsorships</td><td>1,500.00</td><td>10%</td><td>1,350.00</td></tr>
+<tr><td>Gear links</td><td>Affiliate</td><td>340.00</td><td>0%</td><td>340.00</td></tr>
+<tr><td>Members community</td><td>Memberships</td><td>480.00</td><td>8%</td><td>441.60</td></tr>
+<tr><td>Live stream tips</td><td>Tips</td><td>95.00</td><td>5%</td><td>90.25</td></tr>
+<tr><td>Print-on-demand shirts</td><td>Merch</td><td>400.00</td><td>30%</td><td>280.00</td></tr>
+<tr><td>Editing presets</td><td>Digital products</td><td>260.00</td><td>10%</td><td>234.00</td></tr>
+</tbody>
+</table>
+<p>Ad revenue and affiliate payments are usually reported after the platform's share, so they are entered with a 0% fee. Merch carries 30% for production and fees.</p>
+
+<h2>Step 1: the Income sheet</h2>
+<p>Make an <code>Income</code> sheet with one row per payment: A date, B type, C gross, D fee %, E fees, F net, G source and H note. Make B a drop-down list of the seven types plus Other (<a href="excel-drop-down-list-data-validation.html">drop-down lists with data validation</a>), then add the formulas:</p>
+<pre><code>E2  Fees:  =ROUND(C2*D2,2)
+F2  Net:   =C2-E2</code></pre>
+<p>The sponsorship row is 1,500 &times; 10% = <strong>150.00</strong> in fees and <strong>1,350.00</strong> net. The membership row is 480 &times; 8% = 38.40 and 441.60 net. If a platform shows a fee as an amount instead of a percentage, type the amount straight into column E. Press Ctrl+T so the formulas fill down for every new payment.</p>
+
+<h2>Step 2: the Expenses sheet</h2>
+<p>An <code>Expenses</code> sheet has A date, B category, C amount and D note. This month: editing help 400.00, software and subscriptions 85.00, an equipment fund 120.00 and a share of internet and phone 60.00, <strong>665.00</strong> in total. Keep receipts with a file name or link in the note column; it saves hours at tax time (see the <a href="business-expense-mileage-tracker-excel-tax-time.html">business expense tracker guide</a> for a fuller layout).</p>
+
+<h2>Step 3: the monthly summary</h2>
+<p>On a <code>Summary</code> sheet, put the first day of the month in B1, the set-aside % in B2 and hours worked in B3. Then:</p>
+<pre><code>B5   Gross income:  =SUMIFS(Income!C:C,Income!A:A,"&gt;="&amp;B1,Income!A:A,"&lt;"&amp;EDATE(B1,1))
+B6   Fees:          =SUMIFS(Income!E:E,Income!A:A,"&gt;="&amp;B1,Income!A:A,"&lt;"&amp;EDATE(B1,1))
+B7   Net income:    =B5-B6
+B8   Expenses:      =SUMIFS(Expenses!C:C,Expenses!A:A,"&gt;="&amp;B1,Expenses!A:A,"&lt;"&amp;EDATE(B1,1))
+B9   Profit:        =B7-B8
+B10  Tax set-aside: =MAX(0,ROUND(B9*B2,2))
+B11  Left over:     =B9-B10
+B12  Hourly rate:   =IF(B3=0,"",B11/B3)</code></pre>
+<p>For the example: gross <strong>3,695.00</strong>, fees <strong>339.15</strong>, net income <strong>3,355.85</strong>, expenses <strong>665.00</strong> and profit <strong>2,690.85</strong>. The set-aside is 2,690.85 &times; 25% = <strong>672.71</strong>, leaving <strong>2,018.14</strong>, and 2,018.14 &divide; 80 = <strong>25.23</strong> an hour. MAX(0, ...) stops a loss month from creating a negative set-aside.</p>
+
+<h2>Step 4: income mix</h2>
+<p>Below the summary, list the types in A15:A21 and work out each one's share of net income:</p>
+<pre><code>B15  Net by type:  =SUMIFS(Income!F:F,Income!B:B,A15,Income!A:A,"&gt;="&amp;$B$1,Income!A:A,"&lt;"&amp;EDATE($B$1,1))
+C15  Share:        =IF($B$7=0,"",B15/$B$7)</code></pre>
+<p>Sponsorships are 1,350 &divide; 3,355.85 = <strong>40.2%</strong>, ad revenue 18.5%, memberships 13.2%, affiliate 10.1%, merch 8.3%, digital products 7.0% and tips 2.7%. A bar chart of column B makes the mix easy to read. When one source is above about 40%, a slow month for that source hits hard, which is a good reason to grow the steadier ones such as memberships. The <a href="excel-percentage-formulas-increase-of-total.html">percentage formulas guide</a> covers the share-of-total pattern in more detail.</p>
+
+<h2>Step 5: a twelve-month view and projection</h2>
+<p>For the year, copy the summary formulas across twelve columns with the first of each month in row 1, so you can see the busy and quiet months side by side. Early in the year, a simple projection helps with planning:</p>
+<pre><code>Projected year, left over:  =AVERAGE(B11:M11)*12
+Months so far only:         =AVERAGEIFS(B11:M11,B1:M1,"&lt;="&amp;TODAY())*12</code></pre>
+<p>If every month looked like the example, the year would bring 44,340.00 gross, <strong>32,290.20</strong> profit, 8,072.52 set aside and <strong>24,217.68</strong> left over. Real creator income is uneven, with brand budgets often higher late in the year, so use the average of the months you have and update it each month rather than relying on one good month.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Logging net only.</strong> Without the gross and the fee you cannot see what each platform keeps or check a statement.</li>
+<li><strong>Counting the same money twice.</strong> Log a payment when it arrives, not when the deal is signed; a pipeline of agreed deals belongs on a separate sheet.</li>
+<li><strong>Forgetting to log hours.</strong> A rough weekly total is enough to see your hourly rate and which work pays.</li>
+<li><strong>Spending the set-aside.</strong> Move it to a separate savings account each month so it is there when the bill comes.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I record income that arrives after fees?</h3>
+<p>Log the gross amount and the fee separately, then work out the net with a formula: =C2-D2 for an amount, or =ROUND(C2*(1-E2),2) for a percentage. A 1,500 sponsorship with a 10% agency fee is 1,500 gross, 150.00 fee and 1,350.00 net. Keeping gross and fees apart matches the statements you get and shows how much each platform keeps.</p>
+<h3>How do I total income by source and month in Excel?</h3>
+<p>Use SUMIFS with a type column and a date range: =SUMIFS(Income!$F:$F,Income!$B:$B,$A2,Income!$A:$A,"&gt;="&amp;B$1,Income!$A:$A,"&lt;"&amp;EDATE(B$1,1)). Put the income types down column A and the first day of each month across row 1. A pivot table on the Income sheet gives the same grid without formulas.</p>
+<h3>What percentage should a creator set aside for tax?</h3>
+<p>There is no single answer: it depends on your country, your other income and what you can deduct. Many self-employed people pick a percentage from their tax office's guidance and set aside that share of profit each month. In the example 25% of a 2,690.85 profit is 672.71. Treat it as an estimate and check it with a tax adviser.</p>
+<h3>Should I count free products from brands as income?</h3>
+<p>In many places gifted products or services received for content count as income at their value, so log them on the Income sheet with type Sponsorships, a 0 fee and a note. Rules differ by country, so check your local guidance, but recording them costs nothing and keeps your records complete.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>For a quick estimate without building the workbook, use the free <a href="../tools/content-creator-income-calculator.html">Content Creator Income Calculator</a>. To log every payment and expense through the year, with income by source and month, a tax set-aside and a yearly summary, the <a href="https://jhlabs.gumroad.com/" data-product="creator">Content Creator Income &amp; Expense Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The income, fees and expenses are an illustrative example. The set-aside is a planning estimate, not a tax calculation; check the rules where you live.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-brand-deals-sponsorship-income-excel.html">how to track brand deals and sponsorship income</a>, <a href="freelance-income-tax-set-aside-excel.html">a freelance tax set-aside in Excel</a>, <a href="excel-pivot-table-beginners-summarise-data.html">pivot tables for beginners</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS examples</a>, the <a href="../tools/sponsorship-rate-deal-value-calculator.html">sponsorship rate calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

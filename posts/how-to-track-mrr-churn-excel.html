@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track MRR and Churn in Excel</title>
+<meta name="description" content="Track MRR and churn in Excel: a monthly MRR bridge, customer and revenue churn, ARPU, simple LTV, ARR and a 12-month projection, with formulas and an example.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-mrr-churn-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track MRR and Churn in Excel | JH Labs">
+<meta property="og:description" content="Track MRR and churn in Excel: a monthly MRR bridge, customer and revenue churn, ARPU, simple LTV, ARR and a 12-month projection, with formulas and an example.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-mrr-churn-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track MRR and Churn in Excel",
+ "description": "Track MRR and churn in Excel: a monthly MRR bridge, customer and revenue churn, ARPU, simple LTV, ARR and a 12-month projection, with formulas and an example.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-mrr-churn-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What counts as MRR?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Monthly recurring revenue is the normalised monthly value of active subscriptions. A monthly plan at 50 adds 50; a yearly plan at 600 adds 600 / 12 = 50. One-off fees, setup charges and usage overages that do not repeat are left out. Discounts that last are taken off, and free trials count only once they convert to paid."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should churn be measured on customers or revenue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Track both, because they answer different questions. Customer churn (16 of 400 = 4%) shows how many people leave. Gross revenue churn ((800 + 200) / 20,000 = 5%) shows how much money leaves, and net revenue churn (2% after 600 of upgrades) shows whether the existing base grows or shrinks on its own. Larger customers leaving makes revenue churn higher than customer churn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate LTV in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The simple version is =ARPU/churn, with ARPU = ending MRR / ending customers. For the example: =21100/414/4% gives 1,274.15. It is revenue over an average customer life of 1 / 4% = 25 months. Multiply by your gross margin % for a profit-based LTV, and treat both as estimates because churn changes over time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the projection level off?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With constant rates, losses grow as MRR grows (2% net of a larger base) while new MRR stays at 1,500 a month. They meet when 2% of MRR equals 1,500, at 1,500 / 0.02 = 75,000. Below that point MRR rises, above it MRR falls. Lowering churn or raising new MRR moves that ceiling up, which is why churn matters as much as sales."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track MRR and Churn in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A subscription business can look healthy on total revenue while quietly losing customers. Tracking MRR, monthly recurring revenue, as a bridge from one month to the next shows where growth really comes from: new customers, upgrades, downgrades and cancellations. This guide builds an MRR and churn sheet in Excel with the standard formulas, works through an example month and adds a simple 12-month projection.</p>
+
+<aside class="note"><p><strong>Want the metrics now?</strong> The free <a href="../tools/mrr-churn-calculator.html">MRR and Churn Calculator</a> takes one month of figures and gives ending MRR, customer and revenue churn, ARPU, a simple LTV, ARR and a 12-month projection.</p></aside>
+
+<h2>The example month</h2>
+<p>A small subscription business starts the month with <strong>20,000</strong> MRR from <strong>400</strong> customers. During the month <strong>30</strong> new customers add <strong>1,500</strong> of new MRR, upgrades add <strong>600</strong> of expansion, downgrades remove <strong>200</strong> of contraction and <strong>16</strong> customers cancel, taking <strong>800</strong> of MRR with them.</p>
+
+<h2>Step 1: one row per month</h2>
+<p>Make an <code>MRR</code> sheet with one row per month and these input columns: A month (the first day), B starting MRR, C new MRR, D expansion, E contraction, F churned MRR, G starting customers, H new customers and I churned customers. The inputs come from your billing system's export, summed by type of change. If your export lists every subscription change, a pivot table or SUMIFS by change type does the grouping; see <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with several criteria</a>.</p>
+
+<h2>Step 2: the MRR bridge</h2>
+<pre><code>J2  Ending MRR:       =B2+C2+D2-E2-F2
+K2  Net new MRR:      =J2-B2
+L2  Growth %:         =K2/B2
+M2  Ending customers: =G2+H2-I2
+B3  Next month start: =J2
+G3  Next month start: =M2</code></pre>
+<p>For the example: 20,000 + 1,500 + 600 &minus; 200 &minus; 800 = <strong>21,100</strong> ending MRR, net new MRR <strong>1,100</strong> and growth 1,100 &divide; 20,000 = <strong>5.5%</strong>. Customers go from 400 to 400 + 30 &minus; 16 = <strong>414</strong>. Linking the next row's starting values to this row's ending values means you only type the movements each month, and the chain cannot drift.</p>
+
+<h2>Step 3: churn rates</h2>
+<pre><code>N2  Customer churn:      =IF(G2=0,"",I2/G2)
+O2  Gross revenue churn: =(E2+F2)/B2
+P2  Net revenue churn:   =(E2+F2-D2)/B2</code></pre>
+<p>Customer churn is 16 &divide; 400 = <strong>4.00%</strong>. Gross revenue churn is (200 + 800) &divide; 20,000 = <strong>5.00%</strong>, and net revenue churn is (200 + 800 &minus; 600) &divide; 20,000 = <strong>2.00%</strong>. Format all three as percentages with two decimals. A negative net revenue churn, when upgrades outweigh losses, is a strong sign; a conditional formatting rule that turns it green makes it easy to spot (see <a href="excel-conditional-formatting-formula-rules.html">conditional formatting with formulas</a>).</p>
+
+<h2>Step 4: ARPU, LTV and ARR</h2>
+<pre><code>Q2  ARPU:        =IF(M2=0,"",J2/M2)
+R2  Simple LTV:  =IF(OR(N2="",N2=0),"",Q2/N2)
+S2  ARR:         =J2*12</code></pre>
+<p>ARPU is 21,100 &divide; 414 = <strong>50.97</strong>. With 4% of customers leaving each month, the average customer stays about 1 &divide; 0.04 = 25 months, so the simple LTV is (21,100 &divide; 414) &divide; 0.04 = <strong>1,274.15</strong> (use the unrounded ARPU; 50.97 &divide; 0.04 would give 1,274.25). ARR is 21,100 &times; 12 = <strong>253,200</strong>. One month of churn is noisy, so many businesses use the average churn of the last three or six months in the LTV formula: <code>=Q2/AVERAGE(N2:N7)</code>. Compare LTV with what it costs to win a customer; the <a href="marketing-roi-roas-cac-formulas.html">marketing ROI and CAC formulas</a> show how to work out that cost.</p>
+
+<table>
+<thead><tr><th>Metric</th><th>Formula</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Ending MRR</td><td>start + new + expansion &minus; contraction &minus; churned</td><td>21,100</td></tr>
+<tr><td>Customer churn</td><td>churned customers &divide; starting customers</td><td>4.00%</td></tr>
+<tr><td>Gross revenue churn</td><td>(contraction + churned) &divide; starting MRR</td><td>5.00%</td></tr>
+<tr><td>Net revenue churn</td><td>(contraction + churned &minus; expansion) &divide; starting MRR</td><td>2.00%</td></tr>
+<tr><td>ARPU</td><td>ending MRR &divide; ending customers</td><td>50.97</td></tr>
+<tr><td>Simple LTV</td><td>ARPU &divide; customer churn</td><td>1,274.15</td></tr>
+<tr><td>ARR</td><td>ending MRR &times; 12</td><td>253,200</td></tr>
+</tbody>
+</table>
+
+<h2>Step 5: a 12-month projection</h2>
+<p>On a <code>Projection</code> sheet, put this month's rates in a small input block: B1 new MRR a month (1,500), B2 expansion % (=D2/B2 from the MRR sheet, 3%), B3 contraction % (1%), B4 churn % (4%), B5 new customers (30) and B6 customer churn (4%). Then build twelve rows starting from the current ending MRR in B9 and customers in G9:</p>
+<pre><code>A9   Month:         1
+C9   Ending MRR:    =B9*(1+$B$2-$B$3-$B$4)+$B$1
+G10  Customers raw: =G9*(1-$B$6)+$B$5
+D9   Customers:     =ROUND(G10,0)
+E9   ARR:           =C9*12
+B10  Next start:    =C9</code></pre>
+<p>Month 1 is 21,100 &times; (1 + 3% &minus; 1% &minus; 4%) + 1,500 = 21,100 &times; 0.98 + 1,500 = <strong>22,178</strong>, month 2 is 22,178 &times; 0.98 + 1,500 = <strong>23,234.44</strong>, and month 12 reaches <strong>32,703.77</strong>, an ARR of about 392,445. Customers grow from 414 to about 544. Column G keeps the unrounded customer count and D only rounds it for display; rounding inside the chain would let small rounding errors add up over twelve months.</p>
+<p>The growth slows each month because losses are a percentage of a bigger base while new MRR is a fixed amount. At a 2% net loss rate, MRR levels off at 1,500 &divide; 0.02 = <strong>75,000</strong>. Cutting churn from 4% to 3% raises that ceiling to 1,500 &divide; 0.01 = 150,000, which is why reducing churn is often worth as much as finding new customers. The projection is an estimate built on constant rates; compare it with actual results each month, and see the <a href="sales-forecast-excel-growth-seasonality-run-rate.html">sales forecast guide</a> for seasonality.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting yearly plans in full.</strong> Divide annual payments by 12 for MRR, or one month will show a big spike.</li>
+<li><strong>Mixing reactivations with new MRR.</strong> Returning customers are often tracked as their own line so new-customer growth is not overstated.</li>
+<li><strong>Dividing by ending customers for churn.</strong> Churn uses the customers you had at the start of the month.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What counts as MRR?</h3>
+<p>Monthly recurring revenue is the normalised monthly value of active subscriptions. A monthly plan at 50 adds 50; a yearly plan at 600 adds 600 / 12 = 50. One-off fees, setup charges and usage overages that do not repeat are left out. Discounts that last are taken off, and free trials count only once they convert to paid.</p>
+<h3>Should churn be measured on customers or revenue?</h3>
+<p>Track both, because they answer different questions. Customer churn (16 of 400 = 4%) shows how many people leave. Gross revenue churn ((800 + 200) / 20,000 = 5%) shows how much money leaves, and net revenue churn (2% after 600 of upgrades) shows whether the existing base grows or shrinks on its own. Larger customers leaving makes revenue churn higher than customer churn.</p>
+<h3>How do I calculate LTV in Excel?</h3>
+<p>The simple version is =ARPU/churn, with ARPU = ending MRR / ending customers. For the example: =21100/414/4% gives 1,274.15. It is revenue over an average customer life of 1 / 4% = 25 months. Multiply by your gross margin % for a profit-based LTV, and treat both as estimates because churn changes over time.</p>
+<h3>Why does the projection level off?</h3>
+<p>With constant rates, losses grow as MRR grows (2% net of a larger base) while new MRR stays at 1,500 a month. They meet when 2% of MRR equals 1,500, at 1,500 / 0.02 = 75,000. Below that point MRR rises, above it MRR falls. Lowering churn or raising new MRR moves that ceiling up, which is why churn matters as much as sales.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>To test a month's figures or try different churn rates without building the sheet, use the free <a href="../tools/mrr-churn-calculator.html">MRR and Churn Calculator</a>. To track MRR movements, churn and ARPU month by month with a customer list and charts, the <a href="https://jhlabs.gumroad.com/" data-product="mrr">Subscription MRR &amp; Churn Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business and its numbers are an illustrative example. LTV and the projection are estimates that assume constant rates.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-cagr-monthly-growth-rate-excel.html">how to calculate CAGR and monthly growth</a>, <a href="excel-kpi-dashboard-this-year-vs-last-year.html">a KPI dashboard in Excel</a>, <a href="percentage-change-formula-increase-decrease.html">the percentage change formula</a>, <a href="marketing-roi-roas-cac-formulas.html">marketing ROI and CAC formulas</a>, the <a href="../tools/cagr-calculator.html">CAGR calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

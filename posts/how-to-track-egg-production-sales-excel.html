@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Egg Production and Sales in Excel</title>
+<meta name="description" content="Track backyard egg production and sales in Excel: a daily egg log, eggs per month, dozens sold, cost per dozen, feed cost per egg and break-even price.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-egg-production-sales-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Egg Production and Sales in Excel | JH Labs">
+<meta property="og:description" content="Track backyard egg production and sales in Excel: a daily egg log, eggs per month, dozens sold, cost per dozen, feed cost per egg and break-even price.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-egg-production-sales-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Egg Production and Sales in Excel",
+ "description": "Track backyard egg production and sales in Excel: a daily egg log, eggs per month, dozens sold, cost per dozen, feed cost per egg and break-even price.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-egg-production-sales-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What Excel formula gives the eggs a flock lays in a month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the hens by the lay rate and by 7 for the week, then by 52 / 12 for the month: =ROUND(B1*B2*7*52/12,0). Eight hens laying 0.75 eggs a day give 8 x 0.75 x 7 = 42 eggs a week and 42 x 52 / 12 = 182 a month. If you keep a daily log, the actual total for a month is =SUMIFS(Log!B:B,Log!A:A,\">=\"&DATE(2026,12,1),Log!A:A,\"<\"&DATE(2027,1,1))."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the cost per dozen eggs in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the monthly costs by the dozens laid: =IF(B9>0,ROUND(B15/(B9/12),2),\"\"), where B15 is feed plus other costs and B9 the eggs per month. With 40.00 of costs and 182 eggs, that is 40.00 / 15.17 = 2.64 a dozen. The feed cost per egg is =ROUND(B5/B9,3), or 30.00 / 182 = 0.165."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the break-even price for selling eggs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the whole dozens left after home use with =INT(B11/12), then divide the monthly costs by them: =IF(B12>0,ROUND(B15/B12,2),\"\"). With 130 eggs to sell the flock gives 10 dozen, so the break-even price is 40.00 / 10 = 4.00 a dozen. Any price above that is profit on the month, before the cost of the hens and the coop."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much do the eggs we eat at home cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Spread the costs over every egg: 40.00 / 182 = 0.22 an egg. The household uses 52 eggs a month, so they carry 52 x 40.00 / 182 = 11.43 of the costs, or about 2.64 a dozen. Selling the other 10 dozen at 6.00 brings in 60.00, so in the example the sales pay for the home eggs and leave 20.00 over."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Egg Production and Sales in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>A few hens in the garden can feel like free breakfast, until the feed bags, bedding and grit add up. If you sell the spare eggs to neighbours or at the gate, a simple log tells you whether the sales cover the flock or quietly cost you money. This guide builds an egg production and sales sheet in Excel with a daily log, a monthly estimate, the cost per dozen and the break-even price, with formulas you can copy and a worked example you can check by hand.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/egg-cost-per-dozen-calculator.html">Egg Cost per Dozen Calculator</a> takes your hens, lay rate, costs and price and gives the eggs per month, dozens sold, cost per dozen, monthly profit and break-even price.</p></aside>
+
+<h2>The example flock</h2>
+<p>A household keeps <strong>8</strong> laying hens. In a good month each lays about <strong>0.75</strong> eggs a day. Feed costs <strong>30</strong> a month and bedding, grit, treats and egg cartons another <strong>10</strong>. The family eats <strong>12</strong> eggs a week and sells the rest at <strong>6.00</strong> a dozen. All figures are in one currency and are an illustrative example.</p>
+
+<h2>Step 1: a daily egg log</h2>
+<p>Make a sheet called Log with these columns: A the date, B eggs collected, C eggs used at home, D eggs sold, E the price per dozen and F the sale value. In F2 use:</p>
+<pre><code>F2  Sale value:  =ROUND(D2/12*E2,2)</code></pre>
+<p>One week from the log:</p>
+<table>
+<thead><tr><th>Date</th><th>Collected</th><th>Home</th><th>Sold</th><th>Price</th><th>Sale value</th></tr></thead>
+<tbody>
+<tr><td>2026-12-01</td><td>6</td><td>2</td><td>0</td><td>6.00</td><td>0.00</td></tr>
+<tr><td>2026-12-02</td><td>5</td><td>0</td><td>0</td><td>6.00</td><td>0.00</td></tr>
+<tr><td>2026-12-03</td><td>7</td><td>3</td><td>12</td><td>6.00</td><td>6.00</td></tr>
+<tr><td>2026-12-04</td><td>6</td><td>2</td><td>0</td><td>6.00</td><td>0.00</td></tr>
+<tr><td>2026-12-05</td><td>6</td><td>0</td><td>0</td><td>6.00</td><td>0.00</td></tr>
+<tr><td>2026-12-06</td><td>5</td><td>3</td><td>12</td><td>6.00</td><td>6.00</td></tr>
+<tr><td>2026-12-07</td><td>7</td><td>2</td><td>0</td><td>6.00</td><td>0.00</td></tr>
+</tbody>
+</table>
+<p>The week gives 42 eggs, 12 used at home and 2 dozen sold for 12.00. The log is the most useful part of the workbook: it shows the real lay rate, not the one you hoped for.</p>
+
+<h2>Step 2: the settings</h2>
+<p>On a second sheet, put the flock and costs in column B:</p>
+<pre><code>B1  Laying hens:               8
+B2  Lay rate (eggs/hen/day):   0.75
+B3  Eggs used at home a week:  12
+B4  Price per dozen:           6.00
+B5  Feed per month:            30.00
+B6  Other costs per month:     10.00</code></pre>
+
+<h2>Step 3: eggs per month and dozens to sell</h2>
+<pre><code>B8   Eggs per week:        =B1*B2*7
+B9   Eggs per month:       =ROUND(B8*52/12,0)
+B10  Home eggs per month:  =ROUND(B3*52/12,0)
+B11  Eggs for sale:        =MAX(0,B9-B10)
+B12  Dozens sold:          =INT(B11/12)
+B13  Spare eggs:           =B11-B12*12</code></pre>
+<p>A month is 52 &divide; 12 = 4.33 weeks, which is more accurate than 4. The flock lays 8 &times; 0.75 &times; 7 = <strong>42</strong> eggs a week and 42 &times; 52 &divide; 12 = <strong>182</strong> a month. Home use is 12 &times; 52 &divide; 12 = 52, so 130 are left: <strong>10</strong> full dozen and 10 spare. <code>INT</code> rounds down, because a box of ten eggs is not a dozen.</p>
+
+<h2>Step 4: revenue, costs and profit</h2>
+<pre><code>B14  Revenue:      =B12*B4
+B15  Total costs:  =B5+B6
+B16  Profit:       =B14-B15</code></pre>
+<p>Ten dozen at 6.00 is <strong>60.00</strong>, the costs are <strong>40.00</strong> and the monthly profit is <strong>20.00</strong>. Over a year at the same rate that is an estimated 240.00, but a flock rarely lays at the same rate all year, so treat the yearly figure with care.</p>
+
+<h2>Step 5: cost per dozen and feed cost per egg</h2>
+<pre><code>B17  Cost per dozen:     =IF(B9&gt;0,ROUND(B15/(B9/12),2),"")
+B18  Feed cost per egg:  =IF(B9&gt;0,ROUND(B5/B9,3),"")</code></pre>
+<p>The flock lays 182 &divide; 12 = 15.17 dozen a month, so the eggs cost 40.00 &divide; 15.17 = <strong>2.64</strong> a dozen. Feed alone is 30.00 &divide; 182 = <strong>0.165</strong> an egg. This is the figure to compare with the price of eggs in the shops: it tells you what each egg costs to produce, whether you eat it or sell it.</p>
+
+<h2>Step 6: the break-even price</h2>
+<pre><code>B19  Break-even price per dozen:  =IF(B12&gt;0,ROUND(B15/B12,2),"")</code></pre>
+<p>The sales have to carry all the costs, including the eggs you eat, so the break-even price is 40.00 &divide; 10 = <strong>4.00</strong> a dozen. At 6.00 you are 2.00 a dozen above it. If you eat more eggs, fewer are left to sell and the break-even price goes up, even though nothing else changed.</p>
+
+<h2>Step 7: what the seasons do</h2>
+<p>Hens lay less in the short days of winter and during the moult, but they eat about the same. Change B2 to see the effect:</p>
+<table>
+<thead><tr><th>Lay rate</th><th>Eggs a month</th><th>Dozens sold</th><th>Profit</th><th>Cost per dozen</th><th>Break-even</th></tr></thead>
+<tbody>
+<tr><td>0.75</td><td>182</td><td>10</td><td>20.00</td><td>2.64</td><td>4.00</td></tr>
+<tr><td>0.60</td><td>146</td><td>7</td><td>2.00</td><td>3.29</td><td>5.71</td></tr>
+<tr><td>0.50</td><td>121</td><td>5</td><td>-10.00</td><td>3.97</td><td>8.00</td></tr>
+</tbody>
+</table>
+<p>The same flock goes from a 20.00 profit to a 10.00 loss. To see the real pattern, total the log for each month:</p>
+<pre><code>Eggs in December:  =SUMIFS(Log!B:B,Log!A:A,"&gt;="&amp;DATE(2026,12,1),Log!A:A,"&lt;"&amp;DATE(2027,1,1))
+Actual lay rate:   =ROUND(B22/($B$1*DAY(EOMONTH(DATE(2026,12,1),0))),2)</code></pre>
+<p>Put the first formula in B22 and the second in B23, and copy them for each month with the dates changed. Put the actual lay rate back into B2 and the estimate follows the flock.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only the feed.</strong> Bedding, grit, cartons and treats are real monthly costs.</li>
+<li><strong>Dividing by eggs sold instead of eggs laid.</strong> The cost per dozen covers every egg; the break-even price is the one that uses the dozens sold.</li>
+<li><strong>Using a summer lay rate all year.</strong> Log the eggs and use the actual rate for each month.</li>
+<li><strong>Leaving out the big costs.</strong> The coop, the hens and vet bills are not in the monthly figures. Add them as a yearly cost if you want the full picture.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What Excel formula gives the eggs a flock lays in a month?</h3>
+<p>Multiply the hens by the lay rate and by 7 for the week, then by 52 / 12 for the month: =ROUND(B1*B2*7*52/12,0). Eight hens laying 0.75 eggs a day give 8 x 0.75 x 7 = 42 eggs a week and 42 x 52 / 12 = 182 a month. If you keep a daily log, the actual total for a month is =SUMIFS(Log!B:B,Log!A:A,"&gt;="&amp;DATE(2026,12,1),Log!A:A,"&lt;"&amp;DATE(2027,1,1)).</p>
+<h3>How do I calculate the cost per dozen eggs in Excel?</h3>
+<p>Divide the monthly costs by the dozens laid: =IF(B9&gt;0,ROUND(B15/(B9/12),2),""), where B15 is feed plus other costs and B9 the eggs per month. With 40.00 of costs and 182 eggs, that is 40.00 / 15.17 = 2.64 a dozen. The feed cost per egg is =ROUND(B5/B9,3), or 30.00 / 182 = 0.165.</p>
+<h3>How do I find the break-even price for selling eggs?</h3>
+<p>Work out the whole dozens left after home use with =INT(B11/12), then divide the monthly costs by them: =IF(B12&gt;0,ROUND(B15/B12,2),""). With 130 eggs to sell the flock gives 10 dozen, so the break-even price is 40.00 / 10 = 4.00 a dozen. Any price above that is profit on the month, before the cost of the hens and the coop.</p>
+<h3>How much do the eggs we eat at home cost?</h3>
+<p>Spread the costs over every egg: 40.00 / 182 = 0.22 an egg. The household uses 52 eggs a month, so they carry 52 x 40.00 / 182 = 11.43 of the costs, or about 2.64 a dozen. Selling the other 10 dozen at 6.00 brings in 60.00, so in the example the sales pay for the home eggs and leave 20.00 over.</p>
+<h2>Check the numbers in seconds</h2>
+<p>To try another lay rate, price or feed bill without building the sheet, use the free <a href="../tools/egg-cost-per-dozen-calculator.html">Egg Cost per Dozen Calculator</a>. To log eggs collected each day, feed bought, sales and customers with monthly totals in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="eggs">Backyard Flock &amp; Egg Sales Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The flock and figures are an illustrative example. Costs and profits here are estimates for planning; they leave out the coop, the hens, vet care and your time. Check any local rules that apply before you sell eggs.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-market-stall-craft-fair-sales-excel.html">tracking market stall sales in Excel</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="how-to-calculate-landed-cost-per-unit.html">landed cost per unit</a>, the <a href="../tools/unit-price-calculator.html">unit price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

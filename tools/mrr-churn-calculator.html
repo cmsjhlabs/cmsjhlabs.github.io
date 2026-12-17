@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRR and Churn Calculator with 12-Month Projection</title>
+<meta name="description" content="Free MRR and churn calculator: ending MRR, net new MRR, customer churn, gross and net revenue churn, ARPU, simple LTV, ARR and a 12-month projection.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/mrr-churn-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="MRR and Churn Calculator with 12-Month Projection (Free) | JH Labs">
+<meta property="og:description" content="Free MRR and churn calculator: ending MRR, net new MRR, customer churn, gross and net revenue churn, ARPU, simple LTV, ARR and a 12-month projection.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/mrr-churn-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "MRR and Churn Calculator with 12-Month Projection",
+ "url": "https://cmsjhlabs.github.io/tools/mrr-churn-calculator.html",
+ "description": "Free MRR and churn calculator: ending MRR, net new MRR, customer churn, gross and net revenue churn, ARPU, simple LTV, ARR and a 12-month projection.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate ending MRR?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start with last month's MRR, add new MRR from new customers and expansion from upgrades, then subtract contraction from downgrades and the MRR lost to cancellations. In the example: 20,000 + 1,500 + 600 - 200 - 800 = 21,100. Net new MRR is 21,100 - 20,000 = 1,100, growth of 5.5% for the month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between customer churn and revenue churn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Customer churn counts people: 16 of 400 starting customers cancelled, so it is 4%. Gross revenue churn counts money lost from existing customers, cancellations plus downgrades: (800 + 200) / 20,000 = 5%. Net revenue churn also credits upgrades: (800 + 200 - 600) / 20,000 = 2%. When expansion is larger than the losses, net revenue churn is negative, which means existing customers grow on their own."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is the simple LTV worked out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the average revenue per customer by the monthly customer churn rate. Ending MRR of 21,100 over 414 customers is an ARPU of 50.97, and 4% churn means an average customer stays about 1 / 0.04 = 25 months, so LTV is 21,100 / 414 / 0.04 = 1,274.15 (ARPU is rounded only for display). It is revenue, not profit, and it is a rough estimate: it assumes churn stays the same every month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the 12-month projection work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each month starts from the previous month's ending MRR. New MRR stays at 1,500 a month, while expansion (3%), contraction (1%) and churned MRR (4%) stay at this month's share of starting MRR. Month 1 is 21,100 x 0.98 + 1,500 = 22,178, and month 12 reaches 32,703.77, an ARR of 392,445.22. Constant rates are a simplification, so treat it as an estimate, not a forecast."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>MRR and Churn Calculator</h1>
+<p>Turn one month of subscription numbers into the metrics that matter. Enter starting MRR and customers, then this month's new MRR, expansion, contraction and churned MRR, and the customers who joined and left. The calculator gives ending MRR, net new MRR, customer churn, gross and net revenue churn, ARPU, a simple LTV and ARR, plus a 12-month projection that keeps this month's rates. It works in any currency, for software, memberships, boxes or any recurring service.</p>
+<section class="tool" aria-label="MRR and churn calculator">
+<h3>1. Start of the month</h3>
+<div class="grid2">
+<div><label for="sm">Starting MRR</label><input id="sm" type="number" min="0" step="any" inputmode="decimal" value="20000"></div>
+<div><label for="sc">Starting customers</label><input id="sc" type="number" min="0" step="1" inputmode="numeric" value="400"></div>
+</div>
+<h3>2. This month's movements</h3>
+<div class="grid2">
+<div><label for="nm">New MRR (from new customers)</label><input id="nm" type="number" min="0" step="any" inputmode="decimal" value="1500"></div>
+<div><label for="ex">Expansion MRR (upgrades, add-ons)</label><input id="ex" type="number" min="0" step="any" inputmode="decimal" value="600"></div>
+<div><label for="co">Contraction MRR (downgrades)</label><input id="co" type="number" min="0" step="any" inputmode="decimal" value="200"></div>
+<div><label for="ch">Churned MRR (cancellations)</label><input id="ch" type="number" min="0" step="any" inputmode="decimal" value="800"></div>
+<div><label for="nc">New customers</label><input id="nc" type="number" min="0" step="1" inputmode="numeric" value="30"></div>
+<div><label for="cc">Churned customers</label><input id="cc" type="number" min="0" step="1" inputmode="numeric" value="16"></div>
+<div><label for="mo">Months to project (1 to 36)</label><input id="mo" type="number" min="1" max="36" step="1" inputmode="numeric" value="12"></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oEnd">-</b><span id="lEnd">Ending MRR</span></div>
+<div><b id="oNN">-</b><span id="lNN">Net new MRR</span></div>
+<div><b id="oCC">-</b><span id="lCC">Customer churn</span></div>
+<div><b id="oGC">-</b><span id="lGC">Gross revenue churn</span></div>
+<div><b id="oNC">-</b><span id="lNC">Net revenue churn</span></div>
+<div><b id="oArpu">-</b><span id="lArpu">ARPU</span></div>
+<div><b id="oLtv">-</b><span id="lLtv">Simple LTV</span></div>
+<div><b id="oArr">-</b><span id="lArr">ARR</span></div>
+<div><b id="oProj">-</b><span id="lProj">Projected MRR</span></div>
+</div>
+<h3>Projection at constant rates</h3>
+<div class="rows"><table id="tbl"><thead><tr><th>Month</th><th>Starting MRR</th><th>New</th><th>Expansion</th><th>Contraction</th><th>Churned</th><th>Ending MRR</th><th>Customers</th><th>ARR</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Ending MRR</strong> = starting MRR + new + expansion &minus; contraction &minus; churned MRR. <strong>Net new MRR</strong> = ending &minus; starting.</li>
+<li><strong>Customer churn</strong> = churned customers &divide; starting customers.</li>
+<li><strong>Gross revenue churn</strong> = (contraction + churned MRR) &divide; starting MRR. <strong>Net revenue churn</strong> = (contraction + churned MRR &minus; expansion) &divide; starting MRR.</li>
+<li><strong>ARPU</strong> = ending MRR &divide; ending customers. <strong>Simple LTV</strong> = ARPU &divide; monthly customer churn. <strong>ARR</strong> = ending MRR &times; 12.</li>
+<li><strong>Projection</strong>: new MRR and new customers stay the same each month; expansion, contraction and churned MRR stay at this month's percentage of starting MRR, and customers churn at this month's rate.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> 20,000 + 1,500 + 600 &minus; 200 &minus; 800 = <strong>21,100</strong> ending MRR, so net new MRR is <strong>1,100</strong> (5.5% growth). Customers go from 400 to 400 + 30 &minus; 16 = 414. Customer churn is 16 &divide; 400 = <strong>4.00%</strong>, gross revenue churn (200 + 800) &divide; 20,000 = <strong>5.00%</strong> and net revenue churn (200 + 800 &minus; 600) &divide; 20,000 = <strong>2.00%</strong>. ARPU is 21,100 &divide; 414 = <strong>50.97</strong>, the simple LTV (21,100 &divide; 414) &divide; 0.04 = <strong>1,274.15</strong> and ARR 21,100 &times; 12 = <strong>253,200.00</strong>. In the projection each month keeps 98% of its starting MRR (100% + 3% expansion &minus; 1% contraction &minus; 4% churn) and adds 1,500, so month 1 is 21,100 &times; 0.98 + 1,500 = <strong>22,178.00</strong> and month 12 is <strong>32,703.77</strong>. At these rates MRR levels off near 1,500 &divide; 0.02 = 75,000, where churn cancels out new sales.</p>
+<p class="meta">This is an estimate for planning. Real churn and sales change from month to month, so update the inputs every month from your billing records. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To track MRR movements month by month with a running history and charts, read <a href="../posts/how-to-track-mrr-churn-excel.html">how to track MRR and churn in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate ending MRR?</h3>
+<p>Start with last month's MRR, add new MRR from new customers and expansion from upgrades, then subtract contraction from downgrades and the MRR lost to cancellations. In the example: 20,000 + 1,500 + 600 - 200 - 800 = 21,100. Net new MRR is 21,100 - 20,000 = 1,100, growth of 5.5% for the month.</p>
+<h3>What is the difference between customer churn and revenue churn?</h3>
+<p>Customer churn counts people: 16 of 400 starting customers cancelled, so it is 4%. Gross revenue churn counts money lost from existing customers, cancellations plus downgrades: (800 + 200) / 20,000 = 5%. Net revenue churn also credits upgrades: (800 + 200 - 600) / 20,000 = 2%. When expansion is larger than the losses, net revenue churn is negative, which means existing customers grow on their own.</p>
+<h3>How is the simple LTV worked out?</h3>
+<p>Divide the average revenue per customer by the monthly customer churn rate. Ending MRR of 21,100 over 414 customers is an ARPU of 50.97, and 4% churn means an average customer stays about 1 / 0.04 = 25 months, so LTV is 21,100 / 414 / 0.04 = 1,274.15 (ARPU is rounded only for display). It is revenue, not profit, and it is a rough estimate: it assumes churn stays the same every month.</p>
+<h3>How does the 12-month projection work?</h3>
+<p>Each month starts from the previous month's ending MRR. New MRR stays at 1,500 a month, while expansion (3%), contraction (1%) and churned MRR (4%) stay at this month's share of starting MRR. Month 1 is 21,100 x 0.98 + 1,500 = 22,178, and month 12 reaches 32,703.77, an ARR of 392,445.22. Constant rates are a simplification, so treat it as an estimate, not a forecast.</p>
+<p>To track MRR movements, churn and ARPU month by month with a customer list and charts, the <a href="https://jhlabs.gumroad.com/" data-product="mrr">Subscription MRR &amp; Churn Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-mrr-churn-excel.html">how to track MRR and churn in Excel</a>, <a href="../posts/how-to-calculate-cagr-monthly-growth-rate-excel.html">how to calculate CAGR and monthly growth</a>, <a href="../posts/sales-forecast-excel-growth-seasonality-run-rate.html">a sales forecast in Excel</a>, <a href="../posts/marketing-roi-roas-cac-formulas.html">marketing ROI and CAC formulas</a>, the <a href="cagr-calculator.html">CAGR calculator</a>, the <a href="marketing-roi-calculator.html">marketing ROI calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="mrr-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=MrrCalc,D=C.DEFAULTS,IDS={sm:'startMrr',sc:'startCustomers',nm:'newMrr',ex:'expansion',co:'contraction',ch:'churnedMrr',nc:'newCustomers',cc:'churnedCustomers',mo:'months'},OUT=['oEnd','oNN','oCC','oGC','oNC','oArpu','oLtv','oArr','oProj'];
+var LBL={startMrr:'the starting MRR (more than 0)',startCustomers:'the starting customers (a whole number above 0)',newMrr:'the new MRR (0 or more)',expansion:'the expansion MRR (0 or more)',contraction:'the contraction MRR (0 or more)',
+churnedMrr:'the churned MRR (0 or more, and with contraction no more than the starting MRR)',newCustomers:'the new customers (a whole number, 0 or more)',churnedCustomers:'the churned customers (a whole number, no more than the starting customers)',months:'the months to project (1 to 36)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+'%'}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function read(){var o={};Object.keys(IDS).forEach(function(k){o[IDS[k]]=$(k).value});return o}
+function update(){var r=C.calculate(read()),a=$('tbl').tBodies[0];a.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oEnd').textContent=f(r.endMrr);$('lEnd').textContent='Ending MRR ('+r.endCustomers.toLocaleString()+' customers)';
+$('oNN').textContent=f(r.netNew);$('lNN').textContent='Net new MRR ('+(r.growthPct>0?'+':'')+p(r.growthPct)+' this month)';
+$('oCC').textContent=p(r.customerChurnPct);$('lCC').textContent='Customer churn ('+r.churnedCustomers+' of '+r.startCustomers.toLocaleString()+')';
+$('oGC').textContent=p(r.grossChurnPct);$('lGC').textContent='Gross revenue churn (contraction + churned MRR)';
+$('oNC').textContent=p(r.netChurnPct);$('lNC').textContent=r.netChurnPct<0?'Net revenue churn (negative: upgrades beat losses)':'Net revenue churn (after expansion)';
+$('oArpu').textContent=f(r.arpu);$('lArpu').textContent='ARPU (ending MRR per customer)';
+$('oLtv').textContent=f(r.ltv);$('lLtv').textContent=r.ltv==null?'Simple LTV (needs customer churn above 0)':'Simple LTV (ARPU ÷ churn, about '+r.lifetimeMonths.toLocaleString()+' months)';
+$('oArr').textContent=f(r.arr);$('lArr').textContent='ARR (ending MRR × 12)';
+$('oProj').textContent=f(r.finalMrr);$('lProj').textContent='Projected MRR in month '+r.months+' ('+r.finalCustomers.toLocaleString()+' customers, ARR '+f(r.finalArr)+')';
+r.projection.forEach(function(x){var t=document.createElement('tr');[String(x.month),f(x.start),f(x.newMrr),f(x.expansion),f(x.contraction),f(x.churned),f(x.end),x.customers.toLocaleString(),f(x.arr)].forEach(function(y){cell(t,y)});a.appendChild(t)});
+$('note').textContent=(r.steadyMrr!=null?'At these rates MRR levels off near '+f(r.steadyMrr)+', where churn and contraction cancel out new MRR and expansion. ':'Expansion covers contraction and churn here, so MRR keeps growing without a ceiling in this simple model. ')+'The projection is an estimate that assumes this month repeats.'}
+function set(v){Object.keys(IDS).forEach(function(k){var x=v[IDS[k]];$(k).value=x==null?'':x});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

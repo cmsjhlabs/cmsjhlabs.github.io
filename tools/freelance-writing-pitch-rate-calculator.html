@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Writing Pitch Tracker and Rate Calculator</title>
+<meta name="description" content="Free freelance writing pitch calculator: acceptance rate, average reply time, expected and paid income, rate per word and per hour, and follow-ups due.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/freelance-writing-pitch-rate-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Freelance Writing Pitch Tracker and Rate Calculator | JH Labs">
+<meta property="og:description" content="Free freelance writing pitch calculator: acceptance rate, average reply time, expected and paid income, rate per word and per hour, and follow-ups due.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/freelance-writing-pitch-rate-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Freelance Writing Pitch Tracker and Rate Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/freelance-writing-pitch-rate-calculator.html",
+ "description": "Free freelance writing pitch calculator: acceptance rate, average reply time, expected and paid income, rate per word and per hour, and follow-ups due.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate my pitch acceptance rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the pitches that were accepted by the pitches that got an answer. In the example 8 pitches went out. Two were accepted and paid, two were accepted and not yet paid, two were rejected and two are still waiting. The acceptance rate is 4 / 6 = 66.7%. Pitches with no reply yet are left out, because they may still be accepted. If you count them as rejections the rate is 4 / 8 = 50.0%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out my effective rate per word?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the fees for the accepted pieces and divide by their word counts. A 1,200-word travel piece at 0.30 a word pays 360.00, a 1,500-word blog post pays a flat 250.00, 1,800 words at 0.40 pay 720.00 and 800 words at 0.20 pay 160.00. That is 1,490.00 for 5,300 words, or 1,490.00 / 5,300 = 0.281 a word. The flat fee works out at 250.00 / 1,500 = 0.167 a word, the lowest of the four."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is my real hourly rate as a freelance writer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the income from accepted pieces by every hour you spent, including the time on pitches that were rejected or are still waiting. The example logs 27 hours in total, so the effective rate is 1,490.00 / 27 = 55.19 an hour. On the accepted pieces alone it would be 1,490.00 / 23 = 64.78 an hour, which overstates it because the 4 hours of pitching that did not pay still had to be done."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When should I follow up on a pitch?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick a waiting period and follow up once a pitch with no reply passes it. With 14 days, a pitch sent on 2026-11-20 has waited 27 days by 2026-12-17, so a follow-up is due. A pitch sent on 2026-12-08 has waited 9 days and becomes due on 2026-12-22. In the example the replies that came in took 6.5 days on average, which helps you choose a sensible waiting period."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Freelance Writing Pitch Calculator</h1>
+<p>Keep track of article pitches and see what your writing really earns. Enter up to 20 pitches with the status, the word count, the rate per word or a flat fee, the dates you pitched and heard back, and the hours you spent on each one, from the pitch to the final edit. The calculator gives the acceptance rate, the average time to a reply, the expected and paid income, the effective rate per word and per hour, and the pitches that are due a follow-up. It works in any currency.</p>
+<section class="tool" aria-label="Freelance writing pitch calculator">
+<h3>1. Settings</h3>
+<div class="grid2">
+<div><label for="asOf">As-of date</label><input id="asOf" type="date" value="2026-12-17"></div>
+<div><label for="followUp">Follow up after (days with no reply)</label><input id="followUp" type="number" min="1" max="365" step="1" inputmode="numeric" value="14"></div>
+</div>
+<h3>2. Pitches (up to 20)</h3>
+<p class="meta">Status: Pitched (waiting for a reply), Accepted (not paid yet), Paid or Rejected. Enter a rate per word, or a flat fee, which is used instead of the rate. Hours include pitching, research, writing and edits. Leave a row empty to skip it.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Outlet and topic</th><th>Status</th><th>Words</th><th>Rate per word</th><th>Flat fee</th><th>Pitched</th><th>Reply</th><th>Hours</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear pitches</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oAcc">-</b><span id="lAcc">Acceptance rate</span></div>
+<div><b id="oDays">-</b><span id="lDays">Average days to a reply</span></div>
+<div><b id="oExp">-</b><span id="lExp">Expected income (accepted and paid)</span></div>
+<div><b id="oPaid">-</b><span id="lPaid">Paid so far</span></div>
+<div><b id="oWord">-</b><span id="lWord">Effective rate per word</span></div>
+<div><b id="oHour">-</b><span id="lHour">Effective rate per hour</span></div>
+<div><b id="oDue">-</b><span id="lDue">Follow-ups due</span></div>
+</div>
+<div class="rows"><table id="tbl"><thead><tr><th>Pitch</th><th>Status</th><th>Fee</th><th>Words</th><th>Hours</th><th>Days to reply</th><th>Follow-up</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Fee</strong> = the flat fee if you enter one, otherwise words &times; rate per word. <strong>Expected income</strong> = fees of the Accepted and Paid pitches, and <strong>paid so far</strong> = fees of the Paid ones.</li>
+<li><strong>Acceptance rate</strong> = (Accepted + Paid) &divide; pitches with an answer (Accepted, Paid or Rejected). Pitches still waiting are left out.</li>
+<li><strong>Average days to a reply</strong> = reply date &minus; pitched date, averaged over the pitches that have both dates.</li>
+<li><strong>Rate per word</strong> = expected income from accepted pieces with a word count &divide; their words. <strong>Rate per hour</strong> = expected income &divide; all the hours entered, including pitches that were rejected or are still waiting.</li>
+<li><strong>Follow-up due</strong> when a pitch is still Pitched, has no reply date and has waited at least the follow-up days by the as-of date.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Eight pitches: 2 paid, 2 accepted, 2 rejected and 2 waiting. Four of the six answers are yes, an acceptance rate of <strong>66.7%</strong>, and replies took <strong>6.5</strong> days on average. The four accepted pieces are worth <strong>1,490.00</strong>, of which 610.00 is paid and 880.00 is still to come. They total 5,300 words, so the effective rate is <strong>0.281</strong> a word, and over 27 hours of work it is <strong>55.19</strong> an hour. As of 2026-12-17, <strong>1</strong> pitch has waited more than 14 days and is due a follow-up.</p>
+<p class="meta">This is an estimate built from the figures you enter. It does not allow for tax, expenses or late payment, and your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same tracker yourself, read <a href="../posts/how-to-track-freelance-writing-pitches-income-excel.html">how to track freelance writing pitches and income in Excel</a>. To set a target rate, try the <a href="freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, and when a piece is accepted, the <a href="invoice-generator.html">invoice generator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate my pitch acceptance rate?</h3>
+<p>Divide the pitches that were accepted by the pitches that got an answer. In the example 8 pitches went out. Two were accepted and paid, two were accepted and not yet paid, two were rejected and two are still waiting. The acceptance rate is 4 / 6 = 66.7%. Pitches with no reply yet are left out, because they may still be accepted. If you count them as rejections the rate is 4 / 8 = 50.0%.</p>
+<h3>How do I work out my effective rate per word?</h3>
+<p>Add up the fees for the accepted pieces and divide by their word counts. A 1,200-word travel piece at 0.30 a word pays 360.00, a 1,500-word blog post pays a flat 250.00, 1,800 words at 0.40 pay 720.00 and 800 words at 0.20 pay 160.00. That is 1,490.00 for 5,300 words, or 1,490.00 / 5,300 = 0.281 a word. The flat fee works out at 250.00 / 1,500 = 0.167 a word, the lowest of the four.</p>
+<h3>What is my real hourly rate as a freelance writer?</h3>
+<p>Divide the income from accepted pieces by every hour you spent, including the time on pitches that were rejected or are still waiting. The example logs 27 hours in total, so the effective rate is 1,490.00 / 27 = 55.19 an hour. On the accepted pieces alone it would be 1,490.00 / 23 = 64.78 an hour, which overstates it because the 4 hours of pitching that did not pay still had to be done.</p>
+<h3>When should I follow up on a pitch?</h3>
+<p>Pick a waiting period and follow up once a pitch with no reply passes it. With 14 days, a pitch sent on 2026-11-20 has waited 27 days by 2026-12-17, so a follow-up is due. A pitch sent on 2026-12-08 has waited 9 days and becomes due on 2026-12-22. In the example the replies that came in took 6.5 days on average, which helps you choose a sensible waiting period.</p>
+<p>To log every pitch, outlet, deadline, invoice and payment with monthly income totals in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="pitch">Freelance Writer Pitch &amp; Submission Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-freelance-writing-pitches-income-excel.html">how to track freelance writing pitches and income in Excel</a>, the <a href="freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, <a href="../posts/freelance-income-tax-set-aside-excel.html">how much tax to set aside as a freelancer</a>, the <a href="contractor-bid-win-rate-markup-calculator.html">bid win rate calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="pitch-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=PitchCalc,D=C.DEFAULTS,IDS=['asOf','followUp'],OUT=['oAcc','oDays','oExp','oPaid','oWord','oHour','oDue'];
+var LBL={asOf:'the as-of date',followUp:'the follow-up days (a whole number from 1 to 365)',pitches:'the pitches (at least one row)'};
+var COLS=[['n','text','outlet and topic'],['s','select','status'],['w','number','words'],['r','number','rate per word'],['f','number','flat fee'],['a','date','pitched date'],['b','date','reply date'],['h','number','hours']],KEYS={n:'name',s:'status',w:'words',r:'rate',f:'flat',a:'pitched',b:'response',h:'hours'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+var lb=$('lines').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp;if(x[1]==='select'){inp=document.createElement('select');C.STATUSES.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;inp.appendChild(o)})}else{inp=document.createElement('input');inp.type=x[1];if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}}inp.id=x[0]+i;inp.setAttribute('aria-label','Pitch '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={pitches:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){if(c[1]!=='select')x[KEYS[c[0]]]=$(c[0]+i).value});
+var used=COLS.some(function(c){return c[1]!=='select'&&String($(c[0]+i).value).trim()!==''});x.status=used?$('s'+i).value:'';o.pitches.push(x)}return o}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function update(){var r=C.calculate(read()),tb=$('tbl').tBodies[0],tf=$('tbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^pitch\d/.test(e)?'pitch '+e.slice(5)+' (words, rate, fee and hours of 0 or more, and a reply date on or after the pitched date)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oAcc').textContent=r.acceptance==null?'-':r.acceptance.toFixed(1)+'%';$('lAcc').textContent=r.acceptance==null?'Acceptance rate (no answers yet)':'Acceptance rate ('+r.won+' of '+r.answered+' answered pitches)';
+$('oDays').textContent=r.avgDays==null?'-':q(r.avgDays);$('lDays').textContent=r.avgDays==null?'Average days to a reply (enter both dates)':'Average days to a reply ('+r.replies+(r.replies===1?' reply)':' replies)');
+$('oExp').textContent=f(r.expected);$('lExp').textContent='Expected income from '+r.won+(r.won===1?' accepted pitch':' accepted pitches');
+$('oPaid').textContent=f(r.paid);$('lPaid').textContent='Paid so far ('+f(r.owed)+' still to be paid)';
+$('oWord').textContent=r.perWord==null?'-':r.perWord.toFixed(3);$('lWord').textContent=r.perWord==null?'Effective rate per word (no accepted word counts)':'Effective rate per word ('+q(r.words)+' words accepted)';
+$('oHour').textContent=f(r.perHour);$('lHour').textContent=r.perHour==null?'Effective rate per hour (enter the hours)':'Effective rate per hour ('+q(r.hours)+' hours, pitching included)';
+$('oDue').textContent=r.asOf==null?'-':String(r.dueCount);$('lDue').textContent=r.asOf==null?'Follow-ups due (enter the as-of date)':'Follow-ups due (no reply after '+r.followUp+' days)';
+r.pitches.forEach(function(p){row(tb,[p.name,p.status,f(p.fee),q(p.words),q(p.hours),p.days==null?'':String(p.days),p.due?'Due now ('+p.waiting+' days)':p.dueOn&&r.asOf!=null?'On '+p.dueOn:''])});
+row(tf,['Total ('+r.count+(r.count===1?' pitch)':' pitches)'),r.won+' won',f(r.expected),q(r.words),q(r.hours),r.avgDays==null?'':q(r.avgDays)+' avg',r.dueCount+' due'],true);
+$('note').textContent=(r.dueCount?'Follow up now: '+r.due.join(', ')+'. ':'')+(r.nextDue&&r.asOf!=null?'Next follow-up: '+r.nextDue.name+' on '+r.nextDue.date+'. ':'')+(r.pending?f(r.pipeline)+' of pitches '+(r.pending===1?'is':'are')+' still waiting for a reply. ':'')+'This is an estimate from the figures you entered.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.pitches||[])[i]||{};COLS.forEach(function(c){var val=x[KEYS[c[0]]];$(c[0]+i).value=c[1]==='select'?(val||'Pitched'):val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({pitches:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

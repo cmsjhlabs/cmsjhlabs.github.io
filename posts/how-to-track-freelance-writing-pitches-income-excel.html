@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Freelance Writing Pitches and Income in Excel</title>
+<meta name="description" content="Track freelance writing pitches in Excel: acceptance rate, days to a reply, expected and paid income, rate per word, rate per hour and follow-ups due.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-freelance-writing-pitches-income-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Freelance Writing Pitches and Income in Excel | JH Labs">
+<meta property="og:description" content="Track freelance writing pitches in Excel: acceptance rate, days to a reply, expected and paid income, rate per word, rate per hour and follow-ups due.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-freelance-writing-pitches-income-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Freelance Writing Pitches and Income in Excel",
+ "description": "Track freelance writing pitches in Excel: acceptance rate, days to a reply, expected and paid income, rate per word, rate per hour and follow-ups due.",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-freelance-writing-pitches-income-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What Excel formula gives my pitch acceptance rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count the yes answers and divide by all the answers: =IF(B28>0,B27/B28,\"\"), where B27 is =COUNTIF(B5:B24,\"Accepted\")+COUNTIF(B5:B24,\"Paid\") and B28 adds =COUNTIF(B5:B24,\"Rejected\"). In the example 4 of the 6 answered pitches were accepted, so the acceptance rate is 66.7%. The 2 pitches still waiting are left out until they get a reply."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the fee when some pieces pay by the word and some a flat fee?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the flat fee when there is one and the word rate otherwise: =IF(E5<>\"\",E5,ROUND(C5*D5,2)). A 1,200-word piece at 0.30 a word gives 360.00, and a blog post with a flat fee of 250.00 gives 250.00 whatever its length. Total the accepted and paid fees with =SUMIFS(I5:I24,B5:B24,\"Accepted\")+SUMIFS(I5:I24,B5:B24,\"Paid\") to get the expected income of 1,490.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out my effective rate per word and per hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the expected income by the words you were accepted for, and by every hour you logged. In the example that is =ROUND(B31/B34,3) = 1,490.00 / 5,300 = 0.281 a word, and =ROUND(B31/SUM(H5:H24),2) = 1,490.00 / 27 = 55.19 an hour. Count the hours spent on rejected pitches too, because that time is part of the job."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How can Excel show which pitches need a follow-up?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the follow-up days to the pitched date for pitches with no reply: =IF(AND(B5=\"Pitched\",F5<>\"\",G5=\"\"),F5+$B$2,\"\"). Then mark it due with =IF(K5=\"\",\"\",IF(K5<=$B$1,\"Due\",\"\")), where B1 is today or the as-of date. With 14 days, a pitch sent on 2026-11-20 was due on 2026-12-04, so it shows Due on 2026-12-17, and a pitch sent on 2026-12-08 is due on 2026-12-22."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Freelance Writing Pitches and Income in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-17">17 December 2026</time></p>
+<p>Freelance writing income is lumpy. Some pitches get a yes in two days, some never get an answer, and an accepted piece can take weeks to be paid. Keeping every pitch in one sheet shows what your writing really earns per word and per hour, which outlets are worth pitching again, and which editors you should nudge. This guide builds a pitch tracker in Excel with formulas you can copy and a worked example you can check by hand.</p>
+
+<aside class="note"><p><strong>Want the numbers now?</strong> The free <a href="../tools/freelance-writing-pitch-rate-calculator.html">Freelance Writing Pitch Calculator</a> takes up to 20 pitches and gives the acceptance rate, average reply time, expected and paid income, the rate per word and per hour, and the follow-ups that are due.</p></aside>
+
+<h2>The example</h2>
+<p>A freelance writer sent <strong>8</strong> pitches between October and December to magazines, blogs, a newsletter and a local paper. Some pay by the word and some a flat fee. They follow up on any pitch with no reply after <strong>14</strong> days, and the sheet is checked on 2026-12-17. All figures are in one currency and are an illustrative example.</p>
+
+<h2>Step 1: the pitch log</h2>
+<p>Put the as-of date in B1 (or <code>=TODAY()</code>) and the follow-up days in B2. Headers go in row 4 and pitches in rows 5 to 24: A the outlet and topic, B the status, C the words, D the rate per word, E a flat fee, F the date pitched, G the date of the reply and H the hours spent from pitch to final edit. Use Data Validation with a list of Pitched, Accepted, Paid and Rejected in column B so the statuses are always spelled the same way.</p>
+<table>
+<thead><tr><th>Outlet and topic</th><th>Status</th><th>Words</th><th>Rate</th><th>Flat fee</th><th>Pitched</th><th>Reply</th><th>Hours</th></tr></thead>
+<tbody>
+<tr><td>Travel magazine</td><td>Paid</td><td>1,200</td><td>0.30</td><td></td><td>2026-10-01</td><td>2026-10-08</td><td>6</td></tr>
+<tr><td>Business blog</td><td>Paid</td><td>1,500</td><td></td><td>250.00</td><td>2026-10-05</td><td>2026-10-09</td><td>5</td></tr>
+<tr><td>Parenting site</td><td>Rejected</td><td>1,000</td><td>0.25</td><td></td><td>2026-10-10</td><td>2026-10-24</td><td>1</td></tr>
+<tr><td>Food magazine</td><td>Accepted</td><td>1,800</td><td>0.40</td><td></td><td>2026-11-02</td><td>2026-11-12</td><td>8</td></tr>
+<tr><td>Tech newsletter</td><td>Rejected</td><td>900</td><td></td><td>150.00</td><td>2026-11-05</td><td>2026-11-07</td><td>1</td></tr>
+<tr><td>Garden magazine</td><td>Pitched</td><td>1,200</td><td>0.35</td><td></td><td>2026-11-20</td><td></td><td>1</td></tr>
+<tr><td>Money site</td><td>Pitched</td><td>1,000</td><td></td><td>300.00</td><td>2026-12-08</td><td></td><td>1</td></tr>
+<tr><td>Local paper</td><td>Accepted</td><td>800</td><td>0.20</td><td></td><td>2026-11-25</td><td>2026-11-27</td><td>4</td></tr>
+</tbody>
+</table>
+
+<h2>Step 2: the fee and the days to a reply</h2>
+<pre><code>I5  Fee:            =IF(E5&lt;&gt;"",E5,ROUND(C5*D5,2))
+J5  Days to reply:  =IF(AND(F5&lt;&gt;"",G5&lt;&gt;""),G5-F5,"")</code></pre>
+<p>Copy both down to row 24 and format J as a number, not a date. The travel piece pays 1,200 &times; 0.30 = <strong>360.00</strong> and took 7 days to get a yes. The business blog pays its flat <strong>250.00</strong> and replied in 4 days.</p>
+
+<h2>Step 3: acceptance rate and reply time</h2>
+<pre><code>B27  Accepted (incl. paid):  =COUNTIF(B5:B24,"Accepted")+COUNTIF(B5:B24,"Paid")
+B28  Answered:               =B27+COUNTIF(B5:B24,"Rejected")
+B29  Acceptance rate:        =IF(B28&gt;0,B27/B28,"")
+B30  Average days to reply:  =IFERROR(AVERAGE(J5:J24),"")</code></pre>
+<p>Four pitches were accepted and two rejected, so the acceptance rate is 4 &divide; 6 = <strong>66.7%</strong>. The two pitches still waiting are left out, because a late yes is still possible. The six replies took 7, 4, 14, 10, 2 and 2 days, an average of 39 &divide; 6 = <strong>6.5</strong> days.</p>
+
+<h2>Step 4: expected and paid income</h2>
+<pre><code>B31  Expected income:   =SUMIFS(I5:I24,B5:B24,"Accepted")+SUMIFS(I5:I24,B5:B24,"Paid")
+B32  Paid so far:       =SUMIFS(I5:I24,B5:B24,"Paid")
+B33  Still to be paid:  =B31-B32</code></pre>
+<p>The accepted pieces are worth 360.00 + 250.00 + 720.00 + 160.00 = <strong>1,490.00</strong>. Two have been paid, <strong>610.00</strong>, and <strong>880.00</strong> is still to come. The two pitches waiting for a reply would add 420.00 and 300.00 if accepted, but they are not income yet, so keep them out of the expected figure.</p>
+
+<h2>Step 5: rate per word and per hour</h2>
+<pre><code>B34  Words accepted:  =SUMIFS(C5:C24,B5:B24,"Accepted")+SUMIFS(C5:C24,B5:B24,"Paid")
+B35  Rate per word:   =IF(B34&gt;0,ROUND(B31/B34,3),"")
+B36  Rate per hour:   =IF(SUM(H5:H24)&gt;0,ROUND(B31/SUM(H5:H24),2),"")</code></pre>
+<p>The accepted pieces total 5,300 words, so the effective rate is 1,490.00 &divide; 5,300 = <strong>0.281</strong> a word. All the hours come to 27, so the rate per hour is 1,490.00 &divide; 27 = <strong>55.19</strong>. That includes the 4 hours spent on pitches that were rejected or are still waiting, which is the honest way to count: pitching is unpaid work you have to do to get paid work.</p>
+<p>Add <code>=I5/C5</code> and <code>=I5/H5</code> as extra columns to compare outlets:</p>
+<table>
+<thead><tr><th>Outlet</th><th>Fee</th><th>Per word</th><th>Per hour</th></tr></thead>
+<tbody>
+<tr><td>Food magazine</td><td>720.00</td><td>0.400</td><td>90.00</td></tr>
+<tr><td>Travel magazine</td><td>360.00</td><td>0.300</td><td>60.00</td></tr>
+<tr><td>Business blog</td><td>250.00</td><td>0.167</td><td>50.00</td></tr>
+<tr><td>Local paper</td><td>160.00</td><td>0.200</td><td>40.00</td></tr>
+</tbody>
+</table>
+<p>The flat fee looked fair, but at 1,500 words it pays the least per word. The local paper pays a little more per word yet the least per hour, because the profile took 4 hours for 800 words.</p>
+
+<h2>Step 6: follow-ups due</h2>
+<pre><code>K5  Follow-up date:  =IF(AND(B5="Pitched",F5&lt;&gt;"",G5=""),F5+$B$2,"")
+L5  Due:             =IF(K5="","",IF(K5&lt;=$B$1,"Due",""))
+B37  Follow-ups due: =COUNTIF(L5:L24,"Due")</code></pre>
+<p>Format K as a date. The garden magazine pitch went out on 2026-11-20, so its follow-up date was 2026-12-04 and by 2026-12-17 it has waited 27 days: it shows <strong>Due</strong>. The money site pitch went out on 2026-12-08 and is not due until 2026-12-22. Add a conditional format with the rule <code>=$L5="Due"</code> to highlight the rows to chase. Once you follow up, note the date in a spare column so you do not chase twice.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting accepted work as paid.</strong> Keep Accepted and Paid apart until the money arrives.</li>
+<li><strong>Leaving out pitching time.</strong> Rejected pitches still took hours, and they lower the true hourly rate.</li>
+<li><strong>Judging rates by the headline fee.</strong> A big flat fee can still pay less per word and per hour.</li>
+<li><strong>Typing statuses freehand.</strong> "accepted " with a space will not be counted; use a dropdown.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What Excel formula gives my pitch acceptance rate?</h3>
+<p>Count the yes answers and divide by all the answers: =IF(B28&gt;0,B27/B28,""), where B27 is =COUNTIF(B5:B24,"Accepted")+COUNTIF(B5:B24,"Paid") and B28 adds =COUNTIF(B5:B24,"Rejected"). In the example 4 of the 6 answered pitches were accepted, so the acceptance rate is 66.7%. The 2 pitches still waiting are left out until they get a reply.</p>
+<h3>How do I calculate the fee when some pieces pay by the word and some a flat fee?</h3>
+<p>Use the flat fee when there is one and the word rate otherwise: =IF(E5&lt;&gt;"",E5,ROUND(C5*D5,2)). A 1,200-word piece at 0.30 a word gives 360.00, and a blog post with a flat fee of 250.00 gives 250.00 whatever its length. Total the accepted and paid fees with =SUMIFS(I5:I24,B5:B24,"Accepted")+SUMIFS(I5:I24,B5:B24,"Paid") to get the expected income of 1,490.00.</p>
+<h3>How do I work out my effective rate per word and per hour?</h3>
+<p>Divide the expected income by the words you were accepted for, and by every hour you logged. In the example that is =ROUND(B31/B34,3) = 1,490.00 / 5,300 = 0.281 a word, and =ROUND(B31/SUM(H5:H24),2) = 1,490.00 / 27 = 55.19 an hour. Count the hours spent on rejected pitches too, because that time is part of the job.</p>
+<h3>How can Excel show which pitches need a follow-up?</h3>
+<p>Add the follow-up days to the pitched date for pitches with no reply: =IF(AND(B5="Pitched",F5&lt;&gt;"",G5=""),F5+$B$2,""). Then mark it due with =IF(K5="","",IF(K5&lt;=$B$1,"Due","")), where B1 is today or the as-of date. With 14 days, a pitch sent on 2026-11-20 was due on 2026-12-04, so it shows Due on 2026-12-17, and a pitch sent on 2026-12-08 is due on 2026-12-22.</p>
+<h2>Check the numbers in seconds</h2>
+<p>To try other fees, hours or follow-up days without building the sheet, use the free <a href="../tools/freelance-writing-pitch-rate-calculator.html">Freelance Writing Pitch Calculator</a>. To log every pitch, outlet, deadline, invoice and payment with monthly income totals in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="pitch">Freelance Writer Pitch &amp; Submission Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The pitches and figures are an illustrative example. Income and rates here are estimates for planning; they do not allow for tax, expenses or late payment.</p>
+
+<aside class="note"><p>Related: <a href="track-freelance-hours-invoice-excel.html">tracking freelance hours and invoices in Excel</a>, <a href="freelance-income-tax-set-aside-excel.html">how much tax to set aside as a freelancer</a>, <a href="job-application-tracker-excel-response-rate-funnel.html">a job application tracker with response rates</a>, the <a href="../tools/freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

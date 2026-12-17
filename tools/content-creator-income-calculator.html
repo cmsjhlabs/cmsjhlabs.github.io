@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Creator Income Calculator</title>
+<meta name="description" content="Free content creator income calculator: net income after fees by source, income mix, profit, a tax set-aside estimate, hourly rate and a yearly projection.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/content-creator-income-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Content Creator Income Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free content creator income calculator: net income after fees by source, income mix, profit, a tax set-aside estimate, hourly rate and a yearly projection.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/content-creator-income-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Content Creator Income Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/content-creator-income-calculator.html",
+ "description": "Free content creator income calculator: net income after fees by source, income mix, profit, a tax set-aside estimate, hourly rate and a yearly projection.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out my monthly creator income?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "List each income source with its gross amount and the share taken in fees, then add up what is left. In the example, 3,695.00 comes in gross. Sponsorships of 1,500 lose 10% to an agency (150.00), memberships of 480 lose 8% (38.40), merch of 400 loses 30% to production and fees (120.00), and so on, for 339.15 in fees and 3,355.85 net income."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I set aside for tax?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "This calculator does not work out tax; it puts a percentage of your profit aside so the bill is not a surprise. With 3,355.85 net income and 665.00 of expenses the profit is 2,690.85, and a 25% set-aside is 672.71, leaving 2,018.14. The right percentage depends on where you live and your other income, so check it with a local tax adviser or your tax office's guidance."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is my effective hourly rate as a creator?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide what is left after expenses and the set-aside by every hour you worked that month, including filming, editing, emails and community time. The example keeps 2,018.14 for 80 hours, so the effective rate is 2,018.14 / 80 = 25.23 an hour. It is often lower than creators expect because unpaid admin hours count too."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does income mix matter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The mix shows how dependent you are on one source. In the example sponsorships are 40.2% of net income, so a quiet month for brand deals would cut income sharply. Ad revenue (18.5%), memberships (13.2%) and affiliate links (10.1%) spread the risk. The yearly projection, 24,217.68 take-home, assumes every month is like this one, so treat it as an estimate."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Content Creator Income Calculator</h1>
+<p>Add up a month of creator income the way it actually reaches you. Enter each source (ad revenue, sponsorships, affiliate links, memberships, tips, merch and digital products) with its gross amount and the share lost to platform, agency, payment or production fees, then your monthly expenses, the share of profit you want to set aside for tax and the hours you worked. The calculator gives net income, your income mix, profit, an estimated tax set-aside, what is left, your effective hourly rate and a yearly projection. It works in any currency and for any channel.</p>
+<section class="tool" aria-label="Content creator income calculator">
+<h3>1. Income this month (up to 12 lines)</h3>
+<p class="meta">Gross is the amount before fees. Fee % is what the platform, agency, payment provider or print supplier keeps; use 0 when the amount you enter is already what you receive. Empty rows are ignored.</p>
+<div class="rows"><table id="inc"><thead><tr><th>Type</th><th>Source</th><th>Gross</th><th>Fee %</th></tr></thead><tbody></tbody></table></div>
+<h3>2. Expenses this month (up to 10)</h3>
+<div class="rows"><table id="exp"><thead><tr><th>Expense</th><th>Amount</th></tr></thead><tbody></tbody></table></div>
+<h3>3. Set-aside and time</h3>
+<div class="grid2">
+<div><label for="tx">Tax set-aside % of profit</label><input id="tx" type="number" min="0" max="99" step="any" inputmode="decimal" value="25"></div>
+<div><label for="hr">Hours worked this month</label><input id="hr" type="number" min="0" step="any" inputmode="decimal" value="80"></div>
+</div>
+<button type="button" id="clear">Clear income and expenses</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oGross">-</b><span id="lGross">Gross income</span></div>
+<div><b id="oNet">-</b><span id="lNet">Net income after fees</span></div>
+<div><b id="oExp">-</b><span id="lExp">Expenses</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit</span></div>
+<div><b id="oTax">-</b><span id="lTax">Tax set-aside (estimate)</span></div>
+<div><b id="oTake">-</b><span id="lTake">Left after set-aside</span></div>
+<div><b id="oHour">-</b><span id="lHour">Effective hourly rate</span></div>
+<div><b id="oTop">-</b><span id="lTop">Biggest income source</span></div>
+<div><b id="oYear">-</b><span id="lYear">Yearly projection, left after set-aside</span></div>
+</div>
+<h3>Income mix</h3>
+<div class="rows"><table id="mix"><thead><tr><th>Type</th><th>Net income</th><th>Share</th></tr></thead><tbody></tbody></table></div>
+<h3>Month and year</h3>
+<div class="rows"><table id="yr"><thead><tr><th></th><th>This month</th><th>Year (x 12)</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Net per source</strong> = gross &times; (1 &minus; fee %). <strong>Income mix</strong> = each type's net &divide; total net &times; 100.</li>
+<li><strong>Profit</strong> = net income &minus; expenses.</li>
+<li><strong>Tax set-aside</strong> = profit &times; set-aside % (nothing when there is no profit). It is money put aside, not a tax calculation.</li>
+<li><strong>Left after set-aside</strong> = profit &minus; set-aside, and the <strong>effective hourly rate</strong> = that amount &divide; hours worked.</li>
+<li><strong>Yearly projection</strong> = each monthly figure &times; 12, assuming every month looks like this one.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Seven sources bring in <strong>3,695.00</strong> gross. Fees take 150.00 of the 1,500 sponsorship (10%), 38.40 of memberships, 4.75 of tips, 120.00 of merch and 26.00 of digital products, <strong>339.15</strong> in all, so net income is <strong>3,355.85</strong>. Sponsorships are the biggest source at 1,350 &divide; 3,355.85 = <strong>40.2%</strong> of net income. Expenses are 400 + 85 + 120 + 60 = <strong>665.00</strong>, leaving a profit of <strong>2,690.85</strong>. A 25% set-aside is <strong>672.71</strong>, so <strong>2,018.14</strong> is left, which over 80 hours is <strong>25.23 an hour</strong>. Twelve months like this would be 44,340.00 gross, 32,290.20 profit and <strong>24,217.68</strong> left after the set-aside.</p>
+<p class="meta">This is an estimate for planning, and the set-aside is not a tax calculation. Creator income changes a lot from month to month, and tax rules depend on where you live. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log every payment and expense through the year with monthly totals, read <a href="../posts/how-to-track-content-creator-income-expenses-excel.html">how to track content creator income and expenses in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out my monthly creator income?</h3>
+<p>List each income source with its gross amount and the share taken in fees, then add up what is left. In the example, 3,695.00 comes in gross. Sponsorships of 1,500 lose 10% to an agency (150.00), memberships of 480 lose 8% (38.40), merch of 400 loses 30% to production and fees (120.00), and so on, for 339.15 in fees and 3,355.85 net income.</p>
+<h3>How much should I set aside for tax?</h3>
+<p>This calculator does not work out tax; it puts a percentage of your profit aside so the bill is not a surprise. With 3,355.85 net income and 665.00 of expenses the profit is 2,690.85, and a 25% set-aside is 672.71, leaving 2,018.14. The right percentage depends on where you live and your other income, so check it with a local tax adviser or your tax office's guidance.</p>
+<h3>What is my effective hourly rate as a creator?</h3>
+<p>Divide what is left after expenses and the set-aside by every hour you worked that month, including filming, editing, emails and community time. The example keeps 2,018.14 for 80 hours, so the effective rate is 2,018.14 / 80 = 25.23 an hour. It is often lower than creators expect because unpaid admin hours count too.</p>
+<h3>Why does income mix matter?</h3>
+<p>The mix shows how dependent you are on one source. In the example sponsorships are 40.2% of net income, so a quiet month for brand deals would cut income sharply. Ad revenue (18.5%), memberships (13.2%) and affiliate links (10.1%) spread the risk. The yearly projection, 24,217.68 take-home, assumes every month is like this one, so treat it as an estimate.</p>
+<p>To log every payment and expense through the year, with income by source and month, a tax set-aside and a yearly summary, the <a href="https://jhlabs.gumroad.com/" data-product="creator">Content Creator Income &amp; Expense Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-content-creator-income-expenses-excel.html">how to track content creator income and expenses in Excel</a>, <a href="../posts/how-to-track-brand-deals-sponsorship-income-excel.html">how to track brand deals and sponsorship income</a>, <a href="../posts/freelance-income-tax-set-aside-excel.html">a freelance tax set-aside in Excel</a>, the <a href="sponsorship-rate-deal-value-calculator.html">sponsorship rate calculator</a>, the <a href="engagement-rate-calculator.html">engagement rate calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="creator-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=CreatorCalc,D=C.DEFAULTS,OUT=['oGross','oNet','oExp','oProfit','oTax','oTake','oHour','oTop','oYear'];
+var LBL={taxPct:'the tax set-aside % (0 to 99)',hours:'the hours worked (0 to 744)',income:'the income (enter at least one source)'};
+function f(n){return n==null||!isFinite(n)?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+'%'}
+function q(n){return n.toLocaleString(undefined,{maximumFractionDigits:1})}
+function inp(type,id,aria){var x=document.createElement('input');x.id=id;x.type=type;x.setAttribute('aria-label',aria);if(type==='number'){x.min='0';x.step='any';x.inputMode='decimal'}return x}
+function wrap(tr,el){var td=document.createElement('td');td.appendChild(el);tr.appendChild(td)}
+var ti=$('inc').tBodies[0],te=$('exp').tBodies[0],i;
+for(i=0;i<C.MAXI;i++){var tr=document.createElement('tr'),s=document.createElement('select');s.id='it'+i;s.setAttribute('aria-label','Income line '+(i+1)+' type');C.TYPES.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;s.appendChild(o)});wrap(tr,s);
+wrap(tr,inp('text','il'+i,'Income line '+(i+1)+' source'));wrap(tr,inp('number','ig'+i,'Income line '+(i+1)+' gross'));wrap(tr,inp('number','if'+i,'Income line '+(i+1)+' fee %'));ti.appendChild(tr)}
+for(i=0;i<C.MAXE;i++){var tr2=document.createElement('tr');wrap(tr2,inp('text','en'+i,'Expense '+(i+1)+' name'));wrap(tr2,inp('number','ea'+i,'Expense '+(i+1)+' amount'));te.appendChild(tr2)}
+function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){cell(t,x)});tb.appendChild(t)}
+function read(){var o={taxPct:$('tx').value,hours:$('hr').value,income:[],expenses:[]};for(var i=0;i<C.MAXI;i++)o.income.push({type:$('it'+i).value,label:$('il'+i).value,gross:$('ig'+i).value,fee:$('if'+i).value});
+for(i=0;i<C.MAXE;i++)o.expenses.push({name:$('en'+i).value,amount:$('ea'+i).value});return o}
+function update(){var r=C.calculate(read()),m=$('mix').tBodies[0],y=$('yr').tBodies[0];m.innerHTML='';y.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^income\d/.test(e)?'income line '+e.slice(6)+' (a gross of 0 or more and a fee from 0 to 100%)':/^expense\d/.test(e)?'expense '+e.slice(7)+' (an amount of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oGross').textContent=f(r.gross);$('lGross').textContent='Gross income ('+r.count+' source'+(r.count===1?'':'s')+')';
+$('oNet').textContent=f(r.net);$('lNet').textContent='Net income after '+f(r.fees)+' in fees';
+$('oExp').textContent=f(r.expenseTotal);$('lExp').textContent='Expenses ('+r.expenses.length+' item'+(r.expenses.length===1?'':'s')+')';
+$('oProfit').textContent=f(r.profit);$('lProfit').textContent='Profit'+(r.margin==null?'':' ('+p(r.margin)+' of gross)');
+$('oTax').textContent=f(r.setAside);$('lTax').textContent='Tax set-aside estimate ('+q(r.taxPct)+'% of profit)';
+$('oTake').textContent=f(r.takeHome);$('lTake').textContent='Left after set-aside';
+$('oHour').textContent=f(r.hourly);$('lHour').textContent=r.hourly==null?'Effective hourly rate (enter your hours)':'Effective hourly rate ('+q(r.hours)+' hours)';
+$('oTop').textContent=r.top?r.top.type:'-';$('lTop').textContent=r.top?'Biggest income source ('+p(r.top.pct)+' of net income)':'Biggest income source';
+$('oYear').textContent=f(r.yearTakeHome);$('lYear').textContent='Yearly projection, left after set-aside (x 12)';
+r.mix.forEach(function(x){row(m,[x.type,f(x.net),p(x.pct)])});
+[['Gross income',r.gross,r.yearGross],['Fees',r.fees,r.fees*12],['Net income',r.net,r.yearNet],['Expenses',r.expenseTotal,r.expenseTotal*12],['Profit',r.profit,r.yearProfit],['Tax set-aside',r.setAside,r.yearSetAside],['Left after set-aside',r.takeHome,r.yearTakeHome]].forEach(function(x){row(y,[x[0],f(x[1]),f(Math.round(x[2]*100)/100)])});
+$('note').textContent=r.profit<0?'This month made a loss, so nothing is set aside. The yearly projection repeats this month twelve times and is only an estimate.':'The yearly projection repeats this month twelve times, so it is only an estimate. The set-aside is a planning amount, not a tax calculation.'}
+function set(v){$('tx').value=v.taxPct==null?$('tx').value:v.taxPct;$('hr').value=v.hours==null?$('hr').value:v.hours;
+for(var i=0;i<C.MAXI;i++){var x=(v.income||[])[i]||{};$('it'+i).value=x.type||C.TYPES[i%C.TYPES.length];$('il'+i).value=x.label==null?'':x.label;$('ig'+i).value=x.gross==null?'':x.gross;$('if'+i).value=x.fee==null?'':x.fee}
+for(i=0;i<C.MAXE;i++){var e=(v.expenses||[])[i]||{};$('en'+i).value=e.name==null?'':e.name;$('ea'+i).value=e.amount==null?'':e.amount}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({})};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>
