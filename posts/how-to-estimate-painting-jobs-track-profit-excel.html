@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Estimate Painting Jobs and Track Profit in Excel</title>
+<meta name="description" content="Estimate painting jobs in Excel: wall and ceiling areas by room, paint needed, labour hours from production rates, price, margin, actual vs estimate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-estimate-painting-jobs-track-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Estimate Painting Jobs and Track Profit in Excel | JH Labs">
+<meta property="og:description" content="Estimate painting jobs in Excel: wall and ceiling areas by room, paint needed, labour hours from production rates, price, margin, actual vs estimate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-estimate-painting-jobs-track-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Estimate Painting Jobs and Track Profit in Excel",
+ "description": "Estimate painting jobs in Excel: wall and ceiling areas by room, paint needed, labour hours from production rates, price, margin, actual vs estimate.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-estimate-painting-jobs-track-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I round paint up to whole tins in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use ROUNDUP on the litres or gallons needed: =ROUNDUP(Area*Coats/Coverage,0). For a tin size other than one unit, round up to the tin: =CEILING.MATH(Litres,4) gives the litres to buy in 4 litre tins, and dividing by 4 gives the number of tins."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I charge for materials at cost or with a markup?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many painters add a markup to cover picking up the paint, waste and the money tied up in stock. In the example 522 of materials becomes 626.40 with 20%. Whether you show it as a separate line or build it into the price, keep the cost and the charge in separate columns so the margin is right."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare estimated and actual hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log the hours each painter works on the job in a Timesheet table and total them with =SUMIFS(Timesheet[Hours],Timesheet[Job],A2). Divide the actual hours by the estimate: 46 actual hours against 41 estimated is 112%, so either the production rates or the prep allowance are too optimistic for that kind of job."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What production rates should I use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use your own, measured on real jobs, because they vary with the surface, the access, the colour change and the painter. The example uses 20 m2 an hour of walls, 10 of ceilings and 10 m of trim per coat, and half an hour per door. Compare estimated and actual hours on every job and adjust the rates each month."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Estimate Painting Jobs and Track Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A painting estimate is only as good as the measurements and the production rates behind it. Measure each room, take off the doors and windows, work out the paint from the coverage on the tin and the hours from how fast you actually paint each surface, then charge the hours at your rate and add the materials. A small Excel workbook with a Rooms sheet, a rates table and a Jobs log turns that into a repeatable estimate and shows whether each job made what you expected.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/painting-estimate-paint-labour-price-calculator.html">Painting Estimate Calculator</a> works out the area, paint needed, materials cost, labour hours and cost, estimate price, margin, price per square metre and days on site for up to 8 rooms.</p></aside>
+
+<h2>The example</h2>
+<p>A repaint of three rooms, walls and ceilings, two coats, with 2.5 m walls:</p>
+<table>
+<thead><tr><th>Room</th><th>Length</th><th>Width</th><th>Doors</th><th>Windows</th><th>Trim (m)</th></tr></thead>
+<tbody>
+<tr><td>Living room</td><td>5</td><td>4</td><td>2</td><td>2</td><td>16</td></tr>
+<tr><td>Bedroom</td><td>4</td><td>3.5</td><td>1</td><td>1</td><td>14</td></tr>
+<tr><td>Hallway</td><td>6</td><td>1.5</td><td>3</td><td>1</td><td>10</td></tr>
+</tbody>
+</table>
+<p>A door counts as 2 m2 and a window as 1.5 m2. The paint covers 10 m2 a litre and costs 15 a litre, with 20% on top for sundries (filler, tape, sandpaper and trim paint) and a 20% markup on materials. Painters cost 30 an hour and are charged at 55.</p>
+
+<h2>Step 1: a Rooms table</h2>
+<p>Put the measurements in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> with one row per room, and work out the areas in calculated columns:</p>
+<pre><code>Walls:    =2*([@Length]+[@Width])*[@Height]-[@Doors]*DoorArea-[@Windows]*WindowArea
+Ceiling:  =IF([@PaintCeiling]="Yes",[@Length]*[@Width],0)</code></pre>
+<p>The living room has 2 &times; 9 &times; 2.5 = 45 m2 of wall, less 4 for the doors and 3 for the windows, so <strong>38 m2</strong>, plus a 20 m2 ceiling. The bedroom has 34 m2 of wall and the hallway 30, so the job has <strong>102 m2</strong> of walls and 43 m2 of ceilings: <strong>145 m2</strong> to paint.</p>
+
+<h2>Step 2: paint needed</h2>
+<pre><code>Litres:      =ROUNDUP(SUM(Rooms[Walls],Rooms[Ceiling])*Coats/Coverage,0)
+Paint cost:  =Litres*PaintPrice
+Materials:   =PaintCost*(1+SundriesPct)</code></pre>
+<p>145 m2 &times; 2 coats &divide; 10 = <strong>29 litres</strong>, costing 435. Sundries add 87, so materials cost <strong>522</strong>. With a 20% markup they are charged at 626.40. If the walls and ceilings use different paints, give each its own coverage and price column. <a href="excel-rounding-round-roundup-mround-ceiling.html">ROUNDUP and CEILING</a> also round to the tin sizes you buy.</p>
+
+<h2>Step 3: labour hours from production rates</h2>
+<p>A Rates table holds how fast you paint each surface per coat: 20 m2 of walls an hour, 10 m2 of ceiling, 10 m of trim and half an hour per door. Then, per room:</p>
+<pre><code>Paint hours:  =Coats*([@Walls]/WallRate+[@Ceiling]/CeilingRate+[@Trim]/TrimRate+[@Doors]*DoorHours)
+Labour hours: =[@[Paint hours]]*(1+PrepPct)</code></pre>
+<p>The living room takes 1.9 + 2 + 1.6 + 1 = 6.5 hours a coat, 13 for two coats and <strong>16.25</strong> with 25% for prep and cleaning up. The bedroom takes 12.5 hours and the hallway 12.25, so the job needs <strong>41 labour hours</strong>. The hallway has the smallest area but the most doors, which is why it takes almost as long as the bedroom.</p>
+
+<h2>Step 4: price, profit and margin</h2>
+<pre><code>Labour charge:  =LabourHours*ChargeRate
+Price:          =LabourCharge+Materials*(1+MarkupPct)
+Cost:           =LabourHours*PainterCost+Materials
+Margin:         =(Price-Cost)/Price</code></pre>
+<p>41 hours at 55 is 2,255, plus 626.40 of materials, so the estimate is <strong>2,881.40</strong>. The labour costs 41 &times; 30 = 1,230 and the materials 522, so the job costs 1,752 and the estimated profit is <strong>1,129.40</strong>, a <strong>39.20%</strong> margin, or 27.55 for every labour hour. Divided by the 145 m2 painted it is 19.87 a square metre, a useful check against other jobs. See <a href="markup-vs-margin-difference-formula.html">markup vs margin</a> if you set prices from a target margin instead.</p>
+
+<h2>Step 5: days on site</h2>
+<pre><code>Days:  =LabourHours/(Painters*HoursPerDay)
+Book:  =ROUNDUP(Days,0)</code></pre>
+<p>Two painters working 8 hours need 41 &divide; 16 = <strong>2.56 days</strong>, so book three days. Drying time between coats can stretch that, so allow for it when a room must be finished before the next starts.</p>
+
+<h2>Step 6: a Jobs log with actual hours</h2>
+<p>Copy each accepted estimate to a Jobs table with the client, address, start date, estimated hours and price. Log each painter's hours in a Timesheet table and the paint bought in a Purchases table, then compare:</p>
+<pre><code>Actual hours:  =SUMIFS(Timesheet[Hours],Timesheet[Job],[@Job])
+Actual paint:  =SUMIFS(Purchases[Amount],Purchases[Job],[@Job])
+Hours used:    =[@[Actual hours]]/[@[Estimated hours]]
+Actual profit: =[@Price]-[@[Actual hours]]*PainterCost-[@[Actual paint]]</code></pre>
+<p>If the three rooms take 46 hours instead of 41, hours used is 112% and the profit falls by 5 &times; 30 = 150 to 979.40. Sort the jobs by hours used to see which kinds of rooms or surfaces you underestimate, and adjust the production rates.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Forgetting the ceiling or the trim.</strong> In the example the ceilings and trim take more than half the painting time.</li>
+<li><strong>Pricing paint without coats.</strong> Two coats double the paint and the painting hours.</li>
+<li><strong>Leaving out prep.</strong> Filling, sanding, masking and cleaning up added 8.2 hours to this job.</li>
+<li><strong>Charging below cost.</strong> Keep the charge rate well above what a painter costs you, including on-costs.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I round paint up to whole tins in Excel?</h3>
+<p>Use ROUNDUP on the litres or gallons needed: =ROUNDUP(Area*Coats/Coverage,0). For a tin size other than one unit, round up to the tin: =CEILING.MATH(Litres,4) gives the litres to buy in 4 litre tins, and dividing by 4 gives the number of tins.</p>
+<h3>Should I charge for materials at cost or with a markup?</h3>
+<p>Many painters add a markup to cover picking up the paint, waste and the money tied up in stock. In the example 522 of materials becomes 626.40 with 20%. Whether you show it as a separate line or build it into the price, keep the cost and the charge in separate columns so the margin is right.</p>
+<h3>How do I compare estimated and actual hours?</h3>
+<p>Log the hours each painter works on the job in a Timesheet table and total them with =SUMIFS(Timesheet[Hours],Timesheet[Job],A2). Divide the actual hours by the estimate: 46 actual hours against 41 estimated is 112%, so either the production rates or the prep allowance are too optimistic for that kind of job.</p>
+<h3>What production rates should I use?</h3>
+<p>Use your own, measured on real jobs, because they vary with the surface, the access, the colour change and the painter. The example uses 20 m2 an hour of walls, 10 of ceilings and 10 m of trim per coat, and half an hour per door. Compare estimated and actual hours on every job and adjust the rates each month.</p>
+
+<h2>Check an estimate in seconds</h2>
+<p>For a quick estimate, use the free <a href="../tools/painting-estimate-paint-labour-price-calculator.html">Painting Estimate Calculator</a>. To keep estimates, jobs, rooms, paint and materials, crew hours and profit per job in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="painting">Painting Contractor Estimate, Jobs &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The rooms, rates and prices are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, <a href="how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs, estimate vs actual, in Excel</a>, <a href="how-to-price-a-cleaning-job-excel-hours-rates-margin.html">how to price a cleaning job in Excel</a>, <a href="home-renovation-budget-spreadsheet-excel-quotes-contingency.html">a home renovation budget spreadsheet</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Quote Tree Service Jobs: Crew and Equipment Costs in Excel</title>
+<meta name="description" content="Quote tree service jobs in Excel: crew and equipment costs, green waste and stumps, markup or margin, profit per crew hour and equipment cost recovery.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-quote-tree-service-jobs-track-crew-equipment-costs-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Quote Tree Service Jobs: Crew and Equipment Costs in Excel | JH Labs">
+<meta property="og:description" content="Quote tree service jobs in Excel: crew and equipment costs, green waste and stumps, markup or margin, profit per crew hour and equipment cost recovery.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-quote-tree-service-jobs-track-crew-equipment-costs-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Quote Tree Service Jobs: Crew and Equipment Costs in Excel",
+ "description": "Quote tree service jobs in Excel: crew and equipment costs, green waste and stumps, markup or margin, profit per crew hour and equipment cost recovery.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-quote-tree-service-jobs-track-crew-equipment-costs-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out an hourly cost for a chipper or stump grinder?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up a year of ownership and running costs (finance or depreciation, insurance, servicing, repairs, fuel and wear parts) and divide by the hours it actually works. A chipper costing 6,250 a year over 250 working hours costs 25 an hour. Record the hours on every job, because a machine that works fewer hours costs more per hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I log crew hours per job in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Timesheet table with the date, job, person, role and hours, and cost each line with =[@Hours]*XLOOKUP([@Role],Roles[Role],Roles[Rate]). Total by job with =SUMIFS(Timesheet[Cost],Timesheet[Job],A2) and compare it with the quoted crew cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should mulch or firewood credit reduce the quote?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is a business choice. The calculator treats the credit as reducing the job cost, so the markup applies to the net cost and some of the saving passes to the customer. If you would rather keep it as extra profit, leave the credit at 0 and record mulch and firewood sales as separate income."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find which jobs pay best?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a revenue per crew hour column, =[@Price]/[@[Crew hours]], and a profit per crew hour column, then sort or use a PivotTable by job type. In the example a removal earns 146.80 a crew hour; if pruning jobs earn 110, they may need a higher price or a smaller crew."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Quote Tree Service Jobs and Track Crew and Equipment Costs in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A tree service quote has more moving parts than most trade jobs: a climber and ground crew on different rates, a chipper, a truck, maybe a stump grinder, a tip fee for the green waste, permits or traffic control near a road, and sometimes mulch or firewood you can sell. Quote from those costs rather than a feel for the tree, and track what each job actually used, and you will see which jobs pay and whether your equipment rates cover your machines. A small Excel workbook does all of it.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/tree-service-job-quote-equipment-cost-calculator.html">Tree Service Job Quote Calculator</a> works out the job cost, the quote by markup or target margin, profit and margin, revenue per crew hour and equipment cost recovery.</p></aside>
+
+<h2>The example</h2>
+<p>A tree removal near a footpath:</p>
+<table>
+<thead><tr><th>Crew role</th><th>People</th><th>Hours each</th><th>Cost per hour</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Climber</td><td>1</td><td>6</td><td>45</td><td>270</td></tr>
+<tr><td>Ground crew</td><td>2</td><td>6</td><td>30</td><td>360</td></tr>
+<tr><td>Supervisor</td><td>1</td><td>2</td><td>50</td><td>100</td></tr>
+</tbody>
+</table>
+<p>The equipment is a chipper for 5 hours (costing 25 an hour, charged at 60), a truck and trailer for 6 hours (20, charged at 40) and saws and climbing gear for 6 hours (5, charged at 10). There are 12 m3 of green waste at a disposal fee of 25, three stumps to grind at 80 each, a 150 permit, 200 of traffic control and a 60 credit for mulch. The markup is 60%.</p>
+
+<h2>Step 1: Roles and Equipment rate tables</h2>
+<p>Keep your rates in two <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>: Roles (role, cost per hour) and Equipment (item, cost per hour, charge per hour). On the quote sheet, pick a role or machine from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> and look up its rate with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a>:</p>
+<pre><code>Rate:        =XLOOKUP(A2,Roles[Role],Roles[Cost])
+Crew cost:   =B2*C2*D2
+Crew hours:  =SUMPRODUCT(Quote[People],Quote[Hours])</code></pre>
+<p>The crew works 6 + 12 + 2 = <strong>20 crew hours</strong> and costs 270 + 360 + 100 = <strong>730</strong>.</p>
+
+<h2>Step 2: equipment cost and recovery</h2>
+<pre><code>Equipment cost:  =B2*XLOOKUP(A2,Equipment[Item],Equipment[Cost])
+At charge rate:  =B2*XLOOKUP(A2,Equipment[Item],Equipment[Charge])
+Recovery:        =SUM(F2:F5)/SUM(E2:E5)</code></pre>
+<p>The chipper costs 125, the truck 120 and the gear 30, so equipment costs <strong>275</strong>. At the charge rates it would earn 600, a recovery of <strong>218.18%</strong>. Recovery below 100% means the charge rates do not even cover what the machines cost to own and run. The cost per hour should come from a year of finance, insurance, servicing, repairs and fuel divided by the hours the machine works.</p>
+
+<h2>Step 3: disposal, stumps and extras</h2>
+<pre><code>Green waste:  =WasteVolume*DisposalFee
+Stumps:       =Stumps*StumpRate
+Job cost:     =CrewCost+EquipmentCost+GreenWaste+StumpCost+Permits+Traffic-MulchCredit</code></pre>
+<p>Green waste is 12 &times; 25 = 300 and the stumps 3 &times; 80 = 240. With the permit, traffic control and the mulch credit the job costs 730 + 275 + 300 + 240 + 150 + 200 &minus; 60 = <strong>1,835</strong>. Measure the waste in the same unit the tip charges, by volume or by weight, so the fee matches what you will pay.</p>
+
+<h2>Step 4: quote by markup or target margin</h2>
+<pre><code>By markup:  =JobCost*(1+MarkupPct)
+By margin:  =JobCost/(1-TargetMargin)
+Margin:     =(Quote-JobCost)/Quote</code></pre>
+<p>A 60% markup gives a quote of <strong>2,936</strong> and a profit of <strong>1,101</strong>, a <strong>37.50%</strong> margin. Pricing for a 40% margin instead gives 1,835 &divide; 0.6 = <strong>3,058.33</strong>, which is a 66.67% markup. The <a href="markup-vs-margin-difference-formula.html">markup vs margin</a> tutorial explains why the two percentages differ.</p>
+
+<h2>Step 5: revenue and profit per crew hour</h2>
+<pre><code>Revenue per crew hour:  =Quote/CrewHours
+Profit per crew hour:   =(Quote-JobCost)/CrewHours</code></pre>
+<p>2,936 over 20 crew hours is <strong>146.80</strong> a crew hour, and the profit is 55.05 a crew hour. These two figures let you compare a big removal with a day of small pruning jobs on equal terms.</p>
+
+<h2>Step 6: a Jobs log with actual costs</h2>
+<p>When a quote is accepted, copy it to a Jobs table. Log crew time in a Timesheet table and machine hours in an Equipment Log, then total them per job with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>Actual crew:  =SUMIFS(Timesheet[Cost],Timesheet[Job],[@Job])
+Actual kit:   =SUMIFS(EquipLog[Cost],EquipLog[Job],[@Job])
+Variance:     =[@[Actual crew]]+[@[Actual kit]]-[@[Quoted crew]]-[@[Quoted kit]]</code></pre>
+<p>If the job ran an hour over for the whole crew, it cost 45 + 60 + 50 = 155 more in wages plus another hour of truck and gear. Over a season, the variance by job type shows where your time estimates are too tight.</p>
+
+<h2>Step 7: review equipment hourly costs each year</h2>
+<p>At the end of the season, total each machine's costs from your accounts and its hours from the Equipment Log, and divide one by the other. If the chipper cost 7,000 to own and run and worked 220 hours, its true cost is 31.82 an hour, not 25, and every quote that used the old rate was low. Update the Equipment table and check that the charge rates still recover the cost.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving equipment out of the cost.</strong> Machines wear out whether or not the quote lists them.</li>
+<li><strong>Guessing the green waste.</strong> Tip fees on a large tree can be more than the stump grinding.</li>
+<li><strong>Confusing markup and margin.</strong> A 60% markup is only a 37.5% margin.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out an hourly cost for a chipper or stump grinder?</h3>
+<p>Add up a year of ownership and running costs (finance or depreciation, insurance, servicing, repairs, fuel and wear parts) and divide by the hours it actually works. A chipper costing 6,250 a year over 250 working hours costs 25 an hour. Record the hours on every job, because a machine that works fewer hours costs more per hour.</p>
+<h3>How do I log crew hours per job in Excel?</h3>
+<p>Keep a Timesheet table with the date, job, person, role and hours, and cost each line with =[@Hours]*XLOOKUP([@Role],Roles[Role],Roles[Rate]). Total by job with =SUMIFS(Timesheet[Cost],Timesheet[Job],A2) and compare it with the quoted crew cost.</p>
+<h3>Should mulch or firewood credit reduce the quote?</h3>
+<p>That is a business choice. The calculator treats the credit as reducing the job cost, so the markup applies to the net cost and some of the saving passes to the customer. If you would rather keep it as extra profit, leave the credit at 0 and record mulch and firewood sales as separate income.</p>
+<h3>How do I find which jobs pay best?</h3>
+<p>Add a revenue per crew hour column, =[@Price]/[@[Crew hours]], and a profit per crew hour column, then sort or use a PivotTable by job type. In the example a removal earns 146.80 a crew hour; if pruning jobs earn 110, they may need a higher price or a smaller crew.</p>
+
+<h2>Check a quote in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/tree-service-job-quote-equipment-cost-calculator.html">Tree Service Job Quote Calculator</a>. To keep tree service quotes, jobs, crew hours, equipment hours and costs, disposal and profit per job in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="tree">Tree Service &amp; Arborist Jobs, Quotes &amp; Equipment Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The crew, equipment and prices are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">how to track an equipment fleet, utilisation and revenue in Excel</a>, <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">how to price lawn mowing jobs in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, <a href="how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs, estimate vs actual, in Excel</a>, the <a href="../tools/lawn-mowing-price-route-profit-calculator.html">lawn mowing price and route profit calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Estimate Roofing Jobs, Materials and Profit in Excel</title>
+<meta name="description" content="Estimate roofing jobs in Excel: true roof area from plan size and pitch, squares, materials with waste, labour, tear-off and skips, access, markup and margin.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-estimate-roofing-jobs-materials-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Estimate Roofing Jobs, Materials and Profit in Excel | JH Labs">
+<meta property="og:description" content="Estimate roofing jobs in Excel: true roof area from plan size and pitch, squares, materials with waste, labour, tear-off and skips, access, markup and margin.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-estimate-roofing-jobs-materials-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Estimate Roofing Jobs, Materials and Profit in Excel",
+ "description": "Estimate roofing jobs in Excel: true roof area from plan size and pitch, squares, materials with waste, labour, tear-off and skips, access, markup and margin.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-estimate-roofing-jobs-materials-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I convert a pitch in degrees to a rise per 12 in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =12*TAN(RADIANS(B2)) for the rise per 12 of run, and =DEGREES(ATAN(B2/12)) to go back. A 9 in 12 pitch is about 36.87 degrees. The pitch factor is the same either way: =1/COS(RADIANS(B2)) from degrees or =SQRT(1+(B2/12)^2) from the rise."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I measure the roof from the ground or on the roof?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Measure the plan size from drawings, an aerial image or around the walls and eaves, then apply the pitch factor, and check on site before you order materials. The pitch factor method assumes each plane is a simple rectangle; split hips and odd shapes into rectangles and triangles, entering a triangle as half its base times its height."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I mark up a roofing job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your markup has to cover overheads you have not costed per job, such as vehicles, insurance, office time and quotes you do not win, as well as profit. A 25% markup on cost is a 20% margin on the price. Track the actual cost of each job against the estimate to see whether the markup you use leaves the profit you expect."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare estimated and actual materials?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log every order and delivery in a Purchases table with the job, and total it with =SUMIFS(Purchases[Amount],Purchases[Job],A2). If the example job used 9,000 of materials instead of 8,228, it ran 9.4% over, which often means the waste allowance or the ridge and valley lengths were too low for that roof."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Estimate Roofing Jobs, Materials and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Roofing estimates go wrong in two places: the roof area and the extras. A roof measured on plan is smaller than the real roof, because the slope adds area, and the cost of tearing off the old roof, skips and scaffold can add a quarter to the job. A small Excel workbook with a Planes table for the measurements, a Rates table for prices and a Jobs log for actual costs turns each quote into a repeatable calculation and shows whether the job made what you expected.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/roofing-estimate-roof-area-materials-calculator.html">Roofing Estimate Calculator</a> works out the true roof area in square metres and squares, materials with waste, labour, disposal, access, the estimate price, profit and margin for up to 6 roof planes.</p></aside>
+
+<h2>The example</h2>
+<p>A gable house with an attached garage, all at a 9 in 12 pitch, getting a new roof:</p>
+<table>
+<thead><tr><th>Plane</th><th>Length (m)</th><th>Width on plan (m)</th><th>Pitch</th></tr></thead>
+<tbody>
+<tr><td>Front</td><td>12</td><td>5</td><td>9 in 12</td></tr>
+<tr><td>Back</td><td>12</td><td>5</td><td>9 in 12</td></tr>
+<tr><td>Garage</td><td>6</td><td>4</td><td>9 in 12</td></tr>
+</tbody>
+</table>
+<p>The roof covering costs 30 a m2 and underlay 6, with 10% waste. There are 20 m of ridge and valley at 25 a metre and 30 m of gutter at 20. Labour runs at 0.4 hours a m2 at 45 an hour, one layer is torn off at 8 a m2, two skips cost 450 each and scaffold is 120 a day for 5 days. The markup is 25%.</p>
+
+<h2>Step 1: true roof area from plan and pitch</h2>
+<p>Put the planes in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> and add the pitch factor and true area as calculated columns:</p>
+<pre><code>Pitch factor:  =SQRT(1+([@Rise]/12)^2)
+From degrees:  =1/COS(RADIANS([@Degrees]))
+True area:     =[@Length]*[@Width]*[@[Pitch factor]]
+Squares:       =SUM(Planes[True area])/9.290304</code></pre>
+<p>At 9 in 12 the factor is &radic;1.5625 = <strong>1.25</strong>, so the 144 m2 on plan is <strong>180 m2</strong> of real roof: 75 + 75 + 30. In squares (100 square feet each) that is 180 &divide; 9.290304 = <strong>19.38</strong>. Working in feet, the square count is simply the square feet &divide; 100.</p>
+
+<h2>Step 2: materials with waste</h2>
+<pre><code>Material area: =TrueArea*(1+WastePct)
+Covering:      =MaterialArea*CoveringPrice
+Underlay:      =MaterialArea*UnderlayPrice
+Linear items:  =RidgeLength*RidgePrice+GutterLength*GutterPrice</code></pre>
+<p>180 m2 plus 10% is 198 m2: covering costs <strong>5,940</strong> and underlay 1,188. Ridge and valley add 500 and gutters 600, so materials cost <strong>8,228</strong>. Order in whole bundles, rolls or sheets with <a href="excel-rounding-round-roundup-mround-ceiling.html">ROUNDUP or CEILING</a>, for example =ROUNDUP(MaterialArea/RollCover,0) for rolls of underlay.</p>
+
+<h2>Step 3: labour, tear-off and skips</h2>
+<pre><code>Labour hours:  =TrueArea*HoursPerM2
+Labour:        =LabourHours*LabourRate
+Tear-off:      =TrueArea*Layers*TearOffRate
+Disposal:      =TearOff+Skips*SkipPrice
+Access:        =AccessDays*AccessRate</code></pre>
+<p>180 m2 at 0.4 hours is <strong>72 hours</strong>, costing 3,240 at 45. Tearing off one layer is 1,440 and two skips 900, so disposal is <strong>2,340</strong>. Scaffold for 5 days is <strong>600</strong>. A second layer of old roofing would add another 1,440 of tear-off and probably another skip, so record the layers when you inspect the roof.</p>
+
+<h2>Step 4: price, profit and margin</h2>
+<pre><code>Cost:    =Materials+Labour+Disposal+Access
+Price:   =Cost*(1+MarkupPct)
+Margin:  =(Price-Cost)/Price
+Per m2:  =Price/TrueArea</code></pre>
+<p>The job costs 8,228 + 3,240 + 2,340 + 600 = <strong>14,408</strong>. A 25% markup gives an estimate of <strong>18,010</strong>, a profit of <strong>3,602</strong> and a <strong>20%</strong> margin. That is <strong>100.06</strong> a square metre or 929.55 a square. See <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>: a 25% markup is only a 20% margin, which matters if your overheads are set as a percentage of sales.</p>
+
+<h2>Step 5: a Quotes and Jobs log</h2>
+<p>Copy each quote to a Quotes table with the client, address, date, roof area, price and status (Sent, Won, Lost). A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> keeps the status consistent, and the win rate is =COUNTIFS(Quotes[Status],"Won")/COUNTA(Quotes[Status]). When a quote is won, it becomes a job.</p>
+<pre><code>Actual materials: =SUMIFS(Purchases[Amount],Purchases[Job],[@Job])
+Actual labour:    =SUMIFS(Timesheet[Hours],Timesheet[Job],[@Job])*LabourRate
+Actual profit:    =[@Price]-[@[Actual materials]]-[@[Actual labour]]-[@[Actual other]]</code></pre>
+<p>If the example job needed 80 hours instead of 72, labour rises by 360 and the profit falls to 3,242. Comparing hours per m2 across jobs shows which roof types, pitches or materials take longer than you price them.</p>
+
+<h2>Step 6: check the price per square metre</h2>
+<p>Add a price per m2 column to the Quotes table and sort it. Most jobs of the same kind should land in a band; one far above or below usually means a measurement or a missing item, such as a second layer to tear off or scaffold left out. In the example 100.06 a m2 includes 13 a m2 of disposal and 3.33 of access, so a re-roof with no tear-off and easy access would price well below it.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Quoting the plan area.</strong> At 9 in 12 the real roof is 25% bigger than the plan.</li>
+<li><strong>Mixing squares and square metres.</strong> Keep one unit per workbook and convert at the end.</li>
+<li><strong>Forgetting tear-off and access.</strong> Here they add 2,940, a fifth of the cost.</li>
+<li><strong>Using the same waste on every roof.</strong> Hips, valleys and dormers cut more material.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I convert a pitch in degrees to a rise per 12 in Excel?</h3>
+<p>Use =12*TAN(RADIANS(B2)) for the rise per 12 of run, and =DEGREES(ATAN(B2/12)) to go back. A 9 in 12 pitch is about 36.87 degrees. The pitch factor is the same either way: =1/COS(RADIANS(B2)) from degrees or =SQRT(1+(B2/12)^2) from the rise.</p>
+<h3>Should I measure the roof from the ground or on the roof?</h3>
+<p>Measure the plan size from drawings, an aerial image or around the walls and eaves, then apply the pitch factor, and check on site before you order materials. The pitch factor method assumes each plane is a simple rectangle; split hips and odd shapes into rectangles and triangles, entering a triangle as half its base times its height.</p>
+<h3>How much should I mark up a roofing job?</h3>
+<p>Your markup has to cover overheads you have not costed per job, such as vehicles, insurance, office time and quotes you do not win, as well as profit. A 25% markup on cost is a 20% margin on the price. Track the actual cost of each job against the estimate to see whether the markup you use leaves the profit you expect.</p>
+<h3>How do I compare estimated and actual materials?</h3>
+<p>Log every order and delivery in a Purchases table with the job, and total it with =SUMIFS(Purchases[Amount],Purchases[Job],A2). If the example job used 9,000 of materials instead of 8,228, it ran 9.4% over, which often means the waste allowance or the ridge and valley lengths were too low for that roof.</p>
+
+<h2>Check a roof estimate in seconds</h2>
+<p>For a quick estimate, use the free <a href="../tools/roofing-estimate-roof-area-materials-calculator.html">Roofing Estimate Calculator</a>. To keep roofing quotes, roof measurements, materials orders, jobs and profit per job in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="roofing">Roofing Contractor Quotes, Materials, Jobs &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The roof, rates and prices are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, <a href="how-to-track-bids-tender-win-rate-excel.html">how to track bids and tender win rate in Excel</a>, <a href="how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs, estimate vs actual, in Excel</a>, <a href="how-to-keep-a-construction-site-daily-log-in-excel.html">how to keep a construction site daily log in Excel</a>, the <a href="../tools/job-cost-variance-calculator.html">job cost variance calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

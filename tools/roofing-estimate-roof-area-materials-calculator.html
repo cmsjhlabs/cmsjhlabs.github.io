@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roofing Estimate Calculator: Roof Area, Materials and Price</title>
+<meta name="description" content="Free roofing estimate calculator: true roof area from plan size and pitch, squares, materials with waste, labour, tear-off and skips, access, price and margin.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/roofing-estimate-roof-area-materials-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Roofing Estimate Calculator: Roof Area, Materials and Price (Free) | JH Labs">
+<meta property="og:description" content="Free roofing estimate calculator: true roof area from plan size and pitch, squares, materials with waste, labour, tear-off and skips, access, price and margin.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/roofing-estimate-roof-area-materials-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Roofing Estimate Calculator: Roof Area, Materials and Price",
+ "url": "https://cmsjhlabs.github.io/tools/roofing-estimate-roof-area-materials-calculator.html",
+ "description": "Free roofing estimate calculator: true roof area from plan size and pitch, squares, materials with waste, labour, tear-off and skips, access, price and margin.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the real area of a pitched roof?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Measure each roof plane flat, as it appears on a plan, and multiply by the pitch factor. For a pitch given as a rise per 12 of run the factor is the square root of 1 + (rise / 12) squared: a 9 in 12 roof is the square root of 1.5625 = 1.25. A plane that is 12 x 5 on plan is 60 x 1.25 = 75 of true roof. For a pitch in degrees the factor is 1 / cos(pitch): 30 degrees gives 1.1547."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a roofing square?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A square is 100 square feet of roof, about 9.29 square metres. The example roof of 180 square metres is 180 / 9.290304 = 19.38 squares. In imperial mode the calculator prices materials, labour and tear-off per square; in metric mode it prices them per square metre and shows squares as well."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much waste should I allow on roofing materials?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the roof: a simple gable wastes less than a roof with hips, valleys and dormers, where more sheets or shingles are cut. The example allows 10%, so 180 of roof needs 198 of covering and underlay. Ridge, valley and gutter lengths are entered separately, so measure them rather than adding them to the waste."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price a roofing job from the costs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up materials, labour, disposal and access, then add your markup. In the example materials cost 8,228, labour 72 hours x 45 = 3,240, tear-off and two skips 2,340 and five days of scaffold 600, so the job costs 14,408. A 25% markup gives an estimate of 18,010 and a profit of 3,602, a 20% margin, or 100.06 a square metre."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Roofing Estimate Calculator</h1>
+<p>Estimate a roofing job from the roof plan. Enter up to 6 roof planes with their length and width measured flat and their pitch, a waste allowance, the price of the roof covering and underlay, ridge, hip and valley length, gutters, the layers to tear off, labour hours and rate, skips and access equipment days, and your markup. The calculator shows the true roof area in square metres and squares, the materials cost, labour, disposal and access, the estimate price, profit and margin, and the price per square metre and per square. It works in metres or in feet and squares. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Roofing estimate calculator">
+<div class="grid2">
+<div><label for="units">Units</label><select id="units"><option value="metric">Metres (prices per m2)</option><option value="imperial">Feet (prices per square of 100 sq ft)</option></select></div><div><label for="pitchMode">Pitch entered as</label><select id="pitchMode"><option value="rise">Rise per 12 of run (e.g. 6 = 6/12)</option><option value="degrees">Degrees</option></select></div>
+</div>
+<h3>1. Roof planes (up to 6)</h3>
+<p class="meta">One row per roof plane, measured flat as on a plan, in <span class="uL">m</span>. Leave a row empty to skip it.</p>
+<div class="rows"><table id="planes"><thead><tr><th>Plane</th><th>Length</th><th>Width</th><th>Pitch</th></tr></thead><tbody></tbody></table></div>
+<h3>2. Materials</h3>
+<div class="grid2">
+<div><label for="wastePct">Waste allowance (%)</label><input id="wastePct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="materialPrice">Roof covering price per <span class="uA">m2</span></label><input id="materialPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="underlayPrice">Underlay price per <span class="uA">m2</span></label><input id="underlayPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="ridgeLength">Ridge, hip and valley length (<span class="uL">m</span>)</label><input id="ridgeLength" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="ridgePrice">Ridge, hip and valley price per <span class="uL">m</span></label><input id="ridgePrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="gutterLength">Gutter length (<span class="uL">m</span>)</label><input id="gutterLength" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="gutterPrice">Gutter price per <span class="uL">m</span></label><input id="gutterPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Labour, disposal and access</h3>
+<div class="grid2">
+<div><label for="labourHours">Labour hours per <span class="uA">m2</span></label><input id="labourHours" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="labourRate">Labour cost per hour</label><input id="labourRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="layers">Layers to tear off</label><input id="layers" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="tearOffRate">Tear-off cost per <span class="uA">m2</span> per layer</label><input id="tearOffRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="skips">Skips or dumpsters</label><input id="skips" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="skipPrice">Price per skip</label><input id="skipPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="accessDays">Scaffold or access equipment days</label><input id="accessDays" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="accessRate">Access equipment cost per day</label><input id="accessRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="markupPct">Markup on cost (%)</label><input id="markupPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="clear">Clear planes</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oArea">-</b><span id="lArea">Roof area</span></div>
+<div><b id="oMaterials">-</b><span id="lMaterials">Materials cost</span></div>
+<div><b id="oLabour">-</b><span id="lLabour">Labour</span></div>
+<div><b id="oDisposal">-</b><span id="lDisposal">Disposal</span></div>
+<div><b id="oAccess">-</b><span id="lAccess">Access</span></div>
+<div><b id="oPrice">-</b><span id="lPrice">Estimate price</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit</span></div>
+<div><b id="oPerArea">-</b><span id="lPerArea">Price per area</span></div>
+</div>
+<div class="rows"><table id="ptbl"><thead><tr><th>Plane</th><th>Plan area</th><th>Pitch</th><th>Pitch factor</th><th>True area</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="etbl"><thead><tr><th>Estimate</th><th>Detail</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Pitch factor</strong> = &radic;(1 + (rise &divide; 12)&sup2;) for a rise per 12 of run, or 1 &divide; cos(pitch) for degrees. <strong>True area</strong> = length &times; width (on plan) &times; pitch factor.</li>
+<li><strong>Squares</strong> = square feet &divide; 100, or square metres &divide; 9.290304. Per-area prices, hours and tear-off rates apply to square metres in metric mode and to squares in imperial mode.</li>
+<li><strong>Materials</strong> = true area &times; (1 + waste %) &times; (covering + underlay price) + ridge, hip and valley length &times; price + gutter length &times; price.</li>
+<li><strong>Labour</strong> = true area &times; hours per area &times; labour rate. <strong>Disposal</strong> = true area &times; layers &times; tear-off rate + skips &times; price. <strong>Access</strong> = days &times; rate.</li>
+<li><strong>Price</strong> = (materials + labour + disposal + access) &times; (1 + markup %). <strong>Margin</strong> = profit &divide; price.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A gable roof with front and back planes of 12 &times; 5 m and a garage plane of 6 &times; 4 m, all at a 9 in 12 pitch (factor 1.25). The 144 m2 on plan is <strong>180 m2</strong> of true roof, or <strong>19.38 squares</strong>. With 10% waste, 198 m2 of covering at 30 and underlay at 6 cost 5,940 and 1,188; 20 m of ridge and valley at 25 and 30 m of gutter at 20 add 500 and 600, so materials cost <strong>8,228</strong>. Labour is 0.4 hours a m2, 72 hours at 45 = <strong>3,240</strong>. Tearing off one layer at 8 a m2 costs 1,440 and two skips 900, so disposal is <strong>2,340</strong>. Five days of scaffold at 120 is <strong>600</strong>. The job costs 14,408; with a 25% markup the estimate is <strong>18,010</strong>, the profit <strong>3,602</strong> (20.00% margin), <strong>100.06</strong> a m2 or 929.55 a square.</p>
+<p class="meta">This is an estimate for quoting and planning, not financial or tax advice. Fasteners, flashings, repairs to the roof deck, permits, travel and sales tax are left out unless you add them to the prices. Always measure the roof and check access before quoting. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep quotes, jobs, materials and profit per job in a workbook, read <a href="../posts/how-to-estimate-roofing-jobs-materials-profit-excel.html">how to estimate roofing jobs, materials and profit in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the real area of a pitched roof?</h3>
+<p>Measure each roof plane flat, as it appears on a plan, and multiply by the pitch factor. For a pitch given as a rise per 12 of run the factor is the square root of 1 + (rise / 12) squared: a 9 in 12 roof is the square root of 1.5625 = 1.25. A plane that is 12 x 5 on plan is 60 x 1.25 = 75 of true roof. For a pitch in degrees the factor is 1 / cos(pitch): 30 degrees gives 1.1547.</p>
+<h3>What is a roofing square?</h3>
+<p>A square is 100 square feet of roof, about 9.29 square metres. The example roof of 180 square metres is 180 / 9.290304 = 19.38 squares. In imperial mode the calculator prices materials, labour and tear-off per square; in metric mode it prices them per square metre and shows squares as well.</p>
+<h3>How much waste should I allow on roofing materials?</h3>
+<p>It depends on the roof: a simple gable wastes less than a roof with hips, valleys and dormers, where more sheets or shingles are cut. The example allows 10%, so 180 of roof needs 198 of covering and underlay. Ridge, valley and gutter lengths are entered separately, so measure them rather than adding them to the waste.</p>
+<h3>How do I price a roofing job from the costs?</h3>
+<p>Add up materials, labour, disposal and access, then add your markup. In the example materials cost 8,228, labour 72 hours x 45 = 3,240, tear-off and two skips 2,340 and five days of scaffold 600, so the job costs 14,408. A 25% markup gives an estimate of 18,010 and a profit of 3,602, a 20% margin, or 100.06 a square metre.</p>
+<p>To keep roofing quotes, roof measurements, materials orders, jobs and profit per job in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="roofing">Roofing Contractor Quotes, Materials, Jobs &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-estimate-roofing-jobs-materials-profit-excel.html">how to estimate roofing jobs, materials and profit in Excel</a>, <a href="../posts/job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, <a href="../posts/how-to-track-construction-progress-claims-variations-retention-excel.html">how to track construction progress claims in Excel</a>, the <a href="painting-estimate-paint-labour-price-calculator.html">painting estimate calculator</a>, the <a href="contractor-bid-win-rate-markup-calculator.html">contractor bid win rate and markup calculator</a>, the <a href="job-cost-variance-calculator.html">job cost variance calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="roofing-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=RoofingCalc,D=C.DEFAULTS,IDS=['units','pitchMode','wastePct','materialPrice','underlayPrice','ridgeLength','ridgePrice','gutterLength','gutterPrice','labourHours','labourRate','layers','tearOffRate','skips','skipPrice','accessDays','accessRate','markupPct'],OUT=['oArea','oMaterials','oLabour','oDisposal','oAccess','oPrice','oProfit','oPerArea'];
+var PC=[['pn','text','name','name'],['pl','number','length','length'],['pw','number','width','width'],['pp','number','pitch','pitch']];
+var LBL={planes:'the roof planes (at least one with a length and width)',wastePct:'the waste (0 to 100%)',materialPrice:'the covering price',underlayPrice:'the underlay price',ridgeLength:'the ridge length',ridgePrice:'the ridge price',gutterLength:'the gutter length',gutterPrice:'the gutter price',labourHours:'the labour hours',labourRate:'the labour rate',layers:'the layers (whole number, 0 to 5)',tearOffRate:'the tear-off rate',skips:'the skips (whole number)',skipPrice:'the skip price',accessDays:'the access days',accessRate:'the access rate',markupPct:'the markup %'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+(function(){var tb=$('planes').tBodies[0];for(var i=0;i<C.MAX_PLANES;i++){var tr=document.createElement('tr');PC.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.type=x[1];
+if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}else inp.autocomplete='off';
+inp.id=x[0]+i;inp.setAttribute('aria-label','Plane '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}})();
+function U(){var i=$('units').value==='imperial';return {imp:i,L:i?'ft':'m',A:i?'square':'m2',AA:i?'sq ft':'m2'}}
+function labels(){var u=U();[['uL','L'],['uA','A']].forEach(function(k){document.querySelectorAll('.'+k[0]).forEach(function(s){s.textContent=u[k[1]]})})}
+function read(){var o={planes:[]};for(var i=0;i<C.MAX_PLANES;i++){var x={};PC.forEach(function(c){x[c[3]]=$(c[0]+i).value});o.planes.push(x)}IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function errText(e){if(/^plane\d/.test(e))return 'plane row '+e.slice(5)+' (length and width above 0, pitch '+($('pitchMode').value==='degrees'?'0 to 75 degrees':'0 to 36 in 12')+')';return LBL[e]}
+function update(){labels();var r=C.calculate(read()),u=U(),pb=$('ptbl').tBodies[0],pf=$('ptbl').tFoot,eb=$('etbl').tBodies[0],ef=$('etbl').tFoot;pb.innerHTML='';pf.innerHTML='';eb.innerHTML='';ef.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(errText).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs,pu=v.pitchMode==='degrees'?' deg':' in 12';
+$('oArea').textContent=q(r.trueArea)+' '+u.AA;$('lArea').textContent='Roof area ('+q(r.squares)+' squares'+(u.imp?', '+q(r.m2)+' m2':'')+'; '+q(r.planArea)+' on plan)';
+$('oMaterials').textContent=m(r.materials);$('lMaterials').textContent='Materials cost ('+q(r.materialUnits)+' '+(u.imp?'squares':'m2')+' with '+q(v.wastePct)+'% waste)';
+$('oLabour').textContent=m(r.labour);$('lLabour').textContent='Labour ('+q(r.labourHoursTotal)+' hours at '+m(v.labourRate)+')';
+$('oDisposal').textContent=m(r.disposal);$('lDisposal').textContent='Disposal (tear-off '+m(r.tearOff)+', skips '+m(r.skips)+')';
+$('oAccess').textContent=m(r.access);$('lAccess').textContent='Access ('+q(v.accessDays)+' days at '+m(v.accessRate)+')';
+$('oPrice').textContent=m(r.price);$('lPrice').textContent='Estimate price (cost '+m(r.cost)+' + '+q(v.markupPct)+'% markup, before any tax)';
+$('oProfit').textContent=m(r.profit);$('lProfit').textContent='Profit ('+pc(r.marginPct)+' margin)';
+$('oPerArea').textContent=m(u.imp?r.pricePerSquare:r.pricePerM2);$('lPerArea').textContent=u.imp?'Price per square ('+m(r.pricePerM2)+' per m2)':'Price per m2 ('+m(r.pricePerSquare)+' per square)';
+r.rows.forEach(function(x){row(pb,[x.name,q(x.planArea),q(x.pitch)+pu,x.factor.toFixed(4),q(x.trueArea)])});
+row(pf,['Total',q(r.planArea),'',r.avgFactor==null?'-':r.avgFactor.toFixed(4),q(r.trueArea)],true);
+var a=u.imp?'squares':'m2';
+row(eb,['Roof covering',q(r.materialUnits)+' '+a+' x '+m(v.materialPrice),m(r.covering)]);row(eb,['Underlay',q(r.materialUnits)+' '+a+' x '+m(v.underlayPrice),m(r.underlay)]);
+row(eb,['Ridge, hip and valley',q(v.ridgeLength)+' '+u.L+' x '+m(v.ridgePrice),m(r.ridge)]);row(eb,['Gutters',q(v.gutterLength)+' '+u.L+' x '+m(v.gutterPrice),m(r.gutters)]);
+row(eb,['Labour',q(r.labourHoursTotal)+' h x '+m(v.labourRate),m(r.labour)]);row(eb,['Tear-off',q(v.layers)+(v.layers===1?' layer':' layers'),m(r.tearOff)]);
+row(eb,['Skips',q(v.skips)+' x '+m(v.skipPrice),m(r.skips)]);row(eb,['Access',q(v.accessDays)+' days x '+m(v.accessRate),m(r.access)]);row(eb,['Markup',q(v.markupPct)+'%',m(r.profit)]);
+row(ef,['Estimate price','cost '+m(r.cost),m(r.price)],true);
+$('note').textContent=(u.imp?'Covering, underlay, labour and tear-off are priced per square (100 sq ft). ':'Covering, underlay, labour and tear-off are priced per m2. ')+'These are estimates from the figures you entered.'}
+function set(v){for(var i=0;i<C.MAX_PLANES;i++){var s=v.planes[i]||{};PC.forEach(function(c){$(c[0]+i).value=s[c[3]]==null?'':s[c[3]]})}IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});update()}
+$('reset').onclick=function(){set(D)};
+$('clear').onclick=function(){var o={planes:[]};IDS.forEach(function(k){o[k]=$(k).value});set(o)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>
