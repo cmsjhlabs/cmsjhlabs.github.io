@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Pool Service Routes and Chemical Costs in Excel</title>
+<meta name="description" content="Track a pool service route in Excel: visits and water readings, chemicals used per pool, cost and profit per visit, stops a day and monthly route profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-pool-service-route-chemical-costs-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Pool Service Routes and Chemical Costs in Excel | JH Labs">
+<meta property="og:description" content="Track a pool service route in Excel: visits and water readings, chemicals used per pool, cost and profit per visit, stops a day and monthly route profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-pool-service-route-chemical-costs-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Pool Service Routes and Chemical Costs in Excel",
+ "description": "Track a pool service route in Excel: visits and water readings, chemicals used per pool, cost and profit per visit, stops a day and monthly route profit.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-pool-service-route-chemical-costs-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I track chemical use per pool in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log every chemical added on its own row in a Chemicals table with the visit number, product and quantity, then cost it with a lookup: =D2*XLOOKUP(C2,Products[Product],Products[Cost per unit]). SUMIFS by pool and month gives the chemical cost of each pool."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should chemicals be included in the monthly price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both models are common. Including them keeps billing simple but means a pool that uses a lot of chemicals earns less. Billing them separately, at cost plus a markup, protects the margin. The example earns 13.10 a visit with chemicals included, or 19.35 if the same chemicals are billed at cost plus 25%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the least profitable pools on my route?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Build a monthly summary with one row per pool: revenue, chemical cost, minutes and profit, then sort by profit per visit. Pools that use lots of chemicals, take long to clean or sit far from the rest of the route will be at the bottom; reprice them or move them to a day when you are nearby."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What water readings should I log?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At least free chlorine, pH and the date, plus total alkalinity, stabiliser and salt if you test them. The readings explain why chemical use changes and give a record of the service. The workbook records them; it is not guidance on water chemistry."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Pool Service Route, Chemical Costs and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A pool service route looks simple from the outside: the same pools, the same day each week, the same monthly price. The profit, though, depends on things that change every visit. A green pool after a storm can use three times the usual chlorine; one customer at the far end of the route can add twenty minutes of driving. A small Excel workbook that logs each visit with its time and chemicals shows the true cost and profit of every pool and how many stops a day the route can take.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/pool-service-route-profit-calculator.html">Pool Service Route Profit Calculator</a> works out revenue and profit per pool a month and per visit, chemical cost %, stops a day, daily and monthly route profit and the price for a target profit per visit.</p></aside>
+
+<h2>The example</h2>
+<p>A technician services <strong>60</strong> pools weekly at <strong>180</strong> a pool a month, chemicals included. A typical visit:</p>
+<table>
+<thead><tr><th>Line</th><th>Basis</th><th>Per visit</th></tr></thead>
+<tbody>
+<tr><td>Revenue</td><td>180 a month &divide; 4 visits</td><td>45.00</td></tr>
+<tr><td>Chlorine</td><td>2 litres at 1.50</td><td>3.00</td></tr>
+<tr><td>Other chemicals</td><td>acid, stabiliser and salt top-ups</td><td>2.00</td></tr>
+<tr><td>Labour</td><td>30 minutes on site + 15 minutes driving at 30 an hour</td><td>22.50</td></tr>
+<tr><td>Vehicle</td><td>8 km at 0.55</td><td>4.40</td></tr>
+<tr><td><strong>Profit</strong></td><td></td><td><strong>13.10</strong></td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: Pools, Products and Settings sheets</h2>
+<p>Keep a table called Pools (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) with the pool ID, customer, address, route day, volume, surface, plan (weekly or fortnightly), monthly price and whether chemicals are included. A Products table lists each chemical with its unit and cost per unit. A Settings sheet holds named cells for the technician cost per hour, the vehicle cost per km, the chemical markup and the working hours a day.</p>
+
+<h2>Step 2: a Visits log</h2>
+<p>Add one row per visit in a table called Visits: A visit number, B date, C pool ID, D technician, E arrival time, F departure time, G drive minutes from the previous stop, H km, then the water readings (free chlorine, pH, alkalinity) and notes. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the pool and technician. Calculated columns:</p>
+<pre><code>I2  Minutes on site:  =(F2-E2)*1440
+J2  Labour:           =(I2+G2)/60*TechRate
+K2  Vehicle:          =H2*KmCost
+L2  Chemicals:        =SUMIFS(Chemicals[Cost],Chemicals[Visit],A2)
+M2  Month:            =EOMONTH(B2,-1)+1
+N2  Billed:           =SUMIFS(Chemicals[Billed],Chemicals[Visit],A2)</code></pre>
+<p>Times in Excel are fractions of a day, so multiplying by 1,440 turns them into minutes. For the example, 30 minutes on site plus 15 minutes driving at 30 an hour is <strong>22.50</strong>, and 8 km at 0.55 is 4.40.</p>
+
+<h2>Step 3: a Chemicals log</h2>
+<p>Each chemical added gets a row in a table called Chemicals: A visit number, B product, C quantity, then:</p>
+<pre><code>D2  Unit cost:  =XLOOKUP(B2,Products[Product],Products[Cost per unit])
+E2  Cost:       =C2*D2
+F2  Billed:     =IF(XLOOKUP(XLOOKUP(A2,Visits[Visit],Visits[Pool]),Pools[Pool],Pools[Chem included])="Yes",0,E2*(1+Markup))</code></pre>
+<p>Two litres of chlorine at 1.50 is 3.00; with 2.00 of other chemicals the visit costs <strong>5.00</strong>, <strong>11.11%</strong> of the 45.00 the visit brings in. When chemicals are billed separately at cost plus 25%, the same visit bills 6.25 on top of the service price. See <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a> if your Excel does not have XLOOKUP.</p>
+
+<h2>Step 4: profit per visit and per pool</h2>
+<p>A Monthly sheet lists the pools in column A with the month in B1 and uses <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>B5  Visits:       =COUNTIFS(Visits[Pool],A5,Visits[Month],$B$1)
+C5  Revenue:      =XLOOKUP(A5,Pools[Pool],Pools[Monthly price])+SUMIFS(Visits[Billed],Visits[Pool],A5,Visits[Month],$B$1)
+D5  Costs:        =SUMIFS(Visits[Labour],Visits[Pool],A5,Visits[Month],$B$1)+SUMIFS(Visits[Vehicle],Visits[Pool],A5,Visits[Month],$B$1)+SUMIFS(Visits[Chemicals],Visits[Pool],A5,Visits[Month],$B$1)
+E5  Profit:       =C5-D5
+F5  Per visit:    =IFERROR(E5/B5,0)</code></pre>
+<p>For the example pool, cost per visit is 5.00 + 22.50 + 4.40 = <strong>31.90</strong>, so profit is 45.00 &minus; 31.90 = <strong>13.10</strong> a visit (29.11%) and <strong>52.40</strong> a month. Sort by profit per visit to find the pools that use the most chemicals or take the longest. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> can colour any pool whose chemical cost goes above 15% of its revenue.</p>
+
+<h2>Step 5: stops a day and route profit</h2>
+<pre><code>Stops a day:       =ROUNDDOWN(WorkHours*60/(SiteMin+DriveMin),0)
+Daily profit:      =StopsPerDay*ProfitPerVisit
+Route profit:      =SUM(Monthly!E5:E64)
+Route days needed: =SUM(Monthly!B5:B64)/StopsPerDay</code></pre>
+<p>With an 8-hour day and 45 minutes a stop, the technician fits 480 &divide; 45 = 10.67, so <strong>10</strong> stops and <strong>131.00</strong> of profit a day. Sixty pools at 4 visits a month are 240 visits, 24 route days, bringing in 10,800 and making <strong>3,144</strong> a month. Cutting drive time is often the cheapest way to raise this: grouping pools by area so the drive falls from 15 to 10 minutes lets the day fit 12 stops instead of 10.</p>
+
+<h2>Step 6: price for a target profit per visit</h2>
+<pre><code>Monthly price:  =(CostPerVisit+TargetProfit-ChemBilledPerVisit)*VisitsPerMonth</code></pre>
+<p>For 20.00 of profit a visit with chemicals included, the price has to be (31.90 + 20.00) &times; 4 = <strong>207.60</strong> a month, 27.60 more than today. If chemicals are billed at cost plus 25% (6.25 a visit), the base price only needs to be (31.90 + 20.00 &minus; 6.25) &times; 4 = 182.60. Use the per-pool figures from Step 4 rather than the route average when you reprice a pool that is far away or uses more chemicals than most.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Averaging chemical costs across the year.</strong> Summer use can be double winter use; track it by month.</li>
+<li><strong>Forgetting drive time.</strong> It is paid time, and it decides how many stops fit in a day.</li>
+<li><strong>Never repricing.</strong> Chemical prices change; review the cost per visit at least once a year.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I track chemical use per pool in Excel?</h3>
+<p>Log every chemical added on its own row in a Chemicals table with the visit number, product and quantity, then cost it with a lookup: =D2*XLOOKUP(C2,Products[Product],Products[Cost per unit]). SUMIFS by pool and month gives the chemical cost of each pool.</p>
+<h3>Should chemicals be included in the monthly price?</h3>
+<p>Both models are common. Including them keeps billing simple but means a pool that uses a lot of chemicals earns less. Billing them separately, at cost plus a markup, protects the margin. The example earns 13.10 a visit with chemicals included, or 19.35 if the same chemicals are billed at cost plus 25%.</p>
+<h3>How do I find the least profitable pools on my route?</h3>
+<p>Build a monthly summary with one row per pool: revenue, chemical cost, minutes and profit, then sort by profit per visit. Pools that use lots of chemicals, take long to clean or sit far from the rest of the route will be at the bottom; reprice them or move them to a day when you are nearby.</p>
+<h3>What water readings should I log?</h3>
+<p>At least free chlorine, pH and the date, plus total alkalinity, stabiliser and salt if you test them. The readings explain why chemical use changes and give a record of the service. The workbook records them; it is not guidance on water chemistry.</p>
+
+<h2>Check your route in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/pool-service-route-profit-calculator.html">Pool Service Route Profit Calculator</a>. To log visits, readings and chemicals per pool and see chemical cost and profit per pool and per technician in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="pool">Pool Cleaning Service Route &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The route, pools, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice, and not guidance on water chemistry.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">how to price lawn mowing jobs and plan routes in Excel</a>, <a href="how-to-track-vending-machine-route-profit-excel.html">how to track vending machine route profit in Excel</a>, <a href="business-expense-mileage-tracker-excel-tax-time.html">a mileage tracker in Excel</a>, the <a href="../tools/lawn-mowing-price-route-profit-calculator.html">lawn mowing price and route profit calculator</a>, the <a href="../tools/mobile-car-detailing-price-profit-calculator.html">mobile car detailing price and profit calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

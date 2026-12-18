@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Pest Control Jobs and Recurring Contracts in Excel</title>
+<meta name="description" content="Track pest control in Excel: a job log with products applied, recurring contract visits and next due dates, cost and profit per visit and contract value.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-pest-control-jobs-recurring-contracts-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Pest Control Jobs and Recurring Contracts in Excel | JH Labs">
+<meta property="og:description" content="Track pest control in Excel: a job log with products applied, recurring contract visits and next due dates, cost and profit per visit and contract value.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-pest-control-jobs-recurring-contracts-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Pest Control Jobs and Recurring Contracts in Excel",
+ "description": "Track pest control in Excel: a job log with products applied, recurring contract visits and next due dates, cost and profit per visit and contract value.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-pest-control-jobs-recurring-contracts-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I schedule the next visit for a recurring contract in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the frequency in days to the last visit date: =MAXIFS(Jobs[Date],Jobs[Contract],A2)+Contracts[@[Frequency days]]. A conditional formatting rule can then highlight contracts whose next visit is due within 7 days or already overdue."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track product use per job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log each product applied on its own row in a Treatments table with the job number, product, quantity and unit. Look up the unit cost from a Products table and multiply: =D2*XLOOKUP(C2,Products[Product],Products[Cost per unit]). SUMIFS by job number gives the product cost of each visit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How should callbacks be recorded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log a callback as a job with a type of Callback, a price of 0 and the same contract or customer. Your callback rate is =COUNTIFS(Jobs[Type],\"Callback\")/COUNTIFS(Jobs[Type],\"Service\"), and the cost of callbacks shows up in the profit of the contract that caused them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the annual contract value the same as revenue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is what the contract is worth over a year if every visit goes ahead at the current price. Revenue is what you actually invoice. Comparing the two shows missed or cancelled visits."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Pest Control Jobs and Recurring Contracts in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Pest control businesses live on recurring work. A quarterly general pest contract or a monthly rodent baiting service brings in steady revenue, but only if every visit happens on time and each visit costs less than it earns. Products, drive time and the odd callback can turn a contract that looks healthy into one that barely pays. A simple Excel workbook with a job log, a treatment log and a contracts sheet shows the value of every contract, the next visit due and the profit of each visit.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/pest-control-contract-value-job-profit-calculator.html">Pest Control Contract Value and Job Profit Calculator</a> works out annual contract value, cost and profit per visit, margin, effective hourly rate, break-even price and the price for a target margin.</p></aside>
+
+<h2>The example</h2>
+<p>A technician runs a quarterly general pest service for a home at <strong>180</strong> a visit, 4 visits a year. A typical visit looks like this:</p>
+<table>
+<thead><tr><th>Cost line</th><th>Basis</th><th>Per visit</th></tr></thead>
+<tbody>
+<tr><td>Spray product</td><td>0.5 litres at 40 a litre</td><td>20.00</td></tr>
+<tr><td>Bait refills</td><td>2 at 4.50</td><td>9.00</td></tr>
+<tr><td>Labour</td><td>45 minutes on site + 20 minutes driving at 45 an hour</td><td>48.75</td></tr>
+<tr><td>Vehicle</td><td>24 km at 0.60</td><td>14.40</td></tr>
+<tr><td>Callback allowance</td><td>10% of visits at 60 a callback</td><td>6.00</td></tr>
+<tr><td><strong>Cost per visit</strong></td><td></td><td><strong>98.15</strong></td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: Customers, Contracts and Products sheets</h2>
+<p>Keep three lookup tables (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>). Customers: customer ID, name, address, site type and notes such as access or pets. Products: product name, unit (litre, kg, station), cost per unit. Contracts: contract ID, customer ID, service (general pest, rodent, termite inspection), price per visit, frequency in days, start date and renewal date.</p>
+<pre><code>Visits a year:     =365/Contracts[@[Frequency days]]
+Contract value:    =Contracts[@[Price per visit]]*Contracts[@[Visits a year]]</code></pre>
+<p>A quarterly contract (91 days) is worth about 180 &times; 4 = <strong>720</strong> a year. If you schedule every 90 days instead of four times a year, visits are 365 &divide; 90 = 4.06 and the value is 730.</p>
+
+<h2>Step 2: a Jobs log</h2>
+<p>Add one row per visit in a table called Jobs: A job number, B date, C contract ID (blank for one-off jobs), D customer, E type (Service, One-off, Callback, Inspection), F technician, G minutes on site, H drive minutes, I km, J price charged. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the type and technician. Then add calculated columns:</p>
+<pre><code>K2  Labour:     =(G2+H2)/60*LabourRate
+L2  Vehicle:    =I2*KmCost
+M2  Products:   =SUMIFS(Treatments[Cost],Treatments[Job],A2)
+N2  Profit:     =J2-K2-L2-M2</code></pre>
+<p>For the example visit, labour is 65 &divide; 60 &times; 45 = <strong>48.75</strong> and the vehicle 24 &times; 0.60 = <strong>14.40</strong>. Put the labour rate and cost per km in named cells on a Settings sheet so you change them in one place. The labour rate should be the full cost of an hour of the technician's time, not only the wage.</p>
+
+<h2>Step 3: a Treatments log</h2>
+<p>Most pest businesses need to record what was applied where for their own records and often for regulatory reasons. A Treatments table makes that record and costs the products at the same time: A job number, B area treated, C product, D quantity, E unit, F target pest, then:</p>
+<pre><code>G2  Unit cost:  =XLOOKUP(C2,Products[Product],Products[Cost per unit])
+H2  Cost:       =D2*G2</code></pre>
+<p>In the example, 0.5 litres at 40 is 20.00 and 2 bait refills at 4.50 is 9.00, so the job's product cost is <strong>29.00</strong>. Keep the label directions and any record-keeping your local rules require; the workbook is a business record, not a substitute for them. See <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a> if your Excel does not have XLOOKUP.</p>
+
+<h2>Step 4: callbacks</h2>
+<p>A callback is a return visit because the treatment did not fully work. It costs time, products and fuel but earns nothing, so log it as a job with type Callback and a price of 0.</p>
+<pre><code>Callback rate:      =COUNTIFS(Jobs[Type],"Callback")/COUNTIFS(Jobs[Type],"Service")
+Allowance a visit:  =CallbackRate*AVERAGEIFS(Jobs[Cost],Jobs[Type],"Callback")</code></pre>
+<p>If one visit in ten needs a callback that costs 60, every visit carries <strong>6.00</strong> of callback cost. Track the rate by technician and by service: a high rate on one product or one site type is worth investigating.</p>
+
+<h2>Step 5: cost, profit and margin per visit</h2>
+<pre><code>Cost per visit:     =Products+Labour+Vehicle+CallbackAllowance
+Profit per visit:   =Price-CostPerVisit
+Margin:             =ProfitPerVisit/Price
+Hourly rate:        =(Price-Products-Vehicle-CallbackAllowance)/((SiteMin+DriveMin)/60)</code></pre>
+<p>For the example, cost per visit is 29.00 + 48.75 + 14.40 + 6.00 = <strong>98.15</strong>, profit is 180 &minus; 98.15 = <strong>81.85</strong> and the margin <strong>45.47%</strong>. Over 4 visits that is <strong>327.40</strong> a year from a 720 contract. The effective hourly rate, what each hour of the visit earns before labour, is 130.60 &divide; 65 minutes &times; 60 = <strong>120.55</strong>. Sort contracts by hourly rate to see which ones pay best for the time they take; long drives to small jobs often sit at the bottom.</p>
+
+<h2>Step 6: break-even and target pricing</h2>
+<pre><code>Break-even price:   =CostPerVisit
+Target price:       =CostPerVisit/(1-TargetMargin)</code></pre>
+<p>The break-even price is <strong>98.15</strong>. A 50% margin needs 98.15 &divide; 0.5 = <strong>196.30</strong> a visit, or 785.20 a year. Use these at renewal time: if product or fuel prices have risen, the break-even price tells you how much of the price increase is just standing still. The guide to <a href="markup-vs-margin-difference-formula.html">markup vs margin</a> explains why a 50% margin is a 100% markup.</p>
+
+<h2>Step 7: next visit due and contract summary</h2>
+<pre><code>Last visit:     =MAXIFS(Jobs[Date],Jobs[Contract],A2,Jobs[Type],"Service")
+Next due:       =B2+Contracts[@[Frequency days]]
+Revenue YTD:    =SUMIFS(Jobs[Price],Jobs[Contract],A2,Jobs[Date],"&gt;="&amp;DATE(YEAR(TODAY()),1,1))
+Profit YTD:     =SUMIFS(Jobs[Profit],Jobs[Contract],A2,Jobs[Date],"&gt;="&amp;DATE(YEAR(TODAY()),1,1))</code></pre>
+<p>A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$C2-TODAY()&lt;=7</code> highlights visits due within a week. Comparing revenue with the contract value shows missed visits, and <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> by technician or month gives the rest of the reports.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out drive time.</strong> Twenty minutes each way can be a third of the visit's labour.</li>
+<li><strong>Not logging callbacks.</strong> They look free because nothing is invoiced, but they cost as much as a short visit.</li>
+<li><strong>Pricing renewals from memory.</strong> Recalculate the cost per visit each year before renewing.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I schedule the next visit for a recurring contract in Excel?</h3>
+<p>Add the frequency in days to the last visit date: =MAXIFS(Jobs[Date],Jobs[Contract],A2)+Contracts[@[Frequency days]]. A conditional formatting rule can then highlight contracts whose next visit is due within 7 days or already overdue.</p>
+<h3>How do I track product use per job?</h3>
+<p>Log each product applied on its own row in a Treatments table with the job number, product, quantity and unit. Look up the unit cost from a Products table and multiply: =D2*XLOOKUP(C2,Products[Product],Products[Cost per unit]). SUMIFS by job number gives the product cost of each visit.</p>
+<h3>How should callbacks be recorded?</h3>
+<p>Log a callback as a job with a type of Callback, a price of 0 and the same contract or customer. Your callback rate is =COUNTIFS(Jobs[Type],"Callback")/COUNTIFS(Jobs[Type],"Service"), and the cost of callbacks shows up in the profit of the contract that caused them.</p>
+<h3>Is the annual contract value the same as revenue?</h3>
+<p>No. It is what the contract is worth over a year if every visit goes ahead at the current price. Revenue is what you actually invoice. Comparing the two shows missed or cancelled visits.</p>
+
+<h2>Check a contract in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/pest-control-contract-value-job-profit-calculator.html">Pest Control Contract Value and Job Profit Calculator</a>. To log jobs, treatments and products, schedule recurring visits and see revenue and profit by customer and by month in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="pest">Pest Control Jobs, Treatment Log &amp; Recurring Contracts Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The contract, products, rates and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice, and not guidance on product use.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-maintenance-service-contracts-visits-renewals-excel.html">how to track maintenance service contracts in Excel</a>, <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">how to price lawn mowing jobs and plan routes in Excel</a>, <a href="business-expense-mileage-tracker-excel-tax-time.html">a mileage tracker in Excel</a>, the <a href="../tools/service-contract-pricing-calculator.html">service contract pricing calculator</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

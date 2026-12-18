@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price a Catering Quote and Track Food Cost in Excel</title>
+<meta name="description" content="Price catering quotes in Excel: menu costing per serve, food cost %, staff hours and charge rates, service charge, tax, price per head, margin and deposits.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-catering-quote-track-food-cost-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price a Catering Quote and Track Food Cost in Excel | JH Labs">
+<meta property="og:description" content="Price catering quotes in Excel: menu costing per serve, food cost %, staff hours and charge rates, service charge, tax, price per head, margin and deposits.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-catering-quote-track-food-cost-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price a Catering Quote and Track Food Cost in Excel",
+ "description": "Price catering quotes in Excel: menu costing per serve, food cost %, staff hours and charge rates, service charge, tax, price per head, margin and deposits.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-catering-quote-track-food-cost-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate food cost for a catering quote in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cost each menu item per serve, multiply by the serves per guest and the guest count, and add the lines: =SUMPRODUCT(Menu[Cost per serve],Menu[Serves per guest])*Guests. With 80 guests and 20.10 of food per guest, food cost is 1,608."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the service charge be taxed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That depends on the tax rules where you trade and how the charge is described on the invoice. The example taxes the subtotal plus the service charge (7,601 x 10% = 760.10). If your service charge is not taxable, change the tax formula to use the subtotal only."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How big should a catering deposit be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Caterers often ask for a share of the total to confirm the date and to buy ingredients and book staff, with the balance due before or on the day. The example uses 30%: 2,508.33 on a quote of 8,361.10. Put your deposit and cancellation terms in writing on the quote."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I check whether a finished event made money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Copy the quote to an Actuals sheet after the event and replace the estimates with real invoices and timesheets: food bought, staff hours worked and rentals paid. Compare actual food cost % and margin with the quote, and use the difference to adjust the next quote."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price a Catering Quote and Track Food Cost in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A catering quote has to do three jobs at once. It has to look simple to the client, usually as a price per head; it has to cover food, staff, rentals and delivery; and it has to leave a margin after all of that. When quotes are worked out on paper or from memory, food cost creeps up and staff hours get underestimated. A small Excel workbook that costs each menu item per serve and builds the quote from it makes every quote consistent and shows the food cost % and margin before you send it.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/catering-quote-price-per-head-calculator.html">Catering Quote and Price per Head Calculator</a> works out food cost %, labour, the quote total with service charge and tax, price per head, gross margin, the deposit and the price needed for a target margin.</p></aside>
+
+<h2>The example</h2>
+<p>A client asks for an evening function for <strong>80</strong> guests with canap&eacute;s, a main course with sides, dessert and soft drinks and coffee. The caterer costs the menu per serve:</p>
+<table>
+<thead><tr><th>Menu item</th><th>Cost per serve</th><th>Price per serve</th><th>Serves per guest</th><th>Food cost</th><th>Food sales</th></tr></thead>
+<tbody>
+<tr><td>Canap&eacute;s</td><td>2.50</td><td>7.00</td><td>3</td><td>600</td><td>1,680</td></tr>
+<tr><td>Main course</td><td>6.00</td><td>18.00</td><td>1</td><td>480</td><td>1,440</td></tr>
+<tr><td>Sides and salads</td><td>1.50</td><td>4.50</td><td>2</td><td>240</td><td>720</td></tr>
+<tr><td>Dessert</td><td>2.00</td><td>6.00</td><td>1</td><td>160</td><td>480</td></tr>
+<tr><td>Soft drinks and coffee</td><td>0.80</td><td>2.50</td><td>2</td><td>128</td><td>400</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td></td><td></td><td><strong>1,608</strong></td><td><strong>4,720</strong></td></tr>
+</tbody>
+</table>
+<p>Staff are a chef for 8 hours (paid 35 an hour, charged at 55), a kitchen hand for 7 hours (25 and 40) and four wait staff for 5 hours each (28 and 45). Rentals of tables, linen and glassware cost 300 and are charged at 450, delivery is 120, and the caterer adds a 10% service charge, 10% tax and asks for a 30% deposit.</p>
+
+<h2>Step 1: a Menu Items sheet</h2>
+<p>Create a table called Items (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) with one row per dish or drink: A item, B category, C batch cost, D serves per batch, E price per serve. The cost per serve comes from the batch:</p>
+<pre><code>F2  Cost per serve:   =IFERROR(C2/D2,0)
+G2  Food cost %:      =IFERROR(F2/E2,"")</code></pre>
+<p>Work out the batch cost from your recipes and current ingredient prices; the guide to <a href="recipe-costing-excel-food-cost-menu-pricing.html">costing recipes in Excel</a> shows how. Include garnishes, sauces and disposable packaging, which are easy to forget and add up quickly.</p>
+
+<h2>Step 2: a Quote sheet</h2>
+<p>Put the guest count in B1 and name it Guests. Below it, a table called Menu lists the items on this quote with a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> that picks from Items[Item]:</p>
+<pre><code>B5  Cost per serve:   =XLOOKUP(A5,Items[Item],Items[Cost per serve])
+C5  Price per serve:  =XLOOKUP(A5,Items[Item],Items[Price per serve])
+D5  Serves per guest: 3
+E5  Food cost:        =Guests*D5*B5
+F5  Food sales:       =Guests*D5*C5
+Food cost %:          =SUM(Menu[Food cost])/SUM(Menu[Food sales])</code></pre>
+<p>For the example, food cost is 80 &times; 20.10 = <strong>1,608</strong>, food sales 80 &times; 59.00 = <strong>4,720</strong> and food cost <strong>34.07%</strong>. Serves per guest can be a fraction: if only half the guests are expected to take a dessert, enter 0.5.</p>
+
+<h2>Step 3: staff hours, cost and charge</h2>
+<p>A second table called Staff lists the roles: A role, B number, C hours each, D pay rate, E charge rate.</p>
+<pre><code>F2  Staff hours:    =B2*C2
+G2  Labour cost:    =F2*D2
+H2  Labour charge:  =F2*E2</code></pre>
+<p>The chef costs 8 &times; 35 = 280 and is charged at 440, the kitchen hand 175 and 280, and four wait staff 20 hours &times; 28 = 560 and 900. Labour costs <strong>1,015</strong> and is charged at <strong>1,620</strong>. The pay rate should be the full cost of an hour, including payroll taxes or on-costs and paid travel time; the charge rate covers that and a margin for supervision and admin.</p>
+
+<h2>Step 4: subtotal, service charge, tax and total</h2>
+<pre><code>Subtotal:        =SUM(Menu[Food sales])+SUM(Staff[Labour charge])+RentalsPrice+Delivery
+Service charge:  =Subtotal*ServicePct
+Tax:             =(Subtotal+Service)*TaxPct
+Quote total:     =Subtotal+Service+Tax
+Price per head:  =ROUND(QuoteTotal/Guests,2)</code></pre>
+<p>In the example the subtotal is 4,720 + 1,620 + 450 + 120 = <strong>6,910</strong>. The 10% service charge is 691, tax is 10% of 7,601, or 760.10, and the quote total is <strong>8,361.10</strong>. Divided by 80 guests that is <strong>104.51</strong> a head, or 95.01 before tax. Whether tax applies to the service charge depends on where you trade; if it does not, change the tax formula to use the subtotal only. See <a href="excel-percentage-formulas-increase-of-total.html">Excel percentage formulas</a> for the patterns behind these lines.</p>
+
+<h2>Step 5: gross profit, margin and the price for a target margin</h2>
+<pre><code>Direct costs:     =SUM(Menu[Food cost])+SUM(Staff[Labour cost])+RentalsCost
+Gross profit:     =Subtotal+Service-DirectCosts
+Gross margin:     =GrossProfit/(Subtotal+Service)
+Target per head:  =DirectCosts/(1-TargetMargin)/Guests</code></pre>
+<p>Direct costs are 1,608 + 1,015 + 300 = <strong>2,923</strong>, so gross profit is 7,601 &minus; 2,923 = <strong>4,678</strong>, a margin of <strong>61.54%</strong>. That looks high, but it has to pay for the kitchen, vehicles, equipment, insurance, waste, marketing and your own time. If you decide you need a 65% gross margin to cover those, the price per head before tax has to be 2,923 &divide; 0.35 &divide; 80 = <strong>104.39</strong>, or 114.83 with tax: 9.38 a head more than this quote. Margin and markup are easy to mix up here; the guide to <a href="markup-vs-margin-difference-formula.html">markup vs margin</a> explains the difference.</p>
+
+<h2>Step 6: deposit and balance</h2>
+<pre><code>Deposit:   =ROUND(QuoteTotal*DepositPct,2)
+Balance:   =QuoteTotal-Deposit
+Paid:      =SUMIFS(Payments[Amount],Payments[Quote],QuoteID)
+Owing:     =QuoteTotal-Paid</code></pre>
+<p>A 30% deposit on 8,361.10 is <strong>2,508.33</strong>, leaving <strong>5,852.77</strong>. Keep a Payments table (date, quote number, amount, method) and use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> to show what each client has paid and still owes. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> can turn an event red when the balance is unpaid seven days before the date.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Quoting from the menu price only.</strong> Staff, rentals and delivery often add a third or more to the quote; leave them out and the price per head looks cheap but the job loses money.</li>
+<li><strong>Forgetting set-up and pack-down hours.</strong> A 4-hour event can mean 7 hours for the kitchen team.</li>
+<li><strong>Never checking actuals.</strong> After each event, compare the real food bill and timesheets with the quote and adjust the costing.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate food cost for a catering quote in Excel?</h3>
+<p>Cost each menu item per serve, multiply by the serves per guest and the guest count, and add the lines: =SUMPRODUCT(Menu[Cost per serve],Menu[Serves per guest])*Guests. With 80 guests and 20.10 of food per guest, food cost is 1,608.</p>
+<h3>Should the service charge be taxed?</h3>
+<p>That depends on the tax rules where you trade and how the charge is described on the invoice. The example taxes the subtotal plus the service charge (7,601 x 10% = 760.10). If your service charge is not taxable, change the tax formula to use the subtotal only.</p>
+<h3>How big should a catering deposit be?</h3>
+<p>Caterers often ask for a share of the total to confirm the date and to buy ingredients and book staff, with the balance due before or on the day. The example uses 30%: 2,508.33 on a quote of 8,361.10. Put your deposit and cancellation terms in writing on the quote.</p>
+<h3>How do I check whether a finished event made money?</h3>
+<p>Copy the quote to an Actuals sheet after the event and replace the estimates with real invoices and timesheets: food bought, staff hours worked and rentals paid. Compare actual food cost % and margin with the quote, and use the difference to adjust the next quote.</p>
+
+<h2>Check a quote in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/catering-quote-price-per-head-calculator.html">Catering Quote and Price per Head Calculator</a>. To build quotes from a costed menu, track deposits and balances and compare quoted and actual food cost and profit by event, the <a href="https://jhlabs.gumroad.com/" data-product="catering">Catering Quote, Food Cost &amp; Profit Calculator</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The event, menu, rates and costs are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="recipe-costing-excel-food-cost-menu-pricing.html">how to cost recipes in Excel</a>, <a href="food-cost-percentage-formula-menu-price.html">the food cost percentage formula</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">a job estimate and quote in Excel</a>, the <a href="../tools/food-cost-calculator.html">food cost calculator</a>, the <a href="../tools/venue-hire-price-quote-calculator.html">venue hire price quote calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
