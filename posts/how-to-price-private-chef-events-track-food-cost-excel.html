@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Private Chef Events and Track Food Cost in Excel</title>
+<meta name="description" content="Price private chef dinners in Excel: food cost per guest and course, grocery markup, hours, assistant, travel and fees, price per guest, food cost % and profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-private-chef-events-track-food-cost-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Private Chef Events and Track Food Cost in Excel | JH Labs">
+<meta property="og:description" content="Price private chef dinners in Excel: food cost per guest and course, grocery markup, hours, assistant, travel and fees, price per guest, food cost % and profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-private-chef-events-track-food-cost-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Private Chef Events and Track Food Cost in Excel",
+ "description": "Price private chef dinners in Excel: food cost per guest and course, grocery markup, hours, assistant, travel and fees, price per guest, food cost % and profit.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-private-chef-events-track-food-cost-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price a private chef dinner in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the groceries with your markup, your hours at your rate, assistant time, travel, equipment hire and the service fee. In the example 432 + 630 + 200 + 45 + 120 + 150 = 1,577, or 157.70 for each of the 10 guests."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate food cost % for an event?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide what the food costs you by the price the client pays: =FoodCost/Total. In the example 360 / 1,577 = 22.83%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the price for a target food cost %?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the food cost by the target: =FoodCost/TargetPct. 360 / 25% = 1,440. Check that price still covers your time, assistant and travel before you use it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track menus and food cost for each client?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Dishes table with cost per portion, an Events table with guests and menu, and an EventDishes table that multiplies portions by cost with SUMIFS. Compare the estimate with your grocery receipts after each event."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Private Chef Events and Track Food Cost in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A private chef dinner has three things to price: the food, your time and everything around it, from travel and an assistant to hired plates and glassware. Many chefs quote a price per head and hope it covers the lot. A small Excel workbook prices every event the same way, shows the food cost % and the profit per hour, and keeps a record of each client and menu.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/private-chef-event-price-calculator.html">Private Chef Event Price and Food Cost Calculator</a> works out the total and price per guest, the food cost %, profit, profit per hour and the price for a target food cost %.</p></aside>
+
+<h2>The example</h2>
+<p>A 4-course dinner party at a client&#39;s home. The figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Guests and courses</td><td>10 guests, 4 courses, food cost 9 per guest per course</td></tr>
+<tr><td>Groceries</td><td>20% markup</td></tr>
+<tr><td>Your time</td><td>5 hours prep and shopping, 4 hours cooking and service, 1.5 hours clean-up, at 60 an hour; 1 hour of travel not charged</td></tr>
+<tr><td>Assistant</td><td>5 hours, charged at 40, paid 28</td></tr>
+<tr><td>Travel and hire</td><td>50 km charged at 0.90, costing you 0.60; equipment hire 120 at cost</td></tr>
+<tr><td>Service fee</td><td>15 per guest; target food cost 25%</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Dishes table</h2>
+<p>Cost each dish once and reuse it. A <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Dishes has Dish, Course (starter, main, dessert, canap&eacute;s) and Cost per portion, worked out from the recipe. If you already cost recipes ingredient by ingredient, link the per-portion cost to that sheet; <a href="recipe-costing-excel-food-cost-menu-pricing.html">how to cost recipes in Excel</a> shows how. The example dishes average 9 a portion.</p>
+
+<h2>Step 2: an Events table</h2>
+<p>One row per event: Event ID, Date, Client, Occasion, Guests, Status (Enquiry, Confirmed, Paid, Cancelled), Prep hours, Cook hours, Clean hours, Travel hours, Asst hours, Km, Hire and Fee type. An EventDishes table lists the menu, one row per dish per event, with the dish from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>:</p>
+<pre><code>Portions: =XLOOKUP([@[Event ID]],Events[Event ID],Events[Guests])
+Cost:     =XLOOKUP([@Dish],Dishes[Dish],Dishes[Cost per portion])
+Line:     =[@Portions]*[@Cost]</code></pre>
+<p>Back in Events, the food cost is <code>=SUMIFS(EventDishes[Line],EventDishes[Event ID],[@[Event ID]])</code>. Four courses at 9 for 10 guests make <strong>360 of food</strong>, 36 a guest. Override Portions when a course is shared or some guests skip it.</p>
+
+<h2>Step 3: price the event</h2>
+<p>Put the rates on a Settings sheet and name them: Markup, ChefRate, AsstRate, AsstPay, KmRate, KmCost, FeePP, FeeFlat and TargetFood.</p>
+<pre><code>Groceries: =ROUND([@Food]*(1+Markup),2)
+Labour:    =([@[Prep hours]]+[@[Cook hours]]+[@[Clean hours]])*ChefRate
+Assistant: =[@[Asst hours]]*AsstRate
+Travel:    =[@Km]*KmRate
+Fee:       =IF([@[Fee type]]="Per person",FeePP*[@Guests],FeeFlat)
+Total:     =[@Groceries]+[@Labour]+[@Assistant]+[@Travel]+[@Hire]+[@Fee]
+Per guest: =IFERROR([@Total]/[@Guests],0)</code></pre>
+<p>Groceries are 360 &times; 1.2 = 432; your 10.5 hours at 60 are 630; the assistant is 200; travel 45; hire 120; and the service fee 150. The <strong>total is 1,577</strong>, or <strong>157.70 a guest</strong>.</p>
+
+<h2>Step 4: food cost % and profit</h2>
+<pre><code>Food %:   =IFERROR([@Food]/[@Total],0)
+Costs:    =[@Food]+[@[Asst hours]]*AsstPay+[@Km]*KmCost+[@Hire]
+Profit:   =[@Total]-[@Costs]
+Hours:    =[@[Prep hours]]+[@[Cook hours]]+[@[Clean hours]]+[@[Travel hours]]
+Per hour: =IFERROR([@Profit]/[@Hours],0)</code></pre>
+<p>Food is 360 &divide; 1,577 = <strong>22.83%</strong> of the price. The costs are 360 + 140 + 30 + 120 = 650, so the <strong>profit is 927</strong>, a 58.78% margin. Over 11.5 hours that is <strong>80.61 profit per hour</strong>. Format Food % as a percentage, and use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to flag events where it goes above your target.</p>
+
+<h2>Step 5: the price for a target food cost %</h2>
+<pre><code>Target price: =[@Food]/TargetFood
+Per guest:    =[@[Target price]]/[@Guests]
+Covers costs: =IF([@[Target price]]&gt;=[@Costs],"Yes","No")</code></pre>
+<p>At a 25% target the price is 360 &divide; 0.25 = <strong>1,440</strong>, 144 a guest. That is 137 less than the quote, which tells you the quote leaves room on food. But food cost % is a restaurant rule: for a private dinner, your hours, travel and the assistant are a much bigger share. A 1,440 price would still cover the 650 of costs, but your profit per hour would fall to (1,440 &minus; 650) &divide; 11.5 = 68.70. Use the target as a check, not as the whole price. For a lavish menu with expensive ingredients the target price can be far above what clients expect, which is a sign to adjust the menu rather than the markup.</p>
+
+<h2>Step 6: estimate vs actual food cost</h2>
+<p>After each event, enter the grocery receipts in an Actual food column and compare: <code>=[@[Actual food]]-[@Food]</code> and <code>=IFERROR([@[Actual food]]/[@Total],0)</code> for the real food cost %. Over a few months a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by occasion or dish shows where estimates run short: seafood, out-of-season produce and last-minute substitutions are the usual causes. Update the Dishes costs when they drift.</p>
+
+<h2>Step 7: client records</h2>
+<p>Add a Clients table with name, contact, allergies and dietary needs, favourite dishes and past events. A formula such as <code>=COUNTIFS(Events[Client],[@Client],Events[Status],"Paid")</code> counts repeat bookings, and <code>=SUMIFS(Events[Profit],Events[Client],[@Client])</code> shows what each client is worth over a year. Keeping allergies next to the menu avoids last-minute surprises; always confirm them with the client before each event.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing only on food cost %.</strong> Your time is the biggest cost of a small dinner.</li>
+<li><strong>Forgetting shopping and clean-up.</strong> They often add 50% to the cooking hours.</li>
+<li><strong>Groceries at cost.</strong> Waste, specialty suppliers and carrying the cost until payment are real.</li>
+<li><strong>Not checking receipts.</strong> Without actual food cost, estimates drift and margins shrink.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I price a private chef dinner in Excel?</h3>
+<p>Add the groceries with your markup, your hours at your rate, assistant time, travel, equipment hire and the service fee. In the example 432 + 630 + 200 + 45 + 120 + 150 = 1,577, or 157.70 for each of the 10 guests.</p>
+<h3>How do I calculate food cost % for an event?</h3>
+<p>Divide what the food costs you by the price the client pays: =FoodCost/Total. In the example 360 / 1,577 = 22.83%.</p>
+<h3>How do I find the price for a target food cost %?</h3>
+<p>Divide the food cost by the target: =FoodCost/TargetPct. 360 / 25% = 1,440. Check that price still covers your time, assistant and travel before you use it.</p>
+<h3>How do I track menus and food cost for each client?</h3>
+<p>Keep a Dishes table with cost per portion, an Events table with guests and menu, and an EventDishes table that multiplies portions by cost with SUMIFS. Compare the estimate with your grocery receipts after each event.</p>
+
+<h2>Price an event in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/private-chef-event-price-calculator.html">Private Chef Event Price and Food Cost Calculator</a>. To keep clients, menus, event prices and food cost in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="chef">Personal Chef Clients, Menus &amp; Food Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-catering-quote-track-food-cost-excel.html">how to price a catering quote and track food cost in Excel</a>, <a href="food-cost-percentage-formula-menu-price.html">the food cost percentage formula</a>, <a href="how-to-track-meal-prep-orders-menu-costs-deliveries-excel.html">how to track meal prep orders, menu costs and deliveries in Excel</a>, the <a href="../tools/catering-quote-price-per-head-calculator.html">catering quote calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Bridal Makeup Parties and Track Bookings in Excel</title>
+<meta name="description" content="Price bridal makeup parties in Excel: faces by service, trials, travel, early starts, assistant pay, kit per face, deposits, a timeline and profit per hour.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-bridal-makeup-parties-track-bookings-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Bridal Makeup Parties and Track Bookings in Excel | JH Labs">
+<meta property="og:description" content="Price bridal makeup parties in Excel: faces by service, trials, travel, early starts, assistant pay, kit per face, deposits, a timeline and profit per hour.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-bridal-makeup-parties-track-bookings-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Bridal Makeup Parties and Track Bookings in Excel",
+ "description": "Price bridal makeup parties in Excel: faces by service, trials, travel, early starts, assistant pay, kit per face, deposits, a timeline and profit per hour.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-bridal-makeup-parties-track-bookings-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price a bridal party in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "List each service with faces, price and minutes, then add the trial, travel and any early-start surcharge. In the example 990 + 150 + 36 + 80 = 1,256. Subtract assistant pay, kit and travel cost for the profit: 1,018."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the start time for bridal makeup?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the minutes for every face, divide by the number of artists and work back from the time everyone must be ready. 360 minutes over 2 artists is 180 minutes each, so a 09:30 finish needs a 06:30 start."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track deposits for makeup bookings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add Deposit =ROUND(Total*DepositPct,2) and Balance =Total-Deposit columns, a due date before the wedding and an IF formula that flags balances to chase. A 30% deposit on 1,256 is 376.80, leaving 879.20."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a good profit per hour for a makeup artist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on your costs and market, so track it rather than guess. Count the trial and travel time as well as the wedding morning: the example earns 1,018 over 5.5 hours, 185.09 an hour."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Bridal Makeup Parties and Track Bookings in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A bridal booking is more than a price per face. There is a trial weeks before, travel on the day, an early start, often an assistant to pay, and products used on every face. A small Excel workbook with a Services list, a Bookings table and a Party lines table prices each wedding the same way, plans the morning and tracks deposits, kit and profit per hour.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/bridal-makeup-party-price-calculator.html">Bridal Makeup Party Price and Profit Calculator</a> works out the total price, assistant pay, kit, travel cost, profit, profit per hour, deposit and balance, and the finish time for the morning.</p></aside>
+
+<h2>The example</h2>
+<p>A wedding party with one assistant. The figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Bride</td><td>1 face at 250, 75 minutes</td></tr>
+<tr><td>Bridesmaids</td><td>4 faces at 120, 45 minutes each</td></tr>
+<tr><td>Mothers of the couple</td><td>2 faces at 110, 45 minutes each</td></tr>
+<tr><td>Flower girl</td><td>1 face at 40, 15 minutes</td></tr>
+<tr><td>Trial</td><td>150, 90 minutes</td></tr>
+<tr><td>Travel</td><td>40 km charged at 0.90, costing you 0.60 a km; 1 hour of driving in total</td></tr>
+<tr><td>Morning</td><td>06:30 start; 80 surcharge for starts before 07:00</td></tr>
+<tr><td>Assistant and kit</td><td>1 assistant does 3 faces at 50 a face; kit 8 a face; 30% deposit</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Services list</h2>
+<p>Make a small <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Services with Service, Price and Minutes: bride, bridesmaid, mother of the couple, flower girl, hair up, hair down, lashes. One list means every quote uses the same prices, and a price rise is one change. Put the other settings on a Settings sheet and name the cells: KmRate, KmCost, EarlyFee, EarlyBefore, PayPerFace, PayPct, KitFace and DepositPct.</p>
+
+<h2>Step 2: a Party lines table</h2>
+<p>A PartyLines table holds one row per service per booking: Booking ID, Service (from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Services[Service]), Faces and By assistant (how many of those faces the assistant does). The price and time come from the list:</p>
+<pre><code>Price:   =XLOOKUP([@Service],Services[Service],Services[Price])
+Minutes: =XLOOKUP([@Service],Services[Service],Services[Minutes])
+Total:   =[@Faces]*[@Price]
+Time:    =[@Faces]*[@Minutes]</code></pre>
+<p>On Excel 2016 or 2019 use INDEX and MATCH instead of XLOOKUP. For the example the totals are 250, 480, 220 and 40: <strong>990 of services for 8 faces</strong>, and the time column adds up to <strong>360 minutes</strong>.</p>
+
+<h2>Step 3: a Bookings table</h2>
+<p>One row per wedding: Booking ID, Date, Client, Venue, Start, Km, Trial price, Trial minutes, Travel hours, Assistants, Status (Enquiry, Booked, Trial done, Paid, Cancelled) and Deposit paid date. The money columns pull the lines in with SUMIFS:</p>
+<pre><code>Services: =SUMIFS(PartyLines[Total],PartyLines[Booking ID],[@[Booking ID]])
+Faces:    =SUMIFS(PartyLines[Faces],PartyLines[Booking ID],[@[Booking ID]])
+Early:    =IF([@Start]&lt;EarlyBefore,EarlyFee,0)
+Travel:   =[@Km]*KmRate
+Total:    =[@Services]+[@[Trial price]]+[@Travel]+[@Early]</code></pre>
+<p>Enter Start as a time (06:30) so the comparison with EarlyBefore (07:00) works. The 06:30 start adds the <strong>80 surcharge</strong>, and the <strong>total is 990 + 150 + 36 + 80 = 1,256</strong>.</p>
+
+<h2>Step 4: assistant pay, kit and profit</h2>
+<pre><code>Asst faces: =SUMIFS(PartyLines[By assistant],PartyLines[Booking ID],[@[Booking ID]])
+Asst pay:   =[@[Asst faces]]*PayPerFace
+Kit:        =[@Faces]*KitFace
+Costs:      =[@[Asst pay]]+[@Kit]+[@Km]*KmCost
+Profit:     =[@Total]-[@Costs]</code></pre>
+<p>Three faces at 50 make <strong>150 of assistant pay</strong>; kit is 8 &times; 8 = 64 and travel costs 40 &times; 0.60 = 24. The <strong>costs are 238</strong> and the <strong>profit is 1,018</strong>, an 81.05% margin. If you pay assistants a % instead, use <code>=PayPct*[@Services]/[@Faces]*[@[Asst faces]]</code>: 40% of the 123.75 average face price for 3 faces is 148.50.</p>
+<p>Work out the kit cost per face from real spending: total a month of products, lashes, sponges, brush cleaner and hygiene supplies and divide by the faces you did. Review it every few months, since it creeps up as prices rise.</p>
+
+<h2>Step 5: plan the morning</h2>
+<p>The hardest part of a bridal morning is time. With the minutes in the lines table, the timeline is a few formulas:</p>
+<pre><code>Minutes:   =SUMIFS(PartyLines[Time],PartyLines[Booking ID],[@[Booking ID]])
+Per artist: =ROUNDUP([@Minutes]/(1+[@Assistants]),0)
+Finish:    =[@Start]+[@[Per artist]]/1440</code></pre>
+<p>A day has 1,440 minutes, so dividing by 1440 turns minutes into an Excel time. 360 minutes shared by 2 artists is <strong>180 minutes each</strong>, and a 06:30 start <strong>finishes at 09:30</strong>. Format Finish as hh:mm. To work backwards from a ready time, use <code>=ReadyBy-[@[Per artist]]/1440</code> and add a buffer of 15 to 30 minutes for touch-ups and photos. Many artists do the bride last so her makeup is freshest, which this plan allows as long as the assistant takes earlier faces.</p>
+
+<h2>Step 6: profit per hour, deposits and balances</h2>
+<pre><code>Your hours: =[@[Per artist]]/60+[@[Trial minutes]]/60+[@[Travel hours]]
+Per hour:   =IFERROR([@Profit]/[@[Your hours]],0)
+Deposit:    =ROUND([@Total]*DepositPct,2)
+Balance:    =[@Total]-[@Deposit]
+Chase:      =IF(AND([@Status]="Booked",TODAY()&gt;[@Date]-14),"Chase balance","")</code></pre>
+<p>Three hours on the morning, 1.5 hours of trial and 1 hour of travel make 5.5 hours: <strong>185.09 profit per hour</strong>. Leaving out the trial and travel would make it look like 339.33, which hides what a distant booking really earns. A 30% deposit is <strong>376.80</strong>, leaving a <strong>balance of 879.20</strong>. <a href="excel-conditional-formatting-formula-rules.html">Conditional formatting</a> on the Chase column shows which balances are due.</p>
+
+<h2>Step 7: a season view</h2>
+<p>Weddings bunch into a few months and mostly Saturdays. A summary sheet with <code>=COUNTIFS(Bookings[Date],"&gt;="&amp;A2,Bookings[Date],"&lt;"&amp;EDATE(A2,1),Bookings[Status],"&lt;&gt;Cancelled")</code> and a matching SUMIFS on Profit shows how full each month is. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of profit per hour by venue area or party size shows which bookings are worth chasing, and whether small parties far away should carry a higher minimum.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Not charging for early starts.</strong> A 05:00 start costs you sleep and often the rest of the day.</li>
+<li><strong>Forgetting trial and travel time.</strong> They are part of the booking, even if billed separately.</li>
+<li><strong>Kit as an afterthought.</strong> Lashes and long-wear products add up across a party.</li>
+<li><strong>Tight timelines.</strong> Plan the minutes per artist and add a buffer before photos.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I price a bridal party in Excel?</h3>
+<p>List each service with faces, price and minutes, then add the trial, travel and any early-start surcharge. In the example 990 + 150 + 36 + 80 = 1,256. Subtract assistant pay, kit and travel cost for the profit: 1,018.</p>
+<h3>How do I work out the start time for bridal makeup?</h3>
+<p>Add up the minutes for every face, divide by the number of artists and work back from the time everyone must be ready. 360 minutes over 2 artists is 180 minutes each, so a 09:30 finish needs a 06:30 start.</p>
+<h3>How do I track deposits for makeup bookings?</h3>
+<p>Add Deposit =ROUND(Total*DepositPct,2) and Balance =Total-Deposit columns, a due date before the wedding and an IF formula that flags balances to chase. A 30% deposit on 1,256 is 376.80, leaving 879.20.</p>
+<h3>What is a good profit per hour for a makeup artist?</h3>
+<p>It depends on your costs and market, so track it rather than guess. Count the trial and travel time as well as the wedding morning: the example earns 1,018 over 5.5 hours, 185.09 an hour.</p>
+
+<h2>Price a booking in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/bridal-makeup-party-price-calculator.html">Bridal Makeup Party Price and Profit Calculator</a>. To keep bookings, bridal parties, deposits, kit costs and profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="mua">Makeup Artist &amp; Hair Stylist Bookings, Bridal Parties, Kit Costs &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-salon-clients-services-commission-excel.html">how to track salon clients, services and commission in Excel</a>, <a href="wedding-budget-spreadsheet-excel-payments-rsvp-tracker.html">a wedding budget spreadsheet with payments and RSVPs</a>, <a href="customer-order-tracker-excel-deposits-balances.html">a customer order tracker with deposits and balances</a>, the <a href="../tools/salon-commission-service-price-calculator.html">salon commission and service price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

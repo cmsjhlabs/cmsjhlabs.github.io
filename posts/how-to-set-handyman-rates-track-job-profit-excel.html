@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Set Handyman Rates and Track Job Profit in Excel</title>
+<meta name="description" content="Set a handyman hourly rate in Excel from target income, billable hours, van and tool costs and tax, then price jobs and track profit and effective hourly rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-set-handyman-rates-track-job-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Set Handyman Rates and Track Job Profit in Excel | JH Labs">
+<meta property="og:description" content="Set a handyman hourly rate in Excel from target income, billable hours, van and tool costs and tax, then price jobs and track profit and effective hourly rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-set-handyman-rates-track-job-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Set Handyman Rates and Track Job Profit in Excel",
+ "description": "Set a handyman hourly rate in Excel from target income, billable hours, van and tool costs and tax, then price jobs and track profit and effective hourly rate.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-set-handyman-rates-track-job-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out my handyman hourly rate in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the take-home income you want by (1 - tax set-aside %), add a year of van, insurance, tools and other costs, then divide by billable hours a year. In the example (60,000 / 0.75 + 14,400) / 1,150 = 82.09."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many billable hours should a handyman plan for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count only the hours you can invoice. Quoting, driving, buying materials and admin take time, so 20 to 30 billable hours a week is a realistic starting point for one person. The example uses 25 hours for 46 weeks."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track profit per job in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Jobs table with hours, rate, materials cost, markup, call-out and travel. Price = labour + materials charged + call-out + travel (or the minimum charge), and profit = price - materials - overhead per hour x hours. The example job makes 557.87."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I charge a minimum or a call-out fee?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Small jobs still take travel and set-up time. A minimum charge makes sure they cover it: a 1-hour job with no materials adds up to 145 in the example, so the 150 minimum applies."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Set Handyman Rates and Track Job Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Most handyman rates start from what others charge locally. That is a useful check, but it does not tell you whether the rate pays your bills. A small Excel workbook can work out the rate you actually need from the income you want, then price every job the same way and show what each one really earns per hour.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/handyman-hourly-rate-job-price-calculator.html">Handyman Hourly Rate and Job Price Calculator</a> works out the required hourly rate, then the job price before and after tax, the profit and the effective hourly rate.</p></aside>
+
+<h2>The example</h2>
+<p>A one-person handyman business. The figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Target take-home income</td><td>60,000 a year, with 25% set aside for income tax</td></tr>
+<tr><td>Working year</td><td>46 weeks, 25 billable hours a week</td></tr>
+<tr><td>Yearly costs</td><td>van 9,000; insurance 1,800; tools 2,400; phone, software and advertising 1,200</td></tr>
+<tr><td>The job</td><td>6 hours at 85, materials 240 with a 15% markup, call-out fee 60, 30 km at 0.90</td></tr>
+<tr><td>Other</td><td>minimum charge 150; half an hour of unpaid travel; 10% sales tax</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the yearly figures on a Settings sheet and name each cell (Formulas &gt; Define Name): TargetIncome, TaxPct, Weeks, BillHours, Van, Insurance, Tools, Other, Markup, Callout, MinCharge, KmRate and SalesTax. Every other sheet can then use the names instead of cell addresses.</p>
+<pre><code>Hours a year:   =Weeks*BillHours
+Overheads:      =Van+Insurance+Tools+Other
+Before tax:     =TargetIncome/(1-TaxPct)
+Revenue needed: =[Before tax]+[Overheads]</code></pre>
+<p>46 &times; 25 = <strong>1,150 billable hours</strong>. The overheads come to <strong>14,400</strong>. To keep 60,000 after setting aside 25%, you need 60,000 &divide; 0.75 = <strong>80,000</strong> before tax, so the business needs <strong>94,400 of revenue</strong> a year.</p>
+
+<h2>Step 2: the required hourly rate</h2>
+<pre><code>Required rate:     =ROUND(RevenueNeeded/HoursYear,2)
+Overhead per hour: =ROUND(Overheads/HoursYear,2)</code></pre>
+<p>94,400 &divide; 1,150 = <strong>82.09 an hour</strong>. Of that, 14,400 &divide; 1,150 = <strong>12.52</strong> pays for the van, insurance and tools. If you charge 60 an hour because that is what the next person charges, the year falls short by about 25,400 before you have even paid for a broken drill.</p>
+<p>The billable hours figure matters most. Pricing from a 40-hour week would give a rate of 51.30, but nobody spends 40 hours a week on the tools: quoting, driving between jobs, picking up materials, chasing invoices and coming back to fix a dripping tap take time you cannot bill. Keep a week of honest time records before you settle on the number.</p>
+
+<h2>Step 3: a Jobs table</h2>
+<p>Make an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Jobs with one row per job: Job ID, Date, Client, Suburb, Job type, Status (Quoted, Booked, Done, Paid), Hours, Rate, Materials, Km, Travel hours and Paid date. The job type comes from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> so you can summarise by type later. The pricing columns:</p>
+<pre><code>Labour:      =[@Hours]*[@Rate]
+Mat charged: =ROUND([@Materials]*(1+Markup),2)
+Travel:      =[@Km]*KmRate
+Subtotal:    =[@Labour]+[@[Mat charged]]+Callout+[@Travel]
+Price:       =MAX(MinCharge,[@Subtotal])
+Tax:         =ROUND([@Price]*SalesTax,2)
+Total:       =[@Price]+[@Tax]</code></pre>
+<p>For the example: 6 &times; 85 = 510 of labour, 240 &times; 1.15 = 276 of materials, the 60 call-out fee and 30 &times; 0.90 = 27 of travel. The <strong>job price is 873</strong> before tax, and <strong>960.30</strong> with 10% sales tax. Use your own tax rules: set SalesTax to 0 if you are not registered.</p>
+
+<h2>Step 4: the minimum charge</h2>
+<p>The MAX in the Price column handles small jobs. Hanging one picture still means loading the van, driving there and parking. A 1-hour job with no materials and no travel charge adds up to 85 + 60 = 145, so <code>=MAX(MinCharge,[@Subtotal])</code> returns the <strong>150 minimum</strong>. Add a helper column, <code>=IF([@Subtotal]&lt;MinCharge,"Minimum","")</code>, to see how often the minimum applies. If it is on a large share of jobs, small jobs may be worth bundling into a half-day visit.</p>
+
+<h2>Step 5: profit and effective hourly rate</h2>
+<pre><code>Overhead:  =ROUND([@Hours]*OverheadHour,2)
+Profit:    =[@Price]-[@Materials]-[@Overhead]
+Margin:    =IFERROR([@Profit]/[@Price],0)
+Effective: =IFERROR(([@Price]-[@Materials])/([@Hours]+[@[Travel hours]]),0)
+Check:     =IF([@Effective]&lt;RequiredRate,"Below rate","")</code></pre>
+<p>Six hours of overheads at 12.52 are 75.13. The <strong>job profit is 873 &minus; 240 &minus; 75.13 = 557.87</strong>, a 63.90% margin. This profit is before your own pay and income tax, so it is what the job adds towards the 80,000 you need before tax.</p>
+<p>The effective hourly rate counts the unpaid half hour of travel and the materials run: (873 &minus; 240) &divide; 6.5 = <strong>97.38 an hour</strong>, 15.30 above the 82.09 you need. The markup and call-out fee lift it above the 85 you quoted. Jobs that come out below the required rate are the ones to re-price, or to quote as a fixed price with more time allowed. <a href="excel-conditional-formatting-formula-rules.html">Conditional formatting</a> on the Check column makes them stand out.</p>
+
+<h2>Step 6: quoted vs actual hours</h2>
+<p>Add an Actual hours column and compare it with the quoted hours: <code>=[@[Actual hours]]-[@Hours]</code>. Over a few months, a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of average overrun by job type shows where your quotes are too tight: flat-pack furniture, fence repairs or bathroom silicone jobs often take longer than expected. Recalculate the effective rate with actual hours to see what a fixed-price job really earned.</p>
+
+<h2>Step 7: a monthly summary</h2>
+<p>A Summary sheet with one row per month keeps the year on track:</p>
+<pre><code>Revenue: =SUMIFS(Jobs[Price],Jobs[Date],"&gt;="&amp;A2,Jobs[Date],"&lt;"&amp;EDATE(A2,1),Jobs[Status],"&lt;&gt;Quoted")
+Hours:   =SUMIFS(Jobs[Hours],Jobs[Date],"&gt;="&amp;A2,Jobs[Date],"&lt;"&amp;EDATE(A2,1),Jobs[Status],"&lt;&gt;Quoted")
+Target:  =RevenueNeeded/12</code></pre>
+<p>The monthly target is 94,400 &divide; 12 = 7,866.67. Compare billed hours with the 1,150 &divide; 12 = 95.8 hours a month you planned. If hours are on plan but revenue is short, the rate or the minimum charge is too low; if revenue is fine but hours are high, quotes are running over. Count quotes and accepted jobs with COUNTIFS to track how many quotes turn into work.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing from 40 billable hours.</strong> Unbilled time is real work; plan for it.</li>
+<li><strong>Forgetting the van and tools.</strong> 14,400 a year is 12.52 on every billable hour.</li>
+<li><strong>Spending the tax money.</strong> Move the set-aside % to a separate account when each job is paid.</li>
+<li><strong>No minimum charge.</strong> Small jobs with travel can earn less than half the required rate.</li>
+<li><strong>Materials at cost.</strong> Pick-up time, returns and carrying the cost until payment are part of the job.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out my handyman hourly rate in Excel?</h3>
+<p>Divide the take-home income you want by (1 - tax set-aside %), add a year of van, insurance, tools and other costs, then divide by billable hours a year. In the example (60,000 / 0.75 + 14,400) / 1,150 = 82.09.</p>
+<h3>How many billable hours should a handyman plan for?</h3>
+<p>Count only the hours you can invoice. Quoting, driving, buying materials and admin take time, so 20 to 30 billable hours a week is a realistic starting point for one person. The example uses 25 hours for 46 weeks.</p>
+<h3>How do I track profit per job in Excel?</h3>
+<p>Keep a Jobs table with hours, rate, materials cost, markup, call-out and travel. Price = labour + materials charged + call-out + travel (or the minimum charge), and profit = price - materials - overhead per hour x hours. The example job makes 557.87.</p>
+<h3>Should I charge a minimum or a call-out fee?</h3>
+<p>Small jobs still take travel and set-up time. A minimum charge makes sure they cover it: a 1-hour job with no materials adds up to 145 in the example, so the 150 minimum applies.</p>
+
+<h2>Price a job in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/handyman-hourly-rate-job-price-calculator.html">Handyman Hourly Rate and Job Price Calculator</a>. To keep jobs, quotes, materials and profit per job in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="handy">Handyman &amp; Odd-Jobs Business Jobs, Quotes &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="freelance-income-tax-set-aside-excel.html">how much tax to set aside as a freelancer</a>, <a href="how-to-quote-electrical-jobs-track-job-profit-excel.html">how to quote electrical jobs and track job profit in Excel</a>, <a href="track-freelance-hours-invoice-excel.html">tracking freelance hours and invoices in Excel</a>, the <a href="../tools/freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

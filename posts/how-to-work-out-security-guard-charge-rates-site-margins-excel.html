@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Work Out Security Guard Charge Rates and Margins in Excel</title>
+<meta name="description" content="Work out security guard charge rates in Excel by shift type from pay, on-costs, uniform, admin and target margin, then site revenue, margin and contract value.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-work-out-security-guard-charge-rates-site-margins-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Work Out Security Guard Charge Rates and Margins in Excel | JH Labs">
+<meta property="og:description" content="Work out security guard charge rates in Excel by shift type from pay, on-costs, uniform, admin and target margin, then site revenue, margin and contract value.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-work-out-security-guard-charge-rates-site-margins-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Work Out Security Guard Charge Rates and Margins in Excel",
+ "description": "Work out security guard charge rates in Excel by shift type from pay, on-costs, uniform, admin and target margin, then site revenue, margin and contract value.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-work-out-security-guard-charge-rates-site-margins-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate a security charge rate in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =ROUND((Pay*(1+OnCost)+Uniform)*(1+Admin)/(1-Margin),2). For a 30 weekday pay rate with 25% on-costs, 0.60 uniform, 10% admin and a 20% margin that is 52.39 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why divide by (1 - margin) instead of adding a markup?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A margin is a share of the price, so 20% margin means dividing the cost by 0.80. Adding 20% to the cost gives only a 16.67% margin: 41.91 x 1.2 = 50.29, which is 2.10 short of 52.39 per weekday hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the margin on a security site?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply each charge rate by the hours for that shift type and add them up, then subtract wages, on-costs, uniform and admin. The example site turns 7,359.04 of weekly revenue into a 1,471.84 net margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this a guide to award or payroll rates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is not payroll or award advice. The pay rates and on-costs in the example are placeholders; take yours from your award, agreement or payroll provider."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Work Out Security Guard Charge Rates and Margins in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A security contract is priced by the hour, but the hours are not all the same. Night, weekend and public holiday shifts cost more to staff, and every hour carries on-costs, uniform and a share of admin. A small Excel workbook with a Rates sheet and a Sites table works out a charge rate for each shift type, then shows what each site earns a week and a month.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/security-guard-charge-rate-margin-calculator.html">Security Guard Charge Rate and Margin Calculator</a> works out the charge rate and break-even rate for each shift type, weekly revenue, wage cost, gross and net margin and the monthly contract value.</p></aside>
+<p class="meta">This calculator does not work out what a guard must be paid: it is not payroll or award advice. Take pay rates, penalty rates and on-costs from your award, agreement or payroll provider and enter them here.</p>
+
+<h2>The example</h2>
+<p>A site with day, night and weekend cover. The pay rates are placeholders, not award rates. The figures:</p>
+<table>
+<thead><tr><th>Shift type</th><th>Pay per hour</th><th>Hours a week</th></tr></thead>
+<tbody>
+<tr><td>Weekday day</td><td>30</td><td>40</td></tr>
+<tr><td>Night</td><td>36</td><td>56</td></tr>
+<tr><td>Weekend</td><td>42</td><td>24</td></tr>
+<tr><td>Public holiday</td><td>60</td><td>0 this week</td></tr>
+</tbody>
+</table>
+<p>On-costs are 25% of pay, uniform and equipment 0.60 an hour, admin overhead 10% and the target margin 20%.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name the cells you use on every contract (Formulas &gt; Define Name): OnCost, Uniform, Admin and Margin. On-costs are entered as one typed %, covering whatever applies to you, such as retirement contributions, workers&#39; compensation insurance and payroll tax. Ask your accountant or payroll provider for the right figure; it is often 15 to 30% of pay.</p>
+
+<h2>Step 2: a Rates table</h2>
+<p>Make an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Rates with one row per shift type and a Pay column. Then add:</p>
+<pre><code>Loaded:     =[@Pay]*(1+OnCost)+Uniform
+Cost:       =ROUND([@Loaded]*(1+Admin),2)
+Charge:     =ROUND([@Loaded]*(1+Admin)/(1-Margin),2)</code></pre>
+<p>For a weekday hour: 30 &times; 1.25 = 37.50, plus 0.60 is <strong>38.10</strong>; with 10% admin the cost is <strong>41.91</strong>, the break-even rate; divided by 0.80 the <strong>charge rate is 52.39</strong>. The same formula gives:</p>
+<table>
+<thead><tr><th>Shift type</th><th>Cost per hour</th><th>Charge rate</th></tr></thead>
+<tbody>
+<tr><td>Weekday day</td><td>41.91</td><td>52.39</td></tr>
+<tr><td>Night</td><td>50.16</td><td>62.70</td></tr>
+<tr><td>Weekend</td><td>58.41</td><td>73.01</td></tr>
+<tr><td>Public holiday</td><td>83.16</td><td>103.95</td></tr>
+</tbody>
+</table>
+<p>Dividing by (1 &minus; margin) matters. Adding 20% to the 41.91 cost gives 50.29, which is only a 16.67% margin and leaves 2.10 an hour on the table. Over a 40-hour weekday block that is 84 a week.</p>
+
+<h2>Step 3: a Sites table</h2>
+<p>One row per site and shift type: Site, Client, Shift type (from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Rates[Shift type]), Hours a week, Start date and Status. Pull the rates in and multiply:</p>
+<pre><code>Charge:  =XLOOKUP([@[Shift type]],Rates[Shift type],Rates[Charge])
+Pay:     =XLOOKUP([@[Shift type]],Rates[Shift type],Rates[Pay])
+Revenue: =[@Charge]*[@Hours]
+Wages:   =[@Pay]*[@Hours]
+Direct:  =[@Wages]*(1+OnCost)+Uniform*[@Hours]</code></pre>
+<p>For the example site: 52.39 &times; 40 = 2,095.60, 62.70 &times; 56 = 3,511.20 and 73.01 &times; 24 = 1,752.24, so <strong>weekly revenue is 7,359.04</strong>. Wages are 1,200 + 2,016 + 1,008 = <strong>4,224</strong>.</p>
+
+<h2>Step 4: gross and net margin</h2>
+<p>Summarise each site with SUMIFS on the Site column, then:</p>
+<pre><code>Gross:   =[@Revenue]-[@Direct]
+Gross %: =IFERROR([@Gross]/[@Revenue],0)
+Admin:   =[@Direct]*Admin
+Net:     =[@Gross]-[@Admin]
+Net %:   =IFERROR([@Net]/[@Revenue],0)</code></pre>
+<p>Direct cost is 4,224 + 1,056 of on-costs + 72 of uniform = 5,352, so the <strong>gross margin is 2,007.04</strong>, 27.27% of revenue. Admin overhead is 535.20, leaving a <strong>net margin of 1,471.84</strong>, 20.00%, which is the target. <a href="excel-conditional-formatting-formula-rules.html">Conditional formatting</a> on Net % shows any site that has slipped below it.</p>
+
+<h2>Step 5: contract value and break-even</h2>
+<pre><code>Monthly value:  =[@Revenue]*52/12
+Monthly margin: =[@Net]*52/12
+Break-even:     =([@Direct]+[@Admin])/[@Hours]</code></pre>
+<p>A month is 52 &divide; 12 = 4.33 weeks, not 4. The example site is worth <strong>31,889.17 a month</strong> with a net margin of 6,377.97. The blended <strong>break-even rate is 49.06</strong> an hour (5,887.20 &divide; 120), against a blended charge of 61.33. If a client asks for one flat rate for every hour, quote the blended charge for their mix of shifts, and recheck it whenever the mix changes: more nights and weekends push the break-even up.</p>
+
+<h2>Step 6: public holidays and roster changes</h2>
+<p>Public holiday hours come a few times a year, so leave them at 0 in a normal week and quote the public holiday charge rate separately. For the annual contract value, add the expected holiday hours: 24 hours a year at 103.95 adds 2,494.80. When the client adds or drops shifts, edit the Hours column and the revenue and margin update. Keep the old row with an end date so the history stays on record. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of net margin by client shows which contracts carry the business.</p>
+
+<h2>Step 7: pay rate changes</h2>
+<p>Award or agreement rates usually change once a year. Put the new pay rates in the Rates table and the charge rates recalculate. Compare the new charge with the rate in each contract to see what to pass on, and check what the contract allows before you change a client&#39;s rate.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Markup instead of margin.</strong> Adding 20% to cost gives a 16.67% margin.</li>
+<li><strong>One rate for every shift.</strong> A flat rate set from weekday costs loses money on nights and weekends.</li>
+<li><strong>Leaving out on-costs.</strong> They can add a quarter to the wage bill.</li>
+<li><strong>Weeks as months.</strong> 4 weeks a month undercounts the contract by about 8%.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate a security charge rate in Excel?</h3>
+<p>Use =ROUND((Pay*(1+OnCost)+Uniform)*(1+Admin)/(1-Margin),2). For a 30 weekday pay rate with 25% on-costs, 0.60 uniform, 10% admin and a 20% margin that is 52.39 an hour.</p>
+<h3>Why divide by (1 - margin) instead of adding a markup?</h3>
+<p>A margin is a share of the price, so 20% margin means dividing the cost by 0.80. Adding 20% to the cost gives only a 16.67% margin: 41.91 x 1.2 = 50.29, which is 2.10 short of 52.39 per weekday hour.</p>
+<h3>How do I work out the margin on a security site?</h3>
+<p>Multiply each charge rate by the hours for that shift type and add them up, then subtract wages, on-costs, uniform and admin. The example site turns 7,359.04 of weekly revenue into a 1,471.84 net margin.</p>
+<h3>Is this a guide to award or payroll rates?</h3>
+<p>No. It is not payroll or award advice. The pay rates and on-costs in the example are placeholders; take yours from your award, agreement or payroll provider.</p>
+
+<h2>Work out a charge rate in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/security-guard-charge-rate-margin-calculator.html">Security Guard Charge Rate and Margin Calculator</a>. To keep rosters, site contracts, hours and margins in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="security">Security Guard Roster, Site Contracts, Hours &amp; Margin Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, pay rates and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial, tax, payroll or award advice.</p>
+
+<aside class="note"><p>Related: <a href="employee-shift-schedule-excel-overnight-hours-labour-cost.html">an employee shift schedule with overnight hours and labour cost</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis and margin vs markup</a>, <a href="how-to-track-maintenance-service-contracts-visits-renewals-excel.html">how to track maintenance service contracts in Excel</a>, the <a href="../tools/employee-cost-calculator.html">employee cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
