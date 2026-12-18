@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Plumbing Call-Outs and Track Job Profit in Excel</title>
+<meta name="description" content="Price plumbing call-outs in Excel: scheduled vs emergency rates, materials markup, van and tip fees, job cost, profit, emergency premium and quoted vs actual.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-plumbing-call-outs-track-job-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Plumbing Call-Outs and Track Job Profit in Excel | JH Labs">
+<meta property="og:description" content="Price plumbing call-outs in Excel: scheduled vs emergency rates, materials markup, van and tip fees, job cost, profit, emergency premium and quoted vs actual.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-plumbing-call-outs-track-job-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Plumbing Call-Outs and Track Job Profit in Excel",
+ "description": "Price plumbing call-outs in Excel: scheduled vs emergency rates, materials markup, van and tip fees, job cost, profit, emergency premium and quoted vs actual.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-plumbing-call-outs-track-job-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price a plumbing call-out in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use a Type column (Scheduled or Emergency) and let IF pick the call-out fee and hourly rate. Add apprentice hours, materials with markup, van travel and disposal. In the example 480 + 100 + 150 + 213.20 + 26.40 + 25 = 994.60 before tax and 1,094.06 with 10% tax."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the profit on a plumbing job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the job cost (parts at cost, hours at each person's cost rate, van running and tip fees) from the quote before tax. Here 994.60 - 394.60 = 600, a 60.33% margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see what emergency rates earn me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Price the same job at the standard rate with the scheduled call-out fee and subtract it from the actual quote. Here 994.60 - 694.60 = 300. Total that premium by month and compare it with the overtime you paid."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What price gives a 55% margin on a plumbing job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the job cost by 1 minus the margin: 394.60 / 0.45 = 876.89 before tax. Margin is profit as a share of the price, so it is not the same as a 55% markup on cost."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Plumbing Call-Outs and Track Job Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A plumbing business sells two different things at two different prices: the booked-in job on a weekday, and the call at ten at night to a burst pipe. Emergency work carries a higher call-out fee and a higher hourly rate, and it should, because it disrupts the day and often means paying staff overtime. Price both by feel and you never find out whether the emergency premium covers what it costs you. A small Excel workbook with a Rates sheet, a Quotes table and a Jobs log prices every call the same way and shows what each one really earned.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/plumbing-call-out-job-price-calculator.html">Plumbing Call-Out and Job Price Calculator</a> takes the job type, call-out fees, plumber hours at standard, after-hours or emergency rates, apprentice hours, up to 8 material lines, van travel and disposal fees, and shows the quote, job cost, profit, margin, effective hourly rate, emergency premium and the price for a target margin.</p></aside>
+
+<h2>The example</h2>
+<p>An emergency call-out to a leaking pipe under a kitchen sink, where the mixer tap has also failed. The business&#39;s figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Call-out fee</td><td>60 for a scheduled job, 150 for an emergency</td></tr>
+<tr><td>Plumber</td><td>3 hours; standard rate 90, after-hours 135, emergency 160; costs 50 an hour with on-costs</td></tr>
+<tr><td>Apprentice</td><td>2 hours, charged at 50, costing 25 an hour</td></tr>
+<tr><td>Materials at cost</td><td>164 over five lines, marked up 30%</td></tr>
+<tr><td>Van</td><td>24 km return, charged at 1.10 a km, costing 0.65 a km</td></tr>
+<tr><td>Disposal</td><td>25 charged; 15 paid at the tip</td></tr>
+<tr><td>Tax</td><td>10% sales tax on the quote</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Rates sheet</h2>
+<p>Put the figures that rarely change on one sheet and name each cell (Formulas &gt; Define Name): StdRate, AHRate, EmRate, PlumberCost, AppRate, AppCost, CalloutSched, CalloutEm, Markup, KmRate, KmCost and TaxRate. The cost rates are what an hour of each person really costs you, not just the wage: add leave, super or pension, insurance and training. If you pay penalty rates at night, keep a second cost rate for emergency hours. Keep a Materials table (<a href="excel-tables-ctrl-t-structured-references.html">an Excel table</a>) of the parts you use most with their current trade price, so a quote line can look the cost up.</p>
+
+<h2>Step 2: the materials lines</h2>
+<p>Each quote gets a number, and each part is a row in a QuoteLines table with the quote number, item, quantity and unit cost:</p>
+<pre><code>Unit cost:  =XLOOKUP([@Item],Materials[Item],Materials[Cost])
+Line cost:  =[@Qty]*[@[Unit cost]]
+Line price: =[@[Line cost]]*(1+Markup)</code></pre>
+<p>The example uses a 42 length of copper pipe, 4 compression fittings at 6.50, 2 isolation valves at 18, a 48 tap cartridge and 12 of thread tape and sealant: <strong>164 at cost</strong> and <strong>213.20</strong> with the 30% markup. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on the Item column keeps names matching the Materials table; if your Excel has no XLOOKUP, see <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a>.</p>
+
+<h2>Step 3: the quote, by job type</h2>
+<p>On a Quotes table, one row per job, add a Type column with a drop-down of Scheduled or Emergency, and an After-hours hours column for booked jobs that run into the evening. The labour and call-out then follow the type:</p>
+<pre><code>Plumber price: =IF([@Type]="Emergency",[@[Plumber hrs]]*EmRate,
+                 ([@[Plumber hrs]]-[@[AH hrs]])*StdRate+[@[AH hrs]]*AHRate)
+Call-out:      =IF([@Type]="Emergency",CalloutEm,CalloutSched)
+Materials:     =SUMIFS(QuoteLines[Line price],QuoteLines[Quote],[@Quote])
+Quote ex tax:  =[@[Plumber price]]+[@[App hrs]]*AppRate+[@[Call-out]]+[@Materials]+[@Km]*KmRate+[@Disposal]
+Tax:           =ROUND([@[Quote ex tax]]*TaxRate,2)
+Quote inc tax: =[@[Quote ex tax]]+[@Tax]</code></pre>
+<p>Three emergency hours at 160 are 480 and two apprentice hours at 50 are 100. With the 150 call-out, 213.20 of materials, 26.40 of travel (24 &times; 1.10) and the 25 disposal fee, the <strong>quote is 994.60 before tax</strong> and <strong>1,094.06</strong> with tax.</p>
+
+<h2>Step 4: job cost, profit and the hourly rate</h2>
+<pre><code>Job cost:    =SUMIFS(QuoteLines[Line cost],QuoteLines[Quote],[@Quote])+[@[Plumber hrs]]*PlumberCost
+             +[@[App hrs]]*AppCost+[@Km]*KmCost+[@[Tip cost]]
+Profit:      =[@[Quote ex tax]]-[@[Job cost]]
+Margin:      =[@Profit]/[@[Quote ex tax]]
+Hourly rate: =([@[Quote ex tax]]-[@[Materials cost]]-[@Km]*KmCost-[@[Tip cost]])/([@[Plumber hrs]]+[@[App hrs]])</code></pre>
+<p>The job costs 164 of parts, 3 &times; 50 + 2 &times; 25 = 200 of wages, 15.60 of van running and 15 at the tip: <strong>394.60</strong>. The <strong>profit is 600</strong>, a <strong>60.33% margin</strong>. The effective hourly rate is (994.60 &minus; 164 &minus; 15.60 &minus; 15) &divide; 5 = <strong>160</strong>: what each hour on site earns once parts, van and tip are paid. Markup and margin are different measures; see <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>.</p>
+
+<h2>Step 5: what the emergency premium is worth</h2>
+<p>To see what the emergency rates add, price the same job as if it had been booked in at the standard rate:</p>
+<pre><code>Scheduled equivalent: =[@[Quote ex tax]]-[@[Plumber price]]-[@[Call-out]]+[@[Plumber hrs]]*StdRate+CalloutSched
+Premium:              =[@[Quote ex tax]]-[@[Scheduled equivalent]]</code></pre>
+<p>Booked in, the job would be 3 &times; 90 + 100 + 60 + 213.20 + 26.40 + 25 = <strong>694.60</strong>, so the emergency <strong>premium is 300</strong>. Total the Premium column by month with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> and set it against the overtime you paid: if it barely covers it, the emergency rates are too low. On a booked job that runs one hour into the evening, the same formula shows the after-hours premium: one hour at 135 instead of 90 is 45 more.</p>
+
+<h2>Step 6: price for a target margin</h2>
+<pre><code>Price for margin: =ROUND([@[Job cost]]/(1-TargetMargin),2)
+Gap:              =[@[Quote ex tax]]-[@[Price for margin]]</code></pre>
+<p>For a 55% margin the job needs 394.60 &divide; 0.45 = <strong>876.89 before tax</strong>, and this quote clears it by 117.71.</p>
+
+<h2>Step 7: a Jobs log, quoted against actual</h2>
+<p>When a job is booked or attended, give it a row in a Jobs table with the customer, address, date, Type and a Status column (Quoted, Booked, Attended, Invoiced, Paid). Record the hours actually worked and the parts actually used from timesheets and supplier invoices:</p>
+<pre><code>Actual cost:   =[@[Actual parts]]+[@[Actual plumber hrs]]*PlumberCost+[@[Actual app hrs]]*AppCost+[@Km]*KmCost+[@[Tip cost]]
+Actual profit: =[@[Quote ex tax]]-[@[Actual cost]]
+Hours over:    =([@[Actual plumber hrs]]+[@[Actual app hrs]])-([@[Plumber hrs]]+[@[App hrs]])
+Unpaid:        =IF([@Status]&lt;&gt;"Paid",[@[Quote inc tax]],0)</code></pre>
+<p>If the leak took four plumber hours instead of three on a fixed quote, the extra hour costs 50 and the profit drops to 550. Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour jobs whose hours ran over, and a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by Type and job category (leaks, blocked drains, hot water, renovations) to see which work earns the best hourly rate.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing labour at the wage only.</strong> On-costs, the van and unpaid travel time turn a wage into a much higher cost per hour.</li>
+<li><strong>Forgetting night-time pay.</strong> If staff earn penalty rates on emergencies, use a higher cost rate for those hours or the profit is overstated.</li>
+<li><strong>Not charging for the tip.</strong> Old pipes, tanks and fittings cost money to dispose of; put the fee on the quote.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I price a plumbing call-out in Excel?</h3>
+<p>Use a Type column (Scheduled or Emergency) and let IF pick the call-out fee and hourly rate. Add apprentice hours, materials with markup, van travel and disposal. In the example 480 + 100 + 150 + 213.20 + 26.40 + 25 = 994.60 before tax and 1,094.06 with 10% tax.</p>
+<h3>How do I work out the profit on a plumbing job?</h3>
+<p>Subtract the job cost (parts at cost, hours at each person&#39;s cost rate, van running and tip fees) from the quote before tax. Here 994.60 - 394.60 = 600, a 60.33% margin.</p>
+<h3>How do I see what emergency rates earn me?</h3>
+<p>Price the same job at the standard rate with the scheduled call-out fee and subtract it from the actual quote. Here 994.60 - 694.60 = 300. Total that premium by month and compare it with the overtime you paid.</p>
+<h3>What price gives a 55% margin on a plumbing job?</h3>
+<p>Divide the job cost by 1 minus the margin: 394.60 / 0.45 = 876.89 before tax. Margin is profit as a share of the price, so it is not the same as a 55% markup on cost.</p>
+
+<h2>Quote a call-out in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/plumbing-call-out-job-price-calculator.html">Plumbing Call-Out and Job Price Calculator</a>. To keep call-outs, quotes, jobs, materials, hours and job profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="plumb">Plumbing Jobs, Quotes, Call-outs &amp; Job Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, rates and job are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice, and they do not check whether any work needs a permit or a compliance certificate.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-hvac-plumbing-service-jobs-profit-excel.html">how to track HVAC and plumbing service jobs and profit in Excel</a>, <a href="how-to-quote-electrical-jobs-track-job-profit-excel.html">how to quote electrical jobs and track job profit in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes in Excel</a>, the <a href="../tools/hvac-plumbing-job-price-technician-profit-calculator.html">HVAC and plumbing job price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

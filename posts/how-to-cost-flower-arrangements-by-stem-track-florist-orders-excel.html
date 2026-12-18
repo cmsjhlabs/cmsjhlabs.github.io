@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flower Arrangement Stem Costing and Florist Orders in Excel</title>
+<meta name="description" content="Cost flower arrangements by stem in Excel: a stem price list, recipes with wastage, 3x markups, margin, cost of goods, stems for a budget and event deposits.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-flower-arrangements-by-stem-track-florist-orders-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Flower Arrangement Stem Costing and Florist Orders in Excel | JH Labs">
+<meta property="og:description" content="Cost flower arrangements by stem in Excel: a stem price list, recipes with wastage, 3x markups, margin, cost of goods, stems for a budget and event deposits.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-flower-arrangements-by-stem-track-florist-orders-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Flower Arrangement Stem Costing and Florist Orders in Excel",
+ "description": "Cost flower arrangements by stem in Excel: a stem price list, recipes with wastage, 3x markups, margin, cost of goods, stems for a budget and event deposits.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-flower-arrangements-by-stem-track-florist-orders-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I cost a flower arrangement by stem in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Stems table with the cost per stem, list each design's stems in a Recipes table, look up the cost with XLOOKUP and add wastage. In the example 28 of stems plus 10% wastage is 30.80."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do florists use a 3 times markup?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the flowers cost by 3, then add sundries at their own markup, labour and delivery. Here 30.80 x 3 = 92.40, plus 20 of sundries, 15 labour and 15 delivery: 142.40 before tax. That price gives a 55.20% margin once labour and delivery costs are counted."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is cost of goods for a bouquet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Flowers, sundries and the container as a share of the price before tax. In the example (30.80 + 10) / 142.40 = 28.65%. Track it by design to see which ones need re-pricing when stem costs rise."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I fit an arrangement to a customer budget?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Remove tax from the budget, subtract sundries, labour and delivery, and divide what is left by the retail price of an average stem. For 120 with 10% tax that is 59.09 / 3.42 = 17 stems of the example mix."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Flower Arrangements by Stem and Track Florist Orders in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Every bouquet is a small recipe: so many roses, a few stems of filler, some foliage, wrap, ribbon and a vase. Stem prices move from week to week and season to season, so a bouquet priced by habit can quietly drift from a good margin to a poor one. A small Excel workbook with a Stem price list, a Recipe sheet for each design and an Orders table costs every arrangement by the stem, prices it with consistent markups and tracks event deposits and profit per order.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/flower-arrangement-stem-cost-price-calculator.html">Flower Arrangement Stem Cost and Price Calculator</a> takes up to 10 stem lines, wastage, sundries, a container, design time, delivery, markups and tax, and shows the flowers cost, total cost, retail price, profit, margin, cost of goods and how many stems fit a customer&#39;s budget.</p></aside>
+
+<h2>The example</h2>
+<p>A hand-tied bouquet in a vase, delivered. The shop&#39;s figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Stems</td><td>10 roses at 1.20, 5 lisianthus at 1.50, 3 spray chrysanthemums at 1.10, 4 eucalyptus at 0.80, 5 ruscus at 0.40</td></tr>
+<tr><td>Wastage</td><td>10% extra stems bought</td></tr>
+<tr><td>Sundries and container</td><td>4 of wrap, ribbon and flower food; a 6 vase</td></tr>
+<tr><td>Design time</td><td>30 minutes at 30 an hour</td></tr>
+<tr><td>Markups</td><td>3 times on flowers, 2 times on sundries and the vase</td></tr>
+<tr><td>Delivery</td><td>15 charged, 8 to deliver</td></tr>
+<tr><td>Tax</td><td>10% sales tax</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Stem price list</h2>
+<p>Make a Stems table (<a href="excel-tables-ctrl-t-structured-references.html">an Excel table</a>) with each flower or foliage, the bunch size, the bunch cost from your last order and a cost per stem column:</p>
+<pre><code>Cost per stem: =[@[Bunch cost]]/[@[Stems per bunch]]</code></pre>
+<p>A bunch of 10 roses at 12 is 1.20 a stem. Update the bunch cost each time you buy, and every recipe that uses that flower re-prices itself. Put the other settings on the same sheet and name the cells: Wastage, FlowerMarkup, SundryMarkup, LabourRate and TaxRate.</p>
+
+<h2>Step 2: a recipe for each design</h2>
+<p>A Recipes table holds one row per stem line: the design name, the flower, chosen from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> that points at the Stems table, and the number of stems:</p>
+<pre><code>Stem cost:   =XLOOKUP([@Flower],Stems[Flower],Stems[Cost per stem])
+Line cost:   =[@Stems]*[@[Stem cost]]
+With waste:  =[@[Line cost]]*(1+Wastage)</code></pre>
+<p>The example lines cost 12 + 7.50 + 3.30 + 3.20 + 2 = 28 for 27 stems; with 10% wastage the <strong>flowers cost 30.80</strong>. Wastage covers the stems that arrive damaged, open too fast or are left in the bucket at the end of the week. Measure it rather than guess: compare stems bought with stems used for a month. If your Excel has no XLOOKUP, see <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a>.</p>
+
+<h2>Step 3: price the design</h2>
+<p>On a Designs table, one row per design, total the recipe and add sundries, labour and delivery:</p>
+<pre><code>Flowers cost:  =SUMIFS(Recipes[With waste],Recipes[Design],[@Design])
+Sundries cost: =[@Sundries]+[@Container]
+Labour:        =[@Minutes]/60*LabourRate
+Retail ex tax: =ROUND([@[Flowers cost]]*FlowerMarkup+[@[Sundries cost]]*SundryMarkup+[@Labour]+[@Delivery],2)
+Retail inc tax: =ROUND([@[Retail ex tax]]*(1+TaxRate),2)</code></pre>
+<p>Flowers at 3 times are 92.40, sundries and the vase at 2 times are 20, labour is 15 and delivery 15: <strong>142.40 before tax</strong> and <strong>156.64</strong> with tax. Many florists round the shelf price to a tidy figure; do it in a separate Shelf price column so you can see how far the rounding moves the margin.</p>
+
+<h2>Step 4: cost, profit, margin and cost of goods</h2>
+<pre><code>Total cost:    =[@[Flowers cost]]+[@[Sundries cost]]+[@Labour]+[@[Delivery cost]]
+Profit:        =[@[Retail ex tax]]-[@[Total cost]]
+Margin:        =[@Profit]/[@[Retail ex tax]]
+Cost of goods: =([@[Flowers cost]]+[@[Sundries cost]])/[@[Retail ex tax]]</code></pre>
+<p>The bouquet costs 30.80 + 10 + 15 + 8 = <strong>63.80</strong>. The <strong>profit is 78.60</strong>, a <strong>55.20% margin</strong>, and <strong>cost of goods is 28.65%</strong>. Here labour is charged at the same rate it costs, so profit comes from the markups; if you pay a designer less than you charge, the difference is extra profit. A markup of 3 times is not a 300% margin: see <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>.</p>
+
+<h2>Step 5: how many stems fit a budget</h2>
+<p>A customer asks for something around 120. Work backwards from the budget to the number of stems of the same mix:</p>
+<pre><code>Flower budget: =Budget/(1+TaxRate)-[@[Sundries cost]]*SundryMarkup-[@Labour]-[@Delivery]
+Retail a stem: =[@[Flowers cost]]/[@[Stem count]]*FlowerMarkup
+Stems:         =MAX(0,ROUNDDOWN([@[Flower budget]]/[@[Retail a stem]],0))</code></pre>
+<p>120 &divide; 1.1 = 109.09 before tax, less 20 of sundries, 15 of labour and 15 of delivery, leaves 59.09 for flowers. An average stem of the mix costs 30.80 &divide; 27 = 1.14 with wastage and sells for 3.42, so <strong>17 stems</strong> fit. Scale the recipe lines down in proportion, or swap roses for a cheaper focal flower to keep more stems.</p>
+
+<h2>Step 6: an Orders table with deposits</h2>
+<p>Log every order in an Orders table: order date, delivery or event date, customer, design, quantity, price inc tax, Deposit paid and Status (Quoted, Confirmed, Made, Delivered, Paid). For weddings and events, take a deposit when the order is confirmed:</p>
+<pre><code>Order value:  =XLOOKUP([@Design],Designs[Design],Designs[Retail inc tax])*[@Qty]
+Balance due:  =[@[Order value]]-[@[Deposit paid]]
+Due by:       =[@[Event date]]-14
+Order profit: =XLOOKUP([@Design],Designs[Design],Designs[Profit])*[@Qty]</code></pre>
+<p>Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour balances still unpaid when the due date has passed, and <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> by week of the delivery date to see how many stems to order for the week ahead. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of profit by design shows which arrangements earn the most for the time they take.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing from last season&#39;s stem costs.</strong> Update the Stems table whenever you buy.</li>
+<li><strong>Leaving out wastage.</strong> Stems you throw away are part of the cost of the ones you sell.</li>
+<li><strong>Giving away design time.</strong> A large arrangement can take an hour; put it on the price.</li>
+<li><strong>Event orders with no deposit.</strong> Flowers are bought days ahead and cannot be returned.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I cost a flower arrangement by stem in Excel?</h3>
+<p>Keep a Stems table with the cost per stem, list each design&#39;s stems in a Recipes table, look up the cost with XLOOKUP and add wastage. In the example 28 of stems plus 10% wastage is 30.80.</p>
+<h3>How do florists use a 3 times markup?</h3>
+<p>Multiply the flowers cost by 3, then add sundries at their own markup, labour and delivery. Here 30.80 x 3 = 92.40, plus 20 of sundries, 15 labour and 15 delivery: 142.40 before tax. That price gives a 55.20% margin once labour and delivery costs are counted.</p>
+<h3>What is cost of goods for a bouquet?</h3>
+<p>Flowers, sundries and the container as a share of the price before tax. In the example (30.80 + 10) / 142.40 = 28.65%. Track it by design to see which ones need re-pricing when stem costs rise.</p>
+<h3>How do I fit an arrangement to a customer budget?</h3>
+<p>Remove tax from the budget, subtract sundries, labour and delivery, and divide what is left by the retail price of an average stem. For 120 with 10% tax that is 59.09 / 3.42 = 17 stems of the example mix.</p>
+
+<h2>Cost a design in seconds</h2>
+<p>For a quick costing, use the free <a href="../tools/flower-arrangement-stem-cost-price-calculator.html">Flower Arrangement Stem Cost and Price Calculator</a>. To keep stem costings, orders, event deposits and profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="florist">Florist Order Tracker: Stem Costing, Event Deposits &amp; Profit</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The shop, stem prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-cakes-bakes-recipe-costing-excel.html">how to price cakes and bakes with recipe costing in Excel</a>, <a href="customer-order-tracker-excel-deposits-balances.html">a customer order tracker with deposits and balances</a>, <a href="wedding-budget-spreadsheet-excel-payments-rsvp-tracker.html">a wedding budget spreadsheet</a>, the <a href="../tools/wedding-budget-calculator.html">wedding budget calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
