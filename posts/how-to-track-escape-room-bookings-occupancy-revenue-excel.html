@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Escape Room Bookings, Occupancy and Revenue in Excel</title>
+<meta name="description" content="Track escape room bookings in Excel: sessions after resets, occupancy, revenue per room hour, staff cost %, profit, break-even occupancy and room payback.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-escape-room-bookings-occupancy-revenue-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Escape Room Bookings, Occupancy and Revenue in Excel | JH Labs">
+<meta property="og:description" content="Track escape room bookings in Excel: sessions after resets, occupancy, revenue per room hour, staff cost %, profit, break-even occupancy and room payback.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-escape-room-bookings-occupancy-revenue-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Escape Room Bookings, Occupancy and Revenue in Excel",
+ "description": "Track escape room bookings in Excel: sessions after resets, occupancy, revenue per room hour, staff cost %, profit, break-even occupancy and room payback.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-escape-room-bookings-occupancy-revenue-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I count group size and price per player?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Record players on each booking and the price actually charged per player, since many rooms charge less per head for bigger groups. Then =AVERAGEIFS(Bookings[Players],Bookings[Week],WeekStart) gives the average group and =SUMIFS(Bookings[Revenue],Bookings[Week],WeekStart)/Sold the average booking value. In the example 4 players at 35 is 140 a booking."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show occupancy by time slot?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a Slot column with the start time and build a grid of days down the side and slots across the top, with =COUNTIFS(Bookings[Day],$A2,Bookings[Slot],B$1,Bookings[Status],\"Played\") divided by the number of rooms and weeks. Colour it with conditional formatting to see which slots to discount or close."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should gift vouchers count as revenue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count a voucher when it is redeemed for a game, not when it is sold, so occupancy and revenue per room hour match the sessions played. Keep sold-but-unused vouchers on a separate Vouchers table so you can see how much is owed in games. How they are treated for tax is a question for your accountant."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a good occupancy for an escape room?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Compare it with your own break-even rather than an outside figure. In the example the break-even is 32.42% and the rooms sell 45%, a monthly profit of 10,598. Each extra percentage point is 1.44 sessions a week, about 6.24 sessions and 842.40 of profit a month at 135 per session after costs."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Escape Room Bookings, Occupancy and Revenue in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>An escape room sells time slots, and an empty slot can never be sold again. The numbers that matter are how many sessions the rooms can run, how many actually sell, how much each one brings in and what the staff, rent and games cost whether the rooms are full or not. A small Excel workbook with a Slots sheet, a Bookings log and a Month summary turns those into occupancy, revenue per room hour, profit and the occupancy you need to break even.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/escape-room-occupancy-revenue-calculator.html">Escape Room Occupancy and Revenue Calculator</a> shows sessions available and sold, revenue per week and month, revenue per available room hour, staff cost %, monthly profit, break-even occupancy and payback for a new room.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Rooms</td><td>3</td></tr>
+<tr><td>Game and reset</td><td>60 + 15 minutes</td></tr>
+<tr><td>Open</td><td>10 hours a day, 6 days a week</td></tr>
+<tr><td>Bookings</td><td>4 players at 35 each, 45% of sessions sold</td></tr>
+<tr><td>Cost per booking</td><td>5 (card fees, cleaning, broken props)</td></tr>
+<tr><td>Staff</td><td>20 game-host hours a day at 28</td></tr>
+<tr><td>Rent and fixed costs</td><td>9,000 a month</td></tr>
+<tr><td>Game build</td><td>30,000 per room, expected to last 24 months</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: sessions available</h2>
+<p>Each game needs its own time plus the reset: relocking, resetting props and briefing the next group. Use <a href="excel-rounding-round-roundup-mround-ceiling.html">ROUNDDOWN</a>, because a part-slot cannot be sold:</p>
+<pre><code>Slot minutes:     =GameMinutes+ResetMinutes
+Sessions per day: =ROUNDDOWN(OpenHours*60/SlotMinutes,0)
+Available a week: =Rooms*SessionsPerDay*DaysOpen</code></pre>
+<p>60 + 15 = <strong>75-minute slots</strong>; 600 &divide; 75 = <strong>8 sessions</strong> a room a day, and 3 &times; 8 &times; 6 = <strong>144 sessions available</strong> a week. Cutting the reset to 10 minutes would not add a slot here (600 &divide; 70 = 8.57, still 8), which is worth knowing before rushing the staff.</p>
+
+<h2>Step 2: a Bookings log</h2>
+<p>Record each booking in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Bookings with the date, start time, room, players, price per player and status. Add the revenue and a Week column:</p>
+<pre><code>Revenue:     =[@Players]*[@[Price per player]]
+Week:        =[@Date]-WEEKDAY([@Date],2)+1
+Sold:        =COUNTIFS(Bookings[Week],WeekStart,Bookings[Status],"Played")
+Occupancy:   =Sold/AvailableWeek</code></pre>
+<p>WEEKDAY(&hellip;,2) counts Monday as 1, so every date maps to the Monday of its week; see <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a>. In the example 45% of 144 is <strong>64.8 sessions</strong> a week on average. The same COUNTIFS with a Room column or a start-time column shows which games and which slots fill: weekend evenings may run near full while weekday afternoons sit empty.</p>
+
+<h2>Step 3: revenue and revenue per room hour</h2>
+<pre><code>Revenue per week:   =SUMIFS(Bookings[Revenue],Bookings[Week],WeekStart)
+Revenue per month:  =RevenueWeek*52/12
+Per room hour:      =RevenueWeek/(Rooms*OpenHours*DaysOpen)</code></pre>
+<p>Four players at 35 is 140 a booking, so 64.8 sessions bring in <strong>9,072 a week</strong> and 9,072 &times; 52 &divide; 12 = <strong>39,312 a month</strong>. The rooms are open 3 &times; 10 &times; 6 = 180 room hours a week, so revenue per available room hour is <strong>50.40</strong>. That single number moves with the price, the group size, the occupancy and the slot length, which makes it a good one to watch month to month, like RevPAR for a hotel (see <a href="occupancy-rate-adr-revpar-formula.html">occupancy, ADR and RevPAR</a>).</p>
+
+<h2>Step 4: staff and monthly profit</h2>
+<pre><code>Staff per week:  =StaffHours*StaffRate*DaysOpen
+Staff cost %:    =StaffWeek/RevenueWeek
+Build per month: =Rooms*BuildCost/LifeMonths
+Monthly profit:  =RevenueMonth-Sold*CostPerBooking*52/12-StaffWeek*52/12-FixedMonthly-BuildMonth</code></pre>
+<p>Hosts cost 20 &times; 28 &times; 6 = <strong>3,360</strong> a week, <strong>37.04%</strong> of revenue and 14,560 a month. Costs per booking come to 1,404 a month. Spreading three 30,000 games over 24 months is 3,750 a month: games go stale and need replacing, so treat the build as a cost of every month it runs. The <strong>monthly profit is 39,312 &minus; 1,404 &minus; 14,560 &minus; 9,000 &minus; 3,750 = 10,598</strong>, 26.96% of revenue.</p>
+
+<h2>Step 5: break-even occupancy</h2>
+<pre><code>Available a month: =AvailableWeek*52/12
+Per session:       =Players*PricePerPlayer-CostPerBooking
+Break-even:        =(StaffMonth+FixedMonthly+BuildMonth)/(AvailableMonth*PerSession)</code></pre>
+<p>Staff, rent and build costs are 27,310 a month. A fully booked month is 144 &times; 52 &divide; 12 = 624 sessions at 140 &minus; 5 = 135 each, 84,240. 27,310 &divide; 84,240 = <strong>32.42%</strong> break-even occupancy, about 46.7 sessions a week, against the 45% the example sells. If the hosts' hours rise in busy weeks, put that into the staff line for those weeks and the break-even moves with it.</p>
+
+<h2>Step 6: payback for a new room</h2>
+<pre><code>Profit before build: =MonthlyProfit+BuildMonth
+Share per room:      =ProfitBeforeBuild/Rooms
+Payback months:      =BuildCost/SharePerRoom</code></pre>
+<p>Before build costs the business makes 10,598 + 3,750 = 14,348 a month, 4,782.67 a room. A new 30,000 room selling as well as the others would pay back in about <strong>6.27 months</strong>. That is a best case: it assumes no extra hosts or rent and that the new game does not take bookings from the existing ones. Check it against the expected life of 24 months: a payback close to the game's life leaves little profit.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Occupancy against opening hours, not slots.</strong> Count sessions that could really be sold after resets.</li>
+<li><strong>Ignoring the game build.</strong> Rooms need refreshing; spread the cost over their expected life.</li>
+<li><strong>One average for every slot.</strong> Price and staff by day and time, and track occupancy the same way.</li>
+<li><strong>Counting no-shows as sold.</strong> Keep a status column so played, cancelled and no-show bookings are separate.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I count group size and price per player?</h3>
+<p>Record players on each booking and the price actually charged per player, since many rooms charge less per head for bigger groups. Then =AVERAGEIFS(Bookings[Players],Bookings[Week],WeekStart) gives the average group and =SUMIFS(Bookings[Revenue],Bookings[Week],WeekStart)/Sold the average booking value. In the example 4 players at 35 is 140 a booking.</p>
+<h3>How do I show occupancy by time slot?</h3>
+<p>Add a Slot column with the start time and build a grid of days down the side and slots across the top, with =COUNTIFS(Bookings[Day],$A2,Bookings[Slot],B$1,Bookings[Status],"Played") divided by the number of rooms and weeks. Colour it with conditional formatting to see which slots to discount or close.</p>
+<h3>Should gift vouchers count as revenue?</h3>
+<p>Count a voucher when it is redeemed for a game, not when it is sold, so occupancy and revenue per room hour match the sessions played. Keep sold-but-unused vouchers on a separate Vouchers table so you can see how much is owed in games. How they are treated for tax is a question for your accountant.</p>
+<h3>What is a good occupancy for an escape room?</h3>
+<p>Compare it with your own break-even rather than an outside figure. In the example the break-even is 32.42% and the rooms sell 45%, a monthly profit of 10,598. Each extra percentage point is 1.44 sessions a week, about 6.24 sessions and 842.40 of profit a month at 135 per session after costs.</p>
+
+<h2>Check your rooms in seconds</h2>
+<p>For a quick estimate, use the free <a href="../tools/escape-room-occupancy-revenue-calculator.html">Escape Room Occupancy and Revenue Calculator</a>. To keep bookings, players, occupancy by room and slot, and revenue in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="escape">Escape Room Bookings, Game Occupancy &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The rooms, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-coworking-space-members-desks-revenue-excel.html">how to track coworking members, desks and revenue in Excel</a>, <a href="how-to-track-yoga-studio-classes-passes-attendance-excel.html">how to track yoga studio classes and attendance in Excel</a>, <a href="how-to-track-restaurant-labour-cost-percentage-excel.html">how to track labour cost percentage in Excel</a>, the <a href="../tools/coworking-space-revenue-occupancy-calculator.html">coworking space occupancy calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

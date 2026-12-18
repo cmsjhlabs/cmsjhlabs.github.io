@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room Occupancy and Revenue Calculator</title>
+<meta name="description" content="Free escape room calculator: sessions available and sold, revenue per week and room hour, staff cost %, monthly profit, break-even occupancy and room payback.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/escape-room-occupancy-revenue-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Escape Room Occupancy and Revenue Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free escape room calculator: sessions available and sold, revenue per week and room hour, staff cost %, monthly profit, break-even occupancy and room payback.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/escape-room-occupancy-revenue-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Escape Room Occupancy and Revenue Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/escape-room-occupancy-revenue-calculator.html",
+ "description": "Free escape room calculator: sessions available and sold, revenue per week and room hour, staff cost %, monthly profit, break-even occupancy and room payback.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate escape room occupancy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the sessions sold by the sessions available. Three rooms with 75-minute slots (a 60-minute game and 15 minutes to reset) fit 8 sessions each in a 10-hour day, so 6 days give 3 x 8 x 6 = 144 sessions a week. Selling 64.8 of them on average is 45% occupancy. Weekday daytime slots usually sell far less than weekend evenings, so track occupancy by day and time too."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is revenue per available room hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the weekly revenue divided by the hours your rooms are open, whether or not they are booked, so it combines price, group size and occupancy in one number. In the example 9,072 / (3 rooms x 10 hours x 6 days) = 50.40. Raising the price, filling more slots or shortening the reset all raise it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What occupancy does an escape room need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the monthly costs that do not depend on bookings (staff 14,560, rent and fixed costs 9,000 and game build costs of 3,750 here: 27,310) and divide by what a fully booked month would bring in after the cost per booking: 624 sessions x 135 = 84,240. 27,310 / 84,240 = 32.42% occupancy, against the 45% in the example."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does a new escape room take to pay back?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the build cost by the profit the room adds each month. If a new room sells like the existing ones, its share of profit before build costs is 14,348 / 3 = 4,782.67 a month, so a 30,000 build pays back in about 6.27 months. If it needs more staff hours, sells less at first or the games already fill the hosts' time, the payback is longer."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Escape Room Occupancy and Revenue Calculator</h1>
+<p>See how many escape room sessions you can sell, what they bring in and the occupancy you need to break even. Enter the number of rooms, the game length and reset time, opening hours and days, the average players per booking and price per player, your occupancy and cost per booking, then staff hours and cost, rent and fixed costs, and the build cost and expected life of a game. The calculator shows sessions available and sold per week, revenue per week and month, revenue per available room hour, staff cost %, monthly profit, break-even occupancy and the payback months for a new room. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Escape room occupancy and revenue calculator">
+<h3>1. Rooms and opening hours</h3>
+<div class="grid2">
+<div><label for="rooms">Rooms (games)</label><input id="rooms" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="gameMinutes">Game length (minutes)</label><input id="gameMinutes" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="resetMinutes">Reset and briefing time (minutes)</label><input id="resetMinutes" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="openHours">Opening hours per day</label><input id="openHours" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="daysPerWeek">Days open per week</label><input id="daysPerWeek" type="number" min="0" step="1" inputmode="numeric" value=""></div>
+</div>
+<h3>2. Bookings</h3>
+<div class="grid2">
+<div><label for="players">Average players per booking</label><input id="players" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="pricePerPlayer">Price per player</label><input id="pricePerPlayer" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="occupancyPct">Occupancy: sessions sold (%)</label><input id="occupancyPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="varCostPerBooking">Cost per booking (card fees, cleaning, props)</label><input id="varCostPerBooking" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Staff and fixed costs</h3>
+<div class="grid2">
+<div><label for="staffHours">Staff hours per day (all game hosts)</label><input id="staffHours" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="staffRate">Staff cost per hour</label><input id="staffRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fixedMonthly">Rent and fixed costs per month</label><input id="fixedMonthly" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="buildCost">Game build cost per room</label><input id="buildCost" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="lifeMonths">Expected game life (months)</label><input id="lifeMonths" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oSessions">-</b><span id="lSessions">Sessions sold per week</span></div>
+<div><b id="oRevenue">-</b><span id="lRevenue">Revenue per month</span></div>
+<div><b id="oRoomHour">-</b><span id="lRoomHour">Revenue per available room hour</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Monthly profit</span></div>
+<div><b id="oBreak">-</b><span id="lBreak">Break-even occupancy</span></div>
+<div><b id="oPayback">-</b><span id="lPayback">Payback for a new room</span></div>
+</div>
+<div class="rows"><table id="mtbl"><thead><tr><th>Month</th><th>Detail</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Slot</strong> = game minutes + reset minutes. <strong>Sessions per room per day</strong> = opening minutes &divide; slot, rounded down. <strong>Sessions available per week</strong> = rooms &times; sessions per room per day &times; days open.</li>
+<li><strong>Sessions sold</strong> = available &times; occupancy %. <strong>Revenue per week</strong> = sessions sold &times; players per booking &times; price per player; per month = per week &times; 52 &divide; 12.</li>
+<li><strong>Revenue per available room hour</strong> = weekly revenue &divide; (rooms &times; opening hours &times; days). <strong>Staff cost %</strong> = staff hours &times; rate &times; days &divide; weekly revenue.</li>
+<li><strong>Monthly profit</strong> = revenue &minus; cost per booking &minus; staff &minus; rent and fixed costs &minus; rooms &times; build cost &divide; game life in months.</li>
+<li><strong>Break-even occupancy</strong> = (staff + fixed + build costs per month) &divide; (sessions available per month &times; (revenue &minus; cost per booking)). <strong>Payback for a new room</strong> = build cost &divide; one room's share of monthly profit before build costs.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Three rooms with 60-minute games and 15 minutes to reset use <strong>75-minute slots</strong>, so 10 opening hours fit 600 &divide; 75 = 8 sessions a room a day, and 6 days a week give <strong>144 sessions available</strong>. At 45% occupancy, <strong>64.8 sessions sell</strong> each week. Four players at 35 is 140 a booking, so revenue is <strong>9,072 a week</strong> and 9,072 &times; 52 &divide; 12 = <strong>39,312 a month</strong>, or <strong>50.40 per available room hour</strong> (9,072 &divide; 180). Game hosts work 20 hours a day at 28, 3,360 a week or 37.04% of revenue: 14,560 a month. Costs per booking of 5 are 1,404 a month, rent and fixed costs 9,000, and three 30,000 games written off over 24 months 3,750. The <strong>monthly profit is 10,598</strong>. Staff, fixed and build costs of 27,310 a month, divided by 624 sessions available a month at 135 each after the cost per booking, give a <strong>break-even occupancy of 32.42%</strong>. Before build costs the business makes 14,348 a month, 4,782.67 a room, so a new 30,000 room would pay back in about <strong>6.27 months</strong> if it sold as well as the others.</p>
+<p class="meta">This is an estimate for planning, not financial or tax advice. Tax, discounts, gift vouchers, private-event pricing and seasonal swings are not modelled; the payback assumes no extra staff or rent for a new room. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log bookings, players and revenue by room and see occupancy each week in a workbook, read <a href="../posts/how-to-track-escape-room-bookings-occupancy-revenue-excel.html">how to track escape room bookings, occupancy and revenue in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate escape room occupancy?</h3>
+<p>Divide the sessions sold by the sessions available. Three rooms with 75-minute slots (a 60-minute game and 15 minutes to reset) fit 8 sessions each in a 10-hour day, so 6 days give 3 x 8 x 6 = 144 sessions a week. Selling 64.8 of them on average is 45% occupancy. Weekday daytime slots usually sell far less than weekend evenings, so track occupancy by day and time too.</p>
+<h3>What is revenue per available room hour?</h3>
+<p>It is the weekly revenue divided by the hours your rooms are open, whether or not they are booked, so it combines price, group size and occupancy in one number. In the example 9,072 / (3 rooms x 10 hours x 6 days) = 50.40. Raising the price, filling more slots or shortening the reset all raise it.</p>
+<h3>What occupancy does an escape room need to break even?</h3>
+<p>Add up the monthly costs that do not depend on bookings (staff 14,560, rent and fixed costs 9,000 and game build costs of 3,750 here: 27,310) and divide by what a fully booked month would bring in after the cost per booking: 624 sessions x 135 = 84,240. 27,310 / 84,240 = 32.42% occupancy, against the 45% in the example.</p>
+<h3>How long does a new escape room take to pay back?</h3>
+<p>Divide the build cost by the profit the room adds each month. If a new room sells like the existing ones, its share of profit before build costs is 14,348 / 3 = 4,782.67 a month, so a 30,000 build pays back in about 6.27 months. If it needs more staff hours, sells less at first or the games already fill the hosts' time, the payback is longer.</p>
+<p>To keep escape room bookings, players, occupancy by room and time slot and revenue in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="escape">Escape Room Bookings, Game Occupancy &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-escape-room-bookings-occupancy-revenue-excel.html">how to track escape room bookings, occupancy and revenue in Excel</a>, <a href="../posts/occupancy-rate-adr-revpar-formula.html">occupancy rate, ADR and RevPAR formulas</a>, the <a href="coworking-space-revenue-occupancy-calculator.html">coworking space revenue and occupancy calculator</a>, the <a href="yoga-studio-class-pass-price-calculator.html">yoga studio class pass price calculator</a>, the <a href="restaurant-labour-cost-percentage-calculator.html">labour cost percentage calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="escape-room-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=EscapeRoomCalc,D=C.DEFAULTS,IDS=['rooms','gameMinutes','resetMinutes','openHours','daysPerWeek','players','pricePerPlayer','occupancyPct','varCostPerBooking','staffHours','staffRate','fixedMonthly','buildCost','lifeMonths'],OUT=['oSessions','oRevenue','oRoomHour','oProfit','oBreak','oPayback'];
+var LBL={rooms:'the rooms (a whole number, 1 or more)',gameMinutes:'the game length (above 0)',resetMinutes:'the reset time',openHours:'the opening hours (at least one game and reset must fit in a day)',daysPerWeek:'the days open (1 to 7)',players:'the players per booking (above 0)',pricePerPlayer:'the price per player',occupancyPct:'the occupancy (0 to 100%)',varCostPerBooking:'the cost per booking',staffHours:'the staff hours',staffRate:'the staff cost',fixedMonthly:'the fixed costs',buildCost:'the build cost',lifeMonths:'the game life (above 0 when there is a build cost)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function update(){var r=C.calculate(read()),mb=$('mtbl').tBodies[0],mf=$('mtbl').tFoot;mb.innerHTML='';mf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+$('oSessions').textContent=q(r.sessionsSold);$('lSessions').textContent='Sessions sold per week, of '+q(r.sessionsAvailable)+' available ('+r.sessionsPerRoomDay+' a room a day, '+q(r.slotMinutes)+'-minute slots)';
+$('oRevenue').textContent=m(r.revenueMonth);$('lRevenue').textContent='Revenue per month ('+m(r.revenueWeek)+' a week, '+m(r.revenuePerBooking)+' a booking)';
+$('oRoomHour').textContent=m(r.revenuePerRoomHour);$('lRoomHour').textContent='Revenue per available room hour ('+m(r.revenuePerSessionAvailable)+' per available session)';
+$('oProfit').textContent=m(r.monthlyProfit);$('lProfit').textContent=(r.isLoss?'Monthly loss (':'Monthly profit (')+pc(r.marginPct)+' of revenue; staff '+pc(r.staffPct)+')';
+$('oBreak').textContent=pc(r.breakEvenOccupancyPct);$('lBreak').textContent=r.breakEvenOccupancyPct==null?'Break-even occupancy':'Break-even occupancy (about '+q(r.breakEvenSessionsWeek)+' sessions a week; you sell '+q(v.occupancyPct)+'%)';
+$('oPayback').textContent=r.paybackMonths==null?'-':q(r.paybackMonths)+' months';$('lPayback').textContent=r.paybackMonths==null?'Payback for a new room (needs a build cost and a profit before build costs)':'Payback for a new room ('+m(v.buildCost)+' over one room\'s share of profit, '+m(r.profitBeforeBuild/v.rooms)+' a month)';
+row(mb,['Revenue',q(r.sessionsSold)+' sessions a week x '+m(r.revenuePerBooking)+' x 52 / 12',m(r.revenueMonth)]);
+row(mb,['Cost per booking',m(v.varCostPerBooking)+' a booking',m(-r.variableMonth)]);
+row(mb,['Staff',q(v.staffHours)+' h a day x '+m(v.staffRate)+' x '+q(v.daysPerWeek)+' days x 52 / 12',m(-r.staffMonth)]);
+row(mb,['Rent and fixed costs','',m(-r.fixedMonthly)]);
+row(mb,['Game build costs',q(v.rooms)+' x '+m(v.buildCost)+' over '+q(v.lifeMonths)+' months',m(-r.buildMonth)]);
+row(mf,['Monthly profit','profit before build costs '+m(r.profitBeforeBuild),m(r.monthlyProfit)],true);
+$('note').textContent=(r.idleMinutesPerDay>0?q(r.idleMinutesPerDay)+' minutes a day per room are too short for another game. ':'')+(r.breakEvenOver100?'Even a fully booked week does not cover the costs at these prices. ':'')+(r.paybackBeyondLife?'The payback is longer than the expected game life. ':'')+'The payback assumes a new room sells at the same occupancy with no extra staff or rent. These are estimates from the figures you entered.'}
+$('reset').onclick=function(){IDS.forEach(function(k){$(k).value=D[k]});update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);$('reset').onclick();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike Service Pricing and Mechanic Efficiency Calculator</title>
+<meta name="description" content="Free bike service pricing calculator: packages, parts markup, mechanic hours, efficiency and utilisation, revenue per job, monthly profit and break-even jobs.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/bike-service-pricing-mechanic-efficiency-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Bike Service Pricing and Mechanic Efficiency Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free bike service pricing calculator: packages, parts markup, mechanic hours, efficiency and utilisation, revenue per job, monthly profit and break-even jobs.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/bike-service-pricing-mechanic-efficiency-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Bike Service Pricing and Mechanic Efficiency Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/bike-service-pricing-mechanic-efficiency-calculator.html",
+ "description": "Free bike service pricing calculator: packages, parts markup, mechanic hours, efficiency and utilisation, revenue per job, monthly profit and break-even jobs.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price a bike service?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start from the standard time the service should take and your labour rate, then add parts at a markup. A 45-minute basic service at a 90 labour rate would be 67.50 of labour; the example charges 80, which is 106.67 a standard hour. With 10 of parts at a 40% markup the customer pays 80 + 14 = 94. Compare the price with what the minutes really cost you, not only with other shops."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is mechanic efficiency and how is it measured?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Efficiency compares the time a job is priced on with the time it takes. A basic service priced on 45 minutes that takes 50 is 45 / 50 = 90% efficient. Across the example week the jobs are priced on 1,465 minutes and take 1,625, so the workshop is 90.15% efficient: about 2.7 hours a week of unpaid labour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between utilisation and efficiency?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Utilisation is how much of the paid time is spent on jobs; efficiency is how fast the jobs are done against the standard. In the example 27.08 of 38 paid hours go on jobs, 71.27% utilisation, and the rest goes on sales, builds, cleaning and waiting for work. Standard hours sold divided by paid hours (24.42 / 38 = 64.25%) combines both."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many service jobs a week does a workshop need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the weekly costs that do not change with jobs by what each job brings in after parts. Here fixed costs are 3,000 a month, 692.31 a week, plus 1,216 of mechanic pay: 1,908.31. Each job brings in 71.35 after parts at this mix, so 1,908.31 / 71.35 = about 26.75 jobs a week. The example does 37."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Bike Service Pricing and Mechanic Efficiency Calculator</h1>
+<p>Price bike servicing and see how hard the workshop is really working. Enter up to 4 service packages, each with its labour price, the standard minutes you price it on, the minutes jobs actually take, jobs per week and parts cost per job. Add the parts markup, your labour rate, the mechanic cost per hour and paid hours, and the workshop rent and fixed costs. The calculator shows labour revenue, parts margin, revenue per job, mechanic utilisation and efficiency, monthly profit, break-even jobs per week and package prices for a target labour margin. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Bike service pricing and mechanic efficiency calculator">
+<h3>1. Service packages (up to 4)</h3>
+<p class="meta">Price = the labour price of the package, before parts. Leave a price blank to charge the standard minutes at your labour rate, and actual minutes blank if jobs take the standard time. Leave a row empty to skip it.</p>
+<div class="rows"><table id="pkgs"><thead><tr><th>Package</th><th>Labour price</th><th>Standard minutes</th><th>Actual minutes</th><th>Jobs per week</th><th>Parts cost per job</th></tr></thead><tbody></tbody></table></div>
+<h3>2. Rates, mechanics and fixed costs</h3>
+<div class="grid2">
+<div><label for="labourRate">Labour rate per hour (for blank prices)</label><input id="labourRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="partsMarkupPct">Parts markup (%)</label><input id="partsMarkupPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="mechCost">Mechanic cost per hour (pay and on-costs)</label><input id="mechCost" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="paidHours">Mechanic paid hours per week (all mechanics)</label><input id="paidHours" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fixedMonthly">Workshop rent and fixed costs per month</label><input id="fixedMonthly" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="targetMarginPct">Target labour margin (%)</label><input id="targetMarginPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="clear">Clear packages</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oLabour">-</b><span id="lLabour">Labour revenue per week</span></div>
+<div><b id="oParts">-</b><span id="lParts">Parts margin per week</span></div>
+<div><b id="oPerJob">-</b><span id="lPerJob">Revenue per job</span></div>
+<div><b id="oUtil">-</b><span id="lUtil">Mechanic utilisation</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Monthly profit</span></div>
+<div><b id="oBreak">-</b><span id="lBreak">Break-even jobs per week</span></div>
+</div>
+<div class="rows"><table id="ptbl"><thead><tr><th>Package</th><th>Jobs</th><th>Labour price</th><th>Parts sold</th><th>Revenue per job</th><th>Labour per actual hour</th><th>Efficiency</th><th>Price for target margin</th></tr></thead><tbody></tbody></table></div>
+<div class="rows"><table id="wtbl"><thead><tr><th>Week</th><th>Detail</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Labour revenue</strong> = jobs &times; labour price for each package (a blank price = standard minutes &divide; 60 &times; labour rate). <strong>Parts sold</strong> = parts cost &times; (1 + markup %); <strong>parts margin</strong> = parts sold &minus; parts cost.</li>
+<li><strong>Revenue per job</strong> = (labour revenue + parts sold) &divide; jobs.</li>
+<li><strong>Efficiency</strong> = standard minutes &divide; actual minutes. <strong>Utilisation</strong> = actual hours on jobs &divide; paid hours.</li>
+<li><strong>Labour margin</strong> = (labour revenue &minus; paid hours &times; mechanic cost) &divide; labour revenue. <strong>Monthly profit</strong> = (labour revenue + parts margin &minus; mechanic cost) &times; 52 &divide; 12 &minus; fixed costs.</li>
+<li><strong>Break-even jobs per week</strong> = (fixed costs per week + mechanic cost) &divide; (labour + parts margin per job), at the same mix of jobs. <strong>Price for a target margin</strong> scales every package price so labour revenue = mechanic cost &divide; (1 &minus; target %).</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A week of 12 <strong>basic services</strong> at 80, 6 <strong>full services</strong> at 160, 15 <strong>puncture repairs</strong> at 20 and 4 <strong>brake bleeds</strong> with no set price, charged at 40 minutes of the 90 labour rate = 60: <strong>37 jobs</strong> and <strong>2,460</strong> of labour. Parts cost 450 and sell at a 40% markup for 630, a parts margin of <strong>180</strong>, so revenue per job is 3,090 &divide; 37 = <strong>83.51</strong>. The jobs are priced on 1,465 standard minutes (24.42 hours) but take 1,625 minutes (27.08 hours): <strong>90.15% efficiency</strong>, and 27.08 of 38 paid hours is <strong>71.27% utilisation</strong>. The mechanic costs 38 &times; 32 = 1,216 a week, a 50.57% labour margin. The week makes 2,460 + 180 &minus; 1,216 = 1,424, or 6,170.67 a month, and after 3,000 of rent and fixed costs the <strong>monthly profit is 3,170.67</strong>. Each job brings in 71.35 after parts, so the workshop breaks even at about <strong>26.75 jobs a week</strong>. For a 60% labour margin, labour would need to be 1,216 &divide; 0.4 = 3,040, so every price rises by 23.58%: the basic service to 98.86.</p>
+<p class="meta">This is an estimate for pricing and planning, not financial or tax advice. Tax, bike sales and owner pay are not included; the fixed costs are whatever share of rent and overheads you give the workshop. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log repair jobs, parts and mechanic hours week by week in a workbook, read <a href="../posts/how-to-track-bike-repair-jobs-parts-mechanic-hours-excel.html">how to track bike repair jobs, parts and mechanic hours in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I price a bike service?</h3>
+<p>Start from the standard time the service should take and your labour rate, then add parts at a markup. A 45-minute basic service at a 90 labour rate would be 67.50 of labour; the example charges 80, which is 106.67 a standard hour. With 10 of parts at a 40% markup the customer pays 80 + 14 = 94. Compare the price with what the minutes really cost you, not only with other shops.</p>
+<h3>What is mechanic efficiency and how is it measured?</h3>
+<p>Efficiency compares the time a job is priced on with the time it takes. A basic service priced on 45 minutes that takes 50 is 45 / 50 = 90% efficient. Across the example week the jobs are priced on 1,465 minutes and take 1,625, so the workshop is 90.15% efficient: about 2.7 hours a week of unpaid labour.</p>
+<h3>What is the difference between utilisation and efficiency?</h3>
+<p>Utilisation is how much of the paid time is spent on jobs; efficiency is how fast the jobs are done against the standard. In the example 27.08 of 38 paid hours go on jobs, 71.27% utilisation, and the rest goes on sales, builds, cleaning and waiting for work. Standard hours sold divided by paid hours (24.42 / 38 = 64.25%) combines both.</p>
+<h3>How many service jobs a week does a workshop need to break even?</h3>
+<p>Divide the weekly costs that do not change with jobs by what each job brings in after parts. Here fixed costs are 3,000 a month, 692.31 a week, plus 1,216 of mechanic pay: 1,908.31. Each job brings in 71.35 after parts at this mix, so 1,908.31 / 71.35 = about 26.75 jobs a week. The example does 37.</p>
+<p>To keep bike repair jobs, service packages, parts used and mechanic hours in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="bike">Bike Shop Repairs, Service Jobs, Parts &amp; Mechanic Hours Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-bike-repair-jobs-parts-mechanic-hours-excel.html">how to track bike repair jobs, parts and mechanic hours in Excel</a>, <a href="../posts/how-to-track-auto-repair-jobs-profit-excel.html">how to track auto repair jobs and profit in Excel</a>, the <a href="auto-repair-job-quote-calculator.html">auto repair job quote calculator</a>, the <a href="hvac-plumbing-job-price-technician-profit-calculator.html">HVAC and plumbing job price calculator</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="bike-service-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=BikeServiceCalc,D=C.DEFAULTS,IDS=['labourRate','partsMarkupPct','mechCost','paidHours','fixedMonthly','targetMarginPct'],OUT=['oLabour','oParts','oPerJob','oUtil','oProfit','oBreak'];
+var SC=[['pn','text','name','name'],['pp','number','labour price','price'],['ps','number','standard minutes','std'],['pa','number','actual minutes','actual'],['pj','number','jobs per week','jobs'],['pc','number','parts cost per job','parts']];
+var LBL={packages:'the packages (at least one with jobs per week)',labourRate:'the labour rate',partsMarkupPct:'the parts markup (0 to 1000%)',mechCost:'the mechanic cost per hour',paidHours:'the paid hours (above 0)',fixedMonthly:'the fixed costs',targetMarginPct:'the target margin (0 to 99%)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+(function(){var tb=$('pkgs').tBodies[0];for(var i=0;i<C.MAX_PACKAGES;i++){var tr=document.createElement('tr');SC.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.type=x[1];
+if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}else inp.autocomplete='off';
+inp.id=x[0]+i;inp.setAttribute('aria-label','Package '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}})();
+function read(){var o={packages:[]};for(var i=0;i<C.MAX_PACKAGES;i++){var x={};SC.forEach(function(c){x[c[3]]=$(c[0]+i).value});o.packages.push(x)}IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function errText(e){if(/^package\d/.test(e))return 'package row '+e.slice(7)+' (standard and actual minutes above 0, jobs, price and parts of 0 or more)';return LBL[e]}
+function update(){var r=C.calculate(read()),pb=$('ptbl').tBodies[0],wb=$('wtbl').tBodies[0],wf=$('wtbl').tFoot;pb.innerHTML='';wb.innerHTML='';wf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(errText).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+$('oLabour').textContent=m(r.labourRevenue);$('lLabour').textContent='Labour revenue per week ('+q(r.jobs)+' jobs, labour margin '+pc(r.labourMarginPct)+')';
+$('oParts').textContent=m(r.partsMargin);$('lParts').textContent='Parts margin per week ('+m(r.partsSales)+' of parts sold, '+pc(r.partsMarginPct)+' margin)';
+$('oPerJob').textContent=m(r.revenuePerJob);$('lPerJob').textContent='Revenue per job, labour and parts ('+m(r.contributionPerJob)+' after parts cost)';
+$('oUtil').textContent=pc(r.utilisationPct);$('lUtil').textContent='Mechanic utilisation ('+q(r.actualHours)+' of '+q(v.paidHours)+' paid hours on jobs; efficiency '+pc(r.efficiencyPct)+')';
+$('oProfit').textContent=m(r.monthlyProfit);$('lProfit').textContent=(r.isLoss?'Monthly loss (':'Monthly profit (')+m(r.monthlyGross)+' gross less '+m(v.fixedMonthly)+' fixed)';
+$('oBreak').textContent=q(r.breakEvenJobs);$('lBreak').textContent=r.breakEvenJobs==null?'Break-even jobs per week':'Break-even jobs per week (about '+r.breakEvenJobsWhole+' at this mix; you do '+q(r.jobs)+')';
+r.rows.forEach(function(x){row(pb,[x.name+(x.priceAtRate?' (at labour rate)':''),q(x.jobs),m(x.price),m(x.partsSales),m(x.revenuePerJob),m(x.ratePerActualHour),pc(x.efficiencyPct),m(x.targetPrice)])});
+row(wb,['Labour revenue',q(r.stdHours)+' standard hours sold, '+m(r.labourPerSoldHour)+' an hour',m(r.labourRevenue)]);
+row(wb,['Parts sold','cost '+m(r.partsCost)+' plus '+q(v.partsMarkupPct)+'% markup',m(r.partsSales)]);
+row(wb,['Parts cost','',m(-r.partsCost)]);
+row(wb,['Mechanic cost',q(v.paidHours)+' paid hours x '+m(v.mechCost),m(-r.mechanicCost)]);
+row(wb,['Fixed costs','per week ('+m(v.fixedMonthly)+' a month x 12 / 52)',m(-r.fixedWeekly)]);
+row(wf,['Weekly profit','after fixed costs',m(r.weeklyGross-r.fixedWeekly)],true);
+row(wf,['Monthly profit','x 52 / 12',m(r.monthlyProfit)],true);
+$('note').textContent=(r.overbooked?'The actual job hours are more than the paid hours: check the minutes or the hours. ':'')+(r.rows.some(function(x){return x.priceAtRate})?'Packages with no price are charged at '+m(v.labourRate)+' an hour of standard time. ':'')+'At '+pc(v.targetMarginPct)+' labour margin, the same jobs would need '+m(r.targetLabourRevenue)+' of labour a week. '+(r.isLoss?'The workshop loses money at these figures. ':'')+'These are estimates from the figures you entered.'}
+function set(v){var s=v.packages||[];for(var i=0;i<C.MAX_PACKAGES;i++){var x=s[i]||{};SC.forEach(function(c){$(c[0]+i).value=x[c[3]]==null?'':x[c[3]]})}IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});update()}
+$('reset').onclick=function(){set(D)};
+$('clear').onclick=function(){var o={};IDS.forEach(function(k){o[k]=$(k).value});set(o)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

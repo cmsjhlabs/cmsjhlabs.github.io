@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boat Charter Trip Profit Calculator</title>
+<meta name="description" content="Free boat charter calculator: per-person or charter pricing, fuel, crew, marina fees and weather cancellations for trip profit and break-even passengers.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/boat-charter-trip-profit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Boat Charter Trip Profit Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free boat charter calculator: per-person or charter pricing, fuel, crew, marina fees and weather cancellations for trip profit and break-even passengers.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/boat-charter-trip-profit-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Boat Charter Trip Profit Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/boat-charter-trip-profit-calculator.html",
+ "description": "Free boat charter calculator: per-person or charter pricing, fuel, crew, marina fees and weather cancellations for trip profit and break-even passengers.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the fuel cost of a charter trip?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the fuel burn per engine hour by the engine hours and the fuel price. In the example 40 litres an hour for 5 hours is 200 litres, and at 1.90 a litre that is 380, or 28.15% of the 1,350 trip revenue. Log the fuel you actually buy against each trip for a few weeks to check the burn rate, since speed, load and sea conditions change it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many passengers does a trip need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the costs that do not change with bookings (fuel, running, crew and marina: 965 in the example) and divide by what each passenger leaves after card fees and consumables: (120 + 15) x 0.98 - 8 = 124.30. 965 / 124.30 = 7.76, so the trip needs 8 passengers. With 10 booked it makes 278."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How should I allow for weather cancellations?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Plan the month on the trips you expect to run, not the trips you schedule. If 15% of 20 trips are lost to weather, 17 run: 17 x 278 = 4,726 of trip profit, against 5,560 if all 20 ran. Fixed costs such as insurance and mooring are paid either way, so a bad-weather month hurts more than the trip count suggests."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a private charter more profitable than a shared trip?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on how full the shared trips are. In the example a shared trip with 10 passengers makes 278, while a private charter at 1,500 with the same people and extras makes 572. The private charter only needs one booking, but a shared trip with 12 passengers would make 278 + 2 x 124.30 = 526.60. Compare both on profit per trip and on how easily each sells."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Boat Charter Trip Profit Calculator</h1>
+<p>Work out what a fishing charter, tour or private boat hire makes per trip and per month. Choose a shared trip priced per person or a private charter at one price, and enter the passengers, seats and extras sold. Add the fuel burn per engine hour, fuel price, running cost per engine hour, crew pay, marina and launch fees, bait and consumables per passenger and card fees, then the trips scheduled each month, the share lost to weather and your fixed monthly costs. The calculator shows trip revenue and costs, profit per trip, seat occupancy, break-even passengers (or break-even charter price) and monthly profit. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Boat charter trip profit calculator">
+<h3>1. Trip price and passengers</h3>
+<div class="grid2">
+<div><label for="pricing">Trip type</label><select id="pricing"><option value="perPerson">Shared trip: price per person</option><option value="charter">Private charter: one price for the boat</option></select></div>
+<div id="ppBox"><label for="pricePerPerson">Price per person</label><input id="pricePerPerson" type="number" min="0" step="any" inputmode="decimal" value=""></div><div id="chBox"><label for="charterPrice">Charter price for the trip</label><input id="charterPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="passengers">Passengers on the trip</label><input id="passengers" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="seats">Seats on the boat</label><input id="seats" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="extrasPerPerson">Extras sold per passenger (food, gear, photos)</label><input id="extrasPerPerson" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Trip costs</h3>
+<div class="grid2">
+<div><label for="hours">Engine hours per trip</label><input id="hours" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fuelPerHour">Fuel burn per engine hour (litres or gallons)</label><input id="fuelPerHour" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fuelPrice">Fuel price per litre or gallon</label><input id="fuelPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="runningPerHour">Running cost per engine hour (servicing, wear)</label><input id="runningPerHour" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="crew">Crew on the trip</label><input id="crew" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="crewPay">Pay per crew member per trip</label><input id="crewPay" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="marinaFees">Marina and launch fees per trip</label><input id="marinaFees" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="consumablesPerPerson">Bait and consumables per passenger</label><input id="consumablesPerPerson" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="cardFeePct">Card and booking fees (%)</label><input id="cardFeePct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. The month</h3>
+<div class="grid2">
+<div><label for="tripsPerMonth">Trips scheduled per month</label><input id="tripsPerMonth" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="cancelPct">Trips cancelled for weather (%)</label><input id="cancelPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fixedMonthly">Fixed monthly costs (insurance, mooring, loan, marketing)</label><input id="fixedMonthly" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oRevenue">-</b><span id="lRevenue">Trip revenue</span></div>
+<div><b id="oCost">-</b><span id="lCost">Trip costs</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit per trip</span></div>
+<div><b id="oOcc">-</b><span id="lOcc">Seat occupancy</span></div>
+<div><b id="oBreak">-</b><span id="lBreak">Break-even passengers</span></div>
+<div><b id="oMonth">-</b><span id="lMonth">Monthly profit</span></div>
+</div>
+<div class="rows"><table id="ttbl"><thead><tr><th>Per trip</th><th>Detail</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="mtbl"><thead><tr><th>Per month</th><th>Detail</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Trip revenue</strong> = price per person &times; passengers (or the charter price) + extras per passenger &times; passengers.</li>
+<li><strong>Trip costs</strong> = fuel per engine hour &times; engine hours &times; fuel price + running cost &times; engine hours + crew &times; pay + marina and launch fees + consumables &times; passengers + card fees % &times; revenue.</li>
+<li><strong>Profit per trip</strong> = revenue &minus; costs. <strong>Seat occupancy</strong> = passengers &divide; seats.</li>
+<li><strong>Break-even passengers</strong> = (fuel + running + crew + marina) &divide; ((price + extras) &times; (1 &minus; card %) &minus; consumables), rounded up. For a charter, <strong>break-even price</strong> = (those costs + consumables) &divide; (1 &minus; card %) &minus; extras.</li>
+<li><strong>Monthly profit</strong> = trips scheduled &times; (1 &minus; weather cancellation %) &times; profit per trip &minus; fixed monthly costs.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A 5-hour shared fishing trip at <strong>120 a person</strong> with 10 passengers on 12 seats, each spending 15 on extras: revenue is 1,200 + 150 = <strong>1,350</strong>. The boat burns 40 litres an hour, 200 litres at 1.90 = <strong>380</strong> of fuel, plus 125 of running costs (25 an engine hour), two crew at 200 = 400, 60 of marina fees, 80 of bait and consumables and 2% card fees of 27: <strong>1,072</strong> of costs and a <strong>profit of 278</strong> per trip (20.59%, or 27.80 a passenger). Seat occupancy is <strong>83.33%</strong>. Fuel, running, crew and marina cost 965 whatever the bookings, and each passenger brings in 135 &times; 0.98 &minus; 8 = 124.30, so the trip breaks even at 965 &divide; 124.30 = 7.76, or <strong>8 passengers</strong>. Of 20 trips scheduled a month, 15% are lost to weather, so 17 run: 17 &times; 278 = 4,726, less 2,500 of fixed costs, a <strong>monthly profit of 2,226</strong>. As a private charter at 1,500 the same trip makes 572, and breaks even at a charter price of 916.33.</p>
+<p class="meta">This is an estimate for pricing and planning, not financial or tax advice. Survey, licensing and safety requirements, refunds and deposits for cancelled trips and tax are not modelled. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log bookings, fuel, crew and the profit on every trip in a workbook, read <a href="../posts/how-to-track-boat-charter-bookings-fuel-trip-profit-excel.html">how to track boat charter bookings, fuel and trip profit in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the fuel cost of a charter trip?</h3>
+<p>Multiply the fuel burn per engine hour by the engine hours and the fuel price. In the example 40 litres an hour for 5 hours is 200 litres, and at 1.90 a litre that is 380, or 28.15% of the 1,350 trip revenue. Log the fuel you actually buy against each trip for a few weeks to check the burn rate, since speed, load and sea conditions change it.</p>
+<h3>How many passengers does a trip need to break even?</h3>
+<p>Add up the costs that do not change with bookings (fuel, running, crew and marina: 965 in the example) and divide by what each passenger leaves after card fees and consumables: (120 + 15) x 0.98 - 8 = 124.30. 965 / 124.30 = 7.76, so the trip needs 8 passengers. With 10 booked it makes 278.</p>
+<h3>How should I allow for weather cancellations?</h3>
+<p>Plan the month on the trips you expect to run, not the trips you schedule. If 15% of 20 trips are lost to weather, 17 run: 17 x 278 = 4,726 of trip profit, against 5,560 if all 20 ran. Fixed costs such as insurance and mooring are paid either way, so a bad-weather month hurts more than the trip count suggests.</p>
+<h3>Is a private charter more profitable than a shared trip?</h3>
+<p>It depends on how full the shared trips are. In the example a shared trip with 10 passengers makes 278, while a private charter at 1,500 with the same people and extras makes 572. The private charter only needs one booking, but a shared trip with 12 passengers would make 278 + 2 x 124.30 = 526.60. Compare both on profit per trip and on how easily each sells.</p>
+<p>To keep charter and tour bookings, fuel, crew pay and profit per trip in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="boat">Boat Charter &amp; Tour Bookings, Fuel, Crew &amp; Trip Profit Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-boat-charter-bookings-fuel-trip-profit-excel.html">how to track boat charter bookings, fuel and trip profit in Excel</a>, <a href="../posts/how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">how to track equipment rental utilisation and revenue in Excel</a>, the <a href="equipment-rental-utilisation-payback-calculator.html">equipment rental utilisation calculator</a>, the <a href="event-ticket-break-even-calculator.html">event ticket break-even calculator</a>, the <a href="fuel-cost-calculator.html">fuel cost calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="boat-charter-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=BoatCharterCalc,D=C.DEFAULTS,IDS=['pricing','pricePerPerson','charterPrice','passengers','seats','extrasPerPerson','hours','fuelPerHour','fuelPrice','runningPerHour','crew','crewPay','marinaFees','consumablesPerPerson','cardFeePct','tripsPerMonth','cancelPct','fixedMonthly'],OUT=['oRevenue','oCost','oProfit','oOcc','oBreak','oMonth'];
+var LBL={pricePerPerson:'the price per person',charterPrice:'the charter price',passengers:'the passengers (a whole number, no more than the seats)',seats:'the seats (a whole number, 1 or more)',extrasPerPerson:'the extras',hours:'the engine hours (above 0)',fuelPerHour:'the fuel burn',fuelPrice:'the fuel price',runningPerHour:'the running cost',crew:'the crew (a whole number)',crewPay:'the crew pay',marinaFees:'the marina fees',consumablesPerPerson:'the consumables',cardFeePct:'the card fees (0 to 49%)',tripsPerMonth:'the trips per month',cancelPct:'the cancellations (0 to 100%)',fixedMonthly:'the fixed monthly costs'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function update(){var ch=$('pricing').value==='charter';$('ppBox').hidden=ch;$('chBox').hidden=!ch;
+var r=C.calculate(read()),tb=$('ttbl').tBodies[0],tf=$('ttbl').tFoot,mb=$('mtbl').tBodies[0],mf=$('mtbl').tFoot;tb.innerHTML='';tf.innerHTML='';mb.innerHTML='';mf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+$('oRevenue').textContent=m(r.revenue);$('lRevenue').textContent='Trip revenue ('+(ch?'charter '+m(r.tickets):q(v.passengers)+' x '+m(v.pricePerPerson))+' plus '+m(r.extras)+' extras)';
+$('oCost').textContent=m(r.cost);$('lCost').textContent='Trip costs (fuel '+m(r.fuel)+', crew '+m(r.crewCost)+')';
+$('oProfit').textContent=m(r.profit);$('lProfit').textContent=(r.isLoss?'Loss per trip (':'Profit per trip (')+pc(r.marginPct)+' margin, '+m(r.profitPerPassenger)+' a passenger)';
+$('oOcc').textContent=pc(r.occupancyPct);$('lOcc').textContent='Seat occupancy ('+q(v.passengers)+' of '+q(v.seats)+' seats)';
+if(ch){$('oBreak').textContent=m(r.breakEvenCharterPrice);$('lBreak').textContent='Break-even charter price (with '+q(v.passengers)+' passengers and these extras)'}
+else{$('oBreak').textContent=r.breakEvenPassengers==null?'-':String(r.breakEvenPassengers);$('lBreak').textContent=r.breakEvenPassengers==null?'Break-even passengers (each passenger costs more than they pay)':'Break-even passengers ('+q(r.breakEvenPassengersExact)+' exactly, '+m(r.contributionPerPassenger)+' per passenger after fees and consumables)'}
+$('oMonth').textContent=m(r.monthlyProfit);$('lMonth').textContent=(r.monthlyLoss?'Monthly loss (':'Monthly profit (')+q(r.tripsRun)+' of '+q(v.tripsPerMonth)+' trips run after weather)';
+row(tb,['Tickets',ch?'charter price':q(v.passengers)+' x '+m(v.pricePerPerson),m(r.tickets)]);row(tb,['Extras',q(v.passengers)+' x '+m(v.extrasPerPerson),m(r.extras)]);
+row(tb,['Fuel',q(r.fuelUsed)+' used ('+q(v.fuelPerHour)+' x '+q(v.hours)+' h) x '+m(v.fuelPrice),m(-r.fuel)]);row(tb,['Running costs',q(v.hours)+' h x '+m(v.runningPerHour),m(-r.running)]);
+row(tb,['Crew',q(v.crew)+' x '+m(v.crewPay),m(-r.crewCost)]);row(tb,['Marina and launch','',m(-r.marina)]);
+row(tb,['Bait and consumables',q(v.passengers)+' x '+m(v.consumablesPerPerson),m(-r.consumables)]);row(tb,['Card and booking fees',q(v.cardFeePct)+'% of '+m(r.revenue),m(-r.cardFees)]);
+row(tf,['Profit per trip','revenue '+m(r.revenue)+' less costs '+m(r.cost),m(r.profit)],true);
+row(mb,['Revenue',q(r.tripsRun)+' trips x '+m(r.revenue),m(r.monthlyRevenue)]);row(mb,['Trip profit',q(r.tripsRun)+' trips x '+m(r.profit),m(r.monthlyTripProfit)]);
+row(mb,['Fixed monthly costs','',m(-v.fixedMonthly)]);row(mf,['Monthly profit',r.breakEvenTrips==null?'':'break-even at '+q(r.breakEvenTrips)+' trips run',m(r.monthlyProfit)],true);
+$('note').textContent=(r.breakEvenOverSeats?'Even a full boat does not cover the trip costs at this price. ':'')+(r.tripsCancelled>0?q(r.tripsCancelled)+' cancelled trips a month mean about '+m(r.lostRevenue)+' of revenue not earned. ':'')+'Fuel is '+pc(r.fuelPct)+' of trip revenue. These are estimates from the figures you entered.'}
+$('reset').onclick=function(){IDS.forEach(function(k){$(k).value=D[k]});update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);$('reset').onclick();
+})();
+</script>
+</body>
+</html>

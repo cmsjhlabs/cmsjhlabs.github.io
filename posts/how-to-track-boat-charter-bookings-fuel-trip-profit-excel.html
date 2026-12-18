@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Boat Charter Bookings, Fuel and Trip Profit in Excel</title>
+<meta name="description" content="Track boat charter bookings in Excel: occupancy, fuel burn and running costs, crew, profit per trip, break-even passengers and weather cancellations.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-boat-charter-bookings-fuel-trip-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Boat Charter Bookings, Fuel and Trip Profit in Excel | JH Labs">
+<meta property="og:description" content="Track boat charter bookings in Excel: occupancy, fuel burn and running costs, crew, profit per trip, break-even passengers and weather cancellations.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-boat-charter-bookings-fuel-trip-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Boat Charter Bookings, Fuel and Trip Profit in Excel",
+ "description": "Track boat charter bookings in Excel: occupancy, fuel burn and running costs, crew, profit per trip, break-even passengers and weather cancellations.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-boat-charter-bookings-fuel-trip-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I record a cancelled trip and refunds?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep the trip in the Trips table with a status of Cancelled, and mark its bookings Refunded or Moved. The trip counts as scheduled but not run, so the cancellation rate stays honest, and its revenue drops out of the SUMIFS that skip cancelled bookings. If deposits are kept or moved to another date, record them as their own lines so cash and bookings both reconcile."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should crew be paid per trip or per hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either works in the sheet: per trip is CrewCount x PayPerTrip, per hour is CrewCount x Hours x Rate, including set-up and clean-down time. In the example two crew at 200 a trip are 400, the largest single cost. If a trip is cancelled at the dock and crew are still paid, add that pay to the month as a cost of the cancellation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare trip types?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a Type column to the Trips table (Half day, Full day, Sunset, Private) and total profit and passengers with =SUMIFS(Trips[Profit],Trips[Type],\"Full day\") and =AVERAGEIFS(Trips[Occupancy],Trips[Type],\"Full day\"). Compare profit per engine hour as well as per trip, since a longer trip burns more fuel and ties up the boat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What occupancy should a charter boat aim for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work it out from your own break-even. In the example the trip breaks even at 8 of 12 seats (66.67%), so anything above that is profit. At 10 passengers, 83.33%, the trip makes 278; at 12 it would make 526.60. Track the average occupancy by trip type and season rather than aiming at a single number."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Boat Charter Bookings, Fuel and Trip Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A charter or tour boat has a few big costs that arrive whether the boat is full or half empty: fuel, crew, the marina and the wear on the engines. Then the weather cancels a week of trips and the insurance is still due. A small Excel workbook with a Trips table, a Bookings sheet and a Fuel log shows the profit on every trip, how many passengers you need to break even and what a month really earns once cancellations are counted.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/boat-charter-trip-profit-calculator.html">Boat Charter Trip Profit Calculator</a> works out trip revenue, costs, profit per trip, seat occupancy, break-even passengers and monthly profit for shared trips or private charters.</p></aside>
+
+<h2>The example</h2>
+<p>A 12-seat boat running 5-hour shared fishing trips. The figures for one trip:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Price per person</td><td>120, with 15 of extras per passenger</td></tr>
+<tr><td>Passengers</td><td>10 of 12 seats</td></tr>
+<tr><td>Fuel</td><td>40 litres an engine hour at 1.90</td></tr>
+<tr><td>Running cost</td><td>25 an engine hour (servicing and wear)</td></tr>
+<tr><td>Crew</td><td>2 at 200 a trip</td></tr>
+<tr><td>Marina and launch</td><td>60 a trip</td></tr>
+<tr><td>Bait and consumables</td><td>8 a passenger</td></tr>
+<tr><td>Card and booking fees</td><td>2% of revenue</td></tr>
+</tbody>
+</table>
+<p>The boat is scheduled for 20 trips a month, about 15% are cancelled for weather, and insurance, mooring, the loan and marketing cost 2,500 a month.</p>
+
+<h2>Step 1: a Bookings sheet</h2>
+<p>Record each booking in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Bookings with the trip ID, customer, passengers, price per person, extras and status (Booked, Paid, Cancelled, Refunded) from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>. Then total each trip on a Trips sheet:</p>
+<pre><code>Passengers: =SUMIFS(Bookings[Passengers],Bookings[Trip],[@Trip],Bookings[Status],"&lt;&gt;Cancelled")
+Revenue:    =SUMIFS(Bookings[Total],Bookings[Trip],[@Trip],Bookings[Status],"&lt;&gt;Cancelled")
+Occupancy:  =[@Passengers]/Seats</code></pre>
+<p>With 10 passengers at 120 plus 15 of extras each, the trip takes 1,200 + 150 = <strong>1,350</strong>, and 10 of 12 seats is <strong>83.33%</strong> occupancy. For a private charter, the Total column holds the charter price plus extras instead.</p>
+
+<h2>Step 2: fuel and running costs per trip</h2>
+<p>Keep a Fuel log of every fill with the date, litres and amount, and record engine hours from the hour meter on each trip. Your own burn rate then comes from the log, not the brochure:</p>
+<pre><code>Burn per hour: =SUM(Fuel[Litres])/SUM(Trips[Engine hours])
+Fuel cost:     =[@[Engine hours]]*BurnPerHour*FuelPrice
+Running cost:  =[@[Engine hours]]*RunningPerHour</code></pre>
+<p>Five hours at 40 litres is 200 litres; at 1.90 that is <strong>380</strong> of fuel, 28.15% of the trip revenue. The running cost of 25 an engine hour, 125 a trip, sets money aside for servicing, antifouling and engine wear, which arrive in lumps months later.</p>
+
+<h2>Step 3: profit per trip</h2>
+<pre><code>Crew:        =CrewCount*CrewPay
+Consumables: =[@Passengers]*ConsumablesPerPerson
+Card fees:   =[@Revenue]*CardFeePct
+Trip cost:   =[@Fuel]+[@Running]+[@Crew]+MarinaFees+[@Consumables]+[@[Card fees]]
+Profit:      =[@Revenue]-[@[Trip cost]]</code></pre>
+<p>The trip costs 380 + 125 + 400 + 60 + 80 + 27 = <strong>1,072</strong>, so the <strong>profit is 278</strong>, a 20.59% margin or 27.80 a passenger. Fuel, running, crew and marina, <strong>965</strong>, are the same whether 4 or 12 people come.</p>
+
+<h2>Step 4: break-even passengers</h2>
+<p>Each extra passenger brings in their ticket and extras, less card fees and bait. Divide the costs that do not change with bookings by that amount and round up with <a href="excel-rounding-round-roundup-mround-ceiling.html">ROUNDUP</a>:</p>
+<pre><code>Per passenger:  =(Price+Extras)*(1-CardFeePct)-ConsumablesPerPerson
+Break-even pax: =ROUNDUP((Fuel+Running+Crew+MarinaFees)/PerPassenger,0)</code></pre>
+<p>(120 + 15) &times; 0.98 &minus; 8 = <strong>124.30</strong> a passenger, and 965 &divide; 124.30 = 7.76, so the trip needs <strong>8 passengers</strong> to cover its costs. That is the number to decide whether a trip with only a few bookings should run or be combined with another day. For a private charter, turn it around: the break-even price is (965 + 80) &divide; 0.98 &minus; 150 = 916.33, against a charter price of 1,500 that makes 572.</p>
+
+<h2>Step 5: the month, with weather</h2>
+<p>On a Month sheet, count the trips scheduled and the trips that ran:</p>
+<pre><code>Scheduled:      =COUNTIFS(Trips[Month],MonthStart)
+Ran:            =COUNTIFS(Trips[Month],MonthStart,Trips[Status],"Ran")
+Cancel rate:    =1-Ran/Scheduled
+Monthly profit: =SUMIFS(Trips[Profit],Trips[Month],MonthStart,Trips[Status],"Ran")-FixedMonthly</code></pre>
+<p>For planning, use the average rate: 20 trips with 15% lost to weather is 17 trips. 17 &times; 278 = 4,726 of trip profit, less 2,500 of fixed costs, gives a <strong>monthly profit of 2,226</strong>. The three cancelled trips cost about 4,050 of revenue, and the fixed costs need 2,500 &divide; 278 = 8.99 trips just to cover them. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of trips by month and status shows which seasons lose the most days.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Fuel from the brochure.</strong> Real burn depends on load, speed and sea state; work it out from your own fills and engine hours.</li>
+<li><strong>No running cost.</strong> Engines, hulls and safety gear wear out. Without a per-hour reserve, every trip looks more profitable than it is.</li>
+<li><strong>Planning on scheduled trips.</strong> Use the trips you expect to run after weather, and keep the fixed costs in the month.</li>
+<li><strong>Forgetting card and booking fees.</strong> 2% of 1,350 is 27 a trip, over 450 a month here.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I record a cancelled trip and refunds?</h3>
+<p>Keep the trip in the Trips table with a status of Cancelled, and mark its bookings Refunded or Moved. The trip counts as scheduled but not run, so the cancellation rate stays honest, and its revenue drops out of the SUMIFS that skip cancelled bookings. If deposits are kept or moved to another date, record them as their own lines so cash and bookings both reconcile.</p>
+<h3>Should crew be paid per trip or per hour?</h3>
+<p>Either works in the sheet: per trip is CrewCount x PayPerTrip, per hour is CrewCount x Hours x Rate, including set-up and clean-down time. In the example two crew at 200 a trip are 400, the largest single cost. If a trip is cancelled at the dock and crew are still paid, add that pay to the month as a cost of the cancellation.</p>
+<h3>How do I compare trip types?</h3>
+<p>Add a Type column to the Trips table (Half day, Full day, Sunset, Private) and total profit and passengers with =SUMIFS(Trips[Profit],Trips[Type],"Full day") and =AVERAGEIFS(Trips[Occupancy],Trips[Type],"Full day"). Compare profit per engine hour as well as per trip, since a longer trip burns more fuel and ties up the boat.</p>
+<h3>What occupancy should a charter boat aim for?</h3>
+<p>Work it out from your own break-even. In the example the trip breaks even at 8 of 12 seats (66.67%), so anything above that is profit. At 10 passengers, 83.33%, the trip makes 278; at 12 it would make 526.60. Track the average occupancy by trip type and season rather than aiming at a single number.</p>
+
+<h2>Check a trip in seconds</h2>
+<p>For a quick estimate, use the free <a href="../tools/boat-charter-trip-profit-calculator.html">Boat Charter Trip Profit Calculator</a>. To keep bookings, trips, fuel, crew pay and profit per trip in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="boat">Boat Charter &amp; Tour Bookings, Fuel, Crew &amp; Trip Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The boat, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">how to track equipment rental utilisation and revenue in Excel</a>, <a href="how-to-track-event-ticket-sales-budget-excel.html">how to track event ticket sales in Excel</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, the <a href="../tools/fuel-cost-calculator.html">fuel cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

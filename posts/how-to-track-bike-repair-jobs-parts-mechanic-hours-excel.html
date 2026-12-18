@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Bike Repair Jobs, Parts and Mechanic Hours in Excel</title>
+<meta name="description" content="Track bike repair jobs in Excel: service packages, parts markup, standard vs actual minutes, mechanic efficiency and utilisation, profit and break-even jobs.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-bike-repair-jobs-parts-mechanic-hours-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Bike Repair Jobs, Parts and Mechanic Hours in Excel | JH Labs">
+<meta property="og:description" content="Track bike repair jobs in Excel: service packages, parts markup, standard vs actual minutes, mechanic efficiency and utilisation, profit and break-even jobs.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-bike-repair-jobs-parts-mechanic-hours-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Bike Repair Jobs, Parts and Mechanic Hours in Excel",
+ "description": "Track bike repair jobs in Excel: service packages, parts markup, standard vs actual minutes, mechanic efficiency and utilisation, profit and break-even jobs.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-bike-repair-jobs-parts-mechanic-hours-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a good efficiency for a bike mechanic?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on how your standard times are set, so compare a mechanic with your own standards rather than an outside figure. In the example the week runs at 90.15%: 1,465 standard minutes in 1,625 actual. If a package always overruns, either the standard time is too tight or the job needs a different process; adjust one or the other."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track hours for more than one mechanic?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a Mechanic column to the jobs log and a small Hours table with each person's paid hours for the week. Then =SUMIFS(Jobs[Actual mins],Jobs[Mechanic],[@Mechanic],Jobs[Week],WeekStart)/60 gives each mechanic's job hours, and dividing by their paid hours gives utilisation per person."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I charge a flat price or by the hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Flat package prices are easier to sell and compare, and hourly charging suits odd repairs. Many workshops use both: a menu of packages, with anything else at the labour rate for its standard time, like the brake bleed at 40 minutes x 90 = 60. Either way, check the price against the minutes jobs really take."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I handle warranty or free work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log it as a job with a price of 0 and the minutes it took. It then shows up in utilisation (the mechanic was busy) and lowers efficiency and labour revenue per hour, which is the true picture. Tag it with a Type column so you can total free work with =SUMIFS(Jobs[Actual mins],Jobs[Type],\"Warranty\")."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Bike Repair Jobs, Parts and Mechanic Hours in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A bike workshop can be busy all week and still not make much. The prices on the board say one thing; the minutes the jobs really take, the parts that go out at cost and the hours the mechanic spends building bikes or chatting at the counter say another. A small Excel workbook with a Packages table, a Jobs log and a weekly Hours sheet shows what each service earns, how efficient and how fully used the workshop is, and what it needs to break even.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/bike-service-pricing-mechanic-efficiency-calculator.html">Bike Service Pricing and Mechanic Efficiency Calculator</a> takes up to 4 packages with prices, standard and actual minutes, jobs and parts, and shows labour revenue, parts margin, utilisation, efficiency, monthly profit and break-even jobs.</p></aside>
+
+<h2>The example</h2>
+<p>A one-mechanic workshop. The mechanic is paid for 38 hours a week and costs 32 an hour with on-costs. Parts are sold at a 40% markup, odd repairs are charged at a 90 labour rate, and the workshop's share of rent and fixed costs is 3,000 a month. A typical week:</p>
+<table>
+<thead><tr><th>Package</th><th>Labour price</th><th>Standard minutes</th><th>Actual minutes</th><th>Jobs a week</th><th>Parts per job</th></tr></thead>
+<tbody>
+<tr><td>Basic service</td><td>80</td><td>45</td><td>50</td><td>12</td><td>10</td></tr>
+<tr><td>Full service</td><td>160</td><td>90</td><td>100</td><td>6</td><td>30</td></tr>
+<tr><td>Puncture repair</td><td>20</td><td>15</td><td>15</td><td>15</td><td>6</td></tr>
+<tr><td>Brake bleed</td><td>at labour rate</td><td>40</td><td>50</td><td>4</td><td>15</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Packages table</h2>
+<p>Put the service menu in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Packages with the name, labour price and standard minutes. A package with no fixed price is charged at the labour rate for its standard time:</p>
+<pre><code>Price:  =IF([@[Labour price]]="",[@[Std minutes]]/60*LabourRate,[@[Labour price]])
+Rate per standard hour:  =[@Price]/([@[Std minutes]]/60)</code></pre>
+<p>The brake bleed is 40 &divide; 60 &times; 90 = <strong>60</strong>. The basic service at 80 for 45 minutes earns 106.67 a standard hour, but the puncture repair at 20 for 15 minutes earns only 80, below the labour rate. A drop-down list of packages (<a href="excel-drop-down-list-data-validation.html">data validation</a>) keeps the names in the jobs log consistent.</p>
+
+<h2>Step 2: a Jobs log</h2>
+<p>Log every job as it is booked in: date, customer, bike, package, mechanic, the minutes it really took and the parts used at cost. Look the price and standard minutes up from the Packages table so changing a price changes every new job:</p>
+<pre><code>Labour:     =XLOOKUP([@Package],Packages[Package],Packages[Price])
+Std mins:   =XLOOKUP([@Package],Packages[Package],Packages[Std minutes])
+Parts sold: =[@[Parts cost]]*(1+PartsMarkup)
+Job total:  =[@Labour]+[@[Parts sold]]</code></pre>
+<p>A basic service with 10 of parts is 80 + 14 = 94. See <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a> if your Excel does not have XLOOKUP.</p>
+
+<h2>Step 3: the week's revenue and parts margin</h2>
+<p>Total the jobs for the week with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a>, using a week-start date in a Week column:</p>
+<pre><code>Jobs:           =COUNTIFS(Jobs[Week],WeekStart)
+Labour revenue: =SUMIFS(Jobs[Labour],Jobs[Week],WeekStart)
+Parts margin:   =SUMIFS(Jobs[Parts sold],Jobs[Week],WeekStart)-SUMIFS(Jobs[Parts cost],Jobs[Week],WeekStart)
+Revenue per job: =(LabourRevenue+PartsSold)/Jobs</code></pre>
+<p>The example week has <strong>37 jobs</strong> and <strong>2,460</strong> of labour: 960 from basic services, 960 from full services, 300 from punctures and 240 from brake bleeds. Parts cost 450 and sell for 630, a parts margin of <strong>180</strong>. Revenue per job is 3,090 &divide; 37 = <strong>83.51</strong>.</p>
+
+<h2>Step 4: efficiency and utilisation</h2>
+<p>These two numbers answer different questions. Efficiency asks whether jobs take the time you price them on. Utilisation asks how much of the paid time goes on jobs at all:</p>
+<pre><code>Std hours:    =SUMPRODUCT((Jobs[Week]=WeekStart)*Jobs[Std mins])/60
+Actual hours: =SUMIFS(Jobs[Actual mins],Jobs[Week],WeekStart)/60
+Efficiency:   =StdHours/ActualHours
+Utilisation:  =ActualHours/PaidHours</code></pre>
+<p>The jobs are priced on 1,465 minutes, <strong>24.42 hours</strong>, but take 1,625 minutes, <strong>27.08 hours</strong>. Efficiency is 24.42 &divide; 27.08 = <strong>90.15%</strong>: about 2.7 hours a week of labour that is done but not charged. Utilisation is 27.08 &divide; 38 = <strong>71.27%</strong>; the other 11 hours go on bike builds, sales, cleaning and waiting for work. Add a Mechanic column and filter by it to see each person separately; a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by package shows which services overrun.</p>
+
+<h2>Step 5: labour margin and monthly profit</h2>
+<pre><code>Mechanic cost:  =PaidHours*MechCost
+Labour margin:  =(LabourRevenue-MechanicCost)/LabourRevenue
+Weekly gross:   =LabourRevenue+PartsMargin-MechanicCost
+Monthly profit: =WeeklyGross*52/12-FixedMonthly</code></pre>
+<p>The mechanic costs 38 &times; 32 = <strong>1,216</strong> a week, so the labour margin is (2,460 &minus; 1,216) &divide; 2,460 = <strong>50.57%</strong>. The week makes 2,460 + 180 &minus; 1,216 = <strong>1,424</strong>. Multiplying by 52 &divide; 12 turns a week into an average month, 6,170.67, and after 3,000 of rent and fixed costs the <strong>monthly profit is 3,170.67</strong>. The mechanic is paid for all 38 hours whether jobs come in or not, which is why the cost uses paid hours, not job hours.</p>
+
+<h2>Step 6: break-even jobs and prices for a target margin</h2>
+<pre><code>Per job after parts: =(LabourRevenue+PartsMargin)/Jobs
+Break-even jobs:     =(FixedMonthly*12/52+MechanicCost)/PerJobAfterParts
+Price factor:        =MechanicCost/(1-TargetMargin)/LabourRevenue
+New price:           =ROUND([@Price]*PriceFactor,2)</code></pre>
+<p>Each job brings in 2,640 &divide; 37 = <strong>71.35</strong> after parts. The weekly costs that do not move with jobs are 3,000 &times; 12 &divide; 52 = 692.31 plus 1,216 of mechanic pay, so the workshop breaks even at 1,908.31 &divide; 71.35 = <strong>26.75 jobs a week</strong>, at the same mix of work. For a 60% labour margin, labour would need to be 1,216 &divide; 0.4 = 3,040, a factor of 1.2358: the basic service would go to <strong>98.86</strong> and the full service to 197.72. Raising prices is only one lever; getting the overrunning jobs back to standard time or filling idle hours does the same work.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing on wishful minutes.</strong> If the standard time is never met, the price is effectively lower than the board says. Compare standard with actual every month.</li>
+<li><strong>Parts at cost.</strong> Tubes, cables and pads add up; a small markup covers ordering, stock and returns.</li>
+<li><strong>Counting only job hours as cost.</strong> The mechanic is paid for the whole shift. Low utilisation shows up as a low labour margin.</li>
+<li><strong>Mixing bike sales with the workshop.</strong> Give the workshop its own share of rent and costs so you can see whether servicing pays its way.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a good efficiency for a bike mechanic?</h3>
+<p>It depends on how your standard times are set, so compare a mechanic with your own standards rather than an outside figure. In the example the week runs at 90.15%: 1,465 standard minutes in 1,625 actual. If a package always overruns, either the standard time is too tight or the job needs a different process; adjust one or the other.</p>
+<h3>How do I track hours for more than one mechanic?</h3>
+<p>Add a Mechanic column to the jobs log and a small Hours table with each person's paid hours for the week. Then =SUMIFS(Jobs[Actual mins],Jobs[Mechanic],[@Mechanic],Jobs[Week],WeekStart)/60 gives each mechanic's job hours, and dividing by their paid hours gives utilisation per person.</p>
+<h3>Should I charge a flat price or by the hour?</h3>
+<p>Flat package prices are easier to sell and compare, and hourly charging suits odd repairs. Many workshops use both: a menu of packages, with anything else at the labour rate for its standard time, like the brake bleed at 40 minutes x 90 = 60. Either way, check the price against the minutes jobs really take.</p>
+<h3>How do I handle warranty or free work?</h3>
+<p>Log it as a job with a price of 0 and the minutes it took. It then shows up in utilisation (the mechanic was busy) and lowers efficiency and labour revenue per hour, which is the true picture. Tag it with a Type column so you can total free work with =SUMIFS(Jobs[Actual mins],Jobs[Type],"Warranty").</p>
+
+<h2>Check your workshop numbers in seconds</h2>
+<p>For a quick estimate, use the free <a href="../tools/bike-service-pricing-mechanic-efficiency-calculator.html">Bike Service Pricing and Mechanic Efficiency Calculator</a>. To keep repair jobs, service packages, parts and mechanic hours in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="bike">Bike Shop Repairs, Service Jobs, Parts &amp; Mechanic Hours Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The workshop, prices and times are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-auto-repair-jobs-profit-excel.html">how to track auto repair jobs and profit in Excel</a>, <a href="how-to-track-hvac-plumbing-service-jobs-profit-excel.html">how to track HVAC and plumbing service jobs in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, the <a href="../tools/auto-repair-job-quote-calculator.html">auto repair job quote calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
