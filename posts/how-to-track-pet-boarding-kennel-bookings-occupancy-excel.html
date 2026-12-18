@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Pet Boarding Kennel Bookings and Occupancy in Excel</title>
+<meta name="description" content="Track kennel and cattery bookings in Excel: a bookings log, nights by month, occupancy by type, peak rates, extras, revenue per available night and break-even.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-pet-boarding-kennel-bookings-occupancy-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Pet Boarding Kennel Bookings and Occupancy in Excel | JH Labs">
+<meta property="og:description" content="Track kennel and cattery bookings in Excel: a bookings log, nights by month, occupancy by type, peak rates, extras, revenue per available night and break-even.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-pet-boarding-kennel-bookings-occupancy-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Pet Boarding Kennel Bookings and Occupancy in Excel",
+ "description": "Track kennel and cattery bookings in Excel: a bookings log, nights by month, occupancy by type, peak rates, extras, revenue per available night and break-even.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-pet-boarding-kennel-bookings-occupancy-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I count nights for a booking in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the check-in date from the check-out date: =D2-C2. A dog arriving on the 3rd and leaving on the 7th stays 4 nights. If you charge by day rather than by night, add 1, and say so in your terms so owners know what to expect."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I spread a booking across two months?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count only the nights that fall inside each month: =MAX(0,MIN(Check-out,MonthEnd+1)-MAX(Check-in,MonthStart)). A stay from 29 March to 3 April puts 3 nights in March and 2 in April, so monthly occupancy is not overstated."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How can I avoid double-booking a kennel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Before confirming, count bookings for the same unit that overlap the new dates: =COUNTIFS(Bookings[Unit],G2,Bookings[Check-in],\"<\"&D2,Bookings[Check-out],\">\"&C2). Any result above 1 (the booking itself) means a clash; a conditional formatting rule can colour it red."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What occupancy is good for a boarding kennel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It varies widely with location, size and season, which is why tracking your own figures matters. In the example the business averages 63.63% and breaks even at 36.62%; the bigger risk is a quiet off-peak, so compare each month with the same month last year rather than with a single target."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Pet Boarding Kennel Bookings and Occupancy in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A boarding kennel or cattery sells nights, and every empty kennel on a quiet Tuesday is a night that can never be sold again. Busy school holidays can hide how empty the rest of the year is, and a simple diary will not tell you your occupancy, which accommodation earns the most or how full you need to be to cover the rent and staff. A small Excel workbook with one row per booking answers all of that and helps prevent double bookings.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/pet-boarding-kennel-occupancy-revenue-calculator.html">Pet Boarding Kennel Occupancy and Revenue Calculator</a> works out occupied unit-nights, revenue by accommodation type, extras, annual profit, revenue per available unit-night and break-even occupancy.</p></aside>
+
+<h2>The example</h2>
+<p>A boarding business has three types of accommodation, open 365 nights a year, with 90 peak nights in the school and public holidays:</p>
+<table>
+<thead><tr><th>Type</th><th>Units</th><th>Rate</th><th>Peak rate (+20%)</th><th>Available nights</th></tr></thead>
+<tbody>
+<tr><td>Standard dog kennel</td><td>20</td><td>45</td><td>54</td><td>7,300</td></tr>
+<tr><td>Large dog suite</td><td>6</td><td>70</td><td>84</td><td>2,190</td></tr>
+<tr><td>Cattery pen</td><td>10</td><td>30</td><td>36</td><td>3,650</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>36</strong></td><td></td><td></td><td><strong>13,140</strong></td></tr>
+</tbody>
+</table>
+<p>Off-peak it averages 55% full and in the peak season 90%. Owners spend 15 on extras such as baths and walks per stay, which averages 4 nights. Rent is 3,000, staff 15,000 and insurance 400 a month, and food plus cleaning costs 6.00 per pet-night.</p>
+
+<h2>Step 1: Units and Settings sheets</h2>
+<p>List every kennel, suite and pen in a table called Units (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) with a unit ID, type, size or notes and nightly rate. A Settings sheet holds named cells for the peak uplift, the extras per stay, the monthly fixed costs and the cost per pet-night, plus a small Peak table listing the start and end date of each peak period.</p>
+
+<h2>Step 2: a Bookings log</h2>
+<p>Add one row per stay in a table called Bookings: A booking number, B owner, C check-in date, D check-out date, E pet name, F species, G unit ID, H extras, then calculated columns. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the unit and species.</p>
+<pre><code>I2  Nights:     =D2-C2
+J2  Type:       =XLOOKUP(G2,Units[Unit],Units[Type])
+K2  Rate:       =XLOOKUP(G2,Units[Unit],Units[Rate])
+L2  Peak:       =COUNTIFS(Peak[Start],"&lt;="&amp;C2,Peak[End],"&gt;="&amp;C2)&gt;0
+M2  Charge:     =I2*K2*IF(L2,1+Uplift,1)+H2
+N2  Clash:      =COUNTIFS(Bookings[Unit],G2,Bookings[Check-in],"&lt;"&amp;D2,Bookings[Check-out],"&gt;"&amp;C2)&gt;1</code></pre>
+<p>A standard kennel booked for 4 peak nights is charged 4 &times; 45 &times; 1.2 = 216 plus extras. The Clash column flags any other booking for the same unit whose dates overlap; a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> on it turns the row red before you confirm. See <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a> if your Excel lacks XLOOKUP. The peak test above looks at the check-in date only; split a long stay that crosses into the holidays into two rows if you price each night separately.</p>
+
+<h2>Step 3: nights and occupancy by month</h2>
+<p>A Monthly sheet lists the first day of each month in column A and the accommodation types across row 1. Count the nights of each booking that fall inside the month, so a stay crossing a month end is split correctly:</p>
+<pre><code>B2  Nights sold:  =SUMPRODUCT((Bookings[Type]=B$1)*(Bookings[Check-out]&gt;$A2)*(Bookings[Check-in]&lt;=EOMONTH($A2,0))*
+                   (IF(Bookings[Check-out]&gt;EOMONTH($A2,0)+1,EOMONTH($A2,0)+1,Bookings[Check-out])-IF(Bookings[Check-in]&lt;$A2,$A2,Bookings[Check-in])))
+Available:        =COUNTIFS(Units[Type],B$1)*DAY(EOMONTH($A2,0))
+Occupancy:        =IFERROR(B2/Available,0)</code></pre>
+<p>Across the year in the example each unit is occupied 275 &times; 55% + 90 &times; 90% = 151.25 + 81 = 232.25 nights. The 36 units sell <strong>8,361</strong> of their <strong>13,140</strong> available nights, an occupancy of <strong>63.63%</strong>. The monthly view shows where those nights fall, which is the real value of tracking: the year can look healthy while February sits at 30%.</p>
+
+<h2>Step 4: revenue by type, extras and profit</h2>
+<pre><code>Revenue by type:   =SUMIFS(Bookings[Charge],Bookings[Type],B$1,Bookings[Check-in],"&gt;="&amp;$A2,Bookings[Check-in],"&lt;="&amp;EOMONTH($A2,0))
+Stays:             =Occupied/AvgStay
+Extras:            =Stays*ExtrasPerStay
+Costs:             =FixedMonth*12+Occupied*CostPerNight
+Profit:            =Accommodation+Extras-Costs</code></pre>
+<p>A standard kennel earns 151.25 &times; 45 + 81 &times; 54 = 11,180.25 a year, so the 20 kennels bring in <strong>223,605</strong>, the suites 104,349 and the cattery 74,535: <strong>402,489</strong> of accommodation. The 8,361 nights at 4 nights a stay are 2,090.25 stays, and 15 of extras each adds <strong>31,353.75</strong>, for <strong>433,842.75</strong> in all. Costs are 18,400 &times; 12 = 220,800 fixed plus 8,361 &times; 6.00 = 50,166 variable, leaving a profit of <strong>162,876.75</strong>, 37.54% of revenue. In a live workbook, take the stays and extras straight from the Bookings table with COUNTIFS and SUMIFS instead.</p>
+
+<h2>Step 5: revenue per available night and break-even</h2>
+<pre><code>RevPAU:              =Revenue/Available
+Per occupied night:  =Revenue/Occupied
+Break-even nights:   =FixedYear/(PerOccupied-CostPerNight)
+Break-even %:        =BreakEvenNights/Available</code></pre>
+<p>Revenue per available unit-night is 433,842.75 &divide; 13,140 = <strong>33.02</strong>. It is the kennel version of the hotel RevPAR figure explained in <a href="occupancy-rate-adr-revpar-formula.html">occupancy rate, ADR and RevPAR</a>, and it rises whether you fill more kennels or charge more for them. Each occupied night brings in 51.89 on average and costs 6.00, so it contributes 45.89 towards the 220,800 of fixed costs. That needs 4,811.63 occupied nights, a break-even occupancy of <strong>36.62%</strong>, assuming the same mix of kennels, suites, pens and seasons.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting bookings instead of nights.</strong> Ten one-night stays and one ten-night stay fill the same kennel-nights.</li>
+<li><strong>Using a yearly average for staffing.</strong> Plan staff from the monthly occupancy, not the annual figure.</li>
+<li><strong>Forgetting the cats.</strong> Cattery pens often have a different season and rate; track them as their own type.</li>
+<li><strong>Leaving out extras.</strong> They are high-margin revenue, and the bookings log shows which ones owners actually buy.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I count nights for a booking in Excel?</h3>
+<p>Subtract the check-in date from the check-out date: =D2-C2. A dog arriving on the 3rd and leaving on the 7th stays 4 nights. If you charge by day rather than by night, add 1, and say so in your terms so owners know what to expect.</p>
+<h3>How do I spread a booking across two months?</h3>
+<p>Count only the nights that fall inside each month: =MAX(0,MIN(Check-out,MonthEnd+1)-MAX(Check-in,MonthStart)). A stay from 29 March to 3 April puts 3 nights in March and 2 in April, so monthly occupancy is not overstated.</p>
+<h3>How can I avoid double-booking a kennel?</h3>
+<p>Before confirming, count bookings for the same unit that overlap the new dates: =COUNTIFS(Bookings[Unit],G2,Bookings[Check-in],"&lt;"&amp;D2,Bookings[Check-out],"&gt;"&amp;C2). Any result above 1 (the booking itself) means a clash; a conditional formatting rule can colour it red.</p>
+<h3>What occupancy is good for a boarding kennel?</h3>
+<p>It varies widely with location, size and season, which is why tracking your own figures matters. In the example the business averages 63.63% and breaks even at 36.62%; the bigger risk is a quiet off-peak, so compare each month with the same month last year rather than with a single target.</p>
+
+<h2>Check your kennel in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/pet-boarding-kennel-occupancy-revenue-calculator.html">Pet Boarding Kennel Occupancy and Revenue Calculator</a>. To log bookings by kennel and night with clash checks, owner and vaccination details, and see occupancy and revenue by month in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="kennel">Pet Boarding Kennel & Cattery Bookings & Occupancy Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, rates, occupancy and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-pet-sitting-dog-walking-bookings-excel.html">how to track pet sitting and dog walking bookings in Excel</a>, <a href="how-to-track-dog-litters-puppy-sales-kennel-costs-excel.html">how to track dog litters, puppy sales and kennel costs in Excel</a>, <a href="how-to-track-self-storage-occupancy-rent-roll-excel.html">how to track self storage occupancy and rent roll in Excel</a>, the <a href="../tools/pet-cost-calculator.html">pet cost calculator</a>, the <a href="../tools/self-storage-occupancy-revenue-calculator.html">self storage occupancy and revenue calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

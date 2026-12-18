@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Panel and Battery Payback Calculator: 25-Year Savings</title>
+<meta name="description" content="Free solar payback calculator: generation, self-used and exported kWh, year-1 savings, payback years, 25-year savings by year and a separate battery payback.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/solar-panel-battery-payback-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Solar Panel and Battery Payback Calculator: 25-Year Savings (Free) | JH Labs">
+<meta property="og:description" content="Free solar payback calculator: generation, self-used and exported kWh, year-1 savings, payback years, 25-year savings by year and a separate battery payback.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/solar-panel-battery-payback-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Solar Panel and Battery Payback Calculator: 25-Year Savings",
+ "url": "https://cmsjhlabs.github.io/tools/solar-panel-battery-payback-calculator.html",
+ "description": "Free solar payback calculator: generation, self-used and exported kWh, year-1 savings, payback years, 25-year savings by year and a separate battery payback.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the payback on solar panels?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide what the system costs you after any rebate by what it saves in a year. In the example a 6.6 kW system costs 8,000 less a 2,000 rebate, or 6,000. It generates 9,636 kWh in year 1; 3,854.4 kWh used in the home at 0.30 saves 1,156.32 and 5,781.6 kWh exported at 0.06 earns 346.90, so year-1 savings are 1,503.22 and simple payback is 6,000 / 1,503.22 = 3.99 years."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does self-consumption matter so much?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every kWh you use yourself saves the full import price, while every kWh you export earns only the feed-in tariff. In the example a self-used kWh is worth 0.30 and an exported one 0.06, five times less. Raising self-consumption from 40% to 50% moves 963.6 kWh from export to self-use and adds 963.6 x 0.24 = 231.26 a year."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a home battery pay for itself?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on how much export it shifts into the evening and on the gap between the import price and the feed-in tariff. In the example a 10 kWh battery costing 9,000 shifts 30% of generation, 2,890.8 kWh, saving 0.24 on each: 693.79 in year 1, so simple payback is 12.97 years (11.04 with 3% yearly price rises). Compare that with the battery's warranty and expected life."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are price rises and panel degradation included?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each year the import price rises by the price rise % and generation falls by the degradation %. With 3% rises and 0.5% degradation, year 25 generates 8,543.8 kWh with an import price of 0.6098, saving 2,391.71. Added up, the 25 years save 47,592.13 against the 6,000 net cost. The feed-in tariff is held flat, which is cautious if it tends to fall."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Solar Panel and Battery Payback Calculator</h1>
+<p>Estimate how long solar panels, and optionally a home battery, take to pay for themselves. Enter the system size in kW, the average generation in kWh per kW a day for your area, the system cost and any rebate, the household usage in kWh a day, the share of generation you use yourself, the import price and feed-in tariff per kWh, a yearly price rise and the panel degradation a year. Add a battery's usable kWh, cost and the extra share of generation it lets you use. The calculator shows annual generation, self-used and exported kWh, year-1 savings, simple payback, payback with price rises, the 25-year savings year by year and the battery's payback on its own. It is an estimate from your own figures, not financial advice.</p>
+<section class="tool" aria-label="Solar panel and battery payback calculator">
+<h3>1. System and generation</h3>
+<div class="grid2">
+<div><label for="systemKw">System size (kW)</label><input id="systemKw" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="genPerKw">Average generation (kWh per kW a day)</label><input id="genPerKw" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="systemCost">System cost (installed)</label><input id="systemCost" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="rebate">Rebate or incentive (optional)</label><input id="rebate" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Usage and prices</h3>
+<p class="meta">Self-consumption is the share of the panels' output you use in the home as it is generated; the rest is exported. Look at a recent bill or your meter data for the usage and prices.</p>
+<div class="grid2">
+<div><label for="usage">Household usage (kWh a day)</label><input id="usage" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="selfPct">Self-consumption (% of generation)</label><input id="selfPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="importPrice">Import price per kWh</label><input id="importPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="feedIn">Feed-in tariff per kWh</label><input id="feedIn" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="priceRise">Import price rise a year (%)</label><input id="priceRise" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="degradation">Panel degradation a year (%)</label><input id="degradation" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Battery (optional)</h3>
+<p class="meta">Leave the usable kWh blank for no battery. The extra self-consumption is the further share of generation the battery stores and you use later instead of exporting.</p>
+<div class="grid2">
+<div><label for="batteryKwh">Battery usable capacity (kWh)</label><input id="batteryKwh" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="batteryCost">Battery cost (installed)</label><input id="batteryCost" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="batteryExtraPct">Extra self-consumption with the battery (%)</label><input id="batteryExtraPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oGen">-</b><span id="lGen">Annual generation (kWh)</span></div>
+<div><b id="oSelf">-</b><span id="lSelf">Self-used (kWh a year)</span></div>
+<div><b id="oExport">-</b><span id="lExport">Exported (kWh a year)</span></div>
+<div><b id="oSave">-</b><span id="lSave">Year-1 savings</span></div>
+<div><b id="oPayback">-</b><span id="lPayback">Simple payback (years)</span></div>
+<div><b id="oPaybackR">-</b><span id="lPaybackR">Payback with price rises (years)</span></div>
+<div><b id="oTotal">-</b><span id="lTotal">25-year savings</span></div>
+<div><b id="oBattery">-</b><span id="lBattery">Battery year-1 savings</span></div>
+<div><b id="oBattPay">-</b><span id="lBattPay">Battery payback (years)</span></div>
+</div>
+<div class="rows"><table id="ytbl"><thead><tr><th>Year</th><th>Generation kWh</th><th>Self-used kWh</th><th>Exported kWh</th><th>Import price</th><th>Solar savings</th><th>Cumulative</th><th>Battery savings</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Annual generation</strong> = system kW &times; kWh per kW a day &times; 365 in year 1; each later year it falls by the degradation %.</li>
+<li><strong>Self-used kWh</strong> = generation &times; self-consumption %, never more than the household uses in a year (kWh a day &times; 365). <strong>Exported kWh</strong> = generation &minus; self-used.</li>
+<li><strong>Savings in a year</strong> = self-used &times; import price + exported &times; feed-in tariff. The import price rises by the price rise % each year; the feed-in tariff stays flat.</li>
+<li><strong>Net cost</strong> = system cost &minus; rebate. <strong>Simple payback</strong> = net cost &divide; year-1 savings. <strong>Payback with price rises</strong> is the point where the cumulative savings reach the net cost, with part years interpolated.</li>
+<li><strong>Battery</strong>: shifted kWh = generation &times; extra self-consumption %, capped at usable kWh &times; 365 and at the usage solar has not already covered. Each shifted kWh saves the import price minus the feed-in tariff it would have earned. <strong>Battery payback</strong> = battery cost &divide; year-1 battery savings, shown separately from the panels.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A <strong>6.6 kW</strong> system in an area averaging 4 kWh per kW a day generates 26.4 kWh a day, or <strong>9,636 kWh</strong> in year 1. It costs 8,000 installed less a 2,000 rebate: <strong>6,000</strong> net. The household uses 20 kWh a day (7,300 a year) and uses 40% of the generation as it is made, <strong>3,854.4 kWh</strong>, covering 52.8% of its usage; the other <strong>5,781.6 kWh</strong> is exported. At an import price of 0.30 the self-used power saves 1,156.32, and at a feed-in tariff of 0.06 the export earns 346.90, so year-1 savings are <strong>1,503.22</strong> and simple payback is 6,000 &divide; 1,503.22 = <strong>3.99 years</strong>. With the import price rising 3% a year and the panels losing 0.5% a year, the cumulative savings pass 6,000 at <strong>3.89 years</strong> and reach <strong>47,592.13</strong> over 25 years, 41,592.13 more than the net cost. A <strong>10 kWh</strong> battery costing 9,000 that lifts self-consumption by 30% shifts 2,890.8 kWh a year (about 289 full cycles), saving 0.30 &minus; 0.06 = 0.24 on each: <strong>693.79</strong> in year 1, a simple payback of <strong>12.97 years</strong> (11.04 with price rises).</p>
+<p class="meta">This is an estimate for comparing options, not financial advice or a quote. Generation varies with roof direction, shading, weather and season; prices and tariffs change; and the battery figures assume it keeps its capacity for the whole period. It leaves out loan interest, maintenance, inverter replacement and fixed daily charges. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build the same year-by-year model in a spreadsheet and test other prices and tariffs, read <a href="../posts/how-to-calculate-solar-panel-battery-payback-excel.html">how to calculate solar panel and battery payback in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the payback on solar panels?</h3>
+<p>Divide what the system costs you after any rebate by what it saves in a year. In the example a 6.6 kW system costs 8,000 less a 2,000 rebate, or 6,000. It generates 9,636 kWh in year 1; 3,854.4 kWh used in the home at 0.30 saves 1,156.32 and 5,781.6 kWh exported at 0.06 earns 346.90, so year-1 savings are 1,503.22 and simple payback is 6,000 / 1,503.22 = 3.99 years.</p>
+<h3>Why does self-consumption matter so much?</h3>
+<p>Every kWh you use yourself saves the full import price, while every kWh you export earns only the feed-in tariff. In the example a self-used kWh is worth 0.30 and an exported one 0.06, five times less. Raising self-consumption from 40% to 50% moves 963.6 kWh from export to self-use and adds 963.6 x 0.24 = 231.26 a year.</p>
+<h3>Does a home battery pay for itself?</h3>
+<p>It depends on how much export it shifts into the evening and on the gap between the import price and the feed-in tariff. In the example a 10 kWh battery costing 9,000 shifts 30% of generation, 2,890.8 kWh, saving 0.24 on each: 693.79 in year 1, so simple payback is 12.97 years (11.04 with 3% yearly price rises). Compare that with the battery's warranty and expected life.</p>
+<h3>How are price rises and panel degradation included?</h3>
+<p>Each year the import price rises by the price rise % and generation falls by the degradation %. With 3% rises and 0.5% degradation, year 25 generates 8,543.8 kWh with an import price of 0.6098, saving 2,391.71. Added up, the 25 years save 47,592.13 against the 6,000 net cost. The feed-in tariff is held flat, which is cautious if it tends to fall.</p>
+<p>To compare quotes and system sizes side by side, log meter readings and bills, and track actual savings against the estimate year by year, the <a href="https://jhlabs.gumroad.com/" data-product="solar">Solar Panel &amp; Home Battery Payback Calculator</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-calculate-solar-panel-battery-payback-excel.html">how to calculate solar panel and battery payback in Excel</a>, <a href="../posts/how-to-calculate-monthly-bills-total-weekly-fortnightly.html">how to calculate your monthly bills total</a>, <a href="../posts/home-maintenance-schedule-checklist-excel.html">a home maintenance schedule in Excel</a>, the <a href="monthly-bills-calculator.html">monthly bills calculator</a>, the <a href="loan-payment-calculator.html">loan payment calculator</a>, the <a href="equipment-rental-utilisation-payback-calculator.html">equipment rental utilisation and payback calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="solar-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=SolarCalc,D=C.DEFAULTS,IDS=['systemKw','genPerKw','systemCost','rebate','usage','selfPct','importPrice','feedIn','priceRise','degradation','batteryKwh','batteryCost','batteryExtraPct'],OUT=['oGen','oSelf','oExport','oSave','oPayback','oPaybackR','oTotal','oBattery','oBattPay'];
+var LBL={systemKw:'the system size (above 0)',genPerKw:'the generation per kW a day (above 0 up to 12)',systemCost:'the system cost',rebate:'the rebate (0 up to the system cost)',usage:'the household usage (above 0)',selfPct:'the self-consumption (0 to 100%)',importPrice:'the import price per kWh',feedIn:'the feed-in tariff per kWh',priceRise:'the price rise (-20 to 50%)',degradation:'the degradation (0 to 20%)',batteryKwh:'the battery capacity',batteryCost:'the battery cost',batteryExtraPct:'the extra self-consumption (0 to 100%)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function k(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:1})}
+function p4(n){return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4})}
+function yr(n){return n==null?'Not within 25 years':n.toFixed(2)}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function read(){var o={};IDS.forEach(function(i){o[i]=$(i).value});return o}
+function update(){var r=C.calculate(read()),yb=$('ytbl').tBodies[0],yf=$('ytbl').tFoot;yb.innerHTML='';yf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var B=r.battery;
+$('oGen').textContent=k(r.annualGeneration);$('lGen').textContent='Annual generation in kWh, year 1 ('+k(r.dailyGeneration)+' kWh a day)';
+$('oSelf').textContent=k(r.selfUsed);$('lSelf').textContent='Self-used kWh a year ('+r.solarShareOfUsage.toFixed(2)+'% of the '+k(r.usageYear)+' kWh the home uses'+(r.capped?'; capped at usage':'')+')';
+$('oExport').textContent=k(r.exported);$('lExport').textContent='Exported kWh a year (earning '+m(r.exportIncome1)+')';
+$('oSave').textContent=m(r.year1Savings);$('lSave').textContent='Year-1 savings ('+m(r.selfSavings1)+' on the bill + '+m(r.exportIncome1)+' feed-in)';
+$('oPayback').textContent=yr(r.simplePayback);$('lPayback').textContent='Simple payback in years on a net cost of '+m(r.netCost);
+$('oPaybackR').textContent=yr(r.paybackWithRises);$('lPaybackR').textContent='Payback in years with price rises and degradation';
+$('oTotal').textContent=m(r.total);$('lTotal').textContent='25-year savings ('+(r.netBenefit<0?'':'+')+m(r.netBenefit)+' after the net cost)';
+if(B){$('oBattery').textContent=m(B.year1Savings);$('lBattery').textContent='Battery year-1 savings ('+k(B.shift1)+' kWh shifted, about '+Math.round(B.cyclesYear)+' cycles a year)';
+$('oBattPay').textContent=yr(B.simplePayback);$('lBattPay').textContent='Battery simple payback in years ('+yr(B.paybackWithRises)+' with price rises; solar and battery together '+yr(B.combinedPayback)+')'}
+else{$('oBattery').textContent='-';$('lBattery').textContent='Battery year-1 savings (enter a battery capacity)';$('oBattPay').textContent='-';$('lBattPay').textContent='Battery payback (years)'}
+r.rows.forEach(function(x){row(yb,[x.year,k(x.generation),k(x.selfUsed),k(x.exported),p4(x.importPrice),m(x.savings),m(x.cumulative),B?m(x.batterySavings):'-'])});
+row(yf,['Total',k(r.totalGeneration),k(r.totalSelfUsed),k(r.totalExported),'',m(r.total),'',B?m(B.total):'-'],true);
+$('note').textContent=(r.simplePayback===null?'With these figures the system saves nothing, so it never pays back. ':r.paybackWithRises===null?'The savings do not cover the net cost within 25 years. ':'')+(B&&B.simplePayback!==null&&B.simplePayback>15?'The battery takes more than 15 years to pay back; compare that with its warranty. ':'')+'These are estimates from the figures you entered; actual generation, usage and prices will differ.'}
+function set(v){IDS.forEach(function(i){$(i).value=v[i]==null?'':v[i]});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

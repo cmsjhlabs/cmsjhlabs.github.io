@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track HVAC and Plumbing Service Jobs and Profit in Excel</title>
+<meta name="description" content="Track HVAC and plumbing service jobs in Excel: labour and travel, tiered parts markup, callbacks, overhead, job profit, target pricing and billable hours.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-hvac-plumbing-service-jobs-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track HVAC and Plumbing Service Jobs and Profit in Excel | JH Labs">
+<meta property="og:description" content="Track HVAC and plumbing service jobs in Excel: labour and travel, tiered parts markup, callbacks, overhead, job profit, target pricing and billable hours.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-hvac-plumbing-service-jobs-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track HVAC and Plumbing Service Jobs and Profit in Excel",
+ "description": "Track HVAC and plumbing service jobs in Excel: labour and travel, tiered parts markup, callbacks, overhead, job profit, target pricing and billable hours.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-hvac-plumbing-service-jobs-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I set up a tiered parts markup in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Markup table sorted by the lower limit of each band, then look up the band with an approximate match: =XLOOKUP(E2,Markup[From],Markup[Markup],,-1). With bands from 0 at 60%, from 100 at 40% and from 500 at 25%, 240 of parts takes 40% (336) and 600 takes 25% (750)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I charge for travel time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many service businesses do, either as travel time at the hourly rate or inside the call-out fee. Either way the technician is paid for it. In the example charging 30 minutes adds 55 to the price; absorbing it lowers the net profit from 278.80 to 234.80 on the same job."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I measure callbacks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mark each job that is a return visit for the same fault with a Callback flag and the original job number. Callback rate = =COUNTIFS(Jobs[Callback],\"Yes\")/COUNTIFS(Jobs[Callback],\"No\"); compare it by technician and job type, and use the average callback cost as the allowance in your pricing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What overhead percentage should I use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up a year of costs that are not tied to one job, such as vehicles, insurance, office, software, phones and admin wages, and divide by a year of revenue. The example uses 20%; use your own figure and recheck it each year."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track HVAC and Plumbing Service Jobs and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A service job can look profitable on the invoice and still lose money. The technician drove forty minutes each way, the part was sold at cost because nobody checked the markup, and three weeks later someone went back to fix the same leak for free. A small Excel workbook that logs every job with its hours, travel, parts and callbacks shows what each job really earned, which technicians and job types make money, and how many billable hours a week the business needs.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/hvac-plumbing-job-price-technician-profit-calculator.html">HVAC and Plumbing Job Price and Technician Profit Calculator</a> works out the job price, labour and parts margins, gross and net profit, effective hourly rate, the price for a target margin and the billable hours a week for a target profit.</p></aside>
+
+<h2>The example</h2>
+<p>A technician replaces a faulty part on a heating system. The job in figures:</p>
+<table>
+<thead><tr><th>Line</th><th>Basis</th><th>Charged</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Call-out fee</td><td>flat</td><td>90.00</td><td>0.00</td></tr>
+<tr><td>Labour</td><td>3 hours at 110 (cost 35)</td><td>330.00</td><td>105.00</td></tr>
+<tr><td>Travel</td><td>0.5 hours at 110 (cost 35)</td><td>55.00</td><td>17.50</td></tr>
+<tr><td>Parts</td><td>240 at 40% markup</td><td>336.00</td><td>240.00</td></tr>
+<tr><td>Callback allowance</td><td>5% of jobs x 150</td><td>0.00</td><td>7.50</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>811.00</strong></td><td><strong>370.00</strong></td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: Settings, Technicians and Markup sheets</h2>
+<p>A Settings sheet holds named cells for the charge rate, call-out fee, overhead % and callback allowance. A Technicians table lists each technician with their cost per hour, including wages and on-costs. A Markup table lists the parts bands by their lower limit: 0 at 60%, 100 at 40% and 500 at 25%. Keep them as <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a> so new rows are picked up automatically.</p>
+
+<h2>Step 2: a Jobs log</h2>
+<p>One row per job in a table called Jobs: A job number, B date, C customer, D technician, E parts cost, F labour hours, G travel hours, H travel charged (Yes/No), I job type, J callback (Yes/No). Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the technician, job type and the Yes/No columns. Then the calculated columns:</p>
+<pre><code>K2  Markup %:     =XLOOKUP(E2,Markup[From],Markup[Markup],,-1)
+L2  Parts price:  =E2*(1+K2)
+M2  Labour:       =F2*ChargeRate
+N2  Travel:       =IF(H2="Yes",G2*ChargeRate,0)
+O2  Price:        =IF(J2="Yes",0,CallOut+M2+N2+L2)
+P2  Labour cost:  =(F2+G2)*XLOOKUP(D2,Techs[Name],Techs[Cost per hour])</code></pre>
+<p>The match mode of &minus;1 finds the band whose lower limit is the largest one not above the parts cost, so 240 of parts falls in the 100 band at 40% and is sold for <strong>336</strong>. For the example, the price is 90 + 330 + 55 + 336 = <strong>811</strong>, and labour and travel cost 3.5 &times; 35 = <strong>122.50</strong>. A callback row has a price of 0, because the customer is not charged for the return visit. See <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a> if your Excel lacks XLOOKUP.</p>
+
+<h2>Step 3: margins and profit per job</h2>
+<pre><code>Q2  Labour margin:  =M2+N2-P2
+R2  Parts margin:   =L2-E2
+S2  Gross profit:   =O2-P2-E2-CallbackAllowance
+T2  Overhead:       =O2*OverheadPct
+U2  Net profit:     =S2-T2
+V2  Per hour:       =IFERROR((O2-E2-CallbackAllowance)/(F2+G2),0)</code></pre>
+<p>For the example job, the labour margin is 385 &minus; 122.50 = <strong>262.50</strong> (68.18% of the labour charged) and the parts margin is 336 &minus; 240 = <strong>96</strong>. That is a 40% markup but only a 28.57% margin; the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a> explains the difference. Gross profit is 811 &minus; 122.50 &minus; 240 &minus; 7.50 = <strong>441</strong> (54.38%). Overhead at 20% takes 162.20, so net profit is <strong>278.80</strong>, 34.38% of the price, and the effective hourly rate is (811 &minus; 240 &minus; 7.50) &divide; 3.5 = <strong>161.00</strong>.</p>
+<p>The callback allowance spreads the cost of free return visits over every job. Measure your callback rate from the log, multiply by the average cost of a callback, and update the allowance each quarter.</p>
+
+<h2>Step 4: price for a target margin</h2>
+<pre><code>Target price:  =DirectCost/(1-OverheadPct-TargetMargin)</code></pre>
+<p>With direct costs of 370, overhead of 20% and a target net margin of 40%, the job would need to be priced at 370 &divide; 0.40 = <strong>925</strong>, 114 more than the current price. If that is more than the market will pay, the levers are the charge rate, the call-out fee, the parts markup and, often the biggest, travel time.</p>
+
+<h2>Step 5: billable hours a week</h2>
+<pre><code>Net per billable hour:  =SUM(Jobs[Net profit])/SUM(Jobs[Labour hours])
+Hours a month:          =TargetProfit/NetPerHour
+Hours a week:           =HoursMonth/(52/12)</code></pre>
+<p>The example job nets 278.80 for 3 billable hours, <strong>92.93</strong> an hour. A target of 8,000 a month needs 8,000 &divide; 92.93 = 86.08 billable hours a month, or <strong>19.87</strong> a week, about 6.62 jobs like this one. Compare that with the hours each technician actually bills: a full-time technician rarely bills every paid hour, because of travel, quoting, collecting parts and quiet days.</p>
+
+<h2>Step 6: a monthly summary</h2>
+<p>A Summary sheet lists the months down column A and uses <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> on the Jobs table for revenue, net profit and billable hours by month and by technician, with the callback rate as callbacks &divide; jobs. Sort by net profit per hour to see which job types and technicians earn the most.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Confusing markup and margin.</strong> A 40% markup is a 28.57% margin.</li>
+<li><strong>Ignoring unbilled travel.</strong> It is paid time even when the customer does not see it.</li>
+<li><strong>Leaving callbacks out of the price.</strong> They are a real cost of every job.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I set up a tiered parts markup in Excel?</h3>
+<p>Keep a Markup table sorted by the lower limit of each band, then look up the band with an approximate match: =XLOOKUP(E2,Markup[From],Markup[Markup],,-1). With bands from 0 at 60%, from 100 at 40% and from 500 at 25%, 240 of parts takes 40% (336) and 600 takes 25% (750).</p>
+<h3>Should I charge for travel time?</h3>
+<p>Many service businesses do, either as travel time at the hourly rate or inside the call-out fee. Either way the technician is paid for it. In the example charging 30 minutes adds 55 to the price; absorbing it lowers the net profit from 278.80 to 234.80 on the same job.</p>
+<h3>How do I measure callbacks?</h3>
+<p>Mark each job that is a return visit for the same fault with a Callback flag and the original job number. Callback rate = =COUNTIFS(Jobs[Callback],"Yes")/COUNTIFS(Jobs[Callback],"No"); compare it by technician and job type, and use the average callback cost as the allowance in your pricing.</p>
+<h3>What overhead percentage should I use?</h3>
+<p>Add up a year of costs that are not tied to one job, such as vehicles, insurance, office, software, phones and admin wages, and divide by a year of revenue. The example uses 20%; use your own figure and recheck it each year.</p>
+
+<h2>Check a job in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/hvac-plumbing-job-price-technician-profit-calculator.html">HVAC and Plumbing Job Price and Technician Profit Calculator</a>. To log jobs, quotes and maintenance agreements with labour, parts and callbacks and see profit per job, per technician and per month in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="hvac">HVAC &amp; Plumbing Service Jobs, Quotes &amp; Maintenance Agreements Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The job, rates and costs are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-maintenance-service-contracts-visits-renewals-excel.html">how to track maintenance service contracts in Excel</a>, <a href="how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs in Excel</a>, <a href="how-to-track-auto-repair-jobs-profit-excel.html">how to track auto repair jobs and profit in Excel</a>, the <a href="../tools/auto-repair-job-quote-calculator.html">auto repair job quote calculator</a>, the <a href="../tools/service-contract-pricing-calculator.html">service contract pricing calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

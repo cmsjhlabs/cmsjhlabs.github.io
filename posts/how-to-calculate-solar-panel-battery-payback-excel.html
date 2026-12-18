@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Solar Panel and Battery Payback in Excel</title>
+<meta name="description" content="Build a solar payback model in Excel: generation, self-used and exported kWh, savings, payback with price rises and degradation, and a battery on its own.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-calculate-solar-panel-battery-payback-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Calculate Solar Panel and Battery Payback in Excel | JH Labs">
+<meta property="og:description" content="Build a solar payback model in Excel: generation, self-used and exported kWh, savings, payback with price rises and degradation, and a battery on its own.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-calculate-solar-panel-battery-payback-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Calculate Solar Panel and Battery Payback in Excel",
+ "description": "Build a solar payback model in Excel: generation, self-used and exported kWh, savings, payback with price rises and degradation, and a battery on its own.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-calculate-solar-panel-battery-payback-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a typical generation per kW a day?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on where you live, the roof direction and tilt, and shading. Many areas fall somewhere between about 3 and 5 kWh per kW a day averaged over a year. Use the figure from your installer's quote or a public solar resource map, and check it against a year of real output once the system is running."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the payback year with rising prices in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a running total of savings in column G, then find the first year it reaches the net cost and interpolate within that year: =LET(y,XMATCH(TRUE,G2:G26>=NetCost),prev,IF(y=1,0,INDEX(G2:G26,y-1)),y-1+(NetCost-prev)/INDEX(F2:F26,y)). In the example this gives 3.89 years."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I count the feed-in tariff as income or as savings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For payback it does not matter: both reduce what you pay. Keep them in separate columns, because the self-used part depends on the import price and the exported part on the feed-in tariff, and the two can move in different directions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a battery worth adding?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Model it on its own. In the example the battery saves 693.79 in year 1 and takes 12.97 years to pay back at today's prices, against 3.99 years for the panels. Its value rises if the gap between import price and feed-in tariff widens, and falls if its capacity fades or it needs replacing early."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Calculate Solar Panel and Battery Payback in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Solar quotes usually come with a payback figure, but it is worth checking it with your own numbers. Payback depends on four things the installer cannot fully know: how much of the power you will use as it is made, what you pay for grid power, what you are paid for export, and how those prices change. A small Excel model with one row per year answers the question honestly and lets you test a battery separately, so a fast-paying panel system does not hide a slow-paying battery.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/solar-panel-battery-payback-calculator.html">Solar Panel and Battery Payback Calculator</a> works out generation, self-used and exported kWh, year-1 savings, payback with price rises and the 25-year savings, with the battery's payback shown separately.</p></aside>
+
+<h2>The example</h2>
+<p>A household is quoted for a <strong>6.6 kW</strong> system. These are the figures for the model:</p>
+<table>
+<thead><tr><th>Input</th><th>Value</th><th>Where it comes from</th></tr></thead>
+<tbody>
+<tr><td>Generation</td><td>4 kWh per kW a day</td><td>installer quote or a solar resource map</td></tr>
+<tr><td>System cost, rebate</td><td>8,000 and 2,000</td><td>the quote</td></tr>
+<tr><td>Household usage</td><td>20 kWh a day</td><td>a recent bill</td></tr>
+<tr><td>Self-consumption</td><td>40% of generation</td><td>your daytime usage pattern</td></tr>
+<tr><td>Import price, feed-in tariff</td><td>0.30 and 0.06 per kWh</td><td>your bill or plan</td></tr>
+<tr><td>Price rise, degradation</td><td>3% and 0.5% a year</td><td>your assumptions</td></tr>
+<tr><td>Battery</td><td>10 kWh for 9,000, +30% self-consumption</td><td>battery quote</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet with named inputs</h2>
+<p>Put each input in its own cell and give it a name (Formulas &gt; Define Name): SystemKW, GenPerKW, SystemCost, Rebate, Usage, SelfPct, ImportPrice, FeedIn, PriceRise, Degradation, BattKWh, BattCost and BattPct. Enter percentages as percentages (40%), so formulas can multiply by them directly. Add one calculated cell:</p>
+<pre><code>NetCost:  =SystemCost-Rebate</code></pre>
+<p>For the example that is <strong>6,000</strong>. Named cells make the formulas below readable and let you change one assumption and watch every year update.</p>
+
+<h2>Step 2: one row per year</h2>
+<p>On a Years sheet, put the years 1 to 25 in A2:A26 (=SEQUENCE(25) in A2 works in newer Excel). Then fill these formulas down from row 2:</p>
+<pre><code>B2  Generation:    =SystemKW*GenPerKW*365*(1-Degradation)^(A2-1)
+C2  Self-used:     =MIN(B2*SelfPct,Usage*365)
+D2  Exported:      =B2-C2
+E2  Import price:  =ImportPrice*(1+PriceRise)^(A2-1)
+F2  Savings:       =C2*E2+D2*FeedIn
+G2  Cumulative:    =SUM($F$2:F2)</code></pre>
+<p>Year 1 generates 6.6 &times; 4 &times; 365 = <strong>9,636 kWh</strong>. Forty per cent, <strong>3,854.4 kWh</strong>, is used in the home, which is well under the 7,300 kWh the household uses in a year, so the MIN does not bite; the other <strong>5,781.6 kWh</strong> is exported. Savings are 3,854.4 &times; 0.30 + 5,781.6 &times; 0.06 = 1,156.32 + 346.90 = <strong>1,503.22</strong>.</p>
+<p>The MIN matters for large systems: you cannot save more on your bill than the power you actually buy. If the self-used figure hits the cap, the extra generation is exported at the lower feed-in rate.</p>
+
+<h2>Step 3: simple payback and payback with price rises</h2>
+<pre><code>Simple payback:     =NetCost/F2
+Payback with rises: =LET(y,XMATCH(TRUE,G2:G26&gt;=NetCost),prev,IF(y=1,0,INDEX(G2:G26,y-1)),y-1+(NetCost-prev)/INDEX(F2:F26,y))
+25-year savings:    =G26
+Net benefit:        =G26-NetCost</code></pre>
+<p>Simple payback is 6,000 &divide; 1,503.22 = <strong>3.99 years</strong>. With prices rising 3% a year, savings grow to 1,530.22 in year 2, 1,557.94 in year 3 and 1,586.40 in year 4, so the cumulative total passes 6,000 during year 4: 3 + (6,000 &minus; 4,591.37) &divide; 1,586.40 = <strong>3.89 years</strong>. By year 25 generation has fallen to 8,543.8 kWh but the import price has climbed to 0.6098, and the 25 years save <strong>47,592.13</strong> in total.</p>
+<p>If the payback formula returns #N/A, the savings never reach the net cost within 25 years; wrap it in <a href="excel-iferror-ifna-hide-na-div0-errors.html">IFNA</a> to show a message instead. The year-by-year table also makes it easy to chart the cumulative savings against a flat line at the net cost.</p>
+
+<h2>Step 4: the battery on its own</h2>
+<p>A battery earns money only by moving power you would have exported at the feed-in tariff into the evening, when you would otherwise buy it at the import price. Add three columns:</p>
+<pre><code>H2  Battery shift:    =MAX(0,MIN(B2*BattPct,BattKWh*365,Usage*365-C2,D2))
+I2  Battery savings:  =H2*(E2-FeedIn)
+J2  Cumulative:       =SUM($I$2:I2)
+Battery payback:      =BattCost/I2</code></pre>
+<p>The shift is capped by three limits: the battery cannot cycle more than its usable capacity once a day, it cannot cover usage the panels already cover, and it cannot store more than is exported. In the example 30% of 9,636 kWh is <strong>2,890.8 kWh</strong>, under the 3,650 kWh the battery could cycle and the 3,445.6 kWh of usage left, so it saves 2,890.8 &times; (0.30 &minus; 0.06) = <strong>693.79</strong> in year 1. Payback is 9,000 &divide; 693.79 = <strong>12.97 years</strong>, or 11.04 years with the same price rises.</p>
+<p>Keeping the battery separate is the point of the exercise. Combined, panels and battery cost 15,000 and save 2,197.01 in year 1, a 6.83-year payback that looks fine, but most of the return comes from the panels. Compare the battery's own payback with its warranty period and expected capacity fade.</p>
+
+<h2>Step 5: test the assumptions</h2>
+<p>Use a small table to the side with different self-consumption levels or feed-in tariffs and point the model at each in turn, or use Data &gt; What-If Analysis &gt; Data Table. Three tests are worth running:</p>
+<ul>
+<li><strong>Self-consumption.</strong> At 50% instead of 40%, 963.6 kWh more is used at home and year-1 savings rise by 963.6 &times; 0.24 = 231.26. Running appliances in the middle of the day is often worth more than a bigger system.</li>
+<li><strong>Feed-in tariff.</strong> Set it to 0.03 and the export earns half as much; the system still pays back, but more slowly.</li>
+<li><strong>No price rise.</strong> Set PriceRise to 0% to see the payback if prices stay flat, a cautious case for comparing quotes.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting every kWh at the import price.</strong> Exported power earns only the feed-in tariff.</li>
+<li><strong>Ignoring the usage cap.</strong> Savings on the bill cannot exceed what you buy.</li>
+<li><strong>Bundling the battery.</strong> A combined payback can hide a battery that takes longer to pay back than it is expected to last.</li>
+<li><strong>Never checking.</strong> Once the system is in, log the real generation and bills each quarter and compare them with the model.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a typical generation per kW a day?</h3>
+<p>It depends on where you live, the roof direction and tilt, and shading. Many areas fall somewhere between about 3 and 5 kWh per kW a day averaged over a year. Use the figure from your installer's quote or a public solar resource map, and check it against a year of real output once the system is running.</p>
+<h3>How do I find the payback year with rising prices in Excel?</h3>
+<p>Keep a running total of savings in column G, then find the first year it reaches the net cost and interpolate within that year: =LET(y,XMATCH(TRUE,G2:G26&gt;=NetCost),prev,IF(y=1,0,INDEX(G2:G26,y-1)),y-1+(NetCost-prev)/INDEX(F2:F26,y)). In the example this gives 3.89 years.</p>
+<h3>Should I count the feed-in tariff as income or as savings?</h3>
+<p>For payback it does not matter: both reduce what you pay. Keep them in separate columns, because the self-used part depends on the import price and the exported part on the feed-in tariff, and the two can move in different directions.</p>
+<h3>Is a battery worth adding?</h3>
+<p>Model it on its own. In the example the battery saves 693.79 in year 1 and takes 12.97 years to pay back at today's prices, against 3.99 years for the panels. Its value rises if the gap between import price and feed-in tariff widens, and falls if its capacity fades or it needs replacing early.</p>
+
+<h2>Check a quote in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/solar-panel-battery-payback-calculator.html">Solar Panel and Battery Payback Calculator</a>. To compare several quotes side by side, log meter readings and bills and track actual savings against the estimate in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="solar">Solar Panel &amp; Home Battery Payback Calculator</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The system, prices and usage are an illustrative example. The figures are an estimate for comparing options, not financial advice or a quote; actual generation, usage, prices and tariffs will differ.</p>
+
+<aside class="note"><p>Related: <a href="how-to-calculate-monthly-bills-total-weekly-fortnightly.html">how to calculate your monthly bills total</a>, <a href="home-maintenance-schedule-checklist-excel.html">a home maintenance schedule in Excel</a>, <a href="excel-iferror-ifna-hide-na-div0-errors.html">IFERROR and IFNA in Excel</a>, the <a href="../tools/monthly-bills-calculator.html">monthly bills calculator</a>, the <a href="../tools/loan-payment-calculator.html">loan payment calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
