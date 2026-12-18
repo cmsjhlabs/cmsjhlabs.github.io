@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Junk Removal Loads and Track Tip Fees in Excel</title>
+<meta name="description" content="Price junk removal by the truck load in Excel: a load table, surcharge items, tip fees per tonne or per load, recycling, crew and truck costs, and profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-junk-removal-loads-track-tip-fees-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Junk Removal Loads and Track Tip Fees in Excel | JH Labs">
+<meta property="og:description" content="Price junk removal by the truck load in Excel: a load table, surcharge items, tip fees per tonne or per load, recycling, crew and truck costs, and profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-junk-removal-loads-track-tip-fees-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Junk Removal Loads and Track Tip Fees in Excel",
+ "description": "Price junk removal by the truck load in Excel: a load table, surcharge items, tip fees per tonne or per load, recycling, crew and truck costs, and profit.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-junk-removal-loads-track-tip-fees-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I set the price for each load size?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start from your full-load price and your minimum, and make each step a little cheaper per eighth so bigger loads are better value. A table from 120 for 1/8 to 560 for a full truck works out at 120 an eighth for the smallest job and 70 for the largest. Check that even the minimum covers the crew, the drive and a tip run."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I record tip dockets in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Tips table with the date, job number, tip site, weight and amount from each docket, then pull the total for each job into the Jobs table: =SUMIFS(Tips[Amount],Tips[Job],A2). When several jobs share one tip run, split the docket by load size: =Docket*C2/SUM(C2:C4)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should recycling and donations count in the price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They lower your costs, not the customer's price. Sorting out metal, cardboard and reusable furniture keeps them out of the tip, so in the example 25% recycled cuts a 140 tip fee to 105. Track the recycled share per job; if sorting takes extra crew time, count that time in the job hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which jobs make the most money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add Profit per hour (=Profit/Hours) to every job and use a PivotTable by load size or suburb. Small loads often earn the most per hour because of the minimum charge, while full loads with heavy material can earn little after the tip fee."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Junk Removal Loads and Track Tip Fees and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Junk removal is usually priced by how much of the truck the job fills, from a minimum 1/8 load to a full truck, with extra charges for mattresses, tyres and appliances. Your costs move differently: the tip charges by weight or by load, the crew is paid by the hour and the truck costs money for every kilometre. A heavy half load of concrete and a light half load of cardboard bring in the same price but very different profit. A small Excel workbook with a load table, a Jobs log and a Tips table shows what each job really made.</p>
+
+<aside class="note"><p><strong>Want to price a job right now?</strong> The free <a href="../tools/junk-removal-load-price-job-profit-calculator.html">Junk Removal Load Price and Job Profit Calculator</a> works out the job price, tip fee after recycling, crew and truck costs, profit and margin, profit per hour and the minimum price for a target margin.</p></aside>
+
+<h2>The example</h2>
+<p>A hauler uses this load table:</p>
+<table>
+<thead><tr><th>Load</th><th>Price</th><th>Per eighth</th></tr></thead>
+<tbody>
+<tr><td>1/8</td><td>120</td><td>120.00</td></tr>
+<tr><td>1/4</td><td>200</td><td>100.00</td></tr>
+<tr><td>3/8</td><td>270</td><td>90.00</td></tr>
+<tr><td>1/2</td><td>340</td><td>85.00</td></tr>
+<tr><td>5/8</td><td>400</td><td>80.00</td></tr>
+<tr><td>3/4</td><td>460</td><td>76.67</td></tr>
+<tr><td>7/8</td><td>510</td><td>72.86</td></tr>
+<tr><td>Full</td><td>560</td><td>70.00</td></tr>
+</tbody>
+</table>
+<p>A garage clean-out fills half the truck and includes 2 mattresses, charged at 30 each and costing 15 each to dispose of. The junk weighs about 1 tonne, the tip charges 140 a tonne and about 25% is recycled or donated. Two crew work 1.5 hours at 28 an hour, and the truck drives 30 km at 0.80 a km.</p>
+
+<h2>Step 1: a Loads table and settings</h2>
+<p>Put the load table on a Settings sheet as an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Loads with Load, Eighths and Price columns. Add named cells for the surcharge per item, the disposal cost per item, the tip fee per tonne, the crew pay rate and the truck cost per km.</p>
+<pre><code>Per eighth:  =C2/B2</code></pre>
+<p>The price per eighth falls from 120 to 70 as the load grows. If one step breaks that pattern (for example 3/4 costing more per eighth than 5/8), customers will notice.</p>
+
+<h2>Step 2: a Jobs log</h2>
+<p>Log one row per job: date, customer, suburb, load size (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> from the Loads table), surcharge items, crew, hours, km, tonnes and recycled %. Look up the price and add the surcharges:</p>
+<pre><code>Load price:  =XLOOKUP(E2,Loads[Load],Loads[Price])
+Surcharges:  =F2*ItemPrice
+Price:       =M2+N2</code></pre>
+<p>The half load is 340 and the two mattresses add 60, so the customer pays <strong>400</strong>.</p>
+
+<h2>Step 3: tip fees and recycling</h2>
+<pre><code>Tip by weight:  =J2*TipPerTonne*(1-K2)
+Tip by load:    =TipPerLoad*XLOOKUP(E2,Loads[Load],Loads[Eighths])/8*(1-K2)
+Item disposal:  =F2*ItemDisposal
+Disposal:       =P2+Q2</code></pre>
+<p>One tonne at 140 is 140; with 25% recycled the tip fee is <strong>105</strong>. The mattresses add 30, so disposal costs <strong>135</strong>. Replace the estimate with the docket amount once you have it: a Tips table with one row per docket and <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> by job number pulls the real figure into the job.</p>
+
+<h2>Step 4: crew, truck and profit</h2>
+<pre><code>Crew:            =G2*H2*PayRate
+Truck:           =I2*TruckPerKm
+Profit:          =O2-R2-S2-T2
+Margin:          =IF(O2=0,"",U2/O2)
+Profit per hour: =U2/H2</code></pre>
+<p>Two crew for 1.5 hours at 28 cost <strong>84</strong> and 30 km at 0.80 costs <strong>24</strong>. The job costs 243 in all and makes an estimated <strong>157</strong>, a <strong>39.25%</strong> margin and <strong>104.67</strong> per job hour.</p>
+
+<h2>Step 5: the minimum price for a target margin</h2>
+<p>To check whether the load table is high enough, work out what this job should have cost the customer for the margin you want:</p>
+<pre><code>Minimum price:      =Costs/(1-TargetMargin)
+Load price needed:  =MinimumPrice-N2</code></pre>
+<p>For a 50% margin the job needs 243 &divide; 0.5 = <strong>486</strong>, a load price of <strong>426</strong> instead of 340. Heavy jobs are where this matters: the same half load at 2 tonnes adds 105 to the tip fee. Many haulers add a weight surcharge for dense material such as soil, concrete and roof tiles, or price those jobs separately.</p>
+
+<h2>Step 6: a monthly summary</h2>
+<p>A Summary sheet with months down column A shows jobs, revenue, tip fees, crew cost, truck cost, profit and profit per hour, using SUMIFS on the job date. A second table by load size shows which sizes earn the most per hour. Track the recycled share too: raising it from 25% to 40% on this job would save another 21 at the tip.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing heavy loads like light ones.</strong> Weigh-based tip fees can turn a full load of soil into a loss.</li>
+<li><strong>Leaving out the tip run.</strong> Driving to the tip and waiting in the queue are paid crew hours.</li>
+<li><strong>Forgetting surcharge item disposal.</strong> Mattresses, tyres and fridges often cost more to drop off than general waste.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I set the price for each load size?</h3>
+<p>Start from your full-load price and your minimum, and make each step a little cheaper per eighth so bigger loads are better value. A table from 120 for 1/8 to 560 for a full truck works out at 120 an eighth for the smallest job and 70 for the largest. Check that even the minimum covers the crew, the drive and a tip run.</p>
+<h3>How do I record tip dockets in Excel?</h3>
+<p>Keep a Tips table with the date, job number, tip site, weight and amount from each docket, then pull the total for each job into the Jobs table: =SUMIFS(Tips[Amount],Tips[Job],A2). When several jobs share one tip run, split the docket by load size: =Docket*C2/SUM(C2:C4).</p>
+<h3>Should recycling and donations count in the price?</h3>
+<p>They lower your costs, not the customer's price. Sorting out metal, cardboard and reusable furniture keeps them out of the tip, so in the example 25% recycled cuts a 140 tip fee to 105. Track the recycled share per job; if sorting takes extra crew time, count that time in the job hours.</p>
+<h3>How do I see which jobs make the most money?</h3>
+<p>Add Profit per hour (=Profit/Hours) to every job and use a PivotTable by load size or suburb. Small loads often earn the most per hour because of the minimum charge, while full loads with heavy material can earn little after the tip fee.</p>
+
+<h2>Price your next job in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/junk-removal-load-price-job-profit-calculator.html">Junk Removal Load Price and Job Profit Calculator</a>. To log jobs and load sizes, surcharge items, tip dockets and weights, crew hours and profit per job and per month in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="junk">Junk Removal &amp; Rubbish Hauling Jobs, Load Pricing, Tip Fees &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The load prices, tip fees and job are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-quote-moving-jobs-track-crew-hours-profit-excel.html">how to quote moving jobs and track crew hours and profit in Excel</a>, <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">how to price lawn mowing jobs and plan routes in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes in Excel with markup, tax and deposit</a>, the <a href="../tools/lawn-mowing-price-route-profit-calculator.html">lawn mowing price and route profit calculator</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

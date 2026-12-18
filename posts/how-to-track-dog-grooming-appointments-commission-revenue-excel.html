@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog Grooming Appointments, Commission and Revenue in Excel</title>
+<meta name="description" content="Track a dog grooming salon in Excel: appointments by dog size, add-ons, tips, groomer commission or hourly pay, revenue per hour and monthly profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-dog-grooming-appointments-commission-revenue-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Dog Grooming Appointments, Commission and Revenue in Excel | JH Labs">
+<meta property="og:description" content="Track a dog grooming salon in Excel: appointments by dog size, add-ons, tips, groomer commission or hourly pay, revenue per hour and monthly profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-dog-grooming-appointments-commission-revenue-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Dog Grooming Appointments, Commission and Revenue in Excel",
+ "description": "Track a dog grooming salon in Excel: appointments by dog size, add-ons, tips, groomer commission or hourly pay, revenue per hour and monthly profit.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-dog-grooming-appointments-commission-revenue-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate groomer commission in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a Commission column to the Appointments table: =(F2+G2)*XLOOKUP(D2,Groomers[Name],Groomers[Rate]). On an 85 groom at 50% that is 42.50. Total it by groomer and pay period with SUMIFS. Keep tips in their own column so they are paid out in full and not mixed with commission."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should add-ons count towards commission?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the pay agreement. Many salons pay commission on services and add-ons together; some pay a lower rate on retail products. Put the rule in writing and mirror it in the formula; a separate add-on rate is one more lookup column in the Groomers table."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track no-shows?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a Status column (Booked, Done, No-show, Cancelled) and count them: =COUNTIFS(Appointments[Status],\"No-show\",Appointments[Month],A2). Divide by all bookings for the no-show rate. A deposit or card on file for larger dogs, which take the longest slots, cuts the cost of no-shows."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know if a dog size is priced too low?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Compare revenue per grooming hour by size. In the example small dogs earn 66 an hour but extra-large dogs only 50.40, because the price does not rise as fast as the time. A PivotTable of Appointments by size with average revenue and minutes shows this from your own bookings."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Dog Grooming Appointments, Commission and Revenue in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A dog grooming salon sells time. A small dog in for an hour and a large double-coated dog in for two and a half hours both fill the diary, but they rarely earn the same per hour. Add groomer commission or wages, tips, add-ons like nail grinding and teeth cleaning, and the rent, and it is hard to tell which appointments really pay. A small Excel workbook with a price list, an Appointments log and a Groomers table shows revenue per groom and per hour, what each groomer is owed and the monthly profit.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/dog-grooming-price-groomer-pay-calculator.html">Dog Grooming Price and Groomer Pay Calculator</a> works out revenue per groom and per hour, groomer pay per groom, profit per groom, monthly revenue and profit, break-even grooms a day and the prices needed for a target hourly revenue.</p></aside>
+
+<h2>The example</h2>
+<p>A salon charges by dog size for a full groom:</p>
+<table>
+<thead><tr><th>Size</th><th>Price</th><th>Minutes</th><th>Share of appointments</th></tr></thead>
+<tbody>
+<tr><td>Small</td><td>60</td><td>60</td><td>30%</td></tr>
+<tr><td>Medium</td><td>75</td><td>90</td><td>40%</td></tr>
+<tr><td>Large</td><td>95</td><td>120</td><td>20%</td></tr>
+<tr><td>Extra large</td><td>120</td><td>150</td><td>10%</td></tr>
+</tbody>
+</table>
+<p>It books 6 grooms a day, 22 days a month. Forty per cent of customers add an extra at 15, tips average 8, the groomer is paid 50% commission, products cost 4 a groom, and rent and other fixed costs are 3,000 a month.</p>
+
+<h2>Step 1: a Services table</h2>
+<p>List each service as an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Services, with the size, price and minutes. Add a column for the revenue per hour of each size:</p>
+<pre><code>Per hour:  =B2/(C2/60)</code></pre>
+<p>A small groom earns 60 an hour on its own, a medium 50, a large 47.50 and an extra large 48. That is before add-ons, but it already shows that larger dogs earn less per hour of grooming time.</p>
+
+<h2>Step 2: an Appointments log</h2>
+<p>Log one row per appointment: date, customer, dog, size (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> from Services), groomer, service price, add-ons, tip, minutes and status. Look up the price and time:</p>
+<pre><code>Price:      =XLOOKUP(D2,Services[Size],Services[Price])
+Minutes:    =XLOOKUP(D2,Services[Size],Services[Minutes])
+Revenue:    =F2+G2
+Per hour:   =J2/(I2/60)</code></pre>
+<p>Typing over the looked-up price for a matted coat or a discount keeps the revenue honest.</p>
+
+<h2>Step 3: averages for the month</h2>
+<p>With the size mix of 30/40/20/10, the average service price and time are:</p>
+<pre><code>Average price:    =SUMPRODUCT(Services[Price],Services[Mix])
+Average minutes:  =SUMPRODUCT(Services[Minutes],Services[Mix])
+Add-ons a groom:  =AttachRate*AddonPrice</code></pre>
+<p>The average groom is <strong>79</strong> and <strong>93 minutes</strong>, and add-ons add 0.40 &times; 15 = 6, so a groom brings in <strong>85</strong>, or 85 &divide; 1.55 = <strong>54.84</strong> per grooming hour. From the log itself, the same figures are =AVERAGEIFS(Appointments[Revenue],Appointments[Status],"Done") and the matching minutes.</p>
+
+<h2>Step 4: groomer pay, tips and commission</h2>
+<p>A Groomers table holds each groomer's pay type and rate. For commission:</p>
+<pre><code>Commission:     =J2*XLOOKUP(E2,Groomers[Name],Groomers[Rate])
+Pay by groomer: =SUMIFS(Appointments[Commission],Appointments[Groomer],A2,Appointments[Month],B1)
+Tips:           =SUMIFS(Appointments[Tip],Appointments[Groomer],A2,Appointments[Month],B1)</code></pre>
+<p>At 50% the groomer earns <strong>42.50</strong> a groom, 255 for 6 grooms, plus 48 of tips. An hourly groomer at 25 for 8 paid hours costs 200 a day, 33.33 a groom at 6 grooms but 50 a groom on a quiet 4-groom day. Use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> by groomer and pay period for the payslip figures.</p>
+
+<h2>Step 5: monthly profit and break-even</h2>
+<pre><code>Profit per groom:  =Revenue-Pay-Products
+Monthly profit:    =Grooms*ProfitPerGroom-Rent-FixedCosts
+Break-even a day:  =(Rent+FixedCosts)/ProfitPerGroom/WorkDays</code></pre>
+<p>Each groom leaves 85 &minus; 42.50 &minus; 4 = <strong>38.50</strong>. 132 grooms bring in <strong>11,220</strong> and leave 5,082; after 3,000 of fixed costs the profit is <strong>2,082</strong>, 18.56%. The salon breaks even at 3,000 &divide; 38.50 &divide; 22 = <strong>3.54</strong> grooms a day.</p>
+
+<h2>Step 6: prices for a target hourly revenue</h2>
+<p>To earn a set amount per grooming hour, price each size by its time:</p>
+<pre><code>Target price:  =TargetHourly*C2/60-AddonsPerGroom</code></pre>
+<p>For 65 an hour: small 59, medium 91.50, large 124 and extra large 156.50. The average service price would be <strong>94.75</strong>, about 19.94% above today. Raising only the large and extra-large prices closes much of the gap without touching the small dogs that already earn above 60 an hour.</p>
+
+<h2>Step 7: check the diary against the hours</h2>
+<p>Six grooms at an average of 93 minutes is 9.3 hours of grooming a day, before bathing queues, drying time and cleaning between dogs. One groomer working an 8-hour day cannot fit that, so either a bather helps or the salon has a second groomer part of the day. Add up the booked minutes per groomer per day with =SUMIFS(Appointments[Minutes],Appointments[Groomer],A2,Appointments[Date],B1) and compare it with their hours. A diary that is always over is a sign to raise prices or hire; one that is always under is a sign to market the quiet days.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting tips as revenue.</strong> They belong to the groomer; keep them in their own column.</li>
+<li><strong>Using booked minutes instead of real minutes.</strong> Time a few grooms per size and update the Services table.</li>
+<li><strong>Ignoring no-shows.</strong> An empty two-hour slot costs far more than a missed nail trim.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate groomer commission in Excel?</h3>
+<p>Add a Commission column to the Appointments table: =(F2+G2)*XLOOKUP(D2,Groomers[Name],Groomers[Rate]). On an 85 groom at 50% that is 42.50. Total it by groomer and pay period with SUMIFS. Keep tips in their own column so they are paid out in full and not mixed with commission.</p>
+<h3>Should add-ons count towards commission?</h3>
+<p>It depends on the pay agreement. Many salons pay commission on services and add-ons together; some pay a lower rate on retail products. Put the rule in writing and mirror it in the formula; a separate add-on rate is one more lookup column in the Groomers table.</p>
+<h3>How do I track no-shows?</h3>
+<p>Add a Status column (Booked, Done, No-show, Cancelled) and count them: =COUNTIFS(Appointments[Status],"No-show",Appointments[Month],A2). Divide by all bookings for the no-show rate. A deposit or card on file for larger dogs, which take the longest slots, cuts the cost of no-shows.</p>
+<h3>How do I know if a dog size is priced too low?</h3>
+<p>Compare revenue per grooming hour by size. In the example small dogs earn 66 an hour but extra-large dogs only 50.40, because the price does not rise as fast as the time. A PivotTable of Appointments by size with average revenue and minutes shows this from your own bookings.</p>
+
+<h2>Check your prices in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/dog-grooming-price-groomer-pay-calculator.html">Dog Grooming Price and Groomer Pay Calculator</a>. To log appointments by dog, size and groomer, add-ons, tips, commission and revenue by day and month in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="grooming">Dog Grooming Salon Appointments, Commission &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, times and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial, tax or employment advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-salon-clients-services-commission-excel.html">how to track salon clients, services and commission in Excel</a>, <a href="how-to-track-pet-sitting-dog-walking-bookings-excel.html">how to track pet sitting and dog walking bookings in Excel</a>, <a href="how-to-track-pet-boarding-kennel-bookings-occupancy-excel.html">how to track pet boarding kennel bookings and occupancy in Excel</a>, the <a href="../tools/salon-commission-service-price-calculator.html">salon commission and service price calculator</a>, the <a href="../tools/pet-boarding-kennel-occupancy-revenue-calculator.html">pet boarding kennel occupancy and revenue calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSA Farm Share and Produce Box Pricing Calculator</title>
+<meta name="description" content="Free CSA and produce box calculator: weekly boxes, season revenue, produce and packing cost, margin per box by share, season profit and break-even members.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/csa-farm-share-produce-box-pricing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="CSA Farm Share and Produce Box Pricing Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free CSA and produce box calculator: weekly boxes, season revenue, produce and packing cost, margin per box by share, season profit and break-even members.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/csa-farm-share-produce-box-pricing-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "CSA Farm Share and Produce Box Pricing Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/csa-farm-share-produce-box-pricing-calculator.html",
+ "description": "Free CSA and produce box calculator: weekly boxes, season revenue, produce and packing cost, margin per box by share, season profit and break-even members.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price a CSA share or produce box?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start from what goes in the box and add a fair share of the season's fixed costs. In the example a Small box holds 11 of produce and 1.50 of packaging, and fixed and pickup costs of 16,200 over 3,040 boxes add 5.33 a box. For a 30% margin after 3% card processing the price is 17.83 / (1 - 0.03 - 0.30) = 26.61, against 25 today."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the margin per box on each share type?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the price, less payment processing, produce and packaging. Small: 25 - 0.75 - 11 - 1.50 = 11.75 (47.00%). Standard: 38 - 1.14 - 18 - 2 = 16.86 (44.37%). Large: 52 - 1.56 - 24 - 2.50 = 23.94 (46.04%). After 5.33 of overhead per box they leave 6.42, 11.53 and 18.61."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many members does a CSA need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the season's fixed and pickup costs by what each member contributes after produce, packing, processing and delivery. In the example each member contributes 49,054.20 / 160 = 306.59 over the season, so 16,200 / 306.59 = 52.84, or 53 members at the same share mix."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do pauses affect a CSA's revenue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If members can pause a week without paying, those boxes are neither packed nor charged. With 5% paused, 160 members take 152 boxes a week instead of 160. Pauses cut revenue more than costs, because fixed and pickup costs stay the same, so many farms cap the number of pauses a season."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>CSA Farm Share and Produce Box Pricing Calculator</h1>
+<p>Price a CSA farm share or a produce box subscription and see what a season earns. Enter up to 3 share types with the price per week, members, produce cost and packaging per box, and the % of members on home delivery; the delivery fee charged and what each delivery costs you; pickup point costs per week; season weeks; the % of boxes paused; payment processing %; and fixed farm costs for the season. The calculator shows weekly boxes, season revenue, produce and packing cost, margin per box by share type, season profit, members needed to break even and the price per box for a target margin. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="CSA farm share and produce box pricing calculator">
+<h3>1. Share types (up to 3)</h3>
+<p class="meta">One row per share or box size. Leave a row empty to skip it.</p>
+<div class="rows"><table id="shares"><thead><tr><th>Share</th><th>Price per week</th><th>Members</th><th>Produce cost per box</th><th>Packaging per box</th><th>On delivery %</th></tr></thead><tbody></tbody></table></div>
+<h3>2. Delivery and pickup</h3>
+<div class="grid2">
+<div><label for="deliveryFee">Delivery fee charged per box</label><input id="deliveryFee" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="deliveryCost">Delivery cost to you per box</label><input id="deliveryCost" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="pickupCost">Pickup point costs per week</label><input id="pickupCost" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Season and costs</h3>
+<div class="grid2">
+<div><label for="weeks">Season weeks</label><input id="weeks" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="pausePct">Boxes paused (% not packed or charged)</label><input id="pausePct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="processingPct">Payment processing (% of revenue)</label><input id="processingPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fixedCosts">Fixed farm costs for the season (labour, seed, water, insurance)</label><input id="fixedCosts" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="targetMargin">Target margin (%)</label><input id="targetMargin" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="clear">Clear shares</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oBoxes">-</b><span id="lBoxes">Boxes a week</span></div>
+<div><b id="oRevenue">-</b><span id="lRevenue">Season revenue</span></div>
+<div><b id="oProduce">-</b><span id="lProduce">Produce and packing cost</span></div>
+<div><b id="oPerBox">-</b><span id="lPerBox">Average margin per box</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Season profit</span></div>
+<div><b id="oBreak">-</b><span id="lBreak">Members to break even</span></div>
+</div>
+<div class="rows"><table id="stbl"><thead><tr><th>Share</th><th>Price</th><th>Boxes a week</th><th>Season revenue</th><th>Margin per box</th><th>Margin %</th><th>After overhead</th><th>Price for target</th></tr></thead><tbody></tbody></table></div>
+<div class="rows"><table id="ytbl"><thead><tr><th>Season</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Boxes a week</strong> = members &times; (1 &minus; paused %). Delivered boxes = boxes &times; on-delivery %.</li>
+<li><strong>Season revenue</strong> = (boxes &times; price + delivered boxes &times; delivery fee) &times; season weeks.</li>
+<li><strong>Margin per box</strong> = price &minus; processing % of the price &minus; produce &minus; packaging (before delivery, pickup and fixed costs).</li>
+<li><strong>Season profit</strong> = revenue &minus; processing &minus; produce and packing &minus; delivery cost &minus; pickup costs &minus; fixed costs.</li>
+<li><strong>Members to break even</strong> = (fixed + pickup costs) &divide; contribution per member after produce, packing, processing and delivery, at the same share mix, rounded up.</li>
+<li><strong>Overhead per box</strong> = (fixed + pickup costs) &divide; season boxes. <strong>Price for a target margin</strong> = (produce + packaging + overhead per box) &divide; (1 &minus; processing % &minus; target %).</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A farm runs a 20-week season with three shares: <strong>Small</strong> at 25 a week (60 members), <strong>Standard</strong> at 38 (80) and <strong>Large</strong> at 52 (20). With 5% of boxes paused, it packs <strong>152</strong> boxes a week, 57 of them delivered for a 6 fee that costs 5. The season brings in <strong>112,860</strong>. Produce and packing cost <strong>54,720</strong>, card processing at 3% 3,385.80, delivery 5,700, pickup points 1,200 and fixed farm costs 15,000, leaving <strong>32,854.20</strong> (29.11%). The margin per box is 11.75 on a Small, 16.86 on a Standard and 23.94 on a Large, <strong>15.83</strong> on average. Each member contributes 306.59 over the season, so the farm breaks even at <strong>53</strong> members. Fixed and pickup costs add 5.33 a box; for a 30% margin a Small box would be 26.61, a Standard 37.80 and a Large 47.51.</p>
+<p class="meta">This is an estimate for pricing and planning, not financial or tax advice. Crop losses, unsold surplus, add-on sales, sales tax and your own wage are left out unless you add them. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep a member list, weekly box and pause records and season payments, read <a href="../posts/how-to-track-csa-farm-share-produce-box-subscriptions-excel.html">how to track CSA farm share and produce box subscriptions in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I price a CSA share or produce box?</h3>
+<p>Start from what goes in the box and add a fair share of the season's fixed costs. In the example a Small box holds 11 of produce and 1.50 of packaging, and fixed and pickup costs of 16,200 over 3,040 boxes add 5.33 a box. For a 30% margin after 3% card processing the price is 17.83 / (1 - 0.03 - 0.30) = 26.61, against 25 today.</p>
+<h3>What is the margin per box on each share type?</h3>
+<p>Take the price, less payment processing, produce and packaging. Small: 25 - 0.75 - 11 - 1.50 = 11.75 (47.00%). Standard: 38 - 1.14 - 18 - 2 = 16.86 (44.37%). Large: 52 - 1.56 - 24 - 2.50 = 23.94 (46.04%). After 5.33 of overhead per box they leave 6.42, 11.53 and 18.61.</p>
+<h3>How many members does a CSA need to break even?</h3>
+<p>Divide the season's fixed and pickup costs by what each member contributes after produce, packing, processing and delivery. In the example each member contributes 49,054.20 / 160 = 306.59 over the season, so 16,200 / 306.59 = 52.84, or 53 members at the same share mix.</p>
+<h3>How do pauses affect a CSA's revenue?</h3>
+<p>If members can pause a week without paying, those boxes are neither packed nor charged. With 5% paused, 160 members take 152 boxes a week instead of 160. Pauses cut revenue more than costs, because fixed and pickup costs stay the same, so many farms cap the number of pauses a season.</p>
+<p>To track members and share types, weekly boxes, pauses, pickup and delivery lists, payments and season profit in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="csa">CSA Farm Share &amp; Produce Box Subscriptions Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-csa-farm-share-produce-box-subscriptions-excel.html">how to track CSA farm share and produce box subscriptions in Excel</a>, <a href="../posts/how-to-plan-market-garden-track-harvests-sales-excel.html">how to plan a market garden and track harvests and sales in Excel</a>, <a href="../posts/how-to-track-mrr-churn-excel.html">how to track MRR and churn in Excel</a>, the <a href="market-garden-revenue-per-square-metre-calculator.html">market garden revenue per square metre calculator</a>, the <a href="egg-cost-per-dozen-calculator.html">egg cost per dozen calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="csa-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=CsaCalc,D=C.DEFAULTS,IDS=['deliveryFee','deliveryCost','pickupCost','weeks','pausePct','processingPct','fixedCosts','targetMargin'],OUT=['oBoxes','oRevenue','oProduce','oPerBox','oProfit','oBreak'];
+var SC=[['sn','text','name','name'],['sp','number','price per week','price'],['sm','number','members','members'],['sr','number','produce cost per box','produce'],['sk','number','packaging per box','packaging'],['sd','number','on delivery %','deliveryPct']];
+var LBL={shares:'the share types (at least one with a price and members)',members:'the members (at least one share with members)',deliveryFee:'the delivery fee',deliveryCost:'the delivery cost',pickupCost:'the pickup costs',weeks:'the season weeks (1 to 53)',pausePct:'the paused share (0 to 99%)',processingPct:'the processing (0 to 99%)',fixedCosts:'the fixed costs',targetMargin:'the target margin (0 to 99%, with processing below 100%)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+(function(){var tb=$('shares').tBodies[0];for(var i=0;i<C.MAX_SHARES;i++){var tr=document.createElement('tr');SC.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.type=x[1];
+if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}else inp.autocomplete='off';
+inp.id=x[0]+i;inp.setAttribute('aria-label','Share '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}})();
+function read(){var o={shares:[]};for(var i=0;i<C.MAX_SHARES;i++){var x={};SC.forEach(function(c){x[c[3]]=$(c[0]+i).value});o.shares.push(x)}IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function errText(e){if(/^share\d/.test(e))return 'share row '+e.slice(5)+' (a price above 0, whole members, costs of 0 or more and delivery of 0 to 100%)';return LBL[e]}
+function update(){var r=C.calculate(read()),sb=$('stbl').tBodies[0],yb=$('ytbl').tBodies[0],yf=$('ytbl').tFoot;sb.innerHTML='';yb.innerHTML='';yf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(errText).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+$('oBoxes').textContent=q(r.weeklyBoxes);$('lBoxes').textContent='Boxes a week ('+q(r.members)+' members, '+q(v.pausePct)+'% paused; '+q(r.deliveredBoxes)+' delivered)';
+$('oRevenue').textContent=m(r.revenue);$('lRevenue').textContent='Season revenue ('+q(v.weeks)+' weeks; '+m(r.deliveryRevenue)+' of delivery fees)';
+$('oProduce').textContent=m(r.produceCost);$('lProduce').textContent='Produce and packing cost ('+q(r.seasonBoxes)+' boxes)';
+$('oPerBox').textContent=m(r.avgMarginPerBox);$('lPerBox').textContent='Average margin per box before overhead ('+m(r.overheadPerBox)+' of fixed and pickup costs a box)';
+$('oProfit').textContent=m(r.profit);$('lProfit').textContent=(r.isLoss?'Season loss':'Season profit')+' ('+pc(r.marginPct)+' margin; '+m(r.profitPerMember)+' a member)';
+if(r.breakEvenMembers===null){$('oBreak').textContent='-';$('lBreak').textContent='Members to break even (each member loses money before fixed costs)'}
+else{$('oBreak').textContent=q(r.breakEvenMembers);$('lBreak').textContent='Members to break even ('+q(r.breakEvenExact)+' at the same share mix; now '+q(r.members)+')'}
+r.rows.forEach(function(s){row(sb,[s.name,m(s.price),q(s.boxes),m(s.seasonRevenue),m(s.marginPerBox),pc(s.marginPct),m(s.afterOverhead),s.targetPrice==null?'-':m(s.targetPrice)])});
+row(yb,['Revenue',m(r.revenue)]);row(yb,['Payment processing','-'+m(r.processing)]);row(yb,['Produce and packing','-'+m(r.produceCost)]);row(yb,['Delivery cost','-'+m(r.deliveryCost)]);row(yb,['Pickup points','-'+m(r.pickupCost)]);row(yb,['Fixed farm costs','-'+m(r.fixedCosts)]);
+row(yf,[r.isLoss?'Season loss':'Season profit',m(r.profit)],true);
+$('note').textContent=(r.targetMargin!==null?'Price for target = the price per box for a '+q(r.targetMargin)+'% margin after its share of fixed and pickup costs (delivery fees and costs excluded). ':'')+(r.deliveryNet<0?'Delivery fees do not cover the delivery cost. ':'')+(r.isLoss?'At these figures the season loses money. ':'')+'These are estimates from the figures you entered.'}
+function set(v){for(var i=0;i<C.MAX_SHARES;i++){var s=v.shares[i]||{};SC.forEach(function(c){$(c[0]+i).value=s[c[3]]==null?'':s[c[3]]})}IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});update()}
+$('reset').onclick=function(){set(D)};
+$('clear').onclick=function(){set(Object.assign({},readKeep(),{shares:[]}))};
+function readKeep(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

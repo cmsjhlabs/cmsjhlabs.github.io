@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track CSA Farm Shares and Produce Boxes in Excel</title>
+<meta name="description" content="Track a CSA or produce box scheme in Excel: members and share types, weekly boxes and pauses, delivery and pickup, payments, margin per box and season profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-csa-farm-share-produce-box-subscriptions-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track CSA Farm Shares and Produce Boxes in Excel | JH Labs">
+<meta property="og:description" content="Track a CSA or produce box scheme in Excel: members and share types, weekly boxes and pauses, delivery and pickup, payments, margin per box and season profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-csa-farm-share-produce-box-subscriptions-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track CSA Farm Shares and Produce Boxes in Excel",
+ "description": "Track a CSA or produce box scheme in Excel: members and share types, weekly boxes and pauses, delivery and pickup, payments, margin per box and season profit.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-csa-farm-share-produce-box-subscriptions-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I record weekly pauses in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Pauses table with the member and the week paused, then count boxes for a week with =COUNTIFS(Members[Status],\"Active\")-COUNTIFS(Pauses[Week],B1). By share type, add the share to both counts. Cap pauses per member with =COUNTIFS(Pauses[Member],A2) compared with your limit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track who has paid for the season?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log each payment with the member, date and amount, and total it per member: =SUMIFS(Payments[Amount],Payments[Member],A2). The balance is the season price less payments. For members who pay monthly, compare paid to date with the weeks delivered so far."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I charge for delivery separately?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many farms do, because home delivery costs much more than a pickup point. In the example the 6 fee covers the 5 delivery cost and the 3% card fee on it. If the fee is below what delivery costs, the calculator flags it, and pickup members end up paying for delivery members."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a sensible margin per box for a CSA?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no single right figure, but every box must cover its share of the season's fixed costs. In the example the 5.33 of overhead per box leaves 6.42 on a Small, 11.53 on a Standard and 18.61 on a Large. If the smallest share barely covers its overhead, price it up or make the bigger share the default."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track CSA Farm Share and Produce Box Subscriptions in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A CSA (community supported agriculture) farm share or produce box scheme is a subscription: members pay for a box every week of the season, usually in more than one size, some collect from a pickup point and some pay for home delivery. Members pause for holidays, card fees take a slice of every payment and the farm's fixed costs arrive whether 60 or 160 members sign up. A small Excel workbook with a member list, a weekly box sheet and a payment log shows how many boxes to pack, the margin on each share, the season profit and how many members you need.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/csa-farm-share-produce-box-pricing-calculator.html">CSA Farm Share and Produce Box Pricing Calculator</a> works out weekly boxes, season revenue, produce and packing cost, margin per box by share type, season profit, members to break even and the price per box for a target margin.</p></aside>
+
+<h2>The example</h2>
+<p>A farm runs a 20-week season with three shares:</p>
+<table>
+<thead><tr><th>Share</th><th>Price per week</th><th>Members</th><th>Produce per box</th><th>Packaging</th><th>On delivery</th></tr></thead>
+<tbody>
+<tr><td>Small</td><td>25</td><td>60</td><td>11</td><td>1.50</td><td>30%</td></tr>
+<tr><td>Standard</td><td>38</td><td>80</td><td>18</td><td>2.00</td><td>40%</td></tr>
+<tr><td>Large</td><td>52</td><td>20</td><td>24</td><td>2.50</td><td>50%</td></tr>
+</tbody>
+</table>
+<p>Delivery is charged at 6 a box and costs 5. Pickup points cost 60 a week, about 5% of boxes are paused, card processing is 3% and fixed farm costs (labour, seed, water, insurance) are 15,000 for the season.</p>
+
+<h2>Step 1: Shares and Members tables</h2>
+<p>A Shares table (an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a>) lists each share with its price per week, produce cost and packaging. A Members table holds one row per member: name, contact, share (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> from Shares), pickup point or delivery, start week and status.</p>
+<pre><code>Price:    =XLOOKUP(C2,Shares[Share],Shares[Price])
+Members:  =COUNTIFS(Members[Share],A2,Members[Status],"Active")</code></pre>
+
+<h2>Step 2: weekly boxes and pauses</h2>
+<p>For each week of the season, count the active members by share and take off the pauses logged for that week:</p>
+<pre><code>Boxes:      =COUNTIFS(Members[Share],A2,Members[Status],"Active")-COUNTIFS(Pauses[Share],A2,Pauses[Week],B1)
+Delivered:  =COUNTIFS(Members[Share],A2,Members[Status],"Active",Members[Method],"Delivery")-COUNTIFS(Pauses[Share],A2,Pauses[Week],B1,Pauses[Method],"Delivery")</code></pre>
+<p>At 5% paused, 160 members take <strong>152</strong> boxes a week: 57 Small, 76 Standard and 19 Large, with 57 delivered. The same sheet doubles as the packing list for the week.</p>
+
+<h2>Step 3: margin per box by share</h2>
+<pre><code>Margin per box:  =B2*(1-ProcessingPct)-C2-D2
+Margin %:        =E2/B2</code></pre>
+<p>A Small box earns 25 &minus; 0.75 &minus; 11 &minus; 1.50 = <strong>11.75</strong> (47.00%), a Standard 16.86 (44.37%) and a Large 23.94 (46.04%). Across the week's boxes the average is <strong>15.83</strong>. Weigh a few boxes of each size every few weeks and price the produce at what you could sell it for at market, so the produce cost reflects the real season.</p>
+
+<h2>Step 4: season revenue and profit</h2>
+<pre><code>Box revenue:   =SUMPRODUCT(Shares[Boxes],Shares[Price])*Weeks
+Delivery fees: =Delivered*DeliveryFee*Weeks
+Processing:    =(BoxRevenue+DeliveryFees)*ProcessingPct
+Profit:        =Revenue-Processing-ProducePacking-DeliveryCost-PickupCost*Weeks-FixedCosts</code></pre>
+<p>Boxes bring in 5,301 a week and delivery fees 342, so the season brings in <strong>112,860</strong>. Produce and packing cost <strong>54,720</strong>, processing 3,385.80, delivery 5,700, pickup points 1,200 and fixed costs 15,000. The season profit is an estimated <strong>32,854.20</strong>, a 29.11% margin, or 205.34 a member.</p>
+
+<h2>Step 5: break-even members and target prices</h2>
+<pre><code>Per member:     =(Revenue-Processing-ProducePacking-DeliveryCost)/Members
+Break-even:     =ROUNDUP((FixedCosts+PickupCost*Weeks)/PerMember,0)
+Overhead a box: =(FixedCosts+PickupCost*Weeks)/SeasonBoxes
+Target price:   =(C2+D2+OverheadPerBox)/(1-ProcessingPct-TargetMargin)</code></pre>
+<p>Each member contributes 306.59 over the season, so 16,200 of fixed and pickup costs need <strong>53</strong> members at the same share mix. The overhead is 16,200 &divide; 3,040 boxes = 5.33 a box. For a 30% margin the Small box would be <strong>26.61</strong>, the Standard 37.80 and the Large 47.51: the Small share is the one priced below target.</p>
+
+<h2>Step 6: payments</h2>
+<p>A Payments table logs each payment with the member, date, amount and method. <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> by member gives the amount paid, and the balance is the share price &times; weeks, less paused weeks if you credit them, less payments. Members who pay monthly should have paid at least the weeks delivered so far; filter for anyone behind before the next pack day.</p>
+
+<h2>Step 7: plan the next season</h2>
+<p>Copy the season's figures to a Scenarios sheet and change one thing at a time. Moving 10 Small members up to the Standard share adds 13 &times; 0.95 &times; 10 &times; 20 = 2,470 of revenue for 7.50 more of produce and packing a box. Adding two weeks to the season spreads the same fixed costs over more boxes. Raising the Small share to its 26.61 target price adds about 1,835 over the season (1.61 &times; 57 boxes &times; 20 weeks). Members who renew are cheaper to keep than new members are to find, so record who renews each year and the share they choose.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing from produce cost alone.</strong> Fixed costs and pickup points add over 5 a box in the example.</li>
+<li><strong>Forgetting card fees on delivery charges.</strong> Processing applies to everything the member pays.</li>
+<li><strong>Not limiting pauses.</strong> Each paused box loses revenue while the fixed costs stay the same.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I record weekly pauses in Excel?</h3>
+<p>Keep a Pauses table with the member and the week paused, then count boxes for a week with =COUNTIFS(Members[Status],"Active")-COUNTIFS(Pauses[Week],B1). By share type, add the share to both counts. Cap pauses per member with =COUNTIFS(Pauses[Member],A2) compared with your limit.</p>
+<h3>How do I track who has paid for the season?</h3>
+<p>Log each payment with the member, date and amount, and total it per member: =SUMIFS(Payments[Amount],Payments[Member],A2). The balance is the season price less payments. For members who pay monthly, compare paid to date with the weeks delivered so far.</p>
+<h3>Should I charge for delivery separately?</h3>
+<p>Many farms do, because home delivery costs much more than a pickup point. In the example the 6 fee covers the 5 delivery cost and the 3% card fee on it. If the fee is below what delivery costs, the calculator flags it, and pickup members end up paying for delivery members.</p>
+<h3>What is a sensible margin per box for a CSA?</h3>
+<p>There is no single right figure, but every box must cover its share of the season's fixed costs. In the example the 5.33 of overhead per box leaves 6.42 on a Small, 11.53 on a Standard and 18.61 on a Large. If the smallest share barely covers its overhead, price it up or make the bigger share the default.</p>
+
+<h2>Check your share prices in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/csa-farm-share-produce-box-pricing-calculator.html">CSA Farm Share and Produce Box Pricing Calculator</a>. To track members and share types, weekly boxes, pauses, pickup and delivery lists, payments and season profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="csa">CSA Farm Share &amp; Produce Box Subscriptions Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The shares, members and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-plan-market-garden-track-harvests-sales-excel.html">how to plan a market garden and track harvests and sales in Excel</a>, <a href="how-to-track-egg-production-sales-excel.html">how to track egg production and sales in Excel</a>, <a href="how-to-track-mrr-churn-excel.html">how to track MRR and churn in Excel</a>, the <a href="../tools/market-garden-revenue-per-square-metre-calculator.html">market garden revenue per square metre calculator</a>, the <a href="../tools/break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

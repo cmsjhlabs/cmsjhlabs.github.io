@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Quote Moving Jobs and Track Crew Hours and Profit in Excel</title>
+<meta name="description" content="Quote moving jobs in Excel: hours from cubic metres, crew rates, minimum hours, materials and extras, deposits, then track crew hours, job cost and profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-quote-moving-jobs-track-crew-hours-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Quote Moving Jobs and Track Crew Hours and Profit in Excel | JH Labs">
+<meta property="og:description" content="Quote moving jobs in Excel: hours from cubic metres, crew rates, minimum hours, materials and extras, deposits, then track crew hours, job cost and profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-quote-moving-jobs-track-crew-hours-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Quote Moving Jobs and Track Crew Hours and Profit in Excel",
+ "description": "Quote moving jobs in Excel: hours from cubic metres, crew rates, minimum hours, materials and extras, deposits, then track crew hours, job cost and profit.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-quote-moving-jobs-track-crew-hours-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I compare the quoted hours with the actual hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add an Actual hours column to the Jobs table next to the billed hours and work out the difference: =H2-G2. A job that ran 1.5 hours over at 150 an hour on a fixed quote cost you 225 of revenue you could not charge. Averaging the difference by crew or by job size shows whether your m3 per hour figure is too optimistic."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I charge for the minimum hours in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use MAX on the estimate and the minimum: =MAX(F2/M3PerHour,MinHours). A 12 m3 move at 6 m3 an hour is 2 hours, billed as 3. Keep the minimum in a Settings cell so you can change it for weekends or peak months."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should materials be charged at cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Most movers sell boxes, tape and wrap at a markup. Record what you charge and, in a separate column, what they cost you; in the example 120 of materials cost about 60. Keep reusable blankets and trolleys as truck running costs rather than job materials."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a good profit per crew hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no single right figure: it depends on your rates, wages and truck costs. Track it for every job: =Profit/(Crew*Hours). In the example 545 over 10 crew hours is 54.50. If some job types come in far lower, such as long carries or small apartment moves, adjust the minimum hours or add a surcharge."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Quote Moving Jobs and Track Crew Hours and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A moving quote has a lot of parts: a crew rate that depends on how many movers you send, hours you have to estimate before you see the furniture, a minimum charge, travel, boxes and wrap, and extras for pianos, stairs and storage. Get the hours wrong and a profitable-looking job loses money; forget the truck and fuel and every job looks better than it is. A small Excel workbook with a Rates sheet, a Quotes table and a Jobs log lets you build quotes in a minute, then compare them with the actual hours and costs.</p>
+
+<aside class="note"><p><strong>Want a quote right now?</strong> The free <a href="../tools/moving-removalist-quote-job-profit-calculator.html">Moving and Removalist Quote and Job Profit Calculator</a> works out billed hours, the quote, tax, deposit, estimated job cost, profit, revenue per crew hour and the quote for a target margin.</p></aside>
+
+<h2>The example</h2>
+<p>A two-person crew moves a three-bedroom house of about 30 cubic metres, 40 km away. The business charges by the hour with the truck included:</p>
+<table>
+<thead><tr><th>Crew</th><th>Hourly rate</th></tr></thead>
+<tbody>
+<tr><td>1 mover</td><td>90</td></tr>
+<tr><td>2 movers</td><td>150</td></tr>
+<tr><td>3 movers</td><td>200</td></tr>
+<tr><td>4 movers</td><td>250</td></tr>
+</tbody>
+</table>
+<p>Other charges: a 100 callout fee, 2 per km, 20 boxes at 4, 40 for tape and wrap, 50 for stairs, a 3-hour minimum, 10% tax and a 20% deposit. Movers are paid 35 an hour, the truck costs 25 an hour to run, fuel is 0.50 a km and materials cost about half of what is charged.</p>
+
+<h2>Step 1: a Rates and Settings sheet</h2>
+<p>Put the crew rates in a small table called Rates with Crew and Rate columns, and the other settings (minimum hours, callout fee, per-km charge, tax, deposit, crew pay, truck cost per hour, fuel per km) in named cells. Every quote then looks up the same figures, and a price rise is one change.</p>
+<pre><code>Rate for the crew:  =XLOOKUP(C2,Rates[Crew],Rates[Rate])</code></pre>
+<p>Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the crew size so it can only be 1 to 4.</p>
+
+<h2>Step 2: estimate the hours</h2>
+<p>Build a Quotes table (as an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a>) with one row per quote: date, customer, from and to suburbs, crew, cubic metres, km, boxes and extras. Estimate the hours from the volume and how much your crew moves in an hour, loading and unloading together, and apply the minimum:</p>
+<pre><code>Estimated hours:  =F2/M3PerHour
+Billed hours:     =MAX(G2,MinHours)</code></pre>
+<p>30 m3 at 6 m3 an hour is <strong>5 hours</strong>, above the minimum. If you quote from a room count instead, keep a lookup of typical volumes (for example 8 m3 for a studio, 30 m3 for three bedrooms) and adjust it as your own job records build up.</p>
+
+<h2>Step 3: build the quote</h2>
+<pre><code>Labour:      =H2*I2
+Distance:    =J2*KmRate
+Materials:   =K2*BoxPrice+L2
+Extras:      =M2+N2+O2*StorageRate
+Quote:       =P2+Callout+Q2+R2+S2
+Tax:         =ROUND(T2*TaxPct,2)
+Total:       =T2+U2
+Deposit:     =ROUND(V2*DepositPct,2)</code></pre>
+<p>Labour is 5 &times; 150 = 750. With the 100 callout, 80 for distance, 120 for materials and 50 for stairs the quote is <strong>1,100</strong> before tax, <strong>1,210</strong> with 10% tax. The 20% deposit is <strong>242</strong>, leaving 968 to collect on the day.</p>
+
+<h2>Step 4: estimate the job cost and profit</h2>
+<pre><code>Crew cost:     =C2*H2*CrewPay
+Truck cost:    =H2*TruckPerHour
+Fuel:          =J2*FuelPerKm
+Materials:     =R2*MaterialsCostPct
+Profit:        =T2-SUM(W2:Z2)
+Margin:        =IF(T2=0,"",AA2/T2)
+Per crew hour: =T2/(C2*H2)</code></pre>
+<p>The crew costs 2 &times; 5 &times; 35 = 350, the truck 125, fuel 20 and materials 60, so the job costs about <strong>555</strong>. The profit is <strong>545</strong>, a <strong>49.55%</strong> margin, and the job brings in <strong>110</strong> per crew hour (54.50 of profit). Work out margins on the price before tax, because the tax is collected for someone else.</p>
+
+<h2>Step 5: the quote for a target margin</h2>
+<p>If you want every job to earn a set margin, divide the cost by one minus the target:</p>
+<pre><code>Target quote:  =Cost/(1-TargetMargin)
+Hourly rate:   =(TargetQuote-(Callout+Q2+R2+S2))/H2</code></pre>
+<p>For a 50% margin the quote is 555 &divide; 0.5 = <strong>1,110</strong>, an hourly rate of (1,110 &minus; 350) &divide; 5 = <strong>152</strong>, just above the 150 the crew charges. If the result is far above your rate card, the job is under-priced for what it costs you; if it is far below, you have room to win more work on price.</p>
+
+<h2>Step 6: a Jobs log with actual hours</h2>
+<p>When a quote is accepted, copy it to a Jobs table and add the actual start and finish times, the crew who worked and any extra costs (tolls, parking, damage). Compare the hours:</p>
+<pre><code>Actual hours:   =(EndTime-StartTime)*24
+Over or under:  =AC2-H2
+Actual profit:  =Charged-(C2*AC2*CrewPay+AC2*TruckPerHour+Fuel+Materials+Extras)</code></pre>
+<p>A monthly summary with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> shows jobs, crew hours, revenue, cost and profit by month, and the average over or under per job. If jobs regularly run over, lower your m3 per hour figure or raise the minimum.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving the truck out of the cost.</strong> Lease or loan payments, insurance, registration and servicing add up; turn them into a cost per working hour.</li>
+<li><strong>Quoting from the room count alone.</strong> A three-bedroom house with a full garage can be twice the volume of one without.</li>
+<li><strong>Forgetting travel time between depot and job.</strong> Either charge it in the callout fee or add it to the billed hours.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I compare the quoted hours with the actual hours?</h3>
+<p>Add an Actual hours column to the Jobs table next to the billed hours and work out the difference: =H2-G2. A job that ran 1.5 hours over at 150 an hour on a fixed quote cost you 225 of revenue you could not charge. Averaging the difference by crew or by job size shows whether your m3 per hour figure is too optimistic.</p>
+<h3>How do I charge for the minimum hours in Excel?</h3>
+<p>Use MAX on the estimate and the minimum: =MAX(F2/M3PerHour,MinHours). A 12 m3 move at 6 m3 an hour is 2 hours, billed as 3. Keep the minimum in a Settings cell so you can change it for weekends or peak months.</p>
+<h3>Should materials be charged at cost?</h3>
+<p>Most movers sell boxes, tape and wrap at a markup. Record what you charge and, in a separate column, what they cost you; in the example 120 of materials cost about 60. Keep reusable blankets and trolleys as truck running costs rather than job materials.</p>
+<h3>What is a good profit per crew hour?</h3>
+<p>There is no single right figure: it depends on your rates, wages and truck costs. Track it for every job: =Profit/(Crew*Hours). In the example 545 over 10 crew hours is 54.50. If some job types come in far lower, such as long carries or small apartment moves, adjust the minimum hours or add a surcharge.</p>
+
+<h2>Quote your next move in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/moving-removalist-quote-job-profit-calculator.html">Moving and Removalist Quote and Job Profit Calculator</a>. To log quotes and booked moves, crew hours, truck and fuel costs, deposits and profit per job in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="moving">Moving Company Quotes, Jobs, Crew Hours &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The rates, costs and job are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes in Excel with markup, tax and deposit</a>, <a href="how-to-track-trucking-cost-per-mile-load-profit-excel.html">how to track trucking cost per mile and load profit in Excel</a>, <a href="moving-house-checklist-timeline-excel.html">a moving house checklist and timeline in Excel</a>, the <a href="../tools/trucking-cost-per-mile-calculator.html">trucking cost per mile calculator</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
