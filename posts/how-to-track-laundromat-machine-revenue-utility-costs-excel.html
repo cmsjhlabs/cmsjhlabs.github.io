@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Laundromat Revenue and Utility Costs in Excel</title>
+<meta name="description" content="Track a laundromat in Excel: takings by machine, revenue per machine per day, water, electricity and gas cost per cycle, monthly profit and break-even cycles.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-laundromat-machine-revenue-utility-costs-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Laundromat Revenue and Utility Costs in Excel | JH Labs">
+<meta property="og:description" content="Track a laundromat in Excel: takings by machine, revenue per machine per day, water, electricity and gas cost per cycle, monthly profit and break-even cycles.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-laundromat-machine-revenue-utility-costs-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Laundromat Revenue and Utility Costs in Excel",
+ "description": "Track a laundromat in Excel: takings by machine, revenue per machine per day, water, electricity and gas cost per cycle, monthly profit and break-even cycles.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-laundromat-machine-revenue-utility-costs-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate revenue per machine per day in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide each machine's takings for the month by the days the store was open: =SUMIFS(Takings[Amount],Takings[Machine],A2,Takings[Month],$B$1)/OpenDays. For the whole store, divide machine revenue by machines times open days: 14,400 / (22 x 30) = 21.82."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I turn utility bills into a cost per cycle?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the bill for a month by the cycles that used it. If the water bill is 540 and washers ran 1,800 cycles, water costs 0.30 a wash. Split electricity between washers and dryers with sub-meters if you have them, or with the machine specifications if you do not."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count cycles if my machines only record coins or card payments?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide each machine's takings by its price: =C2/XLOOKUP(B2,Machines[Machine],Machines[Price]). Keep a price history on the Machines sheet if you change prices, or log the cycle counter reading each week instead, which is more accurate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should wash-and-fold income go in the same sheet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, as its own income line so you can see what the machines earn on their own. Wash-and-fold uses machine cycles and staff time, so log its cycles separately if you want its true margin."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Laundromat Machine Revenue and Utility Costs in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A laundromat is a business of small numbers repeated thousands of times. A wash might sell for a few coins and use a few cents of water and electricity, but multiply that by 20 machines running five or six times a day and the totals decide whether the store pays its rent. A simple Excel workbook that logs takings by machine and meter readings by month shows revenue per machine per day, the true utility cost of each cycle, monthly profit and how many cycles you need to break even.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/laundromat-revenue-cost-per-cycle-calculator.html">Laundromat Revenue and Cost per Cycle Calculator</a> works out revenue per machine per day, utility cost and margin per cycle, monthly profit, utilisation and break-even cycles from a few inputs.</p></aside>
+
+<h2>The example</h2>
+<p>A store has <strong>12</strong> washers and <strong>10</strong> dryers and is open 30 days a month, 14 hours a day.</p>
+<table>
+<thead><tr><th>Machines</th><th>Count</th><th>Price per cycle</th><th>Cycles per machine a day</th><th>Minutes per cycle</th><th>Utility per cycle</th></tr></thead>
+<tbody>
+<tr><td>Washers</td><td>12</td><td>5.00</td><td>5</td><td>35</td><td>0.45 (60 litres at 0.005 + 0.5 kWh at 0.30)</td></tr>
+<tr><td>Dryers</td><td>10</td><td>3.00</td><td>6</td><td>45</td><td>0.30 (2 energy units at 0.15)</td></tr>
+</tbody>
+</table>
+<p>Monthly costs are rent 4,000, staff 3,200, repairs 500, insurance 250 and supplies 350, a total of 8,300. The store also earns 1,200 a month from wash-and-fold.</p>
+
+<h2>Step 1: a Machines sheet</h2>
+<p>List every machine once in a table called Machines (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>): A machine number (W01, D01), B type (Washer or Dryer), C capacity, D price per cycle, E minutes per cycle, F water per cycle, G electricity per cycle, H dryer energy per cycle. Usage figures come from the machine specifications, and you can correct them later from meter readings. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the type.</p>
+
+<h2>Step 2: a Takings log</h2>
+<p>Each time you empty the coin boxes or download card payments, add one row per machine in a table called Takings: A date, B machine, C amount. Add helper columns:</p>
+<pre><code>D2  Month:   =EOMONTH(A2,-1)+1
+E2  Type:    =XLOOKUP(B2,Machines[Machine],Machines[Type])
+F2  Cycles:  =C2/XLOOKUP(B2,Machines[Machine],Machines[Price])</code></pre>
+<p>The cycle column divides takings by the price. If your machines have cycle counters, log the reading in another column and use the difference from the previous reading instead, which also catches free or test cycles. See <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a> if you use an older version of Excel.</p>
+
+<h2>Step 3: revenue per machine per day</h2>
+<p>On a Monthly sheet put the month in B1 and the open days in B2, list the machines in column A and use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>B5  Revenue:            =SUMIFS(Takings[Amount],Takings[Machine],A5,Takings[Month],$B$1)
+C5  Cycles:             =SUMIFS(Takings[Cycles],Takings[Machine],A5,Takings[Month],$B$1)
+D5  Revenue a day:      =B5/$B$2
+E5  Cycles a day:       =C5/$B$2
+F5  Utilisation:        =E5*XLOOKUP(A5,Machines[Machine],Machines[Minutes])/(OpenHours*60)</code></pre>
+<p>In the example each washer takes 750 a month (150 cycles at 5.00), or <strong>25.00</strong> a day, and each dryer 540, or <strong>18.00</strong> a day. Across the store, 14,400 of machine revenue &divide; (22 machines &times; 30 days) = <strong>21.82</strong> per machine per day. A washer running 5 cycles of 35 minutes in a 14-hour day is busy 175 of 840 minutes, <strong>20.83%</strong>; a dryer running 6 cycles of 45 minutes is busy <strong>32.14%</strong>; together 25.97%. Sort by revenue a day to find machines that are broken, badly placed or overpriced.</p>
+
+<h2>Step 4: utility cost per cycle</h2>
+<p>Keep a Utilities sheet with one row per month: water used and its price, electricity used and its price, gas used and its price. The machine specifications give a cost per cycle:</p>
+<pre><code>Wash utility per cycle:  =WaterPerWash*WaterPrice+ElecPerWash*ElecPrice
+Dry utility per cycle:   =DryEnergy*DryEnergyPrice
+Actual cost per cycle:   =(WaterBill+ElecBill+GasBill)/SUM(Monthly!C5:C26)</code></pre>
+<p>In the example a wash costs 60 &times; 0.005 + 0.5 &times; 0.30 = <strong>0.45</strong> and a dry 2 &times; 0.15 = <strong>0.30</strong>. With 1,800 washes and 1,800 dries a month, utilities come to 810 + 540 = <strong>1,350</strong>, an average of 0.38 a cycle and 8.65% of revenue. Compare the specification figure with the actual bills each month: if the actual cost per cycle climbs while cycles stay flat, look for leaks, failing heating elements or blocked dryer vents.</p>
+
+<h2>Step 5: gross margin per cycle and monthly profit</h2>
+<pre><code>Wash margin:     =WashPrice-WashUtility           5.00 - 0.45 = 4.55  (91%)
+Dry margin:      =DryPrice-DryUtility             3.00 - 0.30 = 2.70  (90%)
+Revenue:         =SUM(Monthly!B5:B26)+WashFold    14,400 + 1,200 = 15,600
+Profit:          =Revenue-Utilities-SUM(Costs[Amount])</code></pre>
+<table>
+<thead><tr><th>Line</th><th>A month</th><th>A year</th></tr></thead>
+<tbody>
+<tr><td>Machine revenue</td><td>14,400</td><td>172,800</td></tr>
+<tr><td>Wash-and-fold</td><td>1,200</td><td>14,400</td></tr>
+<tr><td>Utilities</td><td>&minus;1,350</td><td>&minus;16,200</td></tr>
+<tr><td>Rent, staff, repairs, insurance, supplies</td><td>&minus;8,300</td><td>&minus;99,600</td></tr>
+<tr><td><strong>Profit</strong></td><td><strong>5,950</strong></td><td><strong>71,400</strong></td></tr>
+</tbody>
+</table>
+<p>Profit is 38.14% of revenue. The margin per cycle is high, so the fixed costs, not utilities, decide the result: every cycle has to carry 8,300 &divide; 3,600 = 2.31 of rent, staff and other costs.</p>
+
+<h2>Step 6: break-even cycles per machine per day</h2>
+<p>Wash-and-fold covers 1,200 of the fixed costs, so the machines must earn 7,100 a month. At today's mix they earn 13,050 of margin (1,800 &times; 4.55 + 1,800 &times; 2.70), so the store needs 7,100 &divide; 13,050 = 54.4% of today's cycles:</p>
+<pre><code>Break-even factor:          =(SUM(Costs[Amount])-WashFold)/CycleMargin
+Break-even cycles a day:    =CyclesPerMachineDay*Factor</code></pre>
+<p>That is <strong>2.97</strong> cycles per machine per day, or 2.72 per washer and 3.26 per dryer. Add a <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> that turns a month red when cycles a day fall below that line. A line chart of cycles a day by month shows seasonality, and gives early warning when a new competitor opens nearby.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only takings.</strong> Without cycles you cannot see whether a fall in revenue is fewer customers or a price problem.</li>
+<li><strong>Using the annual average utility price.</strong> Tariffs change; use the price on each bill.</li>
+<li><strong>Ignoring machines that are out of order.</strong> Log days out of service, or revenue per machine looks worse than it is.</li>
+<li><strong>Leaving out repairs.</strong> Older machines cost more to keep running; track repairs by machine to decide when to replace one.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate revenue per machine per day in Excel?</h3>
+<p>Divide each machine's takings for the month by the days the store was open: =SUMIFS(Takings[Amount],Takings[Machine],A2,Takings[Month],$B$1)/OpenDays. For the whole store, divide machine revenue by machines times open days: 14,400 / (22 x 30) = 21.82.</p>
+<h3>How do I turn utility bills into a cost per cycle?</h3>
+<p>Divide the bill for a month by the cycles that used it. If the water bill is 540 and washers ran 1,800 cycles, water costs 0.30 a wash. Split electricity between washers and dryers with sub-meters if you have them, or with the machine specifications if you do not.</p>
+<h3>How do I count cycles if my machines only record coins or card payments?</h3>
+<p>Divide each machine's takings by its price: =C2/XLOOKUP(B2,Machines[Machine],Machines[Price]). Keep a price history on the Machines sheet if you change prices, or log the cycle counter reading each week instead, which is more accurate.</p>
+<h3>Should wash-and-fold income go in the same sheet?</h3>
+<p>Yes, as its own income line so you can see what the machines earn on their own. Wash-and-fold uses machine cycles and staff time, so log its cycles separately if you want its true margin.</p>
+
+<h2>Check your store in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/laundromat-revenue-cost-per-cycle-calculator.html">Laundromat Revenue and Cost per Cycle Calculator</a>. To log takings by machine, meter readings and monthly costs in a workbook already set up with revenue per machine, utility cost per cycle and profit by month, the <a href="https://jhlabs.gumroad.com/" data-product="laundry">Laundromat Revenue, Utility Cost &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The store, machines, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-vending-machine-route-profit-excel.html">how to track vending machine route profit in Excel</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="excel-percentage-formulas-increase-of-total.html">Excel percentage formulas</a>, the <a href="../tools/vending-machine-route-profit-calculator.html">vending machine route profit calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

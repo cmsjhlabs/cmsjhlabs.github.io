@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make a Home Inventory for Insurance in Excel</title>
+<meta name="description" content="Make a home inventory in Excel: list belongings room by room with replacement values, receipts and photos, total by room, check cover and flag high-value items.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-make-home-inventory-for-insurance-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Make a Home Inventory for Insurance in Excel | JH Labs">
+<meta property="og:description" content="Make a home inventory in Excel: list belongings room by room with replacement values, receipts and photos, total by room, check cover and flag high-value items.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-make-home-inventory-for-insurance-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Make a Home Inventory for Insurance in Excel",
+ "description": "Make a home inventory in Excel: list belongings room by room with replacement values, receipts and photos, total by room, check cover and flag high-value items.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-make-home-inventory-for-insurance-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should a home inventory include for each item?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At least the room, a description, the quantity, the purchase date, the replacement value (the cost to buy it new today) and where the proof is: a receipt, a photo or a serial number. Brand, model and serial number make a claim much easier for electronics and appliances."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I total my inventory by room in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use SUMIFS on the room column: =SUMIFS(Items[Replacement value],Items[Room],A2). Add a COUNTIFS of the same room for the number of items, and divide the total for each room by the grand total for its share."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find items above my policy's single-item limit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the limit in a named cell and count or add the items above it: =COUNTIFS(Items[Replacement value],\">\"&Limit) and =SUMIFS(Items[Replacement value],Items[Replacement value],\">\"&Limit). A conditional formatting rule can highlight those rows so you can check whether they need to be listed on the policy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I update a home inventory?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add big purchases as you make them, and review the whole list once a year, ideally a few weeks before your policy renews. Keep a copy somewhere other than your home, such as cloud storage, so it survives a fire or theft."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Make a Home Inventory for Insurance in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Most people only find out what their belongings are worth after a fire, a flood or a burglary, and that is the worst time to try to remember. A home inventory is a list of what you own, room by room, with what it would cost to replace. It helps you pick a sensible contents sum insured, spot items that may need to be listed on your policy, and gives you a record to support a claim. Excel is a good fit: one row per item, a few formulas for the totals and a link to each photo or receipt.</p>
+
+<aside class="note"><p><strong>Want a quick estimate first?</strong> The free <a href="../tools/home-contents-insurance-value-calculator.html">Home Contents Insurance Value Calculator</a> adds up up to 12 rooms or categories and shows the cover gap against your sum insured, a suggested sum insured with a buffer, high-value items and a depreciated value estimate.</p></aside>
+
+<h2>The example</h2>
+<p>A household with a contents sum insured of <strong>50,000</strong> and a single-item limit of <strong>2,000</strong> works through the home and ends up with these totals:</p>
+<table>
+<thead><tr><th>Room or category</th><th>Items</th><th>Replacement value</th></tr></thead>
+<tbody>
+<tr><td>Living room</td><td>25</td><td>9,500</td></tr>
+<tr><td>Kitchen and dining</td><td>120</td><td>7,800</td></tr>
+<tr><td>Main bedroom</td><td>40</td><td>8,200</td></tr>
+<tr><td>Second bedroom</td><td>30</td><td>4,600</td></tr>
+<tr><td>Bathroom</td><td>20</td><td>900</td></tr>
+<tr><td>Home office</td><td>15</td><td>5,400</td></tr>
+<tr><td>Laundry</td><td>8</td><td>2,100</td></tr>
+<tr><td>Garage and garden</td><td>35</td><td>6,300</td></tr>
+<tr><td>Clothing and shoes</td><td>150</td><td>9,000</td></tr>
+<tr><td>Jewellery and watches</td><td>6</td><td>6,200</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>449</strong></td><td><strong>60,000</strong></td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: an Items table</h2>
+<p>Create a table called Items (see <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>) with these columns: A room, B description, C brand and model, D serial number, E quantity, F purchase date, G purchase price, H replacement value each, I proof (a link to a photo or receipt), J notes. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the room so the totals do not split across spellings like "Lounge" and "Living room". Then add calculated columns:</p>
+<pre><code>K2  Line value:    =E2*H2
+L2  Age (years):   =IF(F2="","",DATEDIF(F2,TODAY(),"y"))
+M2  Over limit:    =IF(H2&gt;Limit,"Check","")</code></pre>
+<p>Replacement value means what it would cost to buy the same or an equivalent item new today, which is often more than you paid. For groups of small things (cutlery, books, towels) one row with a quantity and an average value is enough. For anything valuable, give it its own row with a photo and serial number. A <code>=HYPERLINK(I2,"Photo")</code> column makes the proof one click away.</p>
+
+<h2>Step 2: totals by room</h2>
+<p>On a Summary sheet, list the rooms in column A and use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a>:</p>
+<pre><code>B2  Items:   =SUMIFS(Items[Quantity],Items[Room],A2)
+C2  Value:   =SUMIFS(Items[Line value],Items[Room],A2)
+D2  Share:   =C2/SUM($C$2:$C$11)
+E2  Average: =IF(B2=0,"",C2/B2)</code></pre>
+<p>In the example the total is <strong>60,000</strong> across 449 items, an average of 133.63 an item. The living room is the largest share at 15.83%, closely followed by clothing at 15%. Clothing is the category people most often underestimate: 150 items at an average of 60 is 9,000.</p>
+
+<h2>Step 3: compare with your sum insured</h2>
+<p>Put your contents sum insured in a cell named SumInsured and the buffer in Buffer:</p>
+<pre><code>Cover gap:            =SumInsured-SUM(Items[Line value])
+Gap %:                =CoverGap/SUM(Items[Line value])
+Suggested sum insured: =SUM(Items[Line value])*(1+Buffer)</code></pre>
+<p>Here the gap is 50,000 &minus; 60,000 = <strong>&minus;10,000</strong>, so the cover is 16.67% below the estimate (83.33% of it). With a 10% buffer for things missed and rising prices, the suggested sum insured is <strong>66,000</strong>. How a policy treats a gap like this depends on its wording, so it is worth reading the section on under-insurance or asking your insurer; the spreadsheet just shows you the numbers.</p>
+
+<h2>Step 4: items above the single-item limit</h2>
+<p>Many contents policies cap what they pay for any one item unless it is listed (specified) on the policy. With the limit in a cell named Limit:</p>
+<pre><code>Items over the limit:  =COUNTIFS(Items[Replacement value],"&gt;"&amp;Limit)
+Their total value:     =SUMIFS(Items[Line value],Items[Replacement value],"&gt;"&amp;Limit)
+Amount above limit:    =TotalOver-CountOver*Limit</code></pre>
+<p>In the example three items are over 2,000: an engagement ring (4,000), a laptop (2,400) and a camera (2,100), <strong>8,500</strong> together. Without being specified, 8,500 &minus; 3 &times; 2,000 = <strong>2,500</strong> of their value sits above the limit. A <a href="excel-conditional-formatting-formula-rules.html">conditional formatting rule</a> such as <code>=$H2&gt;Limit</code> highlights those rows so you can check each one against your policy.</p>
+
+<h2>Step 5: a depreciated value estimate</h2>
+<p>Some policies replace items new-for-old; others pay an indemnity value that allows for wear and age. To see the difference, estimate the depreciated value with a straight-line rate (see <a href="straight-line-vs-declining-balance-depreciation-excel.html">straight-line vs declining balance depreciation</a>):</p>
+<pre><code>Depreciated value:  =K2*MAX(0,1-Rate*L2)</code></pre>
+<p>Across the whole home, 10% a year at an average age of 4 years gives 60,000 &times; (1 &minus; 0.4) = <strong>36,000</strong>, 24,000 less than the replacement value. Treat this as a rough estimate; real items lose value at very different rates.</p>
+
+<h2>Keep it useful</h2>
+<ul>
+<li><strong>Photograph every room.</strong> A short video walking through each room, cupboards open, backs up the list.</li>
+<li><strong>Store a copy away from home.</strong> A list that burns with the house is no help.</li>
+<li><strong>Update at renewal.</strong> Add new purchases and refresh replacement values once a year.</li>
+<li><strong>Keep receipts with warranties.</strong> The same proof helps with warranty claims; see <a href="how-to-track-warranties-receipts-excel.html">how to track warranties and receipts in Excel</a>.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What should a home inventory include for each item?</h3>
+<p>At least the room, a description, the quantity, the purchase date, the replacement value (the cost to buy it new today) and where the proof is: a receipt, a photo or a serial number. Brand, model and serial number make a claim much easier for electronics and appliances.</p>
+<h3>How do I total my inventory by room in Excel?</h3>
+<p>Use SUMIFS on the room column: =SUMIFS(Items[Replacement value],Items[Room],A2). Add a COUNTIFS of the same room for the number of items, and divide the total for each room by the grand total for its share.</p>
+<h3>How do I find items above my policy's single-item limit?</h3>
+<p>Put the limit in a named cell and count or add the items above it: =COUNTIFS(Items[Replacement value],"&gt;"&amp;Limit) and =SUMIFS(Items[Replacement value],Items[Replacement value],"&gt;"&amp;Limit). A conditional formatting rule can highlight those rows so you can check whether they need to be listed on the policy.</p>
+<h3>How often should I update a home inventory?</h3>
+<p>Add big purchases as you make them, and review the whole list once a year, ideally a few weeks before your policy renews. Keep a copy somewhere other than your home, such as cloud storage, so it survives a fire or theft.</p>
+
+<h2>Check your cover in minutes</h2>
+<p>For a quick total by room, use the free <a href="../tools/home-contents-insurance-value-calculator.html">Home Contents Insurance Value Calculator</a>. To keep an item-by-item list with photos, receipts, serial numbers and totals against your cover in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="homeinv">Home Inventory for Insurance: Room-by-Room Contents &amp; Value Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The household, items and values are an illustrative example. The figures are estimates for record-keeping, not insurance advice or a valuation; check your own policy wording.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-warranties-receipts-excel.html">how to track warranties and receipts in Excel</a>, <a href="home-maintenance-schedule-checklist-excel.html">a home maintenance schedule in Excel</a>, <a href="net-worth-tracker-excel-monthly-balances-carry-forward.html">a net worth tracker in Excel</a>, the <a href="../tools/depreciation-calculator.html">depreciation calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

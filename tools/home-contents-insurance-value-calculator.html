@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Contents Insurance Value Calculator: Room by Room</title>
+<meta name="description" content="Free home contents calculator: total replacement value room by room, cover gap against your sum insured, a buffer, high-value items and a depreciated estimate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/home-contents-insurance-value-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Home Contents Insurance Value Calculator: Room by Room (Free) | JH Labs">
+<meta property="og:description" content="Free home contents calculator: total replacement value room by room, cover gap against your sum insured, a buffer, high-value items and a depreciated estimate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/home-contents-insurance-value-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Home Contents Insurance Value Calculator: Room by Room",
+ "url": "https://cmsjhlabs.github.io/tools/home-contents-insurance-value-calculator.html",
+ "description": "Free home contents calculator: total replacement value room by room, cover gap against your sum insured, a buffer, high-value items and a depreciated estimate.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I estimate the replacement value of my contents?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Go room by room and ask what it would cost to buy each item new today, not what you paid. Group small things (kitchenware, books, towels) into one line with an item count and a total. In the example ten rooms and categories with 449 items add up to 60,000. Receipts, online prices and photos make the estimate easier to check later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does under-insured mean here?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It means the sum insured on the policy is lower than the estimated replacement value. With 50,000 of cover and 60,000 of contents, the gap is -10,000, or 16.67% below the estimate (the cover is 83.33% of it). How a policy treats a gap depends on its wording, so check it with your insurer; the calculator only measures the difference."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a single-item limit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many contents policies pay up to a set amount for any one item unless it is listed on the policy. With a 2,000 limit, three items worth 8,500 together (each over 2,000) may need to be specified, and 8,500 - 3 x 2,000 = 2,500 of their value sits above the limit. Check your own policy for the limit and how items are specified."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the depreciated or indemnity value?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is an estimate of what the contents are worth after wear and age, rather than the cost to replace them new. With 10% a year and an average age of 4 years, 60,000 x (1 - 0.10 x 4) = 36,000. Some policies pay new-for-old and some pay indemnity value, so this figure helps you compare the two; it is not a valuation."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Home Contents Insurance Value Calculator</h1>
+<p>Add up what your belongings would cost to replace and compare it with your contents cover. Enter up to 12 rooms or categories with an item count and the estimated replacement value (the cost to buy them new today), your contents sum insured, the single-item limit with the number and total value of items above it, a buffer % and, optionally, a depreciation rate and average age. The calculator shows the total replacement value, the cover gap (under- or over-insured amount and %), a suggested sum insured with your buffer, the valuables that may need to be specified and a depreciated (indemnity) value estimate. It is for record-keeping and estimates only, not insurance advice.</p>
+<section class="tool" aria-label="Home contents insurance value calculator">
+<h3>1. Your cover</h3>
+<div class="grid2">
+<div><label for="sumInsured">Contents sum insured (optional)</label><input id="sumInsured" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="bufferPct">Buffer for the suggested sum insured (%)</label><input id="bufferPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="itemLimit">Single-item limit (optional)</label><input id="itemLimit" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="overCount">Items worth more than the limit</label><input id="overCount" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="overTotal">Total value of those items</label><input id="overTotal" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Rooms or categories (up to 12)</h3>
+<p class="meta">Value is the estimated cost to replace everything in that room or category new today. Include the high-value items in their room as well. Leave a row empty to skip it.</p>
+<div class="rows"><table id="rooms"><thead><tr><th>Room or category</th><th>Items</th><th>Replacement value</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="clear">Clear rooms</button> <button type="button" id="reset">Reset example</button>
+<h3>3. Depreciation (optional)</h3>
+<div class="grid2">
+<div><label for="deprPct">Depreciation per year (%)</label><input id="deprPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="avgAge">Average age of contents (years)</label><input id="avgAge" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTotal">-</b><span id="lTotal">Total replacement value</span></div>
+<div><b id="oGap">-</b><span id="lGap">Cover gap</span></div>
+<div><b id="oCovered">-</b><span id="lCovered">Sum insured as % of the estimate</span></div>
+<div><b id="oSuggested">-</b><span id="lSuggested">Suggested sum insured</span></div>
+<div><b id="oSpecify">-</b><span id="lSpecify">Valuables that may need to be specified</span></div>
+<div><b id="oIndemnity">-</b><span id="lIndemnity">Depreciated (indemnity) value estimate</span></div>
+</div>
+<div class="rows"><table id="rtbl"><thead><tr><th>Room or category</th><th>Items</th><th>Replacement value</th><th>Share</th><th>Average per item</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Total replacement value</strong> = the sum of the replacement values of every room or category.</li>
+<li><strong>Cover gap</strong> = sum insured &minus; total replacement value. A negative gap means the cover is below the estimate (under-insured); a positive gap means it is above (over-insured). <strong>Gap %</strong> = gap &divide; total.</li>
+<li><strong>Suggested sum insured</strong> = total &times; (1 + buffer %). The buffer allows for things you missed and for prices rising.</li>
+<li><strong>Valuables that may need to be specified</strong> = the total value of items above the single-item limit; <strong>amount above the limit</strong> = that total &minus; number of items &times; the limit.</li>
+<li><strong>Depreciated (indemnity) value</strong> = total &times; (1 &minus; depreciation % &times; average age), never below zero (straight line).</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A household lists ten rooms and categories, from the living room (25 items, 9,500) and kitchen (120 items, 7,800) to jewellery and watches (6 items, 6,200): <strong>449</strong> items worth <strong>60,000</strong> to replace. The contents sum insured is <strong>50,000</strong>, so the cover gap is <strong>&minus;10,000</strong>: the cover is 16.67% below the estimate, or 83.33% of it. With a 10% buffer the suggested sum insured is 60,000 &times; 1.10 = <strong>66,000</strong>, 16,000 more than now. The policy's single-item limit is 2,000 and three items (a ring, a laptop and a camera) are worth <strong>8,500</strong> together, so they may need to be specified; 8,500 &minus; 3 &times; 2,000 = 2,500 of their value is above the limit. At 10% a year and an average age of 4 years, the depreciated value estimate is 60,000 &times; 0.6 = <strong>36,000</strong>.</p>
+<p class="meta">This is a record-keeping aid and an estimate, not insurance advice or a valuation. Policies differ in how they treat limits, specified items, new-for-old cover and under-insurance; check your own policy wording or ask your insurer. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To build a full item-by-item list with photos, receipts and serial numbers, read <a href="../posts/how-to-make-home-inventory-for-insurance-excel.html">how to make a home inventory for insurance in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I estimate the replacement value of my contents?</h3>
+<p>Go room by room and ask what it would cost to buy each item new today, not what you paid. Group small things (kitchenware, books, towels) into one line with an item count and a total. In the example ten rooms and categories with 449 items add up to 60,000. Receipts, online prices and photos make the estimate easier to check later.</p>
+<h3>What does under-insured mean here?</h3>
+<p>It means the sum insured on the policy is lower than the estimated replacement value. With 50,000 of cover and 60,000 of contents, the gap is -10,000, or 16.67% below the estimate (the cover is 83.33% of it). How a policy treats a gap depends on its wording, so check it with your insurer; the calculator only measures the difference.</p>
+<h3>What is a single-item limit?</h3>
+<p>Many contents policies pay up to a set amount for any one item unless it is listed on the policy. With a 2,000 limit, three items worth 8,500 together (each over 2,000) may need to be specified, and 8,500 - 3 x 2,000 = 2,500 of their value sits above the limit. Check your own policy for the limit and how items are specified.</p>
+<h3>What is the depreciated or indemnity value?</h3>
+<p>It is an estimate of what the contents are worth after wear and age, rather than the cost to replace them new. With 10% a year and an average age of 4 years, 60,000 x (1 - 0.10 x 4) = 36,000. Some policies pay new-for-old and some pay indemnity value, so this figure helps you compare the two; it is not a valuation.</p>
+<p>To list every item room by room with its purchase date, replacement value, serial number and receipt or photo link, and see totals against your cover, the <a href="https://jhlabs.gumroad.com/" data-product="homeinv">Home Inventory for Insurance: Room-by-Room Contents &amp; Value Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-make-home-inventory-for-insurance-excel.html">how to make a home inventory for insurance in Excel</a>, <a href="../posts/how-to-track-warranties-receipts-excel.html">how to track warranties and receipts in Excel</a>, <a href="../posts/straight-line-vs-declining-balance-depreciation-excel.html">straight-line vs declining balance depreciation in Excel</a>, the <a href="warranty-expiry-calculator.html">warranty expiry calculator</a>, the <a href="net-worth-calculator.html">net worth calculator</a>, the <a href="depreciation-calculator.html">depreciation calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="homeinv-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=HomeInvCalc,D=C.DEFAULTS,IDS=['sumInsured','bufferPct','itemLimit','overCount','overTotal','deprPct','avgAge'],OUT=['oTotal','oGap','oCovered','oSuggested','oSpecify','oIndemnity'];
+var COLS=[['n','text','name'],['i','number','items'],['v','number','replacement value']],KEYS={n:'name',i:'items',v:'value'};
+var LBL={sumInsured:'the sum insured',bufferPct:'the buffer (0 to 100%)',itemLimit:'the single-item limit (needed when items are above it)',overCount:'the items above the limit (a whole number, no more than the items listed)',overTotal:'the total value of items above the limit (more than their number x the limit, no more than the total, and 0 when there are none)',deprPct:'the depreciation (0 to 100% a year)',avgAge:'the average age (0 to 100 years)',rooms:'the rooms (at least one with a value)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+var lb=$('rooms').tBodies[0];
+for(var i=0;i<C.MAX;i++){var tr=document.createElement('tr');COLS.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.type=x[1];
+if(x[1]==='number'){var w=x[0]==='i';inp.min='0';inp.step=w?'1':'any';inp.inputMode=w?'numeric':'decimal'}
+inp.id=x[0]+i;inp.setAttribute('aria-label','Room '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});lb.appendChild(tr)}
+function read(){var o={rooms:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX;i++){var x={};COLS.forEach(function(c){x[KEYS[c[0]]]=$(c[0]+i).value});o.rooms.push(x)}return o}
+function row(tb,cells,bold){var tr=document.createElement('tr');cells.forEach(function(t){var td=document.createElement(bold?'th':'td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)}
+function update(){var r=C.calculate(read()),tb=$('rtbl').tBodies[0],tf=$('rtbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return /^room\d/.test(e)?'room '+e.slice(4)+' (a whole number of items and a value of 0 or more)':LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';
+$('oTotal').textContent=m(r.total);$('lTotal').textContent='Total replacement value ('+q(r.items)+' items in '+r.rooms.length+' rooms or categories)';
+if(r.gap===null){$('oGap').textContent='-';$('lGap').textContent='Cover gap (enter your sum insured)';$('oCovered').textContent='-'}
+else{$('oGap').textContent=m(r.gap);$('lGap').textContent=r.status==='under'?'Under-insured: the sum insured is '+pc(-r.gapPct)+' below the estimate':r.status==='over'?'Over-insured: the sum insured is '+pc(r.gapPct)+' above the estimate':'The sum insured matches the estimate';$('oCovered').textContent=pc(r.coveredPct)}
+$('lCovered').textContent='Sum insured as % of the estimate'+(r.sumInsured===null?'':' ('+m(r.sumInsured)+' of cover)');
+$('oSuggested').textContent=m(r.suggested);$('lSuggested').textContent='Suggested sum insured with a '+q(r.bufferPct)+'% buffer'+(r.suggestedChange===null?'':' ('+(r.suggestedChange<0?'':'+')+m(r.suggestedChange)+' on today\'s cover)');
+$('oSpecify').textContent=m(r.overTotal);$('lSpecify').textContent=r.overCount?'Valuables that may need to be specified ('+q(r.overCount)+' items; '+m(r.overLimitExcess)+' above the '+m(r.itemLimit)+' limit)':'Valuables that may need to be specified (none above the limit entered)';
+$('oIndemnity').textContent=m(r.indemnity);$('lIndemnity').textContent=r.deprPct&&r.avgAge?'Depreciated value estimate ('+pc(r.deprFactor)+' of new after '+q(r.avgAge)+' years at '+q(r.deprPct)+'% a year)':'Depreciated value estimate (enter a rate and average age)';
+r.rooms.forEach(function(x){row(tb,[x.name,q(x.items),m(x.value),pc(x.share),m(x.perItem)])});
+row(tf,['Total',q(r.items),m(r.total),'100.00%',m(r.avgPerItem)],true);
+$('note').textContent=r.largest.name+' is the largest share ('+pc(r.largest.share)+'). '+(r.overCount?'Items above the limit are '+pc(r.overSharePct)+' of the total. ':'')+'These are estimates from the figures you entered, not a valuation or insurance advice; check how your own policy treats limits and under-insurance.'}
+function set(v,keep){if(!keep)IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});for(var i=0;i<C.MAX;i++){var x=(v.rooms||[])[i]||{};COLS.forEach(function(c){var val=x[KEYS[c[0]]];$(c[0]+i).value=val==null?'':val})}update()}
+$('reset').onclick=function(){set(D)};$('clear').onclick=function(){set({rooms:[]},true)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>
