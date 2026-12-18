@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appliance Repair Job Price and Profit Calculator</title>
+<meta name="description" content="Free appliance repair quote calculator: diagnostic fee, labour, parts markup, travel, warranty jobs, profit, margin, revenue per hour and repair vs replace.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/appliance-repair-job-price-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Appliance Repair Job Price and Profit Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free appliance repair quote calculator: diagnostic fee, labour, parts markup, travel, warranty jobs, profit, margin, revenue per hour and repair vs replace.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/appliance-repair-job-price-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Appliance Repair Job Price and Profit Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/appliance-repair-job-price-calculator.html",
+ "description": "Free appliance repair quote calculator: diagnostic fee, labour, parts markup, travel, warranty jobs, profit, margin, revenue per hour and repair vs replace.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price an appliance repair?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a diagnostic or call-out fee, labour at your hourly rate, parts with a markup and travel. In the example: 89 + 75 minutes at 96 (120) + 154.60 of parts + 27 travel = 390.60 before tax, or 429.66 with 10% tax."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I mark up appliance parts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enough to cover ordering, returns, the parts you stock and the risk of a part failing early. A 40% markup on a 58 pump makes it 81.20. Check the parts margin on every job: here the 110 of parts earns 44.60 of markup."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do warranty repairs make money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Often less than customer jobs, because the warranty rate is lower and parts go through at cost. The example earns 189.10 as a customer job and 99.50 as a warranty claim, a difference of 89.60. Track claims separately so you can see what each warranty provider really pays per hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is an appliance worth repairing rather than replacing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A common rule of thumb is to repair when the price is well under half the cost of a new one. Here 429.66 is 35.81% of a 1,200 machine. It is only a hint: an old appliance with other worn parts may still be worth replacing."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Appliance Repair Job Price and Profit Calculator</h1>
+<p>Quote an appliance repair and see what it earns before you book the part. Enter the diagnostic or call-out fee, labour minutes and your hourly rate, up to 4 parts with their cost and markup, travel, and your technician cost per hour. Switch to a warranty claim to charge the warranty labour rate and pass parts on at cost. The calculator shows the quote before and after tax, the job cost, profit, margin, revenue per technician hour, what a warranty job gives up against a customer-paid one, and a repair-vs-replace hint: the repair price as a share of a new appliance. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Appliance repair job price calculator">
+<h3>1. Job type and labour</h3>
+<p class="meta">A warranty job is charged at the warranty labour rate and parts are passed on at cost. A customer job uses your normal rate and the markup on each part.</p>
+<div class="grid2">
+<div><label for="jobType">Job type</label><select id="jobType"><option value="customer">Customer-paid repair</option><option value="warranty">Warranty claim</option></select></div>
+<div><label for="diagnosticFee">Diagnostic or call-out fee</label><input id="diagnosticFee" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="labourMinutes">Labour minutes on the repair</label><input id="labourMinutes" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="labourRate">Labour rate per hour</label><input id="labourRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="warrantyRate">Warranty labour rate per hour</label><input id="warrantyRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="travelMinutes">Travel minutes (round trip)</label><input id="travelMinutes" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="techCost">Technician cost per hour (wages and on-costs)</label><input id="techCost" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Parts</h3>
+<p class="meta">Up to 4 parts: quantity, your unit cost and the markup on that part. Leave a row empty to skip it.</p>
+<div class="rows"><table id="parts"><thead><tr><th>Part</th><th>Quantity</th><th>Unit cost</th><th>Markup %</th><th>Price</th></tr></thead><tbody></tbody></table></div>
+<h3>3. Travel, tax and repair vs replace</h3>
+<div class="grid2">
+<div><label for="travelKm">Travel (km, round trip)</label><input id="travelKm" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="kmRate">Travel charged per km</label><input id="kmRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="kmCost">Vehicle cost per km</label><input id="kmCost" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="taxPct">Sales tax on the quote (%)</label><input id="taxPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="newPrice">Price of a comparable new appliance (inc tax)</label><input id="newPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="replacePct">Replace hint above this % of the new price</label><input id="replacePct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oEx">-</b><span id="lEx">Quote before tax</span></div>
+<div><b id="oInc">-</b><span id="lInc">Quote including tax</span></div>
+<div><b id="oCost">-</b><span id="lCost">Job cost</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit on the job</span></div>
+<div><b id="oRate">-</b><span id="lRate">Revenue per technician hour</span></div>
+<div><b id="oRepl">-</b><span id="lRepl">Repair price as % of a new appliance</span></div>
+<div><b id="oWar">-</b><span id="lWar">Warranty vs customer job</span></div>
+</div>
+<div class="rows"><table id="qtbl"><thead><tr><th>Quote line</th><th>Detail</th><th>Price</th><th>Your cost</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Labour</strong> = labour minutes &divide; 60 &times; the labour rate (the warranty labour rate on a warranty claim).</li>
+<li><strong>Parts price</strong> = quantity &times; unit cost &times; (1 + that part&#39;s markup %) on a customer job; quantity &times; unit cost on a warranty claim.</li>
+<li><strong>Quote before tax</strong> = diagnostic fee + labour + parts price + travel km &times; charge per km. Tax is added on top.</li>
+<li><strong>Job cost</strong> = parts at cost + (labour minutes + travel minutes) &divide; 60 &times; technician cost per hour + km &times; vehicle cost per km. <strong>Profit</strong> = quote before tax &minus; job cost; <strong>margin</strong> = profit &divide; quote before tax.</li>
+<li><strong>Revenue per technician hour</strong> = quote before tax &divide; technician hours, travel included.</li>
+<li><strong>Repair vs replace</strong> = quote including tax &divide; the new-appliance price. Above your threshold the hint suggests talking about replacement.</li>
+<li><strong>Warranty vs customer</strong> = the same job priced as a customer repair &minus; the same job as a warranty claim.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A customer-paid washing machine repair: a drain pump at 58 and a door seal at 46, both with a 40% markup, and 6 of hose clamps and sundries at 50%. Parts cost 110 and are priced at <strong>154.60</strong>. Seventy-five minutes of labour at 96 an hour is 120. Add the 89 diagnostic fee and 30 km of travel at 0.90 (27): the <strong>quote is 390.60 before tax</strong> and <strong>429.66</strong> with 10% tax. The technician spends 1.75 hours on the job with travel, costing 73.50 at 42 an hour, and the vehicle costs 18, so the <strong>job cost is 201.50</strong>, the <strong>profit 189.10</strong> and the <strong>margin 48.41%</strong>. The job brings in 390.60 &divide; 1.75 = <strong>223.20 per technician hour</strong>. Against a 1,200 new machine the repair is <strong>35.81%</strong> of the price, under a 50% line. As a warranty claim at 60 an hour with parts at cost the same job would be 301 before tax and earn 99.50, so the <strong>customer job earns 89.60 more</strong>.</p>
+<p class="meta">This is an estimate for quoting, not financial or tax advice. The repair-vs-replace figure is a rough hint: the age, condition and running cost of the appliance matter too. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log every repair, part and warranty claim and see which jobs pay, read <a href="../posts/how-to-price-appliance-repairs-track-parts-warranty-claims-excel.html">how to price appliance repairs and track parts and warranty claims in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I price an appliance repair?</h3>
+<p>Add a diagnostic or call-out fee, labour at your hourly rate, parts with a markup and travel. In the example: 89 + 75 minutes at 96 (120) + 154.60 of parts + 27 travel = 390.60 before tax, or 429.66 with 10% tax.</p>
+<h3>How much should I mark up appliance parts?</h3>
+<p>Enough to cover ordering, returns, the parts you stock and the risk of a part failing early. A 40% markup on a 58 pump makes it 81.20. Check the parts margin on every job: here the 110 of parts earns 44.60 of markup.</p>
+<h3>Do warranty repairs make money?</h3>
+<p>Often less than customer jobs, because the warranty rate is lower and parts go through at cost. The example earns 189.10 as a customer job and 99.50 as a warranty claim, a difference of 89.60. Track claims separately so you can see what each warranty provider really pays per hour.</p>
+<h3>When is an appliance worth repairing rather than replacing?</h3>
+<p>A common rule of thumb is to repair when the price is well under half the cost of a new one. Here 429.66 is 35.81% of a 1,200 machine. It is only a hint: an old appliance with other worn parts may still be worth replacing.</p>
+<p>To keep jobs, parts, warranty claims, technician hours and job profit in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="appliance">Appliance Repair Jobs, Parts, Warranty Claims &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-price-appliance-repairs-track-parts-warranty-claims-excel.html">how to price appliance repairs and track parts and warranty claims in Excel</a>, the <a href="hvac-plumbing-job-price-technician-profit-calculator.html">HVAC and plumbing job price calculator</a>, the <a href="auto-repair-job-quote-calculator.html">auto repair job quote calculator</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="warranty-expiry-calculator.html">warranty expiry calculator</a>, <a href="../posts/how-to-track-hvac-plumbing-service-jobs-profit-excel.html">how to track HVAC and plumbing service jobs in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="appliance-repair-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=ApplianceRepairCalc,D=C.DEFAULTS,IDS=['jobType','diagnosticFee','labourMinutes','labourRate','warrantyRate','travelMinutes','techCost','travelKm','kmRate','kmCost','taxPct','newPrice','replacePct'],OUT=['oEx','oInc','oCost','oProfit','oRate','oRepl','oWar'];
+var LBL={jobType:'the job type',diagnosticFee:'the diagnostic fee',labourMinutes:'the labour minutes',labourRate:'the labour rate',warrantyRate:'the warranty labour rate',travelMinutes:'the travel minutes',techCost:'the technician cost per hour',travelKm:'the travel km',kmRate:'the travel charge per km',kmCost:'the vehicle cost per km',taxPct:'the tax (0 to 100%)',newPrice:'the new appliance price',replacePct:'the replace hint % (above 0, up to 100)',time:'the time (enter labour or travel minutes)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+(function(){var tb=$('parts').tBodies[0];for(var i=0;i<C.MAX_PARTS;i++){var tr=document.createElement('tr');[['pn','name','text'],['pq','quantity','number'],['pc','unit cost','number'],['pm','markup %','number']].forEach(function(x){var td=document.createElement('td'),e=document.createElement('input');e.type=x[2];if(x[2]==='number'){e.min='0';e.step='any';e.inputMode='decimal'}e.id=x[0]+i;e.setAttribute('aria-label','Part '+(i+1)+' '+x[1]);td.appendChild(e);tr.appendChild(td)});var td=document.createElement('td');td.id='pt'+i;tr.appendChild(td);tb.appendChild(tr)}})();
+function read(){var o={parts:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX_PARTS;i++)o.parts.push({name:$('pn'+i).value,qty:$('pq'+i).value,cost:$('pc'+i).value,markupPct:$('pm'+i).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function errText(e){if(/^part\d/.test(e))return 'part '+e.slice(4)+' (a quantity above 0, a unit cost and a markup from 0 to 1000%)';return LBL[e]}
+function update(){var r=C.calculate(read()),qb=$('qtbl').tBodies[0],qf=$('qtbl').tFoot,w=$('jobType').value==='warranty';qb.innerHTML='';qf.innerHTML='';
+for(var i=0;i<C.MAX_PARTS;i++){var a=C.num($('pq'+i).value),b=C.num($('pc'+i).value),k=C.num($('pm'+i).value)||0;$('pt'+i).textContent=a>0&&b>=0?m(Math.round(a*b*(w?1:1+k/100)*100)/100):''}
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(errText).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+$('oEx').textContent=m(r.quoteEx);$('lEx').textContent='Quote before tax ('+(r.warranty?'warranty claim':'customer job')+': fee '+m(v.diagnosticFee)+', labour '+m(r.labourPrice)+', parts '+m(r.partsPrice)+', travel '+m(r.travelCharge)+')';
+$('oInc').textContent=m(r.quoteInc);$('lInc').textContent='Quote including '+q(v.taxPct)+'% tax ('+m(r.tax)+' tax)';
+$('oCost').textContent=m(r.jobCost);$('lCost').textContent='Job cost (parts '+m(r.partsCost)+', technician '+q(r.techHours)+' h '+m(r.techCostTotal)+', vehicle '+m(r.travelCost)+')';
+$('oProfit').textContent=m(r.profit);$('lProfit').textContent=(r.isLoss?'Loss on the job (':'Profit on the job (')+pc(r.marginPct)+' margin before tax; parts markup '+m(r.partsMarkup)+')';
+$('oRate').textContent=m(r.revenuePerHour);$('lRate').textContent='Revenue per technician hour ('+q(r.techHours)+' h including travel; profit '+m(r.profitPerHour)+' an hour)';
+if(r.repairPctOfNew==null){$('oRepl').textContent='-';$('lRepl').textContent='Repair price as % of a new appliance (enter a new-appliance price to compare)'}
+else{$('oRepl').textContent=pc(r.repairPctOfNew);$('lRepl').textContent='Repair price with tax as % of a '+m(v.newPrice)+' new appliance: '+(r.suggestReplace?'above your '+q(v.replacePct)+'% line, so replacement may be worth discussing':'under your '+q(v.replacePct)+'% line, so the repair is likely to make sense')}
+if(r.warranty){$('oWar').textContent=m(r.warrantyGap);$('lWar').textContent='Less than the same job paid by a customer ('+m(r.customerEx)+' before tax, profit '+m(r.customerProfit)+')'}
+else{$('oWar').textContent=m(r.warrantyGap);$('lWar').textContent='More than the same job as a warranty claim ('+m(r.warrantyEx)+' before tax, profit '+m(r.warrantyProfit)+')'}
+row(qb,['Diagnostic or call-out fee','',m(v.diagnosticFee),'']);
+row(qb,['Labour (cost: technician time with travel)',q(v.labourMinutes)+' min x '+m(r.labourRateUsed)+' an hour',m(r.labourPrice),m(r.techCostTotal)]);
+r.parts.forEach(function(p){row(qb,[p.name,q(p.qty)+' x '+m(p.cost)+(r.warranty?' at cost':' + '+q(p.markupPct)+'%'),m(p.price),m(p.total)])});
+if(v.travelKm)row(qb,['Travel',q(v.travelKm)+' km x '+m(v.kmRate),m(r.travelCharge),m(r.travelCost)]);
+row(qf,['Quote before tax','profit '+m(r.profit),m(r.quoteEx),m(r.jobCost)],true);
+row(qf,['Tax',q(v.taxPct)+'%',m(r.tax),''],true);row(qf,['Quote including tax','',m(r.quoteInc),''],true);
+$('note').textContent=(r.isLoss?'This job loses money at these rates. ':'')+'The technician cost covers labour and travel time. A second visit, a part ordered in or a claim the warranty provider rejects is not included: add the time and parts if it happens. These are estimates from the figures you entered.'}
+function set(o){IDS.forEach(function(k){$(k).value=o[k]==null?'':o[k]});var l=o.parts||[];for(var i=0;i<C.MAX_PARTS;i++){var x=l[i]||{};$('pn'+i).value=x.name||'';$('pq'+i).value=x.qty==null?'':x.qty;$('pc'+i).value=x.cost==null?'':x.cost;$('pm'+i).value=x.markupPct==null?'':x.markupPct}update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Locksmith Call-Outs and Track Stock in Excel</title>
+<meta name="description" content="Price locksmith call-outs in Excel: standard, after-hours and emergency fees, labour, hardware and keys, van stock with reorder flags, profit, response times.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-locksmith-call-outs-track-stock-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Locksmith Call-Outs and Track Stock in Excel | JH Labs">
+<meta property="og:description" content="Price locksmith call-outs in Excel: standard, after-hours and emergency fees, labour, hardware and keys, van stock with reorder flags, profit, response times.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-locksmith-call-outs-track-stock-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Locksmith Call-Outs and Track Stock in Excel",
+ "description": "Price locksmith call-outs in Excel: standard, after-hours and emergency fees, labour, hardware and keys, van stock with reorder flags, profit, response times.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-locksmith-call-outs-track-stock-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price locksmith call-outs in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep call-out fees by type in a Fees table and look them up with XLOOKUP, then add labour, hardware, keys and travel. In the example 140 + 75 + 174 + 24 + 18 = 431 before tax, or 474.10 with 10% tax."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track van stock as a locksmith?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Stock sheet with opening stock, add received items with SUMIFS and subtract items fitted on jobs. With 6 deadlocks at the start, 4 received and 7 fitted, 3 are on hand and the row flags Reorder at a level of 3."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see what after-hours work earns?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the standard call-out fee from the fee charged. The example earns a 60 premium after hours and 110 for an emergency. Raise the technician cost for night work if you pay penalty rates."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the profit on a typical lock change?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Here 431 - 164.55 = 266.45, a 61.82% margin over 1.25 hours, of which 100.50 comes from hardware and keys. Your own figures will differ: track every job to find your real average."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Locksmith Call-Outs and Track Stock in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A locksmith&#39;s day is a mix of booked lock changes, lockouts at any hour and the odd emergency after a break-in. Each one is priced differently, most of them use stock from the van, and the after-hours jobs only pay if the extra fee is set right. A small Excel workbook with a Fees list, a Jobs table, a Job items table and a Stock sheet prices every call-out the same way, shows which jobs pay and tells you when to reorder.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/locksmith-call-out-price-calculator.html">Locksmith Call-Out Price and Job Profit Calculator</a> prices a standard, after-hours or emergency call-out with labour, hardware, keys and travel, and shows profit, margin, revenue per hour and the premium the after-hours fee earns.</p></aside>
+
+<h2>The example</h2>
+<p>An after-hours call: the owner of a house wants the front door lock changed. The business&#39;s figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Call-out fees</td><td>standard 80, after hours 140, emergency 190</td></tr>
+<tr><td>Labour</td><td>45 minutes on site at 100 an hour; 30 minutes to reach the customer</td></tr>
+<tr><td>Hardware</td><td>deadlock cost 65, sold at 119; lock cylinder cost 28, sold at 55</td></tr>
+<tr><td>Keys</td><td>3 keys cut at 8 each; blanks cost 1.50</td></tr>
+<tr><td>Costs</td><td>technician 45 an hour with on-costs; 18 km charged at 1.00, vehicle 0.60 a km; 10% sales tax</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Fees list and settings</h2>
+<p>Make a small Fees table with two columns, Type and Fee: Standard 80, After hours 140, Emergency 190. Name the other settings cells LabourRate, KeyPrice, KeyCost, KmRate, KmCost, TechCost and TaxRate. A lookup keeps the fee for each job in step with the list:</p>
+<pre><code>Call-out fee: =XLOOKUP([@Type],Fees[Type],Fees[Fee])</code></pre>
+<p>If you prefer named cells, =SWITCH([@Type],"Standard",FeeStd,"After hours",FeeAH,"Emergency",FeeEm) does the same. <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a> is easier to extend if you add a public-holiday rate later.</p>
+
+<h2>Step 2: a Stock sheet</h2>
+<p>List every item you carry: Item, Unit cost, Sell price, Opening stock and Reorder at. Received stock goes in a Received table (date, item, qty) and stock used comes from the Job items table below, so the count on hand is always current:</p>
+<pre><code>On hand:  =[@Opening]+SUMIFS(Received[Qty],Received[Item],[@Item])-SUMIFS(JobItems[Qty],JobItems[Item],[@Item])
+Value:    =[@[On hand]]*[@[Unit cost]]
+Reorder:  =IF([@[On hand]]&lt;=[@[Reorder at]],"Reorder","")</code></pre>
+<p>Say you started the month with 6 deadlocks, received 4 and fitted 7: 3 are on hand, worth 195 at cost, and with a reorder level of 3 the row shows <strong>Reorder</strong>. See <a href="simple-inventory-tracking-excel-reorder-points.html">simple inventory tracking with reorder points</a> for more on setting the level.</p>
+
+<h2>Step 3: a Jobs table and a Job items table</h2>
+<p>Make both <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a>. Jobs has one row per call-out: Job ID, date, customer, Type (from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>), Labour min, Response min, Keys and Km. Job items has one row per item fitted: Job ID, Item and Qty, with the price and cost looked up from Stock:</p>
+<pre><code>Price:    =[@Qty]*XLOOKUP([@Item],Stock[Item],Stock[Sell price])
+Cost:     =[@Qty]*XLOOKUP([@Item],Stock[Item],Stock[Unit cost])
+Hardware: =SUMIFS(JobItems[Price],JobItems[Job ID],[@[Job ID]])
+Quote ex: =[@[Call-out fee]]+[@[Labour min]]/60*LabourRate+[@Hardware]+[@Keys]*KeyPrice+[@Km]*KmRate
+Quote inc: =ROUND([@[Quote ex]]*(1+TaxRate),2)</code></pre>
+<p>The deadlock and cylinder are 174 of hardware. Add 140 for the after-hours call-out, 75 of labour, 24 for keys and 18 of travel: the <strong>quote is 431 before tax</strong> and <strong>474.10</strong> with tax.</p>
+
+<h2>Step 4: job cost, profit and revenue per hour</h2>
+<pre><code>Tech hours: =([@[Response min]]+[@[Labour min]])/60
+Job cost:   =SUMIFS(JobItems[Cost],JobItems[Job ID],[@[Job ID]])+[@Keys]*KeyCost+[@[Tech hours]]*TechCost+[@Km]*KmCost
+Profit:     =[@[Quote ex]]-[@[Job cost]]
+Margin:     =IFERROR([@Profit]/[@[Quote ex]],0)
+Per hour:   =[@[Quote ex]]/[@[Tech hours]]</code></pre>
+<p>Hardware costs 93 and the key blanks 4.50. The technician is paid for 1.25 hours, 56.25, and the vehicle costs 10.80: a <strong>job cost of 164.55</strong>. The <strong>profit is 266.45</strong>, a <strong>61.82% margin</strong>, and the job brings in 431 &divide; 1.25 = <strong>344.80 an hour</strong>. Of that profit, 100.50 comes from hardware and keys, which is why stock control matters as much as the labour rate.</p>
+
+<h2>Step 5: what the after-hours fee earns</h2>
+<pre><code>Premium: =[@[Call-out fee]]-XLOOKUP("Standard",Fees[Type],Fees[Fee])</code></pre>
+<p>The same job booked in for the next morning would be 371 before tax and earn 206.45, so the after-hours fee earns a <strong>premium of 60</strong>; an emergency call at 190 would earn 110. If your technicians are paid a higher rate at night, add a TechCostAH setting and use it for after-hours rows so the profit stays honest. A monthly <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> of the premium by type shows what night work really adds.</p>
+
+<h2>Step 6: response times</h2>
+<p>Customers locked out care most about how fast you arrive. Add Target min and Arrival min columns:</p>
+<pre><code>Response: =IF([@[Arrival min]]&lt;=[@[Target min]],"Met","Missed")
+% met:     =COUNTIFS(Jobs[Response],"Met")/COUNTA(Jobs[Response])</code></pre>
+<p>A falling % met is often the first sign that the area you cover is too large for one van.</p>
+<p>Response times also explain the profit. A job 40 minutes away earns the same call-out fee as one around the corner, but the technician is paid for every minute of the drive. Sort the Jobs table by Per hour and look at the bottom rows: if they are mostly far from base, a travel charge by zone, or a higher call-out fee outside your core area, is fairer than raising every price.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out the drive.</strong> Thirty minutes to respond costs as much as thirty minutes on site.</li>
+<li><strong>Old stock costs.</strong> Update unit costs when suppliers change prices, or the hardware profit is overstated.</li>
+<li><strong>Uncounted keys.</strong> Blanks are cheap, but they add up; record every key cut on the job.</li>
+<li><strong>The same fee at 3 a.m.</strong> Price night work for what it costs you, not what a daytime job costs.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I price locksmith call-outs in Excel?</h3>
+<p>Keep call-out fees by type in a Fees table and look them up with XLOOKUP, then add labour, hardware, keys and travel. In the example 140 + 75 + 174 + 24 + 18 = 431 before tax, or 474.10 with 10% tax.</p>
+<h3>How do I track van stock as a locksmith?</h3>
+<p>Keep a Stock sheet with opening stock, add received items with SUMIFS and subtract items fitted on jobs. With 6 deadlocks at the start, 4 received and 7 fitted, 3 are on hand and the row flags Reorder at a level of 3.</p>
+<h3>How do I see what after-hours work earns?</h3>
+<p>Subtract the standard call-out fee from the fee charged. The example earns a 60 premium after hours and 110 for an emergency. Raise the technician cost for night work if you pay penalty rates.</p>
+<h3>What is the profit on a typical lock change?</h3>
+<p>Here 431 - 164.55 = 266.45, a 61.82% margin over 1.25 hours, of which 100.50 comes from hardware and keys. Your own figures will differ: track every job to find your real average.</p>
+
+<h2>Price a call-out in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/locksmith-call-out-price-calculator.html">Locksmith Call-Out Price and Job Profit Calculator</a>. To keep call-outs, jobs, van stock and job profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="lock">Locksmith Jobs, Call-outs, Stock &amp; Job Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-plumbing-call-outs-track-job-profit-excel.html">how to price plumbing call-outs and track job profit in Excel</a>, <a href="reorder-point-safety-stock-formula.html">the reorder point and safety stock formula</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, the <a href="../tools/electrician-job-quote-profit-calculator.html">electrician job quote calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

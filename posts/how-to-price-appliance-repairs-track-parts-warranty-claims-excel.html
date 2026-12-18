@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Appliance Repairs and Track Warranty Claims in Excel</title>
+<meta name="description" content="Price appliance repairs in Excel: diagnostic fee, labour, parts markup, warranty rates, job profit, revenue per hour, claims tracking and repair vs replace.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-appliance-repairs-track-parts-warranty-claims-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Price Appliance Repairs and Track Warranty Claims in Excel | JH Labs">
+<meta property="og:description" content="Price appliance repairs in Excel: diagnostic fee, labour, parts markup, warranty rates, job profit, revenue per hour, claims tracking and repair vs replace.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-appliance-repairs-track-parts-warranty-claims-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Price Appliance Repairs and Track Warranty Claims in Excel",
+ "description": "Price appliance repairs in Excel: diagnostic fee, labour, parts markup, warranty rates, job profit, revenue per hour, claims tracking and repair vs replace.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-appliance-repairs-track-parts-warranty-claims-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price an appliance repair in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep rates on a Settings sheet, parts in a Parts table and one row per job: diagnostic fee + labour minutes / 60 x rate + parts + travel. In the example 89 + 120 + 154.60 + 27 = 390.60 before tax, or 429.66 with 10% tax."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I handle warranty jobs in the same workbook?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a Type column and use IF to switch the labour rate and drop the parts markup. The example job earns 189.10 as a customer job and 99.50 as a warranty claim, 89.60 less, with the same 201.50 cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track warranty claims that have not been paid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Claims table with the claim date, status and amount, then total the Submitted claims with SUMIFS and count the days each one has been open with TODAY() minus the claim date. Highlight anything open too long."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a good revenue per technician hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One that covers the technician, the vehicle, the parts risk and your overheads with profit left over. Count travel time: the example earns 390.60 over 1.75 hours, 223.20 an hour, or 172 as a warranty claim."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Appliance Repairs and Track Parts and Warranty Claims in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>An appliance repair business earns its money on three things: the time on the job, the parts and the warranty claims. A customer-paid repair with a fair parts markup pays well; the same repair done under warranty, at a lower labour rate with parts passed on at cost, may barely cover the technician. A small Excel workbook with a Settings sheet, a Jobs table, a Parts table and a Claims table prices every repair the same way and shows which kind of work actually pays.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/appliance-repair-job-price-calculator.html">Appliance Repair Job Price and Profit Calculator</a> prices a repair from the diagnostic fee, labour minutes, up to 4 parts with markup and travel, switches to warranty rates, and shows profit, margin, revenue per technician hour and a repair-vs-replace hint.</p></aside>
+
+<h2>The example</h2>
+<p>A washing machine that will not drain. The technician finds a failed drain pump and a torn door seal. The business&#39;s figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Fees and rates</td><td>diagnostic fee 89; labour 96 an hour; warranty labour 60 an hour</td></tr>
+<tr><td>Time</td><td>75 minutes of labour, 30 minutes of travel</td></tr>
+<tr><td>Parts</td><td>drain pump 58 and door seal 46, both +40%; clamps and sundries 6, +50%</td></tr>
+<tr><td>Costs</td><td>technician 42 an hour with on-costs; vehicle 0.60 a km, travel charged at 0.90 a km, 30 km</td></tr>
+<tr><td>Other</td><td>10% sales tax; a comparable new machine costs 1,200</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the rates on one sheet and name each cell (Formulas &gt; Define Name): DiagFee, LabourRate, WarrantyRate, TechCost, KmRate, KmCost, TaxRate and ReplaceLine (0.5 for a 50% repair-vs-replace line). When a rate changes you change one cell. TechCost is what an hour of a technician really costs you: wages plus the on-costs you pay for each paid hour.</p>
+
+<h2>Step 2: a Parts table</h2>
+<p>Parts go in their own <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a>, one row per part used: Job ID, Part, Qty, Unit cost and Markup. A job can then use any number of parts, and the same table becomes your record of what was fitted where. The price depends on whether the job is a warranty claim, so the formula looks the job type up:</p>
+<pre><code>Type:  =XLOOKUP([@[Job ID]],Jobs[Job ID],Jobs[Type])
+Cost:  =[@Qty]*[@[Unit cost]]
+Price: =IF([@Type]="Warranty",[@Cost],[@Cost]*(1+[@Markup]))</code></pre>
+<p>On the example job the pump is priced at 58 &times; 1.4 = 81.20, the seal at 64.40 and the sundries at 9: <strong>154.60 of parts</strong> against a cost of 110, a markup of 44.60. Under warranty the same three lines are priced at 110.</p>
+
+<h2>Step 3: a Jobs table</h2>
+<p>One row per job: date, customer, appliance, a Type column (Customer or Warranty, from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>), Labour min, Travel min, Km and the new-appliance price you quoted against. The quote builds itself:</p>
+<pre><code>Labour:      =[@[Labour min]]/60*IF([@Type]="Warranty",WarrantyRate,LabourRate)
+Parts price: =SUMIFS(Parts[Price],Parts[Job ID],[@[Job ID]])
+Quote ex:    =DiagFee+[@Labour]+[@[Parts price]]+[@Km]*KmRate
+Quote inc:   =ROUND([@[Quote ex]]*(1+TaxRate),2)</code></pre>
+<p>Seventy-five minutes at 96 is 120 of labour. With the 89 fee, 154.60 of parts and 30 km at 0.90 (27), the <strong>quote is 390.60 before tax</strong> and <strong>429.66</strong> with tax.</p>
+
+<h2>Step 4: job cost, profit and revenue per hour</h2>
+<pre><code>Tech hours: =([@[Labour min]]+[@[Travel min]])/60
+Parts cost: =SUMIFS(Parts[Cost],Parts[Job ID],[@[Job ID]])
+Job cost:   =[@[Parts cost]]+[@[Tech hours]]*TechCost+[@Km]*KmCost
+Profit:     =[@[Quote ex]]-[@[Job cost]]
+Margin:     =IFERROR([@Profit]/[@[Quote ex]],0)
+Per hour:   =[@[Quote ex]]/[@[Tech hours]]</code></pre>
+<p>The technician is paid for 1.75 hours, travel included: 73.50 at 42. With 110 of parts and 18 of vehicle running the <strong>job cost is 201.50</strong>, the <strong>profit is 189.10</strong> and the <strong>margin is 48.41%</strong>. The job brings in 390.60 &divide; 1.75 = <strong>223.20 per technician hour</strong>. Counting travel time matters: over the 75 minutes on site alone the figure would look like 312.48, which flatters jobs far from base.</p>
+
+<h2>Step 5: the same job as a warranty claim</h2>
+<p>Change the Type to Warranty and the row recalculates: 75 minutes at 60 is 75 of labour, the parts go through at 110, and the quote is 89 + 75 + 110 + 27 = <strong>301 before tax</strong>. The cost does not change, so the <strong>profit falls to 99.50</strong>, a 33.06% margin and 172 per technician hour. The warranty job earns <strong>89.60 less</strong> than the customer job. That is not a reason to refuse warranty work, which brings steady volume, but it is a reason to know what each warranty provider really pays per hour. Some pay a fixed amount per call instead of an hourly rate: put that in the labour column for those jobs.</p>
+
+<h2>Step 6: track warranty claims</h2>
+<p>A Claims table keeps the money you are owed in view: Job ID, Provider, Claim date, Amount claimed, Status (Submitted, Paid, Rejected), Paid date and Amount paid.</p>
+<pre><code>Days open:   =IF([@[Paid date]]="",TODAY()-[@[Claim date]],[@[Paid date]]-[@[Claim date]])
+Shortfall:   =IF([@Status]="Paid",[@[Amount claimed]]-[@[Amount paid]],0)
+Outstanding: =SUMIFS(Claims[Amount claimed],Claims[Status],"Submitted")
+By provider: =SUMIFS(Claims[Amount paid],Claims[Provider],G2,Claims[Status],"Paid")</code></pre>
+<p><a href="excel-conditional-formatting-formula-rules.html">Conditional formatting</a> on Days open (for example, red above 45) shows which claims to chase. A rejected claim turns a job with a thin profit into a loss, so record the reason and check whether the photos, model and serial number were all sent.</p>
+
+<h2>Step 7: a repair-vs-replace check</h2>
+<pre><code>Repair %: =IFERROR([@[Quote inc]]/[@[New price]],"")
+Hint:     =IF([@[Repair %]]="","",IF([@[Repair %]]&gt;ReplaceLine,"Discuss replacing","Repair"))</code></pre>
+<p>The repair is 429.66 &divide; 1,200 = <strong>35.81%</strong> of a new machine, under the 50% line. Customers often ask this question, and a quick, honest answer builds trust. It is only a rough guide: an old appliance with other worn parts may still be better replaced, and a newer one may be worth repairing above the line.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out travel time.</strong> The technician is paid for it, so it belongs in the job cost.</li>
+<li><strong>One markup for every part.</strong> Cheap parts can carry a higher percentage than expensive ones; keep the markup on each line.</li>
+<li><strong>Forgetting second visits.</strong> When a part has to be ordered in, add the second trip&#39;s time and travel to the same Job ID.</li>
+<li><strong>Not following up claims.</strong> A claim nobody chases is a discount you did not mean to give.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I price an appliance repair in Excel?</h3>
+<p>Keep rates on a Settings sheet, parts in a Parts table and one row per job: diagnostic fee + labour minutes / 60 x rate + parts + travel. In the example 89 + 120 + 154.60 + 27 = 390.60 before tax, or 429.66 with 10% tax.</p>
+<h3>How do I handle warranty jobs in the same workbook?</h3>
+<p>Add a Type column and use IF to switch the labour rate and drop the parts markup. The example job earns 189.10 as a customer job and 99.50 as a warranty claim, 89.60 less, with the same 201.50 cost.</p>
+<h3>How do I track warranty claims that have not been paid?</h3>
+<p>Keep a Claims table with the claim date, status and amount, then total the Submitted claims with SUMIFS and count the days each one has been open with TODAY() minus the claim date. Highlight anything open too long.</p>
+<h3>What is a good revenue per technician hour?</h3>
+<p>One that covers the technician, the vehicle, the parts risk and your overheads with profit left over. Count travel time: the example earns 390.60 over 1.75 hours, 223.20 an hour, or 172 as a warranty claim.</p>
+
+<h2>Price a repair in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/appliance-repair-job-price-calculator.html">Appliance Repair Job Price and Profit Calculator</a>. To keep jobs, parts, warranty claims and profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="appliance">Appliance Repair Jobs, Parts, Warranty Claims &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-hvac-plumbing-service-jobs-profit-excel.html">how to track HVAC and plumbing service jobs in Excel</a>, <a href="how-to-track-auto-repair-jobs-profit-excel.html">how to track auto repair jobs in Excel</a>, <a href="how-to-track-bike-repair-jobs-parts-mechanic-hours-excel.html">how to track bike repair jobs, parts and mechanic hours in Excel</a>, the <a href="../tools/hvac-plumbing-job-price-technician-profit-calculator.html">HVAC and plumbing job price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Work Out Delivery App Commission and Menu Profit in Excel</title>
+<meta name="description" content="Work out delivery app commission in Excel: fees, promos and payment fees per channel, profit per item, effective commission and the price to match direct.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-work-out-delivery-app-commission-menu-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Work Out Delivery App Commission and Menu Profit in Excel | JH Labs">
+<meta property="og:description" content="Work out delivery app commission in Excel: fees, promos and payment fees per channel, profit per item, effective commission and the price to match direct.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-work-out-delivery-app-commission-menu-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Work Out Delivery App Commission and Menu Profit in Excel",
+ "description": "Work out delivery app commission in Excel: fees, promos and payment fees per channel, profit per item, effective commission and the price to match direct.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-work-out-delivery-app-commission-menu-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate delivery app commission in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the food subtotal after any promo by the commission rate, then add the payment fee and any fixed fee. On App B: 25% of 32.40 = 8.10, plus 0.81 and 0.50, is 9.41, an effective 29.04% of the order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the profit on a menu item sold through an app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the commission, fees, food, packaging and any delivery cost from what the customer pays, then divide by the items in the order. In the example a burger earns 6.60 on App A and 11.09 on a direct order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What menu price do I need on a delivery app to make the same profit as direct?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Solve the profit formula for the price, or use Goal Seek. Here App A needs 24.41 and App B 26.57 instead of 18; CEILING rounds them to 24.50 and 27.00 for the menu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my app payout not match my sales?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Commission and fees come off first, and refunds, adjustments and marketing charges may too. Compare each payout with the expected figure: 4,320 of food at 30% commission should pay 3,024, so a 2,990 payout has 34 to explain."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Work Out Delivery App Commission and Menu Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Delivery apps bring orders a takeaway or ghost kitchen would never see on its own, but every order comes with a commission, often a payment fee, sometimes a fixed fee and a promotion you pay for. The headline commission rate is only part of the cost. A small Excel workbook with a Channels table, a Menu table and a weekly Payouts sheet shows what each item really earns on each app, what the apps cost as a share of every order, and what price would make an app order earn as much as a direct one.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/delivery-app-commission-menu-profit-calculator.html">Delivery App Commission and Menu Item Profit Calculator</a> compares up to 3 delivery apps with direct orders and shows profit per order and per item, the effective commission and the price needed on each app to match direct.</p></aside>
+
+<h2>The example</h2>
+<p>A burger kitchen sells its main burger at 18. Food costs 5.40 and packaging 0.60, so food and packaging are 33.33% of the price. An average order has 2 burgers. The channels, with generic names:</p>
+<table>
+<thead><tr><th>Channel</th><th>Commission</th><th>Fixed fee</th><th>Payment fee</th><th>Promo</th><th>Delivery fee received</th><th>Delivery cost</th></tr></thead>
+<tbody>
+<tr><td>Delivery app A</td><td>30%</td><td>0</td><td>0%</td><td>0%</td><td>0</td><td>0</td></tr>
+<tr><td>Delivery app B</td><td>25%</td><td>0.50</td><td>2.5%</td><td>10%</td><td>0</td><td>0</td></tr>
+<tr><td>Delivery app C</td><td>15%</td><td>0</td><td>3%</td><td>0%</td><td>0</td><td>6</td></tr>
+<tr><td>Direct</td><td>0%</td><td>0</td><td>2%</td><td>0%</td><td>5</td><td>6</td></tr>
+</tbody>
+</table>
+<p>App C is a marketplace-only plan where the kitchen delivers with its own driver; direct orders come from the kitchen&#39;s own website and phone line.</p>
+
+<h2>Step 1: a Channels table</h2>
+<p>Enter the table above as an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> named Channels, with the percentages as percentages. Take the figures from your own agreements and statements, not from memory: the commission may be charged on the food after the promo, or on the whole order, and plans change. Name the other inputs Price, FoodCost, Pack and Items.</p>
+
+<h2>Step 2: profit per order for each channel</h2>
+<p>Add calculated columns to the Channels table:</p>
+<pre><code>Food sales:  =Items*Price
+Promo:       =[@[Food sales]]*[@Promo]
+Order value: =[@[Food sales]]-[@Promo]+[@[Delivery fee]]
+Commission:  =([@[Food sales]]-[@Promo])*[@Commission]
+Pay fee:     =[@[Order value]]*[@[Payment fee]]
+Profit:      =[@[Order value]]-[@Commission]-[@[Pay fee]]-[@[Fixed fee]]-Items*(FoodCost+Pack)-[@[Delivery cost]]
+Per item:    =[@Profit]/Items</code></pre>
+<p>A <strong>direct order</strong> is 36 of food plus a 5 delivery fee, 41 in all; the 2% card fee is 0.82, food and packaging 12 and the driver 6, so it earns <strong>22.18</strong>, or 11.09 per burger. On <strong>App A</strong> the 30% commission takes 10.80 of 36, leaving <strong>13.20</strong>. On <strong>App B</strong> the 10% promo brings the food to 32.40; commission is 8.10, the payment fee 0.81 and the fixed fee 0.50, leaving <strong>10.99</strong>. On <strong>App C</strong> the fees are only 6.48, but your own delivery costs 6, leaving <strong>11.52</strong>.</p>
+
+<h2>Step 3: the effective commission</h2>
+<pre><code>Effective: =IFERROR(([@Commission]+[@[Pay fee]]+[@[Fixed fee]])/[@[Order value]],0)</code></pre>
+<p>App A&#39;s effective commission is its headline 30%. App B&#39;s is <strong>29.04%</strong> (9.41 of 32.40) even though its headline rate is 25%, and that is before the 3.60 promo you fund. App C is 18%, but you carry the delivery. Comparing effective rates, not headline rates, is the point of the exercise. Format the column with <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> so anything over 30% stands out.</p>
+
+<h2>Step 4: the price that matches direct</h2>
+<p>Profit rises in a straight line with the menu price, so you can solve for the price that gives the same profit as a direct order:</p>
+<pre><code>Match price: =(DirectProfit-[@[Delivery fee]]*(1-[@[Payment fee]])+[@[Fixed fee]]+Items*(FoodCost+Pack)+[@[Delivery cost]])/(Items*(1-[@Promo])*(1-[@Commission]-[@[Payment fee]]))
+Rounded:     =CEILING([@[Match price]],0.5)</code></pre>
+<p>DirectProfit is a named cell pointing at the Direct row&#39;s profit. App A needs <strong>24.41</strong>, App B <strong>26.57</strong> (47.64% above 18) and App C <strong>24.50</strong>. <a href="excel-rounding-round-roundup-mround-ceiling.html">CEILING</a> rounds them up to a menu-friendly 24.50, 27.00 and 24.50. Few kitchens raise app prices all the way: customers compare, and app orders are often extra volume on top of direct ones. But knowing the full gap tells you how much each app order gives up, and Goal Seek (Data &gt; What-If Analysis) gives the same answer if you prefer not to write the formula.</p>
+
+<h2>Step 5: check the weekly payouts</h2>
+<p>Apps pay out weekly with a statement. Keep a Payouts table with Week, Channel, Orders, Food sales and Payout received, and compare the payout with what your Channels terms say it should be:</p>
+<pre><code>Expected: =[@[Food sales]]*(1-XLOOKUP([@Channel],Channels[Channel],Channels[Commission]))
+Gap:      =[@[Payout received]]-[@Expected]</code></pre>
+<p>For example, 120 orders on App A with 4,320 of food sales should pay out 3,024. A payout of 2,990 leaves a gap of 34: usually refunds, adjustments or a marketing fee. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of the gap by channel and month shows whether it is a one-off or a habit.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Comparing headline rates.</strong> Payment fees, fixed fees and promos can make a cheaper plan cost more.</li>
+<li><strong>Forgetting packaging.</strong> It is small per item but it is paid on every order.</li>
+<li><strong>Leaving out your own delivery cost</strong> on direct orders or self-delivery plans.</li>
+<li><strong>Never checking statements.</strong> Refunds and adjustments come off the payout quietly.</li>
+</ul>
+<p>Once the workbook is in place, review it once a month. Look at which items sell most on each app and their profit per item: a low-margin item that sells well on a high-commission app may be better left off that app&#39;s menu, or sold in a bundle with a side that carries a better margin. Small changes in the menu mix often do more than a price rise.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate delivery app commission in Excel?</h3>
+<p>Multiply the food subtotal after any promo by the commission rate, then add the payment fee and any fixed fee. On App B: 25% of 32.40 = 8.10, plus 0.81 and 0.50, is 9.41, an effective 29.04% of the order.</p>
+<h3>How do I work out the profit on a menu item sold through an app?</h3>
+<p>Subtract the commission, fees, food, packaging and any delivery cost from what the customer pays, then divide by the items in the order. In the example a burger earns 6.60 on App A and 11.09 on a direct order.</p>
+<h3>What menu price do I need on a delivery app to make the same profit as direct?</h3>
+<p>Solve the profit formula for the price, or use Goal Seek. Here App A needs 24.41 and App B 26.57 instead of 18; CEILING rounds them to 24.50 and 27.00 for the menu.</p>
+<h3>Why does my app payout not match my sales?</h3>
+<p>Commission and fees come off first, and refunds, adjustments and marketing charges may too. Compare each payout with the expected figure: 4,320 of food at 30% commission should pay 3,024, so a 2,990 payout has 34 to explain.</p>
+
+<h2>Compare channels in seconds</h2>
+<p>For a quick comparison, use the free <a href="../tools/delivery-app-commission-menu-profit-calculator.html">Delivery App Commission and Menu Item Profit Calculator</a>. To track orders, commission, fees and profit by channel in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="kitchen">Takeaway &amp; Ghost Kitchen Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The kitchen, prices, fees and channels are an illustrative example and do not describe any particular app. The figures are an estimate for menu pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="food-cost-percentage-formula-menu-price.html">the food cost percentage formula and menu price</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="how-to-track-meal-prep-orders-menu-costs-deliveries-excel.html">how to track meal prep orders and deliveries in Excel</a>, the <a href="../tools/food-cost-calculator.html">food cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

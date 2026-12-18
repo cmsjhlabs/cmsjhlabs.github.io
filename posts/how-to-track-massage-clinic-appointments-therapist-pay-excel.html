@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Massage Clinic Appointments and Therapist Pay in Excel</title>
+<meta name="description" content="Track massage clinic appointments in Excel: therapist pay by % or hourly, cancellations and late fees, utilisation, clinic margin and break-even sessions.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-massage-clinic-appointments-therapist-pay-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Track Massage Clinic Appointments and Therapist Pay in Excel | JH Labs">
+<meta property="og:description" content="Track massage clinic appointments in Excel: therapist pay by % or hourly, cancellations and late fees, utilisation, clinic margin and break-even sessions.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-massage-clinic-appointments-therapist-pay-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Track Massage Clinic Appointments and Therapist Pay in Excel",
+ "description": "Track massage clinic appointments in Excel: therapist pay by % or hourly, cancellations and late fees, utilisation, clinic margin and break-even sessions.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-massage-clinic-appointments-therapist-pay-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I track therapist pay in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a Pay column to the Appointments table: the price times the pay % for attended sessions, then total it by therapist and week with SUMIFS. In the example 45% of 2,410.40 is 1,084.68 a week."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate room utilisation for a massage clinic?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the minutes of sessions that go ahead by the minutes the therapist is available. Here 1,518 attended minutes over 32 hours (1,920 minutes) is 79.06%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do cancellations change clinic profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each one removes a paid session; a late-cancel fee recovers part of it. At 8% the example loses 209.60 of 2,620 a week and recovers 104.80, and the clinic still makes 3,291.42 a month on 45% pay."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many sessions does a massage clinic need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the weekly fixed costs less product margin by what each booked session leaves after pay and cancellations: (738.46 - 67.50) / 55.02 = 12.19, so 13 sessions a week, or 19 if the therapist is on an hourly wage."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Massage Clinic Appointments and Therapist Pay in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A massage clinic lives on its appointment book. Every empty slot, late cancellation and no-show costs money, the therapist&#39;s pay depends on how they are paid, and the clinic&#39;s margin depends on all of it. A small Excel workbook with a Services list, an Appointments table and a weekly summary shows revenue, therapist pay, utilisation and clinic profit without any client details beyond a name and a booking.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/massage-therapist-pay-clinic-margin-calculator.html">Massage Therapist Pay and Clinic Margin Calculator</a> works out clinic revenue, therapist pay by percentage, hourly rate or room rent, clinic margin, revenue per therapist hour, room utilisation and break-even sessions per week.</p></aside>
+
+<h2>The example</h2>
+<p>A clinic with one therapist available 32 hours a week. A typical week:</p>
+<table>
+<thead><tr><th>Service</th><th>Price</th><th>Minutes</th><th>Sessions a week</th></tr></thead>
+<tbody>
+<tr><td>Relaxation massage</td><td>95</td><td>60</td><td>14</td></tr>
+<tr><td>Remedial massage, long</td><td>135</td><td>90</td><td>6</td></tr>
+<tr><td>Remedial massage, short</td><td>60</td><td>30</td><td>4</td></tr>
+<tr><td>Hot stone massage</td><td>120</td><td>75</td><td>2</td></tr>
+</tbody>
+</table>
+<p>The therapist is paid 45% of the service price. About 8% of bookings cancel late or do not show, and the clinic recovers half of those prices through a late-cancel fee. Products sell 150 a week at a 45% margin, and fixed costs (rent, reception, laundry, software, insurance) are 3,200 a month.</p>
+
+<h2>Step 1: a Services list and settings</h2>
+<p>Put the services in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> named Services with Service, Price and Minutes. Name the settings cells PayPct (0.45), LateFeePct (0.5), Hours (32) and FixedMonth (3,200). When a price changes, new bookings pick it up; past bookings keep the price they were made at if you paste them as values once the week is closed.</p>
+
+<h2>Step 2: an Appointments table</h2>
+<p>One row per booking: Date, Time, Therapist, Client name, Service and Status (Attended, Late cancel, No-show or Cancelled in time, from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>). Keep it to bookings and money: any treatment notes belong in the system your clinic uses for them, not in a pay spreadsheet.</p>
+<pre><code>Price:    =XLOOKUP([@Service],Services[Service],Services[Price])
+Minutes:  =XLOOKUP([@Service],Services[Service],Services[Minutes])
+Revenue:  =IF([@Status]="Attended",[@Price],IF(OR([@Status]="Late cancel",[@Status]="No-show"),[@Price]*LateFeePct,0))
+Pay:      =IF([@Status]="Attended",[@Price]*PayPct,0)
+Week:     =[@Date]-WEEKDAY([@Date],3)</code></pre>
+<p>The week&#39;s 26 bookings are worth <strong>2,620</strong>. With 8% lost, sessions that go ahead bring in 2,410.40, and the late-cancel fees recover 104.80 of the 209.60 lost.</p>
+
+<h2>Step 3: therapist pay</h2>
+<p>On a percentage, pay follows the sessions that go ahead: 45% of 2,410.40 is <strong>1,084.68 a week</strong>, which is 33.90 for each of the 32 hours available. Decide in writing whether late-cancel fees are shared; here the clinic keeps them. On an hourly wage the formula is simply hours &times; rate, for example 32 &times; 34 = 1,088, paid whether the book is full or not. If the therapist is a contractor paying room rent, the clinic&#39;s income is the rent instead of the service revenue. Whichever model you use, check award rates, contractor rules and tax where you operate; this workbook only does the arithmetic.</p>
+<pre><code>Pay (hourly):  =SUMIFS(Roster[Hours],Roster[Therapist],B2,Roster[Week],C2)*HourlyRate
+Pay (percent): =SUMIFS(Appointments[Pay],Appointments[Therapist],B2,Appointments[Week],C2)</code></pre>
+
+<h2>Step 4: a weekly summary</h2>
+<p>On a Summary sheet, list the weeks and total the Appointments table with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a>:</p>
+<pre><code>Booked:      =COUNTIFS(Appointments[Week],A2)
+Revenue:     =SUMIFS(Appointments[Revenue],Appointments[Week],A2)
+Pay:         =SUMIFS(Appointments[Pay],Appointments[Week],A2)
+Used hours:  =SUMIFS(Appointments[Minutes],Appointments[Week],A2,Appointments[Status],"Attended")/60
+Utilisation: =[@[Used hours]]/Hours
+Per hour:    =[@Revenue]/Hours
+Profit:      =[@Revenue]+Products*ProductMargin-[@Pay]-FixedMonth*12/52</code></pre>
+<p>Revenue from sessions and fees is 2,515.20, so the therapist brings in <strong>78.60 per available hour</strong>. The sessions that go ahead fill 25.3 of 32 hours, a <strong>79.06% utilisation</strong>. Fixed costs are 3,200 &times; 12 &divide; 52 = 738.46 a week, so the clinic keeps 2,515.20 + 67.50 product margin &minus; 1,084.68 &minus; 738.46 = <strong>759.56 a week</strong>. Over a month (&times; 52 &divide; 12) that is revenue of 11,549.20 with products, pay of 4,700.28 and a <strong>clinic profit of 3,291.42</strong>, a <strong>28.50% margin</strong>.</p>
+
+<h2>Step 5: break-even sessions</h2>
+<p>Each booked session, on average, is worth 2,620 &divide; 26 = 100.77. After 8% cancellations, 45% pay and half the lost price recovered, it leaves the clinic 100.77 &times; (0.92 &times; 0.55 + 0.08 &times; 0.5) = 55.02.</p>
+<pre><code>Break-even: =ROUNDUP((FixedMonth*12/52-Products*ProductMargin)/Contribution,0)</code></pre>
+<p>(738.46 &minus; 67.50) &divide; 55.02 = 12.19, so the clinic needs <strong>13 sessions a week</strong> to cover its fixed costs. On an hourly wage the pay becomes a fixed cost and the figure rises to 19. With a contractor paying rent, the question becomes the rent: 670.96 a week covers the fixed costs, so 450 would leave the clinic 957.50 short each month.</p>
+
+<h2>Step 6: packages and gift cards</h2>
+<p>Prepaid packages bring cash in early but the work comes later. Record the sale in a Packages table and count each session as it is used: a pack of 5 relaxation massages sold for 427.50 (10% off) is worth 85.50 a session, and the therapist&#39;s 45% should be worked out on that figure, not the full 95. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of unused sessions shows the work you still owe.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Measuring booked hours.</strong> Utilisation should use sessions that go ahead; cancellations leave real gaps.</li>
+<li><strong>Not charging late cancellations.</strong> A clear policy recovers money and reduces no-shows.</li>
+<li><strong>Paying on discounted packages at the full price.</strong></li>
+<li><strong>Keeping treatment notes in the pay workbook.</strong> Keep it to bookings and money.</li>
+</ul>
+<p>Review the summary each month with the therapists. Utilisation by day and time slot, from a pivot table of the Appointments table, shows when the room sits empty; a quiet Tuesday afternoon may suit a shorter, lower-priced service or a package offer, while a full Saturday may support a higher price. Sharing the numbers also makes pay conversations simpler.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I track therapist pay in Excel?</h3>
+<p>Add a Pay column to the Appointments table: the price times the pay % for attended sessions, then total it by therapist and week with SUMIFS. In the example 45% of 2,410.40 is 1,084.68 a week.</p>
+<h3>How do I calculate room utilisation for a massage clinic?</h3>
+<p>Divide the minutes of sessions that go ahead by the minutes the therapist is available. Here 1,518 attended minutes over 32 hours (1,920 minutes) is 79.06%.</p>
+<h3>How do cancellations change clinic profit?</h3>
+<p>Each one removes a paid session; a late-cancel fee recovers part of it. At 8% the example loses 209.60 of 2,620 a week and recovers 104.80, and the clinic still makes 3,291.42 a month on 45% pay.</p>
+<h3>How many sessions does a massage clinic need to break even?</h3>
+<p>Divide the weekly fixed costs less product margin by what each booked session leaves after pay and cancellations: (738.46 - 67.50) / 55.02 = 12.19, so 13 sessions a week, or 19 if the therapist is on an hourly wage.</p>
+
+<h2>Check the numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/massage-therapist-pay-clinic-margin-calculator.html">Massage Therapist Pay and Clinic Margin Calculator</a>. To keep appointments, packages, therapist pay and revenue in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="massage">Massage Clinic Tracker: Appointments, Therapist Pay, Packages &amp; Revenue</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The clinic, prices, pay and costs are an illustrative example. The figures are an estimate for business planning and record-keeping, not financial, tax or employment advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-salon-clients-services-commission-excel.html">how to track salon clients, services and commission in Excel</a>, <a href="how-to-track-dog-grooming-appointments-commission-revenue-excel.html">how to track grooming appointments and commission in Excel</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, the <a href="../tools/salon-commission-service-price-calculator.html">salon commission calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
