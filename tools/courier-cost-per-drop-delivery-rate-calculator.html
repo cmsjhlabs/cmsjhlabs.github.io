@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courier Cost per Drop and Delivery Rate Calculator</title>
+<meta name="description" content="Free courier calculator: fuel, running and fixed costs, driver pay and tolls give cost per run, drop and km, profit, break-even rate and target-margin rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/courier-cost-per-drop-delivery-rate-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Courier Cost per Drop and Delivery Rate Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free courier calculator: fuel, running and fixed costs, driver pay and tolls give cost per run, drop and km, profit, break-even rate and target-margin rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/courier-cost-per-drop-delivery-rate-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Courier Cost per Drop and Delivery Rate Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/courier-cost-per-drop-delivery-rate-calculator.html",
+ "description": "Free courier calculator: fuel, running and fixed costs, driver pay and tolls give cost per run, drop and km, profit, break-even rate and target-margin rate.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out my cost per drop?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up everything a run costs, fuel, running costs, a share of fixed costs, driver pay and tolls, then divide by the drops. In the example 15.34 + 10.20 + 27.27 + 144 + 6 = 202.82 a run, which over 18 drops is 11.27 per drop."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should a courier charge per drop?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At least the break-even cost per drop, plus your margin. To earn a 20% margin divide the cost by 0.8: 202.82 ÷ 0.8 = 253.52 a run, or 14.08 per drop over 18 drops. Dense urban runs with many drops can take a lower rate than long rural runs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it better to charge per drop, per km or per hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Per drop suits dense routes, per km suits long runs with few stops and per hour suits waiting-heavy work. Switch the rate model to compare: the example run costs 2.39 per km or 45.07 an hour, so a per-km rate below 2.39 would lose money."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I include my own wage in the cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if you drive yourself: put in what you want to earn per hour, or the run looks more profitable than it is. Here 144 of the 202.82 is driver pay, so the 40.18 profit is on top of a 32 an hour wage."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Courier Cost per Drop and Delivery Rate Calculator</h1>
+<p>Work out what each delivery really costs and whether your rate pays. Enter your vehicle&#39;s fuel use (L/100km or mpg) and fuel price, the running cost per km or mile, fixed costs per month, working days and runs per day, driver pay per hour, and the drops, distance, hours and tolls for a typical run. Then choose how you charge: per drop, per km or mile, per hour or a flat rate per run. The calculator shows the cost per run, per drop and per km, revenue, profit and margin, the break-even rate and the rate needed for a target margin. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Courier cost per drop and rate calculator">
+<h3>1. Vehicle and fuel</h3>
+<div class="grid2">
+<div><label for="units">Units</label><select id="units"><option value="metric">Metric: km, litres, L/100km</option><option value="imperial">Imperial: miles, gallons, mpg</option></select></div>
+<div><label for="fuelEconomy">Fuel use (<span class="ue">L/100km</span>)</label><input id="fuelEconomy" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+<div><label for="fuelPrice">Fuel price per <span class="uv">litre</span></label><input id="fuelPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+<div><label for="runningCost">Running cost per <span class="ud">km</span> (tyres, servicing, wear)</label><input id="runningCost" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+<div><label for="fixedMonthly">Fixed costs per month (insurance, registration, finance, phone)</label><input id="fixedMonthly" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="workingDays">Working days per month</label><input id="workingDays" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="runsPerDay">Runs per day</label><input id="runsPerDay" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. The run</h3>
+<div class="grid2">
+<div><label for="drops">Drops per run</label><input id="drops" type="number" min="0" step="1" inputmode="numeric" value=""></div>
+<div><label for="distance">Distance per run (<span class="ud">km</span>)</label><input id="distance" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+<div><label for="hours">Hours per run (loading to return)</label><input id="hours" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="driverPay">Driver pay per hour (with on-costs, or what you want to pay yourself)</label><input id="driverPay" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="tolls">Tolls and parking per run</label><input id="tolls" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. What you charge</h3>
+<div class="grid2">
+<div><label for="model">Rate model</label><select id="model"><option value="drop">Per drop</option><option value="km">Per km or mile</option><option value="hour">Per hour</option><option value="run">Per run (flat)</option></select></div>
+<div><label for="rate">Your rate (in the chosen model)</label><input id="rate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="targetMarginPct">Target margin (%)</label><input id="targetMarginPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oRun">-</b><span id="lRun">Cost per run</span></div>
+<div><b id="oDrop">-</b><span id="lDrop">Cost per drop</span></div>
+<div><b id="oDist">-</b><span id="lDist">Cost per km</span></div>
+<div><b id="oRev">-</b><span id="lRev">Revenue per run</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit per run</span></div>
+<div><b id="oBe">-</b><span id="lBe">Break-even rate</span></div>
+<div><b id="oTarget">-</b><span id="lTarget">Rate for the target margin</span></div>
+<div><b id="oMonth">-</b><span id="lMonth">Profit per month</span></div>
+</div>
+<div class="rows"><table id="ctbl"><thead><tr><th>Cost line</th><th>Detail</th><th>Per run</th><th>Per drop</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Fuel per km</strong> = L/100km &divide; 100 &times; price per litre (imperial: price per gallon &divide; mpg, per mile). <strong>Fuel per run</strong> = distance &times; fuel per km.</li>
+<li><strong>Running costs</strong> = distance &times; running cost per km. <strong>Fixed costs per run</strong> = fixed costs per month &divide; working days &divide; runs per day.</li>
+<li><strong>Driver pay</strong> = hours per run &times; pay per hour. <strong>Cost per run</strong> = fuel + running + fixed + driver pay + tolls and parking.</li>
+<li><strong>Cost per drop</strong> = cost per run &divide; drops; <strong>cost per km</strong> = cost per run &divide; distance.</li>
+<li><strong>Revenue</strong> = rate &times; drops, distance or hours, or the flat rate per run. <strong>Profit</strong> = revenue &minus; cost; <strong>margin</strong> = profit &divide; revenue.</li>
+<li><strong>Break-even rate</strong> = cost per run &divide; the units you charge for. <strong>Rate for a target margin</strong> = cost per run &divide; (1 &minus; target margin) &divide; those units.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A van using 9.5 L/100km with fuel at 1.90 a litre costs 0.1805 a km in fuel, so an 85 km run uses <strong>15.34</strong> of fuel. Running costs at 0.12 a km add 10.20. Fixed costs of 1,200 a month over 22 working days and 2 runs a day are 27.27 a run. The driver is paid 32 an hour for 4.5 hours (144) and tolls and parking are 6. The <strong>cost per run is 202.82</strong>: <strong>11.27 per drop</strong> over 18 drops and 2.39 per km. Charging 13.50 a drop brings in 243, a <strong>profit of 40.18</strong> and a <strong>16.54% margin</strong>. The break-even rate is 11.27 a drop; for a 20% margin the rate needs to be <strong>14.08 a drop</strong> (253.52 a run). Over 44 runs a month the run earns <strong>1,768.13</strong>.</p>
+<p class="meta">This is an estimate for pricing runs, not financial or tax advice. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log every run, fuel fill and vehicle cost and see profit per drop each week, read <a href="../posts/how-to-work-out-courier-cost-per-drop-track-delivery-profit-excel.html">how to work out courier cost per drop and track delivery profit in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out my cost per drop?</h3>
+<p>Add up everything a run costs, fuel, running costs, a share of fixed costs, driver pay and tolls, then divide by the drops. In the example 15.34 + 10.20 + 27.27 + 144 + 6 = 202.82 a run, which over 18 drops is 11.27 per drop.</p>
+<h3>What should a courier charge per drop?</h3>
+<p>At least the break-even cost per drop, plus your margin. To earn a 20% margin divide the cost by 0.8: 202.82 &divide; 0.8 = 253.52 a run, or 14.08 per drop over 18 drops. Dense urban runs with many drops can take a lower rate than long rural runs.</p>
+<h3>Is it better to charge per drop, per km or per hour?</h3>
+<p>Per drop suits dense routes, per km suits long runs with few stops and per hour suits waiting-heavy work. Switch the rate model to compare: the example run costs 2.39 per km or 45.07 an hour, so a per-km rate below 2.39 would lose money.</p>
+<h3>Should I include my own wage in the cost?</h3>
+<p>Yes, if you drive yourself: put in what you want to earn per hour, or the run looks more profitable than it is. Here 144 of the 202.82 is driver pay, so the 40.18 profit is on top of a 32 an hour wage.</p>
+<p>To log runs, fuel, vehicle costs and profit per drop in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="courier">Courier &amp; Delivery Driver Runs, Fuel, Vehicle Costs &amp; Profit per Drop Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-work-out-courier-cost-per-drop-track-delivery-profit-excel.html">how to work out courier cost per drop and track delivery profit in Excel</a>, the <a href="trucking-cost-per-mile-calculator.html">trucking cost per mile calculator</a>, the <a href="delivery-rideshare-driver-earnings-calculator.html">delivery and rideshare driver earnings calculator</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="../posts/how-to-track-trucking-cost-per-mile-load-profit-excel.html">how to track trucking cost per mile and load profit in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="courier-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=CourierDropCalc,D=C.DEFAULTS,IDS=['units','fuelEconomy','fuelPrice','runningCost','fixedMonthly','workingDays','runsPerDay','drops','distance','hours','driverPay','tolls','model','rate','targetMarginPct'],OUT=['oRun','oDrop','oDist','oRev','oProfit','oBe','oTarget','oMonth'];
+var LBL={model:'the rate model',fuelEconomy:'the fuel use (above 0)',fuelPrice:'the fuel price',runningCost:'the running cost',fixedMonthly:'the fixed costs',workingDays:'the working days (above 0, up to 31)',runsPerDay:'the runs per day (above 0)',drops:'the drops per run (a whole number, 1 or more)',distance:'the distance per run (above 0)',hours:'the hours per run (above 0, up to 24)',driverPay:'the driver pay',tolls:'the tolls and parking',rate:'your rate',targetMarginPct:'the target margin (0 to under 100%)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function update(){var r=C.calculate(read()),cb=$('ctbl').tBodies[0],cf=$('ctbl').tFoot,imp=$('units').value==='imperial',du=imp?'mile':'km',ds=imp?'miles':'km';cb.innerHTML='';cf.innerHTML='';
+[].forEach.call(document.querySelectorAll('.ud'),function(e){e.textContent=du==='mile'?'mile':'km'});[].forEach.call(document.querySelectorAll('.ue'),function(e){e.textContent=imp?'mpg':'L/100km'});[].forEach.call(document.querySelectorAll('.uv'),function(e){e.textContent=imp?'gallon':'litre'});
+$('model').options[1].textContent='Per '+du;
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs,unit={drop:'drop',km:du,hour:'hour',run:'run'}[v.model];
+$('oRun').textContent=m(r.costPerRun);$('lRun').textContent='Cost per run ('+q(v.drops)+' drops, '+q(v.distance)+' '+ds+', '+q(v.hours)+' hours)';
+$('oDrop').textContent=m(r.costPerDrop);$('lDrop').textContent='Cost per drop (what each drop costs you before profit)';
+$('oDist').textContent=m(r.costPerDistance);$('lDist').textContent='Cost per '+du+' (fuel '+r.fuelPerUnit.toFixed(4)+' a '+du+'; '+m(r.costPerHour)+' an hour)';
+$('oRev').textContent=m(r.revenue);$('lRev').textContent='Revenue per run ('+m(v.rate)+' per '+unit+(v.model==='run'?'':' x '+q(r.units))+'; '+m(r.revenuePerDrop)+' a drop, '+m(r.revenuePerHour)+' an hour)';
+$('oProfit').textContent=m(r.profit);$('lProfit').textContent=(r.isLoss?'Loss per run (':'Profit per run (')+pc(r.marginPct)+' margin; '+m(r.profitPerHour)+' an hour)';
+$('oBe').textContent=m(r.breakEvenRate);$('lBe').textContent='Break-even rate per '+unit+(v.model==='drop'?'':' ('+m(r.breakEvenPerDrop)+' per drop)');
+$('oTarget').textContent=m(r.targetRate);$('lTarget').textContent='Rate per '+unit+' for a '+q(v.targetMarginPct)+'% margin ('+m(r.targetRevenue)+' a run'+(v.model==='drop'?'':', '+m(r.targetPerDrop)+' per drop')+')';
+$('oMonth').textContent=m(r.monthlyProfit);$('lMonth').textContent=(r.monthlyProfit<0?'Loss':'Profit')+' per month ('+q(r.runsPerMonth)+' runs: revenue '+m(r.monthlyRevenue)+', costs '+m(r.monthlyCost)+')';
+function cl(l,d,x){row(cb,[l,d,m(x),m(x/v.drops)])}
+cl('Fuel',q(v.distance)+' '+ds+' x '+r.fuelPerUnit.toFixed(4),r.fuel);cl('Running costs',q(v.distance)+' '+ds+' x '+m(v.runningCost),r.running);
+cl('Fixed costs',m(v.fixedMonthly)+' / '+q(v.workingDays)+' days / '+q(v.runsPerDay)+' runs',r.fixed);cl('Driver pay',q(v.hours)+' h x '+m(v.driverPay),r.driver);
+if(v.tolls)cl('Tolls and parking','',r.tolls);
+row(cf,['Cost per run','',m(r.costPerRun),m(r.costPerDrop)],true);row(cf,['Revenue','',m(r.revenue),m(r.revenuePerDrop)],true);row(cf,[r.isLoss?'Loss':'Profit',pc(r.marginPct),m(r.profit),m(r.profit/v.drops)],true);
+$('note').textContent=(r.isLoss?'This rate loses money at these costs. ':'')+'Failed deliveries, waiting time, return trips and unpaid empty kilometres are not included unless you add them to the distance or hours. Vehicle depreciation belongs in the running cost per '+du+' or the fixed costs. These are estimates from the figures you entered.'}
+function set(o){IDS.forEach(function(k){$(k).value=o[k]==null?'':o[k]});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Out Courier Cost per Drop and Delivery Profit in Excel</title>
+<meta name="description" content="Courier costs in Excel: fuel per km, running and fixed costs per run, driver pay, cost per drop, profit by rate model, break-even and target-margin rates.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-work-out-courier-cost-per-drop-track-delivery-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Work Out Courier Cost per Drop and Delivery Profit in Excel | JH Labs">
+<meta property="og:description" content="Courier costs in Excel: fuel per km, running and fixed costs per run, driver pay, cost per drop, profit by rate model, break-even and target-margin rates.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-work-out-courier-cost-per-drop-track-delivery-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Work Out Courier Cost per Drop and Delivery Profit in Excel",
+ "description": "Courier costs in Excel: fuel per km, running and fixed costs per run, driver pay, cost per drop, profit by rate model, break-even and target-margin rates.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-work-out-courier-cost-per-drop-track-delivery-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate courier cost per drop in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add fuel, running costs, a share of fixed costs, driver pay and tolls for the run, then divide by the drops. In the example 202.82 ÷ 18 = 11.27 per drop."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out fuel cost per km?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the L/100km figure by 100 and multiply by the price per litre: 9.5 / 100 × 1.90 = 0.1805 a km. In miles, divide the price per gallon by the mpg."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What rate per drop gives a 20% margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cost per run by 0.8, then by the drops: 202.82 / 0.8 = 253.52, or 14.08 a drop. The current 13.50 gives a 16.54% margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How should I share fixed costs across runs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the monthly fixed costs by working days and runs per day. 1,200 / 22 / 2 = 27.27 a run. If you work fewer days, each run carries more."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Work Out Courier Cost per Drop and Track Delivery Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A courier run can look busy and still lose money. Fuel, tyres, insurance, the van payment and the driver&#39;s hours all have to come out of the rate, and a rate per drop that suits a tight city route can be a loss on a long rural one. A small Excel workbook with a Settings sheet, a Runs table and a Fuel log shows the real cost per drop, the profit on each run and the rate you need.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/courier-cost-per-drop-delivery-rate-calculator.html">Courier Cost per Drop and Delivery Rate Calculator</a> works out the cost per run, per drop and per km or mile, profit and margin for a per-drop, per-km, per-hour or flat rate, the break-even rate and the rate for a target margin.</p></aside>
+
+<h2>The example</h2>
+<p>An owner-driver with a small van doing two runs a day. The figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Fuel</td><td>9.5 L/100km at 1.90 a litre</td></tr>
+<tr><td>Running costs</td><td>0.12 a km (tyres, servicing, repairs, wear)</td></tr>
+<tr><td>Fixed costs</td><td>1,200 a month (insurance, registration, van finance, phone); 22 working days; 2 runs a day</td></tr>
+<tr><td>A typical run</td><td>18 drops, 85 km, 4.5 hours, 6 of tolls and parking</td></tr>
+<tr><td>Pay and rate</td><td>driver pay 32 an hour; charged 13.50 a drop; target margin 20%</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name the cells that rarely change (Formulas &gt; Define Name): FuelL100, FuelPrice, RunCostKm, FixedMonth, WorkDays, RunsDay, PayHour and TargetMargin. If you work in miles, store mpg and a price per gallon and use the imperial fuel formula below. The fuel cost per km is then a single formula:</p>
+<pre><code>Fuel per km (metric):    =FuelL100/100*FuelPrice
+Fuel per mile (imperial): =FuelPrice/MPG
+Fixed per run:           =FixedMonth/WorkDays/RunsDay</code></pre>
+<p>9.5 &divide; 100 &times; 1.90 = <strong>0.1805 a km</strong>. The fixed costs are 1,200 &divide; 22 &divide; 2 = <strong>27.27 a run</strong>. Keep FuelPrice up to date; a Fuel log (below) can feed it the average price you actually paid.</p>
+
+<h2>Step 2: a Runs table</h2>
+<p>Make an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Runs with one row per run: Date, Client or route, Drops, Km, Hours, Tolls, Rate type (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Drop, Km, Hour or Run) and Rate. The cost columns:</p>
+<pre><code>Fuel:    =[@Km]*FuelPerKm
+Running: =[@Km]*RunCostKm
+Fixed:   =FixedPerRun
+Driver:  =[@Hours]*PayHour
+Cost:    =[@Fuel]+[@Running]+[@Fixed]+[@Driver]+[@Tolls]
+Per drop: =IFERROR([@Cost]/[@Drops],0)</code></pre>
+<p>The example run uses 15.34 of fuel, 10.20 of running costs, 27.27 of fixed costs, 144 of driver pay and 6 of tolls: a <strong>cost per run of 202.82</strong>, or <strong>11.27 per drop</strong> and 2.39 per km. Driver pay is by far the biggest line, which is why hours per run matter more than fuel price on most routes.</p>
+
+<h2>Step 3: revenue for any rate model</h2>
+<pre><code>Units:   =SWITCH([@[Rate type]],"Drop",[@Drops],"Km",[@Km],"Hour",[@Hours],"Run",1)
+Revenue: =[@Rate]*[@Units]
+Profit:  =[@Revenue]-[@Cost]
+Margin:  =IFERROR([@Profit]/[@Revenue],0)</code></pre>
+<p>SWITCH needs Excel 2019 or later; on Excel 2016 use nested IF formulas. At 13.50 a drop the run brings in 243, a <strong>profit of 40.18</strong> and a <strong>16.54% margin</strong>, about 8.93 an hour on top of the driver&#39;s 32. Because the profit sits on top of driver pay, an owner-driver earns both.</p>
+
+<h2>Step 4: the break-even rate and the rate for a target margin</h2>
+<pre><code>Break-even per unit: =IFERROR([@Cost]/[@Units],0)
+Revenue for target:  =[@Cost]/(1-TargetMargin)
+Rate for target:     =IFERROR([@[Revenue for target]]/[@Units],0)</code></pre>
+<p>The break-even is <strong>11.27 a drop</strong>. For a 20% margin the run needs 202.82 &divide; 0.8 = 253.52, which is <strong>14.08 a drop</strong>. Note that a 20% margin is not a 20% markup on cost: 202.82 &times; 1.2 would be 243.38, a margin of only 16.67%. If the client will not move on price, the other levers are more drops per run, fewer kilometres between them and less waiting time.</p>
+
+<h2>Step 5: a monthly summary</h2>
+<p>A summary sheet with a month in A2 totals the runs with SUMIFS:</p>
+<pre><code>Runs:    =COUNTIFS(Runs[Date],"&gt;="&amp;A2,Runs[Date],"&lt;"&amp;EDATE(A2,1))
+Revenue: =SUMIFS(Runs[Revenue],Runs[Date],"&gt;="&amp;A2,Runs[Date],"&lt;"&amp;EDATE(A2,1))
+Profit:  =SUMIFS(Runs[Profit],Runs[Date],"&gt;="&amp;A2,Runs[Date],"&lt;"&amp;EDATE(A2,1))</code></pre>
+<p>At two runs a day for 22 days, 44 runs like the example bring in 10,692 against 8,923.87 of costs: <strong>1,768.13 of profit a month</strong>. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by client or route shows which work pays and which only keeps the van busy.</p>
+
+<h2>Step 6: a Fuel log</h2>
+<p>Log each fill: Date, Odometer, Litres and Cost. The real fuel use between fills is <code>=Litres/(Odometer-previous Odometer)*100</code> in L/100km, and the average price is total cost &divide; total litres. Compare both with the settings each month; a van that has crept from 9.5 to 11 L/100km adds about 2.42 to every 85 km run.</p>
+
+<h2>Step 7: compare routes and clients</h2>
+<p>Once a few weeks of runs are logged, sort or filter the Runs table by profit per hour rather than by revenue. A regular contract that pays 11 a drop on a dense route with 30 drops in 4 hours can beat a 15 a drop job with 12 drops spread over 120 km. Add a Profit per hour column, <code>=IFERROR([@Profit]/[@Hours],0)</code>, and an average by client with AVERAGEIFS. When a client asks for a lower rate, you can show exactly what the work costs per drop and what margin is left, rather than guessing. Review the Settings sheet every quarter as insurance, finance and fuel prices change.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only fuel.</strong> Tyres, servicing and the van itself cost money every kilometre.</li>
+<li><strong>Leaving out your own wage.</strong> If you drive, put in the hourly pay you want; otherwise every run looks profitable.</li>
+<li><strong>Ignoring empty kilometres.</strong> The drive to the first pickup and back from the last drop are part of the run.</li>
+<li><strong>Confusing markup with margin.</strong> Use cost &divide; (1 &minus; margin) for the rate.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate courier cost per drop in Excel?</h3>
+<p>Add fuel, running costs, a share of fixed costs, driver pay and tolls for the run, then divide by the drops. In the example 202.82 &divide; 18 = 11.27 per drop.</p>
+<h3>How do I work out fuel cost per km?</h3>
+<p>Divide the L/100km figure by 100 and multiply by the price per litre: 9.5 / 100 &times; 1.90 = 0.1805 a km. In miles, divide the price per gallon by the mpg.</p>
+<h3>What rate per drop gives a 20% margin?</h3>
+<p>Divide the cost per run by 0.8, then by the drops: 202.82 / 0.8 = 253.52, or 14.08 a drop. The current 13.50 gives a 16.54% margin.</p>
+<h3>How should I share fixed costs across runs?</h3>
+<p>Divide the monthly fixed costs by working days and runs per day. 1,200 / 22 / 2 = 27.27 a run. If you work fewer days, each run carries more.</p>
+
+<h2>Check a rate in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/courier-cost-per-drop-delivery-rate-calculator.html">Courier Cost per Drop and Delivery Rate Calculator</a>. To log runs, fuel and vehicle costs in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="courier">Courier &amp; Delivery Driver Runs, Fuel, Vehicle Costs &amp; Profit per Drop Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-trucking-cost-per-mile-load-profit-excel.html">how to track trucking cost per mile and load profit in Excel</a>, <a href="how-to-track-delivery-rideshare-driver-income-excel.html">how to track delivery and rideshare driver income in Excel</a>, <a href="business-expense-mileage-tracker-excel-tax-time.html">a business mileage tracker in Excel</a>, the <a href="../tools/trucking-cost-per-mile-calculator.html">trucking cost per mile calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

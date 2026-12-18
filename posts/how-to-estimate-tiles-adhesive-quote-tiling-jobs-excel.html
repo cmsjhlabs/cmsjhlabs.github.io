@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate Tiles, Adhesive and Quote Tiling Jobs in Excel</title>
+<meta name="description" content="Tile takeoff in Excel: waste by layout, ROUNDUP to whole boxes, adhesive and grout bags, labour by surface, the quote, profit, margin and price per m2.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-estimate-tiles-adhesive-quote-tiling-jobs-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Estimate Tiles, Adhesive and Quote Tiling Jobs in Excel | JH Labs">
+<meta property="og:description" content="Tile takeoff in Excel: waste by layout, ROUNDUP to whole boxes, adhesive and grout bags, labour by surface, the quote, profit, margin and price per m2.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-estimate-tiles-adhesive-quote-tiling-jobs-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Estimate Tiles, Adhesive and Quote Tiling Jobs in Excel",
+ "description": "Tile takeoff in Excel: waste by layout, ROUNDUP to whole boxes, adhesive and grout bags, labour by surface, the quote, profit, margin and price per m2.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-estimate-tiles-adhesive-quote-tiling-jobs-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate tiles in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the area by 1 plus the waste % for the layout, divide by the area in a box and round up with ROUNDUP. A 4.32 m² floor with 10% waste is 4.752 m²; =ROUNDUP(4.752/1.44,0) gives 4 boxes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much tile adhesive do I need per square metre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the coverage on the bag as a starting point. At about 4 m² a bag, 22.74 m² needs =ROUNDUP(22.74/4,0) = 6 bags. Large tiles and uneven surfaces need more, so update the setting from real jobs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I quote a tiling job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add materials with your markup to labour by surface and strip-out, then add tax. The example is 1,784.40 of materials and 2,389.70 of labour, 4,174.10 before tax and 4,591.51 with 10% tax."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What margin should a tiling job make?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enough to cover your overheads with profit left over after labour and materials. The example keeps 1,253.28 of 4,174.10, a 30.03% margin. Track actual hours so you know whether the margin held."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Estimate Tiles, Adhesive and Quote Tiling Jobs in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Most tiling quotes go wrong in one of two places: the takeoff, where a few square metres of waste or a forgotten box leave you short on the day, or the labour, where walls and herringbone take far longer than the rate allowed for. A small Excel workbook with a Settings sheet, an Areas table and a Quote sheet turns every job into the same steps: measure, add waste by layout, round up to whole boxes and bags, price the labour by surface and check the margin before you send it.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/tile-quantity-tiling-quote-calculator.html">Tile Quantity and Tiling Quote Calculator</a> works out boxes per area with waste by layout, adhesive and grout bags, waterproofing, labour, the quote, profit and price per m&sup2; or sq ft.</p></aside>
+
+<h2>The example</h2>
+<p>A bathroom renovation with a kitchen splashback. The figures:</p>
+<table>
+<thead><tr><th>Area</th><th>Size</th><th>Layout</th><th>Tile</th><th>Box</th></tr></thead>
+<tbody>
+<tr><td>Bathroom floor</td><td>2.4 &times; 1.8 m = 4.32 m&sup2;</td><td>Straight, 10% waste</td><td>600 x 300</td><td>1.44 m&sup2;, 52</td></tr>
+<tr><td>Bathroom walls</td><td>16.5 m&sup2; (measured wall by wall)</td><td>Straight, 10% waste</td><td>300 x 600</td><td>1.08 m&sup2;, 38</td></tr>
+<tr><td>Kitchen splashback</td><td>3.2 &times; 0.6 m = 1.92 m&sup2;</td><td>Herringbone, 20% waste</td><td>75 x 300</td><td>0.54 m&sup2;, 45</td></tr>
+</tbody>
+</table>
+<p>Adhesive covers about 4 m&sup2; a bag at 32, grout 10 m&sup2; a bag at 24, and 8 m&sup2; of the bathroom is waterproofed at 18 a m&sup2;. Labour is charged at 75 a m&sup2; for floors, 85 for walls and 25 for stripping out 20 m&sup2; of old tiles. Materials carry a 20% markup, labour costs the business about 60% of what it charges, and sales tax is 10%.</p>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the rates that rarely change on one sheet and give each cell a name (Formulas &gt; Define Name): WasteStraight, WasteDiagonal, WasteHerringbone, AdhCover, AdhCost, GroutCover, GroutCost, FloorRate, WallRate, StripRate, Markup, LabourCostPct and TaxRate. A small two-column table called Waste, with Layout in one column and the waste % in the other, makes the waste easy to look up by name.</p>
+
+<h2>Step 2: an Areas table</h2>
+<p>Make an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Areas with one row per area: Job ID, Area, Length, Width, Typed area, Surface and Layout (both <a href="excel-drop-down-list-data-validation.html">drop-down lists</a>), Tile W, Tile H, Per box and Box cost. The calculated columns do the takeoff:</p>
+<pre><code>Area:      =IF([@[Typed area]]&lt;&gt;"",[@[Typed area]],[@Length]*[@Width])
+Waste:     =XLOOKUP([@Layout],Waste[Layout],Waste[Waste])
+With waste: =[@Area]*(1+[@Waste])
+Boxes:     =ROUNDUP([@[With waste]]/[@[Per box]],0)
+Tiles:     =ROUNDUP([@[With waste]]/([@[Tile W]]*[@[Tile H]]/1000000),0)
+Tile cost: =[@Boxes]*[@[Box cost]]</code></pre>
+<p>On Excel 2016 or 2019 use INDEX and MATCH in place of XLOOKUP. ROUNDUP matters: you cannot buy 3.3 boxes. The floor needs 4.752 m&sup2; with waste, so <strong>4 boxes</strong>; the walls 18.15 m&sup2;, so <strong>17 boxes</strong>; the herringbone splashback 2.304 m&sup2;, so <strong>5 boxes</strong> and about 103 small tiles. Round up each area separately when they use different tiles. The tiles cost 208 + 646 + 225 = <strong>1,079</strong>. In imperial, measure in square feet and divide the tile area by 144 when the tile size is in inches.</p>
+
+<h2>Step 3: adhesive, grout and waterproofing</h2>
+<p>Adhesive and grout are bought for the whole job, so they work from the total area, not the area with waste:</p>
+<pre><code>Total area:    =SUMIFS(Areas[Area],Areas[Job ID],B1)
+Adhesive bags: =ROUNDUP(B2/AdhCover,0)
+Grout bags:    =ROUNDUP(B2/GroutCover,0)
+Materials:     =SUMIFS(Areas[Tile cost],Areas[Job ID],B1)+B3*AdhCost+B4*GroutCost+B5*WPCost</code></pre>
+<p>The job covers <strong>22.74 m&sup2;</strong>: 6 bags of adhesive (192) and 3 bags of grout (72). With 144 of waterproofing the <strong>materials cost 1,487</strong>. Coverage on the bag is a guide only: large-format tiles, a bigger trowel notch, wide joints or uneven walls all use more. Keep a note of what each job really used and adjust the settings.</p>
+
+<h2>Step 4: labour by surface</h2>
+<pre><code>Floor area: =SUMIFS(Areas[Area],Areas[Job ID],B1,Areas[Surface],"Floor")
+Wall area:  =SUMIFS(Areas[Area],Areas[Job ID],B1,Areas[Surface],"Wall")
+Labour:     =B7*FloorRate+B8*WallRate+B9*StripRate</code></pre>
+<p>Floors are 4.32 m&sup2; at 75 (324), walls 18.42 m&sup2; at 85 (1,565.70) and strip-out 20 m&sup2; at 25 (500): <strong>2,389.70</strong> of labour. Walls take longer than floors and herringbone takes longer than a straight lay; if your rate does not allow for that, add a layout loading to the labour, for example 25% on the herringbone area.</p>
+
+<h2>Step 5: the quote, profit and price per m&sup2;</h2>
+<pre><code>Materials charged: =B6*(1+Markup)
+Quote ex tax:      =B11+B10
+Quote inc tax:     =ROUND(B12*(1+TaxRate),2)
+Job cost:          =B6+B10*LabourCostPct
+Profit:            =B12-B14
+Margin:            =IFERROR(B15/B12,0)
+Per m2:            =IFERROR(B12/B2,0)</code></pre>
+<p>Materials are charged at 1,784.40. The <strong>quote is 4,174.10 before tax</strong> and <strong>4,591.51</strong> with tax. The job cost is 1,487 + 1,433.82 of labour = 2,920.82, so the <strong>profit is 1,253.28</strong> and the <strong>margin 30.03%</strong>. Divided over 22.74 m&sup2;, the job is <strong>183.56 per m&sup2;</strong>. That figure is useful to compare jobs, but quote from the takeoff, not from a flat rate: a small, cut-heavy bathroom costs far more per m&sup2; to tile than an open floor.</p>
+
+<h2>Step 6: track each job after it is done</h2>
+<p>Add Actual boxes, Actual bags and Actual hours columns to a Jobs table. A variance column, such as <code>=[@[Actual boxes]]-[@[Quoted boxes]]</code>, shows where the takeoff was off, and a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by layout or surface shows which kinds of work earn the best margin. After a few jobs, adjust the waste % and labour rates from real results.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Rounding the total instead of each area.</strong> Three areas that each need 0.3 of a box need three boxes, not one.</li>
+<li><strong>One waste % for every layout.</strong> Diagonal and herringbone cut far more tiles than a straight lay.</li>
+<li><strong>Forgetting strip-out and preparation.</strong> Removing old tiles, levelling and waterproofing often take as long as the tiling.</li>
+<li><strong>No spare tiles.</strong> Leave the client a few for future repairs; batches change colour.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate tiles in Excel?</h3>
+<p>Multiply the area by 1 plus the waste % for the layout, divide by the area in a box and round up with ROUNDUP. A 4.32 m&sup2; floor with 10% waste is 4.752 m&sup2;; =ROUNDUP(4.752/1.44,0) gives 4 boxes.</p>
+<h3>How much tile adhesive do I need per square metre?</h3>
+<p>Use the coverage on the bag as a starting point. At about 4 m&sup2; a bag, 22.74 m&sup2; needs =ROUNDUP(22.74/4,0) = 6 bags. Large tiles and uneven surfaces need more, so update the setting from real jobs.</p>
+<h3>How do I quote a tiling job?</h3>
+<p>Add materials with your markup to labour by surface and strip-out, then add tax. The example is 1,784.40 of materials and 2,389.70 of labour, 4,174.10 before tax and 4,591.51 with 10% tax.</p>
+<h3>What margin should a tiling job make?</h3>
+<p>Enough to cover your overheads with profit left over after labour and materials. The example keeps 1,253.28 of 4,174.10, a 30.03% margin. Track actual hours so you know whether the margin held.</p>
+
+<h2>Do the takeoff in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/tile-quantity-tiling-quote-calculator.html">Tile Quantity and Tiling Quote Calculator</a>. To keep takeoffs, quotes and job profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="tiling">Tiling Contractor Quotes, Takeoff &amp; Job Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-quote-fencing-decking-jobs-materials-takeoff-excel.html">how to quote fencing and decking jobs with a materials takeoff in Excel</a>, <a href="how-to-estimate-painting-jobs-track-profit-excel.html">how to estimate painting jobs and track profit in Excel</a>, <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding in Excel with ROUNDUP and CEILING</a>, the <a href="../tools/painting-estimate-paint-labour-price-calculator.html">painting estimate calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

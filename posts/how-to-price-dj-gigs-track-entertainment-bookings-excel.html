@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price DJ Gigs and Track Entertainment Bookings in Excel</title>
+<meta name="description" content="Price DJ gigs in Excel: package, overtime, add-ons, travel, performers and gear depreciation per gig, profit per hour, deposits, balances and a target price.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-dj-gigs-track-entertainment-bookings-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price DJ Gigs and Track Entertainment Bookings in Excel | JH Labs">
+<meta property="og:description" content="Price DJ gigs in Excel: package, overtime, add-ons, travel, performers and gear depreciation per gig, profit per hour, deposits, balances and a target price.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-dj-gigs-track-entertainment-bookings-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price DJ Gigs and Track Entertainment Bookings in Excel",
+ "description": "Price DJ gigs in Excel: package, overtime, add-ons, travel, performers and gear depreciation per gig, profit per hour, deposits, balances and a target price.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-dj-gigs-track-entertainment-bookings-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price a DJ gig in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the package price, overtime, add-ons and travel charged. In the example 900 + 150 + 430 + 60 = 1,540. Then subtract performers, add-on costs, travel cost, gear depreciation and parking and food to see the profit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out profit per hour for a gig?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the profit by every hour the gig takes, including set-up, pack-down and travel. Here 1,108 over 8 hours is 138.50 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track DJ deposits and balances in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add Deposit =ROUND(Price*DepositPct,2) and Balance =Price-Deposit columns, a due date before the event and an IF formula that flags balances to chase. A 30% deposit on 1,540 is 462, leaving 1,078."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What price do I need for a target profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the target to the gig costs. With 432 of costs and a 1,200 target the price is 1,632."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price DJ Gigs and Track Entertainment Bookings in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A DJ or live entertainer quotes a package price, but the gig itself pays for an MC, travel, the gear wearing out and a long night of set-up and pack-down. A small Excel workbook with a Settings sheet, a Bookings table and an Add-ons list prices every gig the same way, tracks deposits and balances, and shows the profit per hour you really earn.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/dj-gig-price-profit-calculator.html">DJ Gig Price and Profit Calculator</a> works out the gig price from the package, overtime, add-ons and travel, then the costs, profit, profit per hour, deposit, balance and the price for a target profit.</p></aside>
+
+<h2>The example</h2>
+<p>A wedding booking. The figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Package</td><td>900 for 4 hours, plus 1 hour of overtime at 150</td></tr>
+<tr><td>Add-ons</td><td>ceremony sound system 250 (costs 30); dance floor uplighting 180 (costs 20)</td></tr>
+<tr><td>Performers</td><td>1 MC paid 250</td></tr>
+<tr><td>Travel</td><td>60 km round trip, charged at 1.00 a km, costing 0.70 a km</td></tr>
+<tr><td>Gear</td><td>12,000 of speakers, decks and lights; 5-year life; 40 gigs a year</td></tr>
+<tr><td>Other</td><td>parking and food 30; 3 hours of set-up, pack-down and travel; 30% deposit</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name the cells you use on every booking (Formulas &gt; Define Name): OTRate, KmRate, KmCost, GearValue, GearYears, GigsYear and DepositPct. Gear depreciation per gig is then one formula:</p>
+<pre><code>Gear per gig: =IFERROR(GearValue/(GearYears*GigsYear),0)</code></pre>
+<p>12,000 &divide; (5 &times; 40) = <strong>60 a gig</strong>. It is not money you spend on the night, but speakers, controllers and lights do wear out, and setting 60 aside from every gig pays for the next set.</p>
+
+<h2>Step 2: an Add-ons list</h2>
+<p>Keep a small <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called AddOns with Name, Price and Cost: ceremony sound, uplighting, a dance floor, a second set-up room, a video screen. A Booking add-ons table then holds one row per add-on per booking, with Booking ID and Add-on chosen from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>:</p>
+<pre><code>Price: =XLOOKUP([@[Add-on]],AddOns[Name],AddOns[Price])
+Cost:  =XLOOKUP([@[Add-on]],AddOns[Name],AddOns[Cost])</code></pre>
+<p>On Excel 2016 or 2019 use INDEX and MATCH. The two add-ons in the example bring in 430 and cost 50 on the night, <strong>380 of extra profit</strong>.</p>
+
+<h2>Step 3: a Bookings table</h2>
+<p>One row per gig: Booking ID, Date, Client, Event type, Venue, Base price, Base hours, OT hours, Performers, Performer pay, Km, Parking and food, Setup hours, Status (Enquiry, Booked, Paid, Cancelled) and Deposit paid date. The gig price and costs:</p>
+<pre><code>Add-ons:   =SUMIFS(BookingAddOns[Price],BookingAddOns[Booking ID],[@[Booking ID]])
+Price:     =[@[Base price]]+[@[OT hours]]*OTRate+[@[Add-ons]]+[@Km]*KmRate
+Add cost:  =SUMIFS(BookingAddOns[Cost],BookingAddOns[Booking ID],[@[Booking ID]])
+Costs:     =[@[Add cost]]+[@Performers]*[@[Performer pay]]+[@Km]*KmCost+GearPerGig+[@[Parking and food]]
+Profit:    =[@Price]-[@Costs]</code></pre>
+<p>900 + 150 + 430 + 60 makes the <strong>gig price 1,540</strong>. The costs are 50 + 250 + 42 + 60 + 30 = <strong>432</strong>, so the <strong>profit is 1,108</strong>, a 71.95% margin.</p>
+
+<h2>Step 4: profit per hour</h2>
+<pre><code>Hours:    =[@[Base hours]]+[@[OT hours]]+[@[Setup hours]]
+Per hour: =IFERROR([@Profit]/[@Hours],0)</code></pre>
+<p>Four hours of playing, one of overtime and three of set-up, pack-down and travel make 8 hours: <strong>138.50 profit per hour</strong>. Counting the set-up time matters: over the five playing hours alone the figure would look like 221.60. A gig two hours&#39; drive away can earn far less per hour than the same package locally, even with travel charged.</p>
+
+<h2>Step 5: deposits and balances</h2>
+<pre><code>Deposit:  =ROUND([@Price]*DepositPct,2)
+Balance:  =[@Price]-[@Deposit]
+Due date: =[@Date]-14
+Overdue:  =IF(AND([@Status]="Booked",TODAY()&gt;[@[Due date]]),"Chase balance","")</code></pre>
+<p>A 30% deposit on the example is <strong>462</strong>, leaving a <strong>balance of 1,078</strong>. <a href="excel-conditional-formatting-formula-rules.html">Conditional formatting</a> on the Overdue column shows which balances to chase. Total the deposits held for future dates with SUMIFS on Status and Date, so you know how much of the cash in the bank belongs to gigs you have not yet played.</p>
+
+<h2>Step 6: the price for a target profit</h2>
+<pre><code>Target price: =[@Costs]+TargetProfit
+Gap:          =[@[Target price]]-[@Price]</code></pre>
+<p>For a 1,200 profit the gig needs to be priced at 432 + 1,200 = <strong>1,632</strong>, 92 more than the quote. That might be one more add-on, a higher overtime rate, or a small increase to the base package for Saturdays in peak season. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of profit per hour by event type shows which bookings to chase: weddings, corporate events, clubs or private parties.</p>
+
+<h2>Step 7: a season view</h2>
+<p>Bookings cluster around weekends, the wedding season and the end of the year. A summary sheet that counts booked gigs and totals profit by month, with <code>=COUNTIFS(Bookings[Date],"&gt;="&amp;A2,Bookings[Date],"&lt;"&amp;EDATE(A2,1),Bookings[Status],"&lt;&gt;Cancelled")</code> and a matching SUMIFS on Profit, shows how full each month is and how much is still unsold. Use it to set peak and off-peak prices: a Saturday in the busiest month can carry a higher base package, while a quiet weekday might take a lower price that still covers the costs. Keep cancelled bookings in the table with their status, so lost deposits and refunds stay on record.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Ignoring set-up and travel time.</strong> A 4-hour set is often an 8-hour day.</li>
+<li><strong>No gear allowance.</strong> Without a per-gig charge, replacing a speaker comes out of one month&#39;s income.</li>
+<li><strong>Paying performers from the deposit.</strong> Track deposits held separately until the gig is played.</li>
+<li><strong>Underpricing add-ons.</strong> They use gear you already own, so they are usually the most profitable part of the booking.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I price a DJ gig in Excel?</h3>
+<p>Add the package price, overtime, add-ons and travel charged. In the example 900 + 150 + 430 + 60 = 1,540. Then subtract performers, add-on costs, travel cost, gear depreciation and parking and food to see the profit.</p>
+<h3>How do I work out profit per hour for a gig?</h3>
+<p>Divide the profit by every hour the gig takes, including set-up, pack-down and travel. Here 1,108 over 8 hours is 138.50 an hour.</p>
+<h3>How do I track DJ deposits and balances in Excel?</h3>
+<p>Add Deposit =ROUND(Price*DepositPct,2) and Balance =Price-Deposit columns, a due date before the event and an IF formula that flags balances to chase. A 30% deposit on 1,540 is 462, leaving 1,078.</p>
+<h3>What price do I need for a target profit?</h3>
+<p>Add the target to the gig costs. With 432 of costs and a 1,200 target the price is 1,632.</p>
+
+<h2>Price a gig in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/dj-gig-price-profit-calculator.html">DJ Gig Price and Profit Calculator</a>. To keep bookings, deposits, balances and gig profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="dj">DJ &amp; Live Entertainment Bookings &amp; Gig Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-gig-income-band-payouts-excel.html">how to track gig income and band payouts in Excel</a>, <a href="how-to-track-photo-booth-bookings-profit-per-event-excel.html">how to track photo booth bookings and profit per event in Excel</a>, <a href="how-to-track-event-venue-bookings-deposits-revenue-excel.html">how to track venue bookings, deposits and revenue in Excel</a>, the <a href="../tools/band-gig-payout-calculator.html">band gig payout calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
