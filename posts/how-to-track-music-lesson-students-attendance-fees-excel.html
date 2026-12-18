@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Music Lesson Students, Attendance and Fees in Excel</title>
+<meta name="description" content="Track music lesson students in Excel: a student list, weekly attendance and make-ups, term fees and balances, effective hourly rate and studio income.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-music-lesson-students-attendance-fees-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Music Lesson Students, Attendance and Fees in Excel | JH Labs">
+<meta property="og:description" content="Track music lesson students in Excel: a student list, weekly attendance and make-ups, term fees and balances, effective hourly rate and studio income.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-music-lesson-students-attendance-fees-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Music Lesson Students, Attendance and Fees in Excel",
+ "description": "Track music lesson students in Excel: a student list, weekly attendance and make-ups, term fees and balances, effective hourly rate and studio income.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-music-lesson-students-attendance-fees-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I track make-up lessons owed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mark each absence in the attendance log as Cancelled, and each make-up as Make-up. Make-ups owed per student: =COUNTIFS(Att[Student],A2,Att[Status],\"Cancelled\",Att[Make-up offered],\"Yes\")-COUNTIFS(Att[Student],A2,Att[Status],\"Make-up\"). Highlight anything above 0 near the end of the term."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I invoice term fees in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fee due = lessons per week x term fee for the term, less any sibling discount. Keep a Payments table and calculate the balance with =FeeDue-SUMIFS(Payments[Amount],Payments[Student],A2,Payments[Term],Term). Filter for balances above 0 two weeks into the term."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count attendance for a term?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use COUNTIFS on the attendance log by student and status: attended lessons over scheduled lessons gives each student's attendance %. A falling attendance rate is often the first sign a student is about to stop."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many hours do music teachers spend on admin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It varies, which is why it is worth timing for a couple of weeks. Messages, scheduling, lesson planning, invoicing and concerts add up. In the example 3 hours a week lowers the effective rate from 59.98 an hour of teaching to 48.13 an hour worked, after costs."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Music Lesson Students, Attendance and Fees in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Teaching music is mostly about the lessons, but the money depends on what happens around them: the student who cancels the morning of a lesson, the make-up you promised and forgot, the term fee paid in two parts, the evenings spent answering messages and planning. A small Excel workbook with a student list, a weekly attendance log and a payments table keeps all of that in one place and shows what the studio really earns per hour.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/music-teacher-lesson-rate-studio-income-calculator.html">Music Teacher Lesson Rate and Studio Income Calculator</a> works out term and annual income, the effective hourly rate including admin, income after costs and a tax set-aside, timetable fill and the students or lesson price needed for a target.</p></aside>
+
+<h2>The example</h2>
+<p>A piano teacher runs a home studio with these figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Students</td><td>25, one 30-minute lesson a week</td></tr>
+<tr><td>Term fee</td><td>350 for a 10-week term (35 a lesson)</td></tr>
+<tr><td>Terms a year</td><td>4 (40 teaching weeks)</td></tr>
+<tr><td>Cancellations</td><td>5% of lessons, half made up</td></tr>
+<tr><td>Admin</td><td>3 hours a week</td></tr>
+<tr><td>Studio costs</td><td>480 a month (rent 400, books 50, software 30)</td></tr>
+<tr><td>Tax set-aside</td><td>25% of income after costs</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Students sheet</h2>
+<p>Make a table called Students with name, parent contact, instrument, level, lesson day and time, lesson length, lessons per week, start date and status (Active, Paused, Left). Keep it as an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> and use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the instrument, day and status so the summaries can count them reliably.</p>
+<pre><code>Active students:  =COUNTIFS(Students[Status],"Active")
+Weekly hours:     =SUMPRODUCT((Students[Status]="Active")*Students[Lessons per week]*Students[Minutes])/60
+Timetable fill:   =WeeklyHours/AvailableHours</code></pre>
+<p>25 half-hour lessons a week are <strong>12.5</strong> hours. With 20 hours available for teaching, the timetable is <strong>62.50%</strong> full, with room for 15 more half-hour students.</p>
+
+<h2>Step 2: an Attendance log</h2>
+<p>One row per scheduled lesson in a table called Att: date, student, term, status (Attended, Cancelled, No-show, Make-up) and a Make-up offered column. A quick way to create the rows is to copy the active students for each week of the term; then just change the status when something happens.</p>
+<pre><code>Scheduled:   =COUNTIFS(Att[Term],T1,Att[Status],"&lt;&gt;Make-up")
+Cancelled:   =COUNTIFS(Att[Term],T1,Att[Status],"Cancelled")+COUNTIFS(Att[Term],T1,Att[Status],"No-show")
+Made up:     =COUNTIFS(Att[Term],T1,Att[Status],"Make-up")
+Taught:      =Scheduled-Cancelled+MadeUp</code></pre>
+<p>Across the year the studio schedules 25 &times; 40 = <strong>1,000</strong> lessons. 5% are cancelled (50) and half are made up (25), so <strong>975</strong> lessons are taught. Charging by the term in advance, the cancelled lessons are still paid; charging per lesson, the 25 lessons that are never made up would cost 875 a year at 35.</p>
+
+<h2>Step 3: term fees and payments</h2>
+<p>A Fees table holds one row per student per term with the fee due, and a Payments table holds each payment with the date, student, term and amount.</p>
+<pre><code>Fee due:   =XLOOKUP(A2,Students[Name],Students[Lessons per week])*TermFee
+Paid:      =SUMIFS(Payments[Amount],Payments[Student],A2,Payments[Term],B2)
+Balance:   =C2-D2</code></pre>
+<p>25 students at 350 bring in <strong>8,750</strong> a term and <strong>35,000</strong> a year. Filter the balance column for anything above 0 two weeks into each term and send reminders. <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with several criteria</a> keeps each term's payments separate even when a family pays for siblings together.</p>
+
+<h2>Step 4: hours and the effective hourly rate</h2>
+<pre><code>Teaching hours: =Taught*LessonMinutes/60
+Admin hours:    =AdminPerWeek*TeachingWeeks
+After costs:    =Income-MonthlyCosts*12
+Hourly rate:    =AfterCosts/(TeachingHours+AdminHours)</code></pre>
+<p>975 half-hour lessons are 487.5 hours, and 3 hours of admin for 40 weeks add 120, so the teacher works <strong>607.5</strong> hours. Studio costs of 480 a month are 5,760 a year, leaving <strong>29,240</strong>. That is <strong>48.13</strong> an hour worked, well below the 70 an hour a half-hour lesson at 35 looks like. Setting aside 25% for tax (7,310) leaves <strong>21,930</strong>, 1,827.50 a month.</p>
+
+<h2>Step 5: targets</h2>
+<pre><code>Students needed: =ROUNDUP((Target*12/(1-TaxPct)+Costs)/(Income/Students),0)
+Price per lesson: =(TargetRate*Hours+Costs)/PaidLessons</code></pre>
+<p>For a take-home of 2,500 a month, fees need to be 2,500 &times; 12 &divide; 0.75 + 5,760 = 45,760. At 1,400 per student a year that is 32.69, so <strong>33</strong> students, 16.5 teaching hours a week, which still fits in the 20 available. For 60 an hour worked, the studio needs 60 &times; 607.5 + 5,760 = 42,210 from 1,000 paid lessons, <strong>42.21</strong> a lesson or 422.10 a term. Adding students adds admin time too, so recheck the hours after any big change.</p>
+
+<h2>Step 6: a term summary</h2>
+<p>A Summary sheet lists the terms down column A with active students, lessons scheduled, cancelled, made up and taught, fees due, fees paid and the balance outstanding, all from COUNTIFS and SUMIFS on the tables above. Add the attendance % (taught &divide; scheduled) and the effective hourly rate for each term. Comparing terms side by side shows whether a fee rise cost you students, whether cancellations climb in the winter term or before exams, and when the timetable is full enough to start a waiting list. A simple line chart of active students by term is often the most useful single picture of how the studio is growing.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only teaching hours.</strong> Admin and planning are work too.</li>
+<li><strong>Promising unlimited make-ups.</strong> Each one is unpaid time when fees are paid by the term.</li>
+<li><strong>Forgetting holiday weeks.</strong> Use the teaching weeks you actually charge for, not 52.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I track make-up lessons owed?</h3>
+<p>Mark each absence in the attendance log as Cancelled, and each make-up as Make-up. Make-ups owed per student: =COUNTIFS(Att[Student],A2,Att[Status],"Cancelled",Att[Make-up offered],"Yes")-COUNTIFS(Att[Student],A2,Att[Status],"Make-up"). Highlight anything above 0 near the end of the term.</p>
+<h3>How do I invoice term fees in Excel?</h3>
+<p>Fee due = lessons per week x term fee for the term, less any sibling discount. Keep a Payments table and calculate the balance with =FeeDue-SUMIFS(Payments[Amount],Payments[Student],A2,Payments[Term],Term). Filter for balances above 0 two weeks into the term.</p>
+<h3>How do I count attendance for a term?</h3>
+<p>Use COUNTIFS on the attendance log by student and status: attended lessons over scheduled lessons gives each student's attendance %. A falling attendance rate is often the first sign a student is about to stop.</p>
+<h3>How many hours do music teachers spend on admin?</h3>
+<p>It varies, which is why it is worth timing for a couple of weeks. Messages, scheduling, lesson planning, invoicing and concerts add up. In the example 3 hours a week lowers the effective rate from 59.98 an hour of teaching to 48.13 an hour worked, after costs.</p>
+
+<h2>Check your studio in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/music-teacher-lesson-rate-studio-income-calculator.html">Music Teacher Lesson Rate and Studio Income Calculator</a>. To keep a student list, timetable, attendance and make-ups and term fee payments in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="music">Music Teacher Studio: Students, Lessons, Attendance &amp; Fees Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The studio, fees and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-tutoring-lessons-payments-package-hours-excel.html">how to track tutoring lessons and payments in Excel</a>, <a href="how-to-calculate-school-weeks-plan-lessons-per-term-excel-networkdays.html">school weeks and lessons per term in Excel</a>, <a href="how-to-track-yoga-studio-classes-passes-attendance-excel.html">how to track yoga studio classes and attendance in Excel</a>, the <a href="../tools/freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, the <a href="../tools/school-term-lesson-calculator.html">school term lesson calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

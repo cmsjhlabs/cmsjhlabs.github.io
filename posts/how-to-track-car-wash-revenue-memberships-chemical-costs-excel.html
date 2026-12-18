@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Car Wash Revenue, Memberships and Chemical Costs in Excel</title>
+<meta name="description" content="Track car wash revenue in Excel: daily washes by package, cost per wash from chemicals, water and power, memberships, monthly profit and break-even washes.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-car-wash-revenue-memberships-chemical-costs-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Track Car Wash Revenue, Memberships and Chemical Costs in Excel | JH Labs">
+<meta property="og:description" content="Track car wash revenue in Excel: daily washes by package, cost per wash from chemicals, water and power, memberships, monthly profit and break-even washes.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-car-wash-revenue-memberships-chemical-costs-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Track Car Wash Revenue, Memberships and Chemical Costs in Excel",
+ "description": "Track car wash revenue in Excel: daily washes by package, cost per wash from chemicals, water and power, memberships, monthly profit and break-even washes.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-car-wash-revenue-memberships-chemical-costs-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out chemical cost per wash from deliveries?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide what you spent on chemicals in a month by the washes in that month: =SUMIFS(Chem[Cost],Chem[Month],A2)/SUMIFS(Daily[Washes],Daily[Month],A2). For a cost by package, use the dilution ratio and the millilitres each program uses, then check it against deliveries each month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track membership churn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep one row per member with a start date and, when they cancel, an end date. Active at the end of a month: =COUNTIFS(Members[Start],\"<=\"&EOMONTH(A2,0))-COUNTIFS(Members[End],\"<=\"&EOMONTH(A2,0)); cancellations in the month: =COUNTIFS(Members[End],\">=\"&A2,Members[End],\"<=\"&EOMONTH(A2,0)). Churn % = cancellations / members at the start of the month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I measure water per wash?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Read the water meter at the start and end of each day and divide the litres used by the washes: =(B3-B2)*1000/C2 when the meter reads in kL. If you reclaim water, the figure will be lower than the equipment specification, which is what you want to see."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do members wash for less than a single wash?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because they wash more than once a month. A 35 membership used 3 times is 11.67 a wash, less than a Deluxe at 18, but it still leaves 28.64 after costs and the income is steady. Watch the average washes per member: the more often members wash, the lower the profit per member."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Car Wash Revenue, Memberships and Chemical Costs in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A car wash sells many small transactions, and the profit hides in small numbers: a few cents of chemicals, a hundred litres of water, a couple of kWh per car. Add memberships on top and it gets harder to see what a wash really earns and whether members are paying their way. A small Excel workbook with daily takings by package, a member list and your utility and chemical bills shows the cost and profit per wash, membership profit and the washes a day you need to break even.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/car-wash-price-per-wash-membership-calculator.html">Car Wash Price per Wash and Membership Profit Calculator</a> works out cost and profit per wash by package, blended profit per wash, membership profit, monthly revenue and profit and break-even washes a day.</p></aside>
+
+<h2>The example</h2>
+<p>A site sells three packages, with water at 3.00 per kL and electricity at 0.30 per kWh:</p>
+<table>
+<thead><tr><th>Package</th><th>Price</th><th>Chemicals</th><th>Water</th><th>Electricity</th><th>Mix</th></tr></thead>
+<tbody>
+<tr><td>Basic</td><td>12.00</td><td>0.60</td><td>120 L</td><td>1.5 kWh</td><td>50%</td></tr>
+<tr><td>Deluxe</td><td>18.00</td><td>1.10</td><td>140 L</td><td>2.0 kWh</td><td>30%</td></tr>
+<tr><td>Ultimate</td><td>25.00</td><td>1.80</td><td>160 L</td><td>2.5 kWh</td><td>20%</td></tr>
+</tbody>
+</table>
+<p>It sells 120 washes a day, 30 days a month, has 300 members at 35 a month who wash 3 times each, and fixed costs of 38,000 a month.</p>
+
+<h2>Step 1: a Packages table</h2>
+<p>Make a table called Packages with the package name, price, chemicals per wash, water litres and kWh, and add a cost column. Keep it as an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> and put the water and electricity prices in named cells on a Settings sheet.</p>
+<pre><code>F2  Cost per wash:   =C2+D2/1000*WaterPrice+E2*ElecPrice
+G2  Profit per wash: =B2-F2
+H2  Margin:          =IFERROR(G2/B2,0)</code></pre>
+<p>A Basic wash costs 0.60 + 120 &divide; 1,000 &times; 3.00 + 1.5 &times; 0.30 = 0.60 + 0.36 + 0.45 = <strong>1.41</strong>, leaving <strong>10.59</strong>. Deluxe costs 2.12 and leaves 15.88; Ultimate costs 3.03 and leaves 21.97. These are before rent, staff and equipment, which are counted once a month.</p>
+
+<h2>Step 2: a Daily log</h2>
+<p>One row per day in a table called Daily: A date, B Basic washes, C Deluxe washes, D Ultimate washes, E member washes, F water meter reading. Then:</p>
+<pre><code>G2  Pay washes: =SUM(B2:D2)
+H2  Takings:    =SUMPRODUCT(B2:D2,TRANSPOSE(Packages[Price]))
+I2  Wash cost:  =SUMPRODUCT(B2:D2,TRANSPOSE(Packages[Cost per wash]))
+J2  Water/wash: =IFERROR((F3-F2)*1000/(G2+E2),0)</code></pre>
+<p>A typical day of 60 Basic, 36 Deluxe and 24 Ultimate washes takes 720 + 648 + 600 = 1,968 and costs 84.60 + 76.32 + 72.72 = 233.64 in chemicals, water and power. If your Excel does not handle TRANSPOSE inside SUMPRODUCT, multiply each column by its price: =B2*12+C2*18+D2*25.</p>
+
+<h2>Step 3: the package mix and blended profit</h2>
+<pre><code>Mix %:            =SUM(Daily[Basic])/SUM(Daily[Pay washes])
+Blended price:    =SUMPRODUCT(Mix,Packages[Price])
+Blended profit:   =SUMPRODUCT(Mix,Packages[Profit per wash])</code></pre>
+<p>At 50/30/20 the blended price is 6.00 + 5.40 + 5.00 = <strong>16.40</strong> and the blended profit is 5.295 + 4.764 + 4.394 = <strong>14.45</strong> a wash. Moving 10% of customers from Basic to Deluxe adds 0.53 to every wash, worth about 1,900 a month at this volume, which is why the menu board matters.</p>
+
+<h2>Step 4: memberships</h2>
+<p>A Members table holds one row per member: name or plate, plan, start date, end date and price. Then:</p>
+<pre><code>Active members:   =COUNTIFS(Members[End],"")
+Member revenue:   =SUMIFS(Members[Price],Members[End],"")
+Cost per member:  =AvgWashes*XLOOKUP("Deluxe",Packages[Package],Packages[Cost per wash])
+Profit per member: =MemberPrice-CostPerMember</code></pre>
+<p>300 members at 35 bring in <strong>10,500</strong> a month. They wash 3 times each, 900 member washes on the Deluxe package at 2.12, costing 1,908, so each member leaves 35 &minus; 6.36 = <strong>28.64</strong> and memberships contribute 8,592 a month. Track the average washes per member from the Daily log: if it creeps up to 6, profit per member falls to 22.28.</p>
+
+<h2>Step 5: monthly profit and break-even</h2>
+<pre><code>Revenue:      =WashRevenue+MemberRevenue
+Profit:       =Revenue-WashCost-MemberCost-FixedCosts
+Break-even:   =(FixedCosts-MemberProfit)/BlendedProfit/OpenDays</code></pre>
+<p>3,600 pay-per-wash washes take <strong>59,040</strong> and cost 7,009.20, so with memberships revenue is <strong>69,540</strong>. After 38,000 of fixed costs the profit is <strong>22,622.80</strong>, a 32.53% margin. The break-even is (38,000 &minus; 8,592) &divide; 14.45 &divide; 30 = <strong>67.82</strong> pay-per-wash washes a day. Use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> on the Daily table to build the same figures for each month, and compare the actual chemical bills with the cost per wash so a leaking pump or wrong dilution shows up quickly.</p>
+
+<h2>Step 6: a monthly summary</h2>
+<p>A Summary sheet lists the months down column A with washes by package, the mix, member washes, active members, revenue, chemical, water and power costs, fixed costs and profit. Add the actual cost per wash from the bills next to the expected one from the Packages table: if the actual figure is creeping up while the mix is steady, check the dilution settings, the reclaim system and the meters. Comparing each month with the same month last year is fairer than comparing with last month, because washing is strongly seasonal and weather-driven.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the equipment's water figure.</strong> Measure from the meter; reclaim systems and leaks both change it.</li>
+<li><strong>Treating membership revenue as all profit.</strong> Every member wash uses chemicals, water and power.</li>
+<li><strong>Ignoring the mix.</strong> Profit per wash depends far more on which package customers choose than on the cost of chemicals.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out chemical cost per wash from deliveries?</h3>
+<p>Divide what you spent on chemicals in a month by the washes in that month: =SUMIFS(Chem[Cost],Chem[Month],A2)/SUMIFS(Daily[Washes],Daily[Month],A2). For a cost by package, use the dilution ratio and the millilitres each program uses, then check it against deliveries each month.</p>
+<h3>How do I track membership churn?</h3>
+<p>Keep one row per member with a start date and, when they cancel, an end date. Active at the end of a month: =COUNTIFS(Members[Start],"&lt;="&amp;EOMONTH(A2,0))-COUNTIFS(Members[End],"&lt;="&amp;EOMONTH(A2,0)); cancellations in the month: =COUNTIFS(Members[End],"&gt;="&amp;A2,Members[End],"&lt;="&amp;EOMONTH(A2,0)). Churn % = cancellations / members at the start of the month.</p>
+<h3>How do I measure water per wash?</h3>
+<p>Read the water meter at the start and end of each day and divide the litres used by the washes: =(B3-B2)*1000/C2 when the meter reads in kL. If you reclaim water, the figure will be lower than the equipment specification, which is what you want to see.</p>
+<h3>Why do members wash for less than a single wash?</h3>
+<p>Because they wash more than once a month. A 35 membership used 3 times is 11.67 a wash, less than a Deluxe at 18, but it still leaves 28.64 after costs and the income is steady. Watch the average washes per member: the more often members wash, the lower the profit per member.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/car-wash-price-per-wash-membership-calculator.html">Car Wash Price per Wash and Membership Profit Calculator</a>. To log daily washes by package, members and chemical deliveries and see revenue, cost per wash and profit by month in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="carwash">Car Wash Revenue, Wash Packages, Memberships &amp; Chemical Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The site, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-laundromat-machine-revenue-utility-costs-excel.html">how to track laundromat machine revenue and utility costs in Excel</a>, <a href="how-to-track-mobile-car-detailing-jobs-profit-excel.html">how to track mobile car detailing jobs and profit in Excel</a>, <a href="how-to-track-mrr-churn-excel.html">how to track MRR and churn in Excel</a>, the <a href="../tools/mobile-car-detailing-price-profit-calculator.html">mobile car detailing price and profit calculator</a>, the <a href="../tools/laundromat-revenue-cost-per-cycle-calculator.html">laundromat revenue and cost per cycle calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

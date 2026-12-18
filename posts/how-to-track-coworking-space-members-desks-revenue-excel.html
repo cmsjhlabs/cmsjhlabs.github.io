@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Coworking Space Members, Desks and Revenue in Excel</title>
+<meta name="description" content="Track a coworking space in Excel: members and plans, desk and office allocations, hot desk sharing, meeting room bookings, MRR, occupancy and break-even.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-coworking-space-members-desks-revenue-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Coworking Space Members, Desks and Revenue in Excel | JH Labs">
+<meta property="og:description" content="Track a coworking space in Excel: members and plans, desk and office allocations, hot desk sharing, meeting room bookings, MRR, occupancy and break-even.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-coworking-space-members-desks-revenue-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Coworking Space Members, Desks and Revenue in Excel",
+ "description": "Track a coworking space in Excel: members and plans, desk and office allocations, hot desk sharing, meeting room bookings, MRR, occupancy and break-even.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-coworking-space-members-desks-revenue-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I stop two members being given the same desk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Desks table with one row per desk and a Member column, and count each member's name across it: =COUNTIF(Desks[Member],B2). Anything above 1 for a dedicated member, or a desk listed twice, means a clash. Conditional formatting with =COUNTIF($B:$B,B2)>1 colours duplicates red."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track meeting room utilisation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log each booking with the room, date, start and end time. Hours booked: =(D2-C2)*24. Utilisation for a room in a month: =SUMIFS(Bookings[Hours],Bookings[Room],A2,Bookings[Month],B1)/BookableHours. Included credits from memberships count as used hours but not as revenue."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate MRR when members join mid-month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "MRR is the monthly run rate of active plans, so count the full plan price for every member active at the end of the month: =SUMIFS(Members[Price],Members[Start],\"<=\"&EOMONTH(A2,0),Members[End],\"\"). Prorated first-month invoices belong in actual revenue, not in MRR."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should count as occupancy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use desks in use for desk occupancy, with hot desk members divided by the sharing ratio, and offices let for office occupancy. Because offices often earn more per square metre, a revenue-based occupancy (space revenue now / space revenue when full) is a useful third figure: 70.57% in the example."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Coworking Space Members, Desks and Revenue in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A coworking space sells several things at once: hot desks shared between members, dedicated desks, private offices, virtual memberships, meeting room hours and day passes. A full-looking room can still be losing money if too many members are on the cheapest plan, and a quiet Monday can hide that hot desks are overbooked on Tuesday. A small Excel workbook with a member list, a desk map and a booking log shows occupancy, monthly recurring revenue by plan, profit and the occupancy you need to break even.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/coworking-space-revenue-occupancy-calculator.html">Coworking Space Revenue and Occupancy Calculator</a> works out desk and office occupancy, MRR by plan, meeting room and day pass revenue, monthly profit, revenue per desk and break-even occupancy.</p></aside>
+
+<h2>The example</h2>
+<p>A space has 60 open-plan desks, 6 private offices and 2 meeting rooms. A typical month:</p>
+<table>
+<thead><tr><th>Plan</th><th>Count</th><th>Price</th><th>A month</th></tr></thead>
+<tbody>
+<tr><td>Hot desk (2.5 members per desk)</td><td>40 members</td><td>250</td><td>10,000</td></tr>
+<tr><td>Dedicated desk</td><td>24 desks</td><td>400</td><td>9,600</td></tr>
+<tr><td>Private office</td><td>5 of 6</td><td>1,500</td><td>7,500</td></tr>
+<tr><td>Virtual membership</td><td>20 members</td><td>60</td><td>1,200</td></tr>
+<tr><td>Meeting rooms</td><td>120 hours</td><td>40</td><td>4,800</td></tr>
+<tr><td>Day passes</td><td>80</td><td>25</td><td>2,000</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td></td><td><strong>35,100</strong></td></tr>
+</tbody>
+</table>
+<p>Rent is 12,000 a month and operating costs (staff, utilities, internet, cleaning, insurance) are 9,000.</p>
+
+<h2>Step 1: Plans and Members tables</h2>
+<p>A Plans table lists each plan with its monthly price: Hot desk, Dedicated desk, Private office, Virtual. A Members table holds one row per member or company: name, plan, desk or office number, start date, end date and price. Keep both as <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a> and use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the plan.</p>
+<pre><code>F2  Price:   =XLOOKUP(B2,Plans[Plan],Plans[Price])
+G2  Active:  =AND(D2&lt;=EOMONTH(Today,0),OR(E2="",E2&gt;EOMONTH(Today,0)))
+MRR by plan: =SUMIFS(Members[Price],Members[Plan],"Hot desk",Members[Active],TRUE)</code></pre>
+<p>Typing a different price in the Price column for a member on a discount keeps the MRR honest. In the example the plans bring in 10,000 + 9,600 + 7,500 + 1,200 = <strong>28,300</strong> of MRR. Use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS with several criteria</a> to split it by plan and month.</p>
+
+<h2>Step 2: occupancy</h2>
+<pre><code>Hot desks used:   =COUNTIFS(Members[Plan],"Hot desk",Members[Active],TRUE)/SharingRatio
+Desk occupancy:   =(HotDesksUsed+COUNTIFS(Members[Plan],"Dedicated desk",Members[Active],TRUE))/Desks
+Office occupancy: =COUNTIFS(Members[Plan],"Private office",Members[Active],TRUE)/Offices</code></pre>
+<p>40 hot desk members sharing at 2.5 per desk use 16 desks. With 24 dedicated desks, 40 of 60 desks are in use, <strong>66.67%</strong>. Five of six offices are let, <strong>83.33%</strong>. Check the sharing ratio against a daily headcount for a few weeks: if hot desk members cannot find a seat on the busiest day, the ratio is set too high.</p>
+
+<h2>Step 3: meeting rooms and day passes</h2>
+<p>A Bookings table logs each meeting room booking with the room, date, start, end, member and whether it is paid or uses included credits. A DayPasses table logs each pass sold.</p>
+<pre><code>Hours:        =(D2-C2)*24
+Utilisation:  =SUMIFS(Bookings[Hours],Bookings[Room],"Room 1")/RoomHours
+Room revenue: =SUMIFS(Bookings[Hours],Bookings[Paid],"Yes")*RoomRate</code></pre>
+<p>Two rooms with 200 bookable hours each have 400 hours a month. At 30% utilisation that is 120 hours, <strong>4,800</strong> at 40 an hour. Eighty day passes at 25 add <strong>2,000</strong>, so the month brings in <strong>35,100</strong>.</p>
+
+<h2>Step 4: profit, revenue per desk and break-even</h2>
+<pre><code>Profit:            =Revenue-Rent-OpCosts
+Revenue per desk:  =Revenue/Desks
+Full space:        =Desks*(HotMRR+DedicatedMRR)/DesksInUse+Offices*OfficePrice
+Break-even:        =(Rent+OpCosts-VirtualMRR-RoomRevenue-DayPassRevenue)/FullSpace</code></pre>
+<p>After 21,000 of rent and operating costs the profit is <strong>14,100</strong>, a 40.17% margin. Revenue per desk is 35,100 &divide; 60 = <strong>585</strong> a month. Desks earn 19,600 &divide; 40 = 490 per desk in use, so with every desk and office let the space would earn 60 &times; 490 + 6 &times; 1,500 = 38,400. Virtual members, meeting rooms and day passes bring in 8,000, leaving 13,000 of costs for desks and offices to cover: <strong>33.85%</strong> of full space revenue, against 70.57% today.</p>
+
+<h2>Step 5: a monthly summary</h2>
+<p>A Summary sheet lists months down column A, with members by plan, MRR, new members and cancellations, desk and office occupancy, room utilisation, total revenue and profit. Cancellations in a month divided by members at the start give the churn rate; a coworking space with steady occupancy but high churn is spending a lot of time and money replacing members.</p>
+<p>The same sheet is a good place to test changes before you make them. Copy the month's figures to a scenario column and try one change at a time: moving five hot desk members to dedicated desks adds 750 of MRR but uses three more desks; letting the last office adds 1,500 and lifts office occupancy to 100%; raising meeting room utilisation from 30% to 40% adds 1,600. Seeing which lever moves profit the most, for the least space, helps decide where to spend on marketing, and whether converting part of the open-plan floor into another office would pay for itself.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting hot desk members as desks.</strong> Divide by the sharing ratio, or occupancy looks far higher than it is.</li>
+<li><strong>Counting included meeting room credits as revenue.</strong> They use room hours but bring in nothing extra.</li>
+<li><strong>Using list prices.</strong> Record what each member actually pays, after discounts.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I stop two members being given the same desk?</h3>
+<p>Keep a Desks table with one row per desk and a Member column, and count each member's name across it: =COUNTIF(Desks[Member],B2). Anything above 1 for a dedicated member, or a desk listed twice, means a clash. Conditional formatting with =COUNTIF($B:$B,B2)&gt;1 colours duplicates red.</p>
+<h3>How do I track meeting room utilisation?</h3>
+<p>Log each booking with the room, date, start and end time. Hours booked: =(D2-C2)*24. Utilisation for a room in a month: =SUMIFS(Bookings[Hours],Bookings[Room],A2,Bookings[Month],B1)/BookableHours. Included credits from memberships count as used hours but not as revenue.</p>
+<h3>How do I calculate MRR when members join mid-month?</h3>
+<p>MRR is the monthly run rate of active plans, so count the full plan price for every member active at the end of the month: =SUMIFS(Members[Price],Members[Start],"&lt;="&amp;EOMONTH(A2,0),Members[End],""). Prorated first-month invoices belong in actual revenue, not in MRR.</p>
+<h3>What should count as occupancy?</h3>
+<p>Use desks in use for desk occupancy, with hot desk members divided by the sharing ratio, and offices let for office occupancy. Because offices often earn more per square metre, a revenue-based occupancy (space revenue now / space revenue when full) is a useful third figure: 70.57% in the example.</p>
+
+<h2>Check your space in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/coworking-space-revenue-occupancy-calculator.html">Coworking Space Revenue and Occupancy Calculator</a>. To track members and plans, desk and office allocations, meeting room bookings, day passes and monthly revenue in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="cowork">Coworking Space Members, Desks, Meeting Rooms &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The space, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-mrr-churn-excel.html">how to track MRR and churn in Excel</a>, <a href="how-to-track-self-storage-occupancy-rent-roll-excel.html">how to track self storage occupancy and rent roll in Excel</a>, <a href="occupancy-rate-adr-revpar-formula.html">occupancy rate, ADR and RevPAR formulas explained</a>, the <a href="../tools/rental-occupancy-calculator.html">rental occupancy calculator</a>, the <a href="../tools/self-storage-occupancy-revenue-calculator.html">self storage occupancy and revenue calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

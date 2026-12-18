@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Photo Booth Bookings and Profit per Event in Excel</title>
+<meta name="description" content="Track photo booth bookings in Excel: packages, extra hours, add-ons, prints, staff, travel, booth cost per event, profit per event and booth payback.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-photo-booth-bookings-profit-per-event-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Photo Booth Bookings and Profit per Event in Excel | JH Labs">
+<meta property="og:description" content="Track photo booth bookings in Excel: packages, extra hours, add-ons, prints, staff, travel, booth cost per event, profit per event and booth payback.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-photo-booth-bookings-profit-per-event-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Photo Booth Bookings and Profit per Event in Excel",
+ "description": "Track photo booth bookings in Excel: packages, extra hours, add-ons, prints, staff, travel, booth cost per event, profit per event and booth payback.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-photo-booth-bookings-profit-per-event-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I charge travel beyond a free radius in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Charge only the kilometres above the free allowance and never a negative amount: =MAX(0,Km-FreeKm)*FeePerKm. An 80 km round trip with 40 km free at 1.20 a km adds 48; a 30 km trip adds 0."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I record deposits and balances for each booking?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add Deposit and Paid columns and a Balance column of =Price-Deposit-Paid. Filter for balances above 0 with an event date in the next 14 days to see who still owes money before the event."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the booth itself be counted as a cost per event?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, spread over the events you expect it to last. An 8,000 booth over 400 events adds 20 to every event. Without it, profit looks higher than it is and the booth's replacement is not paid for when it wears out."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which package earns the most?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use AVERAGEIFS on the Profit column by package: =AVERAGEIFS(Bookings[Profit],Bookings[Package],\"Classic\"). Compare profit per event and profit per paid staff hour, because longer packages often need more staff time as well."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Photo Booth Bookings and Profit per Event in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>A photo booth business can be fully booked every weekend and still earn less than it looks. Each event has prints, ink, an attendant who is paid from setup to pack-down, a drive that may be longer than the free travel you offered, and a booth that slowly wears out. A small Excel workbook with one row per booking shows the profit on every event, which packages and add-ons pay best, and how many events it takes to pay off the booth.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/photo-booth-package-price-event-profit-calculator.html">Photo Booth Package Price and Event Profit Calculator</a> works out event revenue and costs, profit per event and margin, booth cost per event, the events needed to pay off the booth and the package price for a target profit.</p></aside>
+
+<h2>The example</h2>
+<p>A wedding books the 3-hour package for 600, adds an hour and two add-ons, and the venue is 40 km away. The event in figures:</p>
+<table>
+<thead><tr><th>Line</th><th>Basis</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Package</td><td>3 hours included</td><td>600.00</td></tr>
+<tr><td>Extra hours</td><td>1 x 120</td><td>120.00</td></tr>
+<tr><td>Add-ons</td><td>guest book and custom backdrop</td><td>80.00</td></tr>
+<tr><td>Travel fee</td><td>(80 &minus; 40 free) km x 1.20</td><td>48.00</td></tr>
+<tr><td>Prints</td><td>200 x 0.35</td><td>&minus;70.00</td></tr>
+<tr><td>Ink, paper and props</td><td>per event</td><td>&minus;15.00</td></tr>
+<tr><td>Staff</td><td>1 x 5.5 hours x 30</td><td>&minus;165.00</td></tr>
+<tr><td>Vehicle</td><td>80 km x 0.40</td><td>&minus;32.00</td></tr>
+<tr><td>Booth</td><td>8,000 / 400 events</td><td>&minus;20.00</td></tr>
+<tr><td><strong>Profit</strong></td><td></td><td><strong>546.00</strong></td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: Settings and Packages sheets</h2>
+<p>A Settings sheet holds named cells for the cost per print, other consumables per event, attendant pay per hour, free km, travel fee per km, vehicle cost per km, setup hours, booth cost and expected events. A Packages table lists each package with its price and included hours, for example Classic at 600 for 3 hours. Keep both as <a href="excel-tables-ctrl-t-structured-references.html">Excel tables</a> so new rows are picked up automatically, and give each setting a name from the Name Box.</p>
+
+<h2>Step 2: a Bookings log</h2>
+<p>One row per event in a table called Bookings: A date, B client, C venue, D package, E extra hours, F add-ons, G round-trip km, H prints, I attendants, J deposit, K status (Enquiry, Booked, Done, Cancelled). Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for the package and the status. Then the calculated columns:</p>
+<pre><code>L2  Package price: =XLOOKUP(D2,Packages[Package],Packages[Price])
+M2  Hours:         =XLOOKUP(D2,Packages[Package],Packages[Hours])+E2
+N2  Travel fee:    =MAX(0,G2-FreeKm)*FeePerKm
+O2  Revenue:       =L2+E2*ExtraRate+F2+N2
+P2  Balance due:   =O2-J2</code></pre>
+<p>For the example, the package is 600 for 3 hours, so the event runs 3 + 1 = 4 hours. The round trip is 80 km, of which 40 are charged at 1.20, adding <strong>48</strong>. Revenue is 600 + 120 + 80 + 48 = <strong>848</strong>, and with a 200 deposit the balance due is 648. Sort by date and filter Balance due above 0 to see what to collect before each event. See <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a> if your Excel lacks XLOOKUP.</p>
+
+<h2>Step 3: costs and profit per event</h2>
+<pre><code>Q2  Prints:       =H2*CostPerPrint+Consumables
+R2  Staff:        =I2*(M2+SetupHours)*StaffRate
+S2  Vehicle:      =G2*VehicleCost
+T2  Booth share:  =BoothCost/LifeEvents
+U2  Profit:       =O2-Q2-R2-S2-T2
+V2  Margin:       =IFERROR(U2/O2,0)</code></pre>
+<p>Prints cost 200 &times; 0.35 = 70, plus 15 of ink, paper and props, 85 in all. The attendant is paid for the 4 event hours and 1.5 hours of setup and pack-down, 5.5 &times; 30 = <strong>165</strong>; leaving setup out is one of the most common reasons event pricing comes up short. The drive costs 80 &times; 0.40 = 32, every km including the free ones, and the booth's share is 8,000 &divide; 400 = <strong>20</strong>. Event costs are <strong>302</strong>, so the profit is 848 &minus; 302 = <strong>546</strong>, a <strong>64.39%</strong> margin, or 136.50 for each hour the booth is running.</p>
+
+<h2>Step 4: booth payback</h2>
+<pre><code>Before booth:   =O2-Q2-R2-S2
+Events to pay:  =ROUNDUP(BoothCost/AVERAGE(Bookings[Before booth]),0)
+Paid off so far: =SUMIFS(Bookings[Before booth],Bookings[Status],"Done")/BoothCost</code></pre>
+<p>Before its own share, the example event earns 848 &minus; 282 = <strong>566</strong>. An 8,000 booth is paid off after 8,000 &divide; 566 = 14.13 events, so on the <strong>15th</strong> event like this one. The third formula shows what share of the booth completed events have already paid for; format it as a percentage and watch it pass 100%.</p>
+
+<h2>Step 5: price for a target profit</h2>
+<pre><code>Package needed: =TargetProfit+EventCosts-(ExtraHours*ExtraRate+AddOns+TravelFee)</code></pre>
+<p>For a 600 profit the event must bring in 600 + 302 = 902. The extra hour, add-ons and travel bring in 248, so the package itself needs to be <strong>654</strong>, 54 more than now. Run the same formula for each package to check that short packages still cover a full attendant shift and the drive.</p>
+
+<h2>Step 6: a monthly summary</h2>
+<p>A Summary sheet lists the months down column A and uses <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a> on the Bookings table for events, revenue, profit and prints by month, counting only Done events. A second table by package with AVERAGEIFS shows the average profit per event for each one, and a count of Enquiry rows against Booked rows gives your conversion rate.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Paying staff for event hours only.</strong> Setup and pack-down are paid time.</li>
+<li><strong>Charging travel from the first km but forgetting the vehicle cost.</strong> Every km you drive costs money, even inside the free radius.</li>
+<li><strong>Leaving the booth out of the cost.</strong> Spread it over the events it will last.</li>
+<li><strong>Forgetting reprints.</strong> Guests often print more than one copy; record actual prints, not the package allowance.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I charge travel beyond a free radius in Excel?</h3>
+<p>Charge only the kilometres above the free allowance and never a negative amount: =MAX(0,Km-FreeKm)*FeePerKm. An 80 km round trip with 40 km free at 1.20 a km adds 48; a 30 km trip adds 0.</p>
+<h3>How do I record deposits and balances for each booking?</h3>
+<p>Add Deposit and Paid columns and a Balance column of =Price-Deposit-Paid. Filter for balances above 0 with an event date in the next 14 days to see who still owes money before the event.</p>
+<h3>Should the booth itself be counted as a cost per event?</h3>
+<p>Yes, spread over the events you expect it to last. An 8,000 booth over 400 events adds 20 to every event. Without it, profit looks higher than it is and the booth's replacement is not paid for when it wears out.</p>
+<h3>How do I see which package earns the most?</h3>
+<p>Use AVERAGEIFS on the Profit column by package: =AVERAGEIFS(Bookings[Profit],Bookings[Package],"Classic"). Compare profit per event and profit per paid staff hour, because longer packages often need more staff time as well.</p>
+
+<h2>Check an event in seconds</h2>
+<p>For a quick check before you quote, use the free <a href="../tools/photo-booth-package-price-event-profit-calculator.html">Photo Booth Package Price and Event Profit Calculator</a>. To log bookings, packages, deposits, prints and staff and see profit per event, per package and per month in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="booth">Photo Booth &amp; Event Rental Bookings, Packages and Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The booking, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-photography-clients-bookings-excel.html">how to track photography clients and bookings in Excel</a>, <a href="how-to-track-event-venue-bookings-deposits-revenue-excel.html">how to track event venue bookings and deposits in Excel</a>, <a href="how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">how to track equipment rental utilisation in Excel</a>, the <a href="../tools/photography-package-booking-calculator.html">photography package booking calculator</a>, the <a href="../tools/venue-hire-price-quote-calculator.html">venue hire price quote calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
