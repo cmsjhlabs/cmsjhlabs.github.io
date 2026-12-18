@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakery Recipe Cost and Price Per Unit Calculator</title>
+<meta name="description" content="Free bakery pricing calculator: recipe cost from pack prices, labour, overhead and packaging, cost per batch and per unit, price per unit and whole cake price.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/bakery-recipe-cost-price-per-unit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Bakery Recipe Cost and Price Per Unit Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free bakery pricing calculator: recipe cost from pack prices, labour, overhead and packaging, cost per batch and per unit, price per unit and whole cake price.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/bakery-recipe-cost-price-per-unit-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Bakery Recipe Cost and Price Per Unit Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/bakery-recipe-cost-price-per-unit-calculator.html",
+ "description": "Free bakery pricing calculator: recipe cost from pack prices, labour, overhead and packaging, cost per batch and per unit, price per unit and whole cake price.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the cost of a recipe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For each ingredient divide the pack cost by the pack size and multiply by the amount the recipe uses, in the same unit. 400 g of butter from 250 g blocks at 2.50 is 2.50 / 250 x 400 = 4.00. Add the lines up: the example recipe uses 9.68 of ingredients."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price cupcakes or cookies per unit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add labour, overhead and packaging to the ingredients to get the batch cost, divide by the number the batch makes, then divide by 1 minus your target margin. 52.05 / 24 = 2.17 a cupcake; for a 60% margin 52.05 / 24 / 0.4 = 5.42 each, a profit of 3.25."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price a whole cake by servings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the cost of one serving of the recipe without unit packaging, multiply by the servings, add the cake board and box, then divide by 1 minus the margin. Here the recipe without packaging costs 43.65, so 20 servings cost 43.65 / 24 x 20 = 36.37, plus 3.50 for the board and box is 39.87, and at a 60% margin the cake is 99.68."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I include my time in the cake price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. If labour is left out, the price only covers ingredients and you are working for nothing. In the example 90 minutes at 20 an hour adds 30 to a batch, more than three times the ingredient cost. Use the rate you want to earn, and count decorating and cleaning up."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Bakery Recipe Cost and Price Per Unit Calculator</h1>
+<p>Cost a recipe from the packs you buy and turn it into a price per cupcake, cookie or slice. Enter up to 10 ingredients with pack size, pack cost and the amount used, your labour minutes and rate, overhead as a % or per hour, packaging per unit, the batch yield and a target margin. The calculator shows the cost per batch and per unit, a suggested price per unit, the profit per unit and the price of a whole cake for a given number of servings. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Bakery recipe cost and price per unit calculator">
+<h3>1. Ingredients</h3>
+<p class="meta">Up to 10 lines. Enter the pack size and the amount used in the same unit (grams, ml or each), and what you paid for the pack. Leave a row empty to skip it.</p>
+<div class="rows"><table id="ings"><thead><tr><th>Ingredient</th><th>Pack size</th><th>Pack cost</th><th>Amount used</th><th>Cost</th></tr></thead><tbody></tbody></table></div>
+<h3>2. Labour, overhead and packaging</h3>
+<div class="grid2">
+<div><label for="labourMinutes">Labour minutes for the batch (bake, decorate, clean up)</label><input id="labourMinutes" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="labourRate">Labour rate per hour</label><input id="labourRate" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+<div><label for="overheadMode">Overhead charged as</label><select id="overheadMode"><option value="pct">% of ingredients and labour</option><option value="hour">An amount per labour hour</option></select></div>
+<div><label for="overhead">Overhead (% or per hour): power, gas, equipment, cleaning</label><input id="overhead" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="packagingPerUnit">Packaging per unit (case, box share, label)</label><input id="packagingPerUnit" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Batch and price</h3>
+<div class="grid2">
+<div><label for="yield">Batch yield (units: cupcakes, cookies, slices)</label><input id="yield" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="targetMarginPct">Target margin (%)</label><input id="targetMarginPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="servings">Servings in a whole cake (one unit = one serving)</label><input id="servings" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="cakeBox">Cake board and box for a whole cake</label><input id="cakeBox" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oBatch">-</b><span id="lBatch">Cost per batch</span></div>
+<div><b id="oUnitCost">-</b><span id="lUnitCost">Cost per unit</span></div>
+<div><b id="oPrice">-</b><span id="lPrice">Suggested price per unit</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit per unit</span></div>
+<div><b id="oCake">-</b><span id="lCake">Whole cake price</span></div>
+<div><b id="oIng">-</b><span id="lIng">Ingredient cost</span></div>
+</div>
+<div class="rows"><table id="btbl"><thead><tr><th>Cost</th><th>Detail</th><th>Per batch</th><th>Per unit</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Ingredient cost</strong> = pack cost &divide; pack size &times; amount used, for each line. Pack size and amount must be in the same unit.</li>
+<li><strong>Labour</strong> = minutes &divide; 60 &times; hourly rate. <strong>Overhead</strong> = (ingredients + labour) &times; overhead %, or labour hours &times; overhead per hour.</li>
+<li><strong>Batch cost</strong> = ingredients + labour + overhead + packaging per unit &times; yield. <strong>Cost per unit</strong> = batch cost &divide; yield.</li>
+<li><strong>Suggested price per unit</strong> = cost per unit &divide; (1 &minus; target margin %), rounded to the cent. <strong>Profit per unit</strong> = price &minus; cost per unit.</li>
+<li><strong>Whole cake</strong> = (ingredients + labour + overhead) &divide; yield &times; servings + board and box, then &divide; (1 &minus; target margin %).</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A vanilla sponge recipe that makes 24 cupcakes uses 300 g from a 1,000 g bag of flour costing 1.60 (0.48), 300 g of sugar (0.60), 400 g of butter from 250 g blocks at 2.50 (4.00), 6 eggs from a dozen at 4.80 (2.40), milk, icing sugar, vanilla and baking powder: <strong>9.68 of ingredients</strong>. 90 minutes at 20 an hour is 30 of labour, overhead at 10% of 39.68 is 3.97, and packaging at 0.35 a cupcake is 8.40, so the <strong>batch costs 52.05</strong>, or <strong>2.17 a cupcake</strong>. For a 60% margin the price is 52.05 &divide; 24 &divide; 0.4 = <strong>5.42</strong>, a <strong>profit of 3.25</strong> a cupcake and 78.03 a batch. Scaled to a whole cake for 20 servings: 43.65 &divide; 24 &times; 20 = 36.37 plus a 3.50 board and box is 39.87, so the <strong>cake price is 99.68</strong>.</p>
+<p class="meta">This is an estimate for pricing, not financial or tax advice. Check the prices you pay regularly: one ingredient can change the cost of every recipe. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To cost every recipe and keep it up to date, read <a href="../posts/how-to-price-cakes-bakes-recipe-costing-excel.html">how to price cakes and bakes with recipe costing in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the cost of a recipe?</h3>
+<p>For each ingredient divide the pack cost by the pack size and multiply by the amount the recipe uses, in the same unit. 400 g of butter from 250 g blocks at 2.50 is 2.50 / 250 x 400 = 4.00. Add the lines up: the example recipe uses 9.68 of ingredients.</p>
+<h3>How do I price cupcakes or cookies per unit?</h3>
+<p>Add labour, overhead and packaging to the ingredients to get the batch cost, divide by the number the batch makes, then divide by 1 minus your target margin. 52.05 / 24 = 2.17 a cupcake; for a 60% margin 52.05 / 24 / 0.4 = 5.42 each, a profit of 3.25.</p>
+<h3>How do I price a whole cake by servings?</h3>
+<p>Work out the cost of one serving of the recipe without unit packaging, multiply by the servings, add the cake board and box, then divide by 1 minus the margin. Here the recipe without packaging costs 43.65, so 20 servings cost 43.65 / 24 x 20 = 36.37, plus 3.50 for the board and box is 39.87, and at a 60% margin the cake is 99.68.</p>
+<h3>Should I include my time in the cake price?</h3>
+<p>Yes. If labour is left out, the price only covers ingredients and you are working for nothing. In the example 90 minutes at 20 an hour adds 30 to a batch, more than three times the ingredient cost. Use the rate you want to earn, and count decorating and cleaning up.</p>
+<p>To keep recipes, costings, orders, a production plan and a shopping list in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="bakery">All-in-One Bakery Workbook: Orders, Recipe Costing, Production Plan &amp; Shopping List</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-price-cakes-bakes-recipe-costing-excel.html">how to price cakes and bakes with recipe costing in Excel</a>, the <a href="cake-pricing-calculator.html">cake pricing calculator</a>, the <a href="meal-prep-pricing-food-cost-calculator.html">meal prep pricing and food cost calculator</a>, the <a href="food-cost-calculator.html">food cost calculator</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="../posts/how-to-track-cake-orders-price-cakes-excel.html">how to track cake orders and price cakes in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="bake-cost-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=BakeCostCalc,D=C.DEFAULTS,IDS=['labourMinutes','labourRate','overheadMode','overhead','packagingPerUnit','yield','targetMarginPct','servings','cakeBox'],OUT=['oBatch','oUnitCost','oPrice','oProfit','oCake','oIng'];
+var LBL={labourMinutes:'the labour minutes',labourRate:'the labour rate',overhead:'the overhead',packagingPerUnit:'the packaging per unit',yield:'the batch yield (above 0)',targetMarginPct:'the target margin (0 to 99%)',servings:'the servings',cakeBox:'the cake board and box',lines:'the ingredients (enter at least one)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+(function(){var tb=$('ings').tBodies[0];for(var i=0;i<C.MAX_LINES;i++){var tr=document.createElement('tr');[['in','ingredient','text'],['is','pack size','number'],['ic','pack cost','number'],['iu','amount used','number']].forEach(function(x){var td=document.createElement('td'),e=document.createElement('input');e.type=x[2];if(x[2]==='number'){e.min='0';e.step='any';e.inputMode='decimal'}e.id=x[0]+i;e.setAttribute('aria-label','Ingredient '+(i+1)+' '+x[1]);td.appendChild(e);tr.appendChild(td)});var td=document.createElement('td');td.id='it'+i;tr.appendChild(td);tb.appendChild(tr)}})();
+function read(){var o={lines:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX_LINES;i++)o.lines.push({name:$('in'+i).value,packSize:$('is'+i).value,packCost:$('ic'+i).value,used:$('iu'+i).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function errText(e){if(/^line\d/.test(e))return 'ingredient line '+e.slice(4)+' (a pack size above 0, a pack cost and an amount used)';return LBL[e]}
+function update(){var r=C.calculate(read()),bb=$('btbl').tBodies[0],bf=$('btbl').tFoot;bb.innerHTML='';bf.innerHTML='';for(var i=0;i<C.MAX_LINES;i++){var s=C.num($('is'+i).value),p=C.num($('ic'+i).value),u=C.num($('iu'+i).value);$('it'+i).textContent=s>0&&p>=0&&u>=0?m(Math.round(p/s*u*100)/100):''}
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(errText).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs,y=v.yield,per=function(x){return m(Math.round(x/y*100)/100)};
+$('oBatch').textContent=m(r.batchCost);$('lBatch').textContent='Cost per batch of '+q(y)+' (ingredients, labour, overhead and packaging)';
+$('oUnitCost').textContent=m(r.costPerUnit);$('lUnitCost').textContent='Cost per unit ('+m(r.ingredientsPerUnit)+' of it ingredients)';
+$('oPrice').textContent=m(r.pricePerUnit);$('lPrice').textContent='Suggested price per unit for a '+q(v.targetMarginPct)+'% margin ('+m(r.batchRevenue)+' for the batch)';
+$('oProfit').textContent=m(r.profitPerUnit);$('lProfit').textContent='Profit per unit ('+m(r.batchProfit)+' a batch, '+pc(r.actualMarginPct)+' margin after rounding)';
+$('oCake').textContent=m(r.cakePrice);$('lCake').textContent='Whole cake price for '+q(v.servings)+' servings (cost '+m(r.cakeCost)+', profit '+m(r.cakeProfit)+')';
+$('oIng').textContent=m(r.ingredients);$('lIng').textContent='Ingredient cost for the batch ('+pc(r.ingredientsPct)+' of the cost; most expensive: '+r.biggest.name+' '+m(r.biggest.cost)+')';
+row(bb,['Ingredients',r.lines.length+' lines',m(r.ingredients),per(r.ingredients)]);
+row(bb,['Labour',q(v.labourMinutes)+' min at '+m(v.labourRate)+' an hour',m(r.labour),per(r.labour)]);
+row(bb,['Overhead',r.overheadMode==='pct'?q(v.overhead)+'% of ingredients and labour':q(r.labourHours)+' h x '+m(v.overhead),m(r.overheadCost),per(r.overheadCost)]);
+row(bb,['Packaging',q(y)+' x '+m(v.packagingPerUnit),m(r.packaging),per(r.packaging)]);
+row(bf,['Batch cost','',m(r.batchCost),m(r.costPerUnit)],true);
+row(bf,['Price at '+q(v.targetMarginPct)+'% margin','cost / (1 - '+q(v.targetMarginPct)+'%)',m(r.batchRevenue),m(r.pricePerUnit)],true);
+$('note').textContent='The whole-cake price scales the recipe to '+q(v.servings)+' servings and adds a board and box instead of unit packaging. Delivery, decorations bought in and tax are not included. These are estimates from the figures you entered.'}
+function set(o){IDS.forEach(function(k){$(k).value=o[k]==null?'':o[k]});var l=o.lines||[];for(var i=0;i<C.MAX_LINES;i++){var x=l[i]||{};$('in'+i).value=x.name||'';$('is'+i).value=x.packSize==null?'':x.packSize;$('ic'+i).value=x.packCost==null?'':x.packCost;$('iu'+i).value=x.used==null?'':x.used}update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

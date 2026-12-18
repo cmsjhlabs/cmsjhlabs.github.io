@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Quote Electrical Jobs and Track Job Profit in Excel</title>
+<meta name="description" content="Quote electrical jobs in Excel: materials with markup, electrician and apprentice hours, call-out, travel, testing, contingency, tax and actual job profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-quote-electrical-jobs-track-job-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Quote Electrical Jobs and Track Job Profit in Excel | JH Labs">
+<meta property="og:description" content="Quote electrical jobs in Excel: materials with markup, electrician and apprentice hours, call-out, travel, testing, contingency, tax and actual job profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-quote-electrical-jobs-track-job-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Quote Electrical Jobs and Track Job Profit in Excel",
+ "description": "Quote electrical jobs in Excel: materials with markup, electrician and apprentice hours, call-out, travel, testing, contingency, tax and actual job profit.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-quote-electrical-jobs-track-job-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I quote an electrical job in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total the materials at cost plus markup, add each person's hours at their charge rate, the call-out fee, travel, any testing fee and a contingency, then add tax. In the example 456.25 + 900 + 80 + 36 + 60 + 67.81 = 1,600.06 before tax and 1,760.07 with 10% tax."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the profit on an electrical job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the job cost (materials at cost, hours at each person's cost rate and van running) from the quote before tax. Here 1,600.06 - 827 = 773.06, a 48.31% margin. Compare it with the actual hours and materials once the job is done."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What contingency should an electrician add?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on how much is unknown before you open things up. A small percentage on materials and labour covers the odd extra part or hour; for older homes or fault finding you may quote a higher figure or charge time and materials instead. In the example 5% adds 67.81."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the price for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the job cost by 1 minus the margin. For 50% on a job costing 827: =827/(1-0.5) gives 1,654 before tax. The gap to the actual quote (53.94 here) shows how far the quote is from your target."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Quote Electrical Jobs and Track Job Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>An electrical quote has more moving parts than it first seems: a parts list with a markup, two people on site at different rates, a call-out fee, travel, testing and certification, and a little contingency for what you find behind the wall. Price them by feel and some jobs make good money while others barely cover wages. A small Excel workbook with a Rates sheet, a Quotes table and a Jobs log prices every job the same way and shows whether the job actually made what the quote said.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/electrician-job-quote-profit-calculator.html">Electrician Job Quote and Profit Calculator</a> takes up to 8 material lines, electrician and apprentice hours, call-out, travel, a testing fee, contingency and tax, and shows the quote, job cost, profit, margin, effective hourly rate and the price for a target margin.</p></aside>
+
+<h2>The example</h2>
+<p>A kitchen rewire with new power points and downlights. The business's figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Materials at cost</td><td>365 over five lines, marked up 25%</td></tr>
+<tr><td>Electrician</td><td>6 hours, charged at 95, costing 48 an hour with on-costs</td></tr>
+<tr><td>Apprentice</td><td>6 hours, charged at 55, costing 26 an hour</td></tr>
+<tr><td>Call-out fee</td><td>80</td></tr>
+<tr><td>Travel</td><td>30 km return, charged at 1.20 a km, costing 0.60 a km to run the van</td></tr>
+<tr><td>Testing and certification</td><td>60</td></tr>
+<tr><td>Contingency and tax</td><td>5% on materials and labour; 10% sales tax</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Rates sheet</h2>
+<p>Put the figures that rarely change on one sheet and name each cell (Formulas &gt; Define Name): ElecRate, ElecCost, AppRate, AppCost, Callout, KmRate, KmCost, CertFee, Markup, Contingency and TaxRate. The cost rates are what an hour of each person really costs you: wages plus leave, super or pension, insurance and the van they sit in. Keep a Materials table (<a href="excel-tables-ctrl-t-structured-references.html">an Excel table</a>) with each item, its unit and your current cost from the wholesaler, so a quote line can look the cost up instead of being typed from memory.</p>
+
+<h2>Step 2: the materials lines</h2>
+<p>Each quote gets a quote number, and each material line is a row in a QuoteLines table with the quote number, the item, the quantity and the unit cost:</p>
+<pre><code>Unit cost:  =XLOOKUP([@Item],Materials[Item],Materials[Cost])
+Line cost:  =[@Qty]*[@[Unit cost]]
+Line price: =[@[Line cost]]*(1+Markup)</code></pre>
+<p>The example uses a 95 roll of cable, 6 double power points at 9.50, 8 LED downlights at 14, 2 breakers at 38 and 25 of clips, boxes and sundries: <strong>365 at cost</strong> and <strong>456.25</strong> with the 25% markup. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on the Item column keeps names matching the Materials table. If your Excel has no XLOOKUP, see <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a>.</p>
+
+<h2>Step 3: the quote</h2>
+<p>On a Quotes table, one row per quote, total the materials with SUMIFS and add the labour, fees and travel:</p>
+<pre><code>Materials price: =SUMIFS(QuoteLines[Line price],QuoteLines[Quote],[@Quote])
+Labour price:    =[@[Elec hrs]]*ElecRate+[@[App hrs]]*AppRate
+Travel charge:   =[@Km]*KmRate
+Contingency:     =ROUND(([@[Materials price]]+[@[Labour price]])*Contingency,2)
+Quote ex tax:    =[@[Materials price]]+[@[Labour price]]+Callout+[@[Travel charge]]+CertFee+[@Contingency]
+Tax:             =ROUND([@[Quote ex tax]]*TaxRate,2)
+Quote inc tax:   =[@[Quote ex tax]]+[@Tax]</code></pre>
+<p>Six electrician hours at 95 and six apprentice hours at 55 are a <strong>labour price of 900</strong>. Contingency is 5% of 1,356.25, which is 67.81. With the 80 call-out, 36 of travel and the 60 certification fee, the <strong>quote is 1,600.06 before tax</strong> and <strong>1,760.07</strong> with 10% tax. Show the customer the quote with tax; keep the ex-tax figure for your profit, because the tax is not yours.</p>
+
+<h2>Step 4: job cost, profit and margin</h2>
+<pre><code>Job cost:     =SUMIFS(QuoteLines[Line cost],QuoteLines[Quote],[@Quote])+[@[Elec hrs]]*ElecCost+[@[App hrs]]*AppCost+[@Km]*KmCost
+Profit:       =[@[Quote ex tax]]-[@[Job cost]]
+Margin:       =[@Profit]/[@[Quote ex tax]]
+Hourly rate:  =([@[Quote ex tax]]-[@[Materials cost]]-[@Km]*KmCost)/([@[Elec hrs]]+[@[App hrs]])</code></pre>
+<p>The job costs 365 of materials, 6 &times; 48 + 6 &times; 26 = 444 of wages and 18 of van running: <strong>827</strong>. The <strong>profit is 773.06</strong>, a <strong>48.31% margin</strong>. The effective hourly rate is (1,600.06 &minus; 365 &minus; 18) &divide; 12 = <strong>101.42</strong>: what each hour on site earns once the parts and travel are paid. If that number is well below your charge rate, the fees or the markup are not pulling their weight. Markup and margin are not the same; see <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>.</p>
+
+<h2>Step 5: price for a target margin</h2>
+<p>To check a quote against the margin you want, divide the job cost by one minus the margin:</p>
+<pre><code>Price for margin: =ROUND([@[Job cost]]/(1-TargetMargin),2)
+Gap:              =[@[Price for margin]]-[@[Quote ex tax]]</code></pre>
+<p>For a 50% margin the job would need to be 827 &divide; 0.5 = <strong>1,654 before tax</strong> (1,819.40 with tax), 53.94 more than the quote. That does not mean you must charge it; it tells you how much room there is if the customer pushes back, and which jobs are worth chasing.</p>
+
+<h2>Step 6: a Jobs log, quoted against actual</h2>
+<p>When a quote is accepted, give it a row in a Jobs table with the customer, address, start date and a Status column (Quoted, Booked, In progress, Tested, Invoiced, Paid). Record the hours each person actually spent and the materials actually used, from timesheets and wholesaler invoices:</p>
+<pre><code>Actual cost:   =[@[Actual materials]]+[@[Actual elec hrs]]*ElecCost+[@[Actual app hrs]]*AppCost+[@Km]*KmCost
+Actual profit: =[@[Quote ex tax]]-[@[Actual cost]]
+Hours over:    =([@[Actual elec hrs]]+[@[Actual app hrs]])-([@[Elec hrs]]+[@[App hrs]])
+Unpaid:        =IF([@Status]&lt;&gt;"Paid",[@[Quote inc tax]],0)</code></pre>
+<p>If the kitchen rewire took 8 electrician hours instead of 6, the extra 2 hours cost 96 and the profit drops to 677.06. Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour jobs whose hours ran over, and total the month with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> on a Month column. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by job type (rewire, switchboard, fault finding, new circuits) shows which work earns the best hourly rate, which is the work to advertise.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing labour at the wage only.</strong> Leave, insurance, training and the van turn a wage into a much higher cost per hour.</li>
+<li><strong>Treating contingency as free money.</strong> It is there for the hidden junction box and the rotten wall; if you never use it, your quotes may be high, and if you always use it, they are low.</li>
+<li><strong>Not charging for testing and paperwork.</strong> Testing, certificates and lodging forms take time on every job.</li>
+<li><strong>Never comparing quote with actual.</strong> A few minutes per job comparing hours shows which kinds of work you under-quote.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I quote an electrical job in Excel?</h3>
+<p>Total the materials at cost plus markup, add each person's hours at their charge rate, the call-out fee, travel, any testing fee and a contingency, then add tax. In the example 456.25 + 900 + 80 + 36 + 60 + 67.81 = 1,600.06 before tax and 1,760.07 with 10% tax.</p>
+<h3>How do I work out the profit on an electrical job?</h3>
+<p>Subtract the job cost (materials at cost, hours at each person's cost rate and van running) from the quote before tax. Here 1,600.06 - 827 = 773.06, a 48.31% margin. Compare it with the actual hours and materials once the job is done.</p>
+<h3>What contingency should an electrician add?</h3>
+<p>It depends on how much is unknown before you open things up. A small percentage on materials and labour covers the odd extra part or hour; for older homes or fault finding you may quote a higher figure or charge time and materials instead. In the example 5% adds 67.81.</p>
+<h3>How do I find the price for a target margin?</h3>
+<p>Divide the job cost by 1 minus the margin. For 50% on a job costing 827: =827/(1-0.5) gives 1,654 before tax. The gap to the actual quote (53.94 here) shows how far the quote is from your target.</p>
+
+<h2>Quote a job in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/electrician-job-quote-profit-calculator.html">Electrician Job Quote and Profit Calculator</a>. To keep quotes, jobs, materials, hours and job profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="elec">Electrician Jobs, Quotes, Materials &amp; Job Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, rates and job are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice, and they do not check whether any work meets wiring rules.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-hvac-plumbing-service-jobs-profit-excel.html">how to track HVAC and plumbing service jobs and profit in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, the <a href="../tools/hvac-plumbing-job-price-technician-profit-calculator.html">HVAC and plumbing job price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

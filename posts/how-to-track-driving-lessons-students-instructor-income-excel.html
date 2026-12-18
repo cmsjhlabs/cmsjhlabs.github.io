@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Driving Lessons, Students and Instructor Income in Excel</title>
+<meta name="description" content="Track driving lessons in Excel: students and packages, a lessons log, cancellations and late fees, car costs, profit per hour, break-even lessons and balances.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-driving-lessons-students-instructor-income-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Track Driving Lessons, Students and Instructor Income in Excel | JH Labs">
+<meta property="og:description" content="Track driving lessons in Excel: students and packages, a lessons log, cancellations and late fees, car costs, profit per hour, break-even lessons and balances.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-driving-lessons-students-instructor-income-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Track Driving Lessons, Students and Instructor Income in Excel",
+ "description": "Track driving lessons in Excel: students and packages, a lessons log, cancellations and late fees, car costs, profit per hour, break-even lessons and balances.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-driving-lessons-students-instructor-income-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I track driving lessons in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log every booked lesson in a table with the date, student, length, outcome, km and skills covered, and keep students in a second table. COUNTIFS and SUMIFS then give lessons given, revenue and hours for each week and each student."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate a driving instructor's profit per hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the week's revenue from lessons given and late-cancel fees, subtract running costs and the fixed car costs for a working week, and divide by the hours taught. In the example (1,915.20 - 135 - 225) / 27 = 57.60 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I spread car insurance and lease costs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the monthly costs by 12 and divide by the weeks you actually work. 900 a month over 48 working weeks is 225 a week, which adds 8.33 to each of 27 lessons on top of 5 of running cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many lessons do I need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the fixed car costs per week by what a booked lesson brings in after running costs and cancellations. Here 225 / 59.34 = 3.79, so 4 lessons a week cover the car; every lesson after that is profit before tax."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Driving Lessons, Students and Instructor Income in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A full diary does not always mean a good week for a driving instructor. Package discounts, late cancellations, the fuel and the car itself all come out of the lesson price before you see a cent of profit. A small Excel workbook with a Students table, a Lessons log and a weekly summary shows what each hour in the car really earns, who is ready for a test and who still owes money.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/driving-instructor-income-lesson-price-calculator.html">Driving Instructor Income and Lesson Price Calculator</a> takes lessons per week, price, package discounts, cancellations, hours available and car costs, and shows weekly and monthly revenue, utilisation, profit per hour, break-even lessons and the price for a target hourly profit.</p></aside>
+
+<h2>The example</h2>
+<p>An independent instructor, one car:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Lessons booked</td><td>30 one-hour lessons a week, 35 hours available</td></tr>
+<tr><td>Price</td><td>70 a lesson; 40% of lessons are sold in packages at 10% off</td></tr>
+<tr><td>Cancellations</td><td>10% cancel or do not turn up; a late-cancel fee recovers half the price</td></tr>
+<tr><td>Running costs</td><td>25 km a lesson including pick-up, 0.20 a km</td></tr>
+<tr><td>Fixed car costs</td><td>insurance 180, lease 650, dual controls and signage 70 a month</td></tr>
+<tr><td>Working weeks</td><td>48 a year</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Students table</h2>
+<p>Keep one row per student in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Students: name, phone, pick-up suburb, start date, package (None, 5-pack, 10-pack), package lessons bought, theory test passed, practical test date and status (Learning, Test booked, Passed, Left). A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on Status and Package keeps the values clean for counting later.</p>
+<pre><code>Lessons taken:  =COUNTIFS(Lessons[Student],[@Name],Lessons[Outcome],"Given")
+Package left:   =MAX(0,[@[Package lessons]]-[@[Lessons taken]])
+Days to test:   =IF([@[Test date]]="","",[@[Test date]]-TODAY())</code></pre>
+
+<h2>Step 2: a Lessons log</h2>
+<p>Every booked lesson is a row: date, start time, student, length in hours, outcome (Given, Cancelled late, Cancelled early, No-show), km driven and the skills covered. Progress notes in the same row (roundabouts, reversing, hill starts) make it easy to see who is ready to book a test.</p>
+<pre><code>Price:       =IF(XLOOKUP([@Student],Students[Name],Students[Package])="None",LessonPrice,LessonPrice*(1-PackageDisc))
+Charged:     =SWITCH([@Outcome],"Given",[@Price],"Cancelled late",[@Price]*LateFeePct,"No-show",[@Price]*LateFeePct,0)
+Week:        =[@Date]-WEEKDAY([@Date],2)+1</code></pre>
+<p>A full-price lesson is 70 and a package lesson 63. With 40% of lessons from packages the <strong>average price is 70 &times; (1 &minus; 0.4 &times; 0.1) = 67.20</strong>. A late cancellation or no-show is charged at half price, so a lost lesson still brings in 33.60.</p>
+
+<h2>Step 3: the weekly summary</h2>
+<p>On a Summary sheet, one row per week, count and total the lessons with <a href="sumifs-countifs-multiple-criteria-examples.html">COUNTIFS and SUMIFS</a>:</p>
+<pre><code>Booked:      =COUNTIFS(Lessons[Week],[@Week])
+Given:       =COUNTIFS(Lessons[Week],[@Week],Lessons[Outcome],"Given")
+Revenue:     =SUMIFS(Lessons[Charged],Lessons[Week],[@Week])
+Hours:       =SUMIFS(Lessons[Hours],Lessons[Week],[@Week],Lessons[Outcome],"Given")
+Utilisation: =[@Hours]/HoursAvailable</code></pre>
+<p>In the example 27 of the 30 lessons are given, 1,814.40, and the 3 late cancellations bring in 100.80: <strong>1,915.20 for the week</strong>. 27 hours of 35 is <strong>77.14% utilisation</strong>. Over 48 working weeks that is 1,915.20 &times; 48 &divide; 12 = <strong>7,660.80 a month</strong>.</p>
+
+<h2>Step 4: car costs and profit per hour</h2>
+<p>Split the car costs into running costs, which rise with every km, and fixed costs, which you pay even in a quiet week:</p>
+<pre><code>Running cost:  =SUMIFS(Lessons[Km],Lessons[Week],[@Week])*CostPerKm
+Fixed cost:    =(Insurance+Lease+DualControls)*12/WeeksWorked
+Profit:        =[@Revenue]-[@[Running cost]]-[@[Fixed cost]]
+Per hour:      =IF([@Hours]=0,"",[@Profit]/[@Hours])</code></pre>
+<p>The 27 lessons drive 675 km, 135 of running cost. The 900 of monthly fixed costs spread over 48 working weeks is 900 &times; 12 &divide; 48 = 225 a week. Profit is 1,915.20 &minus; 135 &minus; 225 = <strong>1,555.20 a week</strong>, or <strong>57.60 an hour taught</strong>, before your own tax. The car costs 5 + 225 &divide; 27 = <strong>13.33 a lesson</strong>.</p>
+
+<h2>Step 5: break-even lessons and the price for a target</h2>
+<p>Each booked lesson brings in its price less the running cost if it goes ahead, and the late-cancel fee if it does not:</p>
+<pre><code>Per booked lesson: =(1-CancelPct)*(AvgPrice-KmPerLesson*CostPerKm)+CancelPct*AvgPrice*LateFeePct
+Break-even:        =ROUNDUP(FixedWeekly/PerBookedLesson,0)
+Price for target:  =(TargetHourly*Hours+RunningCost+FixedWeekly)/(Booked*((1-CancelPct)+CancelPct*LateFeePct)*(1-PackageShare*PackageDisc))</code></pre>
+<p>Here a booked lesson brings in 0.9 &times; (67.20 &minus; 5) + 0.1 &times; 67.20 &times; 0.5 = 59.34, so <strong>4 lessons a week</strong> cover the fixed car costs (3.79 exactly). To make 65 an hour taught, the lesson price would need to be (65 &times; 27 + 135 + 225) &divide; (30 &times; 0.95 &times; 0.96) = 2,115 &divide; 27.36 = <strong>77.30</strong>. <a href="excel-rounding-round-roundup-mround-ceiling.html">ROUNDUP</a> keeps the break-even a whole lesson.</p>
+
+<h2>Step 6: who owes what</h2>
+<p>Add a Payments table (date, student, amount, method) and compare it with what each student has been charged:</p>
+<pre><code>Charged:  =SUMIFS(Lessons[Charged],Lessons[Student],[@Name])+[@[Package paid]]
+Paid:     =SUMIFS(Payments[Amount],Payments[Student],[@Name])
+Balance:  =[@Charged]-[@Paid]</code></pre>
+<p>Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour a balance above zero and test dates within 14 days. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of lessons by outcome and month shows whether cancellations are creeping up, which is usually the moment to tighten the cancellation policy.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting booked lessons as income.</strong> Only given lessons and recovered fees are revenue; the gap was 100.80 a week here.</li>
+<li><strong>Forgetting the empty km.</strong> Driving to a pick-up and home again costs as much per km as the lesson itself.</li>
+<li><strong>Spreading fixed costs over 52 weeks.</strong> Insurance and the lease keep running in holiday weeks, so the working weeks carry them.</li>
+<li><strong>Discounting packages without checking.</strong> 10% off 40% of lessons cost 75.60 a week in the example.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I track driving lessons in Excel?</h3>
+<p>Log every booked lesson in a table with the date, student, length, outcome, km and skills covered, and keep students in a second table. COUNTIFS and SUMIFS then give lessons given, revenue and hours for each week and each student.</p>
+<h3>How do I calculate a driving instructor's profit per hour?</h3>
+<p>Take the week's revenue from lessons given and late-cancel fees, subtract running costs and the fixed car costs for a working week, and divide by the hours taught. In the example (1,915.20 - 135 - 225) / 27 = 57.60 an hour.</p>
+<h3>How do I spread car insurance and lease costs?</h3>
+<p>Multiply the monthly costs by 12 and divide by the weeks you actually work. 900 a month over 48 working weeks is 225 a week, which adds 8.33 to each of 27 lessons on top of 5 of running cost.</p>
+<h3>How many lessons do I need to break even?</h3>
+<p>Divide the fixed car costs per week by what a booked lesson brings in after running costs and cancellations. Here 225 / 59.34 = 3.79, so 4 lessons a week cover the car; every lesson after that is profit before tax.</p>
+
+<h2>Check your figures in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/driving-instructor-income-lesson-price-calculator.html">Driving Instructor Income and Lesson Price Calculator</a>. To keep students, lessons, test dates, instructor hours and payments in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="driving">Driving School Lessons, Student Progress, Instructor Hours &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The instructor, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-tutoring-lessons-payments-package-hours-excel.html">how to track tutoring lessons, payments and package hours in Excel</a>, <a href="how-to-track-music-lesson-students-attendance-fees-excel.html">how to track music lesson students and fees in Excel</a>, <a href="how-much-does-it-cost-to-own-a-car-formula.html">how much it costs to own a car</a>, the <a href="../tools/music-teacher-lesson-rate-studio-income-calculator.html">music teacher lesson rate calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

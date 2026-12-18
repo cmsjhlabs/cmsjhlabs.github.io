@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage Window Cleaning Rounds and Customer Payments in Excel</title>
+<meta name="description" content="Manage a window cleaning round in Excel: customers and frequency, cleans due this week, a cleans log, payments and arrears, profit per month and round value.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-manage-window-cleaning-rounds-customer-payments-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Manage Window Cleaning Rounds and Customer Payments in Excel | JH Labs">
+<meta property="og:description" content="Manage a window cleaning round in Excel: customers and frequency, cleans due this week, a cleans log, payments and arrears, profit per month and round value.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-manage-window-cleaning-rounds-customer-payments-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Manage Window Cleaning Rounds and Customer Payments in Excel",
+ "description": "Manage a window cleaning round in Excel: customers and frequency, cleans due this week, a cleans log, payments and arrears, profit per month and round value.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-manage-window-cleaning-rounds-customer-payments-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I keep track of a window cleaning round in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep customers in a table with price, frequency and last clean date, log each visit with its outcome, and record payments separately. A Next due column (last clean + 7 x frequency) and FILTER give the list of cleans due this week, sorted by area."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track customer payments for window cleaning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total what each customer has been charged from the Cleans log and what they have paid from the Payments table with SUMIFS; the difference is the balance. Dividing it by their price shows how many cleans they owe for, which makes chasing easier."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much is a window cleaning round worth?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buyers often start from a multiple of monthly revenue, then adjust for customer loyalty, density and payment records. 8,068.67 a month at 10 times is about 80,686.67, but this is an estimate, not a valuation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many customers do I need for a target income?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the monthly profit per customer after skipped cleans, unpaid bills and day costs (19.27 in the example), then divide the target profit plus fixed costs by it: (10,000 + 400) / 19.27 gives 540 customers."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Manage Window Cleaning Rounds and Customer Payments in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A window cleaning round runs on repetition: the same customers every few weeks, the same streets, the same day of the month. That makes it easy to forget who was not home, who has not paid and how much the round is really worth. A small Excel workbook with a Customers table, a Cleans log and a Payments sheet keeps the round in order, shows who is due this week and who owes money, and puts a number on the round itself.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/window-cleaning-round-value-calculator.html">Window Cleaning Round Value and Profit Calculator</a> takes customers, price, frequency, cleans and hours per day, travel, consumables, helper pay, skipped cleans and unpaid bills, and shows cleans due per week, revenue per day and hour, round value per year, monthly profit, a sale value and the customers needed for a target income.</p></aside>
+
+<h2>The example</h2>
+<p>A one-person round:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Customers</td><td>400, average 20 a clean, cleaned every 4 weeks</td></tr>
+<tr><td>Work rate</td><td>25 cleans in a 7-hour day</td></tr>
+<tr><td>Skipped or not home</td><td>5% of cleans due</td></tr>
+<tr><td>Never paid</td><td>2% of what is billed</td></tr>
+<tr><td>Day costs</td><td>40 km at 0.30 a km; water-fed pole resin and consumables 0.40 a clean</td></tr>
+<tr><td>Fixed costs</td><td>insurance, phone and software 400 a month</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Customers table</h2>
+<p>One row per customer in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Customers: name, address, street or area, round day, price, frequency in weeks, what is cleaned (front only, front and back, conservatory), how they pay and the date of the last clean. Sorting by area and round day turns the table into the route.</p>
+<pre><code>Next due:   =[@[Last clean]]+7*[@[Freq weeks]]
+Due now:    =[@[Next due]]&lt;=TODAY()+6
+Per month:  =[@Price]*52/12/[@[Freq weeks]]</code></pre>
+<p>A 20 customer cleaned every 4 weeks is worth 20 &times; 52 &divide; 12 &divide; 4 = 21.67 a month. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on the payment method column (Cash, Bank transfer, Card, Invoice) keeps it consistent.</p>
+
+<h2>Step 2: cleans due this week</h2>
+<p>Count the cleans due with <a href="sumifs-countifs-multiple-criteria-examples.html">COUNTIFS</a> and list them with FILTER, sorted by area:</p>
+<pre><code>Cleans due:  =SUM(Customers[Due now]*1)
+This week:   =SORT(FILTER(Customers[[Name]:[Area]],Customers[Due now]),3)
+Days needed: =ROUNDUP(CleansDue*(1-SkipPct)/CleansPerDay,1)</code></pre>
+<p>With 400 customers every 4 weeks, <strong>100 cleans are due a week</strong>. 5% are skipped or not home, so 95 are done, which at 25 a day is 3.8 working days. The skipped cleans are not free: 5 a week at 20 is 5,200 a year, which is why many rounds charge a reduced fee or return for a missed clean.</p>
+
+<h2>Step 3: a Cleans log</h2>
+<p>Each visit is a row: date, customer, outcome (Done, Not home, Skipped, Weather), price charged and paid now (yes or no). Updating Last clean in the Customers table from the log keeps the next due date right:</p>
+<pre><code>Last clean: =MAXIFS(Cleans[Date],Cleans[Customer],[@Name],Cleans[Outcome],"Done")
+Charged:    =IF([@Outcome]="Done",XLOOKUP([@Customer],Customers[Name],Customers[Price]),0)</code></pre>
+<p>Use MAXIFS so a not-home visit does not reset the cycle; the customer stays due until the windows are actually cleaned.</p>
+
+<h2>Step 4: payments and arrears</h2>
+<p>Record every payment in a Payments table with the date, customer, amount and method. The balance for each customer is what has been charged less what has been paid:</p>
+<pre><code>Charged:  =SUMIFS(Cleans[Charged],Cleans[Customer],[@Name])
+Paid:     =SUMIFS(Payments[Amount],Payments[Customer],[@Name])
+Owed:     =[@Charged]-[@Paid]
+Cleans owed: =IF([@Price]=0,0,[@Owed]/[@Price])</code></pre>
+<p>Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour anyone who owes for two or more cleans. In the example 2% of billing is never paid: 38 a week, or about 1,976 a year. Chasing it early, or moving customers to automatic payments, is often the quickest raise a round can get.</p>
+
+<h2>Step 5: revenue per day and monthly profit</h2>
+<pre><code>Revenue/day:   =CleansPerDay*AvgPrice*(1-DefaultPct)
+Revenue/hour:  =[Revenue/day]/HoursPerDay
+Day costs:     =KmPerDay*CostPerKm+CleansPerDay*Consumables+HelperPay
+Month profit:  =(CleansDone*AvgPrice*(1-DefaultPct)-WorkDays*DayCosts)*52/12-FixedMonthly</code></pre>
+<p>A day brings in 25 &times; 20 &times; 0.98 = <strong>490</strong>, or <strong>70 an hour</strong>, and costs 12 of travel and 10 of consumables. The week collects 1,862, so profit is (1,862 &minus; 3.8 &times; 22) &times; 52 &divide; 12 &minus; 400 = <strong>7,306.40 a month</strong> before your own pay and tax. A helper at 120 a day would bring it down to 5,330.40, so a helper only pays off if they let you clean many more houses a day.</p>
+
+<h2>Step 6: what the round is worth</h2>
+<p>The round collects 1,862 &times; 52 = <strong>96,824 a year</strong>, or 8,068.67 a month. Rounds are often bought and sold at a multiple of monthly revenue, which you can model with one cell:</p>
+<pre><code>Round value: =SaleMultiple*MonthRevenue
+Customers needed: =ROUNDUP((TargetProfit+FixedMonthly)/ProfitPerCustomer,0)</code></pre>
+<p>At 10 times monthly revenue the round would be about <strong>80,686.67</strong>. The real figure depends on how long the customers have stayed, how tightly they are packed and their payment records, so treat it as a rough estimate. Each customer adds 0.95 &times; (19.60 &minus; 0.88) &times; 52 &divide; 12 &divide; 4 = 19.27 of monthly profit, so a 10,000 monthly profit needs <strong>540 customers</strong>. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by area shows which streets earn the most per hour, so you can grow the round where it is already dense.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting customers, not cleans done.</strong> Not-home and skipped visits cut revenue every cycle.</li>
+<li><strong>Letting arrears drift.</strong> Two unpaid cleans quickly become four.</li>
+<li><strong>Ignoring travel.</strong> Scattered customers cost more in van km and fewer cleans a day.</li>
+<li><strong>Valuing a round on a guess.</strong> Keep records: a buyer pays more for a round with clean payment history.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I keep track of a window cleaning round in Excel?</h3>
+<p>Keep customers in a table with price, frequency and last clean date, log each visit with its outcome, and record payments separately. A Next due column (last clean + 7 x frequency) and FILTER give the list of cleans due this week, sorted by area.</p>
+<h3>How do I track customer payments for window cleaning?</h3>
+<p>Total what each customer has been charged from the Cleans log and what they have paid from the Payments table with SUMIFS; the difference is the balance. Dividing it by their price shows how many cleans they owe for, which makes chasing easier.</p>
+<h3>How much is a window cleaning round worth?</h3>
+<p>Buyers often start from a multiple of monthly revenue, then adjust for customer loyalty, density and payment records. 8,068.67 a month at 10 times is about 80,686.67, but this is an estimate, not a valuation.</p>
+<h3>How many customers do I need for a target income?</h3>
+<p>Work out the monthly profit per customer after skipped cleans, unpaid bills and day costs (19.27 in the example), then divide the target profit plus fixed costs by it: (10,000 + 400) / 19.27 gives 540 customers.</p>
+
+<h2>Value your round in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/window-cleaning-round-value-calculator.html">Window Cleaning Round Value and Profit Calculator</a>. To keep customers, rounds, recurring cleans, payments and arrears in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="wcr">Window Cleaning Rounds, Customers, Recurring Jobs &amp; Payments Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The round, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial, tax or valuation advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">how to price lawn mowing jobs and plan routes in Excel</a>, <a href="how-to-track-pool-service-route-chemical-costs-profit-excel.html">how to track a pool service route in Excel</a>, <a href="how-to-price-a-cleaning-job-excel-hours-rates-margin.html">how to price a cleaning job in Excel</a>, the <a href="../tools/pool-service-route-profit-calculator.html">pool service route profit calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

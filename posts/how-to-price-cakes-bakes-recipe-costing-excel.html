@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Cakes and Bakes with Recipe Costing in Excel</title>
+<meta name="description" content="Price cakes and bakes in Excel: ingredient cost from pack prices, recipe costing, labour, overhead, packaging, price per unit and whole cake prices by servings.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-cakes-bakes-recipe-costing-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Cakes and Bakes with Recipe Costing in Excel | JH Labs">
+<meta property="og:description" content="Price cakes and bakes in Excel: ingredient cost from pack prices, recipe costing, labour, overhead, packaging, price per unit and whole cake prices by servings.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-cakes-bakes-recipe-costing-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Cakes and Bakes with Recipe Costing in Excel",
+ "description": "Price cakes and bakes in Excel: ingredient cost from pack prices, recipe costing, labour, overhead, packaging, price per unit and whole cake prices by servings.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-cakes-bakes-recipe-costing-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I cost a recipe in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep an Ingredients table with each pack size and pack cost, work out the cost per gram, millilitre or item, then multiply by the amount each recipe uses. In the example the eight ingredients for 24 cupcakes cost 9.68."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price cupcakes from the recipe cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add labour, overhead and packaging to the ingredients, divide by the yield to get the cost per unit, then divide by 1 minus your margin. Here 52.05 / 24 = 2.17 a cupcake and 52.05 / 24 / 0.4 = 5.42 at a 60% margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price a cake by the number of servings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Find the cost of one serving without unit packaging, multiply by the servings, add the board and box and divide by 1 minus the margin. A 20-serving cake from the example costs 39.87 and is priced at 99.68."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What overhead should a home baker include?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Overhead covers oven and mixer power, gas, cleaning supplies and wear on equipment. A percentage of ingredients and labour (10% here, 3.97 a batch) or an amount per hour of baking both work; check it against your bills over a few months."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Cakes and Bakes with Recipe Costing in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Most home and small bakeries price by looking at what others charge, then hope the numbers work. Recipe costing turns that around: cost every ingredient from the pack you actually buy, add your time, overhead and packaging, and set the price from the margin you want. A small Excel workbook with an Ingredients table, a Recipes sheet and a price list does it once and keeps every price up to date when butter goes up.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/bakery-recipe-cost-price-per-unit-calculator.html">Bakery Recipe Cost and Price Per Unit Calculator</a> takes up to 10 ingredients, labour, overhead, packaging, batch yield and a target margin, and shows the cost per batch and per unit, a suggested price per unit, profit per unit and a whole cake price by servings.</p></aside>
+
+<h2>The example</h2>
+<p>A batch of 24 vanilla cupcakes:</p>
+<table>
+<thead><tr><th>Ingredient</th><th>Pack</th><th>Used</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Plain flour</td><td>1,000 g for 1.60</td><td>300 g</td><td>0.48</td></tr>
+<tr><td>Caster sugar</td><td>1,000 g for 2.00</td><td>300 g</td><td>0.60</td></tr>
+<tr><td>Butter</td><td>250 g for 2.50</td><td>400 g</td><td>4.00</td></tr>
+<tr><td>Eggs</td><td>12 for 4.80</td><td>6</td><td>2.40</td></tr>
+<tr><td>Milk</td><td>2,000 ml for 3.00</td><td>200 ml</td><td>0.30</td></tr>
+<tr><td>Icing sugar</td><td>1,000 g for 2.40</td><td>500 g</td><td>1.20</td></tr>
+<tr><td>Vanilla extract</td><td>100 ml for 6.00</td><td>10 ml</td><td>0.60</td></tr>
+<tr><td>Baking powder</td><td>200 g for 2.00</td><td>10 g</td><td>0.10</td></tr>
+</tbody>
+</table>
+<p>Labour is 90 minutes at 20 an hour, overhead 10% of ingredients and labour, packaging 0.35 a cupcake, and the target margin 60%.</p>
+
+<h2>Step 1: an Ingredients table</h2>
+<p>List every ingredient once in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Ingredients, with the pack size, the unit (g, ml or each), the pack price you last paid and the supplier. One more column gives the cost of a single gram, millilitre or egg:</p>
+<pre><code>Unit cost: =[@[Pack cost]]/[@[Pack size]]</code></pre>
+<p>Butter at 2.50 for 250 g is 0.01 a gram; an egg from a dozen at 4.80 is 0.40. When a price changes you update one cell, and every recipe that uses the ingredient changes with it.</p>
+
+<h2>Step 2: a Recipes sheet</h2>
+<p>Each recipe is a block of rows in a RecipeLines table: recipe name, ingredient (picked from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of the Ingredients table) and the amount used in the same unit as the pack:</p>
+<pre><code>Unit cost: =XLOOKUP([@Ingredient],Ingredients[Name],Ingredients[Unit cost])
+Line cost: =[@Amount]*[@[Unit cost]]</code></pre>
+<p>Butter: 400 &times; 0.01 = 4.00. Adding the eight lines gives <strong>9.68 of ingredients</strong> for the batch. The butter alone is 41% of the ingredient cost, so it is the price to watch. If your Excel lacks XLOOKUP, <a href="xlookup-vs-vlookup-index-match.html">INDEX and MATCH</a> works the same way. The same layout is covered for menus in <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>.</p>
+
+<h2>Step 3: labour, overhead and packaging</h2>
+<p>On a Prices sheet, one row per recipe, total the ingredients with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> and add the other costs:</p>
+<pre><code>Ingredients: =SUMIFS(RecipeLines[Line cost],RecipeLines[Recipe],[@Recipe])
+Labour:      =[@Minutes]/60*LabourRate
+Overhead:    =([@Ingredients]+[@Labour])*OverheadPct
+Packaging:   =[@Yield]*[@[Pack per unit]]
+Batch cost:  =[@Ingredients]+[@Labour]+[@Overhead]+[@Packaging]
+Per unit:    =[@[Batch cost]]/[@Yield]</code></pre>
+<p>Labour is 1.5 &times; 20 = 30, overhead 10% of 39.68 = 3.97 (power, gas, cleaning and wear on the mixer), and packaging 24 &times; 0.35 = 8.40. The <strong>batch costs 52.05</strong>, or <strong>2.17 a cupcake</strong>. Labour is the biggest cost here, three times the ingredients, which is why leaving your time out makes a price look profitable when it is not.</p>
+
+<h2>Step 4: price from a target margin</h2>
+<p>Divide the cost by one minus the margin, then round to a price you would put on a label:</p>
+<pre><code>Price:        =ROUND([@[Per unit]]/(1-TargetMargin),2)
+Label price:  =CEILING([@Price],0.05)
+Profit/unit:  =[@Price]-[@[Per unit]]
+Batch profit: =[@Price]*[@Yield]-[@[Batch cost]]</code></pre>
+<p>For a 60% margin the price is 52.05 &divide; 24 &divide; 0.4 = <strong>5.42 a cupcake</strong>, a <strong>profit of 3.25</strong> each and 78.03 a batch. <a href="excel-rounding-round-roundup-mround-ceiling.html">CEILING</a> rounds it up to 5.45 for the label. A 60% margin is a 150% markup on cost; see <a href="markup-vs-margin-difference-formula.html">markup vs margin</a> so the two are not mixed up.</p>
+
+<h2>Step 5: whole cakes by servings</h2>
+<p>Celebration cakes are usually priced by how many people they feed. Treat one unit of the recipe as one serving, scale the recipe without the unit packaging, and add the board and box:</p>
+<pre><code>Per serving: =([@Ingredients]+[@Labour]+[@Overhead])/[@Yield]
+Cake cost:   =[@[Per serving]]*Servings+CakeBox
+Cake price:  =ROUND([@[Cake cost]]/(1-TargetMargin),2)</code></pre>
+<p>Without packaging the batch costs 43.65, so a serving is 1.82. A cake for 20 costs 43.65 &divide; 24 &times; 20 = 36.37, plus a 3.50 board and box is 39.87, and at 60% the <strong>cake price is 99.68</strong>. Tiered or carved cakes take far more decorating time, so add their extra labour minutes as a separate line rather than relying on servings alone.</p>
+
+<h2>Step 6: keep it current</h2>
+<p>Add a Last updated date to the Ingredients table and a formula that flags prices older than three months:</p>
+<pre><code>Stale: =TODAY()-[@[Last updated]]&gt;90</code></pre>
+<p>Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour stale prices and any recipe whose actual margin at the current label price falls below the target. When an order comes in, the same tables can multiply the recipe by the batches needed and give a shopping list in packs: =ROUNDUP(amount needed / pack size, 0).</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing by the recipe, not the pack.</strong> Price what you actually buy; a 250 g block of butter costs more per gram than a kilo.</li>
+<li><strong>Leaving out labour.</strong> Your time is the biggest cost in most bakes.</li>
+<li><strong>Forgetting packaging and overhead.</strong> Cases, boxes, labels and oven power add up on every batch.</li>
+<li><strong>Never updating prices.</strong> A price set a year ago may no longer cover the ingredients.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I cost a recipe in Excel?</h3>
+<p>Keep an Ingredients table with each pack size and pack cost, work out the cost per gram, millilitre or item, then multiply by the amount each recipe uses. In the example the eight ingredients for 24 cupcakes cost 9.68.</p>
+<h3>How do I price cupcakes from the recipe cost?</h3>
+<p>Add labour, overhead and packaging to the ingredients, divide by the yield to get the cost per unit, then divide by 1 minus your margin. Here 52.05 / 24 = 2.17 a cupcake and 52.05 / 24 / 0.4 = 5.42 at a 60% margin.</p>
+<h3>How do I price a cake by the number of servings?</h3>
+<p>Find the cost of one serving without unit packaging, multiply by the servings, add the board and box and divide by 1 minus the margin. A 20-serving cake from the example costs 39.87 and is priced at 99.68.</p>
+<h3>What overhead should a home baker include?</h3>
+<p>Overhead covers oven and mixer power, gas, cleaning supplies and wear on equipment. A percentage of ingredients and labour (10% here, 3.97 a batch) or an amount per hour of baking both work; check it against your bills over a few months.</p>
+
+<h2>Price a bake in seconds</h2>
+<p>For a quick price, use the free <a href="../tools/bakery-recipe-cost-price-per-unit-calculator.html">Bakery Recipe Cost and Price Per Unit Calculator</a>. To keep recipes, costings, orders, a production plan and a shopping list in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="bakery">All-in-One Bakery Workbook: Orders, Recipe Costing, Production Plan &amp; Shopping List</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The recipe, pack prices and rates are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-cake-orders-price-cakes-excel.html">how to track cake orders and price cakes in Excel</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing and menu pricing in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, the <a href="../tools/cake-pricing-calculator.html">cake pricing calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
