@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Walking Tours and Track Bookings and Guides in Excel</title>
+<meta name="description" content="Run walking tours in Excel: a Departures and Bookings table, agent commission, card and entry fees, guide pay, no-shows, profit and break-even guests.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-walking-tours-track-bookings-guide-costs-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Walking Tours and Track Bookings and Guides in Excel | JH Labs">
+<meta property="og:description" content="Run walking tours in Excel: a Departures and Bookings table, agent commission, card and entry fees, guide pay, no-shows, profit and break-even guests.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-walking-tours-track-bookings-guide-costs-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Walking Tours and Track Bookings and Guides in Excel",
+ "description": "Run walking tours in Excel: a Departures and Bookings table, agent commission, card and entry fees, guide pay, no-shows, profit and break-even guests.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-walking-tours-track-bookings-guide-costs-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I track tour bookings in a spreadsheet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep one row per booking with the departure ID, channel, guests, price and whether they showed up, and one row per departure with the date, guide and capacity. SUMIFS on the departure ID totals guests and revenue for each tour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out commission by booking channel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Look up the commission rate for the channel with XLOOKUP and multiply by the booking value. 9 guests at 40 through an agent at 25% is 90 of commission."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many guests does a walking tour need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the guide pay by what each guest leaves after commission, card fees and entry fees. In the example 150 / 28.60 = 5.24, so 6 guests, or 7 bookings at a 10% no-show rate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I count no-shows as revenue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if you charge them. In this example no-shows are free cancellations, so 20 seats sold become 18 paying guests and 720 of revenue instead of 800."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Walking Tours and Track Bookings and Guides in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A walking tour has a simple cost structure: one guide, a route and sometimes an entry fee or two. That makes it tempting to price by feel. But between agent commission, card fees, no-shows and a guide who is paid whether 3 or 23 people turn up, two departures with the same seats sold can earn very different amounts. A small Excel workbook keeps every departure and booking in one place, shows what each tour really leaves after fees and tells you how full a departure needs to be before it is worth running.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/walking-tour-price-departure-profit-calculator.html">Walking Tour Price and Departure Profit Calculator</a> works out revenue, profit per departure, break-even guests and the fill rate you need from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A small city walking tour company running a two-hour history tour. The figures for a typical departure:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Departure</td><td>Capacity 25, 20 seats sold at 40, 6 departures a week</td></tr>
+<tr><td>Channels</td><td>Half the guests through agents at 25% commission, half direct with a 2% card fee</td></tr>
+<tr><td>No-shows</td><td>10% of bookings, not charged</td></tr>
+<tr><td>Costs</td><td>Guide paid 150 per tour, one site entry at 6 per guest</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Departures table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Departures with one row per tour that runs: Departure ID, Date, Time, Tour, Guide, Capacity, Guide pay and Status (Scheduled, Ran, Cancelled). Keep a small Tours table with each tour&#39;s price, capacity and entry fee per guest, and a Channels table with each booking channel and its commission or card fee. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Tour, Guide, Channel and Status so the totals stay clean.</p>
+
+<h2>Step 2: a Bookings table</h2>
+<p>Each booking gets a row: Booking ID, Departure ID, Lead name, Channel, Guests, Price, Showed (Yes or No) and Notes. Work out each booking&#39;s value and fee:</p>
+<pre><code>Paying:    =IF([@Showed]="No",0,[@Guests])
+Value:     =[@Paying]*[@Price]
+Fee rate:  =XLOOKUP([@Channel],Channels[Channel],Channels[Rate])
+Fee:       =[@Value]*[@[Fee rate]]
+Net:       =[@Value]-[@Fee]</code></pre>
+<p>For the example departure, the agent bookings come to 9 paying guests at 40, 360, with 25% commission of <strong>90</strong>. The direct bookings are also 360, with a 2% card fee of <strong>7.20</strong>. If you charge no-shows, set Paying to the full guest count and record the no-show separately, so you can still see the rate. <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a> keeps the rates in one place, so a new commission deal is one cell to change.</p>
+
+<h2>Step 3: profit per departure</h2>
+<p>Back in the Departures table, total the bookings with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>Sold:      =SUMIFS(Bookings[Guests],Bookings[Departure ID],[@[Departure ID]])
+Guests:    =SUMIFS(Bookings[Paying],Bookings[Departure ID],[@[Departure ID]])
+Revenue:   =SUMIFS(Bookings[Value],Bookings[Departure ID],[@[Departure ID]])
+Fees:      =SUMIFS(Bookings[Fee],Bookings[Departure ID],[@[Departure ID]])
+Entry:     =[@Guests]*XLOOKUP([@Tour],Tours[Tour],Tours[Entry])
+Profit:    =[@Revenue]-[@Fees]-[@Entry]-[@[Guide pay]]
+Margin:    =IFERROR([@Profit]/[@Revenue],0)
+Fill:      =[@Sold]/[@Capacity]</code></pre>
+<p>Twenty seats sold, 2 no-shows, <strong>18 paying guests</strong> and <strong>720 of revenue</strong>. Fees are 97.20, entry fees 18 &times; 6 = 108 and the guide 150, so the departure makes <strong>364.80</strong>, a <strong>50.67% margin</strong>. The seats sold are 80% of capacity. That figure divided by seats sold, 18.24, is the honest profit per seat.</p>
+
+<h2>Step 4: break-even guests and the fill you need</h2>
+<p>Put the planning figures on a Settings sheet and name them: Price, AgentShare, Commission, CardFee, Entry, Guide, NoShow and Capacity.</p>
+<pre><code>Per guest:     =Price*(1-AgentShare*Commission-(1-AgentShare)*CardFee)-Entry
+Break-even:    =ROUNDUP(Guide/[Per guest],0)
+Bookings:      =ROUNDUP([Break-even]/(1-NoShow),0)
+Fill needed:   =[Bookings]/Capacity</code></pre>
+<p>Each guest leaves 40 &times; (1 &minus; 0.125 &minus; 0.01) &minus; 6 = <strong>28.60</strong> toward the guide. The guide is covered by 150 &divide; 28.60 = 5.24, so <strong>6 guests</strong>. With 10% no-shows you need 6 &divide; 0.9 = 6.67, so <strong>7 bookings</strong>: a <strong>28% fill</strong> of a 25-person tour. Below that, a departure costs more than it brings in, which is useful when deciding whether to run or combine a quiet slot. Shifting guests from agents to direct bookings raises the figure per guest: all-direct, each guest leaves 33.20 instead of 28.60.</p>
+
+<h2>Step 5: weekly view and channels</h2>
+<p>Six departures a week at the example fill make 6 &times; 364.80 = <strong>2,188.80 a week</strong>. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on the Bookings table by Channel shows guests, revenue and fees from each source, and one on Departures by weekday and time shows which slots fill. Count the no-show rate by channel with <a href="excel-countif-countifs-criteria-examples.html">COUNTIFS</a>:</p>
+<pre><code>=IFERROR(COUNTIFS(Bookings[Channel],[@Channel],Bookings[Showed],"No")/COUNTIFS(Bookings[Channel],[@Channel]),0)</code></pre>
+<p>If one channel has twice the no-shows of another, a reminder message the day before or a small deposit for that channel can pay for itself quickly. Shade departures below the break-even fill red with <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a>.</p>
+
+<h2>Step 6: test a price change</h2>
+<p>Before changing the ticket price, copy the Settings figures into a small what-if block with a few prices side by side. At 45 instead of 40, each guest leaves 45 &times; 0.865 &minus; 6 = 32.93, and break-even drops to 5 guests. The question is whether bookings fall by more than that. Track a few weeks of bookings at the new price in the same Departures table, with a Price column, and compare the average fill and profit per departure before and after. Child, family and group prices work the same way: add them as rows in the Tours table and let XLOOKUP pick the right one.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting seats sold as revenue.</strong> Uncharged no-shows bring in nothing.</li>
+<li><strong>Ignoring commission.</strong> A quarter of an agent booking can outweigh the entry fees.</li>
+<li><strong>Paying the guide per guest in your head but per tour in reality.</strong> The guide cost is fixed per departure.</li>
+<li><strong>Running every slot.</strong> A departure below the break-even fill loses money.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I track tour bookings in a spreadsheet?</h3>
+<p>Keep one row per booking with the departure ID, channel, guests, price and whether they showed up, and one row per departure with the date, guide and capacity. SUMIFS on the departure ID totals guests and revenue for each tour.</p>
+<h3>How do I work out commission by booking channel?</h3>
+<p>Look up the commission rate for the channel with XLOOKUP and multiply by the booking value. 9 guests at 40 through an agent at 25% is 90 of commission.</p>
+<h3>How many guests does a walking tour need to break even?</h3>
+<p>Divide the guide pay by what each guest leaves after commission, card fees and entry fees. In the example 150 / 28.60 = 5.24, so 6 guests, or 7 bookings at a 10% no-show rate.</p>
+<h3>Should I count no-shows as revenue?</h3>
+<p>Only if you charge them. In this example no-shows are free cancellations, so 20 seats sold become 18 paying guests and 720 of revenue instead of 800.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/walking-tour-price-departure-profit-calculator.html">Walking Tour Price and Departure Profit Calculator</a>. To keep bookings, guides, departures and tour profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="tour">Tour Operator Bookings, Guides &amp; Tour Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-escape-room-bookings-occupancy-revenue-excel.html">how to track escape room bookings and occupancy in Excel</a>, <a href="how-to-track-event-ticket-sales-budget-excel.html">how to track event ticket sales in Excel</a>, <a href="event-budget-excel-break-even-attendees.html">an event budget with break-even attendees</a>, the <a href="../tools/event-ticket-break-even-calculator.html">event ticket break-even calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

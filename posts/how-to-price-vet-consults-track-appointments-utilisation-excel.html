@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Vet Consults and Track Vet Utilisation in Excel</title>
+<meta name="description" content="Price vet consults in Excel: cost per consult from vet, nurse and overhead time, target margin, an Appointments table, utilisation and no-show cost.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-vet-consults-track-appointments-utilisation-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Vet Consults and Track Vet Utilisation in Excel | JH Labs">
+<meta property="og:description" content="Price vet consults in Excel: cost per consult from vet, nurse and overhead time, target margin, an Appointments table, utilisation and no-show cost.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-vet-consults-track-appointments-utilisation-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Vet Consults and Track Vet Utilisation in Excel",
+ "description": "Price vet consults in Excel: cost per consult from vet, nurse and overhead time, target margin, an Appointments table, utilisation and no-show cost.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-vet-consults-track-appointments-utilisation-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the cost of a consult in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the consult minutes to share out vet cost and overhead, then add nurse time and consumables: =Mins/60*(VetCost+Overhead)+NurseMins/60*NurseCost+Consumables. In the example that is 22.50 + 30 + 8 + 6 = 66.50."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I set a consult price for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cost by one minus the margin: =Cost/(1-Margin). 66.50 / 0.70 = 95.00 for a 30% margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate vet utilisation from the appointment book?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total the booked minutes for each vet with SUMIFS, divide by 60 and then by the hours they were rostered for consults. 112 booked of 140 available is 80%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track vaccine reminders in the same workbook?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep the last vaccination date and interval in a Patients table and use EDATE for the next due date: =EDATE([@[Last vaccine]],[@[Interval months]]). Filter for those due in the next 30 days to send reminders."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Vet Consults and Track Vet Utilisation in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Consult fees are the front door of most small animal clinics. Price them too low and every routine visit quietly loses money; leave too many slots empty or let no-shows slide and even a good price will not cover the vets&#39; time. A small Excel workbook can work out what a standard consult really costs, set a price for the margin you want, and track appointments, utilisation, no-shows and vaccine reminders in one place.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/vet-consult-price-utilisation-calculator.html">Vet Clinic Consult Price and Vet Utilisation Calculator</a> works out consult price, margin per consult, utilisation and the revenue lost to no-shows from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A two-vet small animal clinic. The figures for a standard consult and a month of vet time:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Consult</td><td>15 minutes of vet time, 12 minutes of nurse time, 6 of consumables</td></tr>
+<tr><td>Costs</td><td>Vet 90 an hour, nurse 40 an hour, overhead 120 per vet hour</td></tr>
+<tr><td>Target</td><td>30% margin on a standard consult</td></tr>
+<tr><td>Month</td><td>140 vet consult hours available, 112 booked, 6% no-shows</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: hourly costs and overhead</h2>
+<p>On a Settings sheet work out the cost of an hour of each role: pay plus on-costs divided by the hours they work. Then work out overhead per vet hour: rent, reception, equipment, software, utilities, insurance and admin for the month, divided by the vet consult hours available. A clinic with 16,800 of overhead and 140 consult hours carries 120 of overhead per vet hour. Name the cells VetCost, NurseCost, Overhead and Margin.</p>
+
+<h2>Step 2: cost and price of a consult</h2>
+<p>Keep a Services table with one row per consult type (standard, recheck, vaccination, extended) and columns for Vet minutes, Nurse minutes and Consumables:</p>
+<pre><code>Cost:    =[@[Vet minutes]]/60*(VetCost+Overhead)+[@[Nurse minutes]]/60*NurseCost+[@Consumables]
+Price:   =ROUND([@Cost]/(1-Margin),2)
+Margin:  =[@Price]-[@Cost]
+Per hour: =[@Price]*60/[@[Vet minutes]]</code></pre>
+<p>A standard consult is 15 &divide; 60 &times; (90 + 120) = 52.50 of vet time and overhead, plus 12 &divide; 60 &times; 40 = 8 of nurse time and 6 of consumables: <strong>66.50</strong>. For a 30% margin the price is 66.50 &divide; 0.70 = <strong>95.00</strong>, leaving <strong>28.50</strong> a consult, or 380 per vet hour. Compare that with your current fee: if you charge 85, the margin is 18.50, 21.76%. The same table prices rechecks and longer consults consistently.</p>
+
+<h2>Step 3: an Appointments table</h2>
+<p>Each appointment gets a row in a <a href="excel-tables-ctrl-t-structured-references.html">table</a>: Date, Time, Vet, Patient ID, Service, Minutes, Status (Attended, No-show, Cancelled) and Fee. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Vet, Service and Status, and pull the price with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a>:</p>
+<pre><code>Minutes: =XLOOKUP([@Service],Services[Service],Services[Vet minutes])
+Fee:     =IF([@Status]="Attended",XLOOKUP([@Service],Services[Service],Services[Price]),0)</code></pre>
+
+<h2>Step 4: utilisation and no-shows</h2>
+<p>Keep a Roster table with each vet&#39;s consult hours by month, then total the booked minutes with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>Booked h:    =SUMIFS(Appts[Minutes],Appts[Vet],[@Vet],Appts[Month],[@Month],Appts[Status],"&lt;&gt;Cancelled")/60
+Utilisation: =IFERROR([@[Booked h]]/[@[Available h]],0)
+No-show %:   =IFERROR(COUNTIFS(Appts[Status],"No-show",Appts[Month],[@Month])/COUNTIFS(Appts[Status],"&lt;&gt;Cancelled",Appts[Month],[@Month]),0)
+Lost:        =[@[Booked consults]]*[@[No-show %]]*Price</code></pre>
+<p>112 booked of 140 available is <strong>80% utilisation</strong>. The 28 empty hours still cost 28 &times; (90 + 120) = <strong>5,880</strong> of vet time and overhead. The 112 booked hours hold 112 &times; 60 &divide; 15 = <strong>448 consults</strong>. At 6% no-shows, 26.88 do not arrive: <strong>2,553.60 of lost revenue</strong> a month at 95 each. The 421.12 that go ahead bring in <strong>40,006.40</strong>. Reminder messages the day before and a clear policy for repeat no-shows often recover a good share of that.</p>
+
+<h2>Step 5: vaccine and recheck reminders</h2>
+<p>A Patients table with Patient ID, Owner, Species, Last vaccine and Interval months turns into a reminder list with <a href="excel-date-formulas-datedif-networkdays-edate.html">EDATE</a>:</p>
+<pre><code>Next due:  =EDATE([@[Last vaccine]],[@[Interval months]])
+Remind:    =IF([@[Next due]]-TODAY()&lt;=30,"Send","")</code></pre>
+<p>Filter the Remind column each week and record the date the reminder went out. Reminder visits fill empty hours with planned work, which lifts utilisation without adding vet time. Count the response rate with <a href="excel-countif-countifs-criteria-examples.html">COUNTIFS</a> on reminders sent and appointments booked within 30 days.</p>
+
+<h2>Step 6: a monthly summary</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on Appointments by month, vet and service shows consults, fees and no-shows. Add revenue per available vet hour, consult revenue divided by available hours: 40,006.40 &divide; 140 = <strong>285.76</strong> in the example. It is a single figure that moves with price, utilisation and no-shows together.</p>
+
+<h2>Step 7: review prices each year</h2>
+<p>Costs move every year: pay rises, rent reviews, new equipment. Keep last year&#39;s Settings figures in a column next to this year&#39;s, so the Services table can show the cost and price of each consult type under both. If vet cost rises from 90 to 95 an hour, a standard consult costs 67.75 and the price for a 30% margin becomes 96.79. Seeing the change line by line makes it easier to adjust fees in small, regular steps rather than one large jump, and to explain the change to clients.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing from vet pay only.</strong> Overhead per vet hour is often larger than the vet&#39;s own cost.</li>
+<li><strong>Ignoring nurse time.</strong> A few minutes per consult adds up across hundreds a month.</li>
+<li><strong>Treating no-shows as free.</strong> The slot, the vet and the overhead are still paid for.</li>
+<li><strong>Measuring busy, not booked.</strong> Utilisation should come from the appointment book.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the cost of a consult in Excel?</h3>
+<p>Use the consult minutes to share out vet cost and overhead, then add nurse time and consumables: =Mins/60*(VetCost+Overhead)+NurseMins/60*NurseCost+Consumables. In the example that is 22.50 + 30 + 8 + 6 = 66.50.</p>
+<h3>How do I set a consult price for a target margin?</h3>
+<p>Divide the cost by one minus the margin: =Cost/(1-Margin). 66.50 / 0.70 = 95.00 for a 30% margin.</p>
+<h3>How do I calculate vet utilisation from the appointment book?</h3>
+<p>Total the booked minutes for each vet with SUMIFS, divide by 60 and then by the hours they were rostered for consults. 112 booked of 140 available is 80%.</p>
+<h3>How do I track vaccine reminders in the same workbook?</h3>
+<p>Keep the last vaccination date and interval in a Patients table and use EDATE for the next due date: =EDATE([@[Last vaccine]],[@[Interval months]]). Filter for those due in the next 30 days to send reminders.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/vet-consult-price-utilisation-calculator.html">Vet Clinic Consult Price and Vet Utilisation Calculator</a>. To keep appointments, consult revenue, no-shows and vaccine reminders in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="vet">Vet Clinic Appointments, Revenue &amp; Vaccine Reminder Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The clinic, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice, and nothing here is guidance on clinical care.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-massage-clinic-appointments-therapist-pay-excel.html">how to track clinic appointments and therapist pay in Excel</a>, <a href="how-to-track-dog-grooming-appointments-commission-revenue-excel.html">how to track grooming appointments and revenue in Excel</a>, <a href="track-subscriptions-excel-next-due-date-edate.html">next due dates with EDATE</a>, the <a href="../tools/massage-therapist-pay-clinic-margin-calculator.html">clinic margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

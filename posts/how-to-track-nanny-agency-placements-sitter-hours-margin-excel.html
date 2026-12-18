@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Nanny Placements, Sitter Hours and Margin in Excel</title>
+<meta name="description" content="Run a nanny and babysitting agency in Excel: Families, Sitters and Bookings tables, on-costs, margin per hour and family, placement fees and guarantees.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-nanny-agency-placements-sitter-hours-margin-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Nanny Placements, Sitter Hours and Margin in Excel | JH Labs">
+<meta property="og:description" content="Run a nanny and babysitting agency in Excel: Families, Sitters and Bookings tables, on-costs, margin per hour and family, placement fees and guarantees.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-nanny-agency-placements-sitter-hours-margin-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Nanny Placements, Sitter Hours and Margin in Excel",
+ "description": "Run a nanny and babysitting agency in Excel: Families, Sitters and Bookings tables, on-costs, margin per hour and family, placement fees and guarantees.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-nanny-agency-placements-sitter-hours-margin-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the margin on a sitter booking?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the hours by the charge rate, take off the hours times the sitter pay plus on-costs, and add any booking fee. For 20 hours at 40 with pay of 28 and 15% on-costs: 800 - 644 + 40 = 196."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track placement guarantees in a spreadsheet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the start date and guarantee months to each placement and work out the end date with EDATE: =EDATE([@Start],[@[Guarantee months]]). Mark placements that end early and count the share with COUNTIFS to set your replacement risk."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a typical placement fee calculation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fee = annual salary x fee %. A nanny on 60,000 at 12% is a 7,200 fee. Your own percentage depends on your market and service."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which families are most valuable?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total the margin by family with SUMIFS or a pivot table. A family booking 20 hours a week for 48 weeks at 7.80 an hour plus 40 a week in fees is worth 9,408 of gross margin a year."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Nanny Placements, Sitter Hours and Margin in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A nanny and babysitting agency earns in two quite different ways. Hourly bookings bring in a small margin on every hour a sitter works, week after week. Permanent placements bring in a single larger fee, with a guarantee that may mean doing the work again. Both need careful tracking: hours and pay change every week, on-costs are easy to forget and a placement that ends early can wipe out a month of margin. A small Excel workbook keeps families, sitters, bookings and placements together and shows what each one really earns.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/nanny-agency-placement-fee-sitter-margin-calculator.html">Nanny Agency Placement Fee and Sitter Margin Calculator</a> works out gross margin per hour, per week, per family per year and per placement from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A small agency with a pool of casual sitters and a few permanent placements a month. The figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Hourly family</td><td>20 hours a week at 40, 2 bookings a week with a 20 booking fee, 48 weeks a year</td></tr>
+<tr><td>Sitter</td><td>Paid 28 an hour, agency on-costs 15% on top</td></tr>
+<tr><td>Placement</td><td>Nanny on 60,000 a year, 12% fee, 800 of recruitment cost</td></tr>
+<tr><td>Guarantee</td><td>About 1 placement in 10 has to be redone or refunded</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: Families and Sitters tables</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Families: Family ID, Name, Area, Children and ages, Charge rate, Booking fee, Status (Active, Paused, Ended) and Notes. A second table called Sitters holds Sitter ID, Name, Pay rate, Checks expiry, First aid expiry, Availability and Status. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Area and Status, and shade checks that expire within 30 days with <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a>:</p>
+<pre><code>=AND([@[Checks expiry]]&lt;&gt;"",[@[Checks expiry]]-TODAY()&lt;=30)</code></pre>
+
+<h2>Step 2: on-costs and the true cost of an hour</h2>
+<p>If your agency employs the sitters, the hourly pay is not the whole cost. Payroll taxes, insurance, leave, pension or retirement contributions and payroll fees sit on top. Add them up as a percentage of pay on a Settings sheet and name the cell OnCost. In the example they come to 15%:</p>
+<pre><code>Cost per hour:  =PayRate*(1+OnCost)
+Margin per hour: =ChargeRate-[Cost per hour]
+Margin %:       =IFERROR([Margin per hour]/ChargeRate,0)
+Rate for target: =[Cost per hour]/(1-Target)</code></pre>
+<p>28 &times; 1.15 = <strong>32.20 an hour</strong>. At 40 the agency keeps <strong>7.80 an hour</strong>, a <strong>19.50%</strong> margin. A 25% target would need 32.20 &divide; 0.75 = <strong>42.93</strong>. Check your on-cost percentage with your accountant or payroll provider; it varies a lot by region and by how sitters are engaged.</p>
+
+<h2>Step 3: a Bookings table</h2>
+<p>Each booking gets a row: Date, Family ID, Sitter ID, Start, End, Hours and Booking fee. Pull the rates with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a>:</p>
+<pre><code>Hours:    =MOD([@End]-[@Start],1)*24
+Charge:   =XLOOKUP([@[Family ID]],Families[Family ID],Families[Charge rate])
+Pay:      =XLOOKUP([@[Sitter ID]],Sitters[Sitter ID],Sitters[Pay rate])
+Billed:   =[@Hours]*[@Charge]+[@[Booking fee]]
+Cost:     =[@Hours]*[@Pay]*(1+OnCost)
+Margin:   =[@Billed]-[@Cost]</code></pre>
+<p>MOD handles bookings that run past midnight. For the example family, two bookings totalling 20 hours bill 20 &times; 40 + 2 &times; 20 = 840 and cost 20 &times; 28 &times; 1.15 = 644, a margin of <strong>196 a week</strong>.</p>
+
+<h2>Step 4: margin per family per year</h2>
+<p>Total the margin by family and month with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>, or use a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> with Family in rows and Month in columns:</p>
+<pre><code>=SUMIFS(Bookings[Margin],Bookings[Family ID],[@[Family ID]],Bookings[Month],Month)</code></pre>
+<p>At 196 a week for 48 weeks the example family is worth <strong>9,408 of gross margin a year</strong>, on 40,320 billed. Sorting families by annual margin shows where to spend effort: a family with fewer hours but a higher rate can be worth more than a big but discounted one.</p>
+
+<h2>Step 5: a Placements table</h2>
+<p>Permanent placements get their own table: Placement ID, Family ID, Nanny, Start, Salary, Fee %, Recruitment cost, Guarantee months, Guarantee end and Outcome (Active, Ended early, Replaced, Refunded).</p>
+<pre><code>Fee:            =[@Salary]*[@[Fee %]]
+Guarantee end:  =EDATE([@Start],[@[Guarantee months]])
+Risk:           =IFERROR((COUNTIFS(Placements[Outcome],"Replaced")+COUNTIFS(Placements[Outcome],"Refunded"))/ROWS(Placements[Outcome]),0)
+Expected:       =[@Fee]-[@[Recruitment cost]]-[@Fee]*Risk</code></pre>
+<p>A nanny on 60,000 at 12% is a <strong>7,200 fee</strong>. With 800 of recruitment cost and a 10% replacement risk, an allowance of 720, the expected <strong>margin per placement is 5,680</strong>. That is about 0.6 of a year of the hourly family above, in one transaction, which is why many agencies do both. <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a> covers EDATE if you set guarantees in months.</p>
+
+<h2>Step 6: weeks, holidays and cancellations</h2>
+<p>The annual figure depends heavily on weeks booked. A family that books 48 weeks is very different from one that pauses for school holidays and books 38: at 196 a week that is 7,448 instead of 9,408. Record late cancellations in the Bookings table with a Status column and any cancellation fee, so the margin reflects what really happened. Count active families each month with <code>=COUNTIFS(Families[Status],"Active")</code> and watch the trend; a steady base of regular families is what keeps sitters busy and the agency stable.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Treating pay as the whole cost.</strong> On-costs turn a healthy-looking margin into a thin one.</li>
+<li><strong>Ignoring booking fees.</strong> They are small but can be a fifth of the weekly margin.</li>
+<li><strong>Booking placement fees as pure profit.</strong> Some placements will need a replacement.</li>
+<li><strong>Letting checks lapse.</strong> Track expiry dates in the same workbook as bookings.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the margin on a sitter booking?</h3>
+<p>Multiply the hours by the charge rate, take off the hours times the sitter pay plus on-costs, and add any booking fee. For 20 hours at 40 with pay of 28 and 15% on-costs: 800 - 644 + 40 = 196.</p>
+<h3>How do I track placement guarantees in a spreadsheet?</h3>
+<p>Add the start date and guarantee months to each placement and work out the end date with EDATE: =EDATE([@Start],[@[Guarantee months]]). Mark placements that end early and count the share with COUNTIFS to set your replacement risk.</p>
+<h3>What is a typical placement fee calculation?</h3>
+<p>Fee = annual salary x fee %. A nanny on 60,000 at 12% is a 7,200 fee. Your own percentage depends on your market and service.</p>
+<h3>How do I see which families are most valuable?</h3>
+<p>Total the margin by family with SUMIFS or a pivot table. A family booking 20 hours a week for 48 weeks at 7.80 an hour plus 40 a week in fees is worth 9,408 of gross margin a year.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/nanny-agency-placement-fee-sitter-margin-calculator.html">Nanny Agency Placement Fee and Sitter Margin Calculator</a>. To keep families, sitters, hours, placements and margin in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="nanny">Nanny &amp; Babysitting Agency Placements, Hours &amp; Margin Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, rates and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial, tax or employment advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-childcare-fees-attendance-excel.html">how to track childcare fees and attendance in Excel</a>, <a href="how-to-track-pet-sitting-dog-walking-bookings-excel.html">how to track pet sitting bookings in Excel</a>, <a href="how-to-track-massage-clinic-appointments-therapist-pay-excel.html">how to track clinic appointments and therapist pay in Excel</a>, the <a href="../tools/home-daycare-childcare-fee-calculator.html">home daycare childcare fee calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

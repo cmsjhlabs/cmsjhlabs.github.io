@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Skip Bin Hire and Track Tip Fees and Profit in Excel</title>
+<meta name="description" content="Price skip bin and dumpster hire in Excel: a Bins and Hires table, tip fees by weight, overweight charges, running costs, margin and break-even weight.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-skip-bin-hire-track-tip-fees-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Skip Bin Hire and Track Tip Fees and Profit in Excel | JH Labs">
+<meta property="og:description" content="Price skip bin and dumpster hire in Excel: a Bins and Hires table, tip fees by weight, overweight charges, running costs, margin and break-even weight.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-skip-bin-hire-track-tip-fees-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Skip Bin Hire and Track Tip Fees and Profit in Excel",
+ "description": "Price skip bin and dumpster hire in Excel: a Bins and Hires table, tip fees by weight, overweight charges, running costs, margin and break-even weight.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-skip-bin-hire-track-tip-fees-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out what a skip bin hire costs me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the running costs (truck distance x cost per km, driver minutes / 60 x wage, permit and bin wear) to the tip fee for the actual weight. In the example 60 + 54 + 0 + 12 = 126, plus 2 tonnes at 120, is 366."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What formula gives the price to quote for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cost of a hire at the included weight by one minus the margin: =(Running+Included*TipFee)/(1-Margin). With 126 of running costs, 1.5 tonnes at 120 and a 25% margin that is 306 / 0.75 = 408."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I charge for overweight in the spreadsheet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use MAX so light loads are not credited: =MAX(0,[@Tonnes]-[@Included])*Overweight. A 2 tonne load with 1.5 included at 180 a tonne adds 90."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why track the break-even weight?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It shows how heavy a load can get before the base price stops covering costs. (450 - 126) / 120 = 2.7 tonnes in the example, so heavy waste like soil or concrete needs its own price or a strict weight limit."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Skip Bin Hire and Track Tip Fees and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A skip bin or dumpster hire looks simple: drop a bin, collect it, tip it. The money is decided by weight. Tip fees are charged by the tonne, customers fill bins with soil, concrete and tiles, and a price that works for a garden clean-up can lose money on a bathroom renovation. A small Excel workbook keeps every bin and hire in one place, works out the tip fee and overweight charge from the weighbridge ticket and shows the profit on each hire, so you can set prices from real figures.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/skip-bin-hire-price-profit-calculator.html">Skip Bin Hire Price and Profit Calculator</a> works out the price to quote for a target margin, profit and margin per hire and the break-even weight at your base price.</p></aside>
+
+<h2>The example</h2>
+<p>A small operator with one hook-lift truck and a yard of bins. The figures for one hire:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Bin</td><td>6 cubic metres, base price 450 for 7 days, 1.5 tonnes included</td></tr>
+<tr><td>Extras</td><td>15 a day after 7 days, 180 a tonne overweight</td></tr>
+<tr><td>Tip fee</td><td>120 a tonne at the transfer station</td></tr>
+<tr><td>Running costs</td><td>40 km of delivery and collection at 1.50, 90 driver minutes at 36 an hour, no permit, 12 of bin wear</td></tr>
+<tr><td>Target</td><td>25% margin on a standard load</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Bins table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Bins with one row per bin: Bin ID, Size, Type (general, green waste, heavy, mixed), Purchase cost, Date bought, Expected hires, Status (Yard, On hire, Repair) and Location. Bin wear per hire is <code>=[@[Purchase cost]]/[@[Expected hires]]</code>: a 2,400 bin expected to last 200 hires wears 12 a hire. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Size, Type and Status so filters and counts stay clean. The Status column doubles as a live view of where every bin is.</p>
+
+<h2>Step 2: a price list and settings</h2>
+<p>On a Settings sheet keep a small price table with one row per bin size and waste type: Base price, Included tonnes, Included days, Extra day fee and Overweight per tonne. Name the single figures you use everywhere: TipFee, KmCost, Wage and Margin. Heavy waste often gets its own row with a smaller included weight, because a 6 cubic metre bin of soil can weigh several tonnes.</p>
+
+<h2>Step 3: a Hires table</h2>
+<p>Each hire gets a row: Hire ID, Customer, Address, Bin ID, Size, Type, Delivered, Collected, Km, Driver minutes, Permit, Weighbridge ticket, Tonnes and Paid. Look up the price list with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a>:</p>
+<pre><code>Base:      =XLOOKUP([@Size]&amp;[@Type],Prices[Key],Prices[Base])
+Included:  =XLOOKUP([@Size]&amp;[@Type],Prices[Key],Prices[Tonnes])
+Days:      =[@Collected]-[@Delivered]
+Extra:     =MAX(0,[@Days]-IncludedDays)*ExtraDay
+Over:      =MAX(0,[@Tonnes]-[@Included])*Overweight
+Charged:   =[@Base]+[@Extra]+[@Over]</code></pre>
+<p>MAX stops a light load from turning into a credit. In the example the bin goes out for 7 days, so there are no extra days, and comes back at 2 tonnes: 0.5 tonnes over at 180 adds 90, for <strong>540 charged</strong>. Enter the weight from the weighbridge ticket and keep the ticket number, because it is the evidence when a customer questions an overweight charge.</p>
+
+<h2>Step 4: the cost of each hire</h2>
+<pre><code>Running:   =[@Km]*KmCost+[@[Driver minutes]]/60*Wage+[@Permit]+[@Wear]
+Tip:       =[@Tonnes]*TipFee
+Cost:      =[@Running]+[@Tip]
+Profit:    =[@Charged]-[@Cost]
+Margin:    =IFERROR([@Profit]/[@Charged],0)</code></pre>
+<p>The truck covers 40 km at 1.50 (60), the driver spends 90 minutes at 36 an hour (54) and the bin wears 12, so the <strong>running costs are 126</strong> on every hire. Two tonnes at 120 is 240 of tip fees, a <strong>total cost of 366</strong>. The hire makes a <strong>profit of 174</strong>, a <strong>32.22% margin</strong>. Truck cost per km should include fuel, tyres, servicing, registration and insurance spread over the distance you drive in a year; the <a href="../tools/trucking-cost-per-mile-calculator.html">trucking cost per mile calculator</a> helps with that figure.</p>
+
+<h2>Step 5: the price to quote and the break-even weight</h2>
+<pre><code>Quote:       =(Running+Included*TipFee)/(1-Margin)
+Break-even:  =(Base+Extra-Running)/TipFee
+Over margin: =Overweight-TipFee</code></pre>
+<p>For a standard 1.5 tonne load the cost is 126 + 1.5 &times; 120 = 306, so a 25% margin needs a <strong>price of 408</strong>. Your base price of 450 is above that, which leaves room for longer drives. The break-even weight shows the risk: with no overweight charge the base price only covers a load of (450 &minus; 126) &divide; 120 = <strong>2.7 tonnes</strong>. Every overweight tonne earns 180 &minus; 120 = 60 over the tip fee, so the overweight charge is what protects the margin on heavy loads. If your tip fee goes up, change one cell on Settings and every quote updates.</p>
+
+<h2>Step 6: monthly summary and bin use</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on the Hires table by month and bin size shows hires, tonnes, charges, tip fees and profit. <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> does the same in a fixed report:</p>
+<pre><code>=SUMIFS(Hires[Profit],Hires[Size],[@Size],Hires[Month],Month)
+=SUMIFS(Hires[Tonnes],Hires[Type],"Heavy")/COUNTIFS(Hires[Type],"Heavy")</code></pre>
+<p>The second formula is the average weight of heavy-waste hires, the number to watch when you set included tonnes. Bin use is days on hire divided by days in the month: a bin that is out 21 days of 30 is 70% used. Sizes that sit in the yard most of the month are candidates to sell; sizes that are always out may justify another bin, which the <a href="../tools/equipment-rental-utilisation-payback-calculator.html">equipment rental payback calculator</a> can test.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing by volume only.</strong> The tip fee is charged by weight, and weight is where losses hide.</li>
+<li><strong>Not recording weighbridge tickets.</strong> Without the ticket the overweight charge is hard to explain.</li>
+<li><strong>Forgetting the empty trip.</strong> Delivery and collection are two return trips, not one.</li>
+<li><strong>Leaving out bin wear and permits.</strong> They are small per hire but add up across a year.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out what a skip bin hire costs me?</h3>
+<p>Add the running costs (truck distance x cost per km, driver minutes / 60 x wage, permit and bin wear) to the tip fee for the actual weight. In the example 60 + 54 + 0 + 12 = 126, plus 2 tonnes at 120, is 366.</p>
+<h3>What formula gives the price to quote for a target margin?</h3>
+<p>Divide the cost of a hire at the included weight by one minus the margin: =(Running+Included*TipFee)/(1-Margin). With 126 of running costs, 1.5 tonnes at 120 and a 25% margin that is 306 / 0.75 = 408.</p>
+<h3>How do I charge for overweight in the spreadsheet?</h3>
+<p>Use MAX so light loads are not credited: =MAX(0,[@Tonnes]-[@Included])*Overweight. A 2 tonne load with 1.5 included at 180 a tonne adds 90.</p>
+<h3>Why track the break-even weight?</h3>
+<p>It shows how heavy a load can get before the base price stops covering costs. (450 - 126) / 120 = 2.7 tonnes in the example, so heavy waste like soil or concrete needs its own price or a strict weight limit.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/skip-bin-hire-price-profit-calculator.html">Skip Bin Hire Price and Profit Calculator</a>. To keep bins, hires, weights, tip fees and profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="skip">Skip Bin &amp; Dumpster Hire Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice. Tip fees, permits and waste rules vary by area.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-junk-removal-loads-track-tip-fees-profit-excel.html">how to price junk removal loads and track tip fees in Excel</a>, <a href="how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">how to track equipment rental utilisation in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes in Excel</a>, the <a href="../tools/junk-removal-load-price-job-profit-calculator.html">junk removal load price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
