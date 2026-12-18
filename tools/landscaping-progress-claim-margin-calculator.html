@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landscaping Progress Claim and Margin Calculator</title>
+<meta name="description" content="Free landscaping claim calculator: stage % complete, earned value, under or over-claiming, next claim after retention, cash, forecast cost, margin fade.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/landscaping-progress-claim-margin-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Landscaping Progress Claim and Margin Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free landscaping claim calculator: stage % complete, earned value, under or over-claiming, next claim after retention, cash, forecast cost, margin fade.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/landscaping-progress-claim-margin-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Landscaping Progress Claim and Margin Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/landscaping-progress-claim-margin-calculator.html",
+ "description": "Free landscaping claim calculator: stage % complete, earned value, under or over-claiming, next claim after retention, cash, forecast cost, margin fade.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out the earned value of a landscaping job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply each stage value by its % complete and add them up. In the example site preparation 12,000 x 100% + drainage and walls 30,000 x 100% + paving 36,000 x 60% + irrigation 10,000 x 50% + planting 24,000 x 0% + lighting 14,000 x 25% = 72,100, which is 57.22% of the 126,000 revised contract."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should my next progress claim be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the earned value, subtract what you have already claimed, then take off retention. 72,100 earned less 60,000 claimed is 12,100; 5% retention is 605, so the next claim is 11,495 before tax, or 12,644.50 with 10% tax. If you have claimed more than you have earned, there is nothing to claim until the work catches up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a forecast cost at completion?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is what the whole job will cost if the remaining work costs the same per unit of progress as the work so far. Divide costs to date by % complete: 58,500 / 57.22% = 102,233.01. That is 12,233.01 more than the original 90,000 estimate, so either some costs came early or the job is running over."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is margin fade?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Margin fade is the drop from the margin you priced to the margin the job is now heading for. The example was priced at a 25% margin (120,000 less 90,000 cost). With variations the revised contract is 126,000 and the forecast cost 102,233.01, an 18.86% margin: a fade of 6.14 points, or 6,233.01 less profit than planned."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Landscaping Progress Claim and Margin Calculator</h1>
+<p>Track a landscaping project as it is built. Enter the contract value, approved variations and the original estimated cost; split the work into up to 6 stages with a value and % complete; then enter what you have claimed, what you have received and your costs to date, with the retention and tax rates. The calculator shows the earned value, whether you are over or under-claimed, the next claim after retention and with tax, your cash position, a forecast cost at completion from % complete and the forecast margin against the original. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Landscaping progress claim and margin calculator">
+<h3>1. Contract</h3>
+<div class="grid2">
+<div><label for="contract">Original contract value</label><input id="contract" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="variations">Approved variations (can be negative)</label><input id="variations" type="number" step="any" inputmode="decimal" value=""></div><div><label for="estCost">Original estimated cost</label><input id="estCost" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Stages (up to 6)</h3>
+<p class="meta">Split the revised contract into stages, each with its value and % complete. Leave a row empty to skip it.</p>
+<div class="rows"><table id="stages"><thead><tr><th>Stage</th><th>Value</th><th>% complete</th></tr></thead><tbody></tbody></table></div>
+<h3>3. Claims, cash and costs to date</h3>
+<div class="grid2">
+<div><label for="claimed">Claimed to date (before retention, excluding tax)</label><input id="claimed" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="received">Received to date (excluding tax)</label><input id="received" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="costs">Costs to date</label><input id="costs" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="retentionPct">Retention (%)</label><input id="retentionPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="taxPct">Tax on claims (%)</label><input id="taxPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="clear">Clear stages</button> <button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oEarned">-</b><span id="lEarned">Earned value</span></div>
+<div><b id="oOver">-</b><span id="lOver">Over or under-claimed</span></div>
+<div><b id="oClaim">-</b><span id="lClaim">Next claim</span></div>
+<div><b id="oCash">-</b><span id="lCash">Cash position</span></div>
+<div><b id="oForecast">-</b><span id="lForecast">Forecast cost at completion</span></div>
+<div><b id="oMargin">-</b><span id="lMargin">Forecast margin</span></div>
+</div>
+<div class="rows"><table id="stbl"><thead><tr><th>Stage</th><th>Value</th><th>% complete</th><th>Earned</th><th>Remaining</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="ctbl"><thead><tr><th>Next claim</th><th>Detail</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Revised contract</strong> = contract + approved variations. <strong>Earned value</strong> = the sum of stage value &times; % complete; overall % complete = earned &divide; total of the stage values.</li>
+<li><strong>Over or under-claimed</strong> = claimed to date &minus; earned. <strong>Next claim</strong> = earned &minus; claimed &minus; retention on that amount, then tax is added.</li>
+<li><strong>Cash position</strong> = received &minus; costs to date.</li>
+<li><strong>Forecast cost at completion</strong> = costs to date &divide; % complete. <strong>Forecast margin</strong> = (revised contract &minus; forecast cost) &divide; revised contract. <strong>Margin fade</strong> = forecast margin &minus; original margin, where the original margin = (contract &minus; estimated cost) &divide; contract.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A 120,000 garden build with 6,000 of approved variations, a <strong>revised contract of 126,000</strong>, estimated to cost 90,000 (a 25% margin). Site preparation (12,000) and drainage and retaining walls (30,000) are finished, paving (36,000) is 60% done, irrigation (10,000) 50%, planting (24,000) not started and lighting and variation works (14,000) 25%: an <strong>earned value of 72,100</strong>, or 57.22% complete. With 60,000 claimed, the job is <strong>12,100 under-claimed</strong>; after 5% retention of 605 the <strong>next claim is 11,495</strong>, or 12,644.50 with 10% tax. 57,000 has been received against 58,500 of costs, a <strong>cash position of &minus;1,500</strong>. At 57.22% complete the costs point to a <strong>forecast cost of 102,233.01</strong> and a forecast profit of 23,766.99, an <strong>18.86% margin</strong>, a fade of 6.14 points from the original 25%.</p>
+<p class="meta">This is an estimate for tracking and planning, not financial, legal or tax advice. Forecasting from % complete assumes the rest of the work costs what the work so far has cost per unit of progress; a stage that is running over or under changes that. Check your contract for the claim dates, retention terms and how variations are approved. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep stages, claims, payments and costs in a workbook, read <a href="../posts/how-to-track-landscaping-progress-claims-profit-excel.html">how to track landscaping project progress claims and profit in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out the earned value of a landscaping job?</h3>
+<p>Multiply each stage value by its % complete and add them up. In the example site preparation 12,000 x 100% + drainage and walls 30,000 x 100% + paving 36,000 x 60% + irrigation 10,000 x 50% + planting 24,000 x 0% + lighting 14,000 x 25% = 72,100, which is 57.22% of the 126,000 revised contract.</p>
+<h3>How much should my next progress claim be?</h3>
+<p>Take the earned value, subtract what you have already claimed, then take off retention. 72,100 earned less 60,000 claimed is 12,100; 5% retention is 605, so the next claim is 11,495 before tax, or 12,644.50 with 10% tax. If you have claimed more than you have earned, there is nothing to claim until the work catches up.</p>
+<h3>What is a forecast cost at completion?</h3>
+<p>It is what the whole job will cost if the remaining work costs the same per unit of progress as the work so far. Divide costs to date by % complete: 58,500 / 57.22% = 102,233.01. That is 12,233.01 more than the original 90,000 estimate, so either some costs came early or the job is running over.</p>
+<h3>What is margin fade?</h3>
+<p>Margin fade is the drop from the margin you priced to the margin the job is now heading for. The example was priced at a 25% margin (120,000 less 90,000 cost). With variations the revised contract is 126,000 and the forecast cost 102,233.01, an 18.86% margin: a fade of 6.14 points, or 6,233.01 less profit than planned.</p>
+<p>To keep landscaping estimates, stages, progress claims, payments, retention and costs in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="landscape">Landscaping Project Estimate, Progress Claims &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-landscaping-progress-claims-profit-excel.html">how to track landscaping project progress claims and profit in Excel</a>, <a href="../posts/how-to-track-construction-progress-claims-variations-retention-excel.html">how to track construction progress claims, variations and retention in Excel</a>, <a href="../posts/how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs, estimate vs actual, in Excel</a>, the <a href="construction-progress-claim-retention-calculator.html">construction progress claim and retention calculator</a>, the <a href="project-cost-forecast-calculator.html">project cost forecast (EAC) calculator</a>, the <a href="fence-deck-materials-quote-calculator.html">fence and deck quote calculator</a>, the <a href="job-cost-variance-calculator.html">job cost variance calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="landscape-claim-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=LandscapeClaimCalc,D=C.DEFAULTS,IDS=['contract','variations','estCost','claimed','received','costs','retentionPct','taxPct'],OUT=['oEarned','oOver','oClaim','oCash','oForecast','oMargin'];
+var SC=[['gn','text','name','name'],['gv','number','value','value'],['gp','number','% complete','pct']];
+var LBL={stages:'the stages (at least one with a value)',contract:'the contract value (above 0)',variations:'the variations (the revised contract must be above 0)',estCost:'the original estimated cost',claimed:'the amount claimed',received:'the amount received',costs:'the costs to date',retentionPct:'the retention (0 to 50%)',taxPct:'the tax (0 to 50%)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+(function(){var tb=$('stages').tBodies[0];for(var i=0;i<C.MAX_STAGES;i++){var tr=document.createElement('tr');SC.forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.type=x[1];
+if(x[1]==='number'){inp.min='0';inp.step='any';inp.inputMode='decimal'}else inp.autocomplete='off';
+inp.id=x[0]+i;inp.setAttribute('aria-label','Stage '+(i+1)+' '+x[2]);td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}})();
+function read(){var o={stages:[]};for(var i=0;i<C.MAX_STAGES;i++){var x={};SC.forEach(function(c){x[c[3]]=$(c[0]+i).value});o.stages.push(x)}IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function errText(e){if(/^stage\d/.test(e))return 'stage row '+e.slice(5)+' (a value above 0 and 0 to 100% complete)';return LBL[e]}
+function update(){var r=C.calculate(read()),sb=$('stbl').tBodies[0],sf=$('stbl').tFoot,cb=$('ctbl').tBodies[0],cf=$('ctbl').tFoot;sb.innerHTML='';sf.innerHTML='';cb.innerHTML='';cf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(errText).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+$('oEarned').textContent=m(r.earned);$('lEarned').textContent='Earned value ('+pc(r.pctComplete)+' of '+m(r.revisedContract)+' complete)';
+$('oOver').textContent=m(Math.abs(r.overClaimed));$('lOver').textContent=r.isOverClaimed?'Over-claimed (claimed '+m(v.claimed)+' is ahead of the work)':'Under-claimed (work earned but not yet claimed)';
+$('oClaim').textContent=m(r.nextClaim);$('lClaim').textContent='Next claim after '+q(v.retentionPct)+'% retention ('+m(r.nextClaimInclTax)+' with '+q(v.taxPct)+'% tax)';
+$('oCash').textContent=m(r.cashPosition);$('lCash').textContent='Cash position (received '+m(v.received)+' less costs '+m(v.costs)+')';
+$('oForecast').textContent=m(r.forecastCost);$('lForecast').textContent=r.forecastCost==null?'Forecast cost at completion (needs some % complete)':'Forecast cost at completion ('+m(r.costToComplete)+' still to spend)';
+$('oMargin').textContent=pc(r.forecastMarginPct);$('lMargin').textContent=r.marginFade==null?'Forecast margin':'Forecast margin (original '+pc(r.originalMarginPct)+', '+(r.marginFade<0?'a fade of '+(-r.marginFade).toFixed(2):'a gain of +'+r.marginFade.toFixed(2))+' points; profit '+m(r.forecastProfit)+')';
+r.rows.forEach(function(x){row(sb,[x.name,m(x.value),q(x.pct)+'%',m(x.earned),m(x.remaining)])});
+row(sf,['Total',m(r.stageTotal),pc(r.pctComplete),m(r.earned),m(r.stageTotal-r.earned)],true);
+row(cb,['Earned to date','',m(r.earned)]);row(cb,['Less claimed to date','','-'+m(v.claimed)]);
+row(cb,['This claim (gross)',r.isOverClaimed?'over-claimed, nothing to claim':'',m(r.claimGross)]);row(cb,['Retention',q(v.retentionPct)+'%','-'+m(r.claimRetention)]);
+row(cf,['Next claim','excluding tax',m(r.nextClaim)],true);row(cf,['With tax',q(v.taxPct)+'%',m(r.nextClaimInclTax)],true);
+$('note').textContent=(Math.abs(r.stageGap)>0.005?'The stage values add to '+m(r.stageTotal)+' but the revised contract is '+m(r.revisedContract)+'. ':'')+(r.isOverClaimed?'You have claimed more than the work earned so far. ':'')+(r.cashPosition<0?'Costs to date are ahead of cash received. ':'')+'Retention held to date is about '+m(r.retentionHeld)+'. These are estimates from the figures you entered.'}
+function set(v){var s=v.stages||[];for(var i=0;i<C.MAX_STAGES;i++){var x=s[i]||{};SC.forEach(function(c){$(c[0]+i).value=x[c[3]]==null?'':x[c[3]]})}IDS.forEach(function(k){$(k).value=v[k]==null?'':v[k]});update()}
+$('reset').onclick=function(){set(D)};
+$('clear').onclick=function(){var o={};IDS.forEach(function(k){o[k]=$(k).value});set(o)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

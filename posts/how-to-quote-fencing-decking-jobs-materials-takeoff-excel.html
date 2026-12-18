@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Quote Fencing and Decking Jobs with a Takeoff in Excel</title>
+<meta name="description" content="Quote fencing and decking jobs in Excel: posts, rails, pickets and concrete, deck boards, joists and screws, waste, labour, markup, margin and a jobs log.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-quote-fencing-decking-jobs-materials-takeoff-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Quote Fencing and Decking Jobs with a Takeoff in Excel | JH Labs">
+<meta property="og:description" content="Quote fencing and decking jobs in Excel: posts, rails, pickets and concrete, deck boards, joists and screws, waste, labour, markup, margin and a jobs log.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-quote-fencing-decking-jobs-materials-takeoff-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Quote Fencing and Decking Jobs with a Takeoff in Excel",
+ "description": "Quote fencing and decking jobs in Excel: posts, rails, pickets and concrete, deck boards, joists and screws, waste, labour, markup, margin and a jobs log.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-quote-fencing-decking-jobs-materials-takeoff-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I count posts for a fence with corners and gates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Split the fence into straight runs in a Sections table, work out the bays and posts for each run with =ROUNDUP(Length/Spacing,0)+1, and add them up. Where two runs meet at a corner they share a post, so subtract one for each corner. Each gate usually needs its own posts on both sides, often heavier ones, so list them as a separate line."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I order deck boards in stock lengths?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the board metres by the stock length and round up: with 154 m of board and 5.4 m lengths, =ROUNDUP(154/5.4,0) gives 29 boards. If the deck is longer than one board, plan where the joins fall so each one lands on a joist, and allow a little more waste for the offcuts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I charge labour hourly or by the metre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Most customers want one price, but working out the hours behind it keeps the price honest. In the example 30 m at 2 m an hour is 15 hours, charged at 75 = 1,125, or 37.50 a metre of labour. Tracking actual hours per metre on finished jobs shows whether that rate holds on slopes, rock or tight access."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What markup should I put on fencing materials?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The markup has to cover the time spent ordering, collecting and handling materials and the risk of breakage, as well as profit. In the example a 20% markup on 3,112 of materials and removal adds 622.40. Compare the margin on finished jobs with the quote to see whether your markup leaves the profit you expect."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Quote Fencing and Decking Jobs with a Takeoff in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Fencing and decking quotes are built from counts: posts, rails, pickets and bags of concrete for a fence; boards, joists, bearers and screws for a deck. Count them by hand on the back of a plan and it is easy to drop a post, forget the waste or price the labour from a guess. A small Excel workbook with a Takeoff sheet, a Prices table and a Jobs log turns every quote into the same few formulas, so a new job takes minutes and you can see afterwards whether the quote held up.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/fence-deck-materials-quote-calculator.html">Fence and Deck Materials and Quote Calculator</a> lists the materials for a fence or a deck, with the materials cost, labour hours, quote price, margin and price per metre or square metre.</p></aside>
+
+<h2>The example</h2>
+<p>A 30 m paling fence, 1.8 m high, replacing an old fence of the same length. The figures:</p>
+<table>
+<thead><tr><th>Input</th><th>Value</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td>Run length</td><td>30 m</td><td></td></tr>
+<tr><td>Post spacing</td><td>2.4 m</td><td>35 per post</td></tr>
+<tr><td>Rails per bay</td><td>3</td><td>15 per rail</td></tr>
+<tr><td>Picket width and gap</td><td>90 mm + 10 mm</td><td>4.50 per picket</td></tr>
+<tr><td>Concrete per post</td><td>2 bags</td><td>9 per bag</td></tr>
+<tr><td>Labour</td><td>2 m an hour</td><td>cost 40, charged 75 an hour</td></tr>
+<tr><td>Old fence removal</td><td>30 m</td><td>8 per metre</td></tr>
+</tbody>
+</table>
+<p>Waste on timber is 10% and the markup on materials and removal is 20%.</p>
+
+<h2>Step 1: a Prices table</h2>
+<p>Keep every price in one <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Prices with an Item, Unit and Price column, and look prices up by name rather than typing them into each quote:</p>
+<pre><code>Post price:  =XLOOKUP("Post",Prices[Item],Prices[Price])
+Waste:       =1+WastePct</code></pre>
+<p>When a supplier changes a price you change one cell and every new quote picks it up. See <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a> if your version of Excel does not have XLOOKUP. Name the input cells (Run, PostSpacing, RailsPerBay and so on) so the formulas read like the takeoff they describe.</p>
+
+<h2>Step 2: the fence takeoff</h2>
+<pre><code>Bays:      =ROUNDUP(Run/PostSpacing,0)
+Posts:     =Bays+1
+Rails:     =ROUNDUP(Bays*RailsPerBay*(1+WastePct),0)
+Pickets:   =ROUNDUP(ROUNDUP(Run*1000/(PicketWidth+PicketGap),0)*(1+WastePct),0)
+Concrete:  =ROUNDUP(Posts*BagsPerPost,0)</code></pre>
+<p>30 &divide; 2.4 = 12.5, so there are <strong>13 bays</strong> and <strong>14 posts</strong>. Three rails per bay is 39, or <strong>43 rails</strong> with waste. The pickets cover 100 mm each with the gap, so 30,000 &divide; 100 = 300, or <strong>330 pickets</strong> with waste, and two bags per post is <strong>28 bags</strong>. The run is in metres and the picket in millimetres, which is why the run is multiplied by 1,000; in feet and inches, multiply by 12. <a href="excel-rounding-round-roundup-mround-ceiling.html">ROUNDUP</a> matters here: you cannot buy half a post.</p>
+<h2>Step 3: the deck takeoff</h2>
+<p>For a 5 &times; 4 m deck with 140 mm boards and a 5 mm gap, joists at 450 mm and bearers at 1.8 m, the boards run along the 5 m length:</p>
+<pre><code>Board rows:   =ROUNDUP(Width*1000/(BoardWidth+BoardGap),0)
+Board metres: =Rows*Length*(1+WastePct)
+Joists:       =ROUNDUP(Length*1000/JoistSpacing,0)+1
+Bearers:      =ROUNDUP(Width/BearerSpacing,0)+1
+Screws:       =Rows*Joists*ScrewsPerCrossing</code></pre>
+<p>4,000 &divide; 145 = 27.6, so <strong>28 rows</strong> of boards, 140 m or 154 m with waste. The joists are 5,000 &divide; 450 = 11.1, rounded up to 12 spaces, so <strong>13 joists</strong> of 4 m, and the bearers are 4 &divide; 1.8 = 2.2, rounded up to 3 spaces, so <strong>4 bearers</strong> of 5 m. Every board crosses every joist, so 28 &times; 13 = 364 crossings at two screws is <strong>728 screws</strong>. At 9 a metre for boards, 8 for joists, 14 for bearers and 0.12 a screw, the deck materials cost 2,238.96.</p>
+
+<h2>Step 4: materials cost</h2>
+<p>Put the takeoff in a table with Item, Quantity and Price columns, and total it:</p>
+<pre><code>Line cost:   =[@Quantity]*[@Price]
+Materials:   =SUM(Takeoff[Line cost])</code></pre>
+<p>For the fence: 14 posts at 35 = 490, 43 rails at 15 = 645, 330 pickets at 4.50 = 1,485 and 28 bags at 9 = 252, so materials cost <strong>2,872</strong>. A separate Other line covers gates, hinges, latches and brackets.</p>
+
+<h2>Step 5: labour, removal and the quote</h2>
+<pre><code>Labour hours:  =Run/MetresPerHour
+Job cost:      =Materials+Removal+LabourHours*LabourCost
+Quote:         =(Materials+Removal)*(1+MarkupPct)+LabourHours*ChargeRate
+Margin:        =(Quote-JobCost)/Quote</code></pre>
+<p>At 2 m an hour the fence takes <strong>15 hours</strong>: 600 at the 40 cost rate, charged at 75 = 1,125. Removing 30 m of old fence at 8 a metre is 240. The job costs 2,872 + 240 + 600 = <strong>3,712</strong>. The quote is (2,872 + 240) &times; 1.2 + 1,125 = <strong>4,859.40</strong>, a profit of <strong>1,147.40</strong> and a <strong>23.61%</strong> margin, or <strong>161.98</strong> a metre. For the deck, 20 m2 at 0.8 m2 an hour is 25 hours and the quote is 4,561.75, or 228.09 a m2. Remember that a markup is not a margin: see <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>.</p>
+
+<h2>Step 6: a Jobs log, quoted vs actual</h2>
+<p>Copy each quote to a Jobs table with the client, the date, the metres or square metres, the quote and a status chosen from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> (Quoted, Won, Lost, Done). When a job is done, total what it really used:</p>
+<pre><code>Actual materials: =SUMIFS(Purchases[Amount],Purchases[Job],[@Job])
+Actual hours:     =SUMIFS(Timesheet[Hours],Timesheet[Job],[@Job])
+Actual profit:    =[@Quote]-[@[Actual materials]]-[@[Actual hours]]*LabourCost-[@Removal]</code></pre>
+<p>If the fence took 19 hours instead of 15, the extra 4 hours cost 160 and the profit falls to 987.40. Divide actual metres by actual hours on each job and average them with =AVERAGEIFS(Jobs[Metres per hour],Jobs[Type],"Paling") to set the production rate you quote with next time, by fence type or by ground conditions.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Bays, not posts.</strong> A run needs one more post than it has bays, plus corner and gate posts.</li>
+<li><strong>No waste on cut timber.</strong> Pickets split and boards are cut to length; 5 to 10% is common, more on angled decks.</li>
+<li><strong>Removal left out.</strong> Taking down and disposing of the old fence here adds 240 before markup.</li>
+<li><strong>Labour priced at cost.</strong> Charging labour at what it costs you leaves nothing for vehicles, tools and quoting time.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I count posts for a fence with corners and gates?</h3>
+<p>Split the fence into straight runs in a Sections table, work out the bays and posts for each run with =ROUNDUP(Length/Spacing,0)+1, and add them up. Where two runs meet at a corner they share a post, so subtract one for each corner. Each gate usually needs its own posts on both sides, often heavier ones, so list them as a separate line.</p>
+<h3>How do I order deck boards in stock lengths?</h3>
+<p>Divide the board metres by the stock length and round up: with 154 m of board and 5.4 m lengths, =ROUNDUP(154/5.4,0) gives 29 boards. If the deck is longer than one board, plan where the joins fall so each one lands on a joist, and allow a little more waste for the offcuts.</p>
+<h3>Should I charge labour hourly or by the metre?</h3>
+<p>Most customers want one price, but working out the hours behind it keeps the price honest. In the example 30 m at 2 m an hour is 15 hours, charged at 75 = 1,125, or 37.50 a metre of labour. Tracking actual hours per metre on finished jobs shows whether that rate holds on slopes, rock or tight access.</p>
+<h3>What markup should I put on fencing materials?</h3>
+<p>The markup has to cover the time spent ordering, collecting and handling materials and the risk of breakage, as well as profit. In the example a 20% markup on 3,112 of materials and removal adds 622.40. Compare the margin on finished jobs with the quote to see whether your markup leaves the profit you expect.</p>
+
+<h2>Check a fence or deck quote in seconds</h2>
+<p>For a quick estimate, use the free <a href="../tools/fence-deck-materials-quote-calculator.html">Fence and Deck Materials and Quote Calculator</a>. To keep fencing and decking quotes, materials takeoffs, jobs and profit per job in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="fencing">Fencing &amp; Decking Contractor Quotes, Materials Takeoff &amp; Job Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The fence, deck, rates and prices are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, <a href="how-to-estimate-roofing-jobs-materials-profit-excel.html">how to estimate roofing jobs, materials and profit in Excel</a>, <a href="how-to-estimate-painting-jobs-track-profit-excel.html">how to estimate painting jobs and track profit in Excel</a>, <a href="how-to-track-job-costs-excel-estimate-vs-actual-forecast-margin.html">how to track job costs, estimate vs actual, in Excel</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

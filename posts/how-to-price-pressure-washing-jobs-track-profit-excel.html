@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Pressure Washing Jobs and Track Profit in Excel</title>
+<meta name="description" content="Price pressure washing jobs in Excel: rates by area, length or item, minimum charges, chemicals, crew hours, travel, discounts and revenue per crew hour.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-pressure-washing-jobs-track-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Pressure Washing Jobs and Track Profit in Excel | JH Labs">
+<meta property="og:description" content="Price pressure washing jobs in Excel: rates by area, length or item, minimum charges, chemicals, crew hours, travel, discounts and revenue per crew hour.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-pressure-washing-jobs-track-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Pressure Washing Jobs and Track Profit in Excel",
+ "description": "Price pressure washing jobs in Excel: rates by area, length or item, minimum charges, chemicals, crew hours, travel, discounts and revenue per crew hour.",
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-pressure-washing-jobs-track-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Should I price pressure washing by area or by the hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Customers usually prefer a price by area, length or item, and it rewards a fast crew. Work out the hours behind it anyway: 210 m2 at 70 m2 an hour is 3 hours, so 525 for the house is 175 an hour of washing. If your rate per m2 gives less than your target per hour on a surface, raise the rate or the minimum."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I set production rates for my crew?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Time real jobs. Log the quantity and the hours for each service in the Jobs table and average them with =AVERAGEIFS(Jobs[Per hour],Jobs[Service],\"House wash\"). Production varies with dirt, access, height and surface, so some businesses keep a separate rate for heavy or two-storey work."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track chemical costs per job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out a cost per unit from what a drum costs and how far it goes: a 20 litre drum at 60 that covers 400 m2 at the mix you use is 0.15 a m2. Multiply by the quantity on each job with =SUMPRODUCT(Quote[Quantity],Quote[Chemical]); in the example that is 44.50, or 4.32% of the price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price a regular service plan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start from the one-off price and apply the discount you offer for regular visits. A 10% discount on a 1,145 job is 114.50, leaving 1,030.50. Check that the discounted job still beats your target revenue per crew hour: here 164.88 an hour against a 120 target, so the plan still leaves room."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Pressure Washing Jobs and Track Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-18">18 December 2026</time></p>
+<p>Pressure washing looks simple to price: so much a square metre for a house, so much for a driveway. The profit, though, depends on how fast the crew cleans each surface, how much chemical it uses, how far you drive and how often a small job falls below your minimum. An Excel workbook with a Price list, a Quote sheet and a Jobs log keeps the rates in one place, turns them into crew hours and shows which services and customers really pay.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/pressure-washing-price-job-profit-calculator.html">Pressure Washing Price and Job Profit Calculator</a> prices up to 4 services with minimums, chemicals, crew hours, travel and a discount, and shows the profit, margin and revenue per crew hour.</p></aside>
+
+<h2>The example</h2>
+<p>A house wash with a driveway, gutter faces and bins, for a customer on a regular service plan:</p>
+<table>
+<thead><tr><th>Service</th><th>Quantity</th><th>Rate</th><th>Minimum</th><th>Per hour</th><th>Chemical per unit</th></tr></thead>
+<tbody>
+<tr><td>House wash</td><td>210 m2</td><td>2.50</td><td>250</td><td>70 m2</td><td>0.15</td></tr>
+<tr><td>Driveway</td><td>80 m2</td><td>4.00</td><td>150</td><td>40 m2</td><td>0.10</td></tr>
+<tr><td>Fascia and gutter faces</td><td>40 m</td><td>3.00</td><td>150</td><td>40 m</td><td>0.05</td></tr>
+<tr><td>Bin clean</td><td>3 each</td><td>10.00</td><td>0</td><td>12</td><td>1.00</td></tr>
+</tbody>
+</table>
+<p>Add-ons are charged at 120 and use 25 of materials. The customer gets a 10% recurring discount. Two people work the job at 32 an hour each, and the site is 30 km away at 0.85 a km.</p>
+
+<h2>Step 1: a Price list</h2>
+<p>Keep each service in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Services with the unit, rate, minimum, production per person-hour and chemical cost per unit. The quote then only needs the service name and quantity, and looks the rest up:</p>
+<pre><code>Rate:        =XLOOKUP([@Service],Services[Service],Services[Rate])
+Minimum:     =XLOOKUP([@Service],Services[Service],Services[Minimum])
+Production:  =XLOOKUP([@Service],Services[Service],Services[Per hour])</code></pre>
+<p>A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on the Service column keeps the names matching the price list.</p>
+
+<h2>Step 2: price each line with a minimum</h2>
+<pre><code>Line price:  =MAX([@Quantity]*[@Rate],[@Minimum])
+Services:    =SUM(Quote[Line price])</code></pre>
+<p>The house wash is 210 &times; 2.50 = <strong>525</strong> and the driveway 80 &times; 4 = <strong>320</strong>. The gutter faces are 40 &times; 3 = 120, below the 150 minimum, so the line is <strong>150</strong>. Three bins at 10 are 30. The services come to <strong>1,025</strong>. A minimum charge exists because a small job still needs the set-up, the hoses and the drive; MAX applies it in one formula.</p>
+
+<h2>Step 3: discount and job price</h2>
+<pre><code>Subtotal:   =Services+AddOns
+Discount:   =Subtotal*DiscountPct
+Job price:  =Subtotal-Discount</code></pre>
+<p>With 120 of add-ons the subtotal is 1,145, the 10% discount is 114.50 and the job price is <strong>1,030.50</strong> before any tax. Every unit of discount comes straight off the profit, so record it as its own line rather than lowering the rates.</p>
+
+<h2>Step 4: crew hours and job cost</h2>
+<pre><code>Line hours:  =[@Quantity]/[@Production]
+Crew hours:  =SUM(Quote[Line hours])
+On site:     =CrewHours/Crew
+Chemicals:   =SUMPRODUCT(Quote[Quantity],Quote[Chemical])
+Job cost:    =CrewHours*PayRate+Chemicals+AddOnCost+Distance*VehicleCost</code></pre>
+<p>The house takes 210 &divide; 70 = 3 hours, the driveway 2, the gutter faces 1 and the bins 0.25: <strong>6.25 crew hours</strong>, or about 3.13 hours on site for two people. Crew pay is 6.25 &times; 32 = 200, chemicals are 31.50 + 8 + 2 + 3 = 44.50, add-on materials 25 and travel 30 &times; 0.85 = 25.50, so the job costs <strong>295</strong>.</p>
+
+<h2>Step 5: profit, margin and revenue per crew hour</h2>
+<pre><code>Profit:            =JobPrice-JobCost
+Margin:            =Profit/JobPrice
+Revenue per hour:  =JobPrice/CrewHours
+Target price:      =TargetRate*CrewHours</code></pre>
+<p>The profit is <strong>735.50</strong>, a <strong>71.37%</strong> margin before overheads, and the job earns <strong>164.88</strong> a crew hour. If you aim for 120 a crew hour, the job needs 120 &times; 6.25 = <strong>750</strong>, so this price has 280.50 of room. The margin looks high because the equipment, insurance, marketing and vehicle ownership costs are not in the job cost; they are paid for out of that margin. Revenue per crew hour is the better figure to compare jobs with, since it shows what each hour of the crew's time brings in.</p>
+
+<h2>Step 6: a Jobs log</h2>
+<p>Copy each finished quote to a Jobs table with the date, customer, suburb, job price, crew hours, job cost and whether it is a one-off or a regular service. Then summarise it:</p>
+<pre><code>Revenue this month:  =SUMIFS(Jobs[Price],Jobs[Date],"&gt;="&amp;Start,Jobs[Date],"&lt;"&amp;EDATE(Start,1))
+Hours this month:    =SUMIFS(Jobs[Crew hours],Jobs[Date],"&gt;="&amp;Start,Jobs[Date],"&lt;"&amp;EDATE(Start,1))
+Regular jobs:        =COUNTIFS(Jobs[Type],"Regular")</code></pre>
+<p>Dividing the month's revenue by its crew hours gives the month's revenue per crew hour, and the same split by service shows which work is worth chasing. Record the real time on site as well as the quoted hours: if the house wash takes 4 hours instead of 3, its production rate is 52.5 m2 an hour, not 70, and the price list needs updating. The <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS examples</a> show more ways to slice the log.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>No minimum charge.</strong> A 120 gutter job that takes an hour plus travel rarely pays.</li>
+<li><strong>Production rates from a good day.</strong> Use the average of recent jobs, not the best one.</li>
+<li><strong>Forgetting chemicals and travel.</strong> Here they add 70, nearly a quarter of the job cost.</li>
+<li><strong>Discounting the rates instead of the job.</strong> A separate discount line shows what regular customers really cost you.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Should I price pressure washing by area or by the hour?</h3>
+<p>Customers usually prefer a price by area, length or item, and it rewards a fast crew. Work out the hours behind it anyway: 210 m2 at 70 m2 an hour is 3 hours, so 525 for the house is 175 an hour of washing. If your rate per m2 gives less than your target per hour on a surface, raise the rate or the minimum.</p>
+<h3>How do I set production rates for my crew?</h3>
+<p>Time real jobs. Log the quantity and the hours for each service in the Jobs table and average them with =AVERAGEIFS(Jobs[Per hour],Jobs[Service],"House wash"). Production varies with dirt, access, height and surface, so some businesses keep a separate rate for heavy or two-storey work.</p>
+<h3>How do I track chemical costs per job?</h3>
+<p>Work out a cost per unit from what a drum costs and how far it goes: a 20 litre drum at 60 that covers 400 m2 at the mix you use is 0.15 a m2. Multiply by the quantity on each job with =SUMPRODUCT(Quote[Quantity],Quote[Chemical]); in the example that is 44.50, or 4.32% of the price.</p>
+<h3>How do I price a regular service plan?</h3>
+<p>Start from the one-off price and apply the discount you offer for regular visits. A 10% discount on a 1,145 job is 114.50, leaving 1,030.50. Check that the discounted job still beats your target revenue per crew hour: here 164.88 an hour against a 120 target, so the plan still leaves room.</p>
+
+<h2>Check a pressure washing price in seconds</h2>
+<p>For a quick estimate, use the free <a href="../tools/pressure-washing-price-job-profit-calculator.html">Pressure Washing Price and Job Profit Calculator</a>. To keep pressure washing price lists, quotes, jobs, crew hours, chemical costs and profit per job in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="pwash">Pressure Washing &amp; Exterior Cleaning Jobs, Pricing and Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The job, rates and costs are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-a-cleaning-job-excel-hours-rates-margin.html">how to price a cleaning job in Excel</a>, <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">how to price lawn mowing jobs and plan routes in Excel</a>, <a href="how-to-track-car-wash-revenue-memberships-chemical-costs-excel.html">how to track car wash revenue and chemical costs in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, the <a href="../tools/cleaning-job-price-calculator.html">cleaning job price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
