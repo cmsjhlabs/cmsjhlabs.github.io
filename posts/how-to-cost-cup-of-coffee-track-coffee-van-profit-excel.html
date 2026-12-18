@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost a Cup of Coffee and Track Coffee Van Profit in Excel</title>
+<meta name="description" content="Cost a cup of coffee in Excel: beans, milk, syrup, cups, wastage, card and site fees, margin per cup, a target price, daily profit by site and break-even cups.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-cup-of-coffee-track-coffee-van-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost a Cup of Coffee and Track Coffee Van Profit in Excel | JH Labs">
+<meta property="og:description" content="Cost a cup of coffee in Excel: beans, milk, syrup, cups, wastage, card and site fees, margin per cup, a target price, daily profit by site and break-even cups.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-cup-of-coffee-track-coffee-van-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost a Cup of Coffee and Track Coffee Van Profit in Excel",
+ "description": "Cost a cup of coffee in Excel: beans, milk, syrup, cups, wastage, card and site fees, margin per cup, a target price, daily profit by site and break-even cups.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-cup-of-coffee-track-coffee-van-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I cost a cup of coffee in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Drinks table with grams of coffee, ml of milk, syrup and packaging per drink, then multiply by your bean and milk prices. In the example 0.72 + 0.40 + 0.08 + 0.06 wastage + 0.20 packaging = 1.46, plus a 0.10 card fee on a 5.00 price: 1.56 a cup."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate the margin on a coffee?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Margin per cup is =Price-CostPerCup and margin % is =Margin/Price. At 5.00 with a 1.56 cost the margin is 3.44, or 68.80% of the price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare sites for a coffee van?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log each trading day with the site, cups sold, sales and the site fee, then use SUMIFS or a pivot table for profit per day by site. A busy site with a high fee can earn less than a quieter one with a low fee."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many cups a day does a coffee van need to sell?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the fixed costs for the day by the margin per cup and round up: =ROUNDUP((SiteFee+OtherDaily)/Margin,0). With 220 of fixed costs and a 3.44 margin that is 64 cups."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost a Cup of Coffee and Track Coffee Van Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Coffee looks like a high-margin product, and per cup it often is. But a coffee van or cart also pays for a site, fuel, gas, staff and card fees, and those costs decide whether a day is worth it. A small Excel workbook costs every drink on your menu, works out a price for the margin you want, and logs each trading day so you can see which sites actually make money.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/coffee-cup-cost-price-calculator.html">Coffee Cup Cost and Price Calculator</a> works out the cost per cup, margin, the price for a target margin, daily profit after the site fee and break-even cups per day.</p></aside>
+
+<h2>The example</h2>
+<p>A double-shot milk coffee sold from a van at a weekday site. The figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Coffee</td><td>9 g a shot, 2 shots, beans at 40 a kg</td></tr>
+<tr><td>Milk and extras</td><td>250 ml at 1.60 a litre; syrup and extras average 0.08 a cup</td></tr>
+<tr><td>Packaging</td><td>cup 0.12, lid 0.05, sleeve 0.03</td></tr>
+<tr><td>Wastage and fees</td><td>5% of ingredients; card fee 2% of the price</td></tr>
+<tr><td>Price and day</td><td>5.00 a cup, 150 cups a day</td></tr>
+<tr><td>Site and running costs</td><td>site fee 120 a day (or 10% of sales); staff, fuel and gas 100 a day; target margin 70%</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the prices that change on a Settings sheet and name each cell: BeanKg, MilkL, Cup, Lid, Sleeve, Waste, CardFee and TargetMargin. When your roaster or dairy puts prices up, you change one cell and every drink re-costs itself. Keep the prices without sales tax so that costs and prices compare like with like.</p>
+
+<h2>Step 2: a Drinks table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Drinks with one row per drink and size: Drink, Grams, Milk ml, Syrup, Sleeve (Yes or No) and Price. Then add the cost columns:</p>
+<pre><code>Beans:       =[@Grams]*BeanKg/1000
+Milk:        =[@[Milk ml]]*MilkL/1000
+Ingredients: =[@Beans]+[@Milk]+[@Syrup]
+Wastage:     =[@Ingredients]*Waste
+Packaging:   =Cup+Lid+IF([@Sleeve]="Yes",Sleeve,0)
+Base cost:   =ROUND([@Ingredients]+[@Wastage]+[@Packaging],2)</code></pre>
+<p>For the example, 18 g of beans at 40 a kg is 18 &times; 40 &divide; 1,000 = <strong>0.72</strong>, and 250 ml of milk at 1.60 a litre is <strong>0.40</strong>. With 0.08 of syrup the ingredients are 1.20, wastage adds 0.06, and the cup, lid and sleeve add 0.20, so the <strong>base cost is 1.46</strong>. A short black uses no milk, so it costs far less; a large oat milk drink costs more. Costing every size separately shows which drinks carry the business.</p>
+<p>Wastage covers dialling in the grinder each morning, milk left in the jug, spilt or remade drinks and beans past their best. Weigh it for a week or two instead of guessing: 5% is a reasonable start for a busy van, but a quiet site with lots of steamed milk thrown out can be much higher.</p>
+
+<h2>Step 3: card fees and margin per cup</h2>
+<p>The card fee is a percentage of the price, so add it per drink:</p>
+<pre><code>Card fee:  =[@Price]*CardFee
+Cost:      =[@[Base cost]]+[@[Card fee]]
+Margin:    =[@Price]-[@Cost]
+Margin %:  =IFERROR([@Margin]/[@Price],0)</code></pre>
+<p>At 5.00 the card fee is 0.10, so the <strong>cost per cup is 1.56</strong> and the <strong>margin is 3.44</strong>, or <strong>68.80%</strong> of the price. If most of your customers pay cash, use a blended card fee, such as 2% &times; 80% card sales = 1.6%. Format Margin % as a percentage and use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to flag any drink below your target.</p>
+
+<h2>Step 4: the price for a target margin</h2>
+<p>Because the card fee grows with the price, the target price formula takes it out along with the margin:</p>
+<pre><code>Target price: =ROUND([@[Base cost]]/(1-TargetMargin-CardFee),2)</code></pre>
+<p>For a 70% margin: 1.46 &divide; (1 &minus; 0.70 &minus; 0.02) = 1.46 &divide; 0.28 = <strong>5.21</strong>. That is 0.21 above the current price, so the example is a little under target. Many vans round to a neat menu price and accept a slightly lower margin on the most popular drink. <a href="markup-vs-margin-difference-formula.html">Margin is not markup</a>: a 70% margin on 1.46 is not 1.46 &times; 1.7.</p>
+
+<h2>Step 5: a Days log</h2>
+<p>Each trading day gets one row in a Days table: Date, Site, Cups, Sales, Site fee type, Site fee, Other costs (staff, fuel, gas, ice) and Notes. Choose the site from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> so the names stay consistent. If your till exports sales by drink, total the cost of each drink with a Sales table and SUMIFS; otherwise use an average cost per cup.</p>
+<pre><code>Cup costs: =[@Cups]*AvgCost
+Site fee:  =IF([@[Fee type]]="Percent",[@Sales]*SitePct,[@[Fee per day]])
+Profit:    =[@Sales]-[@[Cup costs]]-[@[Site fee]]-[@[Other costs]]</code></pre>
+<p>On the example day, 150 cups at 5.00 bring in <strong>750</strong>. Cup costs are 150 &times; 1.56 = 234, the site fee is 120 and other costs are 100, so the <strong>daily profit is 296</strong>. At a site that charges 10% of sales instead, the fee is 75 and the profit 341. Count your own hours in Other costs if you pay yourself a wage, or compare the profit with the hours you worked.</p>
+
+<h2>Step 6: break-even cups per day</h2>
+<pre><code>Per cup after %: =Margin-IF(FeeType="Percent",Price*SitePct,0)
+Fixed per day:   =IF(FeeType="Percent",0,SiteFee)+OtherDaily
+Break-even:      =ROUNDUP(FixedPerDay/PerCupAfterPct,0)</code></pre>
+<p>With a fixed 120 site fee, the 220 of fixed costs need 220 &divide; 3.44 = 63.95, so <strong>64 cups a day</strong>. With a 10% fee, each cup leaves 3.44 &minus; 0.50 = 2.94, and only the 100 of other costs are fixed: 100 &divide; 2.94 rounds up to <strong>35 cups</strong>. A percentage fee is easier on a slow day, and a fixed fee is cheaper on a busy one: here the fixed fee costs less once you sell more than 120 &divide; 0.50 = 240 cups.</p>
+
+<h2>Step 7: compare sites and months</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on the Days table with Site in rows and Average of Profit and Average of Cups in values shows which sites are worth the fee. Add the month to see seasonal swings: an office park can be strong in winter and empty in January, while a beach car park does the opposite. A summary such as <code>=AVERAGEIFS(Days[Profit],Days[Site],A2)</code> next to each site name keeps the comparison on a dashboard sheet. Check your till total against the cash and card takings each day; <a href="how-to-do-daily-cash-up-till-reconciliation-excel.html">how to do a daily cash-up in Excel</a> shows how.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing only the beans.</strong> Milk and packaging often cost more than the coffee.</li>
+<li><strong>Ignoring wastage.</strong> Dialling in, remakes and leftover milk add up every day.</li>
+<li><strong>Judging a site by sales.</strong> A high site fee can eat a busy day&#39;s profit.</li>
+<li><strong>Old prices.</strong> Update bean and milk prices on the Settings sheet whenever they change.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I cost a cup of coffee in Excel?</h3>
+<p>Keep a Drinks table with grams of coffee, ml of milk, syrup and packaging per drink, then multiply by your bean and milk prices. In the example 0.72 + 0.40 + 0.08 + 0.06 wastage + 0.20 packaging = 1.46, plus a 0.10 card fee on a 5.00 price: 1.56 a cup.</p>
+<h3>How do I calculate the margin on a coffee?</h3>
+<p>Margin per cup is =Price-CostPerCup and margin % is =Margin/Price. At 5.00 with a 1.56 cost the margin is 3.44, or 68.80% of the price.</p>
+<h3>How do I compare sites for a coffee van?</h3>
+<p>Log each trading day with the site, cups sold, sales and the site fee, then use SUMIFS or a pivot table for profit per day by site. A busy site with a high fee can earn less than a quieter one with a low fee.</p>
+<h3>How many cups a day does a coffee van need to sell?</h3>
+<p>Divide the fixed costs for the day by the margin per cup and round up: =ROUNDUP((SiteFee+OtherDaily)/Margin,0). With 220 of fixed costs and a 3.44 margin that is 64 cups.</p>
+
+<h2>Cost a cup in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/coffee-cup-cost-price-calculator.html">Coffee Cup Cost and Price Calculator</a>. To log daily sales by site, cup costings and profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="coffee">Coffee Van &amp; Coffee Cart Sales, Cup Costing &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-food-truck-sales-event-profit-excel.html">how to track food truck sales and event profit in Excel</a>, <a href="how-to-track-market-stall-craft-fair-sales-excel.html">how to track market stall sales in Excel</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">how to cost recipes in Excel</a>, <a href="food-cost-percentage-formula-menu-price.html">the food cost percentage formula</a>, the <a href="../tools/food-truck-event-profit-calculator.html">food truck event profit calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

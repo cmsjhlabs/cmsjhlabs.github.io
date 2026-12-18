@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Alterations and Track Tailoring Orders in Excel</title>
+<meta name="description" content="Price alterations in Excel from standard minutes, a target hourly rate, overheads, rush and fittings, then track orders, due dates and your real hourly rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-alterations-track-tailoring-orders-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Alterations and Track Tailoring Orders in Excel | JH Labs">
+<meta property="og:description" content="Price alterations in Excel from standard minutes, a target hourly rate, overheads, rush and fittings, then track orders, due dates and your real hourly rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-alterations-track-tailoring-orders-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Alterations and Track Tailoring Orders in Excel",
+ "description": "Price alterations in Excel from standard minutes, a target hourly rate, overheads, rush and fittings, then track orders, due dates and your real hourly rate.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-alterations-track-tailoring-orders-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I set alteration prices in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give every service a standard time, then price it at =ROUND([@Minutes]/60*TargetRate/(1-Overhead),2)+[@Materials]. A 30-minute hem at a 45 target with 15% overheads and 0.50 of materials is 26.97."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I check my hourly rate on an order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract materials and overheads from the price and divide by the hours, fittings included. In the example (226.40 - 8 - 32.76) / 4.5833 = 40.50 an hour against a 45 target."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the price that meets my target rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use =[@Hours]*TargetRate/(1-Overhead)+[@Materials]. For 4 h 35 min at 45 with 15% overheads and 8 of materials it is 250.65, 24.25 more than the order was priced at."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I keep track of due dates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give every order a Due date and a Status, then use =[@Due]-TODAY() for days left and conditional formatting to flag orders due within 2 days that are not Ready yet."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Alterations and Track Tailoring Orders in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Alterations are priced by the job, but they are paid for with your time. A hem, a zip and a pair of sleeves each look cheap on their own, and fittings, unpicking and pressing are easy to forget. A small Excel workbook turns standard times into a price list, prices every order the same way, and tells you whether each order actually pays the hourly rate you are aiming for.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/alterations-price-calculator.html">Alterations Price Calculator</a> works out the order price, time needed, effective hourly rate and the price for your target rate.</p></aside>
+
+<h2>The example</h2>
+<p>A customer brings in four jobs and wants them back by the weekend. The figures:</p>
+<table>
+<thead><tr><th>Service</th><th>Qty</th><th>Minutes each</th><th>Price each</th><th>Materials each</th></tr></thead>
+<tbody>
+<tr><td>Trouser hems</td><td>2</td><td>30</td><td>22</td><td>0.50</td></tr>
+<tr><td>Take in dress side seams</td><td>1</td><td>75</td><td>55</td><td>1</td></tr>
+<tr><td>Replace jacket zip</td><td>1</td><td>50</td><td>38</td><td>6</td></tr>
+<tr><td>Shorten jacket sleeves</td><td>1</td><td>60</td><td>45</td><td>0</td></tr>
+</tbody>
+</table>
+<p>The target is 45 an hour, overheads (rent, machine servicing, thread, power and card fees) run at 15% of what you charge for labour, the rush surcharge is 20%, and there are 2 fittings of 15 minutes.</p>
+
+<h2>Step 1: a Services price list</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Services with Service, Category (hems, seams, zips, sleeves, repairs), Minutes, Price and Materials. Minutes are your own average for a standard garment; time yourself on a few jobs before you trust them. Put TargetRate (45) and Overhead (15%) on a Settings sheet as named cells, then add a column for the price each service should have:</p>
+<pre><code>Target price: =ROUND([@Minutes]/60*TargetRate/(1-Overhead),2)+[@Materials]
+Gap:          =[@Price]-[@[Target price]]</code></pre>
+<p>A 30-minute hem should be 0.5 &times; 45 &divide; 0.85 = 26.47, plus 0.50 of materials: <strong>26.97</strong>. The side seams should be 67.18, the zip 50.12 and the sleeves 52.94. Every service in the example list is priced below its target; the gap column shows by how much, so you can raise prices one at a time.</p>
+<p>Customers like round prices, so you can show a rounded list price next to the target with <code>=CEILING([@[Target price]],1)</code>, which turns 26.97 into 27. Keep a separate line for each garment type where the time really differs: a jeans hem with the original hem kept takes longer than a plain trouser hem, and a lined skirt longer than an unlined one. A price list with honest times is the base for every quote you give at the counter.</p>
+
+<h2>Step 2: Orders and order lines</h2>
+<p>One row per order in an Orders table: Order ID, Customer, Received, Due, Rush (Yes or No), Fittings, Status and Paid. An OrderLines table has one row per service, with the service picked from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> and the details looked up:</p>
+<pre><code>Minutes:   =[@Qty]*XLOOKUP([@Service],Services[Service],Services[Minutes])
+Services:  =[@Qty]*XLOOKUP([@Service],Services[Service],Services[Price])
+Materials: =[@Qty]*XLOOKUP([@Service],Services[Service],Services[Materials])</code></pre>
+<p>Back in Orders, add the lines up with <code>=SUMIFS(OrderLines[Services],OrderLines[Order ID],[@[Order ID]])</code>, and the same for Minutes and Materials. The example comes to <strong>182 of services</strong>, 8 of materials and 245 minutes of sewing.</p>
+
+<h2>Step 3: rush and the order price</h2>
+<pre><code>Rush:  =IF([@Rush]="Yes",[@Services]*RushPct,0)
+Price: =[@Services]+[@Rush]+[@Materials]</code></pre>
+<p>The rush surcharge only applies to the services, not the materials: 182 &times; 20% = 36.40. The <strong>order price is 182 + 36.40 + 8 = 226.40</strong>. Write it on the ticket when the customer drops the garments off, so there is no surprise at collection.</p>
+
+<h2>Step 4: time and effective hourly rate</h2>
+<pre><code>Total minutes: =[@Minutes]+[@Fittings]*FitMinutes
+Hours:         =[@[Total minutes]]/60
+Overheads:     =([@Price]-[@Materials])*Overhead
+Earnings:      =[@Price]-[@Materials]-[@Overheads]
+Rate:          =IFERROR([@Earnings]/[@Hours],0)</code></pre>
+<p>The fittings add 30 minutes, so the order takes 275 minutes, <strong>4 h 35 min</strong>. Overheads are 218.40 &times; 15% = 32.76, leaving <strong>185.64 for your time</strong>. That is <strong>40.50 an hour</strong>, 4.50 below the target. Without the rush surcharge the order would be 190 and the rate only 33.75: the surcharge is doing a lot of work. Leaving the fittings out would show 45.46, which looks fine but is not what you earn.</p>
+
+<h2>Step 5: the price for your target rate</h2>
+<pre><code>Target price: =[@Hours]*TargetRate/(1-Overhead)+[@Materials]
+Shortfall:    =[@[Target price]]-[@Price]</code></pre>
+<p>4.5833 hours &times; 45 &divide; 0.85 = 242.65, plus 8 of materials: <strong>250.65</strong>, which is 24.25 more than the order. Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour orders red when Rate is below TargetRate. If the same services keep showing up red, update the price list from Step 1 rather than haggling order by order.</p>
+
+<h2>Step 6: due dates and status</h2>
+<p>Statuses such as Received, Pinned, In work, Ready and Collected show where each garment is. Two formulas keep the week under control:</p>
+<pre><code>Days left: =IF([@Status]="Collected","",[@Due]-TODAY())
+Ready, not collected: =COUNTIFS(Orders[Status],"Ready")</code></pre>
+<p>Flag orders with 2 or fewer days left that are not Ready, and phone customers whose garments have waited more than two weeks. Add a Deposit column for bridal and formal work, and a Balance column of <code>=[@Price]-[@Deposit]</code>.</p>
+
+<h2>Step 7: monthly totals and actual time</h2>
+<p>Add an Actual minutes column and time the work now and then. Compare <code>=[@[Actual minutes]]-[@[Total minutes]]</code> to see which services run over. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by month and category shows revenue, hours and the average rate, so you can see whether hems, zips or formal work pay best.</p>
+<p>The same pivot table, filtered to orders below the target rate, shows which customers or garment types keep pulling the average down. It is usually a small number of services that were priced years ago and never updated.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out fittings.</strong> Pinning and fitting time is part of the job.</li>
+<li><strong>Surcharging materials.</strong> Keep materials at cost, or mark them up openly.</li>
+<li><strong>Guessing minutes.</strong> Time a few jobs; tricky fabrics and linings take longer.</li>
+<li><strong>Never reviewing the price list.</strong> Check the gap column every few months.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I set alteration prices in Excel?</h3>
+<p>Give every service a standard time, then price it at =ROUND([@Minutes]/60*TargetRate/(1-Overhead),2)+[@Materials]. A 30-minute hem at a 45 target with 15% overheads and 0.50 of materials is 26.97.</p>
+<h3>How do I check my hourly rate on an order?</h3>
+<p>Subtract materials and overheads from the price and divide by the hours, fittings included. In the example (226.40 - 8 - 32.76) / 4.5833 = 40.50 an hour against a 45 target.</p>
+<h3>How do I find the price that meets my target rate?</h3>
+<p>Use =[@Hours]*TargetRate/(1-Overhead)+[@Materials]. For 4 h 35 min at 45 with 15% overheads and 8 of materials it is 250.65, 24.25 more than the order was priced at.</p>
+<h3>How do I keep track of due dates?</h3>
+<p>Give every order a Due date and a Status, then use =[@Due]-TODAY() for days left and conditional formatting to flag orders due within 2 days that are not Ready yet.</p>
+
+<h2>Price an order in seconds</h2>
+<p>For a quick check at the counter, use the free <a href="../tools/alterations-price-calculator.html">Alterations Price Calculator</a>. To keep a price list, orders, due dates, fittings and profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="alter">Alterations &amp; Tailoring Orders, Pricing &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and times are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="hourly-to-salary-conversion-formula.html">the hourly to salary formula</a>, <a href="freelance-income-tax-set-aside-excel.html">how to set aside tax on freelance income</a>, the <a href="../tools/handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

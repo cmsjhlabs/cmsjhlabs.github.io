@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alterations Price Calculator: Order Price and Hourly Rate</title>
+<meta name="description" content="Free alterations price calculator: up to 6 services with minutes, price and materials, rush and fittings give the order price, time and effective hourly rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/alterations-price-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Alterations Price Calculator: Order Price and Hourly Rate (Free) | JH Labs">
+<meta property="og:description" content="Free alterations price calculator: up to 6 services with minutes, price and materials, rush and fittings give the order price, time and effective hourly rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/alterations-price-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Alterations Price Calculator: Order Price and Hourly Rate",
+ "url": "https://cmsjhlabs.github.io/tools/alterations-price-calculator.html",
+ "description": "Free alterations price calculator: up to 6 services with minutes, price and materials, rush and fittings give the order price, time and effective hourly rate.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out a price for an alteration?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Time it: standard minutes for the job, divided by 60, times your target hourly rate, grossed up for overheads, plus materials. A 30-minute hem at a 45 target with 15% overheads is 0.5 x 45 / 0.85 = 26.47, plus 0.50 of thread and tape: 26.97."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is my effective hourly rate on an order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the price, remove materials and overheads, and divide by every hour the order takes, including fittings. In the example 226.40 - 8 - 32.76 = 185.64 over 4 h 35 min is 40.50 an hour, 4.50 below a 45 target."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much should I charge for a rush alteration?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many tailors add 20 to 50% to the service price for jobs that jump the queue, and leave materials at cost. A 20% rush on 182 of services adds 36.40 to the example order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should fittings be included in the price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fittings take your time even when you do not charge for them separately, so count them. Two 15-minute fittings add 30 minutes to the example, and without them the effective rate would be 45.46 instead of 40.50."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Alterations Price Calculator: Order Price and Hourly Rate</h1>
+<p>Price an alterations or tailoring order and check what it pays you per hour. Enter up to 6 services with the quantity, standard minutes, your price and materials for each, your target hourly rate, overheads as a % of what you charge, a rush surcharge and the fittings. The calculator shows the price per line and the order total, the time needed, your earnings after materials and overheads, the effective hourly rate against your target, and the price that would meet the target. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Alterations price calculator">
+<h3>1. Services</h3>
+<p class="meta">Up to 6 services with the quantity, standard minutes each, your price each and materials each (thread, zips, tape, buttons). Leave a row empty to skip it.</p>
+<div class="rows"><table id="lines"><thead><tr><th>Service</th><th>Qty</th><th>Minutes each</th><th>Price each</th><th>Materials each</th><th>Line price</th></tr></thead><tbody></tbody></table></div>
+<h3>2. Your rate, overheads, rush and fittings</h3>
+<div class="grid2">
+<div><label for="targetRate">Target hourly rate</label><input id="targetRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="overheadPct">Overheads (% of what you charge for labour)</label><input id="overheadPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="rushPct">Rush surcharge (% of services, 0 if none)</label><input id="rushPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fittings">Fittings</label><input id="fittings" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="fittingMinutes">Minutes per fitting</label><input id="fittingMinutes" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTotal">-</b><span id="lTotal">Order price</span></div>
+<div><b id="oTime">-</b><span id="lTime">Time needed</span></div>
+<div><b id="oEarn">-</b><span id="lEarn">Earnings for your time</span></div>
+<div><b id="oEff">-</b><span id="lEff">Effective hourly rate</span></div>
+<div><b id="oTarget">-</b><span id="lTarget">Price for your target rate</span></div>
+</div>
+<div class="rows"><table id="atbl"><thead><tr><th>Line</th><th>Detail</th><th>Price</th><th>Rate per hour</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Services</strong> = qty &times; price each, added up. <strong>Rush surcharge</strong> = services &times; rush % (materials are not surcharged). <strong>Materials</strong> = qty &times; materials each.</li>
+<li><strong>Line price</strong> = qty &times; price &times; (1 + rush %) + materials. <strong>Order price</strong> = services + rush surcharge + materials.</li>
+<li><strong>Time needed</strong> = qty &times; standard minutes for every line + fittings &times; minutes per fitting.</li>
+<li><strong>Overheads</strong> = (order price &minus; materials) &times; overhead %. <strong>Earnings for your time</strong> = order price &minus; materials &minus; overheads; <strong>effective hourly rate</strong> = earnings &divide; hours.</li>
+<li><strong>Price for your target rate</strong> = hours &times; target rate &divide; (1 &minus; overhead %) + materials.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A customer brings 2 pairs of trousers to hem (22 each, 30 minutes, 0.50 of materials), a dress to take in at the side seams (55, 75 minutes, 1 of materials), a jacket zip to replace (38, 50 minutes, a 6 zip) and jacket sleeves to shorten (45, 60 minutes). Services come to <strong>182</strong> and materials to 8. They need it by the weekend, so a 20% rush surcharge adds 36.40: the <strong>order price is 226.40</strong>. The sewing takes 245 minutes and 2 fittings of 15 minutes add 30, so the order needs <strong>4 h 35 min</strong>. Overheads at 15% of the 218.40 labour charge are 32.76, leaving <strong>185.64 for your time</strong>: an <strong>effective rate of 40.50 an hour</strong>, 4.50 below a 45 target. To earn 45 an hour the order would need to be <strong>250.65</strong>, 24.25 more. Without the rush surcharge the order is 190 and the rate falls to 33.75.</p>
+<p class="meta">This is an estimate for pricing orders, not financial or tax advice. Standard minutes are your own averages: difficult fabrics, linings and beading take longer. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To keep a price list and log every order, fitting and due date, read <a href="../posts/how-to-price-alterations-track-tailoring-orders-excel.html">how to price alterations and track tailoring orders in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out a price for an alteration?</h3>
+<p>Time it: standard minutes for the job, divided by 60, times your target hourly rate, grossed up for overheads, plus materials. A 30-minute hem at a 45 target with 15% overheads is 0.5 x 45 / 0.85 = 26.47, plus 0.50 of thread and tape: 26.97.</p>
+<h3>What is my effective hourly rate on an order?</h3>
+<p>Take the price, remove materials and overheads, and divide by every hour the order takes, including fittings. In the example 226.40 - 8 - 32.76 = 185.64 over 4 h 35 min is 40.50 an hour, 4.50 below a 45 target.</p>
+<h3>How much should I charge for a rush alteration?</h3>
+<p>Many tailors add 20 to 50% to the service price for jobs that jump the queue, and leave materials at cost. A 20% rush on 182 of services adds 36.40 to the example order.</p>
+<h3>Should fittings be included in the price?</h3>
+<p>Fittings take your time even when you do not charge for them separately, so count them. Two 15-minute fittings add 30 minutes to the example, and without them the effective rate would be 45.46 instead of 40.50.</p>
+<p>To track orders, due dates, fittings, prices and profit in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="alter">Alterations &amp; Tailoring Orders, Pricing &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-price-alterations-track-tailoring-orders-excel.html">how to price alterations and track tailoring orders in Excel</a>, the <a href="handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, the <a href="freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, <a href="../posts/how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="../posts/hourly-to-salary-conversion-formula.html">the hourly to salary formula</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="alter-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=AlterCalc,D=C.DEFAULTS,IDS=['targetRate','overheadPct','rushPct','fittings','fittingMinutes'],OUT=['oTotal','oTime','oEarn','oEff','oTarget'];
+var LBL={lines:'the services (enter at least one)',targetRate:'the target hourly rate (above 0)',overheadPct:'the overheads (0 to under 100%)',rushPct:'the rush surcharge (0 to 300%)',fittings:'the fittings (a whole number, 0 to 20)',fittingMinutes:'the minutes per fitting'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+(function(){var tb=$('lines').tBodies[0];for(var i=0;i<C.MAX_LINES;i++){var tr=document.createElement('tr');[['ln','name','text'],['lq','quantity','number'],['lm','minutes each','number'],['lp','price each','number'],['lx','materials each','number']].forEach(function(x){var td=document.createElement('td'),e=document.createElement('input');e.type=x[2];if(x[2]==='number'){e.min='0';e.step=x[0]==='lq'?'1':'any';e.inputMode=x[0]==='lq'?'numeric':'decimal'}e.id=x[0]+i;e.setAttribute('aria-label','Service '+(i+1)+' '+x[1]);td.appendChild(e);tr.appendChild(td)});var td=document.createElement('td');td.id='lt'+i;tr.appendChild(td);tb.appendChild(tr)}})();
+function read(){var o={lines:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX_LINES;i++)o.lines.push({name:$('ln'+i).value,qty:$('lq'+i).value,minutes:$('lm'+i).value,price:$('lp'+i).value,materials:$('lx'+i).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function errText(e){if(/^line\d/.test(e))return 'service '+e.slice(4)+' (a whole quantity of 1 or more, minutes, price and materials of 0 or more)';return LBL[e]}
+function update(){var r=C.calculate(read()),tb=$('atbl').tBodies[0],tf=$('atbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+for(var i=0;i<C.MAX_LINES;i++)$('lt'+i).textContent='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(errText).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+for(i=0;i<C.MAX_LINES;i++){var qv=C.num($('lq'+i).value),pv=C.num($('lp'+i).value)||0,xv=C.num($('lx'+i).value)||0;if(qv!==null&&qv>=1)$('lt'+i).textContent=m(Math.round((qv*pv*(1+v.rushPct/100)+qv*xv)*100)/100)}
+$('oTotal').textContent=m(r.total);$('lTotal').textContent='Order price (services '+m(r.services)+(r.rush?', rush '+m(r.rush):'')+', materials '+m(r.materials)+')';
+$('oTime').textContent=r.timeText;$('lTime').textContent='Time needed ('+q(r.lineMinutes)+' min of work'+(r.fittingMinutes?' + '+q(r.fittingMinutes)+' min of fittings':'')+')';
+$('oEarn').textContent=m(r.earnings);$('lEarn').textContent='Earnings for your time (after materials and '+m(r.overhead)+' of overheads)';
+$('oEff').textContent=m(r.effectiveRate);$('lEff').textContent=r.effectiveRate==null?'Effective hourly rate (no time entered)':'Effective hourly rate: '+(r.meetsTarget?m(r.rateGap)+' above':m(-r.rateGap)+' below')+' your '+m(v.targetRate)+' target';
+$('oTarget').textContent=m(r.targetTotal);$('lTarget').textContent='Price for a '+m(v.targetRate)+' hourly rate: '+(r.targetGap>0?m(r.targetGap)+' more than':m(-r.targetGap)+' less than')+' this order';
+r.lines.forEach(function(l){row(tb,[l.name,q(l.qty)+' x '+m(l.price)+(r.rush?' + '+q(v.rushPct)+'% rush':'')+(l.materialsTotal?' + materials '+m(l.materialsTotal):'')+', '+q(l.lineMinutes)+' min',m(l.total),m(l.ratePerHour)])});
+if(r.fittingMinutes)row(tb,['Fittings',q(v.fittings)+' x '+q(v.fittingMinutes)+' min','','']);
+row(tf,['Order total',r.timeText,m(r.total),m(r.effectiveRate)],true);
+$('note').textContent=(r.isLoss?'This order does not cover its materials and overheads. ':'')+'The rate per hour on each line leaves out fittings; the order rate includes them. Overheads are a % of what you charge for labour. These are estimates from the figures you entered.'}
+function set(o){IDS.forEach(function(k){$(k).value=o[k]==null?'':o[k]});var l=o.lines||[];for(var i=0;i<C.MAX_LINES;i++){var x=l[i]||{};$('ln'+i).value=x.name||'';$('lq'+i).value=x.qty==null?'':x.qty;$('lm'+i).value=x.minutes==null?'':x.minutes;$('lp'+i).value=x.price==null?'':x.price;$('lx'+i).value=x.materials==null?'':x.materials}update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

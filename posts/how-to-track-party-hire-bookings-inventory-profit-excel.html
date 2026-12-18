@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Party Hire Bookings, Inventory and Profit in Excel</title>
+<meta name="description" content="Track party hire in Excel: an Items list with payback in hires, bookings with item lines, double-booking checks, delivery and setup costs, deposits and profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-party-hire-bookings-inventory-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Party Hire Bookings, Inventory and Profit in Excel | JH Labs">
+<meta property="og:description" content="Track party hire in Excel: an Items list with payback in hires, bookings with item lines, double-booking checks, delivery and setup costs, deposits and profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-party-hire-bookings-inventory-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Party Hire Bookings, Inventory and Profit in Excel",
+ "description": "Track party hire in Excel: an Items list with payback in hires, bookings with item lines, double-booking checks, delivery and setup costs, deposits and profit.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-party-hire-bookings-inventory-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I stop double-booking party hire items in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count what is already booked for the date with COUNTIFS or SUMIFS on the BookingLines table and compare it with the quantity you own. If 2 bookings each want the 1 bounce house on the same Saturday, the check shows Short."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the payback on a bounce house?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the purchase cost by the cash each hire brings in after cleaning and repairs: =Cost/(Price-Cleaning-Repairs/Hires). In the example 3,000 / 217.50 = 13.79, so the 14th hire pays it back, about 4.14 months at 40 hires a year."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should a party hire booking include in its costs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your cost per hire for each item (cleaning, wear and repairs), truck running costs and staff pay for setup and pack-down. In the example 99.50 + 24 + 90 = 213.50 against a 562 booking, a 348.50 profit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track deposits and balances?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add Deposit and Paid columns to the Bookings table: =ROUND([@Price]*DepositPct,2) for the deposit and =[@Price]-[@Paid] for the balance. Filter for balances above 0 a few days before each delivery."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Party Hire Bookings, Inventory and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A party hire business lives on two numbers: how fast each item pays for itself, and what each booking leaves after delivery, setup and cleaning. Add the daily problem of not promising the same bounce house to two parties, and a notebook stops working. A small Excel workbook keeps the inventory, bookings, availability, deposits and profit in one place.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/party-hire-item-payback-booking-profit-calculator.html">Party Hire Item Payback and Booking Profit Calculator</a> works out payback in hires and months, profit per hire, and a booking&#39;s price, profit, margin and deposit.</p></aside>
+
+<h2>The example</h2>
+<p>A small party hire business with a bounce house, tables, chairs and a popcorn machine. The figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Bounce house</td><td>Cost 3,000, life 5 years, 250 a day, cleaning 25 a hire, repairs 300 a year, 40 hires a year</td></tr>
+<tr><td>Birthday booking</td><td>Bounce house 250, 6 trestle tables at 12, 40 chairs at 3, popcorn machine 80</td></tr>
+<tr><td>Your cost each per hire</td><td>Bounce house 47.50, table 2, chair 0.50, popcorn machine 20</td></tr>
+<tr><td>Delivery and setup</td><td>Zone fee 40; truck 30 km at 0.80; 3 setup hours at 30</td></tr>
+<tr><td>Deposit</td><td>30% to hold the date</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: an Items table with payback</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Items with Item, Owned (quantity), Cost each, Life years, Price, Cleaning, Repairs per year and Hires per year. Add the working columns:</p>
+<pre><code>Wear:         =[@[Cost each]]/[@[Life years]]/[@[Hires per year]]
+Repairs/hire: =[@[Repairs per year]]/[@[Hires per year]]
+Cost/hire:    =ROUND([@Cleaning]+[@Wear]+[@[Repairs/hire]],2)
+Profit/hire:  =[@Price]-[@[Cost/hire]]
+Payback:      =IFERROR(ROUNDUP([@[Cost each]]/([@Price]-[@Cleaning]-[@[Repairs/hire]]),0),"Never")
+Months:       =IFERROR([@Payback]/([@[Hires per year]]/12),"")</code></pre>
+<p>For the bounce house, wear is 3,000 &divide; 5 &divide; 40 = <strong>15 a hire</strong> and repairs are 7.50 a hire, so each hire costs 25 + 15 + 7.50 = <strong>47.50</strong> and makes <strong>202.50 profit</strong>. Each hire brings in 217.50 of cash, so payback is 3,000 &divide; 217.50 = 13.79, rounded up to the <strong>14th hire</strong>. At 40 hires a year that is about <strong>4.14 months</strong>. Wear here simply spreads the cost over the item&#39;s life; it is not the depreciation your accountant uses.</p>
+<p>Sort by Months to see which items earn their place. A popcorn machine that is hired twice a year may never pay back, while chairs that go out every weekend pay back in weeks.</p>
+
+<h2>Step 2: Bookings and BookingLines</h2>
+<p>One row per booking in a Bookings table: Booking ID, Date, Client, Address, Zone, Km, Setup hours, Status (Enquiry, Confirmed, Paid, Cancelled), Price, Deposit and Paid. Each item goes in a BookingLines table with Booking ID, Item from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Items[Item], and Qty:</p>
+<pre><code>Date:  =XLOOKUP([@[Booking ID]],Bookings[Booking ID],Bookings[Date])
+Price: =XLOOKUP([@Item],Items[Item],Items[Price])*[@Qty]
+Cost:  =XLOOKUP([@Item],Items[Item],Items[Cost/hire])*[@Qty]</code></pre>
+<p>The birthday booking has four lines: 250 + 72 + 120 + 80 = <strong>522 of items</strong>, with item costs of 47.50 + 12 + 20 + 20 = <strong>99.50</strong>.</p>
+
+<h2>Step 3: check availability before you confirm</h2>
+<p>Double-booking is the costliest mistake in party hire. In BookingLines add a column that adds up every confirmed line for the same item on the same date and compares it with what you own:</p>
+<pre><code>Booked: =SUMIFS([Qty],[Item],[@Item],[Date],[@Date],[Status],"&lt;&gt;Cancelled")
+Check:  =IF([@Booked]&gt;XLOOKUP([@Item],Items[Item],Items[Owned]),"Short","OK")</code></pre>
+<p>Bring Status across with another XLOOKUP. Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour Short rows red. If you own 1 bounce house and two Saturday parties both want it, both lines show Short before you take a second deposit. For multi-day hires, add an End date and count overlaps with <code>[Date],"&lt;="&amp;[@End],[End],"&gt;="&amp;[@Date]</code> instead of the single date.</p>
+
+<h2>Step 4: price and profit per booking</h2>
+<p>Name the zone fees on a Settings sheet as a small Zones table, and name the truck cost TruckKm and staff pay StaffPay:</p>
+<pre><code>Items:    =SUMIFS(BookingLines[Price],BookingLines[Booking ID],[@[Booking ID]])
+Delivery: =XLOOKUP([@Zone],Zones[Zone],Zones[Fee])
+Price:    =[@Items]+[@Delivery]
+Costs:    =SUMIFS(BookingLines[Cost],BookingLines[Booking ID],[@[Booking ID]])+[@Km]*TruckKm+[@[Setup hours]]*StaffPay
+Profit:   =[@Price]-[@Costs]
+Margin:   =IFERROR([@Profit]/[@Price],0)</code></pre>
+<p>The birthday booking is 522 + 40 = <strong>562</strong>. Costs are 99.50 + 30 &times; 0.80 + 3 &times; 30 = 99.50 + 24 + 90 = <strong>213.50</strong>, so the <strong>profit is 348.50</strong>, a <strong>62.01%</strong> margin. Far-away zones with long setups are where the margin leaks, so check the zone fees against the truck and staff cost once a season.</p>
+
+<h2>Step 5: deposits and balances</h2>
+<pre><code>Deposit: =ROUND([@Price]*DepositPct,2)
+Balance: =[@Price]-[@Paid]</code></pre>
+<p>A 30% deposit on 562 is <strong>168.60</strong>, leaving <strong>393.40</strong> to collect before delivery. Filter Bookings for Status "Confirmed" and a balance above 0 to see who to remind this week. <a href="customer-order-tracker-excel-deposits-balances.html">Tracking deposits and balances in Excel</a> covers reminders and part payments in more detail.</p>
+
+<h2>Step 6: a season view</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on BookingLines with Item in rows, months in columns and the count of hires shows utilisation: how many weekends each item actually went out. Compare the real hires with the Hires per year you assumed in Items. If the bounce house goes out 20 times instead of 40, wear and repairs per hire double to 30 and 15, profit per hire falls to 180, and payback stretches to about 8.57 months. Feed the real count back into Items each season so prices and buying decisions follow what actually happens.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing from the purchase cost alone.</strong> Cleaning, repairs and wear come out of every hire.</li>
+<li><strong>Free delivery to every zone.</strong> Truck kilometres and setup hours are real costs.</li>
+<li><strong>Confirming before checking stock.</strong> One availability column prevents the worst Saturday morning.</li>
+<li><strong>No deposit.</strong> A cancelled date in peak season is hard to fill again.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I stop double-booking party hire items in Excel?</h3>
+<p>Count what is already booked for the date with COUNTIFS or SUMIFS on the BookingLines table and compare it with the quantity you own. If 2 bookings each want the 1 bounce house on the same Saturday, the check shows Short.</p>
+<h3>How do I work out the payback on a bounce house?</h3>
+<p>Divide the purchase cost by the cash each hire brings in after cleaning and repairs: =Cost/(Price-Cleaning-Repairs/Hires). In the example 3,000 / 217.50 = 13.79, so the 14th hire pays it back, about 4.14 months at 40 hires a year.</p>
+<h3>What should a party hire booking include in its costs?</h3>
+<p>Your cost per hire for each item (cleaning, wear and repairs), truck running costs and staff pay for setup and pack-down. In the example 99.50 + 24 + 90 = 213.50 against a 562 booking, a 348.50 profit.</p>
+<h3>How do I track deposits and balances?</h3>
+<p>Add Deposit and Paid columns to the Bookings table: =ROUND([@Price]*DepositPct,2) for the deposit and =[@Price]-[@Paid] for the balance. Filter for balances above 0 a few days before each delivery.</p>
+
+<h2>Check an item or booking in seconds</h2>
+<p>For a quick answer, use the free <a href="../tools/party-hire-item-payback-booking-profit-calculator.html">Party Hire Item Payback and Booking Profit Calculator</a>. To keep inventory, bookings, availability, deposits and profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="party">Party Hire &amp; Bounce House Bookings Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">how to track an equipment rental fleet in Excel</a>, <a href="how-to-track-photo-booth-bookings-profit-per-event-excel.html">how to track photo booth bookings and profit per event in Excel</a>, <a href="how-to-track-event-venue-bookings-deposits-revenue-excel.html">how to track venue bookings and deposits in Excel</a>, the <a href="../tools/equipment-rental-utilisation-payback-calculator.html">equipment rental payback calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

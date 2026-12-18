@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Drone Jobs and Track Flight Hours &amp; Profit in Excel</title>
+<meta name="description" content="Price drone jobs in Excel: drone, battery and insurance cost per flight hour, processing and travel, price per job, hour or hectare, profit and a flight log.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-drone-jobs-track-flight-hours-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Drone Jobs and Track Flight Hours &amp; Profit in Excel | JH Labs">
+<meta property="og:description" content="Price drone jobs in Excel: drone, battery and insurance cost per flight hour, processing and travel, price per job, hour or hectare, profit and a flight log.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-drone-jobs-track-flight-hours-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Drone Jobs and Track Flight Hours & Profit in Excel",
+ "description": "Price drone jobs in Excel: drone, battery and insurance cost per flight hour, processing and travel, price per job, hour or hectare, profit and a flight log.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-drone-jobs-track-flight-hours-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate drone cost per flight hour in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the drone cost by its expected life in flight hours, add insurance per year divided by flight hours per year, and add battery wear for the job. In the example =3000/300 is 10, =1200/100 is 12 and batteries add 4: 26 per flight hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track battery cycles in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log the cycles used on each flight in a Flights table, then total them per battery with =SUMIFS(Flights[Cycles],Flights[Battery],[@Battery]). Compare that with the rated cycle life to see when a battery is due for replacement."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What profit margin does a drone job make?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtract the job cost from the price and divide by the price. In the example (650 - 216) / 650 = 66.77%. Your own time for flying and planning is not in the job cost, so the margin is what pays you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare per job, per hour and per hectare pricing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the price all three ways with =SWITCH([@Pricing],\"Job\",PriceJob,\"Hour\",[@[Flight hours]]*PriceHour,\"Area\",[@Area]*PriceArea) and compare the profit. In the example they give 650, 450 and 480."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Drone Jobs and Track Flight Hours &amp; Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Drone work looks well paid when you count only the time in the air. But a 90-minute flight sits on top of a drone that wears out, batteries with a limited number of cycles, insurance, travel and hours of processing. A small Excel workbook turns those into a cost per flight hour, prices each job the same way, and keeps a flight log that shows which jobs really pay.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/drone-job-price-flight-hour-cost-calculator.html">Drone Job Price and Cost per Flight Hour Calculator</a> works out the equipment cost per flight hour, job cost, price, profit, margin and revenue per flight hour.</p></aside>
+
+<h2>The example</h2>
+<p>A roof and site survey for a local builder. The figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Drone</td><td>3,000 with accessories, expected to last 300 flight hours</td></tr>
+<tr><td>Batteries</td><td>200 each, rated for 200 cycles; the job uses 6 cycles</td></tr>
+<tr><td>Insurance and fees</td><td>1,200 a year; you fly about 100 hours a year</td></tr>
+<tr><td>The job</td><td>90 flight minutes, 3 hours of processing at 45, 60 km round trip at 0.70</td></tr>
+<tr><td>Prices</td><td>650 per job, 300 per flight hour, or 12 per hectare for 40 hectares</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the equipment figures on a Settings sheet and name each cell: DroneCost, DroneLife, BatteryCost, BatteryCycles, Insurance, HoursYear, ProcRate, KmCost, PriceJob, PriceHour and PriceArea. Then work out the rates once:</p>
+<pre><code>Drone per hour:   =DroneCost/DroneLife
+Insurance per hr: =Insurance/HoursYear
+Cost per cycle:   =BatteryCost/BatteryCycles</code></pre>
+<p>That gives <strong>10 per flight hour</strong> for the drone, <strong>12 per flight hour</strong> for insurance and <strong>1 per battery cycle</strong>. Name these cells DroneHr, InsHr and CycleCost. Be honest about drone life: a crash, a new model or a client who wants better sensors can end it early, so a shorter life is safer than a longer one.</p>
+
+<h2>Step 2: a Jobs table</h2>
+<p>Turn the job list into a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Jobs with Job ID, Date, Client, Type (photo, video, inspection, mapping), Status, Flight min, Cycles, Proc hours, Km, Pricing and Area. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Type, Status and Pricing (Job, Hour, Area) so the entries stay consistent. Then add the costs:</p>
+<pre><code>Flight hours: =[@[Flight min]]/60
+Equipment:    =ROUND((DroneHr+InsHr)*[@[Flight hours]]+[@Cycles]*CycleCost,2)
+Per flt hour: =IFERROR([@Equipment]/[@[Flight hours]],0)
+Processing:   =[@[Proc hours]]*ProcRate
+Travel:       =[@Km]*KmCost
+Job cost:     =[@Equipment]+[@Processing]+[@Travel]</code></pre>
+<p>For the survey, 90 minutes is 1.5 flight hours: drone 15, insurance 18 and batteries 6 make <strong>39 of equipment</strong>, which is <strong>26 per flight hour</strong>. Processing is 3 &times; 45 = 135 and travel 60 &times; 0.70 = 42, so the <strong>job cost is 216</strong>.</p>
+<p>Processing here means every hour at the desk for this job: downloading and backing up the files, editing photos or video, stitching maps or models, writing the inspection report and answering the client's questions. Use what that time costs you, or a rate you would pay someone else to do it. Your flying and planning time is left out of the job cost, so the profit is what pays you for it.</p>
+
+<h2>Step 3: the price, profit and margin</h2>
+<pre><code>Price:       =SWITCH([@Pricing],"Job",PriceJob,"Hour",[@[Flight hours]]*PriceHour,"Area",[@Area]*PriceArea)
+Profit:      =[@Price]-[@[Job cost]]
+Margin:      =IFERROR([@Profit]/[@Price],0)
+Rev per hr:  =IFERROR([@Price]/[@[Flight hours]],0)</code></pre>
+<p>At a fixed <strong>650</strong>, the <strong>profit is 434</strong>, a <strong>66.77% margin</strong>, and the job earns <strong>433.33 per flight hour</strong>. If you overwrite the Price for a custom quote, keep the formula in a Suggested column next to it so you can see the gap. SWITCH needs Excel 2019 or later; in older versions use nested IF.</p>
+
+<h2>Step 4: compare the pricing models</h2>
+<p>The same job can be priced three ways, and they rarely agree:</p>
+<table>
+<thead><tr><th>Pricing</th><th>Price</th><th>Profit</th><th>Margin</th></tr></thead>
+<tbody>
+<tr><td>Per job</td><td>650</td><td>434</td><td>66.77%</td></tr>
+<tr><td>Per flight hour (1.5 &times; 300)</td><td>450</td><td>234</td><td>52.00%</td></tr>
+<tr><td>Per hectare (40 &times; 12)</td><td>480</td><td>264</td><td>55.00%</td></tr>
+</tbody>
+</table>
+<p>Per flight hour pricing undercharges when the processing is heavy, because the client pays for 1.5 hours of flying but not the 3 hours at the desk. Per hectare pricing suits mapping, where the area drives both flight time and processing, but small sites need a minimum charge: <code>=MAX(MinCharge,[@Area]*PriceArea)</code>. Whichever model you quote, check the profit column before you send it.</p>
+
+<h2>Step 5: a flight log and battery cycles</h2>
+<p>Add a Flights table with Date, Job ID, Drone, Battery, Minutes and Cycles. Many operators keep a flight log anyway; in Excel it also feeds the costs. Total the hours per drone and the cycles per battery:</p>
+<pre><code>Drone hours:    =SUMIFS(Flights[Minutes],Flights[Drone],[@Drone])/60
+Life used:      =IFERROR([@[Drone hours]]/DroneLife,0)
+Battery cycles: =SUMIFS(Flights[Cycles],Flights[Battery],[@Battery])
+Replace soon:   =IF([@[Battery cycles]]&gt;=0.8*BatteryCycles,"Yes","")</code></pre>
+<p>Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to flag a battery past 80% of its rated cycles or a drone past most of its expected life. The log also tells you whether 100 flight hours a year was a fair guess. If you fly only 60 hours, insurance is 20 per flight hour, not 12, and every price should move with it.</p>
+
+<h2>Step 6: profit by month and job type</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on Jobs with Type in rows and the sum of Price, Job cost, Profit and Flight hours shows which work pays. Add a calculated field for profit per flight hour. Inspections often have short flights and quick reports; mapping has long processing; video may need more editing than you priced. A monthly view with <code>=SUMIFS(Jobs[Profit],Jobs[Date],"&gt;="&amp;A2,Jobs[Date],"&lt;"&amp;EDATE(A2,1))</code> shows the season and how far you are from replacing the drone.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing on flight time alone.</strong> Processing, travel and planning are most of the job.</li>
+<li><strong>Ignoring wear.</strong> A drone and its batteries are used up by every flight; set aside their cost.</li>
+<li><strong>Guessing flight hours per year.</strong> Fewer hours means higher insurance per hour. Update it from the log.</li>
+<li><strong>No minimum charge.</strong> A small per-hectare job can cost more to reach than it pays.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate drone cost per flight hour in Excel?</h3>
+<p>Divide the drone cost by its expected life in flight hours, add insurance per year divided by flight hours per year, and add battery wear for the job. In the example =3000/300 is 10, =1200/100 is 12 and batteries add 4: 26 per flight hour.</p>
+<h3>How do I track battery cycles in Excel?</h3>
+<p>Log the cycles used on each flight in a Flights table, then total them per battery with =SUMIFS(Flights[Cycles],Flights[Battery],[@Battery]). Compare that with the rated cycle life to see when a battery is due for replacement.</p>
+<h3>What profit margin does a drone job make?</h3>
+<p>Subtract the job cost from the price and divide by the price. In the example (650 - 216) / 650 = 66.77%. Your own time for flying and planning is not in the job cost, so the margin is what pays you.</p>
+<h3>How do I compare per job, per hour and per hectare pricing?</h3>
+<p>Work out the price all three ways with =SWITCH([@Pricing],"Job",PriceJob,"Hour",[@[Flight hours]]*PriceHour,"Area",[@Area]*PriceArea) and compare the profit. In the example they give 650, 450 and 480.</p>
+
+<h2>Price a job in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/drone-job-price-flight-hour-cost-calculator.html">Drone Job Price and Cost per Flight Hour Calculator</a>. To keep jobs, flight logs, battery cycles and profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="drone">Drone Services Jobs, Flight Hours &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for pricing and record-keeping, not financial, tax or aviation advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-quote-video-projects-track-edit-hours-profit-excel.html">how to quote video projects and track edit hours in Excel</a>, <a href="how-to-track-photography-clients-bookings-excel.html">how to track photography clients and bookings in Excel</a>, <a href="how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">how to track equipment rental utilisation in Excel</a>, the <a href="../tools/photography-package-booking-calculator.html">photography package calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

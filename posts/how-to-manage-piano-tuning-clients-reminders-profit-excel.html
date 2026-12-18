@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Manage Piano Tuning Clients, Reminders and Profit in Excel</title>
+<meta name="description" content="Run a piano tuning round in Excel: a Pianos table, next-due dates with EDATE, reminder response, jobs, travel and parts, profit per hour and clients needed.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-manage-piano-tuning-clients-reminders-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Manage Piano Tuning Clients, Reminders and Profit in Excel | JH Labs">
+<meta property="og:description" content="Run a piano tuning round in Excel: a Pianos table, next-due dates with EDATE, reminder response, jobs, travel and parts, profit per hour and clients needed.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-manage-piano-tuning-clients-reminders-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Manage Piano Tuning Clients, Reminders and Profit in Excel",
+ "description": "Run a piano tuning round in Excel: a Pianos table, next-due dates with EDATE, reminder response, jobs, travel and parts, profit per hour and clients needed.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-manage-piano-tuning-clients-reminders-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out when a piano is next due for tuning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the interval in months to the last tuning date with EDATE: =EDATE([@[Last tuned]],[@[Interval months]]). A piano tuned on 15 March 2026 on a 12-month interval is due on 15 March 2027."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many tunings a month will my reminders bring in?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the clients by the interval in months, then multiply by the response rate. 600 clients every 12 months are 50 due a month; at 60% response that is 30 booked visits."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does a tuning really earn after travel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take off the parts and your share of the day’s vehicle cost. In the example 160 - 8 - 48 / 5 = 142.40 a tuning, and 96 of revenue per hour once travel time is counted."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many clients do I need for my target income?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the target by profit per tuning, then by the visits each client gives a year. 80,000 / 142.40 = 561.80 visits; at 0.6 visits per client that is 937 clients."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Manage Piano Tuning Clients, Reminders and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A piano tuning business lives on repeat visits. Most pianos need tuning once or twice a year, so next year&#39;s income is sitting in this year&#39;s client list, and it only turns into bookings if you remind people at the right time. A small Excel workbook keeps every client and piano, works out when each one is due, tracks who responds to reminders and shows what each day on the road really earns after travel and parts.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/piano-tuner-income-route-calculator.html">Piano Tuner Income and Route Calculator</a> works out visits due and booked each month, revenue per day and per year, revenue per hour including travel and the clients you need for a target income.</p></aside>
+
+<h2>The example</h2>
+<p>A solo tuner working from home and driving to clients. The figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>A full day</td><td>5 tunings at 160, 75 minutes at each piano, 25 minutes of driving to each client</td></tr>
+<tr><td>Running costs</td><td>80 km a day at 0.60, parts and consumables 8 a job</td></tr>
+<tr><td>Year</td><td>220 working days</td></tr>
+<tr><td>Clients</td><td>600 on the books, tuned every 12 months, 60% book when reminded</td></tr>
+<tr><td>Target</td><td>80,000 a year of profit before tax</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Clients and Pianos table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Pianos with one row per instrument, not per client, because a school or a church may have several. Columns: Piano ID, Client, Address, Area, Phone, Email, Type (upright, grand, digital service), Make and age, Last tuned, Interval months, Pitch notes and Status (Active, Lapsed, Moved). Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Type, Area and Status so filters and totals stay clean. Keep notes such as &quot;tuned a little flat&quot; or &quot;sticking key in the bass&quot; so you arrive prepared.</p>
+
+<h2>Step 2: next due dates and the reminder list</h2>
+<p>EDATE adds whole months to a date, which is exactly what a tuning interval is:</p>
+<pre><code>Next due:   =EDATE([@[Last tuned]],[@[Interval months]])
+Days left:  =[@[Next due]]-TODAY()
+Remind:     =IF(AND([@Status]="Active",[@[Days left]]&lt;=30),"Send","")</code></pre>
+<p>A piano tuned on 15 March 2026 on a 12-month interval is due on 15 March 2027. Filter the Remind column each week, send the reminders and record the date in a Reminded column. <a href="excel-date-formulas-datedif-networkdays-edate.html">Excel date formulas</a> covers EDATE and DATEDIF in more detail, and <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> can shade overdue pianos red.</p>
+
+<h2>Step 3: how many visits the reminders bring in</h2>
+<p>Put the planning figures on a Settings sheet and name them: Clients, Interval, Response, PerDay, Price, Minutes, Travel, Km, KmCost, Parts, Days and Target.</p>
+<pre><code>Due per month:    =Clients/Interval
+Booked per month: =Clients/Interval*Response
+Capacity:         =PerDay*Days/12
+Visits:           =MIN([Booked],[Capacity])
+Utilisation:      =IFERROR([Visits]/[Capacity],0)</code></pre>
+<p>600 clients every 12 months are <strong>50 visits due each month</strong>. With 60% responding, <strong>30 are booked</strong>. You can fit 5 &times; 220 &divide; 12 = <strong>91.67 a month</strong>, so you are only 32.73% booked: six full days of reminder work a month. The rest has to come from new clients, repairs, regulation and other work, or the client base has to grow. To measure your real response rate, count the reminders sent and the bookings that follow within 60 days:</p>
+<pre><code>=IFERROR(COUNTIFS(Pianos[Reminded],"&lt;&gt;",Pianos[Booked],"Yes")/COUNTIF(Pianos[Reminded],"&lt;&gt;"),0)</code></pre>
+<p>A second reminder a few weeks after the first often lifts the response more than anything else. At 80% the same 600 clients give 40 visits a month instead of 30.</p>
+
+<h2>Step 4: what a day on the road earns</h2>
+<pre><code>Day revenue:  =PerDay*Price
+Day hours:    =(PerDay*Minutes+PerDay*Travel)/60
+Day costs:    =Km*KmCost+PerDay*Parts
+Per hour:     =IFERROR([Day revenue]/[Day hours],0)
+Per tuning:   =Price-Parts-Km*KmCost/PerDay</code></pre>
+<p>Five tunings at 160 make <strong>800 a day</strong>. The day is 375 minutes at the pianos and 125 minutes of driving: 500 minutes or <strong>8.33 hours</strong>, with a quarter of it in the car. That is <strong>96 of revenue per hour</strong> including travel. Vehicle cost is 80 &times; 0.60 = 48 and parts 5 &times; 8 = 40, so the day profit is 712, or 85.44 an hour. Each tuning leaves <strong>142.40</strong>. Group bookings by Area so that the 25 minutes between clients does not become 45; a tighter route is the cheapest pay rise a tuner can get.</p>
+
+<h2>Step 5: a Jobs table</h2>
+<p>Each visit gets a row in a Jobs table: Date, Piano ID, Work (Tuning, Pitch raise, Repair, Regulation), Hours, Price, Parts, Km and Paid. Pull the client with <code>=XLOOKUP([@[Piano ID]],Pianos[Piano ID],Pianos[Client])</code>. After the job, update Last tuned in the Pianos table with the visit date, so the next due date moves on a year by itself. Profit per job is <code>=[@Price]-[@Parts]-[@Km]*KmCost</code>, and a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by month and Work type shows where the money comes from. Repairs and pitch raises are usually priced on time, so record the hours and check the rate per hour against your tuning days.</p>
+
+<h2>Step 6: a year and the clients you need</h2>
+<pre><code>Year visits:    =[Visits]*12
+Year revenue:   =[Year visits]*Price
+Year profit:    =[Year visits]*[Per tuning]
+Visits needed:  =Target/[Per tuning]
+Clients needed: =ROUNDUP([Visits needed]/(12/Interval*Response),0)</code></pre>
+<p>Thirty booked visits a month are 360 a year: <strong>57,600 of revenue</strong> and 51,264 of profit, 28,736 short of the target. The target needs 80,000 &divide; 142.40 = <strong>561.80 visits</strong>. Each client on a 12-month interval with a 60% response gives 0.6 visits a year, so you need <strong>937 clients</strong> on your books, about 337 more than today. Alternatives show up quickly in the same sheet: moving keen clients to a 6-month interval doubles their visits, and a better response rate cuts the clients needed. Check that visits needed stay under the capacity of 1,100 a year.</p>
+
+<h2>Step 7: keep the list healthy</h2>
+<p>Every year some clients move, sell the piano or stop answering. Mark them Lapsed rather than deleting the row, and count active pianos with <code>=COUNTIFS(Pianos[Status],"Active")</code>. Track new clients by month and by source (word of mouth, schools, teachers, removalists) so you know where to spend time. Music teachers are a good source: <a href="how-to-track-music-lesson-students-attendance-fees-excel.html">how music teachers track students and fees in Excel</a> shows the other side of that relationship, and <a href="how-to-track-pool-service-route-chemical-costs-profit-excel.html">how pool services plan routes and costs</a> uses the same route ideas.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only time at the piano.</strong> Travel can be a quarter of the day.</li>
+<li><strong>No reminder system.</strong> Without reminders the client base slowly drifts away.</li>
+<li><strong>Confusing due with booked.</strong> A client being due is not a booking until they answer.</li>
+<li><strong>Ignoring parts and vehicle cost.</strong> They are small per job but add up over hundreds of visits.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out when a piano is next due for tuning?</h3>
+<p>Add the interval in months to the last tuning date with EDATE: =EDATE([@[Last tuned]],[@[Interval months]]). A piano tuned on 15 March 2026 on a 12-month interval is due on 15 March 2027.</p>
+<h3>How many tunings a month will my reminders bring in?</h3>
+<p>Divide the clients by the interval in months, then multiply by the response rate. 600 clients every 12 months are 50 due a month; at 60% response that is 30 booked visits.</p>
+<h3>What does a tuning really earn after travel?</h3>
+<p>Take off the parts and your share of the day’s vehicle cost. In the example 160 - 8 - 48 / 5 = 142.40 a tuning, and 96 of revenue per hour once travel time is counted.</p>
+<h3>How many clients do I need for my target income?</h3>
+<p>Divide the target by profit per tuning, then by the visits each client gives a year. 80,000 / 142.40 = 561.80 visits; at 0.6 visits per client that is 937 clients.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/piano-tuner-income-route-calculator.html">Piano Tuner Income and Route Calculator</a>. To keep clients, pianos, reminders, jobs and profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="piano">Piano Tuning &amp; Instrument Repair Clients, Reminders, Jobs &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The business, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="preventive-maintenance-schedule-excel-next-due-date-whichever-first.html">a preventive maintenance schedule with next due dates</a>, <a href="how-to-price-lawn-mowing-jobs-plan-routes-excel.html">how to price lawn mowing jobs and plan routes in Excel</a>, <a href="how-to-track-music-lesson-students-attendance-fees-excel.html">how to track music lesson students and fees in Excel</a>, the <a href="../tools/music-teacher-lesson-rate-studio-income-calculator.html">music teacher studio income calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
