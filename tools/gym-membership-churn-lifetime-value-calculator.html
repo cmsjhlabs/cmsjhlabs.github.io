@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Membership Churn and Lifetime Value Calculator</title>
+<meta name="description" content="Free gym membership calculator: churn, member lifetime and lifetime value, MRR, net growth, monthly profit, break-even members and a month-by-month projection.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/gym-membership-churn-lifetime-value-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Gym Membership Churn and Lifetime Value Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free gym membership calculator: churn, member lifetime and lifetime value, MRR, net growth, monthly profit, break-even members and a month-by-month projection.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/gym-membership-churn-lifetime-value-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Gym Membership Churn and Lifetime Value Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/gym-membership-churn-lifetime-value-calculator.html",
+ "description": "Free gym membership calculator: churn, member lifetime and lifetime value, MRR, net growth, monthly profit, break-even members and a month-by-month projection.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate gym membership churn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the members who cancelled during the month by the members you had at the start of it. If 20 of 400 members leave, churn is 20 / 400 = 5%. Count members who freeze separately, and count a member whose payment keeps failing as churned once you stop chasing it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the lifetime value of a gym member?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is what an average member pays you before they leave: the monthly fee you actually collect times the average lifetime, plus the joining fee. At 5% churn the average lifetime is 1 / 0.05 = 20 months, so a 60 membership with 3% failed payments is worth 60 x 0.97 x 20 + 50 = 1,214. It is a useful ceiling for what you spend to win a new member."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many members does a gym need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the monthly costs that do not change with members, less joining fees, by what each member pays after failed payments. Here (9,000 + 6,000 - 1,500) / 58.20 = 231.96, so about 232 members. For a 12,000 monthly profit: (12,000 + 15,000 - 1,500) / 58.20 = 438.14, so 439 members."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does membership level off even with steady sign-ups?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cancellations grow with the size of the gym, but sign-ups stay the same, so the two meet. With 30 joins a month and 5% churn they balance at 30 / 0.05 = 600 members. To grow past that you need more joins or lower churn; the projection table shows how fast you approach it (about 491.9 members after 12 months here)."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Gym Membership Churn and Lifetime Value Calculator</h1>
+<p>See where your gym or fitness studio membership is heading and what each member is worth. Enter the active members, new members per month, monthly churn %, the average monthly fee and joining fee, the share of payments that fail, coach and staff costs, rent and the months to project. The calculator shows monthly recurring revenue, average member lifetime, lifetime value, net growth per month, monthly profit, break-even members, the members needed for a target profit and a month-by-month projection. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Gym membership churn and lifetime value calculator">
+<h3>1. Members</h3>
+<div class="grid2">
+<div><label for="members">Active members now</label><input id="members" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="newPerMonth">New members per month</label><input id="newPerMonth" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="churnPct">Monthly churn: members who cancel (%)</label><input id="churnPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="months">Months to project (1 to 60)</label><input id="months" type="number" min="0" step="1" inputmode="numeric" value=""></div>
+</div>
+<h3>2. Fees and costs</h3>
+<div class="grid2">
+<div><label for="fee">Average monthly membership fee</label><input id="fee" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="joiningFee">Joining fee per new member</label><input id="joiningFee" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="failedPct">Failed or missed payments (%)</label><input id="failedPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="staffMonthly">Coach and staff costs per month</label><input id="staffMonthly" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="rentMonthly">Rent and running costs per month</label><input id="rentMonthly" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="targetProfit">Target monthly profit</label><input id="targetProfit" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oMrr">-</b><span id="lMrr">Monthly recurring revenue</span></div>
+<div><b id="oLife">-</b><span id="lLife">Average member lifetime</span></div>
+<div><b id="oLtv">-</b><span id="lLtv">Lifetime value per member</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Monthly profit now</span></div>
+<div><b id="oEnd">-</b><span id="lEnd">Members after the projection</span></div>
+<div><b id="oBreak">-</b><span id="lBreak">Break-even members</span></div>
+</div>
+<div class="rows"><table id="ptbl"><thead><tr><th>Month</th><th>Joined</th><th>Left</th><th>Members at month end</th><th>MRR</th><th>Monthly profit</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Each month</strong>: members who leave = members at the start &times; churn %; members at the end = start &minus; leavers + new members.</li>
+<li><strong>MRR</strong> = members &times; monthly fee. <strong>Collected</strong> = MRR &times; (1 &minus; failed payments %). <strong>Revenue</strong> = collected + new members &times; joining fee.</li>
+<li><strong>Monthly profit</strong> = revenue &minus; coach and staff costs &minus; rent. <strong>Net growth</strong> = new members &minus; members &times; churn %.</li>
+<li><strong>Average lifetime</strong> = 1 &divide; churn (months). <strong>Lifetime value</strong> = fee &times; (1 &minus; failed %) &times; lifetime + joining fee.</li>
+<li><strong>Break-even members</strong> = (staff + rent &minus; joining fees) &divide; collected fee per member; <strong>members for a target profit</strong> add the target to the costs. Membership levels off at new members &divide; churn.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> 400 members paying 60 is an <strong>MRR of 24,000</strong>. With 3% of payments failing, 23,280 is collected, and 30 new members a month pay a 50 joining fee, 1,500, so revenue is 24,780. Coaches and staff cost 9,000 and rent 6,000, leaving a <strong>monthly profit of 9,780</strong>. At 5% churn, 20 members leave a month and 30 join, a <strong>net growth of 10</strong>. The average member stays 1 &divide; 0.05 = <strong>20 months</strong>, so a member is worth 60 &times; 0.97 &times; 20 + 50 = <strong>1,214</strong>. Month 1 ends with 400 &minus; 20 + 30 = 410 members; after <strong>12 months</strong> there are about <strong>491.9</strong> (600 &minus; 200 &times; 0.95<sup>12</sup>), with an MRR of 29,515.68. The gym breaks even at (15,000 &minus; 1,500) &divide; 58.20 = 231.96, about <strong>232 members</strong>, and needs <strong>439 members</strong> for a 12,000 monthly profit. With 30 joins a month it levels off near 600 members.</p>
+<p class="meta">This is an estimate for planning, not financial or tax advice. Freezes, discounts, class packs, personal training, seasonal joins and tax are not modelled. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log members, cancellations and class attendance month by month, read <a href="../posts/how-to-track-gym-memberships-churn-class-attendance-excel.html">how to track gym memberships, churn and class attendance in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate gym membership churn?</h3>
+<p>Divide the members who cancelled during the month by the members you had at the start of it. If 20 of 400 members leave, churn is 20 / 400 = 5%. Count members who freeze separately, and count a member whose payment keeps failing as churned once you stop chasing it.</p>
+<h3>What is the lifetime value of a gym member?</h3>
+<p>It is what an average member pays you before they leave: the monthly fee you actually collect times the average lifetime, plus the joining fee. At 5% churn the average lifetime is 1 / 0.05 = 20 months, so a 60 membership with 3% failed payments is worth 60 x 0.97 x 20 + 50 = 1,214. It is a useful ceiling for what you spend to win a new member.</p>
+<h3>How many members does a gym need to break even?</h3>
+<p>Divide the monthly costs that do not change with members, less joining fees, by what each member pays after failed payments. Here (9,000 + 6,000 - 1,500) / 58.20 = 231.96, so about 232 members. For a 12,000 monthly profit: (12,000 + 15,000 - 1,500) / 58.20 = 438.14, so 439 members.</p>
+<h3>Why does membership level off even with steady sign-ups?</h3>
+<p>Cancellations grow with the size of the gym, but sign-ups stay the same, so the two meet. With 30 joins a month and 5% churn they balance at 30 / 0.05 = 600 members. To grow past that you need more joins or lower churn; the projection table shows how fast you approach it (about 491.9 members after 12 months here).</p>
+<p>To keep gym and fitness studio members, cancellations, class attendance and monthly revenue in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="gym">Gym &amp; Fitness Studio Membership, Churn, Class Attendance &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-gym-memberships-churn-class-attendance-excel.html">how to track gym memberships, churn and class attendance in Excel</a>, the <a href="mrr-churn-calculator.html">MRR and churn calculator</a>, the <a href="yoga-studio-class-pass-price-calculator.html">yoga studio class pass price calculator</a>, the <a href="personal-trainer-package-price-calculator.html">personal trainer package price calculator</a>, the <a href="membership-dues-calculator.html">membership dues calculator</a>, <a href="../posts/how-to-track-mrr-churn-excel.html">how to track MRR and churn in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="gym-churn-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=GymChurnCalc,D=C.DEFAULTS,IDS=['members','newPerMonth','churnPct','months','fee','joiningFee','failedPct','staffMonthly','rentMonthly','targetProfit'],OUT=['oMrr','oLife','oLtv','oProfit','oEnd','oBreak'];
+var LBL={members:'the active members',newPerMonth:'the new members',churnPct:'the churn (0 to 100%)',months:'the months to project (a whole number, 1 to 60)',fee:'the monthly fee (above 0)',joiningFee:'the joining fee',failedPct:'the failed payments (0 to 99%)',staffMonthly:'the staff costs',rentMonthly:'the rent',targetProfit:'the target profit'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:1})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement('td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function update(){var r=C.calculate(read()),pb=$('ptbl').tBodies[0];pb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+$('oMrr').textContent=m(r.mrr);$('lMrr').textContent='Monthly recurring revenue ('+q(v.members)+' x '+m(v.fee)+'; '+m(r.collected)+' collected after '+q(v.failedPct)+'% failed payments)';
+$('oLife').textContent=r.lifetimeMonths==null?'-':q(r.lifetimeMonths)+' months';$('lLife').textContent=r.lifetimeMonths==null?'Average member lifetime (no churn entered)':'Average member lifetime (1 / '+q(v.churnPct)+'% churn; about '+q(r.leftPerMonth)+' members leave a month)';
+$('oLtv').textContent=m(r.lifetimeValue);$('lLtv').textContent='Lifetime value per member (collected fees over the lifetime plus the joining fee)';
+$('oProfit').textContent=m(r.monthlyProfit);$('lProfit').textContent=(r.isLoss?'Monthly loss now (':'Monthly profit now (')+pc(r.marginPct)+' of '+m(r.revenue)+' revenue; net growth '+(r.netGrowth>0?'+':'')+q(r.netGrowth)+' members a month)';
+$('oEnd').textContent=q(r.endMembers);$('lEnd').textContent='Members after '+q(v.months)+' months ('+(r.memberChange>=0?'+':'')+q(r.memberChange)+'; MRR '+m(r.endMrr)+', profit '+m(r.endProfit)+' a month)';
+$('oBreak').textContent=r.breakEvenWhole==null?'-':String(r.breakEvenWhole);$('lBreak').textContent='Break-even members ('+r.breakEvenMembers.toLocaleString(undefined,{maximumFractionDigits:2})+' exactly; '+(r.targetMet?'you already reach the '+m(v.targetProfit)+' target':r.membersForTarget+' members for a profit of '+m(v.targetProfit))+')';
+r.rows.forEach(function(x){row(pb,[String(x.month),q(x.joined),q(x.left),q(x.members),m(x.mrr),m(x.profit)])});
+$('note').textContent=(r.steadyMembers!=null?'At these rates membership levels off near '+q(r.steadyMembers)+' members, where cancellations equal new joins. ':'')+'Member numbers are averages, so they can show decimals. Seasonal joins (January, summer) and price changes are not modelled. These are estimates from the figures you entered.'}
+$('reset').onclick=function(){IDS.forEach(function(k){$(k).value=D[k]});update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);$('reset').onclick();
+})();
+</script>
+</body>
+</html>

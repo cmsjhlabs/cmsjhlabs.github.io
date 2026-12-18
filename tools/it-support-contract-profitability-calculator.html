@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Support Contract Profitability Calculator (MSP)</title>
+<meta name="description" content="Free IT support contract calculator: per device, per user or flat fee, included vs actual hours, gross margin, effective hourly rate and over-servicing cost.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/it-support-contract-profitability-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="IT Support Contract Profitability Calculator (MSP) (Free) | JH Labs">
+<meta property="og:description" content="Free IT support contract calculator: per device, per user or flat fee, included vs actual hours, gross margin, effective hourly rate and over-servicing cost.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/it-support-contract-profitability-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "IT Support Contract Profitability Calculator (MSP)",
+ "url": "https://cmsjhlabs.github.io/tools/it-support-contract-profitability-calculator.html",
+ "description": "Free IT support contract calculator: per device, per user or flat fee, included vs actual hours, gross margin, effective hourly rate and over-servicing cost.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out if a managed IT contract is profitable?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up what the client pays in a month (contract fee, extra billed hours and any resale margin) and subtract the technician time at its full cost and the per-device tools. In the example 2,190 of revenue less 990 of technician time and 360 of tools leaves 840, a 38.36% gross margin. Do it for every client every month: a few heavy users can hide behind an average."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is over-servicing in IT support?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is time spent on a client beyond what the contract covers and beyond what you bill on top. Here the client used 18 hours: 12 were included, 2 were billed, so 4 hours costing 4 x 55 = 220 were given away. Logging every ticket with its time makes it visible."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I price per device or per user?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Per-device pricing follows the number of machines to patch and monitor; per-user pricing follows the people who raise tickets and suits clients with several devices each. Compare both for the same client: 1,800 a month is 45 a device or 72 a user here. Choose the one that moves with the work you actually do."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What price do I need for a 50% margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the monthly cost by (1 - 50%) to get the revenue needed, take off the extra billing and resale margin, and divide by devices or users. 1,350 / 0.5 = 2,700; 2,700 - 240 - 150 = 2,310; 2,310 / 40 = 57.75 a device. Cutting the over-servicing hours lowers the price you need."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>IT Support Contract Profitability Calculator</h1>
+<p>See whether an IT support contract really pays. Choose a per-device, per-user or flat monthly plan, enter the devices, users and price, the support hours included and the hours your technicians actually spend, any extra hours billed on top and their rate, the technician cost per hour, software and tool costs per device and any hardware or licence resale margin. The calculator shows monthly revenue, cost, gross profit and margin, the effective hourly rate, over-servicing hours and their cost, the price needed for a target margin and the break-even hours. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="IT support contract profitability calculator">
+<h3>1. The contract (one client, per month)</h3>
+<div class="grid2">
+<div><label for="plan">Plan type</label><select id="plan"><option value="device">Per device per month</option><option value="user">Per user per month</option><option value="flat">Flat fee per month</option></select></div>
+<div><label for="price">Price (per device, per user or flat, per month)</label><input id="price" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="devices">Devices covered</label><input id="devices" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="users">Users covered</label><input id="users" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="includedHours">Support hours included per month</label><input id="includedHours" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. The work and your costs</h3>
+<div class="grid2">
+<div><label for="actualHours">Actual technician hours per month (all work for the client)</label><input id="actualHours" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="extraHours">Of which: extra hours billed on top</label><input id="extraHours" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="extraRate">Rate for extra billable hours</label><input id="extraRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="techCost">Technician cost per hour (pay and on-costs)</label><input id="techCost" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="toolCostPerDevice">Software and tool cost per device per month</label><input id="toolCostPerDevice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="resaleMargin">Hardware and licence resale margin per month</label><input id="resaleMargin" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="targetMarginPct">Target gross margin (%)</label><input id="targetMarginPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oRevenue">-</b><span id="lRevenue">Monthly revenue</span></div>
+<div><b id="oCost">-</b><span id="lCost">Monthly cost</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Gross profit per month</span></div>
+<div><b id="oRate">-</b><span id="lRate">Effective hourly rate</span></div>
+<div><b id="oOver">-</b><span id="lOver">Over-servicing hours</span></div>
+<div><b id="oTarget">-</b><span id="lTarget">Price for the target margin</span></div>
+</div>
+<div class="rows"><table id="mtbl"><thead><tr><th>Month</th><th>Detail</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Contract fee</strong> = devices &times; price, users &times; price, or the flat fee. <strong>Revenue</strong> = contract fee + extra billable hours &times; rate + resale margin.</li>
+<li><strong>Cost</strong> = actual technician hours &times; technician cost per hour + devices &times; tool cost per device. Actual hours include the extra billed hours.</li>
+<li><strong>Gross profit</strong> = revenue &minus; cost; <strong>margin</strong> = gross profit &divide; revenue. <strong>Effective hourly rate</strong> = (contract fee + extra billing) &divide; actual hours.</li>
+<li><strong>Over-servicing hours</strong> = actual hours &minus; included hours &minus; extra billed hours (when above 0); their cost = hours &times; technician cost.</li>
+<li><strong>Price for a target margin</strong>: revenue needed = cost &divide; (1 &minus; target %); fee needed = that &minus; extra billing &minus; resale margin, divided by devices or users. <strong>Break-even hours</strong> = (revenue &minus; tool costs) &divide; technician cost per hour.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A client with 40 devices and 25 users pays 45 a device, a <strong>1,800</strong> contract fee (72 a user). Two extra hours billed at 120 add 240 and resale margin adds 150, so <strong>revenue is 2,190</strong>. Technicians spend 18 hours at 55 (990) and tools cost 40 &times; 9 = 360, a <strong>cost of 1,350</strong>. <strong>Gross profit is 840</strong>, a 38.36% margin or 10,080 a year. The contract and extra billing earn 2,040 over 18 hours: an <strong>effective rate of 113.33</strong>. The contract includes 12 hours, 2 were billed on top, so <strong>4 hours (220) are over-servicing</strong>. For a 50% margin the client would need to bring in 1,350 &divide; 0.5 = 2,700, a fee of 2,700 &minus; 240 &minus; 150 = 2,310: <strong>57.75 a device</strong>. At the current revenue, the contract breaks even at (2,190 &minus; 360) &divide; 55 = <strong>33.27 technician hours</strong> a month.</p>
+<p class="meta">This is an estimate for pricing and review, not financial or tax advice. Your own overheads (office, sales, admin, insurance) and tax are not included. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log clients, tickets, time and contract profit month by month, read <a href="../posts/how-to-track-it-support-clients-tickets-contract-profit-excel.html">how to track IT support clients, tickets and contract profit in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I work out if a managed IT contract is profitable?</h3>
+<p>Add up what the client pays in a month (contract fee, extra billed hours and any resale margin) and subtract the technician time at its full cost and the per-device tools. In the example 2,190 of revenue less 990 of technician time and 360 of tools leaves 840, a 38.36% gross margin. Do it for every client every month: a few heavy users can hide behind an average.</p>
+<h3>What is over-servicing in IT support?</h3>
+<p>It is time spent on a client beyond what the contract covers and beyond what you bill on top. Here the client used 18 hours: 12 were included, 2 were billed, so 4 hours costing 4 x 55 = 220 were given away. Logging every ticket with its time makes it visible.</p>
+<h3>Should I price per device or per user?</h3>
+<p>Per-device pricing follows the number of machines to patch and monitor; per-user pricing follows the people who raise tickets and suits clients with several devices each. Compare both for the same client: 1,800 a month is 45 a device or 72 a user here. Choose the one that moves with the work you actually do.</p>
+<h3>What price do I need for a 50% margin?</h3>
+<p>Divide the monthly cost by (1 - 50%) to get the revenue needed, take off the extra billing and resale margin, and divide by devices or users. 1,350 / 0.5 = 2,700; 2,700 - 240 - 150 = 2,310; 2,310 / 40 = 57.75 a device. Cutting the over-servicing hours lowers the price you need.</p>
+<p>To keep IT support clients, contracts, tickets, time and monthly profit per client in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="msp">IT Support &amp; Managed Services Clients, Tickets, Contracts &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-it-support-clients-tickets-contract-profit-excel.html">how to track IT support clients, tickets and contract profit in Excel</a>, the <a href="service-contract-pricing-calculator.html">service contract pricing calculator</a>, the <a href="mrr-churn-calculator.html">MRR and churn calculator</a>, the <a href="bookkeeping-fixed-fee-pricing-calculator.html">bookkeeping fixed fee pricing calculator</a>, the <a href="freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>, <a href="../posts/how-to-track-maintenance-service-contracts-visits-renewals-excel.html">tracking service contracts in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="msp-contract-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=MspContractCalc,D=C.DEFAULTS,IDS=['plan','price','devices','users','includedHours','actualHours','extraHours','extraRate','techCost','toolCostPerDevice','resaleMargin','targetMarginPct'],OUT=['oRevenue','oCost','oProfit','oRate','oOver','oTarget'];
+var LBL={price:'the price',devices:'the devices (a whole number; 1 or more for a per-device plan or a tool cost)',users:'the users (a whole number; 1 or more for a per-user plan)',includedHours:'the included hours',actualHours:'the actual hours (above 0)',extraHours:'the extra billable hours (no more than the actual hours)',extraRate:'the extra rate',techCost:'the technician cost',toolCostPerDevice:'the tool cost',resaleMargin:'the resale margin',targetMarginPct:'the target margin (0 to 99%)'};
+var UNIT={device:'a device',user:'a user',flat:'a month (flat)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function update(){var r=C.calculate(read()),mb=$('mtbl').tBodies[0],mf=$('mtbl').tFoot;mb.innerHTML='';mf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs,per=[];if(r.perDevice!=null)per.push(m(r.perDevice)+' a device');if(r.perUser!=null)per.push(m(r.perUser)+' a user');
+$('oRevenue').textContent=m(r.revenue);$('lRevenue').textContent='Monthly revenue (contract '+m(r.contractFee)+(per.length?', '+per.join(', '):'')+')';
+$('oCost').textContent=m(r.cost);$('lCost').textContent='Monthly cost (technicians '+m(r.techCostTotal)+', tools '+m(r.toolCost)+')';
+$('oProfit').textContent=m(r.grossProfit);$('lProfit').textContent=(r.isLoss?'Gross loss per month (':'Gross profit per month (')+pc(r.marginPct)+' margin, '+m(r.annualGrossProfit)+' a year)';
+$('oRate').textContent=m(r.effectiveRate);$('lRate').textContent='Effective hourly rate (contract and extra billing over '+q(v.actualHours)+' hours; break-even at '+q(r.breakEvenHours)+' hours)';
+$('oOver').textContent=q(r.overServiceHours);$('lOver').textContent=r.overServiceHours>0?'Over-servicing hours, unbilled beyond the '+q(v.includedHours)+' included (cost '+m(r.overServiceCost)+')':'Over-servicing hours (none: the work fits the included and billed hours)';
+$('oTarget').textContent=m(r.priceForTarget);$('lTarget').textContent='Price '+UNIT[r.plan]+' for a '+q(v.targetMarginPct)+'% margin (fee '+m(r.feeForTarget)+'; you charge '+m(v.price)+')';
+row(mb,['Contract fee',r.plan==='flat'?'flat fee':q(r.units)+' x '+m(v.price),m(r.contractFee)]);
+row(mb,['Extra billable hours',q(v.extraHours)+' h x '+m(v.extraRate),m(r.extraBilled)]);
+row(mb,['Resale margin','hardware and licences',m(r.resaleMargin)]);
+row(mb,['Technician time',q(v.actualHours)+' h x '+m(v.techCost),m(-r.techCostTotal)]);
+row(mb,['Software and tools',q(v.devices)+' devices x '+m(v.toolCostPerDevice),m(-r.toolCost)]);
+row(mf,['Gross profit','revenue '+m(r.revenue)+' less cost '+m(r.cost),m(r.grossProfit)],true);
+$('note').textContent=(r.hoursUsedPct!=null&&r.hoursUsedPct>100?'The client uses '+pc(r.hoursUsedPct)+' of the included hours. ':'')+(r.targetMet?'The contract already reaches the target margin. ':'')+'Gross profit is before your own overheads (office, sales, admin). These are estimates from the figures you entered.'}
+$('reset').onclick=function(){IDS.forEach(function(k){$(k).value=D[k]});update()};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);$('reset').onclick();
+})();
+</script>
+</body>
+</html>

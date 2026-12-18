@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Job Price Calculator: Per Item, Per m² and Price Breaks</title>
+<meta name="description" content="Free print and sign job price calculator: materials, waste, ink, machine time, setup, design, markup, rush and price breaks: price per item, profit and margin.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/print-job-price-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Print Job Price Calculator: Per Item, Per m² and Price Breaks (Free) | JH Labs">
+<meta property="og:description" content="Free print and sign job price calculator: materials, waste, ink, machine time, setup, design, markup, rush and price breaks: price per item, profit and margin.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/print-job-price-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Print Job Price Calculator: Per Item, Per m² and Price Breaks",
+ "url": "https://cmsjhlabs.github.io/tools/print-job-price-calculator.html",
+ "description": "Free print and sign job price calculator: materials, waste, ink, machine time, setup, design, markup, rush and price breaks: price per item, profit and margin.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price a banner or sign per square metre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out the area (width x height in mm / 1,000,000), add the material and ink cost per m2 with waste, the machine time, setup and design, then add your markup. In the example 50 banners of 0.6 m2 cost 598.50 in all; with an 80% markup, a 10% price break and a 25 setup fee the job is 994.57, which is 33.15 per m2 or 19.89 a banner."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much waste should I allow for printing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use your own figure from past jobs: compare the material you bought or used with the area you sold. Offcuts, test prints, misprints and roll ends all count. The example uses 10%, so 30 m2 of banners costs 33 m2 of material and ink: 24 of material and 12 of ink on this job."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do quantity price breaks affect profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A break lowers the price for every item, not just the extra ones, so profit can drop as you cross it. In the example 49 banners at a 5% discount make 442.71, but 50 at 10% make 396.07. The price break table shows the price and profit at the start of each break so you can set breaks where the profit still rises."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I charge for setup and design separately?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Setup and design cost the same whether the job is 5 items or 500, so on small runs they are a large share of the cost. You can either add them to the cost and mark them up, as this calculator does with setup minutes and design hours, or charge a visible setup fee. In the example the 15 of setup time and 75 of design are 15% of the job cost."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Print Job Price Calculator</h1>
+<p>Price a print or sign job from its real costs. Choose whether the product is priced by area (banners, signs, vinyl) or per item (cards, flyers, mugs), then enter the quantity and item size, the material cost and waste %, ink cost per m&sup2;, machine minutes per item and machine cost per hour, setup minutes and any setup fee, design hours and rate, your markup, a rush surcharge and up to 5 quantity price breaks. The calculator shows the job price, price per item and per m&sup2;, materials and ink, machine time cost, profit and margin, which price break applies, and the smallest quantity that reaches a target profit. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Print job price calculator">
+<h3>1. The job</h3>
+<div class="grid2">
+<div><label for="unitType">Product priced</label><select id="unitType"><option value="m2">By area: banners, signs, vinyl (per m&sup2;)</option><option value="unit">Per item: cards, flyers, mugs, shirts</option></select></div>
+<div><label for="quantity">Quantity (items)</label><input id="quantity" type="number" min="0" step="1" inputmode="numeric" value=""></div><div><label for="widthMm">Width of one item (mm)</label><input id="widthMm" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="heightMm">Height of one item (mm)</label><input id="heightMm" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<p class="meta">Width and height are needed for items priced by area, or when there is an ink cost per m&sup2;. For per-item products with no ink cost you can leave them blank.</p>
+<h3>2. Materials and production</h3>
+<div class="grid2">
+<div><label for="materialCost">Material cost (per item, or per m&sup2; for area items)</label><input id="materialCost" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="wastePct">Waste and spoilage (%)</label><input id="wastePct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="inkPerM2">Ink cost per m&sup2;</label><input id="inkPerM2" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="machineMinutes">Machine minutes per item (print, cut, finish)</label><input id="machineMinutes" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="machineRate">Machine cost per hour (with operator)</label><input id="machineRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="setupMinutes">Setup minutes for the job</label><input id="setupMinutes" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="setupFee">Setup fee charged to the customer</label><input id="setupFee" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="designHours">Design or artwork hours</label><input id="designHours" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="designRate">Design cost per hour</label><input id="designRate" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Pricing</h3>
+<div class="grid2">
+<div><label for="markupPct">Markup on cost (%)</label><input id="markupPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="rushPct">Rush surcharge (%)</label><input id="rushPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="targetProfit">Target profit for the job</label><input id="targetProfit" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<p class="meta">Price breaks (up to 5): from this quantity up, take this % off the marked-up price. Leave a row empty to skip it.</p>
+<div class="rows"><table id="brks"><thead><tr><th>From quantity</th><th>Discount (%)</th></tr></thead><tbody></tbody></table></div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oTotal">-</b><span id="lTotal">Job price</span></div>
+<div><b id="oUnit">-</b><span id="lUnit">Price per item</span></div>
+<div><b id="oMat">-</b><span id="lMat">Materials and ink</span></div>
+<div><b id="oMach">-</b><span id="lMach">Machine time cost</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit on the job</span></div>
+<div><b id="oMin">-</b><span id="lMin">Minimum quantity for the target profit</span></div>
+</div>
+<div class="rows"><table id="ctbl"><thead><tr><th>Item</th><th>Detail</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="rows"><table id="ttbl"><thead><tr><th>Price break</th><th>Discount</th><th>Price per item at that quantity</th><th>Job price</th><th>Profit</th></tr></thead><tbody></tbody></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Area per item</strong> = width mm &times; height mm &divide; 1,000,000 m&sup2;. <strong>Materials</strong> = total area &times; cost per m&sup2; (or quantity &times; cost per item) &times; (1 + waste %). <strong>Ink</strong> = total area &times; (1 + waste %) &times; ink cost per m&sup2;.</li>
+<li><strong>Machine time</strong> = quantity &times; machine minutes &divide; 60 &times; machine cost per hour. <strong>Setup time</strong> = setup minutes &divide; 60 &times; machine cost per hour. <strong>Design</strong> = hours &times; rate.</li>
+<li><strong>Job price</strong> = job cost &times; (1 + markup %) &times; (1 &minus; price break %) &times; (1 + rush %) + setup fee. The break used is the highest one whose quantity the job reaches.</li>
+<li><strong>Profit</strong> = job price &minus; job cost; <strong>margin</strong> = profit &divide; job price.</li>
+<li><strong>Minimum quantity for a target profit</strong>: within each price break, profit = fixed costs &times; (factor &minus; 1) + setup fee + quantity &times; cost per item &times; (factor &minus; 1), so it is solved break by break for the smallest whole quantity.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Fifty 1,000 &times; 600 mm banners are 0.6 m&sup2; each, <strong>30 m&sup2;</strong> in all. Material at 8 a m&sup2; plus 10% waste is 30 &times; 8 &times; 1.1 = <strong>264</strong>, and ink at 4 a m&sup2; on the same 33 m&sup2; is <strong>132</strong>. Three machine minutes a banner is 2.5 hours at 45: <strong>112.50</strong>. Twenty minutes of setup is 15 and 1.5 design hours at 50 is 75, so the <strong>job cost is 598.50</strong>. An 80% markup makes 1,077.30; 50 banners reach the 10% break, which takes off 107.73, and the 25 setup fee brings the <strong>job price to 994.57</strong>, <strong>19.89 a banner</strong> or 33.15 a m&sup2;. The <strong>profit is 396.07</strong>, a 39.82% margin. For a profit of 500 the job needs at least <strong>67 banners</strong>: each banner costs 10.17 and earns 10.17 &times; 0.62 = 6.3054 at the 10% break, setup and design earn 90 &times; 0.62 + the 25 fee = 80.80, so 80.80 + 67 &times; 6.3054 = 503.26. Note that 49 banners at the 5% break make 442.71, more than 50 do; the price break table shows where this happens.</p>
+<p class="meta">This is an estimate for quoting, not financial or tax advice. Tax, delivery, installation and outsourced work are not included. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log quotes, jobs, materials and production time in a workbook, read <a href="../posts/how-to-price-print-sign-jobs-track-production-excel.html">how to price print and sign jobs and track production in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I price a banner or sign per square metre?</h3>
+<p>Work out the area (width x height in mm / 1,000,000), add the material and ink cost per m2 with waste, the machine time, setup and design, then add your markup. In the example 50 banners of 0.6 m2 cost 598.50 in all; with an 80% markup, a 10% price break and a 25 setup fee the job is 994.57, which is 33.15 per m2 or 19.89 a banner.</p>
+<h3>How much waste should I allow for printing?</h3>
+<p>Use your own figure from past jobs: compare the material you bought or used with the area you sold. Offcuts, test prints, misprints and roll ends all count. The example uses 10%, so 30 m2 of banners costs 33 m2 of material and ink: 24 of material and 12 of ink on this job.</p>
+<h3>How do quantity price breaks affect profit?</h3>
+<p>A break lowers the price for every item, not just the extra ones, so profit can drop as you cross it. In the example 49 banners at a 5% discount make 442.71, but 50 at 10% make 396.07. The price break table shows the price and profit at the start of each break so you can set breaks where the profit still rises.</p>
+<h3>Should I charge for setup and design separately?</h3>
+<p>Setup and design cost the same whether the job is 5 items or 500, so on small runs they are a large share of the cost. You can either add them to the cost and mark them up, as this calculator does with setup minutes and design hours, or charge a visible setup fee. In the example the 15 of setup time and 75 of design are 15% of the job cost.</p>
+<p>To keep print and sign quotes, jobs, materials, machine time and production status in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="print">Print &amp; Sign Shop Jobs, Quotes, Materials &amp; Production Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-price-print-sign-jobs-track-production-excel.html">how to price print and sign jobs and track production in Excel</a>, the <a href="3d-print-cost-price-calculator.html">3D print cost and price calculator</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, the <a href="wholesale-price-margin-calculator.html">wholesale price and margin calculator</a>, <a href="../posts/job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes in Excel</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="print-job-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=PrintJobCalc,D=C.DEFAULTS,IDS=['unitType','quantity','widthMm','heightMm','materialCost','wastePct','inkPerM2','machineMinutes','machineRate','setupMinutes','setupFee','designHours','designRate','markupPct','rushPct','targetProfit'],OUT=['oTotal','oUnit','oMat','oMach','oProfit','oMin'];
+var LBL={quantity:'the quantity (a whole number, 1 or more)',widthMm:'the width (above 0)',heightMm:'the height (above 0)',materialCost:'the material cost',wastePct:'the waste (0 to 500%)',inkPerM2:'the ink cost',machineMinutes:'the machine minutes',machineRate:'the machine cost',setupMinutes:'the setup minutes',setupFee:'the setup fee',designHours:'the design hours',designRate:'the design cost',markupPct:'the markup',rushPct:'the rush surcharge (0 to 500%)',targetProfit:'the target profit',breaks:'the price breaks (each quantity once)'};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:4})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+(function(){var tb=$('brks').tBodies[0];for(var i=0;i<C.MAX_BREAKS;i++){var tr=document.createElement('tr');[['bq','from quantity'],['bd','discount %']].forEach(function(x){var td=document.createElement('td'),inp=document.createElement('input');inp.type='number';inp.min='0';inp.step='any';inp.inputMode='decimal';inp.id=x[0]+i;inp.setAttribute('aria-label','Price break '+(i+1)+' '+x[1]);td.appendChild(inp);tr.appendChild(td)});tb.appendChild(tr)}})();
+function read(){var o={breaks:[]};IDS.forEach(function(k){o[k]=$(k).value});for(var i=0;i<C.MAX_BREAKS;i++)o.breaks.push({minQty:$('bq'+i).value,discountPct:$('bd'+i).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function errText(e){if(/^break\d/.test(e))return 'price break row '+e.slice(5)+' (a whole quantity of 1 or more and a discount under 100%)';return LBL[e]}
+function update(){var r=C.calculate(read()),cb=$('ctbl').tBodies[0],cf=$('ctbl').tFoot,tb=$('ttbl').tBodies[0];cb.innerHTML='';cf.innerHTML='';tb.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(errText).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs,area=r.unitType==='m2';
+$('oTotal').textContent=m(r.total);$('lTotal').textContent='Job price for '+q(v.quantity)+' items ('+(r.breakApplied?pc(r.discountPct)+' price break from '+q(r.breakApplied.minQty)+' applied':'no price break')+(v.rushPct>0?', '+q(v.rushPct)+'% rush':'')+')';
+$('oUnit').textContent=m(r.pricePerUnit);$('lUnit').textContent='Price per item'+(r.pricePerM2!=null?' ('+m(r.pricePerM2)+' per m², '+q(r.totalArea)+' m² in all)':'')+'; cost '+m(r.costPerUnit)+' an item';
+$('oMat').textContent=m(r.materials+r.ink);$('lMat').textContent='Materials and ink (materials '+m(r.materials)+' incl. '+q(v.wastePct)+'% waste, ink '+m(r.ink)+'; '+pc(r.materialsPct)+' of the price)';
+$('oMach').textContent=m(r.machineCost+r.setupCost);$('lMach').textContent='Machine time cost ('+q(r.machineHours)+' h running plus '+q(v.setupMinutes)+' min setup at '+m(v.machineRate)+' an hour)';
+$('oProfit').textContent=m(r.profit);$('lProfit').textContent=(r.isLoss?'Loss on the job (':'Profit on the job (')+pc(r.marginPct)+' margin on a cost of '+m(r.jobCost)+')';
+$('oMin').textContent=r.minQtyForTarget==null?'-':q(r.minQtyForTarget);$('lMin').textContent=r.minQtyForTarget==null?'Minimum quantity for the target profit (not reached at these prices)':'Minimum quantity for a profit of '+m(v.targetProfit)+(r.targetMet?' (this job already reaches it)':' (this job makes '+m(r.profit)+')');
+row(cb,['Materials',(area?q(r.totalArea)+' m² x '+m(v.materialCost)+' a m²':q(v.quantity)+' x '+m(v.materialCost))+' + '+q(v.wastePct)+'% waste',m(r.materials)]);
+row(cb,['Ink',r.totalArea>0?q(r.totalArea)+' m² + '+q(v.wastePct)+'% waste x '+m(v.inkPerM2):'none',m(r.ink)]);
+row(cb,['Machine time',q(v.quantity)+' x '+q(v.machineMinutes)+' min at '+m(v.machineRate)+' an hour',m(r.machineCost)]);
+row(cb,['Setup time',q(v.setupMinutes)+' min at '+m(v.machineRate)+' an hour',m(r.setupCost)]);
+row(cb,['Design',q(v.designHours)+' h x '+m(v.designRate),m(r.design)]);
+row(cf,['Job cost','',m(r.jobCost)],true);
+row(cf,['Price after markup','+ '+q(v.markupPct)+'%',m(r.beforeBreak)],true);
+if(r.breakAmount)row(cf,['Price break','- '+pc(r.discountPct),m(-r.breakAmount)],true);
+if(r.rushAmount)row(cf,['Rush surcharge','+ '+q(v.rushPct)+'%',m(r.rushAmount)],true);
+if(v.setupFee)row(cf,['Setup fee','charged as is',m(v.setupFee)],true);
+row(cf,['Job price','profit '+m(r.profit),m(r.total)],true);
+r.tiers.forEach(function(x){row(tb,[q(x.minQty)+'+',pc(x.discountPct),m(x.pricePerUnit),m(x.total),m(x.profit)])});
+$('note').textContent='The break table shows each break at its smallest quantity. '+(r.isLoss?'This job loses money at these prices. ':'')+'Tax, delivery and installation are not included. These are estimates from the figures you entered.'}
+function set(o){IDS.forEach(function(k){$(k).value=o[k]==null?'':o[k]});var b=o.breaks||[];for(var i=0;i<C.MAX_BREAKS;i++){var x=b[i]||{};$('bq'+i).value=x.minQty==null?'':x.minQty;$('bd'+i).value=x.discountPct==null?'':x.discountPct}update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

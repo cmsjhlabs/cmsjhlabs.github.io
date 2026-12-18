@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Print and Sign Jobs and Track Production in Excel</title>
+<meta name="description" content="Price print and sign jobs in Excel: area and waste, ink, machine time, setup, design, markup, quantity price breaks, profit per job and a production log.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-print-sign-jobs-track-production-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Print and Sign Jobs and Track Production in Excel | JH Labs">
+<meta property="og:description" content="Price print and sign jobs in Excel: area and waste, ink, machine time, setup, design, markup, quantity price breaks, profit per job and a production log.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-print-sign-jobs-track-production-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Print and Sign Jobs and Track Production in Excel",
+ "description": "Price print and sign jobs in Excel: area and waste, ink, machine time, setup, design, markup, quantity price breaks, profit per job and a production log.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-print-sign-jobs-track-production-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the price of a print job in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up material (with waste), ink, machine time, setup and design to get the cost, then apply your markup, any quantity discount and rush surcharge, and add a setup fee if you charge one. In the example 50 banners cost 598.50 and sell for 598.50 x 1.8 x 0.9 + 25 = 994.57, a profit of 396.07."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I look up a quantity price break in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Put the breaks in a table sorted by quantity, starting with 1 at 0%, and use =XLOOKUP(Qty,Breaks[From qty],Breaks[Discount],0,-1). Match mode -1 returns the discount for the largest break quantity not above the order, so 50 or 99 banners both get 10%. With older Excel, =VLOOKUP(Qty,Breaks,2,TRUE) does the same on a sorted table."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the price per square metre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the job price by the total area. 50 banners of 1,000 x 600 mm are 30 m2, so 994.57 / 30 = 33.15 per m2. Comparing that figure across jobs shows whether small or detailed jobs are priced high enough to cover their setup."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track jobs through production?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give every accepted quote a row in a Jobs table with a Status drop-down, a due date and columns for the material and machine minutes actually used. An Overdue formula and conditional formatting highlight late jobs, and comparing actual with quoted figures shows which rates need updating."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Print and Sign Jobs and Track Production in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Print and sign work looks simple to price until you count everything a job uses: the material and the offcuts, the ink, the minutes on the printer and the cutter, the setup, the artwork and the discount the customer asked for because they ordered fifty. A small Excel workbook with a Rates sheet, a Quotes table and a Jobs log prices every job the same way, shows the profit before you send the quote and tracks each job through production.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/print-job-price-calculator.html">Print Job Price Calculator</a> works out the price per item and per m&sup2;, materials, ink, machine time, profit, margin and the price break that applies, plus the smallest quantity that reaches a target profit.</p></aside>
+
+<h2>The example</h2>
+<p>A quote for 50 vinyl banners, each 1,000 &times; 600 mm. The shop's figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Banner material</td><td>8 per m&sup2;, with 10% waste</td></tr>
+<tr><td>Ink</td><td>4 per m&sup2; printed</td></tr>
+<tr><td>Machine time</td><td>3 minutes a banner (print, cut, hem), 45 an hour with the operator</td></tr>
+<tr><td>Setup</td><td>20 minutes, plus a 25 setup fee charged to the customer</td></tr>
+<tr><td>Design</td><td>1.5 hours at 50</td></tr>
+<tr><td>Markup</td><td>80% on cost</td></tr>
+<tr><td>Price breaks</td><td>5% off from 25, 10% from 50, 15% from 100, 20% from 250</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Rates sheet</h2>
+<p>Keep the numbers that rarely change on one sheet and give each cell a name (Formulas &gt; Define Name): MachineRate, DesignRate, Markup, WastePct and SetupFee. Put the materials in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Materials with the name, the unit (m&sup2; or item), the cost per unit and the ink cost per m&sup2;. When a supplier puts up the price of a roll, you change one cell and every new quote follows.</p>
+<p>Put the price breaks in a small table called Breaks, sorted by quantity, starting with a row for 1 at 0%:</p>
+<pre><code>From qty | Discount
+1        | 0%
+25       | 5%
+50       | 10%
+100      | 15%
+250      | 20%</code></pre>
+
+<h2>Step 2: area and materials</h2>
+<p>On the Quotes table, each row is one line of a quote: material, quantity, width and height in mm. Area items are priced on square metres; per-item products such as cards or mugs use the material cost per item:</p>
+<pre><code>Area each:  =[@Width]*[@Height]/1000000
+Total area: =[@Qty]*[@[Area each]]
+Material:   =IF([@Unit]="m2",[@[Total area]],[@Qty])*XLOOKUP([@Material],Materials[Name],Materials[Cost])*(1+WastePct)
+Ink:        =[@[Total area]]*(1+WastePct)*XLOOKUP([@Material],Materials[Name],Materials[Ink per m2])</code></pre>
+<p>Each banner is 0.6 m&sup2;, so the job is <strong>30 m&sup2;</strong>. Material is 30 &times; 8 &times; 1.1 = <strong>264</strong>, and ink is 33 &times; 4 = <strong>132</strong>: the waste prints use ink too. A drop-down list of materials (<a href="excel-drop-down-list-data-validation.html">data validation</a>) keeps the names matching the Materials table; see <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a> if your Excel lacks XLOOKUP.</p>
+
+<h2>Step 3: machine time, setup and design</h2>
+<pre><code>Machine: =[@Qty]*[@[Machine mins]]/60*MachineRate
+Setup:   =[@[Setup mins]]/60*MachineRate
+Design:  =[@[Design hrs]]*DesignRate
+Cost:    =[@Material]+[@Ink]+[@Machine]+[@Setup]+[@Design]</code></pre>
+<p>Fifty banners at 3 minutes is 2.5 hours, <strong>112.50</strong>. Setup is 15 and design 75, so the <strong>job cost is 598.50</strong>, or 11.97 a banner. Setup and design are the same for 5 banners or 500, which is why small runs cost so much more per item.</p>
+
+<h2>Step 4: markup, price break and rush</h2>
+<p>Look up the discount with an approximate match: XLOOKUP with match mode -1 returns the break for the largest quantity that is not more than the order.</p>
+<pre><code>Break %: =XLOOKUP([@Qty],Breaks[From qty],Breaks[Discount],0,-1)
+Price:   =ROUND([@Cost]*(1+Markup)*(1-[@[Break %]])*(1+[@[Rush %]])+SetupFee,2)
+Each:    =[@Price]/[@Qty]
+Profit:  =[@Price]-[@Cost]
+Margin:  =[@Profit]/[@Price]</code></pre>
+<p>The marked-up cost is 598.50 &times; 1.8 = 1,077.30. Fifty banners reach the 10% break, so 107.73 comes off, and the 25 setup fee is added: the <strong>job price is 994.57</strong>, <strong>19.89 a banner</strong> or 33.15 a m&sup2;. The <strong>profit is 396.07</strong>, a <strong>39.82%</strong> margin. A rush job at 25% would multiply the marked-up price by 1.25 before the setup fee. Markup and margin are not the same number; see <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>.</p>
+
+<h2>Step 5: check the price breaks</h2>
+<p>A price break lowers the price of every item in the order, so profit can fall as an order crosses one. Fill a quantity column with a few values around each break and copy the price formula down:</p>
+<pre><code>Profit at qty: =(Fixed+Qty*PerItem)*(1+Markup)*(1-XLOOKUP(Qty,Breaks[From qty],Breaks[Discount],0,-1))+SetupFee-(Fixed+Qty*PerItem)</code></pre>
+<p>Here Fixed is setup plus design (90) and PerItem is material, ink and machine time per banner (10.17). <strong>49 banners make 442.71</strong> at the 5% break, but 50 make only 396.07 at 10%. To reach a profit of 500, the job needs <strong>67 banners</strong>: 90 &times; 0.62 + 25 + 67 &times; 10.17 &times; 0.62 = 503.26. If the drop at a break bothers you, set the breaks further apart or make them smaller.</p>
+
+<h2>Step 6: a Jobs log for production</h2>
+<p>When a quote is accepted, copy it to a Jobs table with a job number, customer, due date and a Status column (Quoted, Artwork, Proof sent, Printing, Finishing, Ready, Delivered) from a drop-down list. Record the material actually used and the real machine minutes as the job runs:</p>
+<pre><code>Overdue:        =AND([@Status]&lt;&gt;"Delivered",[@Due]&lt;TODAY())
+Material var.:  =[@[Actual m2]]-[@[Quoted m2]]*(1+WastePct)
+Actual profit:  =[@Price]-[@[Actual material]]-[@[Actual mins]]/60*MachineRate-[@Setup]-[@Design]
+Due this week:  =COUNTIFS(Jobs[Due],"&lt;="&amp;TODAY()+7,Jobs[Status],"&lt;&gt;Delivered")</code></pre>
+<p>Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour overdue jobs and a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by material to see which products earn the most per machine hour. Total the month with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> on a Month column.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing the area without waste.</strong> Offcuts, test prints and reprints are real material; measure your waste from purchases against area sold.</li>
+<li><strong>Forgetting machine time.</strong> A printer and its operator cost money every hour; a slow, detailed job should cost more than a quick one on the same material.</li>
+<li><strong>Giving price breaks on top of a thin markup.</strong> Check the profit at the start of each break, not just the price.</li>
+<li><strong>Not comparing quote with actual.</strong> If jobs keep using more material or minutes than quoted, fix the rates.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the price of a print job in Excel?</h3>
+<p>Add up material (with waste), ink, machine time, setup and design to get the cost, then apply your markup, any quantity discount and rush surcharge, and add a setup fee if you charge one. In the example 50 banners cost 598.50 and sell for 598.50 x 1.8 x 0.9 + 25 = 994.57, a profit of 396.07.</p>
+<h3>How do I look up a quantity price break in Excel?</h3>
+<p>Put the breaks in a table sorted by quantity, starting with 1 at 0%, and use =XLOOKUP(Qty,Breaks[From qty],Breaks[Discount],0,-1). Match mode -1 returns the discount for the largest break quantity not above the order, so 50 or 99 banners both get 10%. With older Excel, =VLOOKUP(Qty,Breaks,2,TRUE) does the same on a sorted table.</p>
+<h3>How do I work out the price per square metre?</h3>
+<p>Divide the job price by the total area. 50 banners of 1,000 x 600 mm are 30 m2, so 994.57 / 30 = 33.15 per m2. Comparing that figure across jobs shows whether small or detailed jobs are priced high enough to cover their setup.</p>
+<h3>How do I track jobs through production?</h3>
+<p>Give every accepted quote a row in a Jobs table with a Status drop-down, a due date and columns for the material and machine minutes actually used. An Overdue formula and conditional formatting highlight late jobs, and comparing actual with quoted figures shows which rates need updating.</p>
+
+<h2>Price a job in seconds</h2>
+<p>For a quick quote, use the free <a href="../tools/print-job-price-calculator.html">Print Job Price Calculator</a>. To keep quotes, jobs, materials, machine time and production status in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="print">Print &amp; Sign Shop Jobs, Quotes, Materials &amp; Production Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The shop, rates and job are an illustrative example. The figures are an estimate for quoting and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-3d-print-orders-costs-pricing-excel.html">how to track 3D print orders, costs and pricing in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, the <a href="../tools/3d-print-cost-price-calculator.html">3D print cost and price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

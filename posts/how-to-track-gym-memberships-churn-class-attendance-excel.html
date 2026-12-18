@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Gym Memberships, Churn and Class Attendance in Excel</title>
+<meta name="description" content="Track gym memberships in Excel: joins and cancellations, churn, MRR, failed payments, lifetime value, a 12-month projection, break-even and class attendance.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-gym-memberships-churn-class-attendance-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Gym Memberships, Churn and Class Attendance in Excel | JH Labs">
+<meta property="og:description" content="Track gym memberships in Excel: joins and cancellations, churn, MRR, failed payments, lifetime value, a 12-month projection, break-even and class attendance.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-gym-memberships-churn-class-attendance-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Gym Memberships, Churn and Class Attendance in Excel",
+ "description": "Track gym memberships in Excel: joins and cancellations, churn, MRR, failed payments, lifetime value, a 12-month projection, break-even and class attendance.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-gym-memberships-churn-class-attendance-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate gym churn rate in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count the cancellations in the month with COUNTIFS on the cancel date, and divide by the members active at the start of the month. 20 cancellations from 400 members is 20 / 400 = 5%. Average several months before using it for a lifetime or a projection."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate member lifetime value?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide 1 by the monthly churn to get the average lifetime in months, multiply by the monthly fee you actually collect and add the joining fee. At 5% churn, a 60 fee and 3% failed payments: 60 x 0.97 x 20 + 50 = 1,214."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I project membership in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each month, take the members at the start, subtract start x churn and add the new members, and start the next month from that result. From 400 members with 30 joins and 5% churn, that gives 410, 419.5 and about 491.9 after 12 months, levelling off near 30 / 0.05 = 600."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many members do I need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the fixed monthly costs, less joining fees, by what a member pays after failed payments, and round up: (9,000 + 6,000 - 1,500) / 58.20 = 231.96, so 232 members. Add a profit target to the costs to find the members needed for it: 439 for 12,000 a month here."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Gym Memberships, Churn and Class Attendance in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A gym can sign up thirty people a month and still shrink, because the members who quietly cancel are harder to see than the ones who join. A small Excel workbook with a Members table, a monthly Summary and an Attendance log shows churn, lifetime value, where membership is heading and which classes keep people coming back.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/gym-membership-churn-lifetime-value-calculator.html">Gym Membership Churn and Lifetime Value Calculator</a> works out MRR, average member lifetime, lifetime value, monthly profit, break-even members and a month-by-month projection.</p></aside>
+
+<h2>The example</h2>
+<p>A small gym with these figures:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Active members</td><td>400</td></tr>
+<tr><td>New members a month</td><td>30, with a 50 joining fee</td></tr>
+<tr><td>Cancellations</td><td>about 20 a month (5% churn)</td></tr>
+<tr><td>Average membership</td><td>60 a month, with 3% of payments failing</td></tr>
+<tr><td>Coaches and staff</td><td>9,000 a month</td></tr>
+<tr><td>Rent and running costs</td><td>6,000 a month</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Members table</h2>
+<p>Keep one row per member in an <a href="excel-tables-ctrl-t-structured-references.html">Excel table</a> called Members: name, plan, monthly fee, join date, cancel date (blank while active) and status from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> (Active, Frozen, Cancelled). A member is active at the start of a month if they joined before it and had not cancelled:</p>
+<pre><code>Active at start: =COUNTIFS(Members[Joined],"&lt;"&amp;MonthStart,Members[Cancelled],"")+COUNTIFS(Members[Joined],"&lt;"&amp;MonthStart,Members[Cancelled],"&gt;="&amp;MonthStart)
+Joined:          =COUNTIFS(Members[Joined],"&gt;="&amp;MonthStart,Members[Joined],"&lt;"&amp;EDATE(MonthStart,1))
+Cancelled:       =COUNTIFS(Members[Cancelled],"&gt;="&amp;MonthStart,Members[Cancelled],"&lt;"&amp;EDATE(MonthStart,1))</code></pre>
+<p>See <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS with multiple criteria</a> for how the date criteria work.</p>
+
+<h2>Step 2: churn and net growth</h2>
+<p>On a Summary sheet with one row per month:</p>
+<pre><code>Churn:      =IF([@Start]=0,"",[@Cancelled]/[@Start])
+Net growth: =[@Joined]-[@Cancelled]
+End:        =[@Start]+[@[Net growth]]</code></pre>
+<p>With 20 of 400 members leaving, churn is <strong>5%</strong>; with 30 joining, the <strong>net growth is 10</strong> a month and the month ends with 410 members. Count frozen members separately: they are not paying, but they have not left either.</p>
+
+<h2>Step 3: MRR and failed payments</h2>
+<pre><code>MRR:       =SUMIFS(Members[Fee],Members[Status],"Active")
+Collected: =MRR*(1-FailedPct)
+Revenue:   =Collected+[@Joined]*JoiningFee
+Profit:    =[@Revenue]-StaffCosts-Rent</code></pre>
+<p>400 members at 60 is an <strong>MRR of 24,000</strong>. If 3% of payments fail and are not recovered, 23,280 is collected; 30 joining fees add 1,500, so revenue is 24,780 and, after 15,000 of staff and rent, the <strong>monthly profit is 9,780</strong>. Log failed payments in their own column so you can chase them and see whether the rate is rising. A payment that is recovered a week later is still revenue; one that is never recovered is lost, and a member who stays unpaid for two months has usually left, so count them as cancelled from the date you stop chasing. Doing that consistently matters more than the exact rule you choose.</p>
+
+<h2>Step 4: lifetime and lifetime value</h2>
+<pre><code>Avg lifetime (months): =1/AVERAGE(Summary[Churn])
+Lifetime value:        =Fee*(1-FailedPct)*AvgLifetime+JoiningFee</code></pre>
+<p>At 5% churn the average member stays 1 &divide; 0.05 = <strong>20 months</strong>, and is worth 60 &times; 0.97 &times; 20 + 50 = <strong>1,214</strong>. Use the average churn of several months: a single month with a lot of January quitters can make the lifetime look much shorter than it is. You can also measure the lifetime directly from the Members table with =AVERAGE(Members[Months]) for cancelled members, where Months is =DATEDIF([@Joined],[@Cancelled],"m").</p>
+
+<h2>Step 5: project membership forward</h2>
+<p>Add a Projection sheet with months 1 to 12 down the side. Each month, the members who leave are a share of those at the start, and the new joins are added:</p>
+<pre><code>Left: =B2*Churn
+End:  =B2-C2+NewPerMonth
+MRR:  =D2*Fee</code></pre>
+<p>Where B3 is =D2, so each month starts where the last one ended. Starting from 400, the gym has 410 after month 1, 419.5 after month 2 and about <strong>491.9 after 12 months</strong>, with an MRR of 29,515.68. Growth slows because cancellations grow with the gym: membership levels off where they equal new joins, at 30 &divide; 0.05 = <strong>600 members</strong>. To grow past that you need more joins or lower churn.</p>
+
+<h2>Step 6: break-even and target members</h2>
+<pre><code>Break-even members: =ROUNDUP((StaffCosts+Rent-NewPerMonth*JoiningFee)/(Fee*(1-FailedPct)),0)
+Target members:     =ROUNDUP((Target+StaffCosts+Rent-NewPerMonth*JoiningFee)/(Fee*(1-FailedPct)),0)</code></pre>
+<p>(15,000 &minus; 1,500) &divide; 58.20 = 231.96, so the gym breaks even at <strong>232 members</strong>. For a monthly profit of 12,000 it needs (12,000 + 13,500) &divide; 58.20 = 438.14, so <strong>439 members</strong>. With round-up see <a href="excel-rounding-round-roundup-mround-ceiling.html">Excel rounding functions</a>.</p>
+
+<h2>Step 7: class attendance</h2>
+<p>Log each class with the date, class type, coach, capacity and attendees in an Attendance table, then:</p>
+<pre><code>Fill rate:     =[@Attendees]/[@Capacity]
+Avg by type:   =AVERAGEIFS(Attendance[Attendees],Attendance[Class],[@Class])
+Last visit:    =MAXIFS(Attendance[Date],Attendance[Member],[@Member])
+At risk:       =TODAY()-[@[Last visit]]&gt;21</code></pre>
+<p>Members who stop coming are the ones about to cancel, so a "not seen for 3 weeks" list is the cheapest way to cut churn. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by class and time shows which sessions are full and which could be merged.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only sign-ups.</strong> Net growth is joins minus cancellations; track both.</li>
+<li><strong>Ignoring failed payments.</strong> A member who does not pay is not revenue, even if still listed as active.</li>
+<li><strong>Using one month's churn.</strong> Average several months, and watch for seasonal spikes.</li>
+<li><strong>Mixing frozen and active members.</strong> Keep frozen members out of MRR until they restart.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate gym churn rate in Excel?</h3>
+<p>Count the cancellations in the month with COUNTIFS on the cancel date, and divide by the members active at the start of the month. 20 cancellations from 400 members is 20 / 400 = 5%. Average several months before using it for a lifetime or a projection.</p>
+<h3>How do I calculate member lifetime value?</h3>
+<p>Divide 1 by the monthly churn to get the average lifetime in months, multiply by the monthly fee you actually collect and add the joining fee. At 5% churn, a 60 fee and 3% failed payments: 60 x 0.97 x 20 + 50 = 1,214.</p>
+<h3>How do I project membership in Excel?</h3>
+<p>Each month, take the members at the start, subtract start x churn and add the new members, and start the next month from that result. From 400 members with 30 joins and 5% churn, that gives 410, 419.5 and about 491.9 after 12 months, levelling off near 30 / 0.05 = 600.</p>
+<h3>How many members do I need to break even?</h3>
+<p>Divide the fixed monthly costs, less joining fees, by what a member pays after failed payments, and round up: (9,000 + 6,000 - 1,500) / 58.20 = 231.96, so 232 members. Add a profit target to the costs to find the members needed for it: 439 for 12,000 a month here.</p>
+
+<h2>Check your membership numbers in seconds</h2>
+<p>For a quick projection, use the free <a href="../tools/gym-membership-churn-lifetime-value-calculator.html">Gym Membership Churn and Lifetime Value Calculator</a>. To keep members, cancellations, class attendance and revenue in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="gym">Gym &amp; Fitness Studio Membership, Churn, Class Attendance &amp; Revenue Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The gym, members and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-mrr-churn-excel.html">how to track MRR and churn in Excel</a>, <a href="how-to-track-club-membership-dues-excel.html">how to track club membership dues in Excel</a>, <a href="how-to-track-coworking-space-members-desks-revenue-excel.html">how to track coworking members and revenue in Excel</a>, the <a href="../tools/membership-dues-calculator.html">membership dues calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
