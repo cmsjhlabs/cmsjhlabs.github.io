@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Tennis Lessons and Track Court Hire in Excel</title>
+<meta name="description" content="Price tennis lessons in Excel: private and group rates, lesson packs, court hire, coach pay, balls, rain-outs, profit per coaching hour and term profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-tennis-lessons-track-court-hire-coaching-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Tennis Lessons and Track Court Hire in Excel | JH Labs">
+<meta property="og:description" content="Price tennis lessons in Excel: private and group rates, lesson packs, court hire, coach pay, balls, rain-outs, profit per coaching hour and term profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-tennis-lessons-track-court-hire-coaching-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Tennis Lessons and Track Court Hire in Excel",
+ "description": "Price tennis lessons in Excel: private and group rates, lesson packs, court hire, coach pay, balls, rain-outs, profit per coaching hour and term profit.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-tennis-lessons-track-court-hire-coaching-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out profit per hour on tennis lessons in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the rate by players and the share kept after packs, then subtract court hire, coach pay and balls: =[@Rate]*[@Players]*Kept-(CourtRate+[@[Coach pay]]+Balls). A 70 private lesson makes 66.50 - 17 = 49.50."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price lesson packs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Decide the discount, then check what you keep across all lessons: =1-PackShare*PackDisc. Half sold in packs at 10% off keeps 95% of the list rate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track rained-out lessons?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each lesson a Status of Ran, Rain or Cancelled and count them by week with COUNTIFS. Only lessons that ran earn a fee."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What rate do I need for a target hourly profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the target to the cost of an hour and divide by the share kept after packs: (50 + 17) / 0.95 = 70.53 for a private lesson."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Tennis Lessons and Track Court Hire in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Tennis coaching looks simple to price: a rate per hour for private lessons and a rate per player for groups. Then come court hire, lesson packs at a discount, balls, coaches if you employ them, and the weeks when rain wipes out half the timetable. A small Excel workbook can show what each hour of coaching really earns, how much goes to the court, and the rate that hits the hourly profit you want.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/tennis-coaching-lesson-price-court-hire-calculator.html">Tennis Coaching Lesson Price and Court Hire Calculator</a> works out profit per coaching hour, weekly and term profit, court hire as a share of revenue and the rate you need for a target hourly profit.</p></aside>
+
+<h2>The example</h2>
+<p>A coach who hires courts by the hour and runs both private and group lessons:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Private lessons</td><td>70 an hour, 10 hours a week</td></tr>
+<tr><td>Group lessons</td><td>20 per player, 4 players, 6 hours a week</td></tr>
+<tr><td>Packs</td><td>Half of all lessons sold in packs at 10% off</td></tr>
+<tr><td>Costs</td><td>Court hire 15 an hour, balls and equipment 2 a lesson, no employed coaches</td></tr>
+<tr><td>Season</td><td>10-week term, 8% of lessons lost to rain</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name the cells that apply to every lesson: CourtRate, Balls, PackDisc, PackShare, RainOut and Target (the profit you want per hour). If you coach at more than one venue, keep a Courts table with a rate per hour for each and look it up per lesson. If you employ coaches, add a Coaches table with their hourly pay.</p>
+
+<h2>Step 2: price a lesson hour</h2>
+<p>Lesson packs mean you rarely collect the full list rate. Work out the share you keep, then the revenue and profit for each lesson type in a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Rates:</p>
+<pre><code>Kept:    =1-PackShare*PackDisc
+Revenue: =[@Rate]*[@Players]*Kept
+Cost:    =CourtRate+[@[Coach pay]]+Balls
+Profit:  =[@Revenue]-[@Cost]</code></pre>
+<p>Half the lessons at 10% off means you keep 95% of the list rate. A 70 private lesson brings in <strong>66.50</strong>; a group of four at 20 each brings in <strong>76</strong>. Each hour costs 15 of court and 2 of balls, so a private hour makes <strong>49.50</strong> and a group hour <strong>59</strong>. Groups earn more per court hour because the same court is shared by four players.</p>
+
+<h2>Step 3: a Lessons log</h2>
+<p>Record each lesson as a row: Date, Time, Court, Coach, Type, Player or squad, Pack (Yes/No) and Status (Ran, Rain, Cancelled). Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Type and Status. Pull the rate with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a>:</p>
+<pre><code>Fee:   =IF([@Status]="Ran",XLOOKUP([@Type],Rates[Type],Rates[Revenue]),0)
+Court: =IF([@Status]="Ran",CourtRate,0)
+Week:  =ISOWEEKNUM([@Date])</code></pre>
+<p>Change the Court formula if your venue charges for booked courts even when rain stops play. Many venues refund or credit rained-out bookings, and the log makes it easy to check the credit appears on the next invoice.</p>
+
+<h2>Step 4: rain-outs and weekly profit</h2>
+<p>Total the week with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> and COUNTIFS on the Lessons log:</p>
+<pre><code>Hours run: =COUNTIFS(Lessons[Week],[@Week],Lessons[Status],"Ran")
+Revenue:   =SUMIFS(Lessons[Fee],Lessons[Week],[@Week])
+Profit:    =[@Revenue]-[@[Hours run]]*(CourtRate+Balls)
+Rain %:    =IFERROR(COUNTIFS(Lessons[Week],[@Week],Lessons[Status],"Rain")/COUNTIFS(Lessons[Week],[@Week]),0)</code></pre>
+<p>Of the 16 hours booked in the example, 8% are lost to rain, leaving <strong>14.72 hours</strong>. They bring in (10 &times; 66.50 + 6 &times; 76) &times; 0.92 = <strong>1,031.32</strong> and cost 14.72 &times; 17 = 250.24, so the week makes <strong>781.08</strong>: <strong>53.06 per coaching hour</strong> and <strong>7,810.80 over the term</strong>. With no rain the term would make about 8,490, so rain costs nearly 700 a term. A make-up week at the end of term, or an indoor court for wet days, is worth pricing against that figure.</p>
+
+<h2>Step 5: court hire as a share of revenue</h2>
+<p>Court hire is usually the biggest cost for a coach who does not own courts. Divide court hire for the lessons that ran by their revenue: 14.72 &times; 15 = 220.80 of 1,031.32 is <strong>21.41%</strong>. Track it monthly. If it rises, check whether you are running more private lessons (one player per court) or paying for empty court time between lessons.</p>
+
+<h2>Step 6: the rate for a target hourly profit</h2>
+<p>Work backwards from the profit you want per hour:</p>
+<pre><code>Private rate needed: =ROUND((Target+CourtRate+Balls)/Kept,2)
+Group rate per player: =ROUND((Target+CourtRate+Balls)/Kept/[@Players],2)</code></pre>
+<p>For 50 an hour: (50 + 17) &divide; 0.95 = <strong>70.53</strong> for a private lesson, and 70.53 &divide; 4 = <strong>17.63</strong> per player in a group of four. The example private rate of 70 is just under target; the group rate of 20 is well above it. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on the Lessons log by type and coach shows which lessons actually fill the week.</p>
+
+<h2>Step 7: squads and employed coaches</h2>
+<p>Squads are usually sold by the term rather than the lesson. Give each squad a row in a Squads table with Players, Term fee, Sessions and Coach, and work out revenue per session as players &times; term fee &divide; sessions, so a squad can be compared with private and group lessons on the same per-hour basis. When you employ coaches, put their hourly pay in the Coach pay column of Rates. At 35 an hour the cost of a lesson hour rises from 17 to 52, a private lesson makes only 14.50, and the private rate needed for 50 an hour becomes (50 + 52) &divide; 0.95 = 107.37. That gap is why many coaching businesses give employed coaches mostly group and squad work.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing from the list rate.</strong> Pack discounts lower what you really collect.</li>
+<li><strong>Forgetting rain.</strong> A wet term can take several weeks of profit.</li>
+<li><strong>Not counting balls.</strong> 2 a lesson is 32 a week in the example.</li>
+<li><strong>Comparing private and group lessons by rate.</strong> Compare profit per court hour.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out profit per hour on tennis lessons in Excel?</h3>
+<p>Multiply the rate by players and the share kept after packs, then subtract court hire, coach pay and balls: =[@Rate]*[@Players]*Kept-(CourtRate+[@[Coach pay]]+Balls). A 70 private lesson makes 66.50 - 17 = 49.50.</p>
+<h3>How do I price lesson packs?</h3>
+<p>Decide the discount, then check what you keep across all lessons: =1-PackShare*PackDisc. Half sold in packs at 10% off keeps 95% of the list rate.</p>
+<h3>How do I track rained-out lessons?</h3>
+<p>Give each lesson a Status of Ran, Rain or Cancelled and count them by week with COUNTIFS. Only lessons that ran earn a fee.</p>
+<h3>What rate do I need for a target hourly profit?</h3>
+<p>Add the target to the cost of an hour and divide by the share kept after packs: (50 + 17) / 0.95 = 70.53 for a private lesson.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/tennis-coaching-lesson-price-court-hire-calculator.html">Tennis Coaching Lesson Price and Court Hire Calculator</a>. To keep lessons, pack balances, court bookings and squad fees in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="tennis">Tennis Coaching Lessons, Court Hire &amp; Squad Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The coach, courts, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-driving-lessons-students-instructor-income-excel.html">how to track lessons, students and instructor income in Excel</a>, <a href="how-to-track-personal-training-clients-session-packages-excel.html">how to track clients and session packages in Excel</a>, <a href="how-to-track-client-session-packages-excel.html">how to track client session packages in Excel</a>, the <a href="../tools/personal-trainer-package-price-calculator.html">personal trainer package price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

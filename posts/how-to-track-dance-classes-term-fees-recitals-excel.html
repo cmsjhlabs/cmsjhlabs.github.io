@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Dance Classes, Term Fees and Recitals in Excel</title>
+<meta name="description" content="Run a dance studio in Excel: a Classes table, term enrolments, sibling discounts, teacher pay, room hire, recital costumes and tickets, and class profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-dance-classes-term-fees-recitals-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Dance Classes, Term Fees and Recitals in Excel | JH Labs">
+<meta property="og:description" content="Run a dance studio in Excel: a Classes table, term enrolments, sibling discounts, teacher pay, room hire, recital costumes and tickets, and class profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-dance-classes-term-fees-recitals-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Dance Classes, Term Fees and Recitals in Excel",
+ "description": "Run a dance studio in Excel: a Classes table, term enrolments, sibling discounts, teacher pay, room hire, recital costumes and tickets, and class profit.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-dance-classes-term-fees-recitals-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the profit on a dance class in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the term fees after the family discount and the recital tickets, then subtract teacher pay, room hire and costumes. In the example 1,746 + 420 - 450 - 225 - 480 = 1,011."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I apply a sibling discount automatically?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count active dancers per family with =COUNTIFS([Family],[@Family],[Term],[@Term],[Status],\"Active\") and set the discount flag where the count is 2 or more."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many students does a dance class need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide teacher pay and room hire for the term by what each student leaves after discount, tickets and costume, and round up with ROUNDUP. 675 / 140.50 rounds up to 5."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the recital make a profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is your choice, but track it on its own. In the example the recital loses 60 for this class, which the term fees cover easily."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Dance Classes, Term Fees and Recitals in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Most dance studios are run class by class: a teacher, a room and a group of students for a term, with a recital at the end that can make or lose money on its own. A small Excel workbook can show what each class earns after teacher pay, room hire and costumes, what the family discount really costs, and how many students a class needs before it pays its way.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/dance-studio-class-profit-term-fee-calculator.html">Dance Studio Class Profit and Term Fee Calculator</a> works out term revenue, class profit, break-even students and profit per teaching hour from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>One weekly class at a small studio that hires its room by the hour:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Class</td><td>12 students, 45 minutes, once a week for a 10-week term</td></tr>
+<tr><td>Fee</td><td>15 per class, so 150 a term</td></tr>
+<tr><td>Family discount</td><td>10% for students from families with two or more dancers (30% of the class)</td></tr>
+<tr><td>Costs</td><td>Teacher 45 per class, room 30 an hour</td></tr>
+<tr><td>Recital</td><td>Costume and recital cost 40 per student, ticket income 35 per student</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name the cells that apply across the studio: TermWeeks, FamilyDisc (the discount rate), RoomRate and the recital date. If you teach in more than one room or venue, keep a Rooms table with a rate per hour and look it up per class. Keeping these in one place means a new room rate or a change to the discount flows into every class at once.</p>
+
+<h2>Step 2: a Classes table</h2>
+<p>Each class gets a row in a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Classes: Class, Style, Age group, Day, Minutes, Teacher, Teacher pay, Fee per class, Costume cost and Ticket income. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Style and Teacher. Then add the calculated columns:</p>
+<pre><code>Students:  =COUNTIFS(Enrol[Class],[@Class],Enrol[Status],"Active")
+Siblings:  =COUNTIFS(Enrol[Class],[@Class],Enrol[Status],"Active",Enrol[Family disc],"Yes")
+Fees:      =[@Students]*[@Fee]*TermWeeks-[@Siblings]*[@Fee]*TermWeeks*FamilyDisc
+Room:      =RoomRate*[@Minutes]/60*TermWeeks
+Profit:    =[@Fees]+[@Students]*([@[Ticket income]]-[@[Costume cost]])-[@[Teacher pay]]*TermWeeks-[@Room]</code></pre>
+<p>In the example 12 students at a 150 term fee is 1,800. With 30% of the class on a 10% family discount, the discount costs <strong>54</strong>, so fees come to 1,746. Recital tickets add 420, for <strong>term revenue of 2,166</strong>. The teacher is paid 450 for the term, the room costs 30 &times; 0.75 &times; 10 = 225 and costumes are 480. That leaves <strong>class profit of 1,011</strong>, a 46.68% margin.</p>
+
+<h2>Step 3: an Enrolments table</h2>
+<p>Keep one row per student per class per term: Student, Family, Class, Term, Status (Active, Trial, Waitlist, Withdrawn), Family disc and Paid. The Family column is what makes the discount honest. Count dancers per family with <a href="sumifs-countifs-multiple-criteria-examples.html">COUNTIFS</a> and set the flag from it rather than by hand:</p>
+<pre><code>Dancers:     =COUNTIFS([Family],[@Family],[Term],[@Term],[Status],"Active")
+Family disc: =IF([@Dancers]&gt;=2,"Yes","No")
+Owing:       =[@[Term fee]]*IF([@[Family disc]]="Yes",1-FamilyDisc,1)-[@Paid]</code></pre>
+<p>Some studios discount only the second and later child, not the first. If that is your policy, rank children within a family with COUNTIFS on the rows above and discount only where the rank is 2 or more. Either way, the discount is a real cost: 54 a term on one class, and it grows with every class a family takes.</p>
+
+<h2>Step 4: break-even students</h2>
+<p>Teacher pay and room hire are the same whether the class has 4 students or 14. Each student leaves their term fee after the average discount, plus ticket income, less costume cost:</p>
+<pre><code>Per student: =[@Fee]*TermWeeks*(1-[@[Sibling share]]*FamilyDisc)+[@[Ticket income]]-[@[Costume cost]]
+Break-even:  =IFERROR(ROUNDUP(([@[Teacher pay]]*TermWeeks+[@Room])/[@[Per student]],0),"")</code></pre>
+<p>150 &times; 0.97 = 145.50, plus 35 of tickets, less 40 of costume: <strong>140.50 per student</strong>. Teacher and room cost 675 for the term, and 675 &divide; 140.50 = 4.8, so the class needs <strong>5 students</strong>. Colour classes below break-even with <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> so they are easy to spot before the term starts, while there is still time to merge or reschedule them.</p>
+
+<h2>Step 5: the recital</h2>
+<p>The recital is often its own small business. In a Recital table list each cost (costumes, hall hire, lighting, programs, photographer) and each income line (tickets, program sales, a recital fee if you charge one). In the example the costume and recital cost is 40 a dancer and families buy 35 of tickets each, so the recital on its own <strong>loses 60</strong> for this class: 420 of tickets against 480 of costumes. That may be fine, since the recital is why many families enrol, but it should be a choice you can see rather than a surprise.</p>
+
+<h2>Step 6: profit per teaching hour</h2>
+<p>Classes run for different lengths, so total profit alone is not a fair comparison. Divide profit by teaching hours:</p>
+<pre><code>Hours:    =[@Minutes]/60*TermWeeks
+Per hour: =IFERROR([@Profit]/[@Hours],0)</code></pre>
+<p>The example class runs 7.5 hours a term and makes <strong>134.80 per teaching hour</strong>. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on Classes by style, age group and teacher shows which kinds of class earn the most per hour and which rely on the others. Use it to decide which classes to add next term, and which to merge.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting fees before discounts.</strong> Family discounts come off every term.</li>
+<li><strong>Leaving the recital out of the class.</strong> Costumes can wipe out a term&#39;s margin on a small class.</li>
+<li><strong>Comparing classes by total profit.</strong> Use profit per teaching hour.</li>
+<li><strong>Setting the discount flag by hand.</strong> Count dancers per family instead.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the profit on a dance class in Excel?</h3>
+<p>Add the term fees after the family discount and the recital tickets, then subtract teacher pay, room hire and costumes. In the example 1,746 + 420 - 450 - 225 - 480 = 1,011.</p>
+<h3>How do I apply a sibling discount automatically?</h3>
+<p>Count active dancers per family with =COUNTIFS([Family],[@Family],[Term],[@Term],[Status],"Active") and set the discount flag where the count is 2 or more.</p>
+<h3>How many students does a dance class need?</h3>
+<p>Divide teacher pay and room hire for the term by what each student leaves after discount, tickets and costume, and round up with ROUNDUP. 675 / 140.50 rounds up to 5.</p>
+<h3>Should the recital make a profit?</h3>
+<p>It is your choice, but track it on its own. In the example the recital loses 60 for this class, which the term fees cover easily.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/dance-studio-class-profit-term-fee-calculator.html">Dance Studio Class Profit and Term Fee Calculator</a>. To keep classes, term enrolments, family discounts and recital costs in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="dance">Dance Studio Classes, Term Enrolments &amp; Recital Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The studio, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-music-lesson-students-attendance-fees-excel.html">how to track lesson students, attendance and fees in Excel</a>, <a href="how-to-track-yoga-studio-classes-passes-attendance-excel.html">how to track studio classes, passes and attendance in Excel</a>, <a href="how-to-calculate-school-weeks-plan-lessons-per-term-excel-networkdays.html">school weeks and lessons per term in Excel</a>, the <a href="../tools/event-ticket-break-even-calculator.html">event ticket break-even calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

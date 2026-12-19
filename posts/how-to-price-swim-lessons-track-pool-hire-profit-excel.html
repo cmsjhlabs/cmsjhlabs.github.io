@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Swim Lessons and Track Pool Hire and Profit in Excel</title>
+<meta name="description" content="Run a swim school in Excel: a Slots table with lane hire and instructor pay, enrolments by level, make-up lessons, profit per slot and break-even students.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-swim-lessons-track-pool-hire-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Swim Lessons and Track Pool Hire and Profit in Excel | JH Labs">
+<meta property="og:description" content="Run a swim school in Excel: a Slots table with lane hire and instructor pay, enrolments by level, make-up lessons, profit per slot and break-even students.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-swim-lessons-track-pool-hire-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Swim Lessons and Track Pool Hire and Profit in Excel",
+ "description": "Run a swim school in Excel: a Slots table with lane hire and instructor pay, enrolments by level, make-up lessons, profit per slot and break-even students.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-swim-lessons-track-pool-hire-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate profit per swim lesson slot in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply students by the fee, take off make-ups and card fees, then subtract lane hire and instructor pay: =[@Students]*[@Fee]*(1-MakeUp-CardFee)-[@Pool]-[@[Instructor pay]]. In the example 77.88 - 20 - 18 = 39.88."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find break-even students for a swim group?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide pool and instructor cost by what each student leaves and round up: =ROUNDUP((Pool+Pay)/(Fee*(1-MakeUp-CardFee)),0). 38 / 19.47 rounds up to 2."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track swim levels in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Levels table with the skills needed for each level and record skills passed per student in Enrolments. XLOOKUP the target and flag students ready to move up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many make-up lessons should a swim school allow?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is a policy choice, but measure it first: count make-ups per slot with COUNTIFS and divide by students times weeks. In the example 10% costs 88 a slot each term."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Swim Lessons and Track Pool Hire and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A swim school lives or dies on small groups in expensive water. Every slot pays for its lane and its instructor whether it holds two children or five, and make-up lessons quietly fill places that could have been sold. A simple Excel workbook can show what each slot really earns, how many students it needs to break even, and which levels are full, half empty or carrying a waiting list.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/swim-school-lesson-profit-pool-lane-cost-calculator.html">Swim School Lesson Profit and Pool Lane Cost Calculator</a> works out revenue and profit per slot, term profit, break-even students and the fill rate you need from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A small learn-to-swim program that hires lanes at a public pool. The figures for one weekly slot:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Group</td><td>4 students enrolled, room for 5, 10-week term</td></tr>
+<tr><td>Fee</td><td>22 per student per week, 1.5% card fee</td></tr>
+<tr><td>Make-ups</td><td>10% of lessons repaid as a free place in another group</td></tr>
+<tr><td>Pool</td><td>1 lane at 20 per half hour, 30-minute lessons</td></tr>
+<tr><td>Instructor</td><td>18 per lesson</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the figures that apply to every slot on one sheet and name the cells: LaneRate (lane hire per half hour), CardFee, MakeUp (the make-up share) and TermWeeks. When the pool puts its rates up, you change one cell and every slot updates. If different pools or lanes cost different amounts, keep a small Pools table with a rate per half hour and look it up per slot instead.</p>
+
+<h2>Step 2: a Slots table</h2>
+<p>Each weekly class time gets a row in a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Slots: Day, Time, Level, Instructor, Minutes, Lanes, Capacity, Fee and Instructor pay. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Day, Level and Instructor so the summaries later group cleanly. Then add the calculated columns:</p>
+<pre><code>Students:  =COUNTIFS(Enrolments[Slot],[@Slot],Enrolments[Status],"Active")
+Fees:      =[@Students]*[@Fee]
+Pool:      =LaneRate*[@Minutes]/30*[@Lanes]
+Revenue:   =[@Fees]*(1-MakeUp-CardFee)
+Profit:    =[@Revenue]-[@Pool]-[@[Instructor pay]]
+Fill:      =IFERROR([@Students]/[@Capacity],0)</code></pre>
+<p>In the example 4 students at 22 is <strong>88 charged</strong>. Make-ups take 8.80 and card fees 1.32, so revenue per slot is <strong>77.88</strong>. One lane for 30 minutes at 20 a half hour costs 20, and the instructor is paid 18, leaving a <strong>profit of 39.88 a slot</strong>, a 45.32% margin on fees charged. Over a 10-week term that is <strong>398.80</strong> from one weekly slot.</p>
+
+<h2>Step 3: break-even students and fill</h2>
+<p>The question that matters most for timetabling is how many students a slot needs before it covers the pool and the instructor. Each student leaves their fee less make-ups and card fees:</p>
+<pre><code>Per student: =[@Fee]*(1-MakeUp-CardFee)
+Break-even:  =IFERROR(ROUNDUP(([@Pool]+[@[Instructor pay]])/[@[Per student]],0),"")
+Fill needed: =IFERROR([@[Break-even]]/[@Capacity],"")</code></pre>
+<p>22 &times; 0.885 = <strong>19.47</strong> per student. The slot costs 38 to run, and 38 &divide; 19.47 = 1.95, so <strong>2 students break even</strong>: <strong>40% of a group of five</strong>. The example slot is 80% full and comfortably profitable. A full group of five would make 59.35 a slot. Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour any slot where Students is below Break-even, so a quiet slot is visible the week enrolments drop.</p>
+
+<h2>Step 4: an Enrolments table by level</h2>
+<p>Keep one row per student per term: Student, Parent contact, Level, Slot, Start date, Status (Active, Waitlist, Withdrawn) and Paid. Levels are what parents ask about, so add a Levels table with the level name, the skills that mark it complete and the usual group size (smaller for beginners and babies, larger for older swimmers). A level check each term is just a new column on Enrolments:</p>
+<pre><code>Next level: =IF([@[Skills passed]]&gt;=XLOOKUP([@Level],Levels[Level],Levels[Skills]),"Move up","Stay")
+Waitlist:   =COUNTIFS(Enrolments[Level],[@Level],Enrolments[Status],"Waitlist")</code></pre>
+<p><a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a> pulls the number of skills needed for each level. A long waitlist for one level and two half-empty slots at another is the signal to change a slot&#39;s level for next term rather than hire more water.</p>
+
+<h2>Step 5: make-up lessons</h2>
+<p>Make-ups are where swim school profit leaks. Log each one in a MakeUps table: Date, Student, Missed slot, Make-up slot and Reason. Count them per slot and per term with <a href="sumifs-countifs-multiple-criteria-examples.html">COUNTIFS</a>:</p>
+<pre><code>Make-ups:   =COUNTIFS(MakeUps[Make-up slot],[@Slot],MakeUps[Term],CurrentTerm)
+Real share: =IFERROR([@[Make-ups]]/([@Students]*TermWeeks),0)</code></pre>
+<p>At 10% the example gives away 8.80 a slot, <strong>88 over the term</strong>. Compare the real share with the MakeUp setting each term. If it is creeping up, a clear policy (a set number of make-ups a term, notice required, no make-ups for missed make-ups) protects revenue without upsetting families who genuinely need one.</p>
+
+<h2>Step 6: lane hire and pool invoices</h2>
+<p>Pools usually invoice monthly for the lanes booked, not the lanes used. Keep a PoolHire table with Date, Lanes, Half hours and Rate, total it by month and compare it with the Pool column in Slots. A mismatch usually means a slot was added, a lane was booked and left empty, or the rate changed. Lane cost is the biggest fixed cost per slot, so it is worth checking the invoice against your own timetable every month.</p>
+
+<h2>Step 7: a term summary</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on Slots by day, level and instructor shows students, fees, pool cost and profit side by side. Add profit per pool hour, profit divided by lesson minutes times 60: 39.88 &times; 2 = <strong>79.76</strong> in the example. It lets you compare a 30-minute beginner slot with a 45-minute squad slot fairly, and shows which hours of the week earn the most from the water you hire.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing from a full group.</strong> Most slots are not full most terms; work from the real average fill.</li>
+<li><strong>Treating make-ups as free.</strong> Each one is a place that could have been sold.</li>
+<li><strong>Forgetting card fees.</strong> 1.5% on every fee adds up over a term.</li>
+<li><strong>Ignoring the lane count.</strong> A second lane doubles the pool cost of a slot.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate profit per swim lesson slot in Excel?</h3>
+<p>Multiply students by the fee, take off make-ups and card fees, then subtract lane hire and instructor pay: =[@Students]*[@Fee]*(1-MakeUp-CardFee)-[@Pool]-[@[Instructor pay]]. In the example 77.88 - 20 - 18 = 39.88.</p>
+<h3>How do I find break-even students for a swim group?</h3>
+<p>Divide pool and instructor cost by what each student leaves and round up: =ROUNDUP((Pool+Pay)/(Fee*(1-MakeUp-CardFee)),0). 38 / 19.47 rounds up to 2.</p>
+<h3>How do I track swim levels in Excel?</h3>
+<p>Keep a Levels table with the skills needed for each level and record skills passed per student in Enrolments. XLOOKUP the target and flag students ready to move up.</p>
+<h3>How many make-up lessons should a swim school allow?</h3>
+<p>That is a policy choice, but measure it first: count make-ups per slot with COUNTIFS and divide by students times weeks. In the example 10% costs 88 a slot each term.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/swim-school-lesson-profit-pool-lane-cost-calculator.html">Swim School Lesson Profit and Pool Lane Cost Calculator</a>. To keep enrolments, levels, make-ups and pool hire in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="swim">Swim School Lessons, Levels &amp; Pool Hire Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The swim school, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-gym-memberships-churn-class-attendance-excel.html">how to track memberships and class attendance in Excel</a>, <a href="how-to-calculate-school-weeks-plan-lessons-per-term-excel-networkdays.html">school weeks and lessons per term in Excel</a>, <a href="how-to-track-music-lesson-students-attendance-fees-excel.html">how to track lesson students, attendance and fees in Excel</a>, the <a href="../tools/school-term-lesson-calculator.html">school term lesson calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

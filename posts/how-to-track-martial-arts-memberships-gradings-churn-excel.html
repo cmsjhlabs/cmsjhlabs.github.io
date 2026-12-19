@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Martial Arts Members, Gradings and Churn in Excel</title>
+<meta name="description" content="Run a martial arts school in Excel: Members, Payments and Gradings tables, failed payments, monthly churn, member lifetime value and break-even members.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-martial-arts-memberships-gradings-churn-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Martial Arts Members, Gradings and Churn in Excel | JH Labs">
+<meta property="og:description" content="Run a martial arts school in Excel: Members, Payments and Gradings tables, failed payments, monthly churn, member lifetime value and break-even members.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-martial-arts-memberships-gradings-churn-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Martial Arts Members, Gradings and Churn in Excel",
+ "description": "Run a martial arts school in Excel: Members, Payments and Gradings tables, failed payments, monthly churn, member lifetime value and break-even members.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-martial-arts-memberships-gradings-churn-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate churn for a martial arts school in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Count members whose Leave date falls in the month with COUNTIFS and divide by members at the start of the month. 6 leavers from 120 is 5%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out member lifetime value?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide monthly revenue per member by monthly churn and add one-off margin such as uniforms: =PerMember/Churn+UniformMargin. 97.30 / 5% + 25 = 1,971."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many members does a dojo need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide instructor pay and rent, less uniform margin, by revenue per member and round up: =ROUNDUP((Instructors+Rent-UniformIncome)/PerMember,0). In the example that is 60."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track failed membership payments?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Record each charge in a Payments table with a Result column and filter on Failed each week. COUNTIFS gives the failed share each month."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Martial Arts Members, Gradings and Churn in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A martial arts school runs on monthly memberships. Revenue looks steady until you notice how many students quietly stop coming, how many payments fail and are never chased, and how much of the year depends on grading fees. A small Excel workbook can show monthly revenue and profit, what a member is worth over their time with you, and where membership will settle if joins and churn stay where they are.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/martial-arts-school-membership-revenue-churn-calculator.html">Martial Arts School Membership Revenue and Churn Calculator</a> works out monthly revenue and profit, member lifetime value, break-even members and the steady-state member count from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A single-location school with one main style and a mix of kids and adult classes:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Members</td><td>120 active, 90 a month, 8 new a month, 5% leave each month</td></tr>
+<tr><td>Payments</td><td>3% of monthly payments fail and are not recovered</td></tr>
+<tr><td>Gradings</td><td>3 a year at 40 each</td></tr>
+<tr><td>Uniforms</td><td>25 margin on a uniform for each new member</td></tr>
+<tr><td>Costs</td><td>Instructors 35 a class for 20 classes a week, rent 3,000 a month</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Members table</h2>
+<p>Each member gets a row in a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Members: Member ID, Name, Program (kids, teens, adults), Rank, Join date, Leave date, Monthly fee and Status. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Program, Rank and Status. Two calculated columns do most of the work:</p>
+<pre><code>Active:  =IF(AND([@[Join date]]&lt;=MonthEnd,OR([@[Leave date]]="",[@[Leave date]]&gt;MonthEnd)),1,0)
+Months:  =DATEDIF([@[Join date]],IF([@[Leave date]]="",TODAY(),[@[Leave date]]),"m")</code></pre>
+<p>MonthEnd is a named cell on a Settings sheet. Change it and the Active column shows who was a member at the end of any month.</p>
+
+<h2>Step 2: a Payments table</h2>
+<p>Record each monthly charge: Date, Member ID, Amount and Result (Paid, Failed, Recovered). Failed payments are easy to miss when billing is automatic. Count them with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> and COUNTIFS:</p>
+<pre><code>Collected: =SUMIFS(Payments[Amount],Payments[Month],[@Month],Payments[Result],"&lt;&gt;Failed")
+Failed %:  =IFERROR(COUNTIFS(Payments[Month],[@Month],Payments[Result],"Failed")/COUNTIFS(Payments[Month],[@Month]),0)</code></pre>
+<p>In the example 120 members at 90 is 10,800 billed, but 3% fail and are not recovered, so fees bring in <strong>10,476</strong>: 324 a month lost. A simple follow-up list, filtered on Failed, often recovers much of that.</p>
+
+<h2>Step 3: gradings and uniforms</h2>
+<p>Keep a Gradings table: Date, Member ID, From rank, To rank, Fee and Result. Grading fees arrive in lumps, so spread them across the year when you plan: 120 members &times; 40 &times; 3 &divide; 12 = <strong>1,200 a month</strong>. Uniform sales go in a Sales table; at a 25 margin for each of 8 new members, uniforms add <strong>200 a month</strong>. Total revenue is 10,476 + 1,200 + 200 = <strong>11,876</strong>.</p>
+
+<h2>Step 4: monthly profit</h2>
+<p>Instructor pay and rent are the main costs. Classes run every week, so convert to months with 52 &divide; 12:</p>
+<pre><code>Instructors: =PayPerClass*ClassesPerWeek*52/12
+Profit:      =Revenue-Instructors-Rent</code></pre>
+<p>35 &times; 20 &times; 52 &divide; 12 = 3,033.33 of instructor pay and 3,000 of rent leaves <strong>profit of 5,842.67 a month</strong>, a 49.2% margin. That is before other costs such as insurance, mats, software and marketing; add them as extra rows when you have them.</p>
+
+<h2>Step 5: churn and lifetime value</h2>
+<p>Churn is the share of members who leave each month. Count leavers with COUNTIFS on Leave date and divide by members at the start of the month:</p>
+<pre><code>Leavers:  =COUNTIFS(Members[Leave date],"&gt;="&amp;[@Start],Members[Leave date],"&lt;="&amp;[@End])
+Churn:    =IFERROR([@Leavers]/[@[Members at start]],0)
+LTV:      =IFERROR(PerMember/[@Churn],0)+UniformMargin</code></pre>
+<p>Each member brings in 90 &times; 0.97 + 10 of gradings = <strong>97.30 a month</strong>. At 5% churn the average member stays 1 &divide; 0.05 = 20 months, so their <strong>lifetime value is 1,971</strong>. That figure tells you what a trial class or a free first month is worth spending to win a member. Use a 3-month average for churn, as single months jump around with school holidays and grading cycles.</p>
+
+<h2>Step 6: break-even and steady-state members</h2>
+<pre><code>Break-even: =ROUNDUP((Instructors+Rent-UniformIncome)/PerMember,0)
+Steady:     =IFERROR(NewPerMonth/Churn,"")</code></pre>
+<p>(6,033.33 &minus; 200) &divide; 97.30 = 59.95, so the school needs <strong>60 members</strong> to break even. It loses 120 &times; 5% = 6 members a month and gains 8, so it grows by 2 a month. Membership settles where leavers equal joins: 8 &divide; 0.05 = <strong>160 members</strong>. Cutting churn to 4% would lift that to 200, which is often easier than finding more new students. Chart Active by month with a line chart and the steady-state figure as a flat line to see how close you are.</p>
+
+<h2>Step 7: attendance as an early warning</h2>
+<p>Members rarely cancel on the day they stop coming. Keep an Attendance table (Date, Class, Member ID) and count visits in the last 30 days with COUNTIFS. Flag anyone with none for a friendly check-in: it is the cheapest way to lower churn.</p>
+
+<h2>Step 8: a monthly summary</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on Members by program and month shows active members, joins and leavers side by side. Add revenue per member, collected fees and grading income divided by active members, and compare it with the 97.30 in your plan. Kids programs often have higher churn at the end of the school year, and adult programs after the first grading, so look at churn by program before deciding where to spend on new students. Keep last year&#39;s summary beside this year&#39;s to spot seasonal patterns.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Ignoring failed payments.</strong> 3% is 324 a month in the example.</li>
+<li><strong>Counting grading fees in the month they arrive.</strong> Spread them for planning.</li>
+<li><strong>Measuring growth by joins alone.</strong> Churn decides where membership settles.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate churn for a martial arts school in Excel?</h3>
+<p>Count members whose Leave date falls in the month with COUNTIFS and divide by members at the start of the month. 6 leavers from 120 is 5%.</p>
+<h3>How do I work out member lifetime value?</h3>
+<p>Divide monthly revenue per member by monthly churn and add one-off margin such as uniforms: =PerMember/Churn+UniformMargin. 97.30 / 5% + 25 = 1,971.</p>
+<h3>How many members does a dojo need to break even?</h3>
+<p>Divide instructor pay and rent, less uniform margin, by revenue per member and round up: =ROUNDUP((Instructors+Rent-UniformIncome)/PerMember,0). In the example that is 60.</p>
+<h3>How do I track failed membership payments?</h3>
+<p>Record each charge in a Payments table with a Result column and filter on Failed each week. COUNTIFS gives the failed share each month.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/martial-arts-school-membership-revenue-churn-calculator.html">Martial Arts School Membership Revenue and Churn Calculator</a>. To keep memberships, payments, gradings and attendance in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="dojo">Martial Arts School Memberships, Gradings &amp; Attendance Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The school, members, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-gym-memberships-churn-class-attendance-excel.html">how to track memberships, churn and class attendance in Excel</a>, <a href="how-to-track-mrr-churn-excel.html">how to track MRR and churn in Excel</a>, <a href="how-to-track-club-membership-dues-excel.html">how to track membership dues in Excel</a>, the <a href="../tools/gym-membership-churn-lifetime-value-calculator.html">membership churn and lifetime value calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
