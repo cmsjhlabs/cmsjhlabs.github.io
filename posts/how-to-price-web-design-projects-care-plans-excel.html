@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Web Design Projects and Care Plans in Excel</title>
+<meta name="description" content="Price fixed-fee web design projects in Excel by phase, track overruns, scope changes and milestones, then plan care plan MRR, churn and subscribers needed.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-web-design-projects-care-plans-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Web Design Projects and Care Plans in Excel | JH Labs">
+<meta property="og:description" content="Price fixed-fee web design projects in Excel by phase, track overruns, scope changes and milestones, then plan care plan MRR, churn and subscribers needed.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-web-design-projects-care-plans-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Web Design Projects and Care Plans in Excel",
+ "description": "Price fixed-fee web design projects in Excel by phase, track overruns, scope changes and milestones, then plan care plan MRR, churn and subscribers needed.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-web-design-projects-care-plans-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the effective hourly rate on a website project in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=([@Fee]+[@Scope]-[@Contractors])/[@[Actual h]]. In the example (6,000.00 + 600.00 - 900.00) / 72 = 79.17 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I split a project fee into milestones in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Fee]*Deposit and =[@Fee]*Mid for the first two, then =[@Fee]-[@Deposit]-[@Mid] for the final payment, so rounding never leaves the total short."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I estimate a year of care plan income with churn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=MRR*(1-(1-Churn)^12)/Churn. At 1,080.00 MRR and 4% churn that is 10,456.84, assuming no new sign-ups."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many care plans do I need for a monthly income?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDUP(Target/(Price-PlanCost),0). At 3,000.00 a month and 75.00 per plan, 40 subscribers."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Web Design Projects and Care Plans in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A small web design studio usually earns two kinds of money: fixed-fee website projects and monthly care plans for the sites it has built. Projects bring in large amounts but irregularly, and a fixed fee hides how many hours the job really took. Care plans bring in smaller, steady amounts that add up over time, but only if the clients stay. This tutorial builds an Excel workbook that estimates each project by phase, compares the estimate with the hours you actually spent, splits the fee into milestones and tracks care plan MRR, churn and the number of subscribers you need.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/web-design-project-fee-care-plan-mrr-calculator.html">Web Design Project Fee and Care Plan MRR Calculator</a> works out your effective hourly rate on a project, the profit, MRR, annual care revenue and subscribers needed from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Fixed project fee</td><td>6,000.00</td></tr>
+<tr><td>Estimated hours</td><td>6 discovery, 20 design, 30 build, 4 launch</td></tr>
+<tr><td>Actual overrun</td><td>20%</td></tr>
+<tr><td>Contractor costs</td><td>900.00</td></tr>
+<tr><td>Scope change fees</td><td>600.00</td></tr>
+<tr><td>Milestones</td><td>40% deposit, 30% at design sign-off, 30% at launch</td></tr>
+<tr><td>Care plans</td><td>12 at 90.00 a month, 4% monthly churn</td></tr>
+<tr><td>Per plan</td><td>1.5 hours and 15.00 of hosting and software a month</td></tr>
+<tr><td>Target</td><td>3,000.00 a month from care plans</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Projects table with hours by phase</h2>
+<p>Make a Projects <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per project: Client code, Start date, Fee, Discovery h, Design h, Build h, Launch h, Actual h, Contractors, Scope. Estimating by phase is more accurate than one number, and it shows where the overruns happen. Fill the Actual h column from your time log with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> on the client code.</p>
+<pre><code>Est h:   =SUM([@[Discovery h]]:[@[Launch h]])
+Overrun: =[@[Actual h]]/[@[Est h]]-1</code></pre>
+<p>The example estimates 6 + 20 + 30 + 4 = <strong>60 hours</strong>. It took <strong>72</strong>, a 20% overrun. Keep a separate actual for each phase if you can; build and revisions are usually where the hours go.</p>
+<p>Once you have a few finished projects, use their overruns to set your next estimates. If builds keep running 25% over, either add that margin to the build hours before you price, or tighten the scope in the proposal: a fixed number of page templates, a set number of revision rounds and a clear list of what counts as a change. Record who supplies the copy and images, too. Waiting for content is one of the most common reasons a fixed-fee project drags on, and the hours spent chasing it count against your rate just like design time does.</p>
+
+<h2>Step 2: profit and effective hourly rate</h2>
+<pre><code>Billed:  =[@Fee]+[@Scope]
+Profit:  =[@Billed]-[@Contractors]
+Quoted rate:    =[@Profit]/[@[Est h]]
+Effective rate: =[@Profit]/[@[Actual h]]</code></pre>
+<p>The project bills 6,600.00 with the scope change fees, and a 900.00 copywriting and photography contractor leaves a <strong>profit of 5,700.00</strong>. On the 60 quoted hours that would be 95.00 an hour; on the 72 real hours it is an estimated <strong>79.17 an hour</strong>. If the overrun had been 50%, 90 hours, the rate would drop to 63.33. Compare the effective rate across projects to see which kinds of site you quote well and which you underquote. Without the 600.00 of scope change fees the rate would be 70.83, which is why changes need their own line and their own price.</p>
+
+<h2>Step 3: milestones</h2>
+<pre><code>Deposit: =[@Fee]*Deposit
+Mid:     =[@Fee]*Mid
+Final:   =[@Fee]-[@Deposit]-[@Mid]</code></pre>
+<p>At 40%, 30% and the rest, the project is invoiced as <strong>2,400.00</strong> before work starts, <strong>1,800.00</strong> at design sign-off and <strong>1,800.00</strong> at launch. Calculating the final payment as the remainder means the three always add up to the fee. Add an Invoiced date and Paid date for each milestone, and a column that counts days since the invoice, so you can see what is outstanding. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on Milestone status (Not due, Invoiced, Paid) helps with the follow-up.</p>
+
+<h2>Step 4: care plan MRR and profit per hour</h2>
+<p>Put the care plan settings in named cells: Subs (12), Price (90.00), Churn (4%), PlanHours (1.5), PlanCost (15.00), Target (3,000.00).</p>
+<pre><code>MRR:          =Subs*Price
+Care profit:  =MRR-Subs*PlanCost
+Per hour:     =[Care profit]/(Subs*PlanHours)</code></pre>
+<p>Twelve plans at 90.00 give an <strong>MRR of 1,080.00</strong>. Hosting, backups and plugin or software licences at 15.00 a plan cost 180.00, so care plans make 900.00 a month over 18 hours of updates, checks and small edits, <strong>50.00 an hour</strong>. If that is well below your project rate, the plan price or the hours included need another look.</p>
+
+<h2>Step 5: churn and a year of care income</h2>
+<p>Some clients cancel each month. With a monthly churn rate and no new sign-ups, the year's income is a shrinking series:</p>
+<pre><code>Annual: =MRR*(1-(1-Churn)^12)/Churn
+Left after 12 months: =Subs*(1-Churn)^12</code></pre>
+<p>At 4% a month, 12 plans fall to about 7.35 by the end of the year and the year brings in about <strong>10,456.84</strong>, not the 12,960.00 you would get from 12 &times; MRR. One divided by the churn rate, 25 months here, is a rough average life of a plan. Track real cancellations by month for a better churn figure, and see the <a href="how-to-track-mrr-churn-excel.html">MRR and churn tutorial</a> for a month-by-month version with new sign-ups.</p>
+
+<h2>Step 6: subscribers needed for a target</h2>
+<pre><code>Needed: =ROUNDUP(Target/(Price-PlanCost),0)</code></pre>
+<p>Each plan leaves 75.00, so 3,000.00 a month takes <strong>40 subscribers</strong>, 28 more than now. Every new site you launch is a chance to add one; a column on the Projects table for Care plan (Yes or No) shows how many of your projects convert.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Judging a project by its fee.</strong> The hourly rate after overruns is what matters.</li>
+<li><strong>Doing scope changes for free.</strong> Price each one and add it to the row.</li>
+<li><strong>Counting MRR as yearly income.</strong> Churn takes a share of it every month.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the effective hourly rate on a website project in Excel?</h3>
+<p>=([@Fee]+[@Scope]-[@Contractors])/[@[Actual h]]. In the example (6,000.00 + 600.00 - 900.00) / 72 = 79.17 an hour.</p>
+<h3>How do I split a project fee into milestones in Excel?</h3>
+<p>=[@Fee]*Deposit and =[@Fee]*Mid for the first two, then =[@Fee]-[@Deposit]-[@Mid] for the final payment, so rounding never leaves the total short.</p>
+<h3>How do I estimate a year of care plan income with churn?</h3>
+<p>=MRR*(1-(1-Churn)^12)/Churn. At 1,080.00 MRR and 4% churn that is 10,456.84, assuming no new sign-ups.</p>
+<h3>How many care plans do I need for a monthly income?</h3>
+<p>=ROUNDUP(Target/(Price-PlanCost),0). At 3,000.00 a month and 75.00 per plan, 40 subscribers.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one project and your care plans, use the free <a href="../tools/web-design-project-fee-care-plan-mrr-calculator.html">Web Design Project Fee and Care Plan MRR Calculator</a>. To track projects, milestones, scope changes and care plan subscribers in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="webdesign">Web Design Studio Projects, Milestones &amp; Care Plan Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The fees, hours, churn and costs are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-mrr-churn-excel.html">how to track MRR and churn in Excel</a>, <a href="how-to-quote-video-projects-track-edit-hours-profit-excel.html">how to quote video projects and track edit hours in Excel</a>, <a href="track-freelance-hours-invoice-excel.html">how to track freelance hours and invoice in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

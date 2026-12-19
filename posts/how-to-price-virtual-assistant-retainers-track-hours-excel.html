@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Virtual Assistant Retainers and Track Hours in Excel</title>
+<meta name="description" content="Price VA retainers in Excel: included hours, rollover caps, overage, subcontractor pay and admin time give profit per client and your real hourly rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-virtual-assistant-retainers-track-hours-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Virtual Assistant Retainers and Track Hours in Excel | JH Labs">
+<meta property="og:description" content="Price VA retainers in Excel: included hours, rollover caps, overage, subcontractor pay and admin time give profit per client and your real hourly rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-virtual-assistant-retainers-track-hours-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Virtual Assistant Retainers and Track Hours in Excel",
+ "description": "Price VA retainers in Excel: included hours, rollover caps, overage, subcontractor pay and admin time give profit per client and your real hourly rate.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-virtual-assistant-retainers-track-hours-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate overage hours on a retainer in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=MAX(0,[@Used]-[@Included]-MIN([@[Rollover in]],Cap)) gives the hours over the retainer. With 20 included, 2 carried in and 24 used, that is 2 hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I carry unused hours into next month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=MIN(MAX(0,[@Included]+MIN([@[Rollover in]],Cap)-[@Used]),Cap) gives the hours to carry forward. Use it as next month's Rollover in for the same client."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include admin time in my hourly rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add it to your hours: =[@Used]*(1-SubShare)+[@Used]*Admin. At 24 hours used, 25% subcontracted and 15% admin that is 18 + 3.6 = 21.6 hours, so 648.00 of profit is 30.00 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What retainer price hits my target hourly rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Target*[@[Your h]]+[@[Sub cost]]-[@Overage]. At 35.00 an hour the example needs 808.00 a month."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Virtual Assistant Retainers and Track Hours in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A monthly retainer is the steadiest way for a virtual assistant to sell time: the client buys a block of hours, you plan around it and both sides know the bill. But the price on the agreement is not what you earn per hour. Clients use more or fewer hours than they bought, unused hours roll over, some work goes to a subcontractor, and there is always admin that nobody pays for directly. This tutorial builds an Excel workbook that tracks each client's month, bills overage correctly, carries rollover forward and shows your real hourly rate and the retainer price you would need to hit a target.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/virtual-assistant-retainer-price-overage-calculator.html">Virtual Assistant Retainer Price and Overage Calculator</a> works out overage, profit per client, your effective hourly rate and the retainer price for a target rate from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Retainer</td><td>700.00 for 20 hours a month</td></tr>
+<tr><td>Hours used this month</td><td>24</td></tr>
+<tr><td>Rollover</td><td>2 hours carried in, cap of 5</td></tr>
+<tr><td>Overage rate</td><td>40.00 an hour</td></tr>
+<tr><td>Subcontractor</td><td>25% of hours at 22.00 an hour</td></tr>
+<tr><td>Admin and unbilled time</td><td>15% of hours used</td></tr>
+<tr><td>Target rate</td><td>35.00 an hour</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Clients sheet and a Months table</h2>
+<p>List each client once on a Clients sheet with a client code, the hours included, the retainer price, the overage rate and the rollover cap. Then make a Months <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per client per month: Month, Client, Included, Price, Used, Rollover in, Overage rate. Pull the agreement terms in with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a> on the client code so a price change only needs to be made in one place. Settings for the whole business go in named cells: SubShare (25%), SubRate (22.00), Admin (15%) and Target (35.00).</p>
+<p>The Used column comes from your time log. If you track time in a separate sheet, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> on client and month fills it in.</p>
+
+<h2>Step 2: available hours and overage</h2>
+<pre><code>Available: =[@Included]+MIN([@[Rollover in]],Cap)
+Overage h: =MAX(0,[@Used]-[@Available])
+Overage:   =[@[Overage h]]*[@[Overage rate]]
+Billed:    =[@Price]+[@Overage]</code></pre>
+<p>The client has 20 + 2 = 22 hours available and used 24, so <strong>2 hours</strong> are billed as overage at 40.00, which is <strong>80.00</strong>, and the month comes to <strong>780.00</strong>. Rollover hours are used before overage. Without them the client would pay 160.00 of overage, so the rollover rule matters to both sides. Write it into the agreement: how many hours can roll, for how long, and whether they lapse when the agreement ends.</p>
+
+<h2>Step 3: carrying rollover forward</h2>
+<pre><code>Unused:       =MAX(0,[@Available]-[@Used])
+Rollover out: =MIN([@Unused],Cap)
+Lapsed:       =[@Unused]-[@[Rollover out]]</code></pre>
+<p>This month nothing rolls forward. If the client had used 18 hours, 4 hours would roll into next month and none would lapse. If they had used 12, 10 hours would be unused, only 5 would carry and the other 5 would lapse. Copy Rollover out into the next month's Rollover in for that client, or look it up with XLOOKUP on client and the previous month.</p>
+
+<h2>Step 4: subcontractor cost and your hours</h2>
+<pre><code>Sub h:     =[@Used]*SubShare
+Sub cost:  =[@[Sub h]]*SubRate
+Admin h:   =[@Used]*Admin
+Your h:    =[@Used]-[@[Sub h]]+[@[Admin h]]</code></pre>
+<p>A subcontractor does 6 of the 24 hours at 22.00, which costs <strong>132.00</strong>. You do the other 18, plus 3.6 hours of admin: inbox checks, invoices, handovers, reviewing the subcontractor's work and the calls that never make it onto a timesheet. That makes <strong>21.6 hours</strong> of your time. Measure the admin share for a few months rather than guessing; it is often higher than expected for small clients. A simple way is to log every unbilled task under an Admin client code for a month, then divide those hours by the billed hours.</p>
+
+<h2>Step 5: profit per client and effective hourly rate</h2>
+<pre><code>Profit:         =[@Billed]-[@[Sub cost]]
+Effective rate: =IF([@[Your h]]=0,"",[@Profit]/[@[Your h]])</code></pre>
+<p>The client brings in 780.00, the subcontractor costs 132.00 and the <strong>profit is 648.00</strong>. Divided by 21.6 hours that is an estimated <strong>30.00 an hour</strong>. The retainer looks like 35.00 an hour on paper (700.00 &divide; 20) and the client paid 32.50 per hour used, but your own hours, admin included, earned 30.00. If the same client had used 18 hours, the month would bill 700.00, the subcontractor would cost 99.00 and the rate would be 37.10: light months pay better per hour, heavy months worse.</p>
+
+<h2>Step 6: the retainer price for a target rate</h2>
+<pre><code>Price needed: =Target*[@[Your h]]+[@[Sub cost]]-[@Overage]</code></pre>
+<p>To earn 35.00 an hour on this month's pattern the retainer would need to be 35.00 &times; 21.6 + 132.00 &minus; 80.00 = <strong>808.00</strong>, which is 108.00 more than now. Take the average of the last three to six months rather than one month, because usage moves around. If the gap is large, the options are a higher price, fewer included hours, a higher overage rate or less unbilled admin.</p>
+
+<h2>Step 7: a client summary</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by client shows the average hours used, overage billed, profit and effective rate. Sort by effective rate to see which clients pay their way and which need a new agreement. Conditional formatting that marks rates below Target makes the review quick.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Letting rollover pile up.</strong> Without a cap, a quiet quarter can turn into a month of unpaid work.</li>
+<li><strong>Leaving admin out of the hours.</strong> It is real time and it lowers the rate.</li>
+<li><strong>Pricing from one month.</strong> Use an average of several.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate overage hours on a retainer in Excel?</h3>
+<p>=MAX(0,[@Used]-[@Included]-MIN([@[Rollover in]],Cap)) gives the hours over the retainer. With 20 included, 2 carried in and 24 used, that is 2 hours.</p>
+<h3>How do I carry unused hours into next month?</h3>
+<p>=MIN(MAX(0,[@Included]+MIN([@[Rollover in]],Cap)-[@Used]),Cap) gives the hours to carry forward. Use it as next month&#x27;s Rollover in for the same client.</p>
+<h3>How do I include admin time in my hourly rate?</h3>
+<p>Add it to your hours: =[@Used]*(1-SubShare)+[@Used]*Admin. At 24 hours used, 25% subcontracted and 15% admin that is 18 + 3.6 = 21.6 hours, so 648.00 of profit is 30.00 an hour.</p>
+<h3>What retainer price hits my target hourly rate?</h3>
+<p>=Target*[@[Your h]]+[@[Sub cost]]-[@Overage]. At 35.00 an hour the example needs 808.00 a month.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one client, use the free <a href="../tools/virtual-assistant-retainer-price-overage-calculator.html">Virtual Assistant Retainer Price and Overage Calculator</a>. To track retainers, hours, rollover, overage and profit per client in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="varet">Virtual Assistant Retainers, Hours Used &amp; Client Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, hours and pay rates are an illustrative example; use the terms in your own client agreements. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-bookkeeping-clients-deadlines-billing-excel.html">how to track bookkeeping clients and billing in Excel</a>, <a href="track-freelance-hours-invoice-excel.html">how to track freelance hours and invoice in Excel</a>, <a href="freelance-income-tax-set-aside-excel.html">how much freelance income to set aside for tax in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

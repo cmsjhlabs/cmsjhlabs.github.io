@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Quote Voice-Over Jobs and Track Usage Renewals in Excel</title>
+<meta name="description" content="Quote voice-over jobs in Excel: session or per-minute fees, usage multipliers, commission, studio costs, net per hour and licence expiry and renewal reminders.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-quote-voice-over-jobs-track-usage-fees-renewals-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Quote Voice-Over Jobs and Track Usage Renewals in Excel | JH Labs">
+<meta property="og:description" content="Quote voice-over jobs in Excel: session or per-minute fees, usage multipliers, commission, studio costs, net per hour and licence expiry and renewal reminders.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-quote-voice-over-jobs-track-usage-fees-renewals-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Quote Voice-Over Jobs and Track Usage Renewals in Excel",
+ "description": "Quote voice-over jobs in Excel: session or per-minute fees, usage multipliers, commission, studio costs, net per hour and licence expiry and renewal reminders.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-quote-voice-over-jobs-track-usage-fees-renewals-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate a voice-over quote in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@[Base fee]]*[@Multiplier] gives the quote when usage is a multiplier, or =[@[Base fee]]+[@[Flat usage]] when it is a flat add-on. A 300.00 session at 1.5x is 450.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track when a voice-over licence expires?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=EDATE([@[Air date]],[@[Term months]]) returns the expiry date. A conditional format on =[@Expiry]-TODAY()<=30 highlights licences that are due for renewal in the next 30 days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare session fees with per-minute rates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide each job's net by its finished minutes and its hours: =[@Net]/[@Minutes] and =[@Net]/([@[Session h]]+[@[Edit h]]). In the example the session fee gives 91.25 per finished minute and 104.29 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the agent commission come off the usage fee too?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on your agreement, but most agents take their percentage from the whole fee, usage included. The workbook takes it from the total quote: 10% of 450.00 is 45.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Quote Voice-Over Jobs and Track Usage Renewals in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A voice-over fee has two parts: the work of recording and the right to use the recording. The first is a session fee or a rate per finished minute. The second is a usage fee that depends on the media, the region and how long the client may use the audio. Many artists track the first carefully and lose sight of the second, so licences run past their term with no renewal invoice and the real rate per hour gets lost under commission and studio costs. This tutorial builds an Excel workbook that quotes each job, shows the net after commission and costs, and flags licences that are due for renewal.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/voice-over-rate-usage-fee-quote-calculator.html">Voice-Over Rate and Usage Fee Calculator</a> works out the total quote, net after commission, net per finished minute and per hour, and renewal income from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Session fee</td><td>300.00 for one session</td></tr>
+<tr><td>Finished minutes</td><td>4</td></tr>
+<tr><td>Usage</td><td>1.5x multiplier, 12-month licence</td></tr>
+<tr><td>Renewal fee</td><td>50% of the total quote</td></tr>
+<tr><td>Agent commission</td><td>10%</td></tr>
+<tr><td>Studio and equipment</td><td>40.00 per session</td></tr>
+<tr><td>Time</td><td>2 hours in the booth, 1.5 hours editing</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Jobs table</h2>
+<p>Make a Jobs <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per booked job: Date, Client code, Job type, Basis, Session fee, Sessions, Per-minute rate, Minutes, Usage type, Multiplier, Flat usage, Term months, Air date, Session h, Edit h. Use a client code rather than names so the sheet can be shared with a bookkeeper. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on Job type (commercial, e-learning, narration, phone system, character) and on Basis (Session or Minute) keeps the entries consistent so you can compare them later.</p>
+<p>Put the settings on their own sheet as named cells: Commission (10%), Studio (40.00 per session) and RenewalPct (50%). If you work with more than one agent, add a Commission column to the Jobs table instead.</p>
+
+<h2>Step 2: the base fee</h2>
+<pre><code>Base fee: =IF([@Basis]="Session",[@[Session fee]]*[@Sessions],[@[Per-minute rate]]*[@Minutes])</code></pre>
+<p>One session at 300.00 gives a base fee of <strong>300.00</strong>. A session fee suits short scripts, where the booking and setup take longer than the reading. A rate per finished minute suits long narration and e-learning, where the length drives the work. At 80.00 per finished minute the same 4-minute job would have a 320.00 base fee.</p>
+
+<h2>Step 3: the usage fee</h2>
+<p>Usage pays for where the recording is heard and for how long. Some artists use a multiplier on the base fee for each media type and region; others use a flat add-on from a rate sheet. Allow for both:</p>
+<pre><code>Usage fee: =IF([@[Usage type]]="Multiplier",[@[Base fee]]*([@Multiplier]-1),[@[Flat usage]])
+Quote:     =[@[Base fee]]+[@[Usage fee]]</code></pre>
+<p>At 1.5x the usage fee is 300.00 &times; 0.5 = <strong>150.00</strong> and the quote is <strong>450.00</strong>. A flat 200.00 add-on would give 500.00. Keep a small Usage sheet with your multipliers by media (internal, online, radio, television, paid campaign) and term, and pull them in with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a> so every quote uses the same scale. Usage is one third of this quote, which is why it is worth tracking on its own.</p>
+
+<h2>Step 4: net after commission and studio costs</h2>
+<pre><code>Commission: =[@Quote]*Commission
+Studio:     =[@Sessions]*Studio
+Net:        =[@Quote]-[@Commission]-[@Studio]</code></pre>
+<p>The agent takes 45.00 and the studio and equipment cost 40.00, so the artist keeps an estimated <strong>365.00</strong>. The studio figure spreads the cost of the booth, microphone, interface, software and any hired studio time across sessions; work it out once a year from your own costs divided by the sessions you record. If a job came direct, leave the commission blank for that row.</p>
+
+<h2>Step 5: net per finished minute and per hour</h2>
+<pre><code>Net per minute: =[@Net]/[@Minutes]
+Net per hour:   =[@Net]/([@[Session h]]+[@[Edit h]])</code></pre>
+<p>The example makes <strong>91.25 per finished minute</strong> and <strong>104.29 an hour</strong> over 3.5 hours. These two numbers let you compare very different jobs. A long e-learning job may pay well per hour but little per minute, while a short commercial with a big usage fee can pay several times your usual hourly figure. Count editing, pickups and retakes in the hours, or the hourly figure will look better than it is. For the same job charged at 80.00 a minute the net is 392.00 and the hourly figure 112.00.</p>
+
+<h2>Step 6: licence expiry and renewals</h2>
+<p>A usage licence ends after its term. If the client keeps using the recording, a renewal fee is due. Track the dates:</p>
+<pre><code>Expiry:  =EDATE([@[Air date]],[@[Term months]])
+Days to expiry: =[@Expiry]-TODAY()
+Renewal: =[@Quote]*RenewalPct</code></pre>
+<p>A 12-month licence from an air date of 1 March 2027 expires on 1 March 2028. At 50% of the quote, a renewal is worth <strong>225.00</strong>, or 202.50 after the 10% commission, with no new recording time. Add a conditional format that turns rows amber when Days to expiry is 30 or fewer, and a Renewed column (Yes, No, Pending) so the reminders stop once a renewal is agreed. A renewal is an estimate until the client confirms it, so keep it out of your income totals until it is invoiced.</p>
+
+<h2>Step 7: a monthly summary</h2>
+<p>Use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> to total quotes, usage fees, commission and net by month and by job type, and COUNTIFS to count licences expiring in the next 60 days. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by Job type shows which kinds of work bring the best net per hour. If you track auditions on another sheet, divide jobs booked by auditions sent for a booking rate.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Quoting a buyout with no term.</strong> Without an end date there is no renewal to invoice. Put a term on every licence, even a long one.</li>
+<li><strong>Leaving editing out of the hours.</strong> It often takes as long as the session.</li>
+<li><strong>Forgetting commission on usage.</strong> Check whether your agent takes it from the whole fee.</li>
+<li><strong>Not tracking expiry dates.</strong> A renewal you never invoice is income you have already earned the right to ask for.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate a voice-over quote in Excel?</h3>
+<p>=[@[Base fee]]*[@Multiplier] gives the quote when usage is a multiplier, or =[@[Base fee]]+[@[Flat usage]] when it is a flat add-on. A 300.00 session at 1.5x is 450.00.</p>
+<h3>How do I track when a voice-over licence expires?</h3>
+<p>=EDATE([@[Air date]],[@[Term months]]) returns the expiry date. A conditional format on =[@Expiry]-TODAY()&lt;=30 highlights licences that are due for renewal in the next 30 days.</p>
+<h3>How do I compare session fees with per-minute rates?</h3>
+<p>Divide each job&#x27;s net by its finished minutes and its hours: =[@Net]/[@Minutes] and =[@Net]/([@[Session h]]+[@[Edit h]]). In the example the session fee gives 91.25 per finished minute and 104.29 an hour.</p>
+<h3>Should the agent commission come off the usage fee too?</h3>
+<p>It depends on your agreement, but most agents take their percentage from the whole fee, usage included. The workbook takes it from the total quote: 10% of 450.00 is 45.00.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one quote, use the free <a href="../tools/voice-over-rate-usage-fee-quote-calculator.html">Voice-Over Rate and Usage Fee Calculator</a>. To track jobs, usage fees, licence expiry dates and renewals in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="vo">Voice-Over Artist Jobs, Usage Fees &amp; Session Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The fees, multipliers, commission and costs are an illustrative example; use the rates and terms you agree with your clients and agent. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-plan-podcast-episodes-track-sponsorships-downloads-excel.html">how to plan podcast episodes and track sponsorships in Excel</a>, <a href="how-to-track-translation-jobs-word-counts-invoices-excel.html">how to track translation jobs and invoices in Excel</a>, <a href="how-to-quote-video-projects-track-edit-hours-profit-excel.html">how to quote video projects and track edit hours in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
