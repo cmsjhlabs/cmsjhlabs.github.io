@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build Screen Printing and Embroidery Price Breaks</title>
+<meta name="description" content="Build a screen printing and embroidery price-break table in Excel: screens and setup, stitch counts, digitising, press time and margin at 12, 24, 48 and 100.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-build-screen-printing-embroidery-price-breaks-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Build Screen Printing and Embroidery Price Breaks | JH Labs">
+<meta property="og:description" content="Build a screen printing and embroidery price-break table in Excel: screens and setup, stitch counts, digitising, press time and margin at 12, 24, 48 and 100.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-build-screen-printing-embroidery-price-breaks-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Build Screen Printing and Embroidery Price Breaks",
+ "description": "Build a screen printing and embroidery price-break table in Excel: screens and setup, stitch counts, digitising, press time and margin at 12, 24, 48 and 100.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-build-screen-printing-embroidery-price-breaks-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate screen printing price breaks in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUND((RunningCost+Setup/Qty)/(1-Margin),2) for each quantity. With 5.85 running cost, 120.00 setup and a 40% margin, the price is 26.42 at 12, 18.08 at 24, 13.92 at 48 and 11.75 at 100."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many screens does a print job need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One per colour per location. Front and back in 3 colours each is 6 screens, or 120.00 of setup at 20.00 a screen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price embroidery by stitch count?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Stitches/1000*Per1000 for the stitch cost, plus the digitising fee divided by the quantity. 8,000 stitches at 0.40 per 1,000 is 3.20; at 48 pieces the price at 40% is 16.65."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does an extra print colour add?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Two more screens on a two-location job is 40.00 of setup, so 48 shirts go from 13.92 to 15.31 each, and the job from 668.16 to 734.88."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Build Screen Printing and Embroidery Price Breaks</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Every print shop quotes with price breaks: the more garments in the order, the less each one costs. The reason is setup. Burning screens or digitising a logo costs the same for 12 shirts as for 100, so it has to be spread across the run. A price-break table in Excel makes that spread explicit, so your 12-piece price covers the setup and your 100-piece price is as sharp as it can safely be.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/screen-printing-embroidery-price-break-calculator.html">Screen Printing and Embroidery Price Break Calculator</a> works out price per garment and job total at four quantity breaks from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A sports club wants shirts printed front and back:</p>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Blank shirt</td><td>4.50</td></tr>
+<tr><td>Print locations</td><td>2 (front, back)</td></tr>
+<tr><td>Colours per location</td><td>3</td></tr>
+<tr><td>Setup per screen</td><td>20.00 (film, coating, exposing, registration, clean-up)</td></tr>
+<tr><td>Ink per shirt</td><td>0.60</td></tr>
+<tr><td>Press time</td><td>1.5 minutes a shirt at 30.00 an hour</td></tr>
+<tr><td>Target margin</td><td>40%</td></tr>
+</tbody>
+</table>
+<p>The club might order 12, 24, 48 or 100, so the quote needs all four.</p>
+
+<h2>Step 1: setup cost for the job</h2>
+<p>Put the job inputs on a Quote sheet as named cells (Locations, Colours, ScreenSetup, Garment, Ink, PressMin, LabourRate, Margin). Screen printing needs one screen per colour per location:</p>
+<pre><code>Screens: =Locations*Colours
+Setup:   =[Screens]*ScreenSetup</code></pre>
+<p>2 &times; 3 = 6 screens, and 6 &times; 20.00 = <strong>120.00 of setup</strong>. If a design prints on a dark garment with a white underbase, count the underbase as an extra colour, because it is an extra screen.</p>
+
+<h2>Step 2: running cost per garment</h2>
+<p>Everything else is paid once per garment:</p>
+<pre><code>Labour per garment: =PressMin/60*LabourRate
+Running cost:       =Garment+Ink+[Labour per garment]</code></pre>
+<p>1.5 minutes at 30.00 an hour is 0.75, so each shirt has 4.50 + 0.60 + 0.75 = <strong>5.85</strong> of running cost. Press minutes should include loading, flashing and unloading, not just the stroke; time a real run of 24 and divide.</p>
+
+<h2>Step 3: the price-break table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Breaks with a Qty column (12, 24, 48, 100) and these calculated columns:</p>
+<pre><code>Setup per garment: =Setup/[@Qty]
+Cost per garment:  =RunningCost+[@[Setup per garment]]
+Price per garment: =ROUND([@[Cost per garment]]/(1-Margin),2)
+Job total:         =[@Qty]*[@[Price per garment]]</code></pre>
+<table>
+<thead><tr><th>Qty</th><th>Setup each</th><th>Cost each</th><th>Price each</th><th>Job total</th></tr></thead>
+<tbody>
+<tr><td>12</td><td>10.00</td><td>15.85</td><td>26.42</td><td>317.04</td></tr>
+<tr><td>24</td><td>5.00</td><td>10.85</td><td>18.08</td><td>433.92</td></tr>
+<tr><td>48</td><td>2.50</td><td>8.35</td><td>13.92</td><td>668.16</td></tr>
+<tr><td>100</td><td>1.20</td><td>7.05</td><td>11.75</td><td>1,175.00</td></tr>
+</tbody>
+</table>
+<p>At 48 shirts the <strong>price is 13.92 each</strong> and the <strong>job total 668.16</strong>, a profit of 267.36 on a cost of 400.80. The price per shirt more than halves from 12 to 100 even though the running cost does not change at all. That is the conversation to have with a customer who asks why 12 shirts cost so much: the setup is the same 120.00 either way. Rounding the price per garment before multiplying keeps the job total equal to the price on the quote; see <a href="excel-rounding-round-roundup-mround-ceiling.html">rounding in Excel</a>.</p>
+
+<h2>Step 4: embroidery by stitch count</h2>
+<p>Embroidery has a different setup and a different running cost. The setup is the digitising fee, paid once per logo. The running cost depends on stitch count, because machine time grows with stitches. Add a Method cell and switch the formulas with IF:</p>
+<pre><code>Setup:        =IF(Method="Embroidery",Digitising,Locations*Colours*ScreenSetup)
+Stitch cost:  =IF(Method="Embroidery",Stitches/1000*Per1000,0)
+Running cost: =Garment+[Stitch cost]+Ink+[Labour per garment]</code></pre>
+<p>With 8,000 stitches at 0.40 per 1,000 the stitch cost is 3.20 a garment. A 45.00 digitising fee over 48 pieces is 0.94 each. With the same garment, 0.60 of thread and 0.75 of hooping time, the cost is <strong>9.99</strong> and the price at 40% is <strong>16.65</strong>, or 799.20 for 48. At 12 pieces it is 21.33 each; at 100 it is 15.83. Embroidery breaks are flatter than print breaks, because most of its cost is in stitches, not setup. Repeat orders for the same logo skip the digitising fee, so keep a Logos table and look the fee up with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a> as 0 when the logo is already on file.</p>
+
+<h2>Step 5: what extra colours cost</h2>
+<p>Customers often ask to add one more colour. On a two-location job that is two more screens. Going from 3 to 4 colours adds 40.00 of setup: at 48 shirts the price rises from 13.92 to <strong>15.31</strong> and the job from 668.16 to 734.88. Show the customer both, and many will simplify the design. A data table of Colours (1 to 6) against Qty, built with a two-way formula or Excel's What-If Data Table, makes a handy rate card for the counter.</p>
+
+<h2>Step 6: an orders log</h2>
+<p>Keep an Orders table with Order, Customer, Method, Qty, Locations, Colours, Stitches, Quote, Garments ordered, Misprints and Status. Then:</p>
+<pre><code>Misprint rate:  =[@Misprints]/[@Qty]
+Revenue by month: =SUMIFS(Orders[Quote],Orders[Month],G2)</code></pre>
+<p>Misprints are real cost: each spoiled shirt is a new blank plus press time. If the misprint rate runs at 3%, add 3% to the garment quantity you order and to the garment cost per piece. <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> by method shows whether print or embroidery is carrying the shop, and a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by quantity band shows where most of your orders actually land.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Quoting small runs at the big-run price.</strong> At 12 pieces setup is 10.00 a shirt.</li>
+<li><strong>Forgetting the underbase screen.</strong> It is a colour for setup purposes.</li>
+<li><strong>Charging digitising twice.</strong> Keep a record of logos already on file.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate screen printing price breaks in Excel?</h3>
+<p>=ROUND((RunningCost+Setup/Qty)/(1-Margin),2) for each quantity. With 5.85 running cost, 120.00 setup and a 40% margin, the price is 26.42 at 12, 18.08 at 24, 13.92 at 48 and 11.75 at 100.</p>
+<h3>How many screens does a print job need?</h3>
+<p>One per colour per location. Front and back in 3 colours each is 6 screens, or 120.00 of setup at 20.00 a screen.</p>
+<h3>How do I price embroidery by stitch count?</h3>
+<p>=Stitches/1000*Per1000 for the stitch cost, plus the digitising fee divided by the quantity. 8,000 stitches at 0.40 per 1,000 is 3.20; at 48 pieces the price at 40% is 16.65.</p>
+<h3>How much does an extra print colour add?</h3>
+<p>Two more screens on a two-location job is 40.00 of setup, so 48 shirts go from 13.92 to 15.31 each, and the job from 668.16 to 734.88.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/screen-printing-embroidery-price-break-calculator.html">Screen Printing and Embroidery Price Break Calculator</a>. To keep orders, garments, screens and stitch counts in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="screenprint">Screen Printing &amp; Embroidery Shop Orders Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The garment, setup, ink and labour costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-print-sign-jobs-track-production-excel.html">how to price print and sign jobs in Excel</a>, <a href="how-to-track-3d-print-orders-costs-pricing-excel.html">how to track 3D print orders and pricing in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin explained</a>, the <a href="../tools/print-job-price-calculator.html">print job price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

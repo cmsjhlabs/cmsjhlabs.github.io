@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Quote Upholstery Jobs from Fabric Metres and Labour</title>
+<meta name="description" content="Quote upholstery jobs in Excel: fabric metres with waste, foam, webbing, trims, labour and delivery, a target margin, a deposit and profit per labour hour.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-quote-upholstery-jobs-fabric-metres-labour-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Quote Upholstery Jobs from Fabric Metres and Labour | JH Labs">
+<meta property="og:description" content="Quote upholstery jobs in Excel: fabric metres with waste, foam, webbing, trims, labour and delivery, a target margin, a deposit and profit per labour hour.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-quote-upholstery-jobs-fabric-metres-labour-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Quote Upholstery Jobs from Fabric Metres and Labour",
+ "description": "Quote upholstery jobs in Excel: fabric metres with waste, foam, webbing, trims, labour and delivery, a target margin, a deposit and profit per labour hour.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-quote-upholstery-jobs-fabric-metres-labour-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I quote fabric for an upholstery job in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDUP(MetresNeeded*(1+Waste),1)*PricePerMetre. 8 metres plus 10% waste is 8.8 metres, which is 396.00 at 45.00 a metre."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add a 30% margin to an upholstery quote?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=JobCost/(1-0.30). A job cost of 1,431.00 gives a quote of 2,044.29; adding 30% to cost would give only 1,860.30."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much deposit should an upholsterer take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enough to cover materials and delivery. A 50% deposit on 2,044.29 is 1,022.14, more than the 661.00 spent before the job is finished; 30% is 613.29 and falls short."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out profit per hour on an upholstery job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=(Quote-JobCost)/Hours. 613.29 over 14 hours is 43.81 an hour on top of the hourly rate; if the job takes 18 hours it falls to 21.85."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Quote Upholstery Jobs from Fabric Metres and Labour</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>An upholstery quote has more moving parts than it looks. The fabric depends on the pattern repeat, the foam and springs depend on what you find when the old cover comes off, and the labour is the part customers never see. A small Excel workbook keeps each part on its own line, turns them into a quote at the margin you want, and works out a deposit that covers what you spend before the job is finished.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/upholstery-job-quote-fabric-labour-calculator.html">Upholstery Job Quote Calculator</a> works out job cost, quote price, deposit and profit per labour hour from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A customer wants a two-seat sofa re-covered in a patterned fabric:</p>
+<table>
+<thead><tr><th>Line</th><th>Quantity</th><th>Rate</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Fabric</td><td>8 m + 10% waste</td><td>45.00 a metre</td><td>396.00</td></tr>
+<tr><td>Foam and wadding</td><td>seat and back</td><td></td><td>120.00</td></tr>
+<tr><td>Webbing and springs</td><td>re-web seat</td><td></td><td>25.00</td></tr>
+<tr><td>Trims</td><td>piping, buttons, thread, lining</td><td></td><td>40.00</td></tr>
+<tr><td>Labour</td><td>14 hours</td><td>55.00 an hour</td><td>770.00</td></tr>
+<tr><td>Collection and delivery</td><td>van, two people</td><td></td><td>80.00</td></tr>
+</tbody>
+</table>
+<p>The workshop aims for a 30% margin on each job and asks for a 50% deposit when the customer accepts the quote.</p>
+
+<h2>Step 1: a Quote lines table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Lines with Job, Line, Qty, Unit, Rate and Waste. Put TargetMargin, DepositPct and HourlyRate on a Settings sheet as named cells. One calculated column does the work for every line:</p>
+<pre><code>Cost: =[@Qty]*(1+[@Waste])*[@Rate]</code></pre>
+<p>For fabric, Qty is 8, Waste is 10% and Rate is 45.00, so you buy 8.8 metres and the line costs <strong>396.00</strong>. For foam, webbing and trims, Qty is 1, Waste is 0 and Rate is the price. For labour, Qty is the hours and Rate is HourlyRate. Keeping labour as a line means the same table can show hours booked against hours used later.</p>
+
+<h2>Step 2: get the fabric metres right</h2>
+<p>Fabric is often the biggest material line and the easiest to get wrong. Measure each panel (inside back, outside back, seat, arms, cushions, piping strips) and add them up in a Cut list table with Panel, Length, Width and Count. Then:</p>
+<pre><code>Metres needed: =SUMPRODUCT(Cuts[Length],Cuts[Count])
+Metres to buy: =ROUNDUP([Metres needed]*(1+Waste),1)</code></pre>
+<p><a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT</a> multiplies each panel by its count. ROUNDUP to one decimal place matches how fabric is usually cut from the roll. A plain fabric might need 5% waste; a large pattern repeat or a bold check that must line up across the cushions can need 15 to 20%. In the example, 8 metres plus 10% is 8.8 metres. Ordering 8 would leave you short when you match the pattern on the second seat cushion.</p>
+
+<h2>Step 3: job cost and the quote</h2>
+<pre><code>Job cost: =SUMIFS(Lines[Cost],Lines[Job],[@Job])
+Quote:    =ROUND([@[Job cost]]/(1-TargetMargin),2)</code></pre>
+<p>Materials are 396.00 + 120.00 + 25.00 + 40.00 = <strong>581.00</strong>, labour is 770.00 and delivery 80.00, so the <strong>job cost is 1,431.00</strong>. For a 30% margin the <strong>quote is 2,044.29</strong>. That is a 42.86% markup on cost: dividing by 0.70 is not the same as adding 30%, which would give only 1,860.30 and a 23% margin. <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> lets one Lines table hold every job you have quoted.</p>
+
+<h2>Step 4: the deposit</h2>
+<pre><code>Deposit: =ROUND([@Quote]*DepositPct,2)
+Balance: =[@Quote]-[@Deposit]
+Covers outlay: =IF([@Deposit]>=[@Materials]+[@Delivery],"Yes","No")</code></pre>
+<p>At 50% the <strong>deposit is 1,022.14</strong> and the balance 1,022.15. The check column compares it with what you pay out before the job is done: 581.00 of materials plus 80.00 of delivery is 661.00, so the deposit covers it. At a 30% deposit (613.29) it would not, and you would be funding the fabric yourself until the sofa goes back. Expensive designer fabrics are the usual reason to ask for more up front, or to ask the customer to pay for the fabric when they order it.</p>
+
+<h2>Step 5: profit per labour hour</h2>
+<p>A quote is a fixed price, so the job's real result depends on how long it actually takes. Add an Actual hours column and compare:</p>
+<pre><code>Profit:            =[@Quote]-[@[Job cost]]
+Profit per hour:   =[@Profit]/[@Hours]
+Earned per hour:   =([@Profit]+[@Hours]*HourlyRate)/[@Hours]</code></pre>
+<p>As quoted, the job makes <strong>613.29</strong>, or <strong>43.81 per labour hour</strong> on top of the 55.00 rate, so each hour earns 98.81 in total. If the frame needs repairs and the job takes 18 hours, the quote stays at 2,044.29 but the cost rises to 1,651.00. Profit falls to 393.29, or 21.85 an hour. That is still positive, but it is half of what you planned. Tracking actual hours against quoted hours across a few months of jobs shows which kinds of furniture you are underquoting; a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by job type does this quickly.</p>
+
+<h2>Step 6: a jobs log</h2>
+<p>Keep a Jobs table with Job, Customer, Piece, Quote date, Status (Quoted, Accepted, In workshop, Delivered, Paid), Quote, Deposit paid, Balance paid, Fabric ordered (m), Quoted hours and Actual hours. Two useful formulas:</p>
+<pre><code>Fabric left over: =[@[Fabric ordered (m)]]-[@[Metres needed]]
+Win rate:         =COUNTIFS(Jobs[Status],"<>Quoted")/COUNTA(Jobs[Job])</code></pre>
+<p>Leftover fabric is worth tracking: offcuts of a good fabric become cushions, footstool tops or repairs, and knowing you have 1.5 metres of a fabric in stock can save an order. The win rate tells you whether your prices are in line with the market. If almost every quote is accepted, your prices may be lower than they need to be.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Ordering fabric without a waste allowance.</strong> Pattern matching and piping strips use more than the panel sizes suggest.</li>
+<li><strong>Adding the margin % to cost.</strong> Divide by 1 &minus; margin to keep the margin you want.</li>
+<li><strong>Not tracking actual hours.</strong> The quote is fixed, so extra hours come straight out of profit.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I quote fabric for an upholstery job in Excel?</h3>
+<p>=ROUNDUP(MetresNeeded*(1+Waste),1)*PricePerMetre. 8 metres plus 10% waste is 8.8 metres, which is 396.00 at 45.00 a metre.</p>
+<h3>How do I add a 30% margin to an upholstery quote?</h3>
+<p>=JobCost/(1-0.30). A job cost of 1,431.00 gives a quote of 2,044.29; adding 30% to cost would give only 1,860.30.</p>
+<h3>How much deposit should an upholsterer take?</h3>
+<p>Enough to cover materials and delivery. A 50% deposit on 2,044.29 is 1,022.14, more than the 661.00 spent before the job is finished; 30% is 613.29 and falls short.</p>
+<h3>How do I work out profit per hour on an upholstery job?</h3>
+<p>=(Quote-JobCost)/Hours. 613.29 over 14 hours is 43.81 an hour on top of the hourly rate; if the job takes 18 hours it falls to 21.85.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/upholstery-job-quote-fabric-labour-calculator.html">Upholstery Job Quote Calculator</a>. To keep jobs, fabric metres and quotes in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="uphol">Upholstery &amp; Furniture Restoration Jobs, Fabric Metres &amp; Quote Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The sofa, fabric, material prices, hours and rates are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-alterations-track-tailoring-orders-excel.html">how to price alterations and track tailoring orders in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup and deposit in Excel</a>, <a href="how-to-track-interior-design-project-budget-excel.html">how to track an interior design project budget in Excel</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

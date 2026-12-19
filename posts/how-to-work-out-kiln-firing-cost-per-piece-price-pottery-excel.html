@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Work Out Kiln Firing Cost per Piece and Price Pottery</title>
+<meta name="description" content="Work out kiln power use per firing in Excel, split it across the pieces in a load, add clay, glaze and time, and price pottery for a target margin.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-work-out-kiln-firing-cost-per-piece-price-pottery-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Work Out Kiln Firing Cost per Piece and Price Pottery | JH Labs">
+<meta property="og:description" content="Work out kiln power use per firing in Excel, split it across the pieces in a load, add clay, glaze and time, and price pottery for a target margin.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-work-out-kiln-firing-cost-per-piece-price-pottery-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Work Out Kiln Firing Cost per Piece and Price Pottery",
+ "description": "Work out kiln power use per firing in Excel, split it across the pieces in a load, add clay, glaze and time, and price pottery for a target margin.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-work-out-kiln-firing-cost-per-piece-price-pottery-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the electricity cost of a kiln firing in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=KilnKW*Hours*Draw*PowerPrice. An 8 kW kiln running 10 hours at 60% draw uses 48 kWh, which is 14.40 at 0.30 per kWh."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does firing add to each pot?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cost of the bisque and glaze firings by the pieces in the load. 25.92 over 30 mugs is 0.86 a mug, or 1.73 if only 15 mugs are fired."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price a mug for a 40% margin after market fees?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Cost/(1-Fee-Margin). 13.46 / (1 - 0.10 - 0.40) = 26.93; at 28.00 the mug makes 11.74 after a 2.80 fee."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the profit on a full kiln load?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Profit per piece times the pieces in the load. 11.74 x 30 = 352.08 for a full load of mugs, against 163.08 for 15."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Work Out Kiln Firing Cost per Piece and Price Pottery</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Potters often guess what a firing costs, and the guess is usually either far too high (so they avoid firing a part-full kiln that would have been fine) or ignored altogether. The real figure is easy to work out from the kiln rating, the firing hours and your power price. Once it sits in an Excel workbook next to clay, glaze and making time, you can see the true cost of each piece and set a price that leaves the margin you want after market or website fees.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/pottery-kiln-firing-cost-piece-price-calculator.html">Pottery Kiln Firing Cost and Piece Price Calculator</a> works out firing cost per piece, total cost and the price for a target margin from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A small studio fires mugs in an electric kiln:</p>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Kiln rating</td><td>8 kW</td></tr>
+<tr><td>Bisque firing</td><td>8 hours</td></tr>
+<tr><td>Glaze firing</td><td>10 hours</td></tr>
+<tr><td>Average draw</td><td>60% of the rating</td></tr>
+<tr><td>Power price</td><td>0.30 per kWh</td></tr>
+<tr><td>Mugs per load</td><td>30</td></tr>
+<tr><td>Clay</td><td>0.8 kg a mug at 2.50 a kg</td></tr>
+<tr><td>Glaze</td><td>0.60 a mug</td></tr>
+<tr><td>Making time</td><td>20 minutes at 30.00 an hour</td></tr>
+</tbody>
+</table>
+<p>The mugs sell at a weekend market and online, where fees average 10% of the price, and the potter wants a 40% margin.</p>
+
+<h2>Step 1: power used per firing</h2>
+<p>A kiln's kW rating is what it draws with every element on. Through most of a firing the controller switches the elements on and off to follow the schedule, so the average draw is lower. 50 to 70% is a common range for a full firing; if you can, read a power meter before and after one firing and use that instead. Put the kiln details on a Settings sheet as named cells (KilnKW, Draw, PowerPrice, PiecesPerLoad) and add a small Firings table:</p>
+<pre><code>kWh:          =KilnKW*[@Hours]*Draw
+Firing cost:  =[@kWh]*PowerPrice</code></pre>
+<p>The bisque firing uses 8 &times; 8 &times; 0.60 = <strong>38.4 kWh</strong> and costs 11.52. The glaze firing uses 8 &times; 10 &times; 0.60 = <strong>48 kWh</strong> and costs 14.40. A full bisque-and-glaze cycle is 86.4 kWh, or <strong>25.92 a load</strong>. Using a <a href="excel-tables-ctrl-t-structured-references.html">table</a> means each new firing schedule (a slow cone 6 glaze, a quick bisque) is a new row, not a new formula.</p>
+
+<h2>Step 2: firing cost per piece</h2>
+<pre><code>Firing per piece: =SUM(Firings[Firing cost])/PiecesPerLoad</code></pre>
+<p>25.92 &divide; 30 = <strong>0.86 a mug</strong>. That is the number most potters are surprised by: in this example the electricity for two firings costs less than one mug's glaze. It changes when the kiln is part-full. With 15 mugs in the load the firing cost per mug doubles to 1.73. Packing a load well matters, but a half-full firing is rarely the disaster it feels like, and you can fill the gaps with tiles, test pieces or small items.</p>
+
+<h2>Step 3: clay, glaze and making time</h2>
+<p>Add a Pieces table with one row per product: Name, Clay kg, Glaze, Minutes. Then calculated columns:</p>
+<pre><code>Clay:         =[@[Clay kg]]*ClayPrice
+Making time:  =[@Minutes]/60*HourlyRate
+Cost:         =FiringPerPiece+[@Clay]+[@Glaze]+[@[Making time]]</code></pre>
+<p>Weigh the clay at the wedging stage, not the finished pot; trimmings can be reclaimed but take time to reprocess. For the mug, clay is 0.8 &times; 2.50 = 2.00, glaze 0.60, and 20 minutes at 30.00 an hour is 10.00. The <strong>total cost is 13.46</strong>, and firing is only 6.42% of it. The biggest cost by far is your own time, which is exactly the part many makers leave out. If you would rather see a cost without your time, set HourlyRate to 0 and the mug costs 3.46; but price from the full figure, or the business only works while you do it for free.</p>
+
+<h2>Step 4: the price for a target margin</h2>
+<p>A market or online fee is a percentage of the price, so it has to come off before the margin. Divide the cost by what is left after both:</p>
+<pre><code>Target price: =ROUND([@Cost]/(1-Fee-TargetMargin),2)</code></pre>
+<p>13.46 &divide; (1 &minus; 0.10 &minus; 0.40) = <strong>26.93</strong>. Many potters then round to a tidy price; <a href="excel-rounding-round-roundup-mround-ceiling.html">CEILING</a> rounds up to the next whole unit with =CEILING([@[Target price]],1), giving 27.00, or you can pick 28.00 as a round shelf price. Note this is a margin on the price, not a markup on cost; the difference is explained in <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>.</p>
+
+<h2>Step 5: profit per piece and per kiln load</h2>
+<pre><code>Fee:              =[@Price]*Fee
+Profit per piece: =[@Price]-[@Fee]-[@Cost]
+Profit per load:  =[@[Profit per piece]]*PiecesPerLoad</code></pre>
+<p>At 28.00 the fee is 2.80, so each mug makes <strong>11.74</strong>, a 41.91% margin. A full kiln of 30 mugs makes <strong>352.08</strong> after paying for your time. A half-full kiln of 15 makes 163.08, because both the profit per mug (10.87) and the number of mugs fall. Profit per load is a useful way to decide what goes into the next firing: a load of large bowls may take the same shelf space as 30 mugs but make far more, or far less.</p>
+
+<h2>Step 6: a firing log</h2>
+<p>Keep a Firing log table with Date, Type (Bisque, Glaze), Schedule, Hours, Pieces, Meter start and Meter end. If you have a meter, the real kWh is =[@[Meter end]]-[@[Meter start]], and comparing it with the estimate tells you your true average draw. Add a Shelf share column if you fire for students or other potters, and total the cost each month with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> by firing type. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by month shows how full your loads really were: a column of =[@Pieces]/PiecesPerLoad averaged over the month is your kiln fill rate.</p>
+<p>Element wear is the other kiln cost that grows with every firing. If a set of elements lasts about 150 firings and costs 300.00, each firing carries 2.00 of wear on top of its power. You can add that as a fixed amount per firing in the log so the cost per piece stays honest.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the full kW rating for the whole firing.</strong> The elements cycle; use an average draw or a meter reading.</li>
+<li><strong>Leaving out making time.</strong> At 20 minutes a mug, time is three-quarters of the cost.</li>
+<li><strong>Taking the margin before the fee.</strong> Divide by 1 &minus; fee &minus; margin, not 1 &minus; margin.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the electricity cost of a kiln firing in Excel?</h3>
+<p>=KilnKW*Hours*Draw*PowerPrice. An 8 kW kiln running 10 hours at 60% draw uses 48 kWh, which is 14.40 at 0.30 per kWh.</p>
+<h3>How much does firing add to each pot?</h3>
+<p>Divide the cost of the bisque and glaze firings by the pieces in the load. 25.92 over 30 mugs is 0.86 a mug, or 1.73 if only 15 mugs are fired.</p>
+<h3>How do I price a mug for a 40% margin after market fees?</h3>
+<p>=Cost/(1-Fee-Margin). 13.46 / (1 - 0.10 - 0.40) = 26.93; at 28.00 the mug makes 11.74 after a 2.80 fee.</p>
+<h3>What is the profit on a full kiln load?</h3>
+<p>Profit per piece times the pieces in the load. 11.74 x 30 = 352.08 for a full load of mugs, against 163.08 for 15.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/pottery-kiln-firing-cost-piece-price-calculator.html">Pottery Kiln Firing Cost and Piece Price Calculator</a>. To keep classes, firings and clay cost in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="pottery">Pottery Studio Classes, Kiln Firings &amp; Clay Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The kiln, power price, clay and glaze costs and making times are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-cost-candle-soap-batches-track-sales-excel.html">how to cost candle and soap batches in Excel</a>, <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="how-to-track-market-stall-craft-fair-sales-excel.html">how to track market stall and craft fair sales in Excel</a>, the <a href="../tools/handmade-product-pricing-calculator.html">handmade product pricing calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
