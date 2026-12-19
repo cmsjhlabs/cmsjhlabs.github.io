@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brewery Batch Cost per Pint and Keg Profit Calculator</title>
+<meta name="description" content="Free brewery calculator: batch size, ingredients, energy, packaging loss and a per-litre excise rate give cost per pint, keg margin and batch profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/brewery-batch-cost-per-pint-keg-profit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Brewery Batch Cost per Pint and Keg Profit Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free brewery calculator: batch size, ingredients, energy, packaging loss and a per-litre excise rate give cost per pint, keg margin and batch profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/brewery-batch-cost-per-pint-keg-profit-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Brewery Batch Cost per Pint and Keg Profit Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/brewery-batch-cost-per-pint-keg-profit-calculator.html",
+ "description": "Free brewery calculator: batch size, ingredients, energy, packaging loss and a per-litre excise rate give cost per pint, keg margin and batch profit.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate brewery cost per pint?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add up the batch cost and excise, divide by the litres you can sell, then scale to the pint. (1,900 + 460) / 920 = 2.57 a litre, and 2.57 x 500 / 1,000 = 1.28 a pint."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does packaging loss change cost per litre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Losses spread the same batch cost over fewer litres. With no loss the example costs (1,900 + 500) / 1,000 = 2.40 a litre; with 8% lost it is 2.57."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What margin does a wholesale keg make?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply cost per litre by keg size and take it from the keg price. 180 - 2.5652 x 50 = 51.74, which is 28.74% of the price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is taproom or wholesale more profitable per litre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In the example a litre poured as pints brings in 14.00 and a litre sold in kegs 3.60, against a cost of 2.57. Moving the taproom share from 30% to 50% lifts batch profit from 3,822.40 to 5,736.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Brewery Batch Cost per Pint and Keg Profit Calculator</h1>
+<p>Work out what a pint and a keg of your beer really cost and what a batch earns. Enter the batch size in litres, the cost of malt, hops, yeast and other ingredients, energy and water for the batch, the share lost in packaging and transfers, the excise or duty rate per litre that applies to you, your pint size and taproom price, and your keg size and wholesale keg price. Then say what share of the batch you pour in the taproom. The calculator shows cost per litre and per pint, margin per pint and per keg, and batch profit. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Brewery batch cost per pint and keg profit calculator">
+<h3>1. Batch and ingredients</h3>
+<div class="grid2">
+<div><label for="batchLitres">Batch size (litres)</label><input id="batchLitres" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="malt">Malt cost per batch</label><input id="malt" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="hops">Hops cost per batch</label><input id="hops" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="yeast">Yeast cost per batch</label><input id="yeast" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="otherIngredients">Other ingredients (adjuncts, finings, water treatment)</label><input id="otherIngredients" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="energyWater">Energy and water per batch</label><input id="energyWater" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Losses and excise</h3>
+<div class="grid2">
+<div><label for="lossPct">Packaging and transfer loss (%)</label><input id="lossPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="excisePerLitre">Excise or duty per litre (the rate you pay)</label><input id="excisePerLitre" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Taproom and wholesale</h3>
+<div class="grid2">
+<div><label for="pintMl">Pint or pour size (ml)</label><input id="pintMl" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="pintPrice">Taproom price per pint</label><input id="pintPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="kegLitres">Keg size (litres)</label><input id="kegLitres" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="kegPrice">Wholesale price per keg</label><input id="kegPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="taproomPct">Share of the batch poured in the taproom (%)</label><input id="taproomPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oLitre">-</b><span id="lLitre">Cost per litre</span></div>
+<div><b id="oPint">-</b><span id="lPint">Cost per pint</span></div>
+<div><b id="oTap">-</b><span id="lTap">Taproom margin per pint</span></div>
+<div><b id="oKeg">-</b><span id="lKeg">Wholesale margin per keg</span></div>
+<div><b id="oBatch">-</b><span id="lBatch">Batch profit</span></div>
+<div><b id="oPerLitre">-</b><span id="lPerLitre">Profit per litre sold</span></div>
+</div>
+<div class="rows"><table id="brtbl"><thead><tr><th>Line</th><th>Detail</th><th>Per batch</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Batch cost</strong> = malt + hops + yeast + other ingredients + energy and water.</li>
+<li><strong>Sellable litres</strong> = batch size &times; (1 &minus; packaging loss %). <strong>Excise</strong> = sellable litres &times; the per-litre rate you enter.</li>
+<li><strong>Cost per litre</strong> = (batch cost + excise) &divide; sellable litres. <strong>Cost per pint</strong> = cost per litre &times; pint ml &divide; 1,000. <strong>Keg cost</strong> = cost per litre &times; keg litres.</li>
+<li><strong>Taproom margin per pint</strong> = pint price &minus; cost per pint. <strong>Wholesale margin per keg</strong> = keg price &minus; keg cost.</li>
+<li><strong>Batch profit</strong> = taproom pints &times; pint price + wholesale kegs &times; keg price &minus; batch cost &minus; excise.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A 1,000-litre batch uses 900 of malt, 450 of hops, 150 of yeast and 100 of other ingredients, plus 300 of energy and water: <strong>1,900 a batch</strong>. 8% is lost in packaging, leaving 920 litres. Excise at 0.50 a litre adds 460, so the beer costs 2,360 &divide; 920 = <strong>2.57 a litre</strong> (2.07 before excise). A 500 ml pint costs <strong>1.28</strong>; poured at 7.00 it leaves <strong>5.72, an 81.68% margin</strong>. A 50-litre keg costs 128.26 and sells wholesale for 180.00, a <strong>margin of 51.74</strong>. Pour 30% in the taproom (552 pints, 3,864.00) and sell the rest as 12.88 kegs (2,318.40), and the batch makes <strong>3,822.40 of profit</strong>, or 4.15 a litre.</p>
+<p class="meta">This is an estimate for planning, not financial or tax advice. Excise and duty rules differ by country and by beer strength, so check the rate that applies to you. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To log batches, kegs out and back, and taproom sales, read <a href="../posts/how-to-cost-brewery-batches-track-kegs-taproom-profit-excel.html">how to cost brewery batches and track keg profit in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate brewery cost per pint?</h3>
+<p>Add up the batch cost and excise, divide by the litres you can sell, then scale to the pint. (1,900 + 460) / 920 = 2.57 a litre, and 2.57 x 500 / 1,000 = 1.28 a pint.</p>
+<h3>How does packaging loss change cost per litre?</h3>
+<p>Losses spread the same batch cost over fewer litres. With no loss the example costs (1,900 + 500) / 1,000 = 2.40 a litre; with 8% lost it is 2.57.</p>
+<h3>What margin does a wholesale keg make?</h3>
+<p>Multiply cost per litre by keg size and take it from the keg price. 180 - 2.5652 x 50 = 51.74, which is 28.74% of the price.</p>
+<h3>Is taproom or wholesale more profitable per litre?</h3>
+<p>In the example a litre poured as pints brings in 14.00 and a litre sold in kegs 3.60, against a cost of 2.57. Moving the taproom share from 30% to 50% lifts batch profit from 3,822.40 to 5,736.00.</p>
+<p>To log batches, ingredients, kegs and taproom sales in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="brew">Small Brewery Batches, Kegs &amp; Taproom Profit Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-cost-brewery-batches-track-kegs-taproom-profit-excel.html">how to cost brewery batches and track keg profit in Excel</a>, the <a href="homebrew-abv-batch-cost-calculator.html">homebrew ABV and batch cost calculator</a>, the <a href="wine-cellar-value-cost-per-glass-calculator.html">wine cellar value and cost per glass calculator</a>, the <a href="food-cost-calculator.html">food cost calculator</a>, the <a href="profit-margin-calculator.html">profit margin calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="brewery-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=BreweryCalc,D=C.DEFAULTS,IDS=["batchLitres", "malt", "hops", "yeast", "otherIngredients", "energyWater", "lossPct", "excisePerLitre", "pintMl", "pintPrice", "kegLitres", "kegPrice", "taproomPct"],OUT=["oLitre", "oPint", "oTap", "oKeg", "oBatch", "oPerLitre"];
+var LBL={"batchLitres": "the batch size (above 0)", "malt": "the malt cost", "hops": "the hops cost", "yeast": "the yeast cost", "otherIngredients": "the other ingredients", "energyWater": "the energy and water cost", "lossPct": "the packaging loss (0 to under 100%)", "excisePerLitre": "the excise rate per litre", "pintMl": "the pint size (above 0 ml)", "pintPrice": "the taproom pint price", "kegLitres": "the keg size (above 0 litres)", "kegPrice": "the keg price", "taproomPct": "the taproom share (0 to 100%)"};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function update(){var r=C.calculate(read()),tb=$('brtbl').tBodies[0],tf=$('brtbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+$('oLitre').textContent=m(r.costPerLitre);$('lLitre').textContent='Cost per litre sold, with excise ('+m(r.costPerLitreBeforeExcise)+' before excise; '+q(r.sellableLitres)+' litres sellable)';
+$('oPint').textContent=m(r.costPerPint);$('lPint').textContent='Cost per '+q(v.pintMl)+' ml pint ('+q(r.pintsPerBatch)+' pints in the batch)';
+$('oTap').textContent=m(r.pintMargin);$('lTap').textContent='Taproom margin per pint ('+(r.pintMarginPct==null?'-':pc(r.pintMarginPct))+' of the price)';
+$('oKeg').textContent=m(r.kegMargin);$('lKeg').textContent='Wholesale margin per keg (keg costs '+m(r.kegCost)+'; '+(r.kegMarginPct==null?'-':pc(r.kegMarginPct))+')';
+$('oBatch').textContent=m(r.batchProfit);$('lBatch').textContent=r.isLoss?'Batch profit: the batch loses money':'Batch profit (from '+m(r.revenue)+' of sales)';
+$('oPerLitre').textContent=m(r.profitPerLitre);$('lPerLitre').textContent='Profit per litre sold ('+q(v.taproomPct)+'% taproom, '+q(100-v.taproomPct)+'% wholesale)';
+row(tb,['Taproom pints',q(r.taproomPints)+' pints x '+m(v.pintPrice),m(r.taproomRevenue)]);
+row(tb,['Wholesale kegs',q(r.wholesaleKegs)+' kegs x '+m(v.kegPrice),m(r.wholesaleRevenue)]);
+row(tb,['Ingredients','malt, hops, yeast, other','-'+m(r.ingredients)]);
+row(tb,['Energy and water','per batch','-'+m(v.energyWater)]);
+row(tb,['Excise',q(r.sellableLitres)+' litres x '+m(v.excisePerLitre),'-'+m(r.excise)]);
+row(tf,['Batch profit',q(r.litresLost)+' litres lost in packaging',m(r.batchProfit)],true);
+$('note').textContent='These are estimates from the figures you entered; enter the excise or duty rate that applies to you, as this tool does not work out tax. Labour, rent and keg deposits are not included.';
+}
+function set(o){IDS.forEach(function(k){$(k).value=o[k]==null?'':o[k]});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

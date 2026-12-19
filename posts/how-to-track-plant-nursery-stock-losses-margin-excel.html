@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Plant Nursery Stock, Losses and Margin in Excel</title>
+<meta name="description" content="Run a plant nursery in Excel: Stock, Sales and Losses tables, margin per pot after markdowns and dead plants, weeks of cover, reorder points and target prices.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-plant-nursery-stock-losses-margin-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Plant Nursery Stock, Losses and Margin in Excel | JH Labs">
+<meta property="og:description" content="Run a plant nursery in Excel: Stock, Sales and Losses tables, margin per pot after markdowns and dead plants, weeks of cover, reorder points and target prices.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-plant-nursery-stock-losses-margin-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Plant Nursery Stock, Losses and Margin in Excel",
+ "description": "Run a plant nursery in Excel: Stock, Sales and Losses tables, margin per pot after markdowns and dead plants, weeks of cover, reorder points and target prices.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-plant-nursery-stock-losses-margin-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I track plant losses in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log every dead or binned plant in a Losses table with Line, Qty and Reason, then divide by units in: =SUMIFS(Losses[Qty],Losses[Line],[@Line])/[@[Units in]]. 48 lost out of 600 is 8%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include losses in nursery margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cost per pot by the share that survives: =[@[Cost per pot]]/(1-[@[Loss %]]). 3.00 / 0.92 = 3.26, so margin after markdowns falls from 8.29 to 8.03 a pot."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many weeks of plant stock should I hold?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weeks of cover is stock divided by weekly sales: 600 / 50 = 12. Reorder at weekly sales x (lead time + safety weeks): 50 x 4 = 200 pots."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I mark plants down or bin them?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A markdown that still covers the cost of the plant and pot usually beats binning. At 30% off, the example pot sells for 8.40 and still leaves 5.27 after card fees."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Plant Nursery Stock, Losses and Margin in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A plant nursery holds stock that is alive. Pots dry out, get frost-bitten, catch a pest or simply look tired by the end of the season and go on the sale bench or into the compost. A line that looks healthy at full price can earn far less once losses and markdowns are counted, and a bench of slow sellers ties up space and water for months. A small Excel workbook shows which lines really pay, how many weeks of stock you hold and when to reorder or start the next batch.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/plant-nursery-margin-losses-weeks-of-cover-calculator.html">Plant Nursery Margin, Losses and Weeks of Cover Calculator</a> works out margin per pot, margin after losses, weeks of cover, a reorder point and a target price from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>One line in a small retail nursery, a perennial in a 1.5-litre pot:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Cost</td><td>Plant (plug or liner) 2.40; pot and potting mix 0.60</td></tr>
+<tr><td>Price</td><td>12.00 retail; card fee 1.5%</td></tr>
+<tr><td>Stock and sales</td><td>600 pots on the bench, selling 50 a week</td></tr>
+<tr><td>Losses and markdowns</td><td>8% of plants die or are binned; 15% sell at 30% off</td></tr>
+<tr><td>Reordering</td><td>3 weeks from order (or potting on) to sale-ready; 1 week of safety stock</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Lines table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Lines with one row per plant line: Line, Group (perennials, shrubs, herbs, indoor), Pot size, Plant cost, Pot cost, Price and Supplier. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> keeps Group and Pot size consistent so you can total by them later. Cost per pot and full-price margin are calculated columns:</p>
+<pre><code>Cost per pot: =[@[Plant cost]]+[@[Pot cost]]
+Margin:       =[@Price]*(1-CardFee)-[@[Cost per pot]]
+Margin %:     =IFERROR([@Margin]/[@Price],0)</code></pre>
+<p>CardFee is a named cell holding 1.5%. In the example the pot costs <strong>3.00</strong> and a full-price sale leaves 12.00 &minus; 0.18 &minus; 3.00 = <strong>8.82, a 73.50% margin</strong>. That is the best case, before anything dies or goes on sale.</p>
+
+<h2>Step 2: Stock In, Sales and Losses tables</h2>
+<p>Keep three simple logs. Stock In: Date, Line, Qty and Cost (new deliveries or pots potted on). Sales: Date, Line, Qty, Price and Markdown (Yes or No). Losses: Date, Line, Qty and Reason (frost, pest, dried out, unsold). Back in Lines, pull the totals with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>Units in: =SUMIFS(StockIn[Qty],StockIn[Line],[@Line])
+Sold:     =SUMIFS(Sales[Qty],Sales[Line],[@Line])
+Lost:     =SUMIFS(Losses[Qty],Losses[Line],[@Line])
+Stock:    =[@[Units in]]-[@Sold]-[@Lost]
+Loss %:   =IFERROR([@Lost]/[@[Units in]],0)</code></pre>
+<p>Recording the reason for each loss is what makes the log useful. If most losses are "dried out" the fix is watering; if they are "unsold" the fix is ordering less or marking down sooner.</p>
+
+<h2>Step 3: markdowns</h2>
+<p>Plants that are past their best rarely sell at full price. Count the share sold at markdown and the average markdown, then work out the average selling price:</p>
+<pre><code>Markdown share: =IFERROR(SUMIFS(Sales[Qty],Sales[Line],[@Line],Sales[Markdown],"Yes")/[@Sold],0)
+Avg price:      =[@Price]*(1-[@[Markdown share]]*Markdown)</code></pre>
+<p>With 15% of pots sold at 30% off, the average price is 12.00 &times; (1 &minus; 0.15 &times; 0.30) = <strong>11.46</strong>. A markdown pot at 8.40 still leaves 5.27 after card fees, so marking down is usually better than binning, as long as it happens before the plant dies.</p>
+
+<h2>Step 4: margin after losses</h2>
+<p>Every pot that dies still cost you a plant, a pot and the potting mix. Those costs have to be carried by the pots that sell, so divide the cost per pot by the share that survives:</p>
+<pre><code>Margin after losses: =[@[Avg price]]*(1-CardFee)-[@[Cost per pot]]/(1-[@[Loss %]])</code></pre>
+<p>3.00 &divide; 0.92 = 3.26, so each pot sold carries 0.26 of dead stock. The margin after markdowns and losses is 11.46 &times; 0.985 &minus; 3.26 = <strong>8.03 a pot, 70.05%</strong> of the average price. Sort the Lines table by this column, not by full-price margin: a line with a high price but 25% losses can fall below a cheap, hardy line that almost never dies.</p>
+
+<h2>Step 5: weeks of cover and reorder points</h2>
+<p>Use recent sales, not the season average, so the figure follows the season:</p>
+<pre><code>Weekly sales:  =SUMIFS(Sales[Qty],Sales[Line],[@Line],Sales[Date],"&gt;="&amp;TODAY()-28)/4
+Weeks cover:   =IFERROR([@Stock]/[@[Weekly sales]],"")
+Reorder point: =[@[Weekly sales]]*(LeadWeeks+SafetyWeeks)
+Status:        =IF([@Stock]&lt;=[@[Reorder point]],"Reorder","OK")</code></pre>
+<p>600 pots selling 50 a week is <strong>12 weeks of cover</strong>; after 8% losses only 552 are likely to sell, so it is closer to 11.04 weeks. With a 3-week lead time and a week of safety stock the <strong>reorder point is 200 pots</strong>, which you reach in (600 &minus; 200) &divide; 50 = 8 weeks. Add <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour Reorder rows, and a long cover figure in a slow month is a sign to mark down early rather than reorder. For more on the formula, see <a href="reorder-point-safety-stock-formula.html">the reorder point and safety stock formula</a>.</p>
+
+<h2>Step 6: the price for a target margin</h2>
+<p>When a supplier raises prices, work backwards from the margin you want after losses and markdowns:</p>
+<pre><code>Target price: =[@[Cost per pot]]/(1-[@[Loss %]])/((1-[@[Markdown share]]*Markdown)*(1-CardFee-Target))</code></pre>
+<p>For a 75% margin the example needs 3.26 &divide; (0.955 &times; (1 &minus; 0.015 &minus; 0.75)) = <strong>14.53</strong>. If that is more than customers will pay, the other levers are cutting losses or buying smaller plugs and growing them on.</p>
+
+<h2>Step 7: profit from stock on hand</h2>
+<p>The stock on your benches is money you have already spent. Estimate what it should return:</p>
+<pre><code>Stock profit: =[@Stock]*(1-[@[Loss %]])*[@[Avg price]]*(1-CardFee)-[@Stock]*[@[Cost per pot]]</code></pre>
+<p>552 pots &times; 11.29 &minus; 600 &times; 3.00 = <strong>4,431.03</strong>. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on Sales and Losses by Group and month then shows which groups sell in which season, which helps when planning next year's orders.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Judging lines on full-price margin.</strong> Losses and markdowns can cut it sharply.</li>
+<li><strong>Forgetting the pot and potting mix.</strong> On small pots they can be a third of the cost.</li>
+<li><strong>Reordering on a fixed calendar.</strong> Use weeks of cover from recent sales so stock follows the season.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I track plant losses in Excel?</h3>
+<p>Log every dead or binned plant in a Losses table with Line, Qty and Reason, then divide by units in: =SUMIFS(Losses[Qty],Losses[Line],[@Line])/[@[Units in]]. 48 lost out of 600 is 8%.</p>
+<h3>How do I include losses in nursery margin?</h3>
+<p>Divide the cost per pot by the share that survives: =[@[Cost per pot]]/(1-[@[Loss %]]). 3.00 / 0.92 = 3.26, so margin after markdowns falls from 8.29 to 8.03 a pot.</p>
+<h3>How many weeks of plant stock should I hold?</h3>
+<p>Weeks of cover is stock divided by weekly sales: 600 / 50 = 12. Reorder at weekly sales x (lead time + safety weeks): 50 x 4 = 200 pots.</p>
+<h3>Should I mark plants down or bin them?</h3>
+<p>A markdown that still covers the cost of the plant and pot usually beats binning. At 30% off, the example pot sells for 8.40 and still leaves 5.27 after card fees.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/plant-nursery-margin-losses-weeks-of-cover-calculator.html">Plant Nursery Margin, Losses and Weeks of Cover Calculator</a>. To keep stock, losses and sales by line in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="nursery">Plant Nursery Stock, Losses &amp; Margin Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The nursery, plant line, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-plan-market-garden-track-harvests-sales-excel.html">how to plan a market garden and track harvests and sales in Excel</a>, <a href="simple-inventory-tracking-excel-reorder-points.html">simple inventory tracking in Excel with reorder points</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, the <a href="../tools/reorder-point-calculator.html">reorder point calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

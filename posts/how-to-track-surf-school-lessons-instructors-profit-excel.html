@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Surf School Lessons and Instructor Profit in Excel</title>
+<meta name="description" content="Run a surf school in Excel: Lessons, Instructors and Boards tables, instructor ratios, profit per lesson and instructor hour, cancellations and season profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-surf-school-lessons-instructors-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Surf School Lessons and Instructor Profit in Excel | JH Labs">
+<meta property="og:description" content="Run a surf school in Excel: Lessons, Instructors and Boards tables, instructor ratios, profit per lesson and instructor hour, cancellations and season profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-surf-school-lessons-instructors-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Surf School Lessons and Instructor Profit in Excel",
+ "description": "Run a surf school in Excel: Lessons, Instructors and Boards tables, instructor ratios, profit per lesson and instructor hour, cancellations and season profit.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-surf-school-lessons-instructors-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate surf instructors needed in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide students by the ratio and round up: =ROUNDUP([@Students]/Ratio,0). 10 students at 1:4 needs 3 instructors."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out profit per surf lesson?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fees less instructor pay, gear wear and the per-lesson permit: 10 x 60 - 3 x 2 x 30 - 10 x 3 - 20 = 370 for a group lesson."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track surf cancellations?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give every scheduled lesson a Status and Reason, then count with =COUNTIFS(Lessons[Status],\"Cancelled\"). 30 of 200 group lessons is 15%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many students does a surf lesson need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Build a small table of group sizes with the profit formula. In the example 2 students cover one instructor, gear, the permit and 8.82 of the yearly permit."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Surf School Lessons and Instructor Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A surf school sells a simple product with awkward economics. Every group needs enough instructors to meet the ratio, so the twelfth student may cost nothing extra while the thirteenth needs a whole new instructor. Boards and wetsuits wear out, the beach permit has to be paid whether the surf turns up or not, and a run of flat or blown-out days can cancel a week of bookings. A small Excel workbook keeps lessons, instructors and gear in one place and shows what each lesson and the whole season really earn.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/surf-school-lesson-profit-instructor-ratio-calculator.html">Surf School Lesson Profit and Instructor Ratio Calculator</a> works out instructors needed, profit per group lesson and per instructor hour, break-even students and season profit from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A small surf school on a beach break, running group lessons through the warmer months:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Group lessons</td><td>10 students at 60 each, 2 hours; at most 4 students per instructor</td></tr>
+<tr><td>Instructors</td><td>Paid 30 an hour</td></tr>
+<tr><td>Gear and permits</td><td>Board and wetsuit wear 3 per student per lesson; beach permit 20 a lesson plus 1,500 a year</td></tr>
+<tr><td>Season</td><td>200 group lessons and 60 private lessons at 150 scheduled; 15% cancelled for surf or weather</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Lessons table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Lessons with one row per scheduled lesson: Date, Time, Type (Group or Private), Students, Price, Hours, Status (Ran, Cancelled) and Reason (flat, too big, onshore wind, storm, lightning). Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Type, Status and Reason. Booking forms can feed the Students column; paste the rows in at the end of each day.</p>
+
+<h2>Step 2: instructors from the ratio</h2>
+<p>The ratio sets the minimum number of instructors in the water. Use <a href="excel-rounding-round-roundup-mround-ceiling.html">ROUNDUP</a> so a part group still gets a whole instructor:</p>
+<pre><code>Instructors: =IF([@Type]="Private",1,ROUNDUP([@Students]/Ratio,0))
+Spare spots: =[@Instructors]*Ratio-[@Students]</code></pre>
+<p>Ten students at 1:4 is 2.5, so the lesson needs <strong>3 instructors</strong> and has 2 spare spots. Ratio is a named cell; use the figure your local beach authority, insurer or governing body sets, and lower it for young children or bigger surf. Showing spare spots on the booking sheet tells staff which lessons can take two more students for no extra instructor cost.</p>
+
+<h2>Step 3: profit per lesson</h2>
+<pre><code>Fees:   =[@Students]*[@Price]
+Pay:    =[@Instructors]*[@Hours]*InstructorPay
+Profit: =IF([@Status]="Cancelled",0,[@Fees]-[@Pay]-[@Students]*GearWear-PermitPerLesson)
+Per instructor hour: =IFERROR([@Profit]/([@Instructors]*[@Hours]),0)</code></pre>
+<p>A full group brings in 10 &times; 60 = 600. Three instructors for 2 hours cost 180, board and wetsuit wear is 30 and the permit 20, so the lesson makes <strong>370</strong>, or 370 &divide; 6 = <strong>61.67 per instructor hour</strong>. A private lesson at 150 leaves 150 &minus; 60 &minus; 3 &minus; 20 = <strong>67</strong>. The model assumes cancelled lessons are refunded or rebooked and instructors are not paid for them; if you pay a call-out fee, add it.</p>
+
+<h2>Step 4: break-even students</h2>
+<p>The yearly permit has to be spread over the lessons that actually run. With 170 group lessons running, 1,500 adds 8.82 to each. The quickest way to see break-even is a small table of group sizes 1 to 12 beside the formula:</p>
+<pre><code>Profit for n: =n*Price-ROUNDUP(n/Ratio,0)*Hours*InstructorPay-n*GearWear-PermitPerLesson-YearlyPermit/LessonsRun</code></pre>
+<p>One student loses money; <strong>two students already break even</strong> (120 &minus; 60 &minus; 6 &minus; 20 &minus; 8.82 = 25.18). The same table shows the step at five and nine students, where another instructor joins: that student brings in 57 but the instructor costs 60, so profit dips by 3 before climbing again. That is the case for pricing or filling groups in multiples of the ratio.</p>
+
+<h2>Step 5: a Surf log for cancellations</h2>
+<p>Count cancelled lessons with <a href="sumifs-countifs-multiple-criteria-examples.html">COUNTIFS</a> and keep the reason:</p>
+<pre><code>Cancel %:   =IFERROR(COUNTIFS(Lessons[Status],"Cancelled")/COUNTA(Lessons[Date]),0)
+Flat days:  =COUNTIFS(Lessons[Status],"Cancelled",Lessons[Reason],"Flat")</code></pre>
+<p>15% of 200 group lessons is 30 lost, so 170 run; 51 of 60 private lessons run. If most cancellations are "too big" or "onshore wind" at a certain time of day, moving lesson times to the morning may save more lessons than any price change.</p>
+
+<h2>Step 6: Instructors and Boards tables</h2>
+<p>An Instructors table holds Name, Qualification expiry and Hours this season; total the hours from Lessons with SUMIFS and flag certificates due to expire. A Boards table holds Board ID, Type (soft-top 8ft, 9ft), Bought, Cost and Condition. Gear wear of 3 per student-lesson is a planning figure; check it once a year against what you actually spent on replacing boards, leashes, fins and wetsuits. Divide that spend by the student-lessons in the season to get a real figure: in the example 1,751 student-lessons at 3 each is 5,253. A Condition column with Good, Needs repair and Retired also shows how many boards are really available before a busy holiday week, so you do not take bookings the rack cannot cover.</p>
+
+<h2>Step 7: season profit</h2>
+<pre><code>Season profit: =SUM(Lessons[Profit])-YearlyPermit</code></pre>
+<p>170 &times; 370 + 51 &times; 67 &minus; 1,500 = <strong>64,817 for the season</strong>. With no cancellations it would be 76,520, so the surf cost the school 11,703 this year. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on Lessons by month and Type shows which months and lesson types earn most, and a chart of cancellations by month helps set next season's schedule.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing per student without the ratio.</strong> The step where an extra instructor joins changes profit sharply.</li>
+<li><strong>Leaving cancellations out of the plan.</strong> The yearly permit and gear still cost money in a flat season.</li>
+<li><strong>Treating gear as free.</strong> Soft-tops and wetsuits wear out fast in lessons.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate surf instructors needed in Excel?</h3>
+<p>Divide students by the ratio and round up: =ROUNDUP([@Students]/Ratio,0). 10 students at 1:4 needs 3 instructors.</p>
+<h3>How do I work out profit per surf lesson?</h3>
+<p>Fees less instructor pay, gear wear and the per-lesson permit: 10 x 60 - 3 x 2 x 30 - 10 x 3 - 20 = 370 for a group lesson.</p>
+<h3>How do I track surf cancellations?</h3>
+<p>Give every scheduled lesson a Status and Reason, then count with =COUNTIFS(Lessons[Status],&quot;Cancelled&quot;). 30 of 200 group lessons is 15%.</p>
+<h3>How many students does a surf lesson need to break even?</h3>
+<p>Build a small table of group sizes with the profit formula. In the example 2 students cover one instructor, gear, the permit and 8.82 of the yearly permit.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/surf-school-lesson-profit-instructor-ratio-calculator.html">Surf School Lesson Profit and Instructor Ratio Calculator</a>. To keep lessons, instructors, boards and cancellations in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="surf">Surf School Lessons, Boards &amp; Instructor Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The surf school, prices, ratio, permit fees and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-swim-lessons-track-pool-hire-profit-excel.html">how to price swim lessons and track pool hire profit in Excel</a>, <a href="how-to-track-kayak-paddleboard-hire-fleet-profit-excel.html">how to track kayak and paddleboard hire fleet profit in Excel</a>, <a href="how-to-price-tennis-lessons-track-court-hire-coaching-excel.html">how to price tennis lessons in Excel</a>, the <a href="../tools/break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

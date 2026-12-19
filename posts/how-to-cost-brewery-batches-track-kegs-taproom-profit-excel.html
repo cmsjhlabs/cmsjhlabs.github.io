@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Brewery Batches and Track Keg Profit in Excel</title>
+<meta name="description" content="Cost brewery batches in Excel: ingredients, energy, packaging loss and excise give cost per pint and keg, then track kegs and taproom profit by batch.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-brewery-batches-track-kegs-taproom-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Brewery Batches and Track Keg Profit in Excel | JH Labs">
+<meta property="og:description" content="Cost brewery batches in Excel: ingredients, energy, packaging loss and excise give cost per pint and keg, then track kegs and taproom profit by batch.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-brewery-batches-track-kegs-taproom-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Brewery Batches and Track Keg Profit in Excel",
+ "description": "Cost brewery batches in Excel: ingredients, energy, packaging loss and excise give cost per pint and keg, then track kegs and taproom profit by batch.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-brewery-batches-track-kegs-taproom-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate cost per pint for a brewery batch?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide batch cost plus excise by litres packaged, then scale to the pint: =([@[Batch cost]]+[@Excise])/[@[Litres packaged]]*PintMl/1000. (1,900 + 460) / 920 x 0.5 = 1.28."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include packaging loss in beer cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cost the batch on litres packaged, not litres brewed. 8% loss leaves 920 of 1,000 litres and lifts cost from 2.40 to 2.57 a litre."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track kegs in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each keg a row with Status, Customer and Date out, then count with =COUNTIFS(Kegs[Status],\"With customer\") and work out days out with =TODAY()-[@[Date out]]."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this work out excise or duty for me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Enter the per-litre rate that applies to you in a named cell; the workbook multiplies it by litres packaged. 920 x 0.50 = 460 in the example."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Brewery Batches and Track Keg Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A small brewery sells the same beer two very different ways. A pint poured over your own bar earns several times what the same beer earns in a keg sold to a pub or restaurant, but the taproom can only pour so much. Ingredient prices move, every transfer loses a little beer, and excise or duty is charged on what you package. Costing each batch properly tells you what a pint and a keg really cost, which channel pays best and how much a batch earns. A small Excel workbook can do it.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/brewery-batch-cost-per-pint-keg-profit-calculator.html">Brewery Batch Cost per Pint and Keg Profit Calculator</a> works out cost per litre, per pint and per keg, taproom and keg margins and batch profit from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>One batch of a core pale ale on a small brewhouse:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Batch</td><td>1,000 litres</td></tr>
+<tr><td>Ingredients</td><td>Malt 900, hops 450, yeast 150, other (finings, water treatment) 100</td></tr>
+<tr><td>Energy and water</td><td>300 per batch</td></tr>
+<tr><td>Losses and excise</td><td>8% lost in transfers and packaging; excise of 0.50 per litre packaged (enter your own rate)</td></tr>
+<tr><td>Sales</td><td>500 ml pints at 7.00 in the taproom (30% of the batch); 50-litre kegs at 180.00 wholesale</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: an Ingredients price list</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Prices with one row per ingredient: Item, Type (malt, hops, yeast, other), Unit (kg, g, pack) and Price per unit. Update the price when a new invoice arrives, so every batch costed after that date picks it up. Keep units consistent: if hops are bought by the kilogram but weighed out in grams, price them per gram in the table so the recipe quantities multiply cleanly. Adding a Supplier column makes it easy to compare quotes, and a Last updated date shows at a glance which prices may be out of date before you cost a new seasonal beer.</p>
+
+<h2>Step 2: a Batches table and a Recipe log</h2>
+<p>Log each brew in a Batches table: Batch no, Date, Beer, Litres brewed, Litres packaged and Energy and water. A Recipe log holds the ingredients used per batch: Batch no, Item and Qty. Price each line with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a> and total it back to the batch with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>Line cost:   =[@Qty]*XLOOKUP([@Item],Prices[Item],Prices[Price])
+Ingredients: =SUMIFS(Recipe[Line cost],Recipe[Batch no],[@[Batch no]])
+Batch cost:  =[@Ingredients]+[@[Energy and water]]</code></pre>
+<p>In the example the ingredients come to 900 + 450 + 150 + 100 = 1,600, and with 300 of energy and water the <strong>batch costs 1,900</strong>.</p>
+
+<h2>Step 3: packaging loss and excise</h2>
+<p>Record what you actually package, not what you brewed. Beer is lost to trub, dry hops, filtering, line purges and the odd spilt keg, and that loss is the difference between a costing that looks fine and one that is right:</p>
+<pre><code>Loss %:  =IFERROR(1-[@[Litres packaged]]/[@[Litres brewed]],0)
+Excise:  =[@[Litres packaged]]*ExciseRate</code></pre>
+<p>8% of 1,000 litres leaves <strong>920 sellable litres</strong>. ExciseRate is a named cell with the per-litre rate you pay; at 0.50 the excise is 460. Rules differ by country and by beer strength, so look up the rate that applies to you and enter it; the workbook just multiplies.</p>
+
+<h2>Step 4: cost per litre, pint and keg</h2>
+<pre><code>Cost per litre: =([@[Batch cost]]+[@Excise])/[@[Litres packaged]]
+Cost per pint:  =[@[Cost per litre]]*PintMl/1000
+Cost per keg:   =[@[Cost per litre]]*KegLitres</code></pre>
+<p>(1,900 + 460) &divide; 920 = <strong>2.57 a litre</strong>, or 2.07 before excise. A 500 ml pint costs <strong>1.28</strong>; put 568 in PintMl for an imperial pint or 473 for a US pint. A 50-litre keg costs <strong>128.26</strong>. With no packaging loss the litre would cost (1,900 + 500) &divide; 1,000 = 2.40, so the 8% loss adds 0.17 to every litre.</p>
+
+<h2>Step 5: margins per pint and per keg</h2>
+<pre><code>Pint margin: =PintPrice-[@[Cost per pint]]
+Keg margin:  =KegPrice-[@[Cost per keg]]</code></pre>
+<p>A pint at 7.00 leaves <strong>5.72, an 81.68% margin</strong>. A keg at 180.00 leaves <strong>51.74, a 28.74% margin</strong>. Per litre that is 14.00 from the taproom against 3.60 from wholesale. The taproom has its own costs, such as staff, glassware and gas, that this costing leaves out, so put those in a separate monthly sheet before deciding how to split the beer.</p>
+
+<h2>Step 6: a Kegs table</h2>
+<p>Kegs are expensive and easy to lose. Give each one a row: Keg ID, Size, Status (in brewery, full, with customer, returned), Customer, Batch no and Date out. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Status makes counting easy:</p>
+<pre><code>Kegs out:    =COUNTIFS(Kegs[Status],"With customer")
+Days out:    =IF([@Status]="With customer",TODAY()-[@[Date out]],"")
+Batch kegs:  =COUNTIFS(Kegs[Batch no],[@[Batch no]])</code></pre>
+<p>Sort by Days out to chase kegs that have been with a customer too long.</p>
+
+<h2>Step 7: batch profit</h2>
+<p>Split each batch between taproom and wholesale, then total the sales:</p>
+<pre><code>Taproom pints: =[@[Litres packaged]]*TapShare*1000/PintMl
+Kegs sold:     =[@[Litres packaged]]*(1-TapShare)/KegLitres
+Batch profit:  =[@[Taproom pints]]*PintPrice+[@[Kegs sold]]*KegPrice-[@[Batch cost]]-[@Excise]</code></pre>
+<p>30% of 920 litres is 276 litres, or 552 pints worth 3,864.00. The other 644 litres fill 12.88 kegs worth 2,318.40. Together that is 6,182.40 of sales, and the batch makes <strong>3,822.40 of profit</strong>, or 4.15 a litre. Pour half the batch in the taproom and it rises to 5,736.00, which is why many small breweries put effort into the taproom. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on Batches by beer and month shows which beers earn the most per batch.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing on litres brewed.</strong> Use litres packaged, or every pint looks cheaper than it is.</li>
+<li><strong>Using last year's ingredient prices.</strong> Keep the Prices table current.</li>
+<li><strong>Losing track of kegs.</strong> A keg that never comes back can wipe out the margin on several.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate cost per pint for a brewery batch?</h3>
+<p>Divide batch cost plus excise by litres packaged, then scale to the pint: =([@[Batch cost]]+[@Excise])/[@[Litres packaged]]*PintMl/1000. (1,900 + 460) / 920 x 0.5 = 1.28.</p>
+<h3>How do I include packaging loss in beer cost?</h3>
+<p>Cost the batch on litres packaged, not litres brewed. 8% loss leaves 920 of 1,000 litres and lifts cost from 2.40 to 2.57 a litre.</p>
+<h3>How do I track kegs in Excel?</h3>
+<p>Give each keg a row with Status, Customer and Date out, then count with =COUNTIFS(Kegs[Status],&quot;With customer&quot;) and work out days out with =TODAY()-[@[Date out]].</p>
+<h3>Does this work out excise or duty for me?</h3>
+<p>No. Enter the per-litre rate that applies to you in a named cell; the workbook multiplies it by litres packaged. 920 x 0.50 = 460 in the example.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/brewery-batch-cost-per-pint-keg-profit-calculator.html">Brewery Batch Cost per Pint and Keg Profit Calculator</a>. To keep batches, ingredients, kegs and taproom sales in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="brew">Small Brewery Batches, Kegs &amp; Taproom Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The brewery, beer, prices, costs and excise rate are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-keep-homebrew-batch-log-recipe-cost-excel.html">how to keep a homebrew batch log and recipe cost in Excel</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, the <a href="../tools/homebrew-abv-batch-cost-calculator.html">homebrew ABV and batch cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
