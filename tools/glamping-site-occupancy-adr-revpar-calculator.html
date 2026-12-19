@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glamping Site Occupancy, ADR and RevPAR Calculator</title>
+<meta name="description" content="Free glamping calculator: sites, nights open and booked, nightly rate, commission, cleaning, add-ons and fixed costs give occupancy, ADR, RevPAR and profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/glamping-site-occupancy-adr-revpar-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Glamping Site Occupancy, ADR and RevPAR Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free glamping calculator: sites, nights open and booked, nightly rate, commission, cleaning, add-ons and fixed costs give occupancy, ADR, RevPAR and profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/glamping-site-occupancy-adr-revpar-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Glamping Site Occupancy, ADR and RevPAR Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/glamping-site-occupancy-adr-revpar-calculator.html",
+ "description": "Free glamping calculator: sites, nights open and booked, nightly rate, commission, cleaning, add-ons and fixed costs give occupancy, ADR, RevPAR and profit.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate occupancy for a glamping site?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide site-nights booked by site-nights available. Six sites open 240 nights is 1,440 available; 900 booked is 900 / 1,440 = 62.5% occupancy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between ADR and RevPAR?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ADR is accommodation revenue divided by nights booked; RevPAR divides it by every available night, booked or not. 162,000 / 900 = 180 ADR, and 162,000 / 1,440 = 112.50 RevPAR, which is also 180 x 62.5%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much do booking channel commissions cost a campground?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply accommodation revenue by the share booked through channels and the commission rate. 162,000 x 60% x 15% = 14,580 a year, or 16.20 off every booked night on average."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What occupancy does a glamping site need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide fixed costs by what each booked night leaves after commission, cleaning and add-ons, then by available nights. 60,000 / 157.80 = 380.2 nights, and 380.2 / 1,440 = 26.40%."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Glamping Site Occupancy, ADR and RevPAR Calculator</h1>
+<p>Work out how hard a glamping site or small campground is working. Enter the number of sites (tents, pods, cabins or pitches), the nights you are open each year, the site-nights booked, the average nightly rate, the share of bookings that come through booking channels and the commission they charge, cleaning and linen per stay, the average stay length, add-on income per stay (firewood, hampers, hot tubs, activities) and your fixed costs for the year. The calculator shows occupancy, ADR, RevPAR, profit per site and the occupancy you need to break even. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Glamping site occupancy, adr and revpar calculator">
+<h3>1. Sites and bookings</h3>
+<div class="grid2">
+<div><label for="sites">Number of sites</label><input id="sites" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="nightsOpen">Nights open per year</label><input id="nightsOpen" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="nightsBooked">Site-nights booked per year (all sites)</label><input id="nightsBooked" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="nightlyRate">Average nightly rate</label><input id="nightlyRate" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="avgStayNights">Average stay length (nights)</label><input id="avgStayNights" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="addOnPerStay">Add-on income per stay</label><input id="addOnPerStay" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Channels and costs</h3>
+<div class="grid2">
+<div><label for="channelSharePct">Share of bookings via channels (%)</label><input id="channelSharePct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="commissionPct">Channel commission (%)</label><input id="commissionPct" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="cleaningPerStay">Cleaning and linen per stay</label><input id="cleaningPerStay" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fixedCosts">Fixed costs per year</label><input id="fixedCosts" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oOcc">-</b><span id="lOcc">Occupancy</span></div>
+<div><b id="oAdr">-</b><span id="lAdr">Average daily rate (ADR)</span></div>
+<div><b id="oRevpar">-</b><span id="lRevpar">RevPAR</span></div>
+<div><b id="oSite">-</b><span id="lSite">Profit per site per year</span></div>
+<div><b id="oBreak">-</b><span id="lBreak">Break-even occupancy</span></div>
+<div><b id="oProfit">-</b><span id="lProfit">Profit per year</span></div>
+</div>
+<div class="rows"><table id="gltbl"><thead><tr><th>Line</th><th>Detail</th><th>Per year</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Available site-nights</strong> = sites &times; nights open. <strong>Occupancy</strong> = site-nights booked &divide; available site-nights.</li>
+<li><strong>Accommodation revenue</strong> = nights booked &times; average nightly rate. <strong>ADR</strong> = accommodation revenue &divide; nights booked. <strong>RevPAR</strong> = accommodation revenue &divide; available site-nights (or ADR &times; occupancy).</li>
+<li><strong>Stays</strong> = nights booked &divide; average stay length. <strong>Commission</strong> = accommodation revenue &times; channel share &times; commission %. <strong>Cleaning</strong> and <strong>add-ons</strong> = stays &times; the amount per stay.</li>
+<li><strong>Profit</strong> = accommodation + add-ons &minus; commission &minus; cleaning &minus; fixed costs. <strong>Profit per site</strong> = profit &divide; sites.</li>
+<li><strong>Break-even occupancy</strong> = fixed costs &divide; what each booked night leaves after commission, cleaning and add-ons &divide; available site-nights.</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> Six sites open 240 nights a year give <strong>1,440 available site-nights</strong>. 900 are booked, so <strong>occupancy is 62.5%</strong>. At 180 a night accommodation brings in 162,000, an <strong>ADR of 180</strong> and <strong>RevPAR of 112.50</strong>. Guests stay 2.5 nights on average, so there are 360 stays: add-ons at 30 a stay add 10,800 and cleaning and linen at 45 a stay costs 16,200. 60% of bookings come through channels charging 15%, which is 14,580 of commission. After 60,000 of fixed costs the site makes <strong>82,020 a year, 13,670 per site</strong>. Each booked night leaves 180 &times; (1 &minus; 0.09) + (30 &minus; 45) &divide; 2.5 = 157.80, so 60,000 &divide; 157.80 = 380.2 site-nights cover fixed costs: <strong>break-even occupancy is 26.40%</strong>.</p>
+<p class="meta">This is an estimate for planning, not financial or tax advice. Occupancy swings with season and weather, so check high and low season separately. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To track bookings, occupancy and site profit month by month, read <a href="../posts/how-to-track-glamping-bookings-site-profit-excel.html">how to track glamping bookings and site profit in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate occupancy for a glamping site?</h3>
+<p>Divide site-nights booked by site-nights available. Six sites open 240 nights is 1,440 available; 900 booked is 900 / 1,440 = 62.5% occupancy.</p>
+<h3>What is the difference between ADR and RevPAR?</h3>
+<p>ADR is accommodation revenue divided by nights booked; RevPAR divides it by every available night, booked or not. 162,000 / 900 = 180 ADR, and 162,000 / 1,440 = 112.50 RevPAR, which is also 180 x 62.5%.</p>
+<h3>How much do booking channel commissions cost a campground?</h3>
+<p>Multiply accommodation revenue by the share booked through channels and the commission rate. 162,000 x 60% x 15% = 14,580 a year, or 16.20 off every booked night on average.</p>
+<h3>What occupancy does a glamping site need to break even?</h3>
+<p>Divide fixed costs by what each booked night leaves after commission, cleaning and add-ons, then by available nights. 60,000 / 157.80 = 380.2 nights, and 380.2 / 1,440 = 26.40%.</p>
+<p>To track bookings, occupancy, channel commission and profit per site in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="glamp">Glamping &amp; Small Campground Bookings, Occupancy &amp; Site Profit Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-track-glamping-bookings-site-profit-excel.html">how to track glamping bookings and site profit in Excel</a>, the <a href="rental-occupancy-calculator.html">rental occupancy calculator</a>, the <a href="walking-tour-price-departure-profit-calculator.html">walking tour price and departure profit calculator</a>, the <a href="boat-charter-trip-profit-calculator.html">boat charter trip profit calculator</a>, the <a href="break-even-calculator.html">break-even calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="glamp-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=GlampCalc,D=C.DEFAULTS,IDS=["sites", "nightsOpen", "nightsBooked", "nightlyRate", "avgStayNights", "addOnPerStay", "channelSharePct", "commissionPct", "cleaningPerStay", "fixedCosts"],OUT=["oOcc", "oAdr", "oRevpar", "oSite", "oBreak", "oProfit"];
+var LBL={"sites": "the number of sites (a whole number, at least 1)", "nightsOpen": "the nights open (1 to 366)", "nightsBooked": "the site-nights booked (no more than sites x nights open)", "nightlyRate": "the nightly rate", "channelSharePct": "the channel share (0 to 100%)", "commissionPct": "the commission (0 to 100%)", "cleaningPerStay": "the cleaning and linen cost", "avgStayNights": "the average stay (at least 1 night)", "addOnPerStay": "the add-on income", "fixedCosts": "the fixed costs"};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function update(){var r=C.calculate(read()),tb=$('gltbl').tBodies[0],tf=$('gltbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+$('oOcc').textContent=pc(r.occupancyPct);$('lOcc').textContent='Occupancy ('+q(v.nightsBooked)+' of '+q(r.availableNights)+' site-nights booked)';
+$('oAdr').textContent=m(r.adr);$('lAdr').textContent='Average daily rate, ADR ('+m(r.netAdr)+' after commission)';
+$('oRevpar').textContent=m(r.revpar);$('lRevpar').textContent='RevPAR per available site-night ('+m(r.trevpar)+' with add-ons)';
+$('oSite').textContent=m(r.profitPerSite);$('lSite').textContent=r.isLoss?'Profit per site per year: the site loses money':'Profit per site per year ('+q(v.sites)+' sites)';
+$('oBreak').textContent=pc(r.breakEvenOccupancyPct);$('lBreak').textContent=r.breakEvenNights==null?'Break-even occupancy: each booked night loses money, so there is none':r.breakEvenOverCapacity?'Break-even occupancy: above 100%, so not reachable at these prices':'Break-even occupancy ('+q(r.breakEvenNights)+' site-nights at '+m(r.contributionPerNight)+' each)';
+$('oProfit').textContent=m(r.profit);$('lProfit').textContent=r.isLoss?'Profit per year: a loss':'Profit per year ('+pc(r.marginPct)+' margin)';
+row(tb,['Accommodation',q(v.nightsBooked)+' nights x '+m(v.nightlyRate),m(r.roomRevenue)]);
+row(tb,['Add-ons',q(r.stays)+' stays x '+m(v.addOnPerStay),m(r.addOnIncome)]);
+row(tb,['Channel commission',q(v.channelSharePct)+'% of bookings at '+q(v.commissionPct)+'%','-'+m(r.commission)]);
+row(tb,['Cleaning and linen',q(r.stays)+' stays x '+m(v.cleaningPerStay),'-'+m(r.cleaning)]);
+row(tb,['Fixed costs','per year','-'+m(v.fixedCosts)]);
+row(tf,['Profit',r.marginPct==null?'-':pc(r.marginPct)+' margin',m(r.profit)],true);
+$('note').textContent='These are estimates from the figures you entered; rates, stay lengths and channel mix are treated as yearly averages.';
+}
+function set(o){IDS.forEach(function(k){$(k).value=o[k]==null?'':o[k]});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Glamping Bookings and Site Profit in Excel</title>
+<meta name="description" content="Run a glamping site or small campground in Excel: a Bookings table, occupancy, ADR and RevPAR by month, channel commission, cleaning costs and profit per site.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-glamping-bookings-site-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Glamping Bookings and Site Profit in Excel | JH Labs">
+<meta property="og:description" content="Run a glamping site or small campground in Excel: a Bookings table, occupancy, ADR and RevPAR by month, channel commission, cleaning costs and profit per site.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-glamping-bookings-site-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Glamping Bookings and Site Profit in Excel",
+ "description": "Run a glamping site or small campground in Excel: a Bookings table, occupancy, ADR and RevPAR by month, channel commission, cleaning costs and profit per site.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-glamping-bookings-site-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate glamping occupancy in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide booked site-nights by available site-nights: =Booked/(Sites*NightsOpen). 900 / (6 x 240) = 62.5%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is RevPAR for a campground?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Accommodation revenue divided by every available site-night, booked or not: =Revenue/Available. 162,000 / 1,440 = 112.50."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track booking channel commission?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a Commission column to the Bookings table, =IF([@Channel]=\"Direct\",0,[@Accommodation]*CommRate), and total it with SUMIFS. The example pays 14,580 a year."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What occupancy do I need to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide fixed costs by what a booked night leaves after commission, cleaning and add-ons, then by available nights. 60,000 / 157.80 / 1,440 = 26.40%."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Glamping Bookings and Site Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A glamping site or small campground can look busy all summer and still make less than you expect. Booking channels take a slice of many stays, every changeover needs cleaning and fresh linen, and the quiet months carry the same insurance, lease and utility bills as the busy ones. A small Excel workbook can show occupancy, average daily rate (ADR), revenue per available site-night (RevPAR), profit per site and the occupancy you need just to cover your fixed costs.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/glamping-site-occupancy-adr-revpar-calculator.html">Glamping Site Occupancy, ADR and RevPAR Calculator</a> works out occupancy, ADR, RevPAR, profit per site and break-even occupancy from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A small site with six units (a mix of bell tents, pods and a cabin) that opens for most of the year:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Sites</td><td>6 sites open 240 nights a year: 1,440 available site-nights</td></tr>
+<tr><td>Bookings</td><td>900 site-nights booked at an average of 180 a night; stays average 2.5 nights</td></tr>
+<tr><td>Channels</td><td>60% of bookings come through booking channels charging 15% commission</td></tr>
+<tr><td>Per stay</td><td>45 of cleaning and linen; 30 of add-on income (firewood, breakfast hampers, hot tub)</td></tr>
+<tr><td>Fixed costs</td><td>60,000 a year: land lease, insurance, utilities, maintenance, marketing and software</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Bookings table</h2>
+<p>Put every booking in a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Bookings with these columns: Booking ID, Site, Arrive, Depart, Guests, Rate, Channel, Add-ons and Status. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Site, Channel (Direct or the name of each channel) and Status (Confirmed, Cancelled, Owner use). Add calculated columns:</p>
+<pre><code>Nights:        =[@Depart]-[@Arrive]
+Accommodation: =[@Nights]*[@Rate]
+Commission:    =IF([@Channel]="Direct",0,[@Accommodation]*CommRate)
+Month:         =TEXT([@Arrive],"yyyy-mm")</code></pre>
+<p>CommRate is a named cell on a Settings sheet. If channels charge different rates, keep a small Channels table and look the rate up with XLOOKUP instead. Leave cancelled bookings in the table with their status so you can see how many you lose, and filter them out of every total.</p>
+
+<h2>Step 2: occupancy by month</h2>
+<p>On a Summary sheet, list the months down column A with the nights you are open in each. Available site-nights are sites &times; nights open. Count booked nights with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>Available: =Sites*[@[Nights open]]
+Booked:    =SUMIFS(Bookings[Nights],Bookings[Month],[@Month],Bookings[Status],"Confirmed")
+Occupancy: =IFERROR([@Booked]/[@Available],0)</code></pre>
+<p>Counting a stay in the month it arrives is close enough for most small sites. If many stays cross month ends, add a Nights table with one row per site-night instead. Over the year the example has 900 &divide; 1,440 = <strong>62.5% occupancy</strong>. Expect summer months near full and shoulder months far lower; the yearly figure hides that, so chart it by month.</p>
+
+<h2>Step 3: ADR and RevPAR</h2>
+<p>ADR is what a booked night earns on average. RevPAR spreads accommodation revenue over every available night, booked or empty, so it rises when you fill more nights or charge more for them:</p>
+<pre><code>Revenue: =SUMIFS(Bookings[Accommodation],Bookings[Month],[@Month],Bookings[Status],"Confirmed")
+ADR:     =IFERROR([@Revenue]/[@Booked],0)
+RevPAR:  =IFERROR([@Revenue]/[@Available],0)</code></pre>
+<p>In the example 900 nights at 180 bring in 162,000: an <strong>ADR of 180</strong> and <strong>RevPAR of 112.50</strong>, which is also 180 &times; 62.5%. A price rise that costs you a few bookings can still raise RevPAR, so compare RevPAR, not just occupancy, when you test prices. Adding add-on income to the top line gives total revenue per available night: 172,800 &divide; 1,440 = 120.</p>
+
+<h2>Step 4: channel commission</h2>
+<p>Booking channels bring guests you might not reach yourself, but the cost adds up. Sum the Commission column by month and by channel:</p>
+<pre><code>Commission: =SUMIFS(Bookings[Commission],Bookings[Month],[@Month],Bookings[Status],"Confirmed")
+Direct %:   =IFERROR(SUMIFS(Bookings[Nights],Bookings[Channel],"Direct",Bookings[Status],"Confirmed")/SUMIFS(Bookings[Nights],Bookings[Status],"Confirmed"),0)</code></pre>
+<p>With 60% of bookings through channels at 15%, the example pays 162,000 &times; 60% &times; 15% = <strong>14,580 a year</strong>, about 16.20 off every booked night. That leaves a net ADR of 163.80. Every guest who rebooks direct next year keeps that commission, so a simple returning-guest list is worth having.</p>
+
+<h2>Step 5: cleaning, linen and add-ons</h2>
+<p>Changeover costs follow stays, not nights, so short stays cost more per night. Count stays with COUNTIFS and multiply by your cost per stay:</p>
+<pre><code>Stays:    =COUNTIFS(Bookings[Month],[@Month],Bookings[Status],"Confirmed")
+Cleaning: =[@Stays]*CleanPerStay
+Add-ons:  =SUMIFS(Bookings[Add-ons],Bookings[Month],[@Month],Bookings[Status],"Confirmed")</code></pre>
+<p>900 nights at 2.5 nights a stay is 360 stays. At 45 each cleaning and linen cost <strong>16,200</strong>, and add-ons at 30 a stay bring in <strong>10,800</strong>. A two-night minimum in peak season cuts the number of changeovers; the workbook shows what that is worth.</p>
+
+<h2>Step 6: profit per site</h2>
+<pre><code>Profit:        =Revenue+AddOns-Commission-Cleaning-FixedCosts
+Profit/site:   =Profit/Sites</code></pre>
+<p>162,000 + 10,800 &minus; 14,580 &minus; 16,200 &minus; 60,000 = <strong>82,020 a year</strong>, or <strong>13,670 per site</strong>, a 47.47% margin. To compare units, add a Site column to the summary and use SUMIFS on Bookings[Site]: a cabin with a hot tub may earn far more per night than a bell tent, but it may also cost more to clean and maintain.</p>
+
+<h2>Step 7: break-even occupancy</h2>
+<p>Each booked night leaves the nightly rate less average commission, plus the add-on income less cleaning, spread over the stay. Divide fixed costs by that and by available nights:</p>
+<pre><code>PerNight:  =Rate*(1-ChannelShare*CommRate)+(AddOn-CleanPerStay)/AvgStay
+Break-even: =FixedCosts/PerNight/Available</code></pre>
+<p>180 &times; (1 &minus; 0.6 &times; 0.15) + (30 &minus; 45) &divide; 2.5 = 157.80 a night. 60,000 &divide; 157.80 = 380.2 site-nights, so <strong>break-even occupancy is 26.40%</strong>. Above that, every extra booked night adds about 157.80 of profit. If the number comes out above 100%, prices or costs need to change before the site can pay its way.</p>
+
+<h2>Step 8: a monthly dashboard</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on Bookings by month and site shows nights, revenue and commission side by side. Put occupancy and RevPAR on a line chart against last year, and the break-even line as a flat series. Add a column for cancellations so you can see if a deposit policy is worth tightening.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting occupancy against 365 nights</strong> when you close for winter. Use the nights you are actually open.</li>
+<li><strong>Looking at gross ADR only.</strong> Commission and cleaning per stay change what a night is really worth.</li>
+<li><strong>Ignoring stay length.</strong> One-night stays double changeover costs compared with two-night stays.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate glamping occupancy in Excel?</h3>
+<p>Divide booked site-nights by available site-nights: =Booked/(Sites*NightsOpen). 900 / (6 x 240) = 62.5%.</p>
+<h3>What is RevPAR for a campground?</h3>
+<p>Accommodation revenue divided by every available site-night, booked or not: =Revenue/Available. 162,000 / 1,440 = 112.50.</p>
+<h3>How do I track booking channel commission?</h3>
+<p>Add a Commission column to the Bookings table, =IF([@Channel]=&quot;Direct&quot;,0,[@Accommodation]*CommRate), and total it with SUMIFS. The example pays 14,580 a year.</p>
+<h3>What occupancy do I need to break even?</h3>
+<p>Divide fixed costs by what a booked night leaves after commission, cleaning and add-ons, then by available nights. 60,000 / 157.80 / 1,440 = 26.40%.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/glamping-site-occupancy-adr-revpar-calculator.html">Glamping Site Occupancy, ADR and RevPAR Calculator</a>. To keep bookings, occupancy, channel commission and profit per site in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="glamp">Glamping &amp; Small Campground Bookings, Occupancy &amp; Site Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The site, bookings, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="occupancy-rate-adr-revpar-formula.html">occupancy rate, ADR and RevPAR formulas explained</a>, <a href="short-term-rental-tracker-excel-occupancy-adr-revpar.html">a short-term rental tracker in Excel</a>, <a href="how-to-price-walking-tours-track-bookings-guide-costs-excel.html">how to price walking tours and track bookings in Excel</a>, the <a href="../tools/rental-occupancy-calculator.html">rental occupancy calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Kayak and Paddleboard Hire Fleet Profit in Excel</title>
+<meta name="description" content="Run a kayak and paddleboard hire business in Excel: Hires, Fleet and Weather tables, utilisation per craft, guided tour profit, payback and season profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-kayak-paddleboard-hire-fleet-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Kayak and Paddleboard Hire Fleet Profit in Excel | JH Labs">
+<meta property="og:description" content="Run a kayak and paddleboard hire business in Excel: Hires, Fleet and Weather tables, utilisation per craft, guided tour profit, payback and season profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-kayak-paddleboard-hire-fleet-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Kayak and Paddleboard Hire Fleet Profit in Excel",
+ "description": "Run a kayak and paddleboard hire business in Excel: Hires, Fleet and Weather tables, utilisation per craft, guided tour profit, payback and season profit.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-kayak-paddleboard-hire-fleet-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate hire fleet utilisation in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide hours hired by the hours each craft was available: =HoursHired/(DaysRun*HoursOpen). 1.5 hours a day out of 8 is 18.75%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I log weather cancellations?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Days table with one row per scheduled day and a Status column, then count with COUNTIFS. 21 cancelled days out of 140 is 15%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How fast does a hire kayak pay back?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide its cost by monthly profit on hire: =Cost/((Revenue-Repairs)/SeasonMonths). 1,200 / (5,295 / 4.67) = 1.06 months of trading."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are guided tours worth adding to a hire business?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out profit per tour: guests x price - guide pay. 8 x 70 - 120 = 440 a tour, or 22,440 for 51 tours in the example season."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Kayak and Paddleboard Hire Fleet Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A kayak and paddleboard hire business lives on a short season and the weather. A sunny weekend can fill every craft on the rack, then a week of wind cancels everything while staff, insurance and storage still need paying. Knowing which craft earn their keep, how many days the weather really costs you and how quickly the fleet pays for itself makes it much easier to decide whether to buy more boards, add guided tours or change your hours. A small Excel workbook can answer all of that.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/kayak-paddleboard-hire-fleet-utilisation-payback-calculator.html">Kayak and Paddleboard Hire Utilisation and Payback Calculator</a> works out fleet utilisation, revenue and profit per craft, payback months and season profit from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A hire stand on a lake or sheltered bay, open through the warmer months:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Fleet</td><td>10 kayaks bought at 1,200 each, hired at 30 an hour; 8 paddleboards bought at 900, hired at 24 an hour</td></tr>
+<tr><td>Season</td><td>Open 8 hours a day for 140 days; 15% of days lost to weather</td></tr>
+<tr><td>Use</td><td>Each craft is hired 1.5 hours on an average day that runs</td></tr>
+<tr><td>Costs</td><td>Repairs 60 per craft a year; 35,000 of other season costs (staff, insurance, licence, storage)</td></tr>
+<tr><td>Tours</td><td>3 guided tours a week, 8 guests at 70, guide paid 120 a tour</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Fleet table</h2>
+<p>Give every craft its own row in a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Fleet: Craft ID, Type (Kayak, Double kayak, Paddleboard), Bought, Cost, Condition and Notes. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Type and Condition (Good, Needs repair, Out of service). Number the craft physically so staff can log the right one. A second small table, Rates, holds the hourly rate for each type.</p>
+
+<h2>Step 2: a Hires table</h2>
+<p>Log each hire: Date, Craft ID, Type, Start, End and Customer. Calculated columns turn times into hours and money:</p>
+<pre><code>Hours:  =([@End]-[@Start])*24
+Amount: =[@Hours]*XLOOKUP([@Type],Rates[Type],Rates[Rate])</code></pre>
+<p>If staff find it easier to log hires on paper or a tablet form, paste the rows in at the end of each day. In the example a kayak hired 1.5 hours a day at 30 earns 45 on a day that runs; a paddleboard at 24 earns 36.</p>
+
+<h2>Step 3: a Weather log</h2>
+<p>Keep a Days table with one row per scheduled day: Date, Status (Open or Cancelled) and Reason (wind, storm, cold, low bookings). Count with COUNTIFS:</p>
+<pre><code>Days run:  =COUNTIFS(Days[Status],"Open")
+Weather %: =IFERROR(COUNTIFS(Days[Status],"Cancelled",Days[Reason],"&lt;&gt;Low bookings")/COUNTA(Days[Date]),0)</code></pre>
+<p>With 15% of 140 days lost, the example runs <strong>119 days</strong> and loses 21. Keeping the reason matters: days you close because nobody turned up are a demand problem, not a weather problem, and need a different fix.</p>
+
+<h2>Step 4: utilisation per craft</h2>
+<p>Utilisation is the share of open hours a craft is actually out on the water. Use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> in the Fleet table:</p>
+<pre><code>Hours hired: =SUMIFS(Hires[Hours],Hires[Craft ID],[@[Craft ID]])
+Utilisation: =IFERROR([@[Hours hired]]/(DaysRun*HoursOpen),0)</code></pre>
+<p>1.5 hours out of 8 is <strong>18.75% utilisation</strong> on days that run. Across all 140 scheduled days, including weather losses, it is 1.5 &times; 119 &divide; (8 &times; 140) = 15.94%. Sort the Fleet table by utilisation: craft that sit near the bottom all season are candidates to sell, and a type that is always fully booked at peak times may justify buying more.</p>
+
+<h2>Step 5: revenue and payback per craft</h2>
+<pre><code>Revenue: =SUMIFS(Hires[Amount],Hires[Craft ID],[@[Craft ID]])
+Payback: =IFERROR([@Cost]/(([@Revenue]-[@Repairs])/SeasonMonths),"")</code></pre>
+<p>SeasonMonths is days open &divide; 30, so payback is counted in months you are trading. A kayak earns 1.5 &times; 30 &times; 119 = <strong>5,355</strong> in the season; less 60 of repairs that is 5,295, so it pays back its 1,200 in 1,200 &divide; (5,295 &divide; 4.67) = <strong>1.06 months</strong> of hire. A paddleboard earns <strong>4,284</strong> and pays back in 0.99 months. Hire revenue across all 18 craft is 87,822, an average of <strong>4,879 per craft</strong>.</p>
+
+<h2>Step 6: guided tours</h2>
+<p>Tours use the same craft but earn far more per hour, so give them their own Tours table: Date, Guests, Price and Guide pay.</p>
+<pre><code>Tour profit: =[@Guests]*[@Price]-[@[Guide pay]]</code></pre>
+<p>Three tours a week over 20 weeks, with 15% lost to weather, is 51 tours. Each brings in 8 &times; 70 = 560 and pays the guide 120, so tours add <strong>22,440 of profit</strong> for the season. Tour craft are not available for hire while the tour runs, so schedule tours in quieter hours.</p>
+
+<h2>Step 7: season profit and fleet payback</h2>
+<pre><code>Season profit: =HireRevenue+TourProfit-SUM(Fleet[Repairs])-SeasonCosts
+Fleet payback: =IFERROR(FleetCost/(SeasonProfit/SeasonMonths),"")</code></pre>
+<p>87,822 + 22,440 &minus; 1,080 &minus; 35,000 = <strong>season profit of 74,182</strong>. Shared over 18 craft, hire leaves <strong>2,874.56 per craft</strong> after repairs and season costs. The fleet cost 19,200, so it <strong>pays back in 1.21 months</strong> of trading. In a poor season with more cancelled days that stretches out quickly, so test a bad year too: with no weather days lost the example makes 93,640, and every extra 5% of days lost takes roughly 6,500 off.</p>
+
+<h2>Step 8: a season dashboard</h2>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> on Hires by week and type shows hours and revenue side by side. Chart hours hired by day of the week to set staffing, and keep last season beside this one to see if weather or demand changed.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Measuring utilisation against 24 hours.</strong> Use the hours you are actually open.</li>
+<li><strong>Leaving weather days out of the plan.</strong> They cut revenue but not season costs.</li>
+<li><strong>Judging the fleet on total revenue.</strong> Per-craft utilisation shows which craft to sell or add.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate hire fleet utilisation in Excel?</h3>
+<p>Divide hours hired by the hours each craft was available: =HoursHired/(DaysRun*HoursOpen). 1.5 hours a day out of 8 is 18.75%.</p>
+<h3>How do I log weather cancellations?</h3>
+<p>Keep a Days table with one row per scheduled day and a Status column, then count with COUNTIFS. 21 cancelled days out of 140 is 15%.</p>
+<h3>How fast does a hire kayak pay back?</h3>
+<p>Divide its cost by monthly profit on hire: =Cost/((Revenue-Repairs)/SeasonMonths). 1,200 / (5,295 / 4.67) = 1.06 months of trading.</p>
+<h3>Are guided tours worth adding to a hire business?</h3>
+<p>Work out profit per tour: guests x price - guide pay. 8 x 70 - 120 = 440 a tour, or 22,440 for 51 tours in the example season.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/kayak-paddleboard-hire-fleet-utilisation-payback-calculator.html">Kayak and Paddleboard Hire Utilisation and Payback Calculator</a>. To keep hires, fleet condition and weather cancellations in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="kayak">Kayak &amp; Paddleboard Hire Bookings, Fleet &amp; Weather Cancellation Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The hire business, fleet, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-equipment-rental-fleet-utilisation-revenue-excel.html">how to track equipment rental fleet utilisation and revenue in Excel</a>, <a href="how-to-track-boat-charter-bookings-fuel-trip-profit-excel.html">how to track boat charter bookings, fuel and trip profit in Excel</a>, <a href="how-to-price-walking-tours-track-bookings-guide-costs-excel.html">how to price walking tours in Excel</a>, the <a href="../tools/equipment-rental-utilisation-payback-calculator.html">equipment rental utilisation calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
