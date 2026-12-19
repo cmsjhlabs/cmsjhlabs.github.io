@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Nail Services and Work Out Technician Pay in Excel</title>
+<meta name="description" content="Price nail services in Excel from time, product, commission or hourly pay, overhead, card fees and no-shows, and see margin per technician hour.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-nail-services-technician-pay-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Nail Services and Work Out Technician Pay in Excel | JH Labs">
+<meta property="og:description" content="Price nail services in Excel from time, product, commission or hourly pay, overhead, card fees and no-shows, and see margin per technician hour.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-nail-services-technician-pay-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Nail Services and Work Out Technician Pay in Excel",
+ "description": "Price nail services in Excel from time, product, commission or hourly pay, overhead, card fees and no-shows, and see margin per technician hour.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-nail-services-technician-pay-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the cost of a nail service in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add product, technician pay, overhead for the time taken and the card fee: 4.00 + 20.00 + 10.00 + 1.00 = 35.00, leaving 15.00 (30%) from a 50.00 price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price a nail service for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the fixed costs by what is left after commission, card fee and target. (4.00 + 10.00) / (1 - 0.02 - 0.40 - 0.35) = 60.87 for a 35% margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should nail technicians be paid commission or hourly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In the example commission costs 20.00 a service and hourly pay 27.78 once no-shows are spread over it. Commission costs more only above a price of 27.78 / 0.40 = 69.44."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare nail services of different lengths?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use margin per technician hour: =Margin/(Minutes/60). The 60-minute gel set makes 15.00 an hour; a 30-minute polish change at 25.00 makes 17.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Nail Services and Work Out Technician Pay in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A nail service menu is usually priced by looking at the salon down the road. That says nothing about whether a 60-minute gel set pays for the technician, the gel, the lamp and the chair it sits in, or what happens to the margin when one booking in ten does not turn up. A small Excel workbook costs every service from its time and product, applies the way your technicians are paid, and works back to the price you would need for the margin you want.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/nail-service-price-technician-pay-calculator.html">Nail Service Price and Technician Pay Calculator</a> works out cost, margin and the price for a target margin from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A gel manicure at a four-station salon:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Service</td><td>60 minutes, priced at 50.00</td></tr>
+<tr><td>Product</td><td>4.00 per service: gel, base and top coat, files, wipes and remover</td></tr>
+<tr><td>Technician pay</td><td>40% commission on the service price (or, for comparison, 25.00 an hour)</td></tr>
+<tr><td>Station overhead</td><td>9.00 an hour: a share of rent, power, lamps, furniture and booking software</td></tr>
+<tr><td>Fees and no-shows</td><td>2% card fee; 10% of bookings do not show</td></tr>
+<tr><td>Targets</td><td>35% margin; 120 services per technician a month</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Services table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Services with Service, Minutes, Price and Product cost. Cost the product from what you buy: a 15 ml bottle of gel at 24.00 that covers 40 manicures is 0.60 a service. Keep a small Products table with Pack price and Uses per pack and look it up with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a>, so a supplier price rise flows into every service at once. Put the shared figures on a Settings sheet as named cells: Commission, HourlyRate, PayMode, OverheadPerHour, CardFee, NoShow and Target.</p>
+
+<h2>Step 2: spread overhead and no-shows over the time used</h2>
+<p>A station costs the same per hour whether a client turns up or not. When 10% of bookings do not show, the hours that are used have to carry the empty ones, so divide by the show rate:</p>
+<pre><code>Hours:    =[@Minutes]/60
+Overhead: =OverheadPerHour*[@Hours]/(1-NoShow)</code></pre>
+<p>9.00 &times; 1 &divide; 0.90 = <strong>10.00</strong> per completed service. A deposit or cancellation fee that you actually collect can be taken off this line, but only count the money you receive.</p>
+
+<h2>Step 3: technician pay, commission or hourly</h2>
+<pre><code>Tech pay: =IF(PayMode="Commission",[@Price]*Commission,HourlyRate*[@Hours]/(1-NoShow))</code></pre>
+<p>On commission the technician is paid only on services that happen: 40% of 50.00 is <strong>20.00</strong>. On an hourly rate they are paid for the empty slot too, so 25.00 &divide; 0.90 = <strong>27.78</strong> per completed service. Commission is the cheaper model until the price passes 27.78 &divide; 0.40 = 69.44; above that, hourly pay costs less per service. That is why salons with long, high-priced services often look at hourly or tiered pay, while short, cheaper services suit commission. Award rates, minimum wages and on-costs differ by place, so use the figures that apply to your salon.</p>
+
+<h2>Step 4: cost and margin per service</h2>
+<pre><code>Card fee:  =[@Price]*CardFee
+Cost:      =[@[Product cost]]+[@[Tech pay]]+[@Overhead]+[@[Card fee]]
+Margin:    =[@Price]-[@Cost]
+Margin %:  =IFERROR([@Margin]/[@Price],0)</code></pre>
+<p>4.00 + 20.00 + 10.00 + 1.00 = a <strong>cost of 35.00</strong>, leaving a <strong>margin of 15.00, or 30%</strong>. On hourly pay the same service costs 42.78 and the margin falls to 7.22. Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour any service whose margin % is below your target, and the weak spots on the menu show up at a glance.</p>
+
+<h2>Step 5: the price for a target margin</h2>
+<p>You cannot simply add 35% to the cost, because commission and the card fee grow with the price. Divide the fixed costs by what is left after the percentages:</p>
+<pre><code>Target price: =([@[Product cost]]+[@Overhead]+IF(PayMode="Hourly",[@[Tech pay]],0))/(1-CardFee-IF(PayMode="Commission",Commission,0)-Target)</code></pre>
+<p>(4.00 + 10.00) &divide; (1 &minus; 0.02 &minus; 0.40 &minus; 0.35) = 14.00 &divide; 0.23 = <strong>60.87</strong>. Check it: 40% commission is 24.35, the card fee 1.22, so the cost is 39.57 and the margin 21.30, which is 35% of 60.87. If the result looks too high for your area, it points at the inputs to change: a shorter service time, a lower product cost, or a different pay split. The <a href="markup-vs-margin-difference-formula.html">markup vs margin</a> difference matters here, as a 35% margin is a 54% markup on cost.</p>
+
+<h2>Step 6: margin per technician hour and per month</h2>
+<pre><code>Margin per hour:   =[@Margin]/[@Hours]
+Monthly profit:    =[@Margin]*ServicesPerMonth</code></pre>
+<p>The gel manicure makes <strong>15.00 per technician hour</strong>, or 13.50 per booked hour once no-shows are counted. At 120 services a month that is <strong>1,800.00</strong> of margin for the salon while the technician earns 2,400.00. Margin per hour is the fairest way to compare services of different lengths: a 30-minute polish change at 25.00 with 1.00 of product and the same pay terms makes 25.00 &minus; 1.00 &minus; 10.00 &minus; 5.00 &minus; 0.50 = 8.50, or 17.00 an hour, more per hour than the longer gel set.</p>
+<p>No-shows cost more than they seem to. With none, the overhead per service is 9.00 and the margin 16.00; at 10% it is 15.00, so a technician doing 120 services a month loses 120.00 of salon profit. Track no-shows by client with <a href="excel-countif-countifs-criteria-examples.html">COUNTIFS</a> and a deposit rule for repeat no-shows starts to pay for itself.</p>
+
+<h2>Step 7: a service log</h2>
+<p>Log each appointment in a table with Date, Technician, Service, Status (Done, No-show, Cancelled), Price charged and Product used. Look up the standard cost with XLOOKUP, total margin by technician with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>, and compare actual product use with the standard 4.00 a service. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by month, technician and service shows who is busy, which services carry the salon, and where the no-shows cluster.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Adding the target margin to cost.</strong> 35.00 &times; 1.35 = 47.25 gives about a 28% margin, not 35%, once commission and fees scale with the price.</li>
+<li><strong>Ignoring the empty slots.</strong> Overhead and hourly pay run whether or not the client turns up.</li>
+<li><strong>Comparing services by margin per service.</strong> Use margin per hour; time is what a technician sells.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the cost of a nail service in Excel?</h3>
+<p>Add product, technician pay, overhead for the time taken and the card fee: 4.00 + 20.00 + 10.00 + 1.00 = 35.00, leaving 15.00 (30%) from a 50.00 price.</p>
+<h3>How do I price a nail service for a target margin?</h3>
+<p>Divide the fixed costs by what is left after commission, card fee and target. (4.00 + 10.00) / (1 - 0.02 - 0.40 - 0.35) = 60.87 for a 35% margin.</p>
+<h3>Should nail technicians be paid commission or hourly?</h3>
+<p>In the example commission costs 20.00 a service and hourly pay 27.78 once no-shows are spread over it. Commission costs more only above a price of 27.78 / 0.40 = 69.44.</p>
+<h3>How do I compare nail services of different lengths?</h3>
+<p>Use margin per technician hour: =Margin/(Minutes/60). The 60-minute gel set makes 15.00 an hour; a 30-minute polish change at 25.00 makes 17.00.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/nail-service-price-technician-pay-calculator.html">Nail Service Price and Technician Pay Calculator</a>. To keep services, technician pay and product cost per service in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="nails">Nail Salon Services, Technician Pay &amp; Product Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The salon, prices, pay rates, overheads and no-show rate are an illustrative example, not employment advice. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-salon-clients-services-commission-excel.html">how to track salon clients, services and commission in Excel</a>, <a href="how-to-track-massage-clinic-appointments-therapist-pay-excel.html">how to track massage clinic appointments and therapist pay in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, the <a href="../tools/salon-commission-service-price-calculator.html">salon commission and service price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

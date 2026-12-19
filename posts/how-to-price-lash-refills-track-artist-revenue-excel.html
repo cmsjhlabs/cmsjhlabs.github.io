@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Lash Refills and Track Artist Revenue in Excel</title>
+<meta name="description" content="Price lash full sets and 2, 3 and 4-week refills in Excel by price per minute, then track revenue and margin per artist hour and per month.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-lash-refills-track-artist-revenue-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Lash Refills and Track Artist Revenue in Excel | JH Labs">
+<meta property="og:description" content="Price lash full sets and 2, 3 and 4-week refills in Excel by price per minute, then track revenue and margin per artist hour and per month.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-lash-refills-track-artist-revenue-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Lash Refills and Track Artist Revenue in Excel",
+ "description": "Price lash full sets and 2, 3 and 4-week refills in Excel by price per minute, then track revenue and margin per artist hour and per month.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-lash-refills-track-artist-revenue-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price lash refills by weeks since the last set?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out price per minute for each interval. 65.00 for 45 minutes is 1.44 a minute, 80.00 for 60 minutes 1.33 and 95.00 for 75 minutes 1.27; matching the 2-week rate would put a 3-week refill near 87.00 and a 4-week refill near 108.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate revenue per lash artist hour in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ApptsPerDay*(1-NoShow)*AvgPrice/(ApptsPerDay*AvgMinutes/60). 5.4 x 93.75 / 6.975 = 72.58 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is a lash artist worth to the studio per month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "506.25 a day over 20 days is 10,125.00 of revenue. After 4,050.00 of commission and 691.20 of lash product, 5,383.80 is left for the studio costs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the average lash appointment?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weight each appointment by its share with SUMPRODUCT. 0.20 x 160 + 0.30 x 65 + 0.35 x 80 + 0.15 x 95 = 93.75."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Lash Refills and Track Artist Revenue in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Lash studios price refills by how long it has been since the last appointment, because a client who comes back at four weeks needs far more lashes replaced than one who comes back at two. The question is whether the price steps keep up with the extra time. A small Excel workbook turns each appointment type into a price per minute, weights it by your real client mix, and shows what an artist brings in per hour and per month after commission and lash product.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/lash-refill-pricing-artist-revenue-calculator.html">Lash Refill Pricing and Artist Revenue Calculator</a> works out price per minute by refill interval and revenue per artist hour from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A classic and hybrid lash menu at a two-artist studio:</p>
+<table>
+<thead><tr><th>Appointment</th><th>Price</th><th>Minutes</th><th>Share of clients</th></tr></thead>
+<tbody>
+<tr><td>Full set</td><td>160.00</td><td>120</td><td>20%</td></tr>
+<tr><td>2-week refill</td><td>65.00</td><td>45</td><td>30%</td></tr>
+<tr><td>3-week refill</td><td>80.00</td><td>60</td><td>35%</td></tr>
+<tr><td>4-week refill</td><td>95.00</td><td>75</td><td>15%</td></tr>
+</tbody>
+</table>
+<p>Lash product costs 12.00 a full set and 5.00 a refill (lashes, adhesive, primer, pads and tape). Artists are paid 40% commission, have 6 appointments booked a day over 20 working days a month, and 10% of bookings do not show.</p>
+
+<h2>Step 1: a Menu table with price per minute</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Menu with Appointment, Price, Minutes, Product and Share. Put Commission, ApptsPerDay, NoShow and DaysPerMonth on a Settings sheet as named cells. Then add calculated columns:</p>
+<pre><code>Per minute: =[@Price]/[@Minutes]
+Commission: =[@Price]*Commission
+Margin:     =[@Price]-[@Commission]-[@Product]
+Margin/min: =[@Margin]/[@Minutes]</code></pre>
+<p>The 2-week refill earns <strong>1.44 a minute</strong>, the full set and 3-week refill <strong>1.33</strong>, and the 4-week refill <strong>1.27</strong>. After commission and product the margins are 84.00, 34.00, 43.00 and 52.00, or 0.70, 0.76, 0.72 and 0.69 a minute. The 4-week refill looks like the best appointment because it has the biggest price, but it is the cheapest per minute of artist time.</p>
+
+<h2>Step 2: decide the refill steps</h2>
+<p>To keep every refill at the 2-week rate of 1.44 a minute, the price is simply minutes times that rate:</p>
+<pre><code>Matched price: =ROUND([@Minutes]*XLOOKUP("2-week refill",Menu[Appointment],Menu[Per minute]),0)</code></pre>
+<p>60 minutes &times; 1.444 = 86.67, so about <strong>87.00</strong> for a 3-week refill, and 75 &times; 1.444 = 108.33, about <strong>108.00</strong> for 4 weeks. You may not want to go that far: a lower 4-week price keeps clients who would otherwise let their lashes grow out and book a full set elsewhere. Many studios set a cut-off instead, so anything past 4 weeks, or with less than about half the lashes left, is booked as a full set. The point of the column is to make the choice on purpose rather than by habit. <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a> keeps the formula working if you reorder the menu.</p>
+
+<h2>Step 3: the average appointment</h2>
+<p>The client mix decides what an average booking is worth. <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT</a> weights each column by the share:</p>
+<pre><code>Avg price:   =SUMPRODUCT(Menu[Price],Menu[Share])
+Avg minutes: =SUMPRODUCT(Menu[Minutes],Menu[Share])
+Avg margin:  =SUMPRODUCT(Menu[Margin],Menu[Share])</code></pre>
+<p>The <strong>average appointment is 93.75</strong> for 69.75 minutes. Commission takes 37.50 and lash product averages 6.40, leaving <strong>49.85</strong> per appointment for the studio. Check the shares add to 100% with =SUM(Menu[Share]); in the calculator, the 4-week share is whatever is left after the other three.</p>
+
+<h2>Step 4: revenue and margin per artist hour</h2>
+<p>An artist's booked day is fixed, but no-shows remove revenue without giving the time back in a useful way. Count revenue only from appointments that happen, and divide by the hours that were booked:</p>
+<pre><code>Appts that happen:  =ApptsPerDay*(1-NoShow)
+Booked hours:       =ApptsPerDay*[Avg minutes]/60
+Revenue per hour:   =[Appts that happen]*[Avg price]/[Booked hours]
+Margin per hour:    =[Appts that happen]*[Avg margin]/[Booked hours]</code></pre>
+<p>6 &times; 0.90 = 5.4 appointments happen, bringing in 506.25 over 6 &times; 69.75 &divide; 60 = 6.975 booked hours: <strong>72.58 of revenue per artist hour</strong> and <strong>38.59 of margin</strong>. With no no-shows the same day earns 80.65 an hour, so a 10% no-show rate costs 8.07 for every booked hour. A deposit at booking, kept for no-shows, is the usual fix; record what you actually keep before counting it.</p>
+
+<h2>Step 5: monthly revenue per artist</h2>
+<pre><code>Monthly revenue: =[Appts that happen]*[Avg price]*DaysPerMonth
+Monthly margin:  =[Appts that happen]*[Avg margin]*DaysPerMonth</code></pre>
+<p>506.25 &times; 20 = <strong>10,125.00</strong> of revenue per artist a month from 108 appointments. The artist earns 4,050.00 in commission, lash product costs 691.20, and the studio keeps <strong>5,383.80</strong> towards rent, power, booking software, laundry and its own wages, none of which are in this figure.</p>
+<p>Moving clients between intervals changes the month more than you might expect. If 10% of clients shift from 4-week to 2-week refills at the current prices, the average appointment drops to 90.75 but takes only 66.75 minutes, so revenue per booked hour rises to about 73.42. Shorter intervals fill the book with more, quicker appointments.</p>
+
+<h2>Step 6: an appointment log</h2>
+<p>Log each booking in a table with Date, Artist, Client, Appointment, Weeks since last, Status (Done, No-show, Cancelled), Price charged and Minutes taken. Add a check column that flags a refill booked past the cut-off:</p>
+<pre><code>Interval check: =IF(AND([@Appointment]<>"Full set",[@[Weeks since last]]>4),"Book as full set","")</code></pre>
+<p>Total revenue by artist and appointment type with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>, count no-shows by client with <a href="excel-countif-countifs-criteria-examples.html">COUNTIFS</a>, and compare minutes taken with the menu minutes. If 3-week refills keep running to 70 minutes, the price per minute is lower than the menu says. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by month and artist shows the client mix each artist really has.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing refills by the step, not by the minute.</strong> Equal 15.00 steps for 15 extra minutes each make the longest refill the cheapest per minute.</li>
+<li><strong>Counting booked appointments as revenue.</strong> Use the ones that happen.</li>
+<li><strong>Calling the margin profit.</strong> It is after commission and product only.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I price lash refills by weeks since the last set?</h3>
+<p>Work out price per minute for each interval. 65.00 for 45 minutes is 1.44 a minute, 80.00 for 60 minutes 1.33 and 95.00 for 75 minutes 1.27; matching the 2-week rate would put a 3-week refill near 87.00 and a 4-week refill near 108.00.</p>
+<h3>How do I calculate revenue per lash artist hour in Excel?</h3>
+<p>=ApptsPerDay*(1-NoShow)*AvgPrice/(ApptsPerDay*AvgMinutes/60). 5.4 x 93.75 / 6.975 = 72.58 an hour.</p>
+<h3>What is a lash artist worth to the studio per month?</h3>
+<p>506.25 a day over 20 days is 10,125.00 of revenue. After 4,050.00 of commission and 691.20 of lash product, 5,383.80 is left for the studio costs.</p>
+<h3>How do I work out the average lash appointment?</h3>
+<p>Weight each appointment by its share with SUMPRODUCT. 0.20 x 160 + 0.30 x 65 + 0.35 x 80 + 0.15 x 95 = 93.75.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/lash-refill-pricing-artist-revenue-calculator.html">Lash Refill Pricing and Artist Revenue Calculator</a>. To keep appointments, refill intervals and product cost per client in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="lash">Lash &amp; Brow Studio Appointments, Refills &amp; Product Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The studio, menu prices, times, commission and no-show rate are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-bridal-makeup-parties-track-bookings-excel.html">how to price bridal makeup parties and track bookings in Excel</a>, <a href="how-to-track-salon-clients-services-commission-excel.html">how to track salon clients, services and commission in Excel</a>, <a href="excel-percentage-formulas-increase-of-total.html">Excel percentage formulas</a>, the <a href="../tools/salon-commission-service-price-calculator.html">salon commission and service price calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

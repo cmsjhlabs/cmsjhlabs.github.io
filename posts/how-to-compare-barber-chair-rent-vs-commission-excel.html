@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Compare Barber Chair Rent vs Commission in Excel</title>
+<meta name="description" content="Compare chair rent and commission for a barber shop in Excel: shop profit, barber take-home, break-even takings and revenue per chair hour.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-compare-barber-chair-rent-vs-commission-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Compare Barber Chair Rent vs Commission in Excel | JH Labs">
+<meta property="og:description" content="Compare chair rent and commission for a barber shop in Excel: shop profit, barber take-home, break-even takings and revenue per chair hour.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-compare-barber-chair-rent-vs-commission-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Compare Barber Chair Rent vs Commission in Excel",
+ "description": "Compare chair rent and commission for a barber shop in Excel: shop profit, barber take-home, break-even takings and revenue per chair hour.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-compare-barber-chair-rent-vs-commission-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I compare chair rent and commission in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out shop profit under each model from the same takings. With 1,800.00 a week and 50% commission the shop makes 710.00; on a 400.00 chair rent it makes 210.00, after 60.00 of retail margin and 250.00 of chair costs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the break-even between chair rent and commission?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ChairRent/Commission. 400.00 / 50% = 800.00 of weekly takings, about 5.33 cuts a day at 30.00 over 5 days. Above that commission pays the shop more."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does a barber take home on chair rent?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Takings minus rent plus any retail commission: 1,800.00 - 400.00 + 15.00 = 1,415.00, before the barber pays for their own tools, products, tax and insurance."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out revenue per chair hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=(Takings+ProductSales)/(DaysWorked*HoursPerDay). (1,800.00 + 150.00) / 40 = 48.75 an hour."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Compare Barber Chair Rent vs Commission in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Most barber shops fill their chairs one of two ways. On commission, the shop takes the bookings and the takings and pays the barber a share. On chair rent, the barber keeps everything they cut and pays the shop a fixed amount each week. Which one is better depends on how busy the chair is, and the answer changes from week to week. A small Excel workbook shows the shop profit and the barber's take-home under both models from the same figures, and the exact level of takings where they cross.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/barber-chair-rent-vs-commission-calculator.html">Barber Chair Rent vs Commission Calculator</a> works out shop profit, barber take-home and the break-even takings from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>One chair in a three-chair shop:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Cuts</td><td>12 a day at an average of 30.00, 5 days a week, 8 chair hours a day</td></tr>
+<tr><td>Commission model</td><td>The barber is paid 50% of service takings</td></tr>
+<tr><td>Chair rent model</td><td>The barber pays 400.00 a week and keeps all takings</td></tr>
+<tr><td>Products</td><td>150.00 a week of shop products sold, costing 50% of the sale price, with 10% retail commission to the barber</td></tr>
+<tr><td>Shop costs</td><td>250.00 a week per chair for rent share, power, towels, laundry and supplies</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the inputs on one sheet and give each cell a name with the Name Box: CutsPerDay, CutPrice, DaysWorked, HoursPerDay, Commission, ChairRent, ProductSales, ProductCost, RetailComm and ShopCosts. Enter percentages as percentages (50%, not 50) so the formulas below read naturally. Named cells make the formulas readable months later and stop a stray row insert from breaking them.</p>
+<pre><code>Takings:     =CutsPerDay*CutPrice*DaysWorked
+Chair hours: =DaysWorked*HoursPerDay</code></pre>
+<p>12 &times; 30.00 &times; 5 = <strong>1,800.00</strong> of takings from 60 cuts, over 40 chair hours. Once the shop has real figures, replace the formula with the actual weekly takings from your sales log, as the calculator lets you do.</p>
+
+<h2>Step 2: the retail line, the same in both models</h2>
+<p>Products sold through the chair count in both models when the stock belongs to the shop. The shop pays for the stock and pays the barber a retail commission, and keeps the rest:</p>
+<pre><code>Retail net: =ProductSales*(1-ProductCost-RetailComm)</code></pre>
+<p>150.00 &times; (1 &minus; 50% &minus; 10%) = <strong>60.00</strong> a week. Because it is identical under both models it never decides which model wins, but it belongs in the totals so that shop profit is a real figure. If chair renters in your shop sell their own products instead, set ProductSales to zero for the rent column.</p>
+
+<h2>Step 3: shop profit and barber take-home under commission</h2>
+<pre><code>Barber pay (commission):  =Takings*Commission
+Shop profit (commission): =Takings-[Barber pay]+[Retail net]-ShopCosts
+Barber take-home:         =[Barber pay]+ProductSales*RetailComm</code></pre>
+<p>50% of 1,800.00 is 900.00 to the barber, so the shop makes 900.00 + 60.00 &minus; 250.00 = <strong>710.00</strong> for the week, and the barber takes home 900.00 + 15.00 = <strong>915.00</strong>.</p>
+
+<h2>Step 4: the same chair on rent</h2>
+<pre><code>Shop profit (rent):      =ChairRent+[Retail net]-ShopCosts
+Barber take-home (rent): =Takings-ChairRent+ProductSales*RetailComm</code></pre>
+<p>The shop makes 400.00 + 60.00 &minus; 250.00 = <strong>210.00</strong>, and the barber takes home 1,800.00 &minus; 400.00 + 15.00 = <strong>1,415.00</strong>. Take-home here is before the barber's own costs: a renter usually buys their own clippers, blades and products and pays their own tax and insurance, so subtract a realistic weekly figure for those before comparing with the commission pay. Rules on who counts as a contractor or an employee differ from place to place, so check how they apply to your shop.</p>
+
+<h2>Step 5: the break-even takings</h2>
+<p>The two models give the shop the same money when the commission kept equals the rent. The retail line and shop costs appear on both sides and cancel out:</p>
+<pre><code>Break-even takings: =IFERROR(ChairRent/Commission,"n/a")
+Break-even cuts:    =IFERROR([Break-even takings]/(CutPrice*DaysWorked),"n/a")</code></pre>
+<p>400.00 &divide; 50% = <strong>800.00</strong> a week, or about <strong>5.33 cuts a day</strong>. Above 800.00, commission pays the shop more; below it, chair rent does. At 1,800.00 the shop earns 500.00 a week more on commission, which is exactly 900.00 of kept takings less the 400.00 rent. The same figure is also where the barber is indifferent, so it is a fair number to put on the table when the two sides talk about which model to use.</p>
+<p>Try a quiet week. At 4 cuts a day the takings are 600.00. On commission the shop makes 600.00 &minus; 300.00 + 60.00 &minus; 250.00 = <strong>110.00</strong>; on rent it still makes 210.00. On commission the barber takes home 315.00, on rent 215.00. Chair rent moves the risk of a slow week onto the barber, and commission moves the reward of a busy week onto the shop. Seeing both on one sheet makes that trade obvious.</p>
+
+<h2>Step 6: revenue per chair hour</h2>
+<pre><code>Revenue per chair hour: =(Takings+ProductSales)/[Chair hours]</code></pre>
+<p>(1,800.00 + 150.00) &divide; 40 = <strong>48.75</strong>. This is the number to compare chairs and days by. A chair doing 30.00 an hour on Tuesdays and 70.00 on Saturdays may suit commission on the weekend and a lower day rate midweek. Divide each model's shop profit by the chair hours as well: 17.75 an hour on commission and 5.25 on rent in the example.</p>
+
+<h2>Step 7: a weekly log for every chair</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Weeks with Week, Barber, Model (Commission or Rent), Cuts, Takings, Product sales and Walk-ins. Add calculated columns:</p>
+<pre><code>Shop profit: =IF([@Model]="Commission",[@Takings]*(1-Commission),ChairRent)+[@[Product sales]]*(1-ProductCost-RetailComm)-ShopCosts
+Avg cut:     =IFERROR([@Takings]/[@Cuts],0)</code></pre>
+<p>Total shop profit by barber with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>, count weeks below the break-even takings with <a href="excel-countif-countifs-criteria-examples.html">COUNTIFS</a>, and use a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by month and barber. A column for walk-ins against booked cuts shows how much of each chair's trade comes through the door, which matters on commission because the shop's marketing brings those clients in. If a renter's takings sit well above 800.00 every week, the shop is leaving money on the table, and a renter whose takings fall below it is paying more than commission would cost them.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Comparing barber take-home before the renter's own costs.</strong> 1,415.00 on rent is not directly comparable with 915.00 on commission until tools, products, tax and insurance come out.</li>
+<li><strong>Leaving shop costs out.</strong> Without the 250.00 a chair, both models look far better for the shop than they are.</li>
+<li><strong>Using one busy week.</strong> Break-even is about the typical week; use the average takings over a few months, and look at the quiet weeks too.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I compare chair rent and commission in Excel?</h3>
+<p>Work out shop profit under each model from the same takings. With 1,800.00 a week and 50% commission the shop makes 710.00; on a 400.00 chair rent it makes 210.00, after 60.00 of retail margin and 250.00 of chair costs.</p>
+<h3>What is the break-even between chair rent and commission?</h3>
+<p>=ChairRent/Commission. 400.00 / 50% = 800.00 of weekly takings, about 5.33 cuts a day at 30.00 over 5 days. Above that commission pays the shop more.</p>
+<h3>How much does a barber take home on chair rent?</h3>
+<p>Takings minus rent plus any retail commission: 1,800.00 - 400.00 + 15.00 = 1,415.00, before the barber pays for their own tools, products, tax and insurance.</p>
+<h3>How do I work out revenue per chair hour?</h3>
+<p>=(Takings+ProductSales)/(DaysWorked*HoursPerDay). (1,800.00 + 150.00) / 40 = 48.75 an hour.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/barber-chair-rent-vs-commission-calculator.html">Barber Chair Rent vs Commission Calculator</a>. To log cuts, walk-ins, commission and chair rent for every barber in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="barber">Barber Shop Chairs, Commission &amp; Walk-in Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The shop, cut prices, commission, rent and costs are an illustrative example, not employment or tax advice. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-salon-clients-services-commission-excel.html">how to track salon clients, services and commission in Excel</a>, <a href="how-to-track-tattoo-bookings-deposits-artist-earnings-excel.html">how to track tattoo bookings and artist earnings in Excel</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, the <a href="../tools/tattoo-artist-commission-booth-rent-calculator.html">tattoo artist commission vs booth rent calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
