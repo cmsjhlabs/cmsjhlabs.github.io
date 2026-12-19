@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Picture Framing: Moulding, Mat and Glass in Excel</title>
+<meta name="description" content="Price picture frames in Excel: moulding metres with the mitre allowance, mat, glass and backing by area, labour, then frame price at your margin or markup.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-picture-framing-moulding-mat-glass-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Picture Framing: Moulding, Mat and Glass in Excel | JH Labs">
+<meta property="og:description" content="Price picture frames in Excel: moulding metres with the mitre allowance, mat, glass and backing by area, labour, then frame price at your margin or markup.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-picture-framing-moulding-mat-glass-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Picture Framing: Moulding, Mat and Glass in Excel",
+ "description": "Price picture frames in Excel: moulding metres with the mitre allowance, mat, glass and backing by area, labour, then frame price at your margin or markup.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-picture-framing-moulding-mat-glass-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate moulding length in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=(2*([@W]+[@H])+8*[@Moulding])/100*(1+Waste), with sizes in cm. A 52 x 62 cm opening with 4 cm moulding needs 2.60 m, or 2.86 m with 10% waste."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price glass and mat board for a frame?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the opening area in m² by the price per m². A 52 x 62 cm opening is 0.3224 m², so mat board at 30.00 is 9.67 and standard glass at 40.00 is 12.90."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should framers use markup or margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either works if you are clear which. A 50% margin on a 127.92 cost is 255.83; a 50% markup is only 191.88, a 33.33% margin. Use =Cost/(1-Margin) for a margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I quote frames quickly from a moulding list?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Mouldings table with code, width and price per metre, then use XLOOKUP on the code in each order row so the width and price fill in for you."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Picture Framing: Moulding, Mat and Glass in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Picture framing prices look simple from the counter: pick a moulding, a mat and a glass, and the price appears. Behind it is a sum that many shops do by feel or from an old chart. The moulding length depends on the mat as well as the artwork, the corners eat more moulding than the perimeter suggests, and glass choices can double the glazing cost. This tutorial builds the frame price in Excel from the measurements up, so every quote follows the same rules and you can see the margin on each one.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/picture-frame-price-moulding-mat-glazing-calculator.html">Picture Frame Price Calculator</a> works out moulding metres, material cost, labour and frame price from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A 40 &times; 50 cm print with a single mat, a mid-range wood moulding and standard glass:</p>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Artwork</td><td>40 &times; 50 cm</td></tr>
+<tr><td>Mat border</td><td>6 cm</td></tr>
+<tr><td>Moulding</td><td>4 cm wide at 18.00 per metre, 10% waste</td></tr>
+<tr><td>Mat board</td><td>30.00 per m²</td></tr>
+<tr><td>Glazing</td><td>standard glass at 40.00 per m²</td></tr>
+<tr><td>Backing board</td><td>12.00 per m²</td></tr>
+<tr><td>Fittings</td><td>5.00</td></tr>
+<tr><td>Labour</td><td>45 minutes at 60.00 an hour</td></tr>
+<tr><td>Target margin</td><td>50%</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a mouldings and materials list</h2>
+<p>Put your mouldings on a Mouldings <a href="excel-tables-ctrl-t-structured-references.html">table</a> with Code, Description, Width (cm) and Price per metre. Put sheet materials on a Materials table with Item and Price per m²: mat board, backing board, and one row per glazing type (standard glass, acrylic, non-reflective, UV-filtering). Keep the waste %, hourly rate and margin as named cells on a Settings sheet (Waste, Rate, Margin). When a supplier changes a price you change one cell, and every new quote follows.</p>
+<p>On the Orders table, a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on the moulding code and glazing type keeps entries clean, and <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a> brings in the numbers:</p>
+<pre><code>Moulding: =XLOOKUP([@Code],Mouldings[Code],Mouldings[Width])
+Per m:    =XLOOKUP([@Code],Mouldings[Code],Mouldings[Price per m])
+Glazing:  =XLOOKUP([@Glazing],Materials[Item],Materials[Price per m2])</code></pre>
+
+<h2>Step 2: the frame opening and the moulding length</h2>
+<p>The frame is built around the mat, not the artwork. Add two borders to each side, then work out the moulding:</p>
+<pre><code>W:       =[@[Art W]]+2*[@Mat]
+H:       =[@[Art H]]+2*[@Mat]
+Metres:  =(2*([@W]+[@H])+8*[@Moulding])/100*(1+Waste)</code></pre>
+<p>The opening is 52 &times; 62 cm and the perimeter 228 cm. Each side of the frame is cut with a 45&deg; mitre at both ends, so the outer edge of every side is longer than the opening by two moulding widths. Four sides make <strong>8 &times; the moulding width</strong>: 8 &times; 4 = 32 cm. The frame needs 260 cm, or 2.60 m, and with 10% for saw kerfs, a bad corner and short offcuts, <strong>2.86 m</strong>. At 18.00 a metre that is <strong>51.48 of moulding</strong>. Leaving out the mitre allowance would under-cost a wide moulding badly: on a 10 cm profile it is 80 cm per frame.</p>
+
+<h2>Step 3: mat, glazing and backing by area</h2>
+<pre><code>Area:     =[@W]*[@H]/10000
+Mat cost: =IF([@Mat]>0,[@Area]*MatM2,0)
+Glazing:  =[@Area]*[@[Glazing per m2]]
+Backing:  =[@Area]*BackingM2</code></pre>
+<p>The opening is <strong>0.3224 m²</strong>. Mat board at 30.00 is 9.67, standard glass at 40.00 is 12.90 and backing at 12.00 is 3.87. Add 5.00 of hangers, wire, tape and bumpers and the <strong>material cost is 82.92</strong>. Mat and glass come in full sheets, so if you rarely reuse offcuts, put a small waste % on these too, or price them from the share of a sheet each frame uses.</p>
+
+<h2>Step 4: labour, cost and price</h2>
+<pre><code>Labour: =[@Minutes]/60*Rate
+Cost:   =[@Materials]+[@Labour]
+Price:  =ROUND([@Cost]/(1-Margin),2)</code></pre>
+<p>Cutting the mat, cutting and joining the moulding, cleaning the glass, mounting and fitting take about 45 minutes, which at 60.00 an hour is <strong>45.00 of labour</strong>. The total cost is <strong>127.92</strong>. At a 50% margin the <strong>frame price is 255.83</strong>, and the margin is 127.92. Many framing price charts use a markup instead. A 50% markup on the same cost is 191.88, which is only a 33.33% margin. Both are fine if you know which one you are using; more on this in <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>.</p>
+
+<h2>Step 5: glass upgrades and no-mat frames</h2>
+<p>Glass upgrades are worth quoting side by side. Swap standard glass for non-reflective at 90.00 per m² and the glazing goes from 12.90 to 29.02; at the same 50% margin the price moves from 255.83 to <strong>288.07</strong>. UV-filtering glass costs more again, and for valuable work or prints that fade it is a fair upsell, as long as the customer sees the difference in one line. A frame without a mat changes more than the mat line. The 40 &times; 50 cm print framed tight needs 2.12 m of moulding (2.33 m with waste), a smaller glass and backing, and costs 102.38, for a price of 204.75. Smaller jobs carry the same labour, so labour is a bigger share of the price.</p>
+
+<h2>Step 6: an orders log</h2>
+<p>Add Date, Customer, Artwork, Code, Status (Quoted, Approved, Ordered, In work, Ready, Collected), Deposit and Due date. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of margin by moulding code shows which profiles earn the most, and <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> of metres by code and month tells you which lengths to keep in stock.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Measuring the artwork, not the mat.</strong> The moulding goes around the mat.</li>
+<li><strong>Using the perimeter only.</strong> The mitres need 8 moulding widths more.</li>
+<li><strong>Mixing up markup and margin.</strong> Label the cell and use one rule.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate moulding length in Excel?</h3>
+<p>=(2*([@W]+[@H])+8*[@Moulding])/100*(1+Waste), with sizes in cm. A 52 x 62 cm opening with 4 cm moulding needs 2.60 m, or 2.86 m with 10% waste.</p>
+<h3>How do I price glass and mat board for a frame?</h3>
+<p>Multiply the opening area in m² by the price per m². A 52 x 62 cm opening is 0.3224 m², so mat board at 30.00 is 9.67 and standard glass at 40.00 is 12.90.</p>
+<h3>Should framers use markup or margin?</h3>
+<p>Either works if you are clear which. A 50% margin on a 127.92 cost is 255.83; a 50% markup is only 191.88, a 33.33% margin. Use =Cost/(1-Margin) for a margin.</p>
+<h3>How do I quote frames quickly from a moulding list?</h3>
+<p>Keep a Mouldings table with code, width and price per metre, then use XLOOKUP on the code in each order row so the width and price fill in for you.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one frame, use the free <a href="../tools/picture-frame-price-moulding-mat-glazing-calculator.html">Picture Frame Price Calculator</a>. To keep orders, moulding stock and quotes in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="framing">Picture Framing Shop Orders, Moulding &amp; Quote Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The sizes, moulding and material prices, labour time and margin are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-print-sign-jobs-track-production-excel.html">how to price print and sign jobs in Excel</a>, <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, <a href="how-to-track-photography-clients-bookings-excel.html">how to track photography clients and bookings in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

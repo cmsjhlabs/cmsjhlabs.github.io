@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Guitar Repair Jobs and Track Bench Hours in Excel</title>
+<meta name="description" content="Price guitar repairs in Excel from quoted bench hours, parts markup, minimum charge and rush fees, then track actual hours and revenue per bench hour.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-guitar-repair-jobs-track-bench-hours-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Guitar Repair Jobs and Track Bench Hours in Excel | JH Labs">
+<meta property="og:description" content="Price guitar repairs in Excel from quoted bench hours, parts markup, minimum charge and rush fees, then track actual hours and revenue per bench hour.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-guitar-repair-jobs-track-bench-hours-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Guitar Repair Jobs and Track Bench Hours in Excel",
+ "description": "Price guitar repairs in Excel from quoted bench hours, parts markup, minimum charge and rush fees, then track actual hours and revenue per bench hour.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-guitar-repair-jobs-track-bench-hours-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate a guitar repair price in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@[Quoted hours]]*Rate+[@Parts]*(1+PartsMarkup), wrapped in MAX with your minimum charge. A 1.5 hour setup at 70.00 with 20.00 of parts at 50% markup is 135.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track revenue per bench hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=([@Price]-[@Parts])/[@[Actual hours]]. The 135.00 setup that took 2 hours earned 57.50 per bench hour after 20.00 of parts, against 76.67 if it had run to the quote."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find which repairs run over quote?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add =[@[Actual hours]]-[@[Quoted hours]] to each job, then AVERAGEIFS it by job type. If setups average 0.5 hours over, raise the quoted hours or the setup price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should a guitar repair job have been priced at?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Target*[@[Actual hours]]+[@Parts]. At 80.00 per bench hour, 2 actual hours and 20.00 of parts, the setup needed 180.00, not 135.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Guitar Repair Jobs and Track Bench Hours in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Most guitar repair shops quote by the job: a setup, a fret level, a refret, a nut. The quote is built from the bench hours you expect it to take, and the customer pays that price whether the job runs long or short. That makes the real number to watch your revenue per actual bench hour. A setup that hides a stubborn truss rod, or a refret where the fretboard chips, quietly drops your hourly rate, and unless you log the actual time you never see it. This tutorial builds a quote formula and a job log in Excel that show both.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/guitar-repair-job-price-bench-hour-calculator.html">Guitar Repair Job Price and Bench Hour Calculator</a> works out the job price, parts margin, revenue per bench hour and the price you needed, from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A standard setup on an electric guitar, with a fresh set of strings and a saddle shim:</p>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Job type</td><td>Setup (action, relief, intonation)</td></tr>
+<tr><td>Quoted bench hours</td><td>1.5</td></tr>
+<tr><td>Actual bench hours</td><td>2</td></tr>
+<tr><td>Hourly bench rate</td><td>70.00</td></tr>
+<tr><td>Parts cost</td><td>20.00</td></tr>
+<tr><td>Parts markup</td><td>50%</td></tr>
+<tr><td>Minimum charge</td><td>60.00</td></tr>
+<tr><td>Rush surcharge</td><td>none (25% when asked)</td></tr>
+<tr><td>Target revenue per bench hour</td><td>80.00</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a job types sheet with quoted hours</h2>
+<p>Start with a small JobTypes <a href="excel-tables-ctrl-t-structured-references.html">table</a>: Job type and Quoted hours. Typical entries are a setup at 1.5 hours, a nut or saddle at 1.5, a wiring repair at 1, a fret level and crown at 3, a full refret at 8 and a neck reset at 10. These are your own numbers, not an industry standard, and the job log will tell you whether they are right. Keep the rate, markup, minimum charge and target on a Settings sheet as named cells (Rate, PartsMarkup, MinCharge, Target).</p>
+<p>On the Jobs table, a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Job type keeps the names consistent, and the quoted hours come in with a lookup you can still overwrite for an unusual instrument:</p>
+<pre><code>Quoted hours: =XLOOKUP([@[Job type]],JobTypes[Job type],JobTypes[Quoted hours])</code></pre>
+
+<h2>Step 2: labour, parts and the minimum charge</h2>
+<pre><code>Labour:      =[@[Quoted hours]]*Rate
+Parts price: =[@Parts]*(1+PartsMarkup)
+Subtotal:    =MAX([@Labour]+[@[Parts price]],MinCharge)</code></pre>
+<p>The setup is 1.5 &times; 70.00 = <strong>105.00 of labour</strong>. The strings and shim cost 20.00 and are sold at <strong>30.00</strong>, a parts margin of 10.00. Together that is 135.00, comfortably above the 60.00 minimum. The minimum earns its keep on small jobs: a half-hour output jack repair with no parts is only 35.00 at the hourly rate, and the MAX lifts it to 60.00. Every job carries a ticket, a bench clean-down, a play test and a conversation at the counter, and the minimum is how those get paid for.</p>
+<p>A parts markup is normal. You carry stock, order the odd part, and stand behind it if a pot crackles a month later. Keep the markup as one named cell so you can change it in one place.</p>
+
+<h2>Step 3: rush jobs</h2>
+<pre><code>Rush:      =[@Subtotal]*IF([@Rush]="Yes",RushPct,0)
+Job price: =ROUND([@Subtotal]+[@Rush],2)</code></pre>
+<p>Without a rush the <strong>job price is 135.00</strong>. If a player needs the guitar for a gig tomorrow and the job jumps the queue, a 25% surcharge adds 33.75 for a price of <strong>168.75</strong>. That covers the cost of moving other jobs back, the after-hours bench time, or both. Write the surcharge on the ticket before you start, not on the invoice.</p>
+
+<h2>Step 4: actual hours and revenue per bench hour</h2>
+<p>This is the column most shops leave out. When the job is finished, log the actual bench hours, then work out what each hour earned once the parts are paid for:</p>
+<pre><code>Hours over:   =[@[Actual hours]]-[@[Quoted hours]]
+Per bench hr: =([@[Job price]]-[@Parts])/[@[Actual hours]]
+Price needed: =Target*[@[Actual hours]]+[@Parts]</code></pre>
+<p>The neck needed more relief work than expected and the setup took <strong>2 hours</strong>, 0.5 hours over the quote. The job brought in 135.00, less 20.00 of parts is 115.00, which over 2 hours is <strong>57.50 per bench hour</strong>. Had it run to the quote it would have been 76.67. To earn 80.00 per bench hour on this job the price needed to be <strong>180.00</strong>, 45.00 more. With the rush surcharge the same job would have earned 74.38 per bench hour.</p>
+<p>Taking the parts cost off first matters. A refret with 25.00 of fret wire looks like a big ticket, but the money you earn for your bench time is the price less what you paid for the parts.</p>
+
+<h2>Step 5: which job types run over</h2>
+<p>After a month or two, summarise by job type on a Summary sheet. <a href="sumifs-countifs-multiple-criteria-examples.html">AVERAGEIFS and SUMIFS</a> do it in one formula each:</p>
+<pre><code>Avg hours over: =AVERAGEIFS(Jobs[Hours over],Jobs[Job type],[@[Job type]])
+Per bench hr:   =(SUMIFS(Jobs[Job price],Jobs[Job type],[@[Job type]])
+                 -SUMIFS(Jobs[Parts],Jobs[Job type],[@[Job type]]))
+                 /SUMIFS(Jobs[Actual hours],Jobs[Job type],[@[Job type]])</code></pre>
+<p>Suppose setups average 0.5 hours over across twenty jobs. That is the signal to raise the quoted hours to 2, or the setup price to cover it, rather than hoping the next one goes faster. Take a full refret quoted at 8 hours that took 9.5 hours with 25.00 of parts: the price at quoted hours is 597.50, but it earned only 60.26 per bench hour, and at 80.00 per hour it needed 785.00. Refrets often hide this kind of overrun, because every fretboard is different. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of revenue per bench hour by job type shows at a glance which work pays and which needs a new price. <a href="excel-conditional-formatting-formula-rules.html">Conditional formatting</a> on the Hours over column, red when above 0.5, makes the overruns jump out in the log.</p>
+
+<h2>Step 6: a workshop log that runs the shop</h2>
+<p>Add Date in, Customer, Instrument, Job type, Status (Waiting, On bench, Waiting on parts, Ready, Collected) and Date out. Two extra columns help: a parts-on-order flag, so you can see which instruments are stuck, and a days-in-shop count, =IF([@[Date out]]="",TODAY(),[@[Date out]])-[@[Date in]], so nothing sits on the wall for a month. Filtering on Status = Ready gives your call list for the day.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Not logging actual hours.</strong> Without them you only ever see the quoted rate.</li>
+<li><strong>Counting parts as earnings.</strong> Take the parts cost off before dividing by hours.</li>
+<li><strong>No minimum charge.</strong> Small jobs at the hourly rate rarely cover the counter time.</li>
+<li><strong>Fixing the price but not the hours.</strong> If a job type always runs over, change the quoted hours on the JobTypes sheet.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate a guitar repair price in Excel?</h3>
+<p>=[@[Quoted hours]]*Rate+[@Parts]*(1+PartsMarkup), wrapped in MAX with your minimum charge. A 1.5 hour setup at 70.00 with 20.00 of parts at 50% markup is 135.00.</p>
+<h3>How do I track revenue per bench hour?</h3>
+<p>=([@Price]-[@Parts])/[@[Actual hours]]. The 135.00 setup that took 2 hours earned 57.50 per bench hour after 20.00 of parts, against 76.67 if it had run to the quote.</p>
+<h3>How do I find which repairs run over quote?</h3>
+<p>Add =[@[Actual hours]]-[@[Quoted hours]] to each job, then AVERAGEIFS it by job type. If setups average 0.5 hours over, raise the quoted hours or the setup price.</p>
+<h3>What should a guitar repair job have been priced at?</h3>
+<p>=Target*[@[Actual hours]]+[@Parts]. At 80.00 per bench hour, 2 actual hours and 20.00 of parts, the setup needed 180.00, not 135.00.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one job, use the free <a href="../tools/guitar-repair-job-price-bench-hour-calculator.html">Guitar Repair Job Price and Bench Hour Calculator</a>. To keep jobs, parts and bench time in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="guitar">Guitar Repair &amp; Setup Workshop Jobs, Parts &amp; Bench Time Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The job types, hours, rates and parts costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-bike-repair-jobs-parts-mechanic-hours-excel.html">how to track bike repair jobs, parts and mechanic hours in Excel</a>, <a href="how-to-price-appliance-repairs-track-parts-warranty-claims-excel.html">how to price appliance repairs in Excel</a>, <a href="how-to-manage-piano-tuning-clients-reminders-profit-excel.html">how to manage piano tuning clients in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

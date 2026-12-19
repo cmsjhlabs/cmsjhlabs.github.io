@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Leather Goods from Hide Usage in Excel</title>
+<meta name="description" content="Cost leather goods in Excel: hide cost per sq ft or dm², cutting yield, leather per product, hardware, labour, wholesale and retail prices, products per hide.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-leather-goods-from-hide-usage-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Leather Goods from Hide Usage in Excel | JH Labs">
+<meta property="og:description" content="Cost leather goods in Excel: hide cost per sq ft or dm², cutting yield, leather per product, hardware, labour, wholesale and retail prices, products per hide.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-leather-goods-from-hide-usage-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Leather Goods from Hide Usage in Excel",
+ "description": "Cost leather goods in Excel: hide cost per sq ft or dm², cutting yield, leather per product, hardware, labour, wholesale and retail prices, products per hide.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-leather-goods-from-hide-usage-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate leather cost per product in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Pattern]/[@Yield]*[@[Cost per sq ft]]. A 1.5 sq ft pattern at 75% yield from a hide costing 8.00 per sq ft is 2 sq ft, or 16.00 of leather."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I convert square feet to square decimetres?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply by 9.290304. A 20 sq ft hide is 185.8 dm², and 8.00 per sq ft is about 0.86 per dm²; =CONVERT(1,\"ft2\",\"m2\")*100 gives the same factor."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many products can I cut from one hide?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDDOWN(HideArea*Yield/[@Pattern],0). A 20 sq ft hide at 75% yield and a 1.5 sq ft pattern makes 10 products; at 60% yield it makes 8."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What wholesale and retail multipliers should I use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Many makers start at 2 x cost for wholesale and 2 x wholesale for retail. On a 58.85 cost that is 117.70 and 235.40; check the retail price against what similar goods sell for."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Leather Goods from Hide Usage in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Leather is bought by the hide but sold by the product, and the gap between the two is where costing goes wrong. A hide is never a clean rectangle: there are scars, a stretchy belly, a thin flank and the gaps between pattern pieces. If you cost a product from its pattern area alone, you under-cost every one. This tutorial builds a hide-to-product costing in Excel: cost per square foot, the leather a product really uses at your cutting yield, the full cost with hardware and labour, wholesale and retail prices, and how many products one hide makes.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/leather-product-cost-hide-usage-calculator.html">Leather Product Cost from Hide Usage Calculator</a> works out leather cost per product, total cost, wholesale and retail prices and products per hide from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A small crossbody bag cut from a vegetable-tanned side:</p>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Hide</td><td>20 sq ft at 160.00</td></tr>
+<tr><td>Pattern area per bag</td><td>1.5 sq ft</td></tr>
+<tr><td>Cutting yield</td><td>75%</td></tr>
+<tr><td>Hardware</td><td>6.00</td></tr>
+<tr><td>Thread</td><td>0.50</td></tr>
+<tr><td>Edge paint, dye and finish</td><td>1.00</td></tr>
+<tr><td>Labour</td><td>60 minutes at 30.00 an hour</td></tr>
+<tr><td>Overhead</td><td>10%</td></tr>
+<tr><td>Multipliers</td><td>2 &times; cost wholesale, 2 &times; wholesale retail</td></tr>
+<tr><td>Direct sales fee</td><td>10%</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a hides sheet and cost per square foot</h2>
+<p>Log every hide you buy on a Hides <a href="excel-tables-ctrl-t-structured-references.html">table</a>: Hide ID, Date, Supplier, Type, Thickness, Area and Cost. The cost per square foot is one formula:</p>
+<pre><code>Cost per sq ft: =[@Cost]/[@Area]
+Cost per dm2:   =[@[Cost per sq ft]]/9.290304</code></pre>
+<p>The example hide is <strong>8.00 per sq ft</strong>. Suppliers in different regions sell by square foot or square decimetre; 1 sq ft is 9.290304 dm², so 8.00 per sq ft is about <strong>0.86 per dm²</strong>. Pick one unit for the whole workbook and convert at the door. The area stamped on a hide is measured by machine and includes holes and edges, which is one more reason the yield in the next step matters.</p>
+
+<h2>Step 2: cutting yield and leather per product</h2>
+<p>Your pattern area is the total area of the pieces for one product. The cutting yield is the share of a hide that ends up in pieces. Divide one by the other:</p>
+<pre><code>Leather used: =[@Pattern]/[@Yield]
+Leather cost: =[@[Leather used]]*XLOOKUP([@Hide],Hides[Hide ID],Hides[Cost per sq ft])</code></pre>
+<p>The 1.5 sq ft bag at 75% yield uses <strong>2 sq ft of hide</strong>, so the <strong>leather cost is 16.00</strong>, not the 12.00 a pattern-only sum would give. Yield is worth measuring rather than guessing. When you finish cutting a hide, count what you got from it: if a 20 sq ft side gave you 10 bags at 1.5 sq ft, that is 15 sq ft used, a 75% yield. Small goods such as card holders can be nested into the scraps of larger work, so your yield on them may be higher. Keep a Yield column per product. <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a> pulls in the right hide's cost.</p>
+
+<h2>Step 3: the full product cost</h2>
+<pre><code>Materials: =[@[Leather cost]]+[@Hardware]+[@Thread]+[@Edge]
+Labour:    =[@Minutes]/60*Rate
+Overhead:  =([@Materials]+[@Labour])*OverheadPct
+Cost:      =[@Materials]+[@Labour]+[@Overhead]</code></pre>
+<p>Hardware, thread and edge finish add 7.50, so materials are <strong>23.50</strong>. An hour of cutting, skiving, stitching and edge work at 30.00 is <strong>30.00 of labour</strong>. Overhead at 10% covers tools, blades, glue, electricity and the workshop, 5.35, so the <strong>total cost is 58.85</strong>. Leather is only about 27% of that cost; labour is the biggest line, which is common for hand-stitched goods.</p>
+
+<h2>Step 4: wholesale and retail prices</h2>
+<pre><code>Wholesale: =ROUND([@Cost]*WholesaleMult,2)
+Retail:    =ROUND([@Wholesale]*RetailMult,2)
+Profit W:  =[@Wholesale]-[@Cost]
+Profit D:  =[@Retail]*(1-Fee)-[@Cost]</code></pre>
+<p>At 2 &times; cost the <strong>wholesale price is 117.70</strong>, and at 2 &times; wholesale the <strong>retail price is 235.40</strong>. A shop order earns <strong>58.85 per bag</strong>. Sold direct, after a 10% fee of 23.54 for payment processing or a market stall, it earns <strong>153.01</strong>. Selling direct earns more per bag, but takes your time in photos, messages, posting and fairs, so a mix of both is common. Keeping retail at 2 &times; wholesale protects your stockists: if you sell direct for much less than the price shops are asked to charge, they will stop ordering. See <a href="how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list</a> for the line sheet.</p>
+
+<h2>Step 5: products per hide and when yield drops</h2>
+<pre><code>Per hide: =ROUNDDOWN([@Area]*[@Yield]/[@Pattern],0)</code></pre>
+<p>A 20 sq ft hide at 75% yield and a 1.5 sq ft pattern makes <strong>10 bags</strong>, a profit of 588.50 per hide at wholesale or 1,530.10 sold direct. Now suppose the next hide has more scarring and the yield drops to 60%. Each bag uses 2.5 sq ft, the leather cost is 20.00, the total cost rises to 63.25 and the hide makes only 8 bags. A yield column per hide on the Hides sheet, filled in after cutting, shows which suppliers and grades really cost less per product, not just per square foot. A cheaper hide with a poor yield can cost more per bag than a better one.</p>
+
+<h2>Step 6: an orders sheet</h2>
+<p>Add Date, Customer, Channel (Wholesale, Direct, Market), Product, Qty, Price and Status. <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> of profit by channel and month shows which channel pays, and a running total of hide area needed for open orders tells you when to buy the next hide.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing from pattern area.</strong> Divide by the yield.</li>
+<li><strong>Leaving out labour.</strong> It is usually the largest cost.</li>
+<li><strong>Retail below wholesale times your multiplier.</strong> It undercuts your stockists.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate leather cost per product in Excel?</h3>
+<p>=[@Pattern]/[@Yield]*[@[Cost per sq ft]]. A 1.5 sq ft pattern at 75% yield from a hide costing 8.00 per sq ft is 2 sq ft, or 16.00 of leather.</p>
+<h3>How do I convert square feet to square decimetres?</h3>
+<p>Multiply by 9.290304. A 20 sq ft hide is 185.8 dm², and 8.00 per sq ft is about 0.86 per dm²; =CONVERT(1,&quot;ft2&quot;,&quot;m2&quot;)*100 gives the same factor.</p>
+<h3>How many products can I cut from one hide?</h3>
+<p>=ROUNDDOWN(HideArea*Yield/[@Pattern],0). A 20 sq ft hide at 75% yield and a 1.5 sq ft pattern makes 10 products; at 60% yield it makes 8.</p>
+<h3>What wholesale and retail multipliers should I use?</h3>
+<p>Many makers start at 2 x cost for wholesale and 2 x wholesale for retail. On a 58.85 cost that is 117.70 and 235.40; check the retail price against what similar goods sell for.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one product, use the free <a href="../tools/leather-product-cost-hide-usage-calculator.html">Leather Product Cost from Hide Usage Calculator</a>. To keep hides, product costs and orders in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="leather">Leather Goods Maker Hide Usage, Product Costing &amp; Orders Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The hide size and price, pattern, yield, costs and multipliers are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-handmade-products-formula.html">how to price handmade products</a>, <a href="how-to-cost-handmade-jewellery-wholesale-retail-prices-excel.html">how to cost handmade jewellery in Excel</a>, <a href="how-to-quote-upholstery-jobs-fabric-metres-labour-excel.html">how to quote upholstery jobs in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin explained</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
