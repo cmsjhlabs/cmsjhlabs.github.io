@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Coaching Packages and Real Hourly Rate in Excel</title>
+<meta name="description" content="Price coaching packages in Excel: prep and admin time, discovery calls, payment plans, missed instalments, fees, real hourly rate and the price for a target.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-coaching-packages-track-real-hourly-rate-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Coaching Packages and Real Hourly Rate in Excel | JH Labs">
+<meta property="og:description" content="Price coaching packages in Excel: prep and admin time, discovery calls, payment plans, missed instalments, fees, real hourly rate and the price for a target.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-coaching-packages-track-real-hourly-rate-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Coaching Packages and Real Hourly Rate in Excel",
+ "description": "Price coaching packages in Excel: prep and admin time, discovery calls, payment plans, missed instalments, fees, real hourly rate and the price for a target.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-coaching-packages-track-real-hourly-rate-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I count the real hours in a coaching package in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Sessions*(SessionMin+Prep+Admin+FollowUp)/60+Calls*CallMin/60*(1-Renewal). With the example figures that is 10 + 0.9 = 10.9 hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include a payment plan surcharge and missed instalments?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Price*(1+PlanShare*Surcharge)-PlanShare*Price*(1+Surcharge)*Missed. Here 1,260.00 - 33.00 = 1,227.00 collected per package on average."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out my effective hourly rate as a coach?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Net/Hours, where Net is the money collected less fees. 1,190.19 / 10.9 = 109.19 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the package price for a target hourly rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Target*Hours/(Net/Price). For 150.00 an hour: 1,635.00 / 0.991825 = 1,648.48."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Coaching Packages and Real Hourly Rate in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A coaching package looks simple: a number of sessions for one price. The time it takes is not. Every session has prep before it, notes and scheduling after it and messages in between, and every new client took a few discovery calls to win. Payment plans add a surcharge but also bring the risk of instalments that never arrive, and card and platform fees take a slice of everything collected. This tutorial builds an Excel workbook that counts the real hours behind a package, works out what you keep after plans, missed payments and fees, and shows your effective hourly rate, the price needed for a target rate and your monthly revenue.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/coaching-package-price-hourly-rate-calculator.html">Coaching Package Price and Hourly Earnings Calculator</a> works out your real hours, net per package, effective hourly rate and the price needed from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Package</td><td>6 sessions of 60 minutes for 1,200.00</td></tr>
+<tr><td>Time around each session</td><td>15 minutes prep, 10 admin, 15 follow-up</td></tr>
+<tr><td>Payment plan</td><td>3 instalments, 10% surcharge, used by 50% of clients</td></tr>
+<tr><td>Late or missed instalments</td><td>5% of plan money never collected</td></tr>
+<tr><td>Card and platform fees</td><td>3%</td></tr>
+<tr><td>Discovery calls</td><td>3 calls of 30 minutes per new client won</td></tr>
+<tr><td>Renewals</td><td>40% of clients renew</td></tr>
+<tr><td>Target</td><td>150.00 an hour; 6 active clients on 3-month packages</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet and a Sessions log</h2>
+<p>Put the package settings in named cells: Sessions (6), SessionMin (60), Prep (15), Admin (10), FollowUp (15), Price (1,200.00), Instalments (3), PlanShare (50%), Surcharge (10%), Missed (5%), Fees (3%), Calls (3), CallMin (30), Renewal (40%) and Target (150.00). Then make a Sessions <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per session: Date, Client code, Package ID, Session no., Minutes on the call, Prep, Admin, Follow-up and Status (Done, Rescheduled, No-show). A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on Status keeps the entries consistent. The estimates in the settings are a starting point; once you have a month or two of logged sessions, replace them with your averages.</p>
+<pre><code>Total min: =[@Minutes]+[@Prep]+[@Admin]+[@[Follow-up]]
+Avg prep:  =AVERAGEIFS(Sessions[Prep],Sessions[Status],"Done")</code></pre>
+
+<h2>Step 2: the real hours behind a package</h2>
+<pre><code>Delivery h:  =Sessions*(SessionMin+Prep+Admin+FollowUp)/60
+Discovery h: =Calls*CallMin/60*(1-Renewal)
+Hours:       =[Delivery h]+[Discovery h]</code></pre>
+<p>Each session takes 60 + 15 + 10 + 15 = 100 minutes, so six sessions are <strong>10 hours</strong> of delivery. Winning a new client takes three 30-minute calls, or 1.5 hours, and that time includes the calls with people who never sign. A renewing client needs no new discovery, so with 40% renewing the average is 1.5 &times; 0.6 = <strong>0.9 hours</strong>. The package takes <strong>10.9 real hours</strong>, nearly twice the 6 hours on calls.</p>
+
+<h2>Step 3: payment plans and missed instalments</h2>
+<pre><code>Plan price:  =Price*(1+Surcharge)
+Instalment:  =ROUND([Plan price]/Instalments,2)
+Billed:      =Price*(1+PlanShare*Surcharge)
+Missed amt:  =PlanShare*[Plan price]*Missed</code></pre>
+<p>A client on the plan pays 1,200.00 &times; 1.10 = 1,320.00 in 3 instalments of <strong>440.00</strong>. With half of clients on the plan, the average billed per package is <strong>1,260.00</strong>, a 60.00 lift. But plans carry risk: if 5% of plan money ends up late beyond recovery or missed, that loses 0.5 &times; 1,320.00 &times; 5% = <strong>33.00</strong> per package on average. Track the real figure in an Instalments table with Due date, Amount, Paid date and Status, and use COUNTIFS to see the share that went unpaid. If you have no payment plan, set Instalments to 1 and the plan lines drop to zero.</p>
+
+<h2>Step 4: fees and net per package</h2>
+<pre><code>Collected: =[Billed]-[Missed amt]
+Fee amt:   =[Collected]*Fees
+Net:       =[Collected]-[Fee amt]</code></pre>
+<p>1,260.00 &minus; 33.00 = 1,227.00 collected, and 3% fees take <strong>36.81</strong>, leaving <strong>1,190.19 net</strong> per package. Fees apply to the money you actually receive, which is why they come after the missed instalments.</p>
+
+<h2>Step 5: your effective hourly rate</h2>
+<pre><code>Contact rate:   =Price/(Sessions*SessionMin/60)
+Effective rate: =[Net]/[Hours]</code></pre>
+<p>The price suggests 1,200.00 &divide; 6 = 200.00 an hour, but that only counts time on calls. Over the real 10.9 hours, 1,190.19 works out to an estimated <strong>109.19 an hour</strong>. The gap is mostly prep, admin and follow-up: cutting them from 40 to 25 minutes per session would save 1.5 hours a package and lift the rate to about 126.62. Templates for session notes and a standard follow-up message are often the quickest way to get there.</p>
+
+<h2>Step 6: the price needed for a target rate</h2>
+<pre><code>Keep share:   =[Net]/Price
+Price needed: =Target*[Hours]/[Keep share]</code></pre>
+<p>For 150.00 an hour you need 150.00 &times; 10.9 = 1,635.00 net. You keep 1,190.19 &divide; 1,200.00 = 99.18% of the price after plans, missed payments and fees, so the package needs to be about <strong>1,648.48</strong>. Alternatives are fewer minutes around each session, more renewals (which cut discovery time) or a higher plan surcharge. Try each in a copy of the Settings sheet to see which closes the gap with the least change, and round the result to a price that feels natural to clients.</p>
+
+<h2>Step 7: monthly revenue and a client summary</h2>
+<pre><code>Packages/mo: =ActiveClients/PackageMonths
+Revenue/mo:  =[Packages/mo]*[Net]
+Hours/mo:    =[Packages/mo]*[Hours]</code></pre>
+<p>With 6 active clients on 3-month packages, about 2 packages start or renew each month, bringing in roughly <strong>2,380.38 a month</strong> for 21.8 hours of work. On a Clients sheet, list each client with their package start date, sessions used (=COUNTIFS(Sessions[Client code],[@Code],Sessions[Status],"Done")), sessions left, instalments paid and a Renewed column. Use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a> to total minutes and payments by client, and a <a href="excel-conditional-formatting-formula-rules.html">conditional format</a> to flag clients with one session left, which is the natural time to talk about renewing. Comparing real minutes per client against the package average also shows which clients take far more follow-up than others.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only session time.</strong> Prep, admin and follow-up can add two-thirds again.</li>
+<li><strong>Ignoring discovery calls.</strong> They are unpaid hours that belong to the package.</li>
+<li><strong>Treating every instalment as collected.</strong> Track missed payments and price for them.</li>
+<li><strong>Taking fees off the full price.</strong> Fees apply to what is collected, including the surcharge.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I count the real hours in a coaching package in Excel?</h3>
+<p>=Sessions*(SessionMin+Prep+Admin+FollowUp)/60+Calls*CallMin/60*(1-Renewal). With the example figures that is 10 + 0.9 = 10.9 hours.</p>
+<h3>How do I include a payment plan surcharge and missed instalments?</h3>
+<p>=Price*(1+PlanShare*Surcharge)-PlanShare*Price*(1+Surcharge)*Missed. Here 1,260.00 - 33.00 = 1,227.00 collected per package on average.</p>
+<h3>How do I work out my effective hourly rate as a coach?</h3>
+<p>=Net/Hours, where Net is the money collected less fees. 1,190.19 / 10.9 = 109.19 an hour.</p>
+<h3>How do I find the package price for a target hourly rate?</h3>
+<p>=Target*Hours/(Net/Price). For 150.00 an hour: 1,635.00 / 0.991825 = 1,648.48.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on a package, use the free <a href="../tools/coaching-package-price-hourly-rate-calculator.html">Coaching Package Price and Hourly Earnings Calculator</a>. To track clients, packages, sessions and instalments in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="coach">Business &amp; Life Coach Clients, Packages &amp; Session Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, minutes and rates are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-client-session-packages-excel.html">how to track client session packages in Excel</a>, <a href="how-to-track-personal-training-clients-session-packages-excel.html">how to track personal training clients and packages in Excel</a>, <a href="freelance-income-tax-set-aside-excel.html">how much freelance income to set aside for tax in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
