@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Watch and Clock Servicing and Estimates in Excel</title>
+<meta name="description" content="Price watch and clock services in Excel from bench hours, parts markup, consumables and postage, then track estimate approvals, declined cost and intervals.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-watch-and-clock-servicing-estimates-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Watch and Clock Servicing and Estimates in Excel | JH Labs">
+<meta property="og:description" content="Price watch and clock services in Excel from bench hours, parts markup, consumables and postage, then track estimate approvals, declined cost and intervals.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-watch-and-clock-servicing-estimates-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Watch and Clock Servicing and Estimates in Excel",
+ "description": "Price watch and clock services in Excel from bench hours, parts markup, consumables and postage, then track estimate approvals, declined cost and intervals.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-watch-and-clock-servicing-estimates-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate a watch service price in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Hours]*Rate+[@Parts]*(1+PartsMarkup)+[@Consumables]+[@Postage]. A 3 hour mechanical service at 60.00 with 25.00 of parts at 40%, 8.00 of consumables and 12.00 of postage is 235.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track the estimate approval rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log every piece assessed with an Approved column of Yes or No, then =COUNTIFS(Jobs[Approved],\"Yes\")/COUNTA(Jobs[Approved]). Sixteen approved out of twenty is 80%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out what declined estimates cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=COUNTIFS(Jobs[Approved],\"No\")*(EstHours*Rate-EstFee). Four declined estimates at 0.75 hours, 60.00 an hour and a 20.00 fee cost 100.00 a month, about 6.25 per approved service."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track when a watch is due for its next service?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Store the service date and an interval in months for each piece, then =EDATE([@[Service date]],[@[Interval months]]). A watch serviced on 1 March 2026 with a 60 month interval is due on 1 March 2031."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Watch and Clock Servicing and Estimates in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A watch or clock service is quoted before the work starts. The piece comes in, you open it, look at the movement, and send the customer an estimate. Some say yes and the job goes on the bench. Some say no, and the time you spent opening and assessing the piece goes home with it. Pricing a service well means covering three things: the bench hours, the parts and consumables, and the estimates that are never approved. This tutorial builds a price formula and a job log in Excel that show all three.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/watch-clock-service-price-calculator.html">Watch and Clock Service Price Calculator</a> works out the service price, parts margin, revenue per bench hour, monthly revenue and the cost of declined estimates from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A full service on a mechanical wristwatch, sent back to the customer by insured post:</p>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Service type</td><td>Full service, mechanical watch</td></tr>
+<tr><td>Bench hours</td><td>3</td></tr>
+<tr><td>Hourly bench rate</td><td>60.00</td></tr>
+<tr><td>Parts cost (mainspring, gaskets)</td><td>25.00</td></tr>
+<tr><td>Parts markup</td><td>40%</td></tr>
+<tr><td>Cleaning and ultrasonic consumables</td><td>8.00</td></tr>
+<tr><td>Postage and insurance</td><td>12.00</td></tr>
+<tr><td>Estimate fee (waived if approved)</td><td>20.00</td></tr>
+<tr><td>Hours to assess and quote</td><td>0.75</td></tr>
+<tr><td>Approval rate</td><td>80%</td></tr>
+<tr><td>Pieces assessed per month</td><td>20</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a services sheet and a settings sheet</h2>
+<p>Start with a small Services <a href="excel-tables-ctrl-t-structured-references.html">table</a>: Service type and Bench hours. Typical entries are a full mechanical service at 3 hours, a quartz movement service at 1.5, a battery with new seals and a water test at 0.5, a mantel clock overhaul at 6 and a longcase movement overhaul at 10. These are your own numbers, not an industry standard. Put the rate, parts markup, estimate fee and estimate hours on a Settings sheet as named cells (Rate, PartsMarkup, EstFee, EstHours).</p>
+<p>On the Jobs table, a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Service type keeps the names consistent, and the hours come in with a lookup you can overwrite for an unusual piece:</p>
+<pre><code>Hours: =XLOOKUP([@[Service type]],Services[Service type],Services[Bench hours])</code></pre>
+
+<h2>Step 2: the service price</h2>
+<pre><code>Labour:      =[@Hours]*Rate
+Parts price: =[@Parts]*(1+PartsMarkup)
+Price:       =ROUND([@Labour]+[@[Parts price]]+[@Consumables]+[@Postage],2)</code></pre>
+<p>Three hours at 60.00 is <strong>180.00 of labour</strong>. The mainspring and gaskets cost 25.00 and are sold at <strong>35.00</strong>, a parts margin of 10.00. Cleaning fluid, oils and the ultrasonic bath add 8.00, and insured postage back to the customer adds 12.00, so the <strong>service price is 235.00</strong>.</p>
+<p>Consumables are easy to forget because no single job uses much, but cleaning solutions, rinses, oils and greases, pegwood and polishing cloths are bought in bulk and used on every movement. Divide a month of consumables spend by the number of services to get a per-job figure. Postage and insurance belong in the price whenever the piece travels; for a valuable watch the insured postage can be more than the parts.</p>
+
+<h2>Step 3: revenue per bench hour</h2>
+<p>If the estimate fee is waived when the customer goes ahead, the assessment time becomes part of the service. So the approved job pays for both:</p>
+<pre><code>Net:      =[@Price]-[@Parts]-[@Consumables]-[@Postage]
+Per hour: =[@Net]/([@Hours]+EstHours)</code></pre>
+<p>The service earns 235.00 less 45.00 of parts, consumables and postage, which is 190.00. Over 3 bench hours plus 0.75 hours of assessment that is <strong>50.67 per bench hour</strong>, not the 60.00 you might assume from the rate. The gap is the waived estimate. If you charge the estimate on top, add the fee to the price instead.</p>
+
+<h2>Step 4: approvals and monthly revenue</h2>
+<p>Log every piece you assess, approved or not. Add an Approved column (Yes or No) and use <a href="sumifs-countifs-multiple-criteria-examples.html">COUNTIFS and SUMIFS</a> for the month:</p>
+<pre><code>Approval rate:   =COUNTIFS(Jobs[Approved],"Yes")/COUNTA(Jobs[Approved])
+Monthly revenue: =SUMIFS(Jobs[Price],Jobs[Approved],"Yes")
+                 +COUNTIFS(Jobs[Approved],"No")*EstFee</code></pre>
+<p>With 20 pieces assessed and 16 approved, the <strong>approval rate is 80%</strong>. Sixteen services at 235.00 is 3,760.00, and the four declined pieces each paid the 20.00 estimate fee, so <strong>monthly revenue is 3,840.00</strong>. After parts, consumables and postage that is 3,120.00 over 63 bench hours (16 &times; 3.75 plus 4 &times; 0.75), or <strong>49.52 per bench hour</strong> across the month.</p>
+
+<h2>Step 5: what declined estimates cost</h2>
+<pre><code>Short per estimate: =EstHours*Rate-EstFee
+Monthly cost:       =COUNTIFS(Jobs[Approved],"No")*(EstHours*Rate-EstFee)
+Per approved job:   =[Monthly cost]/COUNTIFS(Jobs[Approved],"Yes")</code></pre>
+<p>An estimate takes 0.75 hours, worth 45.00 at your rate, and the fee brings in 20.00, so each declined estimate is <strong>25.00 short</strong>. Four of them is <strong>100.00 a month</strong>. Spread over the 16 approved services, that is 6.25 a job, so a price of 241.25 would cover it. If the approval rate drops to 60%, the month becomes 12 services and 8 fees: revenue falls to 2,980.00, the declined estimates cost 200.00, and the blended rate falls to 47.84 per bench hour.</p>
+<p>There are three levers. Raise the estimate fee closer to the time it takes. Shorten the assessment with a checklist. Or track why estimates are declined (price, sentimental value, a cheaper replacement) with a Reason column, and a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of reasons by service type will show which quotes customers turn down most.</p>
+
+<h2>Step 6: service intervals and reminders</h2>
+<p>Watches and clocks come back. A mechanical watch is often serviced every few years, a clock movement less often. Store the service date and an interval in months on each approved job, and the next due date is one formula:</p>
+<pre><code>Next due: =EDATE([@[Service date]],[@[Interval months]])
+Due soon: =AND([@[Next due]]>=TODAY(),[@[Next due]]<=TODAY()+60)</code></pre>
+<p>A watch serviced on 1 March 2026 with a 60 month interval is next due on 1 March 2031. <a href="excel-conditional-formatting-formula-rules.html">Conditional formatting</a> on Due soon highlights the customers to contact this month. Returning customers approve estimates more often, which is one of the cheapest ways to lift the approval rate.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Only logging approved jobs.</strong> Without the declined pieces you never see the approval rate or the unpaid assessment time.</li>
+<li><strong>Leaving out consumables.</strong> Small per job, but real across a month of services.</li>
+<li><strong>Forgetting postage and insurance.</strong> For sent-back pieces it belongs on the estimate.</li>
+<li><strong>Using the rate as the earnings.</strong> Divide by bench hours plus assessment hours, after parts and costs.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate a watch service price in Excel?</h3>
+<p>=[@Hours]*Rate+[@Parts]*(1+PartsMarkup)+[@Consumables]+[@Postage]. A 3 hour mechanical service at 60.00 with 25.00 of parts at 40%, 8.00 of consumables and 12.00 of postage is 235.00.</p>
+<h3>How do I track the estimate approval rate?</h3>
+<p>Log every piece assessed with an Approved column of Yes or No, then =COUNTIFS(Jobs[Approved],&quot;Yes&quot;)/COUNTA(Jobs[Approved]). Sixteen approved out of twenty is 80%.</p>
+<h3>How do I work out what declined estimates cost?</h3>
+<p>=COUNTIFS(Jobs[Approved],&quot;No&quot;)*(EstHours*Rate-EstFee). Four declined estimates at 0.75 hours, 60.00 an hour and a 20.00 fee cost 100.00 a month, about 6.25 per approved service.</p>
+<h3>How do I track when a watch is due for its next service?</h3>
+<p>Store the service date and an interval in months for each piece, then =EDATE([@[Service date]],[@[Interval months]]). A watch serviced on 1 March 2026 with a 60 month interval is due on 1 March 2031.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one service, use the free <a href="../tools/watch-clock-service-price-calculator.html">Watch and Clock Service Price Calculator</a>. To keep jobs, parts and service intervals in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="watchrep">Watch &amp; Clock Repair Workshop Jobs, Parts &amp; Service Intervals Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The service types, hours, rates and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-guitar-repair-jobs-track-bench-hours-excel.html">how to price guitar repair jobs and track bench hours in Excel</a>, <a href="how-to-cost-handmade-jewellery-wholesale-retail-prices-excel.html">how to cost handmade jewellery in Excel</a>, <a href="how-to-price-appliance-repairs-track-parts-warranty-claims-excel.html">how to price appliance repairs in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

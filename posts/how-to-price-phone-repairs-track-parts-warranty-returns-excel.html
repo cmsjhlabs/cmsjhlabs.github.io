@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Phone Repairs and Track Warranty Returns in Excel</title>
+<meta name="description" content="Price phone and tablet repairs in Excel from part cost, shipping, bench minutes, card fee and target margin, then add warranty returns and track suppliers.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-phone-repairs-track-parts-warranty-returns-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Phone Repairs and Track Warranty Returns in Excel | JH Labs">
+<meta property="og:description" content="Price phone and tablet repairs in Excel from part cost, shipping, bench minutes, card fee and target margin, then add warranty returns and track suppliers.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-phone-repairs-track-parts-warranty-returns-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Phone Repairs and Track Warranty Returns in Excel",
+ "description": "Price phone and tablet repairs in Excel from part cost, shipping, bench minutes, card fee and target margin, then add warranty returns and track suppliers.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-phone-repairs-track-parts-warranty-returns-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate a phone repair price in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUND(([@Part]+[@Shipping]+[@Minutes]/60*Rate)/(1-CardFee-Target),2). A 60.00 screen, 5.00 shipping and 45 minutes at 40.00 with a 2% card fee and 35% target margin is 150.79."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include warranty returns in the price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add the expected warranty cost, return rate times cost per return, to the cost before dividing. At 5% and 85.00 per return that is 4.25, and the price for a 35% margin becomes 157.54."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track the warranty return rate by part supplier?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=COUNTIFS(Tickets[Supplier],[@Supplier],Tickets[Returned],\"Yes\")/COUNTIFS(Tickets[Supplier],[@Supplier]). If one supplier's screens come back at 15% and another's at 5%, the cheaper part may cost more."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What margin per bench hour does a phone repair make?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=([@Price]-[@Price]*CardFee-[@Direct]-[@Warranty])/([@Minutes]/60). A 150.00 screen repair with a 95.00 direct cost and 4.25 of expected warranty makes 47.75 over 45 minutes, 63.67 per bench hour."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Phone Repairs and Track Warranty Returns in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Phone and tablet repair prices are usually set by looking at what other shops charge, then hoping the parts and time fit underneath. The trouble is that a repair has costs that do not show up on the ticket: the shipping on each part from the supplier, the card fee on the payment, and the screens and batteries that come back under warranty and have to be done again for free. This tutorial builds a price formula and a ticket log in Excel that put all of them in, so you can see the margin you really make on each repair.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/phone-tablet-repair-price-warranty-cost-calculator.html">Phone and Tablet Repair Price and Warranty Cost Calculator</a> works out the repair price, the margin before and after warranty, the margin per bench hour and the price for your target margin, from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A phone screen replacement, paid by card, with a warranty on the part and the work:</p>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Repair type</td><td>Phone screen replacement</td></tr>
+<tr><td>Part cost</td><td>60.00</td></tr>
+<tr><td>Supplier shipping per part</td><td>5.00</td></tr>
+<tr><td>Bench minutes</td><td>45</td></tr>
+<tr><td>Technician rate per hour</td><td>40.00</td></tr>
+<tr><td>Your repair price</td><td>150.00</td></tr>
+<tr><td>Card fee</td><td>2%</td></tr>
+<tr><td>Target margin</td><td>35%</td></tr>
+<tr><td>Warranty return rate</td><td>5%</td></tr>
+<tr><td>Cost per return</td><td>65.00 part + 30 minutes</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: repair types and settings</h2>
+<p>Start with a RepairTypes <a href="excel-tables-ctrl-t-structured-references.html">table</a>: Repair type, Part cost and Bench minutes. Typical entries are a phone screen at 60.00 and 45 minutes, a battery at 20.00 and 25 minutes, a charging port at 12.00 and 40 minutes, back glass at 25.00 and 60 minutes and a tablet screen at 80.00 and 75 minutes. Your part costs depend on your suppliers and the model, so keep this table up to date. Put the technician rate, card fee and target margin on a Settings sheet as named cells (Rate, CardFee, Target).</p>
+<p>On the Tickets table, a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Repair type keeps the names consistent, and lookups bring in the defaults you can overwrite per ticket:</p>
+<pre><code>Part:    =XLOOKUP([@[Repair type]],RepairTypes[Repair type],RepairTypes[Part cost])
+Minutes: =XLOOKUP([@[Repair type]],RepairTypes[Repair type],RepairTypes[Bench minutes])</code></pre>
+
+<h2>Step 2: direct cost per repair</h2>
+<pre><code>Labour: =[@Minutes]/60*Rate
+Direct: =[@Part]+[@Shipping]+[@Labour]</code></pre>
+<p>The screen costs 60.00 and the supplier charges 5.00 to ship it. The repair takes 45 minutes at 40.00 an hour, which is 30.00 of labour. The <strong>direct cost is 95.00</strong>. Shipping is worth its own column: when you order parts one at a time for each job, it can add 5 to 10% to the part cost, and bulk orders bring it down.</p>
+<p>Cost the labour even if you do the repairs yourself. Your time has a value, and costing it means the margin is what the shop makes on top of paying for the work.</p>
+
+<h2>Step 3: card fee and margin</h2>
+<pre><code>Card fee:   =[@Price]*CardFee
+Margin:     =[@Price]-[@[Card fee]]-[@Direct]
+Margin %:   =[@Margin]/[@Price]</code></pre>
+<p>At 150.00 the 2% card fee is 3.00, so the <strong>margin is 52.00</strong>, or 34.67%. That looks close to a 35% target, but it does not yet count the repairs that come back.</p>
+
+<h2>Step 4: expected warranty cost</h2>
+<p>Every repair carries a small share of the returns. Work out the cost of one return, then spread it by the return rate:</p>
+<pre><code>Cost per return: =ReturnPart+ReturnMinutes/60*Rate
+Warranty:        =ReturnRate*[Cost per return]
+After warranty:  =[@Margin]-[@Warranty]</code></pre>
+<p>A returned screen needs a new 65.00 part (with shipping) and 30 minutes of bench time, 20.00, so a <strong>return costs 85.00</strong>. With 5% of screens coming back, each repair carries <strong>4.25</strong> of expected warranty cost. The <strong>margin after warranty is 47.75</strong>, or 31.83%, and over 45 minutes of bench time that is <strong>63.67 per bench hour</strong>.</p>
+<p>The return rate is where part quality shows up. If a cheaper screen comes back 15% of the time, the expected warranty cost is 12.75 per repair and the margin after warranty falls to 39.25 (26.17%). A part that costs a few more but rarely comes back can be the cheaper choice.</p>
+
+<h2>Step 5: the price for your target margin</h2>
+<pre><code>Price before warranty: =ROUND([@Direct]/(1-CardFee-Target),2)
+Price after warranty:  =ROUND(([@Direct]+[@Warranty])/(1-CardFee-Target),2)</code></pre>
+<p>The card fee is a percentage of the price, so it goes in the divisor with the margin. With a 2% fee and a 35% target, 63% of the price is left for costs. The price for a 35% margin is 95.00 / 0.63 = <strong>150.79</strong> before warranty and 99.25 / 0.63 = <strong>157.54</strong> after it, 7.54 more than the 150.00 on the board. At a 15% return rate the price would need to be 171.03.</p>
+
+<h2>Step 6: a ticket log with returns by supplier</h2>
+<p>Add Date in, Customer, Device, Repair type, Supplier, Status (Booked, Waiting on part, On bench, Ready, Collected), Warranty until and a Returned column (Yes or No). <a href="sumifs-countifs-multiple-criteria-examples.html">COUNTIFS</a> then gives the real return rate by supplier and repair type:</p>
+<pre><code>Return rate: =COUNTIFS(Tickets[Supplier],[@Supplier],Tickets[Returned],"Yes")
+              /COUNTIFS(Tickets[Supplier],[@Supplier])
+Warranty until: =EDATE([@[Date out]],WarrantyMonths)</code></pre>
+<p>A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of margin after warranty by repair type shows which repairs pay, and <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> on the return rate makes a weak supplier stand out.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out shipping on parts.</strong> It is a real cost on every single-part order.</li>
+<li><strong>Taking the margin off the price, then adding the card fee.</strong> Put both percentages in the divisor.</li>
+<li><strong>Ignoring warranty returns.</strong> A free redo costs a part and bench time.</li>
+<li><strong>Judging suppliers on part price alone.</strong> Track returns by supplier.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate a phone repair price in Excel?</h3>
+<p>=ROUND(([@Part]+[@Shipping]+[@Minutes]/60*Rate)/(1-CardFee-Target),2). A 60.00 screen, 5.00 shipping and 45 minutes at 40.00 with a 2% card fee and 35% target margin is 150.79.</p>
+<h3>How do I include warranty returns in the price?</h3>
+<p>Add the expected warranty cost, return rate times cost per return, to the cost before dividing. At 5% and 85.00 per return that is 4.25, and the price for a 35% margin becomes 157.54.</p>
+<h3>How do I track the warranty return rate by part supplier?</h3>
+<p>=COUNTIFS(Tickets[Supplier],[@Supplier],Tickets[Returned],&quot;Yes&quot;)/COUNTIFS(Tickets[Supplier],[@Supplier]). If one supplier&#x27;s screens come back at 15% and another&#x27;s at 5%, the cheaper part may cost more.</p>
+<h3>What margin per bench hour does a phone repair make?</h3>
+<p>=([@Price]-[@Price]*CardFee-[@Direct]-[@Warranty])/([@Minutes]/60). A 150.00 screen repair with a 95.00 direct cost and 4.25 of expected warranty makes 47.75 over 45 minutes, 63.67 per bench hour.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one repair, use the free <a href="../tools/phone-tablet-repair-price-warranty-cost-calculator.html">Phone and Tablet Repair Price and Warranty Cost Calculator</a>. To keep tickets, parts and warranty returns in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="phonerep">Phone &amp; Tablet Repair Shop Tickets, Parts &amp; Warranty Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The repair types, part costs, rates and return rates are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-appliance-repairs-track-parts-warranty-claims-excel.html">how to price appliance repairs and track warranty claims in Excel</a>, <a href="how-to-track-it-support-clients-tickets-contract-profit-excel.html">how to track IT support clients and tickets in Excel</a>, <a href="how-to-price-guitar-repair-jobs-track-bench-hours-excel.html">how to price guitar repair jobs in Excel</a>, <a href="job-estimate-quote-excel-markup-margin-tax-deposit.html">job estimates and quotes with markup in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
