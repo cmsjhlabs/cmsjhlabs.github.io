@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Axe Throwing Lane Bookings and Profit in Excel</title>
+<meta name="description" content="Track an axe throwing venue in Excel: lane utilisation, party and corporate mix, add-ons, coach pay and no-shows give profit and break-even utilisation.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-axe-throwing-lane-bookings-utilisation-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Axe Throwing Lane Bookings and Profit in Excel | JH Labs">
+<meta property="og:description" content="Track an axe throwing venue in Excel: lane utilisation, party and corporate mix, add-ons, coach pay and no-shows give profit and break-even utilisation.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-axe-throwing-lane-bookings-utilisation-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Axe Throwing Lane Bookings and Profit in Excel",
+ "description": "Track an axe throwing venue in Excel: lane utilisation, party and corporate mix, add-ons, coach pay and no-shows give profit and break-even utilisation.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-axe-throwing-lane-bookings-utilisation-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate lane utilisation in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=SUM(Bookings[Hours])/(Lanes*OpenHours*52/12) for a month. 312 booked hours out of 1,248 open lane hours is 25%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I average prices across standard, party and corporate bookings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=1+PartyShare*PartyUplift+CorpShare*CorpUplift gives the price mix; with the example, 1.1025. Multiply it by guests and the standard price for an average booking value per lane hour of 110.25."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the break-even utilisation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Fixed/(OpenLaneHours*Contribution), where Contribution is profit per booked lane hour before fixed costs. 22,000.00 / (1,248 x 108.88) is about 16.19%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the price per guest for a target profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=((Target+Fixed)/Booked-Other)/PriceK, where PriceK is the money each 1.00 of price brings per booked hour and Other is the rest of the contribution. For 15,000.00 that gives about 27.26."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Axe Throwing Lane Bookings and Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>An axe throwing venue sells time on a lane. The lanes cost the same whether they are busy or empty, so the numbers that matter are how many lane hours you book, what each booked hour brings in once parties and corporate groups are counted, and what it costs to run: coaches on the floor, targets and sharpening, drinks and snacks, and the fixed rent and insurance. This tutorial builds an Excel workbook that turns your bookings into utilisation, revenue per lane hour, monthly profit, the utilisation needed to break even and the price per guest needed for a target profit.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/axe-throwing-lane-utilisation-profit-calculator.html">Axe Throwing Lane Utilisation and Profit Calculator</a> works out revenue per lane hour, profit, break-even utilisation and the price needed from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Lanes and hours</td><td>6 lanes, open 48 hours a week, 25% booked</td></tr>
+<tr><td>Groups and price</td><td>4 guests per lane, 25.00 per guest per hour</td></tr>
+<tr><td>Package mix</td><td>25% parties at +20%, 15% corporate at +35%, the rest standard</td></tr>
+<tr><td>Add-ons</td><td>8.00 per guest at a 60% margin</td></tr>
+<tr><td>Coaches</td><td>28.00 an hour, one coach per 2 lanes</td></tr>
+<tr><td>Consumables</td><td>3.00 per lane hour played</td></tr>
+<tr><td>No-shows</td><td>5% of bookings, half the booking kept as a fee</td></tr>
+<tr><td>Fixed costs and target</td><td>22,000.00 a month; target profit 15,000.00</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: Settings and a Bookings table</h2>
+<p>Put the venue figures in named cells: Lanes, OpenHours, Guests, Price, PartyShare, PartyUplift, CorpShare, CorpUplift, AddOn, AddOnMargin, CoachPay, LanesPerCoach, Consumables, NoShow, Kept, Fixed and Target. Then keep a Bookings <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per lane booking: Date, Start, Lane, Hours, Guests, Package (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Standard, Party, Corporate), Amount, Add-on sales and Status (Played, No-show, Cancelled). Once a month or two is logged, the real figures replace the estimates in Settings. Record the Amount as what the group was charged, and put drinks and snacks in Add-on sales rather than the lane price, so the two can be checked against Settings separately. A Cancelled booking that was refunded in good time frees the lane; a No-show did not, and that difference is why the two statuses are kept apart.</p>
+
+<h2>Step 2: open hours and utilisation</h2>
+<pre><code>Open lane h: =Lanes*OpenHours*52/12
+Booked h:    =SUMIFS(Bookings[Hours],Bookings[Status],"&lt;&gt;Cancelled")
+Utilisation: =[Booked h]/[Open lane h]</code></pre>
+<p>6 lanes open 48 hours a week give 6 &times; 48 &times; 52 &divide; 12 = <strong>1,248 lane hours</strong> a month. At 25% utilisation, 312 are booked. Utilisation is rarely even: Friday and Saturday evenings may run near full while weekday afternoons sit empty. A pivot of booked hours by weekday and hour shows where the spare capacity is, which is where off-peak pricing or corporate bookings fit best.</p>
+
+<h2>Step 3: the package mix and booking value</h2>
+<pre><code>Mix:        =1+PartyShare*PartyUplift+CorpShare*CorpUplift
+Per lane h: =Guests*Price*[Mix]
+Party price: =Price*(1+PartyUplift)</code></pre>
+<p>Parties and corporate events usually cost more per guest because they include a host, a private area or food. With 25% parties at 20% and 15% corporate at 35%, the mix is 1 + 0.05 + 0.0525 = <strong>1.1025</strong>, so a booked lane hour with 4 guests is worth 4 &times; 25.00 &times; 1.1025 = <strong>110.25</strong> on average. Party guests pay 30.00 and corporate guests 33.75 an hour.</p>
+
+<h2>Step 4: no-shows, add-ons and revenue</h2>
+<pre><code>Played h:    =[Booked h]*(1-NoShow)
+Tickets:     =[Played h]*[Per lane h]
+No-show fee: =[Booked h]*NoShow*[Per lane h]*Kept
+Add-on sales: =[Played h]*Guests*AddOn
+Revenue:     =[Tickets]+[No-show fee]+[Add-on sales]</code></pre>
+<p>5% of 312 hours is 15.6 no-show hours, leaving 296.4 played. Tickets bring 296.4 &times; 110.25 = 32,678.10, the no-show fees 15.6 &times; 110.25 &times; 50% = 859.95, and add-ons 296.4 &times; 4 &times; 8.00 = 9,484.80. Revenue is <strong>43,022.85</strong>, or <strong>137.89 per booked lane hour</strong> (34.47 per open lane hour).</p>
+
+<h2>Step 5: costs and profit</h2>
+<pre><code>Add-on cost: =[Add-on sales]*(1-AddOnMargin)
+Coach pay:   =[Booked h]/LanesPerCoach*CoachPay
+Consumables: =[Played h]*Consumables
+Profit:      =[Revenue]-[Add-on cost]-[Coach pay]-[Consumables]-Fixed</code></pre>
+<p>Add-ons cost 9,484.80 &times; 40% = 3,793.92. Coaches are rostered for every booked hour, no-shows included: 312 &divide; 2 &times; 28.00 = 4,368.00. Targets, sharpening and other consumables come to 296.4 &times; 3.00 = 889.20. After 22,000.00 of fixed costs, the estimated <strong>profit is 11,971.73</strong> a month. If you log coach shifts separately, use their real hours instead; a coach covering 3 lanes on a quiet night changes the figure.</p>
+
+<h2>Step 6: break-even utilisation</h2>
+<pre><code>Contribution: =(1-NoShow)*([Per lane h]+Guests*AddOn*AddOnMargin-Consumables)+NoShow*[Per lane h]*Kept-CoachPay/LanesPerCoach
+Break-even:   =Fixed/([Open lane h]*[Contribution])</code></pre>
+<p>Each booked lane hour contributes 0.95 &times; (110.25 + 19.20 &minus; 3.00) + 0.05 &times; 110.25 &times; 0.5 &minus; 14.00 = <strong>108.88</strong> towards fixed costs. 22,000.00 &divide; (1,248 &times; 108.88) is about <strong>16.19%</strong> utilisation. Everything booked above that level is profit, which is why filling a few quiet weekday slots can matter more than a price rise.</p>
+
+<h2>Step 7: price per guest for a target profit</h2>
+<pre><code>PriceK: =Guests*[Mix]*((1-NoShow)+NoShow*Kept)
+Other:  =(1-NoShow)*(Guests*AddOn*AddOnMargin-Consumables)-CoachPay/LanesPerCoach
+Price needed: =((Target+Fixed)/[Booked h]-[Other])/[PriceK]</code></pre>
+<p>Each 1.00 on the standard price brings 4 &times; 1.1025 &times; 0.975 = 4.30 per booked lane hour, and the rest of the contribution is 1.39. For 15,000.00 profit you need (15,000.00 + 22,000.00) &divide; 312 = 118.59 per booked hour, so the price is (118.59 &minus; 1.39) &divide; 4.30, about <strong>27.26</strong> per guest per hour.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting no-shows as played.</strong> They earn a fee, not a full booking, and sell no add-ons.</li>
+<li><strong>Ignoring the package mix.</strong> Parties and corporate groups lift the average price.</li>
+<li><strong>Costing coaches by played hours.</strong> They are paid whether the group turns up or not.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate lane utilisation in Excel?</h3>
+<p>=SUM(Bookings[Hours])/(Lanes*OpenHours*52/12) for a month. 312 booked hours out of 1,248 open lane hours is 25%.</p>
+<h3>How do I average prices across standard, party and corporate bookings?</h3>
+<p>=1+PartyShare*PartyUplift+CorpShare*CorpUplift gives the price mix; with the example, 1.1025. Multiply it by guests and the standard price for an average booking value per lane hour of 110.25.</p>
+<h3>How do I find the break-even utilisation?</h3>
+<p>=Fixed/(OpenLaneHours*Contribution), where Contribution is profit per booked lane hour before fixed costs. 22,000.00 / (1,248 x 108.88) is about 16.19%.</p>
+<h3>How do I find the price per guest for a target profit?</h3>
+<p>=((Target+Fixed)/Booked-Other)/PriceK, where PriceK is the money each 1.00 of price brings per booked hour and Other is the rest of the contribution. For 15,000.00 that gives about 27.26.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/axe-throwing-lane-utilisation-profit-calculator.html">Axe Throwing Lane Utilisation and Profit Calculator</a>. To track bookings, lanes, packages, no-shows and coach hours in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="axe">Axe Throwing &amp; Activity Venue Bookings, Lanes &amp; Coach Hours Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, hours and rates are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-escape-room-bookings-occupancy-revenue-excel.html">how to track escape room bookings, occupancy and revenue in Excel</a>, <a href="how-to-track-event-venue-bookings-deposits-revenue-excel.html">how to track event venue bookings, deposits and revenue in Excel</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Shoe Repairs and Track Bench-Hour Margin in Excel</title>
+<meta name="description" content="Price shoe repairs in Excel: materials, bench minutes, add-on sales and uncollected items give margin per bench hour and the price needed for a target.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-shoe-repairs-track-bench-hour-margin-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Shoe Repairs and Track Bench-Hour Margin in Excel | JH Labs">
+<meta property="og:description" content="Price shoe repairs in Excel: materials, bench minutes, add-on sales and uncollected items give margin per bench hour and the price needed for a target.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-shoe-repairs-track-bench-hour-margin-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Shoe Repairs and Track Bench-Hour Margin in Excel",
+ "description": "Price shoe repairs in Excel: materials, bench minutes, add-on sales and uncollected items give margin per bench hour and the price needed for a target.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-shoe-repairs-track-bench-hour-margin-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate margin per bench hour in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=([Price]*(1-Uncollected)-[Materials]-Uncollected*MonthsHeld*HoldCost+Attach*AddOn*AddOnMargin)/([Bench min]/60). For the example heel and sole job that is 36.08 / 0.5 = 72.16."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include items that are never collected?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply the price by (1 - Uncollected) so only the share you expect to be paid counts, and add a holding cost of Uncollected*MonthsHeld*HoldCost. At 4% that turns 45.00 into 43.20 collected on average, with 0.12 of holding cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the price for a target margin per bench hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=(Target*[Bench min]/60+[Materials]+[Holding]-[Add-on margin])/(1-Uncollected). For 80.00 an hour: (40.00 + 9.00 + 0.12 - 2.00) / 0.96 = 49.08."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which jobs should I look at first?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sort the Job Types sheet by margin per bench hour. Jobs at the bottom either need a price change, a faster method or fewer materials; jobs at the top are the ones worth promoting."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Shoe Repairs and Track Bench-Hour Margin in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Shoe repair prices are often set by habit: a heel is a heel, a resole is a resole, and the board behind the counter has not changed in years. Meanwhile, materials go up, some jobs take far longer at the bench than others, a few pairs are never collected and the polish and laces sold at the counter quietly add margin. This tutorial builds an Excel workbook that prices each job type by the margin it earns per bench hour, counts the cost of uncollected items, credits retail add-ons and shows the price needed to reach a target, plus daily takings for a typical day.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/shoe-repair-job-price-bench-hour-margin-calculator.html">Shoe Repair Job Price and Bench-Hour Margin Calculator</a> works out the margin per job, margin per bench hour, price needed and daily takings from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Job type</td><td>Heels and half soles, priced at 45.00</td></tr>
+<tr><td>Materials</td><td>9.00 (soling, heel blocks, adhesive, thread)</td></tr>
+<tr><td>Bench time</td><td>30 minutes</td></tr>
+<tr><td>Retail add-ons</td><td>25% of jobs, 16.00 average sale, 50% margin</td></tr>
+<tr><td>Uncollected items</td><td>4% of items, held 6 months at 0.50 a month</td></tr>
+<tr><td>Target</td><td>80.00 margin per bench hour; 14 jobs a day</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet and a Job Types table</h2>
+<p>Put shop-wide figures in named cells: Uncollected (4%), MonthsHeld (6), HoldCost (0.50), Attach (25%), AddOn (16.00), AddOnMargin (50%), Target (80.00) and JobsPerDay (14). Then make a Job Types <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per job on your price board: Job, Price, Materials, Bench min. Typical rows are heels only, heels and half soles, full resole, stitching, zip replacement, stretching and bag or belt repairs. Bench minutes are the time the job actually occupies you at the bench, including set-up and finishing, not the time it sits on a shelf waiting for glue to cure.</p>
+<p>If you are unsure of the bench time, time ten of each job over a fortnight and use the average. Your guesses are a starting point, and the workbook gets better as you replace them with real figures.</p>
+
+<h2>Step 2: what you actually collect</h2>
+<pre><code>Collected: =[@Price]*(1-Uncollected)
+Lost:      =[@Price]*Uncollected
+Holding:   =Uncollected*MonthsHeld*HoldCost</code></pre>
+<p>Every shop has a shelf of pairs nobody comes back for. The materials and bench time went in, but the money never comes out. At 4%, a 45.00 job brings in <strong>43.20</strong> on average and loses 1.80. Holding those items costs something too: shelf space, labels, reminder calls. At 0.50 per item per month for 6 months, that is 0.04 &times; 6 &times; 0.50 = <strong>0.12</strong> per job. Small per job, but it adds up across a year, and it is a useful number to point to when you introduce a deposit at drop-off.</p>
+
+<h2>Step 3: add-on margin</h2>
+<pre><code>Add-on sales:  =Attach*AddOn
+Add-on margin: =Attach*AddOn*AddOnMargin</code></pre>
+<p>Polish, laces, insoles, protector spray and shoe trees are sold at the counter when the repair is collected. If a quarter of customers spend 16.00 on average at a 50% margin, each job brings <strong>2.00</strong> of extra margin. That is worth counting per job, because it changes which jobs are worth taking at a given price, and it shows how much a better counter display or a simple suggestion at collection could be worth.</p>
+
+<h2>Step 4: margin per job and per bench hour</h2>
+<pre><code>Margin:      =[@Collected]-[@Materials]-[@Holding]+[@[Add-on margin]]
+Bench h:     =[@[Bench min]]/60
+Margin/hour: =[@Margin]/[@[Bench h]]</code></pre>
+<p>For the example, 43.20 &minus; 9.00 &minus; 0.12 + 2.00 = <strong>36.08 per job</strong>. Over 30 minutes that is an estimated <strong>72.16 per bench hour</strong>, below the 80.00 target. Bench time is what a repair shop runs out of first, so margin per bench hour is a fairer way to compare jobs than margin per job. A 15.00 heel-only job with 3.00 of materials that takes 10 minutes can earn more per bench hour than a 90-minute full resole at 95.00. Sort the table by Margin/hour to see the order.</p>
+
+<h2>Step 5: the price needed for your target</h2>
+<pre><code>Price needed: =(Target*[@[Bench h]]+[@Materials]+[@Holding]-[@[Add-on margin]])/(1-Uncollected)
+Gap:          =[@[Price needed]]-[@Price]</code></pre>
+<p>For 80.00 per bench hour the job needs 80.00 &times; 0.5 = 40.00 of margin. Add back the 9.00 materials and 0.12 holding, take off the 2.00 add-on margin and divide by the 96% that is collected: (40.00 + 9.00 + 0.12 &minus; 2.00) &divide; 0.96 = <strong>49.08</strong>. A Gap column shows which jobs are furthest from the target. You do not have to close every gap with price: cutting bench time with a better jig, buying soling in bulk or taking a deposit to lower the uncollected share all move the same number. Try each in a copy of the Settings sheet.</p>
+<p>Use <a href="excel-conditional-formatting-formula-rules.html">conditional formatting</a> to colour any row where Margin/hour is below Target, so the price board review takes a minute rather than an afternoon.</p>
+
+<h2>Step 6: a Tickets log and daily takings</h2>
+<p>Keep a Tickets table with one row per item: Ticket no., Date in, Job (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> from the Job Types table), Price, Add-on sale, Date ready, Date collected and Status (In, Ready, Collected, Disposed). A lookup brings in the bench minutes and materials for each job.</p>
+<pre><code>Takings/day:  =JobsPerDay*([Collected]+Attach*AddOn)
+Margin/day:   =JobsPerDay*[Margin]
+Bench h/day:  =JobsPerDay*[Bench h]
+Uncollected%: =COUNTIFS(Tickets[Status],"Disposed")/COUNTA(Tickets[Ticket no.])</code></pre>
+<p>At 14 jobs a day like the example, the counter takes 14 &times; (43.20 + 4.00) = <strong>660.80 a day</strong> for a margin of 505.12, using 7 bench hours. The Uncollected% formula replaces the 4% guess with your real figure once a few months of tickets are logged. Use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS</a> to total takings by job type and month, and a days-waiting column (=TODAY()-[@[Date ready]]) to see which pairs need a reminder call.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing by habit.</strong> Materials and bench time change; the board should change with them.</li>
+<li><strong>Comparing margin per job only.</strong> A big job that ties up the bench can earn less per hour than several small ones.</li>
+<li><strong>Ignoring uncollected items.</strong> They cost materials, time and shelf space and are never paid for.</li>
+<li><strong>Leaving out counter sales.</strong> Add-ons are part of what each job brings in.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate margin per bench hour in Excel?</h3>
+<p>=([Price]*(1-Uncollected)-[Materials]-Uncollected*MonthsHeld*HoldCost+Attach*AddOn*AddOnMargin)/([Bench min]/60). For the example heel and sole job that is 36.08 / 0.5 = 72.16.</p>
+<h3>How do I include items that are never collected?</h3>
+<p>Multiply the price by (1 - Uncollected) so only the share you expect to be paid counts, and add a holding cost of Uncollected*MonthsHeld*HoldCost. At 4% that turns 45.00 into 43.20 collected on average, with 0.12 of holding cost.</p>
+<h3>How do I find the price for a target margin per bench hour?</h3>
+<p>=(Target*[Bench min]/60+[Materials]+[Holding]-[Add-on margin])/(1-Uncollected). For 80.00 an hour: (40.00 + 9.00 + 0.12 - 2.00) / 0.96 = 49.08.</p>
+<h3>Which jobs should I look at first?</h3>
+<p>Sort the Job Types sheet by margin per bench hour. Jobs at the bottom either need a price change, a faster method or fewer materials; jobs at the top are the ones worth promoting.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on a single job type, use the free <a href="../tools/shoe-repair-job-price-bench-hour-margin-calculator.html">Shoe Repair Job Price and Bench-Hour Margin Calculator</a>. To log tickets, job types, materials, bench time and collections in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="shoe">Shoe &amp; Leather Repair Shop Jobs, Pricing &amp; Ticket Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, minutes and rates are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-cost-leather-goods-from-hide-usage-excel.html">how to cost leather goods from hide usage in Excel</a>, <a href="how-to-price-watch-and-clock-servicing-estimates-excel.html">how to price watch and clock servicing in Excel</a>, <a href="how-to-price-guitar-repair-jobs-track-bench-hours-excel.html">how to price guitar repair jobs and track bench hours in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

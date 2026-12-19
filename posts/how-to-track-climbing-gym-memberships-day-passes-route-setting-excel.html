@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climbing Gym Members, Day Passes and Route Setting in Excel</title>
+<meta name="description" content="Track a climbing gym in Excel: memberships, churn, day passes, hire, courses and route setting give revenue, profit, break-even members and growth.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-climbing-gym-memberships-day-passes-route-setting-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Climbing Gym Members, Day Passes and Route Setting in Excel | JH Labs">
+<meta property="og:description" content="Track a climbing gym in Excel: memberships, churn, day passes, hire, courses and route setting give revenue, profit, break-even members and growth.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-climbing-gym-memberships-day-passes-route-setting-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Climbing Gym Members, Day Passes and Route Setting in Excel",
+ "description": "Track a climbing gym in Excel: memberships, churn, day passes, hire, courses and route setting give revenue, profit, break-even members and growth.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-climbing-gym-memberships-day-passes-route-setting-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I convert weekly day passes to a monthly figure in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=PassesPerWeek*52/12. 300 a week is 1,300 a month, which avoids the gap between four weeks and a calendar month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I project members with churn and new joins?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In a 12-row table, start with current members and use =B2*(1-Churn)+Joins in each following row. 400 members at 4% churn and 20 joins reach about 439 after 12 months."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the members needed to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDUP((Costs-(DayPassRev+HireRev+CourseRev))/Fee,0). With the example: (50,700.00 - 32,380.00) / 75.00 = 244.3, so 245 members."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include route setting in the costs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log setting hours by wall and week, then =SetHours*SetterRate per month. 60 hours at 35.00 is 2,100.00, a cost that scales with how often you reset."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Climbing Gym Members, Day Passes and Route Setting in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A climbing or bouldering gym lives on two kinds of income: members who pay every month and climbers who buy a day pass. Members give steady money but leave at some rate each month; day passes carry hire and course sales with them but swing with the weather and school holidays. On the cost side, route setting is the work that keeps people coming back, and it is easy to undercount. This tutorial builds an Excel workbook that shows revenue by stream, profit, revenue per visit, the members needed to break even and a 12-month member projection with churn.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/climbing-gym-membership-day-pass-revenue-calculator.html">Climbing Gym Membership vs Day Pass Revenue Calculator</a> works out monthly revenue, profit, revenue per visit, break-even members and members after 12 months from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Members</td><td>400 at 75.00 a month, 4% leave each month, 20 join, 8 visits each a month</td></tr>
+<tr><td>Day passes</td><td>300 a week at 22.00</td></tr>
+<tr><td>Shoe and harness hire</td><td>30% of day-pass climbers at 6.00</td></tr>
+<tr><td>Intro courses</td><td>24 seats a month at 60.00; instructor pay 600.00</td></tr>
+<tr><td>Route setting</td><td>60 hours a month at 35.00</td></tr>
+<tr><td>Fixed costs</td><td>48,000.00 a month (rent, front desk staff, utilities, insurance)</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: Settings and a monthly Members log</h2>
+<p>Put the figures above in named cells: Members, Fee, Churn, Joins, Visits, PassesPerWeek, PassPrice, HireRate, HirePrice, Seats, SeatPrice, InstructorPay, SetHours, SetterRate and Fixed. Then make a Members <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per month: Month, Start, Joined, Left, End and Check-ins. Once a few months are logged, real churn replaces the estimate:</p>
+<pre><code>End:   =[@Start]+[@Joined]-[@Left]
+Churn: =[@Left]/[@Start]
+Avg churn: =AVERAGE(Members[Churn])</code></pre>
+<p>Check-ins from the front desk give the real visits per member: =[@[Check-ins]]/[@Start].</p>
+
+<h2>Step 2: revenue by stream</h2>
+<pre><code>Member rev:   =Members*Fee
+Passes/month: =PassesPerWeek*52/12
+Pass rev:     =[Passes/month]*PassPrice
+Hire rev:     =[Passes/month]*HireRate*HirePrice
+Course rev:   =Seats*SeatPrice
+Revenue:      =SUM([Member rev],[Pass rev],[Hire rev],[Course rev])</code></pre>
+<p>400 members at 75.00 bring in 30,000.00. 300 passes a week is 300 &times; 52 &divide; 12 = 1,300 a month, worth 28,600.00. Hire is 1,300 &times; 30% &times; 6.00 = 2,340.00 and courses add 1,440.00, so revenue is <strong>62,380.00</strong>, with memberships about 48% of it. Hire only applies to day-pass climbers here because regulars usually own their shoes; if members hire too, add a line for them.</p>
+
+<h2>Step 3: costs, route setting and profit</h2>
+<pre><code>Setting: =SetHours*SetterRate
+Costs:   =InstructorPay+[Setting]+Fixed
+Profit:  =[Revenue]-[Costs]</code></pre>
+<p>Route setting is 60 &times; 35.00 = 2,100.00, so costs come to 600.00 + 2,100.00 + 48,000.00 = 50,700.00 and the estimated <strong>profit is 11,680.00</strong> a month. Keep a Setting log with Date, Wall, Problems or routes set, Hours and Setter, and total it with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> by month. Comparing setting hours with check-ins over a few months shows how much a fresh reset brings people back, which is the honest case for spending more or less on it.</p>
+
+<h2>Step 4: revenue per visit</h2>
+<pre><code>Visits:    =Members*Visits+[Passes/month]
+Per visit: =[Revenue]/[Visits]</code></pre>
+<p>Members climbing 8 times a month make 3,200 visits; add 1,300 day passes for 4,500. That is 62,380.00 &divide; 4,500 = <strong>13.86 per visit</strong>. A member who climbs 8 times pays 75.00 &divide; 8 = 9.38 a visit, while a day-pass climber who hires shoes brings 28.00. Both matter: members fill quiet hours and keep revenue steady, and day passes are often where future members come from.</p>
+
+<h2>Step 5: members needed to break even</h2>
+<pre><code>Other rev:    =[Pass rev]+[Hire rev]+[Course rev]
+Members need: =ROUNDUP(MAX(0,[Costs]-[Other rev])/Fee,0)</code></pre>
+<p>Day passes, hire and courses bring in 32,380.00, leaving 50,700.00 &minus; 32,380.00 = 18,320.00 for members to cover. 18,320.00 &divide; 75.00 = 244.3, so about <strong>245 members</strong>. This holds day-pass trade at the level entered; if a quiet season halves day passes, the break-even count rises. Run the formula for your slowest month too.</p>
+
+<h2>Step 6: a 12-month member projection</h2>
+<pre><code>A2: 0      B2: =Members
+A3: =A2+1  B3: =B2*(1-Churn)+Joins   (fill down to month 12)
+Steady:    =Joins/Churn</code></pre>
+<p>Each month 4% of members leave and 20 join. 400 becomes 404 after one month and about <strong>439 after 12 months</strong>. The count heads towards the point where leavers equal joiners: 20 &divide; 4% = <strong>500 members</strong>. Cutting churn to 3% raises that ceiling to about 667, which is why a welcome series, a members' social night or a freeze option can be worth as much as a new marketing push. Add a line chart of the projection to see it at a glance.</p>
+
+<h2>Step 7: a seasonal view</h2>
+<p>Day passes move with the calendar far more than memberships do. Add a Season table with one row per month and a Pass index column, where 1.00 is a normal month, 1.30 a school-holiday month and 0.70 a quiet summer month for an indoor wall. Multiply Pass rev, Hire rev and Course rev by the index for that month, keep member revenue on the projection from Step 6, and the profit column shows which months carry the year and which need a cash buffer. A <a href="excel-conditional-formatting-formula-rules.html">conditional format</a> that colours any month with negative profit makes the weak spots obvious, and gives you a reason to schedule courses, comps and member events in those months.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using 4 weeks for a month.</strong> 52 &divide; 12 keeps day-pass totals honest.</li>
+<li><strong>Treating members as fixed.</strong> Without churn in the model the growth story is too rosy.</li>
+<li><strong>Leaving route setting out.</strong> It is a real, recurring cost that drives visits.</li>
+<li><strong>Break-even from one good month.</strong> Check the slowest season too.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I convert weekly day passes to a monthly figure in Excel?</h3>
+<p>=PassesPerWeek*52/12. 300 a week is 1,300 a month, which avoids the gap between four weeks and a calendar month.</p>
+<h3>How do I project members with churn and new joins?</h3>
+<p>In a 12-row table, start with current members and use =B2*(1-Churn)+Joins in each following row. 400 members at 4% churn and 20 joins reach about 439 after 12 months.</p>
+<h3>How do I find the members needed to break even?</h3>
+<p>=ROUNDUP((Costs-(DayPassRev+HireRev+CourseRev))/Fee,0). With the example: (50,700.00 - 32,380.00) / 75.00 = 244.3, so 245 members.</p>
+<h3>How do I include route setting in the costs?</h3>
+<p>Log setting hours by wall and week, then =SetHours*SetterRate per month. 60 hours at 35.00 is 2,100.00, a cost that scales with how often you reset.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/climbing-gym-membership-day-pass-revenue-calculator.html">Climbing Gym Membership vs Day Pass Revenue Calculator</a>. To track members, day passes, hire, courses and route setting in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="climb">Climbing &amp; Bouldering Gym Memberships, Day Passes &amp; Route Setting Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The prices, counts and rates are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-gym-memberships-churn-class-attendance-excel.html">how to track gym memberships, churn and class attendance in Excel</a>, <a href="how-to-track-martial-arts-memberships-gradings-churn-excel.html">how to track martial arts memberships, gradings and churn in Excel</a>, <a href="break-even-analysis-excel-margin-vs-markup-pricing.html">break-even analysis in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
