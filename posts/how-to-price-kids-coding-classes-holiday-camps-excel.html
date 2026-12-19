@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Kids Coding Classes and Holiday Camps in Excel</title>
+<meta name="description" content="Price kids coding term classes and holiday camp days in Excel: sibling discounts, instructor ratios, venue, kit wear and break-even students.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-kids-coding-classes-holiday-camps-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Kids Coding Classes and Holiday Camps in Excel | JH Labs">
+<meta property="og:description" content="Price kids coding term classes and holiday camp days in Excel: sibling discounts, instructor ratios, venue, kit wear and break-even students.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-kids-coding-classes-holiday-camps-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Kids Coding Classes and Holiday Camps in Excel",
+ "description": "Price kids coding term classes and holiday camp days in Excel: sibling discounts, instructor ratios, venue, kit wear and break-even students.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-kids-coding-classes-holiday-camps-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate kids coding class profit in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Students]*[@Fee]*(1-SibDisc*SibShare)-([@Instructor]+[@Venue])*[@Weeks]-[@Students]/KidsPerKit*KitCost/KitLife*[@Hours]*[@Weeks]-[@Students]*Consumables. The example gives 2,450.00 - 950.00 - 60.00 - 80.00 = 1,360.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out instructors for a camp by ratio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDUP([@Campers]/Ratio,0). At 1 to 8, 24 campers need 3 instructors and 25 need 4, so it is worth selling places in blocks of 8."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I spread the cost of coding kits?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=KitCost/KitLife gives the wear per kit hour: 120.00 / 150 = 0.80. Multiply by the kits in use and the hours: 5 kits x 1.5 hours x 10 weeks x 0.80 = 60.00 a term."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the break-even number of campers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fill a column of camper counts 1 to 40 with the camp profit formula next to each, then =XLOOKUP(TRUE,Profits>=0,Counts) returns the first count that breaks even, 6 in the example."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Kids Coding Classes and Holiday Camps in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A kids coding or STEM club usually earns from two things: weekly term classes and holiday camp days. They are priced differently and cost differently. A term class has one instructor and a venue each week, with kits that wear out slowly over many terms; a camp day needs enough instructors for the group and can tip from a good day to a thin one when one more child needs another instructor. This tutorial builds an Excel workbook that prices both, spreads the kit cost fairly and finds the break-even numbers.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/kids-coding-class-holiday-camp-profit-calculator.html">Kids Coding Class and Holiday Camp Profit Calculator</a> works out profit per term class, per camp day and per child, and the break-even students and campers, from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Term class</th><th>Camp day</th></tr></thead>
+<tbody>
+<tr><td>Children</td><td>10</td><td>24</td></tr>
+<tr><td>Fee</td><td>250.00 per term</td><td>65.00 per day</td></tr>
+<tr><td>Sibling discount</td><td>10% for 20% of students</td><td>none</td></tr>
+<tr><td>Sessions and hours</td><td>10 weeks x 1.5 h</td><td>6 h with kits</td></tr>
+<tr><td>Instructor</td><td>60.00 per session</td><td>180.00 per day, 1 per 8 children</td></tr>
+<tr><td>Venue</td><td>35.00 per session</td><td>150.00 per day</td></tr>
+<tr><td>Consumables</td><td>8.00 per student per term</td><td>3.00 per camper</td></tr>
+<tr><td>Kits</td><td colspan="2">120.00 each, about 150 hours of use, 2 children per kit</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: settings and a Programs table</h2>
+<p>Put the kit figures on a Settings sheet as named cells: KitCost (120.00), KitLife (150), KidsPerKit (2), plus SibDisc (10%), SibShare (20%), Ratio (8) and Consumables (8.00). Then make a Programs <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per term class or camp day: Type, Name, Start date, Students, Fee, Weeks, Hours, Instructor, Venue. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on Type (Term class or Camp day) lets you sum each kind separately.</p>
+
+<h2>Step 2: term fees after sibling discounts</h2>
+<pre><code>Average fee: =[@Fee]*(1-SibDisc*SibShare)
+Fees:        =[@Students]*[@[Average fee]]</code></pre>
+<p>Two of the ten children get 10% off as siblings, so the average fee is 250.00 &times; 0.98 = 245.00 and the class brings in <strong>2,450.00</strong>, 50.00 less than the list price. Keep the discount as a rate and a share so you can see what it costs across all classes.</p>
+
+<h2>Step 3: spreading the kit cost</h2>
+<p>Robot, electronics and microcontroller kits are bought once and used for many terms. Charging the whole kit to one term makes that term look bad and the next one too good. Spread it over the kit's working life instead:</p>
+<pre><code>Wear per kit hour: =KitCost/KitLife
+Kit wear:          =[@Students]/KidsPerKit*KitCost/KitLife*[@Hours]*[@Weeks]</code></pre>
+<p>A 120.00 kit that lasts about 150 hours wears <strong>0.80 an hour</strong>. Ten children in pairs use 5 kits for 1.5 hours a week, so 10 weeks cost 5 &times; 1.5 &times; 10 &times; 0.80 = <strong>60.00</strong>. Base the life on your own records: note when kits are bought and retired, and count lost or broken parts as part of the cost. Laptops or tablets can be spread the same way.</p>
+
+<h2>Step 4: term class profit and break-even</h2>
+<pre><code>Costs:  =([@Instructor]+[@Venue])*[@Weeks]+[@[Kit wear]]+[@Students]*Consumables
+Profit: =[@Fees]-[@Costs]
+Per student: =[@Profit]/[@Students]</code></pre>
+<p>The instructor and venue cost 95.00 a week, 950.00 a term, and consumables are 80.00, so the costs are 1,090.00 and the class makes an estimated <strong>1,360.00</strong>, or <strong>136.00 per student</strong>. Each child leaves 245.00 &minus; 8.00 consumables &minus; 6.00 kit wear = 231.00, so it takes 950.00 / 231.00 = 4.11, rounded up to <strong>5 students</strong>, to cover the instructor and venue:</p>
+<pre><code>Break-even: =ROUNDUP(([@Instructor]+[@Venue])*[@Weeks]/([@[Average fee]]-Consumables-[@Hours]*[@Weeks]*KitCost/KitLife/KidsPerKit),0)</code></pre>
+<p>If half the class were siblings the average fee would be 237.50 and the profit 1,285.00.</p>
+
+<h2>Step 5: camp days and instructor ratios</h2>
+<pre><code>Instructors: =ROUNDUP([@Students]/Ratio,0)
+Camp costs:  =[@Instructors]*[@Instructor]+[@Venue]
+             +[@Students]/KidsPerKit*KitCost/KitLife*[@Hours]+[@Students]*CampConsumables
+Profit:      =[@Students]*[@Fee]-[@[Camp costs]]</code></pre>
+<p>Twenty-four campers at 65.00 bring in 1,560.00. At one instructor to 8 children that is <strong>3 instructors</strong>, 540.00, plus the 150.00 venue, 57.60 of kit wear (12 kits for 6 hours) and 72.00 of consumables. The day makes an estimated <strong>740.40</strong>, or 30.85 per camper.</p>
+<p>Now add one camper. The 25th child brings in 65.00 but needs a fourth instructor at 180.00, so the day makes <strong>620.00</strong>. The ratio is a step: profit climbs with each camper until the next instructor is needed, then drops. Sell camp places in blocks that match the ratio, or set the cap at 24, 32 or 40.</p>
+
+<h2>Step 6: break-even campers</h2>
+<p>Because of the instructor step, a single division does not give the camp break-even. List camper counts from 1 to 40 in a column, put the camp profit formula next to each, and find the first count with a profit of zero or more:</p>
+<pre><code>=XLOOKUP(TRUE,Profits>=0,Counts)</code></pre>
+<p>With 5 campers the day loses 32.00 (5 &times; 59.60 = 298.00 against 330.00 of instructor and venue); with <strong>6 campers</strong> it makes 27.60. Use the same table to check the edges of each ratio step.</p>
+
+<h2>Step 7: a season summary</h2>
+<p><a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> on Type and a date range gives profit by term and by holiday, and a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> compares term classes with camp days.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Charging all kits to the term they were bought.</strong> Spread them over their life.</li>
+<li><strong>Selling camp places one past the ratio.</strong> It can cost more than it brings in.</li>
+<li><strong>Applying sibling discounts without tracking them.</strong></li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate kids coding class profit in Excel?</h3>
+<p>=[@Students]*[@Fee]*(1-SibDisc*SibShare)-([@Instructor]+[@Venue])*[@Weeks]-[@Students]/KidsPerKit*KitCost/KitLife*[@Hours]*[@Weeks]-[@Students]*Consumables. The example gives 2,450.00 - 950.00 - 60.00 - 80.00 = 1,360.00.</p>
+<h3>How do I work out instructors for a camp by ratio?</h3>
+<p>=ROUNDUP([@Campers]/Ratio,0). At 1 to 8, 24 campers need 3 instructors and 25 need 4, so it is worth selling places in blocks of 8.</p>
+<h3>How do I spread the cost of coding kits?</h3>
+<p>=KitCost/KitLife gives the wear per kit hour: 120.00 / 150 = 0.80. Multiply by the kits in use and the hours: 5 kits x 1.5 hours x 10 weeks x 0.80 = 60.00 a term.</p>
+<h3>How do I find the break-even number of campers?</h3>
+<p>Fill a column of camper counts 1 to 40 with the camp profit formula next to each, then =XLOOKUP(TRUE,Profits&gt;=0,Counts) returns the first count that breaks even, 6 in the example.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one class or camp day, use the free <a href="../tools/kids-coding-class-holiday-camp-profit-calculator.html">Kids Coding Class and Holiday Camp Profit Calculator</a>. To track terms, holiday camps, enrolments and kits in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="kidscode">Kids Coding &amp; STEM Club Terms, Holiday Camps &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The fees, pay rates, ratios and kit costs are an illustrative example; follow the supervision ratios that apply where you run classes. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-swim-lessons-track-pool-hire-profit-excel.html">how to price swim lessons and track pool hire in Excel</a>, <a href="how-to-track-surf-school-lessons-instructors-profit-excel.html">how to track surf school lessons and instructor profit in Excel</a>, <a href="how-to-track-childcare-fees-attendance-excel.html">how to track childcare fees and attendance in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

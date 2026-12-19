@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Language Courses and Track Teacher Hours in Excel</title>
+<meta name="description" content="Price group language courses in Excel from fees, discounts, teacher pay with prep, room and books, then find profit per teaching hour and break-even size.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-language-courses-track-teacher-hours-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Language Courses and Track Teacher Hours in Excel | JH Labs">
+<meta property="og:description" content="Price group language courses in Excel from fees, discounts, teacher pay with prep, room and books, then find profit per teaching hour and break-even size.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-language-courses-track-teacher-hours-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Language Courses and Track Teacher Hours in Excel",
+ "description": "Price group language courses in Excel from fees, discounts, teacher pay with prep, room and books, then find profit per teaching hour and break-even size.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-language-courses-track-teacher-hours-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate language course profit in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Students]*[@Fee]*(1-[@Discount]*[@[Discount share]])-[@[Contact h]]*(1+Prep)*[@[Teacher rate]]-[@[Contact h]]*RoomRate-[@Students]*Books. The example gives 2,772.00 - 1,575.00 - 360.00 - 200.00 = 637.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out profit per teaching hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Profit]/[@[Contact h]]. 637.00 over 30 contact hours is 21.23. Divide by paid teacher hours instead (45) and it is 14.16."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the fee for a target profit per hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUND(([@Costs]+Target*[@[Contact h]])/([@Students]*(1-[@Discount]*[@[Discount share]])),2). For 60.00 an hour with 8 students it is 3,935.00 / 7.70 = 511.04."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track teacher hours by level?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log each class in a Lessons table with Teacher, Course, Level and Hours, then =SUMIFS(Lessons[Hours],Lessons[Teacher],[@Teacher],Lessons[Month],[@Month]) gives contact hours per teacher per month; multiply by 1 + Prep for paid hours."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Language Courses and Track Teacher Hours in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A small language school sells courses by the student but pays for them by the hour. The teacher is paid for every contact hour and usually some preparation, the room costs the same whether 5 or 12 students turn up, and early-bird or returning-student discounts take a slice off the fee. This tutorial builds an Excel workbook that prices a group course, shows the profit per teaching hour, finds the group size you need to break even and works out the fee for a target profit per hour.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/language-course-price-teacher-hour-profit-calculator.html">Language Course Price and Teacher-Hour Profit Calculator</a> works out revenue, profit per course and per teaching hour, break-even group size and the fee for your target, from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>An evening course at one level, two hours twice a week for seven and a half weeks:</p>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Students in the group</td><td>8</td></tr>
+<tr><td>Contact hours per course</td><td>30</td></tr>
+<tr><td>Course fee per student</td><td>360.00</td></tr>
+<tr><td>Discount and share of students who get it</td><td>15% for 25% of students</td></tr>
+<tr><td>Teacher pay per hour</td><td>35.00</td></tr>
+<tr><td>Prep hours paid per contact hour</td><td>0.5</td></tr>
+<tr><td>Room cost per hour</td><td>12.00</td></tr>
+<tr><td>Books and materials per student</td><td>25.00</td></tr>
+<tr><td>Students completing the course</td><td>90%</td></tr>
+<tr><td>Target profit per teaching hour</td><td>60.00</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: courses, levels and settings</h2>
+<p>Make a Courses <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per course run: Course, Language, Level, Start date, Teacher, Students, Contact h, Fee, Discount, Discount share and Teacher rate. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Level (Beginner, Elementary, Intermediate, Upper intermediate, Advanced) keeps the names consistent. Put the shared figures on a Settings sheet as named cells: Prep (0.5), RoomRate (12.00), Books (25.00) and Target (60.00).</p>
+
+<h2>Step 2: fees after discounts</h2>
+<pre><code>Average fee: =[@Fee]*(1-[@Discount]*[@[Discount share]])
+Revenue:     =[@Students]*[@[Average fee]]</code></pre>
+<p>A quarter of the students get 15% off, so the average student pays 360.00 &times; (1 &minus; 0.15 &times; 0.25) = 360.00 &times; 0.9625 = 346.50. Eight students bring in <strong>2,772.00</strong> instead of 2,880.00, so the discounts cost 108.00. Recording discounts as a rate and a share, rather than typing a lower fee, keeps the list price visible and shows what the offers cost each term.</p>
+
+<h2>Step 3: teacher hours, room and books</h2>
+<pre><code>Paid hours: =[@[Contact h]]*(1+Prep)
+Teacher:    =[@[Paid hours]]*[@[Teacher rate]]
+Room:       =[@[Contact h]]*RoomRate
+Materials:  =[@Students]*Books</code></pre>
+<p>Thirty contact hours with half an hour of paid prep per hour is <strong>45 paid hours</strong>, 1,575.00 at 35.00. The room costs 30 &times; 12.00 = 360.00 and the books 8 &times; 25.00 = 200.00, so the course costs <strong>2,135.00</strong>. If your teachers are paid for contact hours only, set Prep to 0, but be honest with yourself about who does the planning and marking: if it is you, it is still time the course uses.</p>
+
+<h2>Step 4: profit per course and per teaching hour</h2>
+<pre><code>Profit:          =[@Revenue]-[@Teacher]-[@Room]-[@Materials]
+Per teaching h:  =[@Profit]/[@[Contact h]]
+Per completer:   =[@Profit]/([@Students]*[@Completion])</code></pre>
+<p>The course makes an estimated <strong>637.00</strong>, 22.98% of revenue, which is <strong>21.23 per teaching hour</strong>. Profit per teaching hour is the number to compare across courses: a 20-hour intensive and a 40-hour term course can be judged on the same scale. With 90% of students completing, the profit per completing student is 637.00 / 7.2 = 88.47. Fees here are paid up front, so a student who stops coming still paid; a low completion rate shows up in next term's re-enrolments instead.</p>
+
+<h2>Step 5: break-even group size</h2>
+<pre><code>Break-even: =ROUNDUP(([@Teacher]+[@Room])/([@[Average fee]]-Books),0)</code></pre>
+<p>The teacher and room cost 1,935.00 however many students enrol, and each student leaves 346.50 &minus; 25.00 = 321.50 after books. 1,935.00 / 321.50 = 6.02, so the course needs <strong>7 students</strong> to break even. With 6 it would lose 6.00. This is the number to check before confirming a course will run: set a minimum group size and a date by which it must be reached.</p>
+
+<h2>Step 6: the fee for your target</h2>
+<pre><code>Fee needed: =ROUND(([@Teacher]+[@Room]+[@Materials]+Target*[@[Contact h]])
+                   /([@Students]*(1-[@Discount]*[@[Discount share]])),2)</code></pre>
+<p>A target of 60.00 per teaching hour over 30 hours is 1,800.00 of profit. Add the 2,135.00 of costs and divide by 8 students &times; 0.9625: 3,935.00 / 7.70 = <strong>511.04</strong>. That is a big jump from 360.00, and the alternative is a bigger group: with 12 students the profit is 1,923.00 (64.10 per teaching hour) and the fee needed for 60.00 an hour is only 349.35. Group size often matters more than the fee.</p>
+
+<h2>Step 7: teacher hours by month</h2>
+<p>Log each class in a Lessons table (Date, Teacher, Course, Level, Hours) and total it with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>:</p>
+<pre><code>=SUMIFS(Lessons[Hours],Lessons[Teacher],[@Teacher],Lessons[Month],[@Month])*(1+Prep)</code></pre>
+<p>That gives paid hours per teacher for the pay run. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> of profit per teaching hour by level shows which levels fill well.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out paid prep.</strong> It can add half again to the teacher cost.</li>
+<li><strong>Typing discounted fees over the list fee.</strong> You lose sight of what offers cost.</li>
+<li><strong>Running courses below break-even.</strong> Set a minimum group size and a cut-off date, and offer to move students to another start date if a group does not fill.</li>
+<li><strong>Judging courses by profit per course alone.</strong> A long course can make more in total but less per teaching hour; compare per hour.</li>
+<li><strong>Ignoring completion.</strong> Students who drop out rarely come back for the next level, so a falling completion rate is an early warning for next term's numbers.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate language course profit in Excel?</h3>
+<p>=[@Students]*[@Fee]*(1-[@Discount]*[@[Discount share]])-[@[Contact h]]*(1+Prep)*[@[Teacher rate]]-[@[Contact h]]*RoomRate-[@Students]*Books. The example gives 2,772.00 - 1,575.00 - 360.00 - 200.00 = 637.00.</p>
+<h3>How do I work out profit per teaching hour?</h3>
+<p>=[@Profit]/[@[Contact h]]. 637.00 over 30 contact hours is 21.23. Divide by paid teacher hours instead (45) and it is 14.16.</p>
+<h3>How do I find the fee for a target profit per hour?</h3>
+<p>=ROUND(([@Costs]+Target*[@[Contact h]])/([@Students]*(1-[@Discount]*[@[Discount share]])),2). For 60.00 an hour with 8 students it is 3,935.00 / 7.70 = 511.04.</p>
+<h3>How do I track teacher hours by level?</h3>
+<p>Log each class in a Lessons table with Teacher, Course, Level and Hours, then =SUMIFS(Lessons[Hours],Lessons[Teacher],[@Teacher],Lessons[Month],[@Month]) gives contact hours per teacher per month; multiply by 1 + Prep for paid hours.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one course, use the free <a href="../tools/language-course-price-teacher-hour-profit-calculator.html">Language Course Price and Teacher-Hour Profit Calculator</a>. To track courses, levels, students and teacher hours in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="langschool">Small Language School Courses, Levels &amp; Teacher Hours Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The fees, pay rates, room costs and group sizes are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-tutoring-lessons-payments-package-hours-excel.html">how to track tutoring lessons and package hours in Excel</a>, <a href="how-to-track-music-lesson-students-attendance-fees-excel.html">how to track music lesson students and fees in Excel</a>, <a href="how-to-calculate-attendance-percentage-excel.html">how to calculate attendance percentage in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

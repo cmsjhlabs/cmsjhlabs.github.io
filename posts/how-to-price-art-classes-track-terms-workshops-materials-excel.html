@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Art Classes and Track Terms and Materials in Excel</title>
+<meta name="description" content="Price art classes in Excel from term or session fees, drop-ins, materials kits, tutor pay and room hire, then find break-even students and track workshops.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-art-classes-track-terms-workshops-materials-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Art Classes and Track Terms and Materials in Excel | JH Labs">
+<meta property="og:description" content="Price art classes in Excel from term or session fees, drop-ins, materials kits, tutor pay and room hire, then find break-even students and track workshops.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-art-classes-track-terms-workshops-materials-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Art Classes and Track Terms and Materials in Excel",
+ "description": "Price art classes in Excel from term or session fees, drop-ins, materials kits, tutor pay and room hire, then find break-even students and track workshops.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-art-classes-track-terms-workshops-materials-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate art class profit in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Fees]+[@[Drop-in income]]-[@Materials]-([@[Tutor pay]]+[@[Room hire]])*[@Sessions]. Eight students at 220.00, 560.00 of drop-ins, 450.00 of materials and 115.00 a session for ten sessions leave an estimated 720.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out break-even students for a class?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDUP(([@[Tutor pay]]+[@[Room hire]])/([@[Fee per session]]-[@Kit]),0). With 115.00 of tutor and room a session and 17.50 left per student after a 4.50 kit, the answer is 7 students."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cost materials per student?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "List what one project uses, divide each supply by the number of uses it gives, and add them up. A pad, paints, brushes and a share of the easel and drying rack might come to 4.50 a session for a beginner painting class."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I price a one-off workshop?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the same layout with one session: a 3-hour workshop for 10 people at 65.00 with a 9.00 kit, a 150.00 tutor and a 60.00 room makes 650.00 - 90.00 - 210.00 = 350.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Art Classes and Track Terms and Materials in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Art classes look simple to price: pick a fee near what other classes charge and fill the room. But the profit depends on things that change from term to term: how many places are filled, whether drop-ins turn up, what the materials really cost per person, and the tutor and room cost that you pay whether the class is full or not. This tutorial builds an Excel workbook that costs a term of classes, adds drop-ins and one-off workshops, and shows how many students each class needs to break even.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/art-class-profit-term-fee-materials-calculator.html">Art Class Profit Calculator</a> works out revenue, costs, profit per class and per session, break-even students and the fill you need, from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A weekly beginner painting class run over a ten-week term:</p>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Places in the class</td><td>12</td></tr>
+<tr><td>Students enrolled for the term</td><td>8</td></tr>
+<tr><td>Sessions per term</td><td>10</td></tr>
+<tr><td>Term fee per student</td><td>220.00</td></tr>
+<tr><td>Empty places filled by drop-ins</td><td>50%</td></tr>
+<tr><td>Drop-in price per session</td><td>28.00</td></tr>
+<tr><td>Materials kit per student per session</td><td>4.50</td></tr>
+<tr><td>Tutor pay per session</td><td>75.00</td></tr>
+<tr><td>Room hire per session</td><td>40.00</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Classes table and settings</h2>
+<p>Make a Classes <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per class per term: Term, Class, Day, Places, Students, Sessions, Fee basis, Fee, Drop-in fill %, Drop-in price, Kit, Tutor pay and Room hire. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on Fee basis (Term or Session) keeps the entries clean. Keep the materials price list on its own sheet so you can update it when supplies go up.</p>
+
+<h2>Step 2: fee income</h2>
+<pre><code>Fee per session: =IF([@[Fee basis]]="Term",[@Fee]/[@Sessions],[@Fee])
+Fees:            =[@Students]*[@[Fee per session]]*[@Sessions]</code></pre>
+<p>Eight students at 220.00 a term is <strong>1,760.00</strong>, or 22.00 a session each. Working out the fee per session matters even when you charge by the term, because it is the number you compare with the drop-in price and the kit cost.</p>
+
+<h2>Step 3: drop-ins</h2>
+<p>Drop-ins fill places that enrolled students have not taken. Estimate the share of empty places they fill from past terms, then:</p>
+<pre><code>Drop-ins a session: =([@Places]-[@Students])*[@[Drop-in fill %]]
+Drop-in income:     =[@[Drop-ins a session]]*[@[Drop-in price]]*[@Sessions]</code></pre>
+<p>Four places are empty and half are filled, so 2 drop-ins a session pay 28.00 each, <strong>560.00 over the term</strong>. Drop-ins usually pay more per session than term students, here 28.00 against 22.00, which is fair: they get flexibility and you carry the risk of an empty seat. Once you have a few terms of records, replace the estimate with the real average from your register.</p>
+
+<h2>Step 4: materials, tutor and room</h2>
+<pre><code>Materials: =([@Students]+[@[Drop-ins a session]])*[@Kit]*[@Sessions]
+Fixed:     =([@[Tutor pay]]+[@[Room hire]])*[@Sessions]
+Costs:     =[@Materials]+[@Fixed]</code></pre>
+<p>Ten people a session use a 4.50 kit, so <strong>materials are 450.00</strong>. The tutor costs 750.00 and the room 400.00 over ten sessions, so the <strong>costs are 1,600.00</strong>. To find the kit cost, list what one project uses and divide each supply by the number of uses it gives: a pad of 20 sheets at 12.00 is 0.60 a sheet, a set of paints that lasts 15 sessions at 30.00 is 2.00, and so on. Add a small allowance for brushes, rags and the odd spoiled piece.</p>
+
+<h2>Step 5: profit per class and per session</h2>
+<pre><code>Revenue:     =[@Fees]+[@[Drop-in income]]
+Profit:      =[@Revenue]-[@Costs]
+Per session: =[@Profit]/[@Sessions]
+Margin %:    =IFERROR([@Profit]/[@Revenue],0)</code></pre>
+<p>Revenue is 2,320.00 and costs are 1,600.00, so the class makes an estimated <strong>720.00 a term</strong>, 31.03% of revenue, or <strong>72.00 a session</strong>. If you run the class yourself, the tutor pay is your wage, and the profit is what the class earns on top of it.</p>
+<p>Look at what drop-ins are worth: without them, revenue is 1,760.00, materials fall to 360.00 and the profit is only 250.00. A class that relies on drop-ins needs a way to fill those seats, such as a waiting list or a trial-session offer.</p>
+
+<h2>Step 6: break-even students and fill</h2>
+<pre><code>Break-even: =ROUNDUP(([@[Tutor pay]]+[@[Room hire]])/([@[Fee per session]]-[@Kit]),0)
+Fill needed: =[@[Break-even]]/[@Places]</code></pre>
+<p>Each enrolled student leaves 22.00 &minus; 4.50 = 17.50 a session after their kit. The tutor and room cost 115.00 a session, so the class needs 115.00 / 17.50 = 6.57, rounded up to <strong>7 students</strong>, or <strong>58.33%</strong> of the 12 places. Drop-ins are left out on purpose: it tells you the class size that pays its way on enrolments alone. If you charge 25.00 a session instead of a term fee, the break-even falls to 6 students and the term profit rises to 960.00.</p>
+
+<h2>Step 7: workshops and a term summary</h2>
+<p>A one-off workshop is the same row with one session. A 3-hour weekend workshop for 10 people at 65.00, with a 9.00 kit, a 150.00 tutor and a 60.00 room, makes 650.00 &minus; 90.00 &minus; 210.00 = 350.00. Add a Type column (Term class or Workshop) and a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> or <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> gives profit by term, by type and by tutor:</p>
+<pre><code>=SUMIFS(Classes[Profit],Classes[Term],"Spring",Classes[Type],"Workshop")</code></pre>
+<p><a href="excel-conditional-formatting-formula-rules.html">Conditional formatting</a> on Students below Break-even flags a class that needs more enrolments before the term starts.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing materials by the term, not the person.</strong> Kits scale with everyone in the room, drop-ins included.</li>
+<li><strong>Counting drop-ins in the break-even.</strong> They are welcome but not promised.</li>
+<li><strong>Forgetting the room is paid when the class is half empty.</strong> Tutor and room are fixed per session.</li>
+<li><strong>Setting the drop-in price below the term rate per session.</strong></li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate art class profit in Excel?</h3>
+<p>=[@Fees]+[@[Drop-in income]]-[@Materials]-([@[Tutor pay]]+[@[Room hire]])*[@Sessions]. Eight students at 220.00, 560.00 of drop-ins, 450.00 of materials and 115.00 a session for ten sessions leave an estimated 720.00.</p>
+<h3>How do I work out break-even students for a class?</h3>
+<p>=ROUNDUP(([@[Tutor pay]]+[@[Room hire]])/([@[Fee per session]]-[@Kit]),0). With 115.00 of tutor and room a session and 17.50 left per student after a 4.50 kit, the answer is 7 students.</p>
+<h3>How do I cost materials per student?</h3>
+<p>List what one project uses, divide each supply by the number of uses it gives, and add them up. A pad, paints, brushes and a share of the easel and drying rack might come to 4.50 a session for a beginner painting class.</p>
+<h3>How do I price a one-off workshop?</h3>
+<p>Use the same layout with one session: a 3-hour workshop for 10 people at 65.00 with a 9.00 kit, a 150.00 tutor and a 60.00 room makes 650.00 - 90.00 - 210.00 = 350.00.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one class, use the free <a href="../tools/art-class-profit-term-fee-materials-calculator.html">Art Class Profit Calculator</a>. To track terms, workshops, enrolments and materials in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="artclass">Art Class Studio Terms, Workshops &amp; Materials Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The fees, kit costs, tutor pay and room hire are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-work-out-kiln-firing-cost-per-piece-price-pottery-excel.html">how to work out kiln firing cost per piece in Excel</a>, <a href="how-to-track-dance-classes-term-fees-recitals-excel.html">how to track dance classes and term fees in Excel</a>, <a href="how-to-calculate-attendance-percentage-excel.html">how to calculate attendance percentage in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
