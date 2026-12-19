@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Boxing Gym Members, Classes and PT in Excel</title>
+<meta name="description" content="Track a boxing gym in Excel: memberships by type, churn, class fill, coach pay, class packs and PT sessions give revenue, profit and break-even members.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-boxing-gym-memberships-classes-pt-sessions-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Boxing Gym Members, Classes and PT in Excel | JH Labs">
+<meta property="og:description" content="Track a boxing gym in Excel: memberships by type, churn, class fill, coach pay, class packs and PT sessions give revenue, profit and break-even members.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-boxing-gym-memberships-classes-pt-sessions-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Boxing Gym Members, Classes and PT in Excel",
+ "description": "Track a boxing gym in Excel: memberships by type, churn, class fill, coach pay, class packs and PT sessions give revenue, profit and break-even members.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-boxing-gym-memberships-classes-pt-sessions-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I total membership income by type in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=SUMIFS(Members[Fee],Members[Status],\"Active\") adds the fee of every active member. With 120 unlimited at 90.00, 40 off-peak at 55.00 and 30 youth at 45.00, that is 14,350.00 a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out class fill in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=AVERAGE(Classes[Attended])/Capacity. An average of 12 boxers in a class of 16 is 75%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count members needed to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDUP((Fixed-Other)/AvgFee,0), where Other is the contribution from class packs, PT and retail after coach pay. (13,000.00 - 1,400.00) / 75.53 rounds up to 154."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track PT sessions left in a pack?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Sessions]-COUNTIFS(PT[Pack],[@Pack]) in the Packs table counts the sessions used in the PT log and shows what is left, so a client with 2 sessions left can be offered the next pack."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Boxing Gym Members, Classes and PT in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A boxing gym earns from several places at once. Members pay a monthly fee that differs by type, casual boxers buy class packs, personal training clients buy packs of sessions, and the front desk sells gloves, wraps and drinks. On the cost side, coaches are paid per class and take a share of PT, and the rent does not care how many people turned up. This tutorial builds an Excel workbook that turns your member list, class register and PT log into monthly revenue, profit, class fill, revenue per class and per coach hour, and the number of members needed to break even.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/boxing-gym-class-pt-revenue-calculator.html">Boxing Gym Class and PT Revenue Calculator</a> works out revenue, profit, class fill, revenue per class and break-even members from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Members</td><td>120 unlimited at 90.00, 40 off-peak at 55.00, 30 youth at 45.00</td></tr>
+<tr><td>Churn</td><td>5% of members leave each month</td></tr>
+<tr><td>Class packs</td><td>25 a month at 120.00</td></tr>
+<tr><td>Classes</td><td>30 a week, 1 hour, 12 of 16 places filled, 40.00 coach pay</td></tr>
+<tr><td>Personal training</td><td>10 packs a month of 10 sessions at 60.00; coach keeps 50%</td></tr>
+<tr><td>Retail</td><td>1,500.00 a month at a 40% margin</td></tr>
+<tr><td>Fixed costs</td><td>13,000.00 a month</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Members table</h2>
+<p>Keep one <a href="excel-tables-ctrl-t-structured-references.html">table</a> row per member: Name, Type (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Unlimited, Off-peak and Youth), Fee, Start date, End date and Status. A lookup fills the fee from a small Prices table so a price change is made once, and old members keep the fee they signed up on if you overwrite it by hand. Status can be worked out from the dates:</p>
+<pre><code>Fee:    =XLOOKUP([@Type],Prices[Type],Prices[Fee])
+Status: =IF(AND([@[End date]]&lt;&gt;"",[@[End date]]&lt;=TODAY()),"Left","Active")</code></pre>
+
+<h2>Step 2: membership income and churn</h2>
+<pre><code>Members:    =COUNTIFS(Members[Status],"Active")
+Membership: =SUMIFS(Members[Fee],Members[Status],"Active")
+Avg fee:    =[Membership]/[Members]
+Left this month: =COUNTIFS(Members[End date],"&gt;="&amp;EOMONTH(TODAY(),-1)+1,Members[End date],"&lt;="&amp;EOMONTH(TODAY(),0))
+Churn:      =[Left this month]/[Members]</code></pre>
+<p>120 &times; 90.00 + 40 &times; 55.00 + 30 &times; 45.00 = <strong>14,350.00</strong> a month from 190 members, an average of 75.53. At 5% churn, about 9.5 members leave each month, or roughly 717.50 of monthly fees. That is the number of new joins needed just to hold steady, which is why a free trial class that converts well can matter more than a price rise.</p>
+
+<h2>Step 3: classes, attendance and coach pay</h2>
+<p>A Classes table holds one row per class run: Date, Time, Class (Fundamentals, Sparring, Fitness, Youth), Coach, Capacity and Attended. Coach pay per class goes in a Settings cell.</p>
+<pre><code>Classes run: =COUNTIFS(Classes[Date],"&gt;="&amp;MonthStart,Classes[Date],"&lt;="&amp;MonthEnd)
+Fill:        =AVERAGE(Classes[Attended])/AVERAGE(Classes[Capacity])
+Coach pay:   =[Classes run]*CoachPay</code></pre>
+<p>30 classes a week is 30 &times; 52 &divide; 12 = <strong>130 classes</strong> a month. At 40.00 each, coaches cost 5,200.00. 12 boxers in 16 places is <strong>75% full</strong>, about 1,560 class visits a month. A pivot of Attended by Class and Time shows which sessions are full and which could be merged or moved.</p>
+
+<h2>Step 4: class packs, PT and retail</h2>
+<pre><code>Class packs: =SUMIFS(Sales[Amount],Sales[Item],"Class pack")
+PT income:   =SUMIFS(Sales[Amount],Sales[Item],"PT pack")
+PT commission: =[PT income]*Commission
+Retail cost: =Retail*(1-RetailMargin)</code></pre>
+<p>25 class packs at 120.00 bring 3,000.00. 10 PT packs of 10 sessions at 60.00 bring 6,000.00, of which coaches keep 50%, 3,000.00. Retail of 1,500.00 at a 40% margin costs 900.00 in stock. Monthly revenue is 14,350.00 + 3,000.00 + 6,000.00 + 1,500.00 = <strong>24,850.00</strong>. Keep a PT log with one row per session (Date, Client, Pack, Coach) so sessions left in each pack are a COUNTIFS away and expired packs show up before the client asks.</p>
+
+<h2>Step 5: profit, revenue per class and per coach hour</h2>
+<pre><code>Profit:        =[Revenue]-[Coach pay]-[PT commission]-[Retail cost]-Fixed
+Per class:     =([Membership]+[Class packs])/[Classes run]
+Coach hours:   =[Classes run]*ClassHours+[PT sessions]
+Per coach hour: =[Revenue]/[Coach hours]</code></pre>
+<p>24,850.00 &minus; 5,200.00 &minus; 3,000.00 &minus; 900.00 &minus; 13,000.00 gives an estimated <strong>profit of 2,750.00</strong> a month. Memberships and class packs earn 17,350.00 over 130 classes, <strong>133.46 per class</strong>, against 40.00 of coach pay. With 130 class hours and 100 PT sessions, revenue per coach hour is 24,850.00 &divide; 230 = <strong>108.04</strong>.</p>
+
+<h2>Step 6: members needed to break even</h2>
+<pre><code>Other:  =[Class packs]+[PT income]-[PT commission]+Retail-[Retail cost]-[Coach pay]
+Needed: =ROUNDUP(MAX(0,Fixed-[Other])/[Avg fee],0)</code></pre>
+<p>Class packs, PT and retail contribute 3,000.00 + 3,000.00 + 600.00, and class coaching costs 5,200.00, so the rest of the business adds 1,400.00 towards fixed costs. Memberships have to cover the other 11,600.00: at 75.53 on average that is 153.6, about <strong>154 members</strong>. With 190 on the books the gym has a cushion of about 36 members, or nearly four months of churn with no new joins.</p>
+
+<h2>Step 7: a monthly summary</h2>
+<p>On a Summary sheet, give each month one row: members at the start, joins, leavers, churn, membership income, class packs, PT income, retail, coach pay, PT commission, fixed costs and profit. Add class fill and revenue per class as the last two columns. Twelve rows side by side show what a single figure cannot: whether a January rush of joins stayed past March, whether a new evening class lifted fill or only split an existing one, and whether PT income grows when a coach has more free hours. A line chart of members against break-even members is the quickest way to see how much cushion the gym has.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting frozen or lapsed members as paying.</strong> Use Status, not the member count.</li>
+<li><strong>Booking a PT pack's full price as this month's coaching cost.</strong> Commission follows sessions delivered.</li>
+<li><strong>Judging classes by head count alone.</strong> Compare revenue per class with coach pay: a smaller class at a quiet time can still cover its coach.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I total membership income by type in Excel?</h3>
+<p>=SUMIFS(Members[Fee],Members[Status],&quot;Active&quot;) adds the fee of every active member. With 120 unlimited at 90.00, 40 off-peak at 55.00 and 30 youth at 45.00, that is 14,350.00 a month.</p>
+<h3>How do I work out class fill in Excel?</h3>
+<p>=AVERAGE(Classes[Attended])/Capacity. An average of 12 boxers in a class of 16 is 75%.</p>
+<h3>How do I count members needed to break even?</h3>
+<p>=ROUNDUP((Fixed-Other)/AvgFee,0), where Other is the contribution from class packs, PT and retail after coach pay. (13,000.00 - 1,400.00) / 75.53 rounds up to 154.</p>
+<h3>How do I track PT sessions left in a pack?</h3>
+<p>=[@Sessions]-COUNTIFS(PT[Pack],[@Pack]) in the Packs table counts the sessions used in the PT log and shows what is left, so a client with 2 sessions left can be offered the next pack.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/boxing-gym-class-pt-revenue-calculator.html">Boxing Gym Class and PT Revenue Calculator</a>. To track members, class attendance, PT packs and coach pay in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="boxing">Boxing &amp; Fitness Gym Classes, Memberships &amp; PT Sessions Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The fees, rates and costs are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-gym-memberships-churn-class-attendance-excel.html">how to track gym memberships, churn and class attendance in Excel</a>, <a href="how-to-track-martial-arts-memberships-gradings-churn-excel.html">how to track martial arts memberships, gradings and churn in Excel</a>, <a href="how-to-track-personal-training-clients-session-packages-excel.html">how to track personal training clients and session packages in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

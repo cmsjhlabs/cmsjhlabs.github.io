@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Drama School Term Fees and a Show Budget in Excel</title>
+<meta name="description" content="Track a kids drama school in Excel: term fees, sibling discounts, bursaries, tutor pay and hall hire, plus a production budget and break-even ticket price.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-drama-school-term-fees-production-budget-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Drama School Term Fees and a Show Budget in Excel | JH Labs">
+<meta property="og:description" content="Track a kids drama school in Excel: term fees, sibling discounts, bursaries, tutor pay and hall hire, plus a production budget and break-even ticket price.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-drama-school-term-fees-production-budget-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Drama School Term Fees and a Show Budget in Excel",
+ "description": "Track a kids drama school in Excel: term fees, sibling discounts, bursaries, tutor pay and hall hire, plus a production budget and break-even ticket price.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-drama-school-term-fees-production-budget-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate drama school fee income in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=(Students-Bursaries)*TermFee*(1-SiblingShare*SiblingDisc). With 72 students, 4 bursaries, a 180.00 fee and 20% of students on a 10% sibling discount, that is 68 x 180.00 x 0.98 = 11,995.20."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out profit per class?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=([Fee income]-[Tutor pay]-[Hall hire]-OtherCosts)/Classes. In the example, (11,995.20 - 2,700.00 - 1,800.00 - 500.00) / 6 = 1,165.87 per class per term."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I set a ticket price for the end-of-term show?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=(ProdCosts-Ads)/Tickets gives the break-even price. 3,450.00 of costs less 250.00 of ads over 300 tickets is 10.67, so a 15.00 ticket leaves room for a smaller audience."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count the tickets needed to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDUP((ProdCosts-Ads)/TicketPrice,0). 3,200.00 / 15.00 = 213.3, so 214 tickets."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Drama School Term Fees and a Show Budget in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A kids drama school has two budgets running side by side. The term budget is steady: students pay a term fee, and you pay tutors and hire a hall for every session. The production budget is lumpy: once or twice a year, costumes, sets, a script licence and a theatre all land at once, and ticket sales have to cover them. Discounts for siblings and free bursary places are easy to forget when you set the fee. This tutorial builds an Excel workbook that turns your class list into fee income, profit per class per term, and a production budget with the ticket price needed to break even.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/drama-school-term-fee-production-budget-calculator.html">Drama School Term Fee and Production Budget Calculator</a> works out profit per class, the term profit, the show profit or loss and the break-even ticket price from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Classes</td><td>6 classes of 12 students, 10 sessions a term</td></tr>
+<tr><td>Term fee</td><td>180.00 per student</td></tr>
+<tr><td>Discounts</td><td>20% of students have a 10% sibling discount; 4 bursary places</td></tr>
+<tr><td>Term costs</td><td>45.00 tutor pay and 30.00 hall hire per session; 500.00 other costs</td></tr>
+<tr><td>Production costs</td><td>40 cast at 25.00 costume each; set and props 800.00; script licence 450.00; venue 1,200.00</td></tr>
+<tr><td>Production income</td><td>300 tickets at 15.00; programme ads 250.00</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: Settings and a Students table</h2>
+<p>Put the school figures in named cells: TermFee, SiblingDisc, TutorPay, HallHire, Sessions and OtherCosts. Then keep a Students <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per child: Name, Class (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of your class names), Sibling (Yes or No), Bursary (Yes or No), Fee due, Paid and Date paid. The Fee due column does the discount work for you:</p>
+<pre><code>Fee due: =IF([@Bursary]="Yes",0,TermFee*IF([@Sibling]="Yes",1-SiblingDisc,1))
+Owing:   =[@[Fee due]]-[@Paid]</code></pre>
+<p>A bursary child is charged 0.00, a sibling 162.00 and everyone else 180.00. Summing the column gives the real fee bill, and a filter on Owing greater than 0 is the list of families to remind. Keep one sheet per term so last term's fees stay as they were.</p>
+
+<h2>Step 2: fee income for the term</h2>
+<pre><code>Students:   =COUNTA(Students[Name])
+Paying:     =COUNTIFS(Students[Bursary],"No")
+Gross fees: =[Paying]*TermFee
+Fee income: =SUM(Students[Fee due])</code></pre>
+<p>72 students less 4 bursaries is 68 paying, a gross bill of 68 &times; 180.00 = 12,240.00. If 20% of all students have a sibling discount of 10%, the discount is 12,240.00 &times; 20% &times; 10% = 244.80, and fee income is <strong>11,995.20</strong>. That is 166.60 per student on average once the free places are spread across the whole school. For planning before enrolment closes, the same figure comes from one formula: <code>=(Students-Bursaries)*TermFee*(1-SiblingShare*SiblingDisc)</code>.</p>
+
+<h2>Step 3: term costs and profit per class</h2>
+<pre><code>Sessions:  =Classes*Sessions
+Tutor pay: =[Sessions]*TutorPay
+Hall hire: =[Sessions]*HallHire
+Profit:    =[Fee income]-[Tutor pay]-[Hall hire]-OtherCosts
+Per class: =[Profit]/Classes</code></pre>
+<p>Six classes of 10 sessions are 60 sessions. Tutors cost 60 &times; 45.00 = 2,700.00 and the hall 60 &times; 30.00 = 1,800.00. With 500.00 of insurance, admin and materials, the estimated <strong>term profit is 6,995.20</strong>, or <strong>1,165.87 per class</strong>. A class of 12 at these rates brings in about 2,000.00 a term and costs 750.00 in tutor and hall time, so a class only loses money if it shrinks below about 5 students. Add a Class column to a pivot of the Students table to see each class's own head count and fee income, and check the small ones against that line.</p>
+
+<h2>Step 4: the production budget</h2>
+<p>Give the show its own sheet with a Costs table (Item, Category, Budget, Actual) and an Income table (Item, Budget, Actual). Categories might be Costumes, Set and props, Licence, Venue, Printing and Other. A costume line is easiest as a cast count times a per-costume allowance:</p>
+<pre><code>Costumes:   =CastSize*CostumeEach
+Prod costs: =SUM(ProdCosts[Budget])
+Prod income: =Tickets*TicketPrice+Ads
+Prod profit: =[Prod income]-[Prod costs]</code></pre>
+<p>40 cast members at 25.00 is 1,000.00 of costumes. With 800.00 of set and props, a 450.00 script licence and 1,200.00 for the venue, the show costs <strong>3,450.00</strong>. 300 tickets at 15.00 bring 4,500.00 and programme ads 250.00, so the estimated <strong>production profit is 1,300.00</strong>. Track the Actual column as receipts come in; costumes and set are where shows most often run over, because each parent's small extra purchase is rarely written down. A licence for a published script is usually priced by the number of performances and seats, so check the quote before the ticket price is set.</p>
+
+<h2>Step 5: break-even ticket price and ticket count</h2>
+<pre><code>Break-even price:   =(SUM(ProdCosts[Budget])-Ads)/Tickets
+Break-even tickets: =ROUNDUP((SUM(ProdCosts[Budget])-Ads)/TicketPrice,0)</code></pre>
+<p>The ticket income has to cover 3,450.00 &minus; 250.00 = 3,200.00. Over 300 tickets that is <strong>10.67</strong> a ticket. At the planned 15.00, 3,200.00 &divide; 15.00 = 213.3, so the show needs <strong>214 tickets</strong> to break even. If the hall seats 150 and you run two performances, 214 is 71% of seats, a useful number to compare with last year's audience.</p>
+
+<h2>Step 6: one summary for the year</h2>
+<p>On a Summary sheet, list each term with its fee income, term costs and profit, and each production with its income, costs and profit. A total row shows what the school made for the year. Comparing terms side by side shows whether a fee rise or a new class did what you expected, and whether the show is a fundraiser or something the term fees quietly pay for. Both are fine choices; the point is to know which.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Charging the full fee for every name.</strong> Bursaries and sibling discounts can take several percent off the bill.</li>
+<li><strong>Costing the hall by class instead of by session.</strong> A missed or extra week changes the hire.</li>
+<li><strong>Leaving the licence out of the show budget.</strong> It is often the cost that is fixed first.</li>
+<li><strong>Counting complimentary tickets as sold.</strong> Track them in their own column.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate drama school fee income in Excel?</h3>
+<p>=(Students-Bursaries)*TermFee*(1-SiblingShare*SiblingDisc). With 72 students, 4 bursaries, a 180.00 fee and 20% of students on a 10% sibling discount, that is 68 x 180.00 x 0.98 = 11,995.20.</p>
+<h3>How do I work out profit per class?</h3>
+<p>=([Fee income]-[Tutor pay]-[Hall hire]-OtherCosts)/Classes. In the example, (11,995.20 - 2,700.00 - 1,800.00 - 500.00) / 6 = 1,165.87 per class per term.</p>
+<h3>How do I set a ticket price for the end-of-term show?</h3>
+<p>=(ProdCosts-Ads)/Tickets gives the break-even price. 3,450.00 of costs less 250.00 of ads over 300 tickets is 10.67, so a 15.00 ticket leaves room for a smaller audience.</p>
+<h3>How do I count the tickets needed to break even?</h3>
+<p>=ROUNDUP((ProdCosts-Ads)/TicketPrice,0). 3,200.00 / 15.00 = 213.3, so 214 tickets.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/drama-school-term-fee-production-budget-calculator.html">Drama School Term Fee and Production Budget Calculator</a>. To track students, term fees, bursaries, cast lists and costume costs in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="drama">Kids Drama &amp; Theatre School Terms, Productions &amp; Costume Cost Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The fees, rates and costs are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-dance-classes-term-fees-recitals-excel.html">how to track dance classes, term fees and recitals in Excel</a>, <a href="how-to-track-event-ticket-sales-budget-excel.html">how to track event ticket sales and a budget in Excel</a>, <a href="how-to-track-music-lesson-students-attendance-fees-excel.html">how to track music lesson students, attendance and fees in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Choir Members, Subs and a Concert Budget in Excel</title>
+<meta name="description" content="Track a community choir in Excel: subs and concessions, director and accompanist fees, venue hire and a concert budget give the surplus and break-even sub.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-choir-members-subs-concert-budget-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Choir Members, Subs and a Concert Budget in Excel | JH Labs">
+<meta property="og:description" content="Track a community choir in Excel: subs and concessions, director and accompanist fees, venue hire and a concert budget give the surplus and break-even sub.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-choir-members-subs-concert-budget-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Choir Members, Subs and a Concert Budget in Excel",
+ "description": "Track a community choir in Excel: subs and concessions, director and accompanist fees, venue hire and a concert budget give the surplus and break-even sub.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-choir-members-subs-concert-budget-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I total subs paid in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=SUMIFS(Subs[Paid],Subs[Term],TermName) adds what members paid for a term. With 30 members on 90.00 and 10 on 60.00, a full term is 3,300.00, or 9,900.00 over 3 terms."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the sub needed to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=((Costs-ConcertIncome)/(Members*Terms)-ConcShare*ConcSub)/(1-ConcShare). In the example, ((10,660.00 - 2,150.00) / 120 - 15.00) / 0.75 = 74.56."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see who has not paid their sub?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Due]-[@Paid] in the Subs table, then filter for anything above 0. A COUNTIFS on that column gives the number of members still owing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show months of reserve?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Reserve/(Costs/12). 3,000.00 / 888.33 is about 3.38 months."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Choir Members, Subs and a Concert Budget in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A community choir is usually run by volunteers with a treasurer who has a spreadsheet, a cash tin and a bank account. Money comes in from subs, some at a concession rate, and from a concert or two with a raffle and bake sale. Money goes out every week to the musical director, the accompanist and the hall, and now and then on music, licences and concert costs. The questions at the annual meeting are always the same: did we cover our costs, does the sub need to change, and how much is in reserve? This tutorial builds an Excel workbook that answers all three.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/choir-community-group-subs-concert-budget-calculator.html">Choir and Community Group Subs and Concert Budget Calculator</a> works out the yearly surplus, the break-even sub, concert break-even tickets and months of reserve from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Members</td><td>40, a quarter on a concession</td></tr>
+<tr><td>Subs</td><td>90.00 full, 60.00 concession, per term; 3 terms a year</td></tr>
+<tr><td>Rehearsals</td><td>12 a term; director 120.00, accompanist 70.00, hall 45.00 each</td></tr>
+<tr><td>Music and licences</td><td>800.00 a year</td></tr>
+<tr><td>Concert</td><td>150 tickets at 12.00; raffle and bake sale 350.00; costs 1,400.00</td></tr>
+<tr><td>Reserve</td><td>3,000.00 in the bank</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Members table and a Subs table</h2>
+<p>Keep a Members <a href="excel-tables-ctrl-t-structured-references.html">table</a> with Name, Voice part (Soprano, Alto, Tenor, Bass), Rate (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Full and Concession), Joined and Status. Put the two sub rates in a small Rates table. Then keep a Subs table with one row per member per term: Term, Name, Due, Paid, Date paid and Method. The Due column looks up each member's rate:</p>
+<pre><code>Due:    =XLOOKUP(XLOOKUP([@Name],Members[Name],Members[Rate]),Rates[Rate],Rates[Sub])
+Owing:  =[@Due]-[@Paid]
+Unpaid: =COUNTIFS(Subs[Term],TermName,Subs[Owing],"&gt;0")</code></pre>
+<p>A filter on Owing greater than 0 is the list for a gentle reminder at the next rehearsal. Members who leave mid-term stay in the table with Status set to Left, so past subs still add up.</p>
+
+<h2>Step 2: sub income for the year</h2>
+<pre><code>Avg sub:    =FullSub*(1-ConcShare)+ConcSub*ConcShare
+Sub income: =Members*[Avg sub]*Terms
+Collected:  =SUMIFS(Subs[Paid],Subs[Term],TermName)</code></pre>
+<p>With 30 members on 90.00 and 10 on 60.00, the average sub is <strong>82.50</strong>. Over 3 terms, 40 members bring 40 &times; 82.50 &times; 3 = <strong>9,900.00</strong>. The Collected line shows what actually came in, which is the figure to set against the budget each term.</p>
+
+<h2>Step 3: rehearsal and running costs</h2>
+<p>A Payments table records each payment: Date, Payee, Category (Director, Accompanist, Venue, Music, Licence, Concert, Other) and Amount. For the budget, the weekly costs come from the rehearsal count:</p>
+<pre><code>Rehearsals:      =RehearsalsPerTerm*Terms
+Rehearsal costs: =[Rehearsals]*(DirectorFee+AccompFee+Venue)
+Spent so far:    =SUMIFS(Payments[Amount],Payments[Category],"Director")</code></pre>
+<p>36 rehearsals at 120.00 + 70.00 + 45.00 = 235.00 each come to <strong>8,460.00</strong>, by far the largest cost. Spread across 40 members, each rehearsal costs 5.88 per member, a useful figure when people ask what the sub pays for. Music and licences add 800.00, so running costs are 9,260.00 before any concert.</p>
+
+<h2>Step 4: the concert budget</h2>
+<pre><code>Concert income: =Tickets*TicketPrice+Raffle
+Concert net:    =[Concert income]-ConcertCosts
+Break-even tickets: =ROUNDUP(MAX(0,ConcertCosts-Raffle)/TicketPrice,0)</code></pre>
+<p>150 tickets at 12.00 bring 1,800.00 and the raffle and bake sale 350.00, so the concert takes 2,150.00 against 1,400.00 of venue, soloists and printing, a net of 750.00. It covers its own costs at (1,400.00 &minus; 350.00) &divide; 12.00 = 87.5, so <strong>88 tickets</strong>. Give each concert its own small table of income and cost lines so you can compare this year's with last year's.</p>
+
+<h2>Step 5: surplus and the break-even sub</h2>
+<pre><code>Costs:    =[Rehearsal costs]+MusicCosts+ConcertCosts
+Surplus:  =[Sub income]+[Concert income]-[Costs]
+Per member per term: =([Costs]-[Concert income])/(Members*Terms)
+Full sub needed: =([Per member per term]-ConcShare*ConcSub)/(1-ConcShare)</code></pre>
+<p>Costs are 8,460.00 + 800.00 + 1,400.00 = 10,660.00, and income 9,900.00 + 2,150.00 = 12,050.00, an estimated <strong>surplus of 1,390.00</strong>. Subs have to cover 10,660.00 &minus; 2,150.00 = 8,510.00, which is 70.92 per member per term. Keeping the concession at 60.00, the full sub that would just break even is (70.92 &minus; 15.00) &divide; 0.75 = <strong>74.56</strong>. The current 90.00 leaves room for a smaller concert audience or a fee rise for the director.</p>
+
+<h2>Step 6: months of reserve</h2>
+<pre><code>Monthly costs: =[Costs]/12
+Reserve months: =Reserve/[Monthly costs]</code></pre>
+<p>10,660.00 a year is 888.33 a month, so a 3,000.00 reserve is about <strong>3.38 months</strong>. Many groups aim to hold enough to pay the director and hall for a term if a concert falls through; the right level is a committee decision, and this figure gives it a number to discuss.</p>
+
+<h2>Step 7: a summary for the annual meeting</h2>
+<p>On a Summary sheet, show the budget and the actual figures side by side for the year: subs, concert income, director, accompanist, venue, music and licences, concert costs, the surplus or deficit, and the reserve at the start and end of the year. A Difference column (<code>=[@Actual]-[@Budget]</code>) points straight at the lines that moved. Add last year's actuals as a third column so members can see the trend without paging back through old reports. Keep the formulas on the working sheets and only values and short notes on the summary, so the page can be printed or shared with the committee as it is.</p>
+<p>Two extra rows help the committee plan. The first is the cost of one more rehearsal (235.00 in the example), which answers the request for an extra session before a concert. The second is the sub that would break even next year if the director's fee rises, worked out with the same formula from Step 5 after changing DirectorFee. Changing one input cell and reading the result is much quicker than rebuilding the budget at every meeting, and it keeps the discussion on the choices rather than the arithmetic.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Budgeting subs at the full rate.</strong> Concessions and members who join late lower the real figure.</li>
+<li><strong>Leaving out rehearsals in concert week.</strong> Extra rehearsals add fees and hall hire.</li>
+<li><strong>Counting the raffle as profit.</strong> Prizes that were bought are a cost.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I total subs paid in Excel?</h3>
+<p>=SUMIFS(Subs[Paid],Subs[Term],TermName) adds what members paid for a term. With 30 members on 90.00 and 10 on 60.00, a full term is 3,300.00, or 9,900.00 over 3 terms.</p>
+<h3>How do I find the sub needed to break even?</h3>
+<p>=((Costs-ConcertIncome)/(Members*Terms)-ConcShare*ConcSub)/(1-ConcShare). In the example, ((10,660.00 - 2,150.00) / 120 - 15.00) / 0.75 = 74.56.</p>
+<h3>How do I see who has not paid their sub?</h3>
+<p>=[@Due]-[@Paid] in the Subs table, then filter for anything above 0. A COUNTIFS on that column gives the number of members still owing.</p>
+<h3>How do I show months of reserve?</h3>
+<p>=Reserve/(Costs/12). 3,000.00 / 888.33 is about 3.38 months.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/choir-community-group-subs-concert-budget-calculator.html">Choir and Community Group Subs and Concert Budget Calculator</a>. To track members, subs paid, rehearsal costs and concert budgets in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="choir">Community Choir &amp; Music Group Members, Subs &amp; Concert Budget Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The subs, fees and costs are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-club-membership-dues-excel.html">how to track club membership dues in Excel</a>, <a href="how-to-track-sports-club-fees-fundraising-budget-excel.html">how to track sports club fees, fundraising and a budget in Excel</a>, <a href="how-to-track-event-ticket-sales-budget-excel.html">how to track event ticket sales and a budget in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
