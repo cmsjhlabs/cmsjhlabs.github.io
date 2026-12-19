@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Recording Studio Time and Utilisation in Excel</title>
+<meta name="description" content="Price recording studio time in Excel: utilisation, day and block discounts, engineer pay, gear hire, fixed costs, break-even and the rate for a target profit.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-recording-studio-time-track-utilisation-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Recording Studio Time and Utilisation in Excel | JH Labs">
+<meta property="og:description" content="Price recording studio time in Excel: utilisation, day and block discounts, engineer pay, gear hire, fixed costs, break-even and the rate for a target profit.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-recording-studio-time-track-utilisation-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Recording Studio Time and Utilisation in Excel",
+ "description": "Price recording studio time in Excel: utilisation, day and block discounts, engineer pay, gear hire, fixed costs, break-even and the rate for a target profit.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-recording-studio-time-track-utilisation-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate studio utilisation in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=SUMIFS(Bookings[Hours],Bookings[Month],[@Month])/Bookable. With 90 booked hours out of 200, utilisation is 45%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the average rate after block discounts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Rate*(1-BlockShare*BlockDisc). At 60.00, with 40% of hours at 20% off, the average is 55.20 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find break-even utilisation in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Fixed/(AvgRate+Gear/SessionH-EngShare*EngPay)/Bookable. Here 3,350.00 / 45.20 / 200 = 37.06%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the hourly rate needed for a target profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=(Target+Fixed+EngCost-GearRev)/(Booked*(1-BlockShare*BlockDisc)). For 2,000.00 at 90 booked hours that is 75.48."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Recording Studio Time and Utilisation in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A recording studio sells time in a room, and the room costs the same each month whether it is busy or empty. Rent, power, insurance and gear repayments are fixed, while engineer pay rises with each session. That makes utilisation, the share of bookable hours you actually sell, the number that decides whether the month makes money. This tutorial builds an Excel workbook that logs bookings, works out the average rate after day and block discounts, adds gear hire, takes off engineer pay and fixed costs, and shows profit per booked hour, break-even utilisation and the rate needed for a target profit.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/recording-studio-room-rate-utilisation-calculator.html">Recording Studio Room Rate and Utilisation Calculator</a> works out revenue, profit, break-even utilisation and the rate needed from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Bookable hours per month</td><td>200</td></tr>
+<tr><td>Utilisation</td><td>45%</td></tr>
+<tr><td>Hourly room rate</td><td>60.00</td></tr>
+<tr><td>Day and block bookings</td><td>40% of hours, at 20% off</td></tr>
+<tr><td>Average session</td><td>5 hours, with 25.00 of gear hire</td></tr>
+<tr><td>Engineer</td><td>30.00 an hour, on 50% of hours</td></tr>
+<tr><td>Fixed costs</td><td>Rent 2,500.00, power 300.00, insurance 150.00, gear payments 400.00</td></tr>
+<tr><td>Target</td><td>2,000.00 profit a month</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Bookings table</h2>
+<p>Make a Bookings <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per session: Date, Client code, Room, Hours, Rate type (Hourly, Day, Block), Rate, Engineer (Yes or No), Gear hire, Paid. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on Rate type and Engineer. Add a Month column with =TEXT([@Date],"yyyy-mm") so everything can be summed by month.</p>
+<pre><code>Room fee: =[@Hours]*[@Rate]
+Eng cost: =IF([@Engineer]="Yes",[@Hours]*EngPay,0)</code></pre>
+<p>Put the settings in named cells: Bookable (200), Rate (60.00), BlockShare (40%), BlockDisc (20%), SessionH (5), EngPay (30.00), EngShare (50%), Gear (25.00) and Target (2,000.00). Bookable hours are the hours you are open and willing to sell, not 24 a day; 200 is roughly 10 hours a day for 20 days.</p>
+
+<h2>Step 2: utilisation and the average rate</h2>
+<pre><code>Booked:      =SUMIFS(Bookings[Hours],Bookings[Month],[@Month])
+Utilisation: =[@Booked]/Bookable
+AvgRate:     =Rate*(1-BlockShare*BlockDisc)</code></pre>
+<p>Ninety booked hours out of 200 is <strong>45% utilisation</strong>. Day and block bookings fill the calendar but at a lower rate: with 40% of hours at 20% off, the <strong>average rate is 55.20</strong>, not 60.00. Once you have real bookings, use the actual average instead: =SUMIFS(Bookings[Room fee],Bookings[Month],[@Month])/[@Booked].</p>
+
+<h2>Step 3: revenue and engineer cost</h2>
+<pre><code>Room rev: =[@Booked]*AvgRate
+Sessions: =[@Booked]/SessionH
+Gear rev: =[@Sessions]*Gear
+Eng cost: =[@Booked]*EngShare*EngPay</code></pre>
+<p>The room earns 90 &times; 55.20 = <strong>4,968.00</strong>. Ninety hours are about 18 five-hour sessions, and 25.00 of gear hire each adds <strong>450.00</strong>, so <strong>revenue is 5,418.00</strong>. An engineer on half the hours at 30.00 costs <strong>1,350.00</strong>. If clients pay extra for the engineer, add that as its own revenue line; here the engineer is included in the room rate.</p>
+
+<h2>Step 4: fixed costs and profit</h2>
+<pre><code>Fixed:    =Rent+Power+Insurance+GearPay
+Profit:   =[@[Room rev]]+[@[Gear rev]]-[@[Eng cost]]-Fixed
+Per hour: =[@Profit]/[@Booked]</code></pre>
+<p>Fixed costs are 2,500.00 + 300.00 + 150.00 + 400.00 = <strong>3,350.00</strong>, leaving a <strong>profit of 718.00</strong>, an estimated <strong>7.98 per booked hour</strong>. That is thin: a few cancelled sessions would turn the month into a loss. The next two steps show how busy the room needs to be and what the rate would need to be to do better.</p>
+
+<h2>Step 5: break-even utilisation</h2>
+<pre><code>Per hour left: =AvgRate+Gear/SessionH-EngShare*EngPay
+Break-even:    =Fixed/[Per hour left]/Bookable</code></pre>
+<p>Each booked hour brings in 55.20 of room hire and 5.00 of gear hire and costs 15.00 of engineer pay on average, so it leaves <strong>45.20</strong> towards fixed costs. 3,350.00 &divide; 45.20 is about 74.12 hours, an estimated <strong>37.06% utilisation</strong>. Anything above that is profit; the example runs 8 points above break-even. Chart utilisation by month next to the break-even line to see seasonal patterns, such as quiet summers or busy months before release dates.</p>
+
+<h2>Step 6: the rate needed for a target profit</h2>
+<pre><code>Rate needed: =(Target+Fixed+[@[Eng cost]]-[@[Gear rev]])/([@Booked]*(1-BlockShare*BlockDisc))</code></pre>
+<p>For 2,000.00 of profit at the same 90 hours, the room needs to bring in 2,000.00 + 3,350.00 + 1,350.00 &minus; 450.00 = 6,250.00, and 6,250.00 &divide; (90 &times; 0.92) is about <strong>75.48 an hour</strong>. The other levers are more booked hours, a smaller block discount or a higher gear hire charge. Try each one in a copy of the settings to see which closes the gap with the least change. Many studios find that raising utilisation by filling weekday daytime hours, for example with rehearsal or podcast bookings, is easier than raising the headline rate.</p>
+
+<h2>Step 7: a monthly summary</h2>
+<p>On a Summary sheet, list the months down the side and use SUMIFS on the Bookings table for booked hours, room revenue, gear hire and engineer cost in each month. Take off the fixed costs, which come from a small Costs table so a rent increase only has to be entered once, and add columns for utilisation, profit and profit per booked hour. A <a href="excel-conditional-formatting-formula-rules.html">conditional format</a> that colours any month below break-even utilisation makes the weak months stand out at a glance. If you have more than one room, add Room to the SUMIFS criteria and compare them side by side; a smaller room with lower costs is sometimes the more profitable one even at a lower rate. Keep a column for cancellations and no-shows as well, since a booked hour that never happens still blocks the calendar.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Quoting the headline rate as income.</strong> Block discounts lower the average.</li>
+<li><strong>Treating bookable hours as every hour.</strong> Count only hours you would really sell.</li>
+<li><strong>Ignoring gear repayments.</strong> They are a fixed cost until the gear is paid off.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate studio utilisation in Excel?</h3>
+<p>=SUMIFS(Bookings[Hours],Bookings[Month],[@Month])/Bookable. With 90 booked hours out of 200, utilisation is 45%.</p>
+<h3>How do I work out the average rate after block discounts?</h3>
+<p>=Rate*(1-BlockShare*BlockDisc). At 60.00, with 40% of hours at 20% off, the average is 55.20 an hour.</p>
+<h3>How do I find break-even utilisation in Excel?</h3>
+<p>=Fixed/(AvgRate+Gear/SessionH-EngShare*EngPay)/Bookable. Here 3,350.00 / 45.20 / 200 = 37.06%.</p>
+<h3>How do I find the hourly rate needed for a target profit?</h3>
+<p>=(Target+Fixed+EngCost-GearRev)/(Booked*(1-BlockShare*BlockDisc)). For 2,000.00 at 90 booked hours that is 75.48.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on your room, use the free <a href="../tools/recording-studio-room-rate-utilisation-calculator.html">Recording Studio Room Rate and Utilisation Calculator</a>. To track bookings, engineer hours, gear hire and room profit in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="recstudio">Recording Studio Bookings, Engineer Hours &amp; Room Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The rates, hours and costs are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-gig-income-band-payouts-excel.html">how to track gig income and band payouts in Excel</a>, <a href="how-to-plan-podcast-episodes-track-sponsorships-downloads-excel.html">how to plan podcast episodes and sponsorships in Excel</a>, <a href="occupancy-rate-adr-revpar-formula.html">occupancy rate, ADR and RevPAR formulas</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

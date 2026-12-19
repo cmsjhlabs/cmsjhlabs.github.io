@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Set Copywriting Rates per Word, Page or Hour in Excel</title>
+<meta name="description" content="Set copywriting rates in Excel: convert per-word, per-page, hourly and flat fees, bill extra revision rounds and find the fee needed for a target rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-set-copywriting-rates-per-word-page-hour-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Set Copywriting Rates per Word, Page or Hour in Excel | JH Labs">
+<meta property="og:description" content="Set copywriting rates in Excel: convert per-word, per-page, hourly and flat fees, bill extra revision rounds and find the fee needed for a target rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-set-copywriting-rates-per-word-page-hour-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Set Copywriting Rates per Word, Page or Hour in Excel",
+ "description": "Set copywriting rates in Excel: convert per-word, per-page, hourly and flat fees, bill extra revision rounds and find the fee needed for a target rate.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-set-copywriting-rates-per-word-page-hour-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out my real hourly rate on a copywriting job in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Fee]/([@Writing]+[@Research]+[@[Rev h]]*[@[Rounds used]]). In the example 490.00 / 10 = 49.00 an hour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I convert a page rate to a word rate in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@[Page rate]]/WordsPerPage. At 110.00 a page and 500 words a page that is 0.22 a word."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I bill extra revision rounds in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=MAX(0,[@[Rounds used]]-[@[Rounds incl]])*ExtraFee. Three rounds used with two included gives one extra round, 40.00 here."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the flat fee for a target hourly rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=MAX(0,Target*[@Hours]-[@Extra]). At 75.00 an hour over 10 hours, less 40.00 for the extra round, the flat fee is 710.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Set Copywriting Rates per Word, Page or Hour in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Copywriters and editors are paid in different ways: per word, per page, by the hour or a flat project fee. A rate that sounds good per word can turn into a low hourly rate once research, briefing calls and revision rounds are counted. This tutorial builds an Excel workbook that converts any quote into per word, per page and per hour figures, tracks the revision rounds you included and used, and works out the flat fee or word rate you need to reach a target hourly rate.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/copywriting-rate-per-word-page-hour-calculator.html">Copywriting Rate Converter</a> compares all four bases and finds the fee needed for your target rate from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Words delivered</td><td>2,000 (500 words a page, so 4 pages)</td></tr>
+<tr><td>Hours</td><td>5 writing, 2 research and briefing, 1 per revision round</td></tr>
+<tr><td>Revision rounds</td><td>2 included, 3 used, 40.00 per extra round</td></tr>
+<tr><td>Rates to compare</td><td>0.20 a word, 110.00 a page, 60.00 an hour, 450.00 flat</td></tr>
+<tr><td>Quoted as</td><td>Flat fee</td></tr>
+<tr><td>Target</td><td>75.00 an hour</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Jobs table</h2>
+<p>Make a Jobs <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per piece: Client code, Type (web page, blog post, email sequence, edit), Basis, Fee, Words, Writing, Research, Rev h, Rounds incl, Rounds used, Paid date. A <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on Basis (Word, Page, Hour, Flat) keeps the entries consistent so you can compare them later. Log your time per job as you go; estimates made after the event are usually too low.</p>
+<p>Put the shared settings in named cells: WordsPerPage (500), ExtraFee (40.00) and Target (75.00). If clients define a page differently, add a Words per page column to the table and use that instead of the named cell.</p>
+
+<h2>Step 2: total hours and extra rounds</h2>
+<pre><code>Hours: =[@Writing]+[@Research]+[@[Rev h]]*[@[Rounds used]]
+Extra: =MAX(0,[@[Rounds used]]-[@[Rounds incl]])*ExtraFee
+Pages: =[@Words]/WordsPerPage</code></pre>
+<p>The example takes 5 + 2 + 1 &times; 3 = <strong>10 hours</strong>. Two rounds are included and three are used, so one extra round is billed at <strong>40.00</strong>. The MAX stops the extra fee going negative when the client uses fewer rounds than included. 2,000 words at 500 a page are <strong>4 pages</strong>.</p>
+
+<h2>Step 3: the fee on each basis</h2>
+<p>To compare bases, calculate what the same job would have billed on each one. Put the rate for each basis in its own column, or in a small settings table, and use:</p>
+<pre><code>Per word fee: =[@Words]*WordRate+[@Extra]
+Per page fee: =[@Pages]*PageRate+[@Extra]
+Per hour fee: =[@Hours]*HourRate
+Flat fee:     =FlatFee+[@Extra]</code></pre>
+<p>On an hourly quote the revision rounds are already in the hours, so the extra round fee is not added again. In the example the job bills <strong>440.00</strong> per word, <strong>480.00</strong> per page, <strong>600.00</strong> by the hour and <strong>490.00</strong> as a flat fee with the extra round.</p>
+
+<h2>Step 4: per word, per page and per hour</h2>
+<pre><code>Per word:  =[@Fee]/[@Words]
+Per page:  =[@Fee]/[@Pages]
+Effective: =[@Fee]/[@Hours]</code></pre>
+<p>The flat quote of 490.00 works out to <strong>0.245 a word</strong>, <strong>122.50 a page</strong> and an estimated <strong>49.00 an hour</strong>. The 0.20 word rate gives 0.22 a word once the extra round is included, 110.00 a page and <strong>44.00 an hour</strong>. A per-word rate looks precise, but the hourly figure shows what the job actually paid for your time. Format the per-word column with three decimals so 0.245 does not show as 0.25.</p>
+<p>Use <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> to total fees and hours by Type or client, then divide one by the other. You will often find that short web pages pay far less per hour than long articles at the same word rate, because the briefing and revision time is similar for both. Edits can go the other way: a light edit at a per-word rate can pay well per hour, while a heavy rewrite at the same rate pays badly.</p>
+
+<h2>Step 5: the fee needed for a target rate</h2>
+<pre><code>Flat needed: =MAX(0,Target*[@Hours]-[@Extra])
+Word rate:   =[@[Flat needed]]/[@Words]
+Page rate:   =[@[Flat needed]]/[@Pages]</code></pre>
+<p>At 75.00 an hour, 10 hours are worth 750.00. Billing the extra round separately covers 40.00 of that, so the flat fee needs to be about <strong>710.00</strong>. Spread over the words, that is <strong>0.355 a word</strong>, or 177.50 a page. If that is far above what the client expects, the options are fewer hours (a tighter brief, fewer rounds included) or a higher fee for the revision rounds.</p>
+
+<h2>Step 6: a rate summary</h2>
+<p>On a Summary sheet, show the average effective hourly rate by Basis and by Type with AVERAGEIFS, or better, total fees divided by total hours so long jobs count for more. Add a column that flags each job below Target with =[@Effective]&lt;Target and a <a href="excel-conditional-formatting-formula-rules.html">conditional format</a> to colour it. After a few months you can see which kinds of work and which clients pay best for your time, and which ones to reprice.</p>
+
+<h2>Which basis to quote</h2>
+<p>There is no single right answer, and the workbook helps you choose job by job. Per word suits work with a clear length and a predictable process, such as articles and product descriptions. Per page suits web copy where the client thinks in pages, as long as the words per page are agreed. Hourly suits editing and open-ended work where the effort is hard to guess. A flat fee suits clients who want one number up front; it rewards you for working efficiently, but only if the scope and the number of revision rounds are written into the quote.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting only writing time.</strong> Research, calls and revisions are part of the job.</li>
+<li><strong>Leaving words per page undefined.</strong> A page rate means nothing without it.</li>
+<li><strong>Unlimited revisions.</strong> Include a set number of rounds and price the extra ones.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out my real hourly rate on a copywriting job in Excel?</h3>
+<p>=[@Fee]/([@Writing]+[@Research]+[@[Rev h]]*[@[Rounds used]]). In the example 490.00 / 10 = 49.00 an hour.</p>
+<h3>How do I convert a page rate to a word rate in Excel?</h3>
+<p>=[@[Page rate]]/WordsPerPage. At 110.00 a page and 500 words a page that is 0.22 a word.</p>
+<h3>How do I bill extra revision rounds in Excel?</h3>
+<p>=MAX(0,[@[Rounds used]]-[@[Rounds incl]])*ExtraFee. Three rounds used with two included gives one extra round, 40.00 here.</p>
+<h3>How do I find the flat fee for a target hourly rate?</h3>
+<p>=MAX(0,Target*[@Hours]-[@Extra]). At 75.00 an hour over 10 hours, less 40.00 for the extra round, the flat fee is 710.00.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check on one job, use the free <a href="../tools/copywriting-rate-per-word-page-hour-calculator.html">Copywriting Rate Converter</a>. To track copywriting and editing projects, word rates and your pipeline in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="copy">Freelance Copywriter &amp; Editor Projects, Word Rates &amp; Pipeline Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The rates, words and hours are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-freelance-writing-pitches-income-excel.html">how to track freelance writing pitches and income in Excel</a>, <a href="how-to-track-translation-jobs-word-counts-invoices-excel.html">how to track translation jobs and word counts in Excel</a>, <a href="track-freelance-hours-invoice-excel.html">how to track freelance hours and invoice in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

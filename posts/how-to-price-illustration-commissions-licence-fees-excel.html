@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Price Illustration Commissions and Licence Fees in Excel</title>
+<meta name="description" content="Price illustration commissions in Excel: base fee from hours and complexity, licence fees by usage and term, exclusivity, rush, deposits and real hourly rate.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-price-illustration-commissions-licence-fees-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Price Illustration Commissions and Licence Fees in Excel | JH Labs">
+<meta property="og:description" content="Price illustration commissions in Excel: base fee from hours and complexity, licence fees by usage and term, exclusivity, rush, deposits and real hourly rate.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-price-illustration-commissions-licence-fees-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Price Illustration Commissions and Licence Fees in Excel",
+ "description": "Price illustration commissions in Excel: base fee from hours and complexity, licence fees by usage and term, exclusivity, rush, deposits and real hourly rate.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-price-illustration-commissions-licence-fees-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate an illustration licence fee in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Base]*([@Usage]-1)*(1+PerYear*([@Years]-1)). With a 750.00 base, commercial use at 2x and two years at 50% a year, that is 1,125.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I look up the usage multiplier from the usage type?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=XLOOKUP([@Type],Usage[Type],Usage[Multiplier]), or =VLOOKUP([@Type],Usage,2,FALSE) in older versions. Commercial returns 2."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I split a commission into deposit and balance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUND([@Total]*Deposit,2) for the deposit and =[@Total]-[@Deposit] for the balance. At 50% of 2,437.50 both are 1,218.75."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see the hourly rate if a commission runs over?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Total]/[@[Actual h]]. 2,437.50 over 15 hours instead of 12 is 162.50 an hour."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Price Illustration Commissions and Licence Fees in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>An illustration or design commission has two parts that are easy to blur together: the work of making the image, and the right to use it. Pricing both in one number makes it hard to explain to a client why a book cover costs more than a portrait that took the same time. This tutorial builds an Excel workbook that prices the creative fee from hours, rate and complexity, adds a licence fee by usage type and term, handles exclusivity, rush jobs and deposits, and shows what you really earned per hour when a commission runs long.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/illustration-commission-price-licence-fee-calculator.html">Illustration Commission Price and Licence Fee Calculator</a> works out the base fee, licence fee, total quote, deposit and effective hourly rate from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Estimated hours</td><td>12</td></tr>
+<tr><td>Hourly rate</td><td>50.00</td></tr>
+<tr><td>Complexity multiplier</td><td>1.25 (detailed background)</td></tr>
+<tr><td>Usage</td><td>Commercial, 2x, for 2 years; each extra year 50% of the first</td></tr>
+<tr><td>Exclusivity</td><td>20% of fee and licence</td></tr>
+<tr><td>Rush</td><td>25% of the base fee</td></tr>
+<tr><td>Deposit</td><td>50%</td></tr>
+<tr><td>Overrun to test</td><td>25%</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Usage lookup table</h2>
+<p>On a Settings sheet, make a small <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Usage with two columns, Type and Multiplier: Personal 1, Editorial 1.5, Commercial 2, Advertising 3. These are a starting point, not a standard; adjust them to the work you do and the clients you work with. Add named cells for PerYear (50%), Deposit (50%) and your hourly Rate (50.00).</p>
+
+<h2>Step 2: a Commissions table and the base fee</h2>
+<p>Make a Commissions table with one row per job: Client code, Description, Type, Hours, Complexity, Years, Excl %, Rush %, Status, Due date. Put a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> on Type that points at Usage[Type], so every row matches the lookup table.</p>
+<pre><code>Base:  =[@Hours]*Rate*[@Complexity]
+Usage: =XLOOKUP([@Type],Usage[Type],Usage[Multiplier])</code></pre>
+<p>Twelve hours at 50.00 with a 1.25 complexity multiplier gives a <strong>base fee of 750.00</strong>. Complexity covers what makes one piece harder than another at the same size: detailed backgrounds, many characters, technical accuracy or a style that takes longer. Keep it to a few steps, such as 1, 1.25 and 1.5, so it stays consistent.</p>
+
+<h2>Step 3: the licence fee</h2>
+<pre><code>Year 1:  =[@Base]*([@Usage]-1)
+Licence: =[@[Year 1]]*(1+PerYear*([@Years]-1))</code></pre>
+<p>Commercial use at 2x adds the base fee again for the first year, <strong>750.00</strong>. The second year adds 50% of that, 375.00, so the <strong>licence fee is 1,125.00</strong>. Personal use at 1x adds nothing, which is why a private portrait is priced on the creative fee alone. Writing the licence as its own line makes the quote easier to explain and gives you a clear number to renew when the term ends: add a Licence end date column with =EDATE([@[Start date]],12*[@Years]) and sort by it to see what is coming up for renewal.</p>
+
+<h2>Step 4: exclusivity and rush</h2>
+<pre><code>Exclusivity: =([@Base]+[@Licence])*[@[Excl %]]
+Rush:        =[@Base]*[@[Rush %]]
+Total:       =[@Base]+[@Licence]+[@Exclusivity]+[@Rush]</code></pre>
+<p>Exclusivity at 20% of 1,875.00 is <strong>375.00</strong>; the client is paying for you not to license the same image to anyone else. The rush fee applies to the creative work only, 25% of 750.00, or <strong>187.50</strong>, because it pays for moving other work aside. The <strong>total quote is 2,437.50</strong>, and the licence and exclusivity make up about 61.54% of it.</p>
+
+<h2>Step 5: deposit and balance</h2>
+<pre><code>Deposit: =ROUND([@Total]*Deposit,2)
+Balance: =[@Total]-[@Deposit]</code></pre>
+<p>A 50% deposit is <strong>1,218.75</strong> before you start, and the balance of 1,218.75 is due on delivery. Calculating the balance as the remainder means the two always add up to the quote, even when the deposit is rounded. Add Deposit paid and Balance paid date columns and a Status drop-down (Enquiry, Deposit paid, In progress, Delivered, Paid) so the table doubles as your work queue. <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a> on Status gives the total deposits held for work not yet delivered.</p>
+
+<h2>Step 6: the hourly rate when hours run over</h2>
+<pre><code>Effective:  =[@Total]/[@[Actual h]]
+Creative/h: =([@Base]+[@Rush])/[@[Actual h]]</code></pre>
+<p>As planned, 2,437.50 over 12 hours is an estimated <strong>203.13 an hour</strong>. That looks high because it includes the licence, which pays for use, not time. If the work runs 25% over to 15 hours, the total works out to <strong>162.50 an hour</strong>, and the creative fee alone drops from 78.13 to <strong>62.50 an hour</strong>, close to your base rate. Track actual hours on every job; after a few commissions the average overrun tells you how much to add to your estimates, or how many sketch and revision rounds to include in the quote.</p>
+
+<h2>Step 7: a quote the client can read</h2>
+<p>Clients accept a higher price more easily when they can see what each part pays for. On a Quote sheet, pull one commission with XLOOKUP on the client code and lay it out as separate lines: the creative fee, the licence (with the usage type and the number of years written out), exclusivity, rush, the total, the deposit due now and the balance due on delivery. Add the number of sketch and revision rounds included and what an extra round costs. If the client wants a lower price, you can then offer a shorter term, non-exclusive use or a later deadline instead of cutting your hourly rate. Keep each sent quote as a row in the Commissions table with a Quoted date, so you can measure how many enquiries turn into paid work.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Giving away usage rights.</strong> Price the licence separately and write the term down.</li>
+<li><strong>Charging rush on the licence.</strong> Rush pays for time; it belongs on the creative fee.</li>
+<li><strong>Starting without a deposit.</strong> It protects your time if the client cancels.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate an illustration licence fee in Excel?</h3>
+<p>=[@Base]*([@Usage]-1)*(1+PerYear*([@Years]-1)). With a 750.00 base, commercial use at 2x and two years at 50% a year, that is 1,125.00.</p>
+<h3>How do I look up the usage multiplier from the usage type?</h3>
+<p>=XLOOKUP([@Type],Usage[Type],Usage[Multiplier]), or =VLOOKUP([@Type],Usage,2,FALSE) in older versions. Commercial returns 2.</p>
+<h3>How do I split a commission into deposit and balance?</h3>
+<p>=ROUND([@Total]*Deposit,2) for the deposit and =[@Total]-[@Deposit] for the balance. At 50% of 2,437.50 both are 1,218.75.</p>
+<h3>How do I see the hourly rate if a commission runs over?</h3>
+<p>=[@Total]/[@[Actual h]]. 2,437.50 over 15 hours instead of 12 is 162.50 an hour.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick quote on one commission, use the free <a href="../tools/illustration-commission-price-licence-fee-calculator.html">Illustration Commission Price and Licence Fee Calculator</a>. To track commissions, licences, deposits and your queue in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="illus">Illustrator &amp; Graphic Designer Commissions, Licensing &amp; Queue Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The rates, multipliers and hours are an illustrative example; use your own figures. The results are an estimate for planning and record-keeping, not financial, legal or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-photography-clients-bookings-excel.html">how to track photography clients and bookings in Excel</a>, <a href="how-to-price-art-classes-track-terms-workshops-materials-excel.html">how to price art classes in Excel</a>, <a href="track-freelance-hours-invoice-excel.html">how to track freelance hours and invoice in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
