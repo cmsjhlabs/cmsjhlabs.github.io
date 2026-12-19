@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost a Pizza Menu and Track Delivery Profit in Excel</title>
+<meta name="description" content="Cost every pizza in Excel from dough, sauce, cheese and toppings, then compare profit for dine-in, pickup, own delivery and delivery apps.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-pizza-menu-track-delivery-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost a Pizza Menu and Track Delivery Profit in Excel | JH Labs">
+<meta property="og:description" content="Cost every pizza in Excel from dough, sauce, cheese and toppings, then compare profit for dine-in, pickup, own delivery and delivery apps.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-pizza-menu-track-delivery-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost a Pizza Menu and Track Delivery Profit in Excel",
+ "description": "Cost every pizza in Excel from dough, sauce, cheese and toppings, then compare profit for dine-in, pickup, own delivery and delivery apps.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-pizza-menu-track-delivery-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate the cost of a pizza in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "List each ingredient with its quantity and unit cost and total them with SUMIFS. 0.60 + 0.30 + 1.80 + 1.60 = 4.30, which is 21.50% of a 20.00 menu price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare profit for dine-in, pickup and delivery?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each channel its own formula: 15.40 dine-in, 14.90 pickup with a box, 13.87 for own delivery and 10.60 through a 30% commission app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What app price matches dine-in profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=([Dine-in]+PizzaCost+BoxCost)/(1-Commission). (15.40 + 4.30 + 0.50) / 0.70 = 28.86."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cost my own delivery drivers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out cost per order, = DriverPerOrder + DriverPerKm x km, and share it over the pizzas in an average order: 6.00 / 2 = 3.00 a pizza."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost a Pizza Menu and Track Delivery Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A pizzeria sells the same pizza four ways. Dine-in needs no box, pickup does, your own drivers cost money per order and per kilometre, and a delivery app takes a large commission on every order. The food cost is the same in all four, but the profit is not. A small Excel workbook costs each pizza from its recipe, then shows what it really earns in each channel and what the app price would need to be to keep up with dine-in.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/pizza-cost-delivery-channel-profit-calculator.html">Pizza Cost and Delivery Channel Profit Calculator</a> works out cost per pizza, food cost % and profit by channel from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A pepperoni and mushroom pizza at a small takeaway pizzeria:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Ingredients</td><td>Dough ball 0.60, sauce 0.30, 150 g cheese at 12.00 a kg, toppings 0.80, 0.50 and 0.30</td></tr>
+<tr><td>Box</td><td>0.50 for pickup and delivery</td></tr>
+<tr><td>Prices</td><td>Menu 20.00 with a 1.5% card fee; app price 22.00 with 30% commission</td></tr>
+<tr><td>Own delivery</td><td>4.00 delivery fee per order, 2 pizzas per order; driver 3.00 per order plus 0.50 a km, 6 km round trip</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: an Ingredients table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Ingredients with Item, Unit (kg, each, litre), Pack price, Pack size and Cost per unit = [@[Pack price]]/[@[Pack size]]. Update it when invoices change and every pizza cost updates with it. Dough is worth costing as its own recipe: flour, water, salt, yeast and oil for a batch, divided by the dough balls it makes.</p>
+<pre><code>Dough ball cost: =SUMPRODUCT(Dough[Qty],Dough[Cost per unit])/DoughBalls</code></pre>
+
+<h2>Step 2: a Recipes table and cost per pizza</h2>
+<p>Give each pizza a row per ingredient with Pizza, Item and Qty, then look up the unit cost with <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP</a>:</p>
+<pre><code>Unit cost: =XLOOKUP([@Item],Ingredients[Item],Ingredients[Cost per unit])
+Line cost: =[@Qty]*[@[Unit cost]]
+Pizza cost: =SUMIFS(Recipes[Line cost],Recipes[Pizza],"Pepperoni mushroom")</code></pre>
+<p>Cheese is the line to watch: 150 g at 12.00 a kg is 0.150 &times; 12.00 = 1.80, the biggest single cost. Dough 0.60, sauce 0.30, cheese 1.80 and toppings 1.60 make a <strong>food cost of 4.30</strong>. Weigh the cheese on a few pizzas each week; 30 g extra adds 0.36 to every pizza.</p>
+
+<h2>Step 3: food cost %</h2>
+<pre><code>Food cost %: =IFERROR(PizzaCost/MenuPrice,0)</code></pre>
+<p>4.30 &divide; 20.00 = <strong>21.50%</strong>. Pizza usually runs a lower food cost % than most menu items, which is part of why it can carry delivery costs at all. Compare each pizza on the menu: a loaded meat pizza at the same price may sit near 30%. A <a href="percentage-change-formula-increase-decrease.html">percentage change</a> column against last quarter shows which pizzas a cheese price rise hit hardest.</p>
+
+<h2>Step 4: dine-in and pickup profit</h2>
+<pre><code>Dine-in: =MenuPrice*(1-CardFee)-PizzaCost
+Pickup:  =[Dine-in]-BoxCost</code></pre>
+<p>20.00 less a 0.30 card fee and 4.30 of food leaves <strong>15.40</strong> dine-in. Pickup needs a 0.50 box, so it makes <strong>14.90</strong>. Wages, rent and power are left out here because they are the same whichever way the pizza leaves the kitchen; the point is to compare channels.</p>
+<p>Put the four channels side by side in a small Channels table with Channel, Price, Fees, Box, Driver and Profit columns. Seeing 15.40, 14.90, 13.87 and 10.60 in one column makes the cost of each channel obvious at a glance, and the table updates the moment cheese or box prices change in the Ingredients table.</p>
+
+<h2>Step 5: own delivery</h2>
+<p>A driver costs money per order, not per pizza, so share it over the pizzas in an average order, along with the delivery fee you charge:</p>
+<pre><code>Driver per order: =DriverPerOrder+DriverPerKm*DeliveryKm
+Own delivery:     =(MenuPrice+DeliveryFee/PizzasPerOrder)*(1-CardFee)-PizzaCost-BoxCost-[Driver per order]/PizzasPerOrder</code></pre>
+<p>3.00 plus 6 km at 0.50 is 6.00 an order, or 3.00 a pizza for a two-pizza order. Each pizza also gets 2.00 of the 4.00 fee: 22.00 &minus; 0.33 card fee &minus; 4.30 &minus; 0.50 &minus; 3.00 = <strong>13.87</strong>. A one-pizza order makes 12.84, so a minimum order or a higher fee for long trips protects the margin.</p>
+
+<h2>Step 6: delivery app profit</h2>
+<pre><code>App profit:         =AppPrice*(1-Commission)-PizzaCost-BoxCost
+App price to match: =([Dine-in]+PizzaCost+BoxCost)/(1-Commission)</code></pre>
+<p>At 22.00 with 30% commission the app keeps 6.60, and the pizza makes <strong>10.60</strong>, 4.80 less than dine-in. To earn the same 15.40 the app price would need to be (15.40 + 4.30 + 0.50) &divide; 0.70 = <strong>28.86</strong>, 44.29% above the menu price. Few shops can charge that, which is why many set app prices 10% to 20% higher and treat the app as a way to reach new customers rather than as their best channel. Commission rates and fees differ by plan, so use the figures on your own agreement.</p>
+
+<h2>Step 7: an Orders log by channel</h2>
+<p>Add an Orders table with Date, Channel (Dine-in, Pickup, Own delivery, App), Pizzas and Sales. Multiply pizzas by the channel's profit per pizza and total with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>; a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by week and channel shows whether app orders are adding to your trade or just moving pickup customers onto a channel that earns 4.30 less each.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using one profit figure for every channel.</strong> The app pizza earns 31% less than dine-in in the example.</li>
+<li><strong>Charging driver cost per pizza.</strong> It is per order, so small orders cost more per pizza.</li>
+<li><strong>Not weighing cheese.</strong> It is the biggest ingredient cost and the easiest to over-portion.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the cost of a pizza in Excel?</h3>
+<p>List each ingredient with its quantity and unit cost and total them with SUMIFS. 0.60 + 0.30 + 1.80 + 1.60 = 4.30, which is 21.50% of a 20.00 menu price.</p>
+<h3>How do I compare profit for dine-in, pickup and delivery?</h3>
+<p>Give each channel its own formula: 15.40 dine-in, 14.90 pickup with a box, 13.87 for own delivery and 10.60 through a 30% commission app.</p>
+<h3>What app price matches dine-in profit?</h3>
+<p>=([Dine-in]+PizzaCost+BoxCost)/(1-Commission). (15.40 + 4.30 + 0.50) / 0.70 = 28.86.</p>
+<h3>How do I cost my own delivery drivers?</h3>
+<p>Work out cost per order, = DriverPerOrder + DriverPerKm x km, and share it over the pizzas in an average order: 6.00 / 2 = 3.00 a pizza.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/pizza-cost-delivery-channel-profit-calculator.html">Pizza Cost and Delivery Channel Profit Calculator</a>. To keep menu costing, dough batches and orders by channel in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="pizza">Pizzeria Menu Costing, Dough Batches &amp; Delivery Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The pizzeria, ingredient costs, prices, commission and driver costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-work-out-delivery-app-commission-menu-profit-excel.html">how to work out delivery app commission and menu profit in Excel</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="food-cost-percentage-formula-menu-price.html">the food cost percentage formula</a>, the <a href="../tools/delivery-app-commission-menu-profit-calculator.html">delivery app commission calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

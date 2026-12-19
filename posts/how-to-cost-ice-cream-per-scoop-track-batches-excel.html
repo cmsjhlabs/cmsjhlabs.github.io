@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Ice Cream per Scoop and Track Batches in Excel</title>
+<meta name="description" content="Cost ice cream per scoop in Excel: batch cost, overrun, scoop size and waste, then food cost %, labour per scoop, margin per serve and profit per batch.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-ice-cream-per-scoop-track-batches-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Ice Cream per Scoop and Track Batches in Excel | JH Labs">
+<meta property="og:description" content="Cost ice cream per scoop in Excel: batch cost, overrun, scoop size and waste, then food cost %, labour per scoop, margin per serve and profit per batch.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-ice-cream-per-scoop-track-batches-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Ice Cream per Scoop and Track Batches in Excel",
+ "description": "Cost ice cream per scoop in Excel: batch cost, overrun, scoop size and waste, then food cost %, labour per scoop, margin per serve and profit per batch.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-ice-cream-per-scoop-track-batches-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate ice cream cost per scoop in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Work out scoops from mix litres, overrun, scoop size and waste, then divide the batch cost: =[@[Batch cost]]/[@Scoops]. 48 / 120 = 0.40 a scoop."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include overrun in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply mix litres by 1 + overrun: =[@[Mix litres]]*(1+[@[Overrun %]]). 10 litres at 25% overrun is 12.5 litres of ice cream."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the food cost % of a scoop of ice cream?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide ice cream, cone and topping by the price. In the example a single is 0.80 / 5.00 = 16% and a double 1.20 / 8.00 = 15%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out profit per batch?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sales less batch cost, cones and toppings and labour: 520 - 48 - 32 - 60 = 380 for a 10-litre batch."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Ice Cream per Scoop and Track Batches in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>Ice cream looks like one of the best-margin products in food: a scoop of frozen mix and air sells for several times what it costs. But the cost per scoop depends on things that are easy to miss. Overrun decides how many litres of ice cream a batch of mix becomes, scoop size drifts as staff get busy, some of every tub is lost to melt-off and the last scrapings, and labour is a big share of a cheap product. A small Excel workbook turns each batch into a cost per scoop and a margin per serve, and shows which flavours and which weeks earn the most.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/ice-cream-cost-per-scoop-batch-calculator.html">Ice Cream Cost per Scoop and Batch Calculator</a> works out scoops per batch, cost and labour per scoop, food cost % and margin per serve from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A small shop making its own ice cream in 10-litre batches:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Batch</td><td>10 litres of mix: base 36, flavour add-ins 12</td></tr>
+<tr><td>Freezing</td><td>25% overrun; 100 ml scoops; 4% lost to waste and melt-off</td></tr>
+<tr><td>Serves</td><td>Cone or cup 0.15, topping 0.25; single 5.00, double 8.00; half of serves are doubles</td></tr>
+<tr><td>Labour</td><td>Staff 25 an hour, 50 scoops served per labour hour</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Batches table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Batches with one row per batch: Date, Flavour, Mix litres, Base cost, Add-ins cost, Overrun % and Waste %. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Flavour so totals by flavour work later. Base cost is milk, cream, sugar, milk powder and stabiliser for the batch; add-ins are the flavour itself, such as fruit puree, chocolate, nuts or a swirl.</p>
+
+<h2>Step 2: overrun and scoops per batch</h2>
+<p>Overrun is the air whipped in while the mix freezes. 25% overrun means 10 litres of mix becomes 12.5 litres of ice cream. Work out the scoops, less what is lost:</p>
+<pre><code>Frozen litres: =[@[Mix litres]]*(1+[@[Overrun %]])
+Scoops:        =[@[Frozen litres]]*1000/ScoopMl*(1-[@[Waste %]])</code></pre>
+<p>12.5 litres &times; 1,000 &divide; 100 ml = 125 scoops, and 4% waste leaves <strong>120 scoops</strong>. To measure overrun, weigh a cup of mix and the same cup of frozen ice cream: overrun = (mix weight &minus; ice cream weight) &divide; ice cream weight. Gelato usually runs low overrun and soft serve high, so record it per flavour and machine rather than assuming one figure.</p>
+
+<h2>Step 3: cost per scoop</h2>
+<pre><code>Batch cost:     =[@[Base cost]]+[@[Add-ins cost]]
+Cost per scoop: =IFERROR([@[Batch cost]]/[@Scoops],0)</code></pre>
+<p>48 &divide; 120 = <strong>0.40 a scoop</strong>. Overrun matters more than it looks: with no overrun the same batch gives 96 scoops and costs 0.50 a scoop, 25% more. A premium flavour with 30 of add-ins costs 66 &divide; 120 = 0.55 a scoop, which is why some shops charge a little more for it.</p>
+
+<h2>Step 4: food cost % per serve</h2>
+<p>A serve is one or two scoops plus a cone or cup and a topping. Put the serve sizes in a small Menu table with Serve, Scoops and Price:</p>
+<pre><code>Food cost:   =[@Scoops]*CostPerScoop+ConeCost+ToppingCost
+Food cost %: =IFERROR([@[Food cost]]/[@Price],0)</code></pre>
+<p>A single at 5.00 has 0.40 + 0.15 + 0.25 = 0.80 of food cost, <strong>16%</strong>. A double at 8.00 has 1.20, <strong>15%</strong>. Doubles carry the cone and topping once, so they usually have a lower food cost % even at a lower price per scoop.</p>
+
+<h2>Step 5: labour per scoop</h2>
+<p>Labour is easy to leave out and often bigger than the ice cream itself. Work it out from staff cost and how many scoops one person serves in an hour:</p>
+<pre><code>Labour per scoop: =StaffPerHour/ScoopsPerHour
+Margin per serve: =[@Price]-[@[Food cost]]-[@Scoops]*LabourPerScoop</code></pre>
+<p>25 &divide; 50 = <strong>0.50 a scoop</strong>, more than the ice cream in it. A single leaves 5.00 &minus; 0.80 &minus; 0.50 = <strong>3.70</strong> and a double 8.00 &minus; 1.20 &minus; 1.00 = <strong>5.80</strong>. On a hot Saturday the same person may serve 100 scoops an hour, so labour falls to 0.25 and a single makes 3.95. Use a quiet weekday figure too, because that is when labour eats the margin. Get scoops per labour hour from your till: divide scoops sold by staff hours on the roster for the same day.</p>
+
+<h2>Step 6: profit per batch</h2>
+<pre><code>Serves:       =[@Scoops]/(1+DoubleShare)
+Sales:        =[@Serves]*((1-DoubleShare)*SinglePrice+DoubleShare*DoublePrice)
+Batch profit: =[@Sales]-[@[Batch cost]]-[@Serves]*(ConeCost+ToppingCost)-[@Scoops]*LabourPerScoop</code></pre>
+<p>With half of serves doubles, 120 scoops make 80 serves: 40 singles (200) and 40 doubles (320), 520 of sales. Take off 48 for the batch, 32 for cones and toppings and 60 of labour, and the batch makes <strong>380</strong>, or 38 per litre of mix. Its food cost is 80 &divide; 520 = 15.38% of sales.</p>
+
+<h2>Step 7: a Sales log by week and flavour</h2>
+<p>Add a Sales table with Date, Flavour, Singles and Doubles, typed from the till each evening. Total scoops by flavour with <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS</a>, compare them with scoops made from Batches to see real waste, and use a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by week to plan batches for the season. Adding the day's top temperature next to each date soon shows how many batches a hot weekend needs, so you make enough without filling the freezer with flavours that sit.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing by litre of mix, not litre of ice cream.</strong> Overrun changes the scoop count a lot.</li>
+<li><strong>Assuming every scoop is 100 ml.</strong> Weigh a few scoops each week; a heavy hand can add 20% to food cost.</li>
+<li><strong>Leaving out labour.</strong> In a cheap serve it is often the biggest cost.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate ice cream cost per scoop in Excel?</h3>
+<p>Work out scoops from mix litres, overrun, scoop size and waste, then divide the batch cost: =[@[Batch cost]]/[@Scoops]. 48 / 120 = 0.40 a scoop.</p>
+<h3>How do I include overrun in Excel?</h3>
+<p>Multiply mix litres by 1 + overrun: =[@[Mix litres]]*(1+[@[Overrun %]]). 10 litres at 25% overrun is 12.5 litres of ice cream.</p>
+<h3>What is the food cost % of a scoop of ice cream?</h3>
+<p>Divide ice cream, cone and topping by the price. In the example a single is 0.80 / 5.00 = 16% and a double 1.20 / 8.00 = 15%.</p>
+<h3>How do I work out profit per batch?</h3>
+<p>Sales less batch cost, cones and toppings and labour: 520 - 48 - 32 - 60 = 380 for a 10-litre batch.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/ice-cream-cost-per-scoop-batch-calculator.html">Ice Cream Cost per Scoop and Batch Calculator</a>. To keep flavours, batches and seasonal sales in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="icecream">Ice Cream Shop Flavours, Batch Cost &amp; Seasonal Sales Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The shop, batch costs, prices and labour figures are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="food-cost-percentage-formula-menu-price.html">the food cost percentage formula</a>, <a href="how-to-cost-cup-of-coffee-track-coffee-van-profit-excel.html">how to cost a cup of coffee in Excel</a>, <a href="how-to-track-food-truck-sales-event-profit-excel.html">how to track food truck sales in Excel</a>, the <a href="../tools/food-cost-calculator.html">food cost calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

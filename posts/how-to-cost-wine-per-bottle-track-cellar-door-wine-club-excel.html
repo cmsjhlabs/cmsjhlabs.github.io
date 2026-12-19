@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Wine per Bottle and Track Cellar Door Sales in Excel</title>
+<meta name="description" content="Cost a vintage per bottle in Excel: fruit, winemaking, packaging and alcohol tax, then margin by cellar door, wine club and wholesale, and tasting fees.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-wine-per-bottle-track-cellar-door-wine-club-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Wine per Bottle and Track Cellar Door Sales in Excel | JH Labs">
+<meta property="og:description" content="Cost a vintage per bottle in Excel: fruit, winemaking, packaging and alcohol tax, then margin by cellar door, wine club and wholesale, and tasting fees.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-wine-per-bottle-track-cellar-door-wine-club-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Wine per Bottle and Track Cellar Door Sales in Excel",
+ "description": "Cost a vintage per bottle in Excel: fruit, winemaking, packaging and alcohol tax, then margin by cellar door, wine club and wholesale, and tasting fees.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-wine-per-bottle-track-cellar-door-wine-club-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate wine cost per bottle in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide fruit and winemaking by the bottles made, then add packaging and tax: =(Tonnes*PricePerTonne+Litres*MakingPerLitre)/Bottles gives 5.00, and 5.00 + 1.50 + 1.50 = 8.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare cellar door, wine club and wholesale margins?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each channel a row with its price and subtract the cost per bottle: 22.00 at the cellar door, 16.00 for the club and 6.00 wholesale in the example."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I account for tasting fees waived on purchase?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Multiply visitors by the share who do not buy and by the fee: 2,000 x 0.70 x 10.00 = 14,000 kept, with 6,000 waived."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out profit for a whole vintage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add channel sales and tasting fees kept, then subtract bottles x cost per bottle: 206,100 + 14,000 - 72,000 = 148,100."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Wine per Bottle and Track Cellar Door Sales in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A small winery sells the same bottle at three or four different prices. The cellar door gets full price, wine club members get a discount, and wholesale buyers pay well under half. Add tasting fees that are waived when a visitor buys, and it becomes hard to say what a bottle really earns or which channel deserves more of the vintage. A small Excel workbook ties the fruit, winemaking, packaging and tax back to a cost per bottle and then shows the margin in each channel and the profit for the whole vintage.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/winery-cost-per-bottle-cellar-door-margin-calculator.html">Winery Cost per Bottle and Cellar Door Margin Calculator</a> works out cost per bottle, margin by channel and profit per vintage from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>A small winery making one red from bought-in fruit:</p>
+<table>
+<thead><tr><th>Item</th><th>Figure</th></tr></thead>
+<tbody>
+<tr><td>Fruit</td><td>10 tonnes at 1,800 a tonne; 675 litres of wine per tonne</td></tr>
+<tr><td>Winemaking</td><td>4.00 a litre (cellar work, barrels, additions, lab tests)</td></tr>
+<tr><td>Packaging</td><td>750 ml bottle 0.90, cork 0.20, label 0.30, carton share 0.10</td></tr>
+<tr><td>Alcohol tax</td><td>2.00 a litre (use the rate that applies to you)</td></tr>
+<tr><td>Prices</td><td>Cellar door 30.00, wine club 20% off, wholesale 14.00</td></tr>
+<tr><td>Channel mix</td><td>40% cellar door, 25% club, 35% wholesale</td></tr>
+<tr><td>Tastings</td><td>2,000 visitors at 10.00; 30% buy and have the fee waived</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Vintage sheet</h2>
+<p>Put the inputs in labelled cells and give each a name with the Name Box: Tonnes, PricePerTonne, LitresPerTonne, MakingPerLitre, BottleMl, TaxPerLitre. Then work out the volume and bottle count:</p>
+<pre><code>Litres:  =Tonnes*LitresPerTonne
+Bottles: =Litres*1000/BottleMl</code></pre>
+<p>10 tonnes at 675 litres is 6,750 litres, and 6,750 &times; 1,000 &divide; 750 = <strong>9,000 bottles</strong>. Litres per tonne is worth recording for every block and every year, because it moves with the season and with how hard the fruit is pressed. If you make several wines, make this a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Wines with one row per wine and vintage, and the formulas below become column formulas.</p>
+
+<h2>Step 2: cost per bottle</h2>
+<pre><code>Wine per bottle:      =(Tonnes*PricePerTonne+Litres*MakingPerLitre)/Bottles
+Packaging per bottle: =Bottle+Cork+Label+Carton
+Tax per bottle:       =TaxPerLitre*BottleMl/1000
+Cost per bottle:      =[Wine per bottle]+[Packaging per bottle]+[Tax per bottle]</code></pre>
+<p>Fruit costs 18,000 and winemaking 6,750 &times; 4.00 = 27,000, so the wine in each bottle costs 45,000 &divide; 9,000 = 5.00. Packaging adds 1.50 and tax at 2.00 a litre adds 1.50 for a 750 ml bottle, so the <strong>cost per bottle is 8.00</strong>. Alcohol tax rules differ by country, product and strength, and some producers get rebates or thresholds, so enter the rate you actually pay; the workbook only multiplies it out. If you pay tax when wine leaves bond rather than when it is made, the per-bottle figure is still the right one for margins.</p>
+
+<h2>Step 3: margin by channel</h2>
+<p>Make a small Channels table with Channel, Price, Share and Margin:</p>
+<pre><code>Club price: =CellarPrice*(1-ClubDiscount)
+Margin:     =[@Price]-CostPerBottle
+Margin %:   =IFERROR([@Margin]/[@Price],0)</code></pre>
+<table>
+<thead><tr><th>Channel</th><th>Price</th><th>Margin per bottle</th><th>Margin %</th></tr></thead>
+<tbody>
+<tr><td>Cellar door</td><td>30.00</td><td>22.00</td><td>73.33%</td></tr>
+<tr><td>Wine club</td><td>24.00</td><td>16.00</td><td>66.67%</td></tr>
+<tr><td>Wholesale</td><td>14.00</td><td>6.00</td><td>42.86%</td></tr>
+</tbody>
+</table>
+<p>The cellar door makes nearly four times what a wholesale bottle does. That does not mean wholesale is a bad channel: it moves volume, needs no staff on a Sunday and puts the label in front of new drinkers. But it shows why every bottle moved from wholesale to the cellar door or club is worth 16.00 or 10.00 more.</p>
+
+<h2>Step 4: profit per vintage at a channel mix</h2>
+<pre><code>Bottles in channel: =Bottles*[@Share]
+Sales:              =[@[Bottles in channel]]*[@Price]
+Vintage profit:     =SUM(Channels[Sales])+TastingFeesKept-Bottles*CostPerBottle</code></pre>
+<p>40% at the cellar door is 3,600 bottles and 108,000; 25% to the club is 2,250 bottles and 54,000; 35% wholesale is 3,150 bottles and 44,100. That is 206,100 of wine sales against 9,000 &times; 8.00 = 72,000 of cost. Use <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT</a> for the blended price per bottle: =SUMPRODUCT(Channels[Price],Channels[Share]) gives 22.90.</p>
+
+<h2>Step 5: tastings and the waived fee</h2>
+<p>Keep a Tastings table with Date, Visitors, Bought (yes or no) and Bottles. The fee is waived for buyers, so only non-buyers pay it:</p>
+<pre><code>Conversion %:      =IFERROR(COUNTIFS(Tastings[Bought],"Yes")/COUNTA(Tastings[Date]),0)
+Tasting fees kept: =TastingVisitors*(1-Conversion)*TastingFee
+Fees waived:       =TastingVisitors*Conversion*TastingFee</code></pre>
+<p>Of 2,000 visitors, 600 buy and 1,400 pay 10.00, so the cellar door keeps <strong>14,000</strong> of fees and waives 6,000. The 600 buyers take the 3,600 cellar door bottles, 6 bottles each, which is 79,200 of margin. Counting conversion by weekday with <a href="sumifs-countifs-multiple-criteria-examples.html">COUNTIFS</a> shows whether the busy Saturday crowd buys as well as the quieter weekday visitors.</p>
+<p>The vintage makes 206,100 + 14,000 &minus; 72,000 = <strong>148,100</strong>, or 16.46 a bottle.</p>
+
+<h2>Step 6: a Wine club sheet</h2>
+<p>The club is the most predictable channel, so it is worth its own table: Member, Joined, Tier, Bottles per shipment, Shipments per year and Status (Active, Paused, Cancelled). Total bottles committed with =SUMIFS(Club[Bottles per year],Club[Status],"Active") and compare it with the 2,250 bottles set aside. Track cancellations by month with a <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a>; a club that loses members after each price rise tells you something the margin table cannot.</p>
+
+<h2>Step 7: test the mix</h2>
+<p>Change the shares in the Channels table to see what a different plan is worth. Moving 10% of the vintage from wholesale to the cellar door shifts 900 bottles from 14.00 to 30.00, adding 900 &times; 16.00 = 14,400, and the vintage makes <strong>162,500</strong>. A simple check cell keeps the shares honest: =IF(SUM(Channels[Share])=1,"OK","Shares do not add to 100%").</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing per litre but selling per bottle.</strong> Always convert with the bottle size, or magnums and half bottles come out wrong.</li>
+<li><strong>Forgetting the waived tasting fees.</strong> They are real income given up; show them so the cellar door price carries them.</li>
+<li><strong>One margin for every channel.</strong> A blended margin hides how thin wholesale is.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate wine cost per bottle in Excel?</h3>
+<p>Divide fruit and winemaking by the bottles made, then add packaging and tax: =(Tonnes*PricePerTonne+Litres*MakingPerLitre)/Bottles gives 5.00, and 5.00 + 1.50 + 1.50 = 8.00.</p>
+<h3>How do I compare cellar door, wine club and wholesale margins?</h3>
+<p>Give each channel a row with its price and subtract the cost per bottle: 22.00 at the cellar door, 16.00 for the club and 6.00 wholesale in the example.</p>
+<h3>How do I account for tasting fees waived on purchase?</h3>
+<p>Multiply visitors by the share who do not buy and by the fee: 2,000 x 0.70 x 10.00 = 14,000 kept, with 6,000 waived.</p>
+<h3>How do I work out profit for a whole vintage?</h3>
+<p>Add channel sales and tasting fees kept, then subtract bottles x cost per bottle: 206,100 + 14,000 - 72,000 = 148,100.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/winery-cost-per-bottle-cellar-door-margin-calculator.html">Winery Cost per Bottle and Cellar Door Margin Calculator</a>. To keep tastings, wine club members and vintage costs in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="winery">Small Winery Tracker: Cellar Door Tastings, Wine Club, Vintage Costs &amp; Margins</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The winery, fruit prices, tax rate, prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-keep-wine-cellar-inventory-drinking-windows-excel.html">how to keep a wine cellar inventory in Excel</a>, <a href="how-to-cost-brewery-batches-track-kegs-taproom-profit-excel.html">how to cost brewery batches and track keg profit in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, the <a href="../tools/wholesale-price-margin-calculator.html">wholesale price and margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

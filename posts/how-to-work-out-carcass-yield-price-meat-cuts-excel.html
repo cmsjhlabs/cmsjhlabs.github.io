@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Work Out Carcass Yield and Price Meat Cuts in Excel</title>
+<meta name="description" content="Run a butcher cutting test in Excel: carcass yield and loss, true cost per kg of each cut by weight or by value, margin per cut and target prices.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-work-out-carcass-yield-price-meat-cuts-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Work Out Carcass Yield and Price Meat Cuts in Excel | JH Labs">
+<meta property="og:description" content="Run a butcher cutting test in Excel: carcass yield and loss, true cost per kg of each cut by weight or by value, margin per cut and target prices.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-work-out-carcass-yield-price-meat-cuts-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Work Out Carcass Yield and Price Meat Cuts in Excel",
+ "description": "Run a butcher cutting test in Excel: carcass yield and loss, true cost per kg of each cut by weight or by value, margin per cut and target prices.",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-work-out-carcass-yield-price-meat-cuts-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate carcass yield in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Total the saleable cuts with SUMIFS and divide by the carcass weight: =CutKg/CarcassKg. 200 / 300 = 66.67%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the true cost per kg of meat cuts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take bone and fat sales off the carcass cost and divide by kilos of cuts: (1,830 - 30) / 200 = 9.00 a kg by weight."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I allocate carcass cost by weight or by value?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both are useful. By weight mince shows 3.00 a kg of margin and steak 31.00; by value every cut makes 52%. Gross profit is 1,950 either way."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the price per kg for a 50% margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the true cost per kg by 1 minus the margin: =[@[Cost per kg]]/(1-TargetMargin). 9.00 / 0.5 = 18.00 a kg."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Work Out Carcass Yield and Price Meat Cuts in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-19">19 December 2026</time></p>
+<p>A butcher buys a carcass at one price per kilo and sells it as a dozen cuts at very different prices, plus bone and fat that sell for very little. The price paid per kilo is not the cost of a kilo of steak or mince: part of the carcass becomes bone, fat and moisture loss, and the saleable cuts have to carry that cost. A cutting test in Excel shows the real yield, the true cost per kilo of each cut and whether your prices make the margin you think they do.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/butcher-carcass-yield-cut-cost-calculator.html">Butcher Carcass Yield and Cut Cost Calculator</a> works out yield, loss, true cost per kg, margin per cut and target prices from your own figures.</p></aside>
+
+<h2>The example</h2>
+<p>One beef carcass broken down into five groups of cuts:</p>
+<table>
+<thead><tr><th>Item</th><th>Kg</th><th>Price per kg</th></tr></thead>
+<tbody>
+<tr><td>Carcass</td><td>300</td><td>6.10 (cost)</td></tr>
+<tr><td>Steaks</td><td>30</td><td>40.00</td></tr>
+<tr><td>Roasts</td><td>40</td><td>20.00</td></tr>
+<tr><td>Diced and stewing</td><td>35</td><td>16.00</td></tr>
+<tr><td>Mince</td><td>70</td><td>12.00</td></tr>
+<tr><td>Sausage meat and other</td><td>25</td><td>14.00</td></tr>
+<tr><td>Bone</td><td>50</td><td>0.40</td></tr>
+<tr><td>Fat</td><td>40</td><td>0.25</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Cutting test table</h2>
+<p>Weigh everything that comes off the carcass and put it in a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Cuts with Cut, Type (Cut, Bone, Fat), Kg and Price per kg. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Type. Keep the carcass weight and cost per kg in named cells, CarcassKg and CarcassCost. A cutting test is only as good as the scales, so weigh each tray as it comes off the block rather than estimating.</p>
+
+<h2>Step 2: yield and loss</h2>
+<pre><code>Cut kg:   =SUMIFS(Cuts[Kg],Cuts[Type],"Cut")
+Yield %:  =CutKg/CarcassKg
+Loss kg:  =CarcassKg-SUM(Cuts[Kg])
+Loss %:   =LossKg/CarcassKg</code></pre>
+<p>200 kg of saleable cuts from 300 kg is a <strong>66.67% yield</strong>. Bone and fat are 90 kg, 30%, and the other 10 kg, <strong>3.33%</strong>, is moisture, trim and cutting loss. Loss that creeps up from one carcass to the next is worth a look: it can mean longer hanging, more trim or a scale that needs checking. Record the hanging days and the person cutting next to each test, so a change in yield can be traced back to its cause.</p>
+
+<h2>Step 3: the cost the cuts carry</h2>
+<pre><code>Carcass cost:      =CarcassKg*CarcassCost
+Bone and fat sales: =SUMPRODUCT((Cuts[Type]&lt;&gt;"Cut")*Cuts[Kg]*Cuts[Price per kg])
+Cost to share:     =[Carcass cost]-[Bone and fat sales]</code></pre>
+<p>The carcass costs 300 &times; 6.10 = 1,830. Bone sells for 20 and fat for 10, so the cuts carry <strong>1,800</strong>. <a href="excel-sumproduct-weighted-average-conditional-sum.html">SUMPRODUCT</a> lets you multiply and filter in one formula without helper columns.</p>
+
+<h2>Step 4: true cost per kg, by weight</h2>
+<p>The simplest method spreads the cost evenly over every saleable kilo:</p>
+<pre><code>Cost per kg (weight): =CostToShare/CutKg
+Margin per kg:        =[@[Price per kg]]-CostPerKg
+Margin %:             =IFERROR([@[Margin per kg]]/[@[Price per kg]],0)</code></pre>
+<p>1,800 &divide; 200 = <strong>9.00 a kg</strong> for every cut, against 6.10 paid for the carcass. Steaks at 40.00 make 31.00 a kg (77.50%), roasts 11.00 (55%), diced 7.00 (43.75%), sausage meat 5.00 (35.71%) and mince only <strong>3.00 a kg (25%)</strong>. By weight, mince looks barely worth making, but it uses trim that would otherwise sell as fat for 0.25.</p>
+
+<h2>Step 5: true cost per kg, by value</h2>
+<p>Many butchers share the cost by sales value instead, so dearer cuts carry more of it. Every cut then shows the same margin %:</p>
+<pre><code>Cut sales:          =SUMPRODUCT((Cuts[Type]="Cut")*Cuts[Kg]*Cuts[Price per kg])
+Cost share:         =CostToShare/[Cut sales]
+Cost per kg (value): =[@[Price per kg]]*CostShare</code></pre>
+<p>The cuts sell for 3,750, so each carries 1,800 &divide; 3,750 = 48% of its price. Steak costs 40.00 &times; 0.48 = 19.20 a kg and mince 12.00 &times; 0.48 = 5.76, and every cut makes 52%. Neither method changes the total: the carcass makes 3,750 + 30 &minus; 1,830 = <strong>1,950 of gross profit</strong> either way. Weight shows which cuts carry the business; value is fairer for pricing a single cut in isolation. Keep both columns side by side.</p>
+
+<h2>Step 6: price for a target margin</h2>
+<pre><code>Target price: =[@[Cost per kg]]/(1-TargetMargin)</code></pre>
+<p>For a 50% margin by weight, every cut needs 9.00 &divide; 0.5 = <strong>18.00 a kg</strong>. The cuts average 3,750 &divide; 200 = 18.75 now, so the carcass as a whole clears 50%, even though mince and sausage meat do not on their own. By value, steak needs 19.20 &divide; 0.5 = 38.40 and mince 11.52. Margin here means share of the selling price; see <a href="markup-vs-margin-difference-formula.html">markup vs margin</a> if your price list is built on markup.</p>
+
+<h2>Step 7: compare carcasses over time</h2>
+<p>Keep one row per carcass in a Carcasses table: Date, Supplier, Grade, Carcass kg, Cost per kg, Yield %, Loss % and Gross profit. A <a href="excel-pivot-table-beginners-summarise-data.html">pivot table</a> by supplier or grade shows which carcasses really yield best, and a line chart of cost per kg of cuts shows the effect of a supplier price rise on your counter before the margin quietly disappears. Repeat the full cutting test every few months, or whenever the supplier, breed or cutting specification changes, because a two-point drop in yield costs more than most price rises.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing from the carcass cost per kg.</strong> 6.10 a kg becomes 9.00 a kg of saleable meat once bone, fat and loss are counted.</li>
+<li><strong>Ignoring bone and fat sales.</strong> They are small, but they reduce the cost the cuts carry.</li>
+<li><strong>Using a yield from someone else's shop.</strong> Yields vary with breed, fat cover and how you cut.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate carcass yield in Excel?</h3>
+<p>Total the saleable cuts with SUMIFS and divide by the carcass weight: =CutKg/CarcassKg. 200 / 300 = 66.67%.</p>
+<h3>How do I work out the true cost per kg of meat cuts?</h3>
+<p>Take bone and fat sales off the carcass cost and divide by kilos of cuts: (1,830 - 30) / 200 = 9.00 a kg by weight.</p>
+<h3>Should I allocate carcass cost by weight or by value?</h3>
+<p>Both are useful. By weight mince shows 3.00 a kg of margin and steak 31.00; by value every cut makes 52%. Gross profit is 1,950 either way.</p>
+<h3>How do I find the price per kg for a 50% margin?</h3>
+<p>Divide the true cost per kg by 1 minus the margin: =[@[Cost per kg]]/(1-TargetMargin). 9.00 / 0.5 = 18.00 a kg.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/butcher-carcass-yield-cut-cost-calculator.html">Butcher Carcass Yield and Cut Cost Calculator</a>. To keep carcasses, cutting tests and cut prices in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="butcher">Butcher Shop Carcass Yield, Cut Pricing &amp; Margin Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The carcass, weights, cut prices and costs are an illustrative example. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-keep-livestock-herd-records-track-profit-excel.html">how to keep livestock herd records in Excel</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="food-cost-percentage-formula-menu-price.html">the food cost percentage formula</a>, the <a href="../tools/markup-vs-margin-calculator.html">markup vs margin calculator</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

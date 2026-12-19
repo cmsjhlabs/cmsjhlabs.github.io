@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Butcher Carcass Yield and Cut Cost Calculator</title>
+<meta name="description" content="Free butcher calculator: carcass weight and cost, up to 6 cuts, bone and fat give yield %, true cost per kg of each cut, margin per cut and target prices.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/tools/butcher-carcass-yield-cut-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Butcher Carcass Yield and Cut Cost Calculator (Free) | JH Labs">
+<meta property="og:description" content="Free butcher calculator: carcass weight and cost, up to 6 cuts, bone and fat give yield %, true cost per kg of each cut, margin per cut and target prices.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/tools/butcher-carcass-yield-cut-cost-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Butcher Carcass Yield and Cut Cost Calculator",
+ "url": "https://cmsjhlabs.github.io/tools/butcher-carcass-yield-cut-cost-calculator.html",
+ "description": "Free butcher calculator: carcass weight and cost, up to 6 cuts, bone and fat give yield %, true cost per kg of each cut, margin per cut and target prices.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate carcass yield?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the kilograms of saleable cuts by the carcass weight. 200 / 300 = 66.67%; bone and fat are 90 kg (30%) and the other 10 kg (3.33%) is cutting and moisture loss."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the true cost per kg of meat cuts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the bone and fat sales off the carcass cost and share the rest over the cuts. (1,830 - 30) / 200 = 9.00 a kg by weight, against 6.10 a kg paid for the carcass."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between costing cuts by weight and by value?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "By weight every kilo costs 9.00, so steak at 40.00 shows 31.00 a kg and mince at 12.00 only 3.00. By value each cut carries 48% of its price: steak 19.20 and mince 5.76, all at 52%. Gross profit is 1,950 either way."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What price per kg gives a 50% margin on a cut?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the true cost per kg by 1 - 0.50. By weight that is 9.00 / 0.5 = 18.00 a kg for every cut; by value steak needs 19.20 / 0.5 = 38.40 and mince 5.76 / 0.5 = 11.52."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="./">Free tools</a> <a href="../posts/">Tutorials</a> <a href="../app/">CSV Cleaner</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a></p>
+<h1>Butcher Carcass Yield and Cut Cost Calculator</h1>
+<p>Work out what each cut from a carcass really costs and what the whole carcass earns. Enter the carcass weight and cost per kg, the kilograms and retail price per kg of up to six cuts, the bone and fat you sell and their price per kg, and choose how to share the carcass cost: by weight, so every kilo costs the same, or by value, so the dearer cuts carry more of the cost. The calculator shows yield and loss, the true cost per kg and margin of each cut, gross profit per carcass and the price per kg you would need for a target margin. It is an estimate from your own figures.</p>
+<section class="tool" aria-label="Butcher carcass yield and cut cost calculator">
+<h3>1. Carcass</h3>
+<div class="grid2">
+<div><label for="carcassKg">Carcass weight (kg)</label><input id="carcassKg" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="costPerKg">Carcass cost per kg</label><input id="costPerKg" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="method">Share the carcass cost</label><select id="method"><option value="weight">By weight (every kg costs the same)</option><option value="value">By value (dearer cuts carry more cost)</option></select></div><div><label for="targetPct">Target margin (%)</label><input id="targetPct" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>2. Saleable cuts (leave unused cuts blank)</h3>
+<div class="grid2">
+<div><label for="c1Kg">Steaks (kg)</label><input id="c1Kg" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c1Price">Steaks price per kg</label><input id="c1Price" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c2Kg">Roasts (kg)</label><input id="c2Kg" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c2Price">Roasts price per kg</label><input id="c2Price" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c3Kg">Diced and stewing (kg)</label><input id="c3Kg" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c3Price">Diced and stewing price per kg</label><input id="c3Price" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c4Kg">Mince (kg)</label><input id="c4Kg" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c4Price">Mince price per kg</label><input id="c4Price" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c5Kg">Sausage meat and other (kg)</label><input id="c5Kg" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c5Price">Sausage meat and other price per kg</label><input id="c5Price" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c6Kg">Cut 6 (kg)</label><input id="c6Kg" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="c6Price">Cut 6 price per kg</label><input id="c6Price" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<h3>3. Bone and fat</h3>
+<div class="grid2">
+<div><label for="boneKg">Bone (kg)</label><input id="boneKg" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="bonePrice">Bone sale price per kg</label><input id="bonePrice" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fatKg">Fat (kg)</label><input id="fatKg" type="number" min="0" step="any" inputmode="decimal" value=""></div><div><label for="fatPrice">Fat sale price per kg</label><input id="fatPrice" type="number" min="0" step="any" inputmode="decimal" value=""></div>
+</div>
+<button type="button" id="reset">Reset example</button>
+<p id="msg" class="warn" role="alert"></p>
+<div class="out" aria-live="polite">
+<div><b id="oYield">-</b><span id="lYield">Saleable yield</span></div>
+<div><b id="oLoss">-</b><span id="lLoss">Cutting and moisture loss</span></div>
+<div><b id="oCostKg">-</b><span id="lCostKg">True cost per kg of cuts</span></div>
+<div><b id="oGP">-</b><span id="lGP">Gross profit per carcass</span></div>
+<div><b id="oMargin">-</b><span id="lMargin">Margin on cuts</span></div>
+<div><b id="oTarget">-</b><span id="lTarget">Average price per kg for your target margin</span></div>
+</div>
+<div class="rows"><table id="bctbl"><thead><tr><th>Line</th><th>Detail</th><th>Margin per carcass</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<p id="note" class="meta"></p>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Carcass cost</strong> = carcass kg &times; cost per kg. <strong>Bone and fat sales</strong> = bone kg &times; bone price + fat kg &times; fat price. The cuts carry the carcass cost less bone and fat sales.</li>
+<li><strong>Yield %</strong> = kg of saleable cuts &divide; carcass kg. <strong>Loss</strong> = carcass kg &minus; cuts &minus; bone &minus; fat (moisture, trim and cutting loss).</li>
+<li><strong>By weight</strong>: every cut costs (cost the cuts carry &divide; kg of cuts) per kg. <strong>By value</strong>: each cut costs its price per kg &times; (cost the cuts carry &divide; sales value of the cuts), so every cut earns the same margin %.</li>
+<li><strong>Margin per cut</strong> = (price per kg &minus; true cost per kg) &times; kg. <strong>Gross profit</strong> = cut sales + bone and fat sales &minus; carcass cost.</li>
+<li><strong>Price for a target margin</strong> = true cost per kg &divide; (1 &minus; target %).</li>
+</ul>
+<p><strong>Worked example (the defaults).</strong> A 300 kg carcass at 6.10 a kg costs 1,830. It cuts into 30 kg of steaks at 40.00, 40 kg of roasts at 20.00, 35 kg of diced at 16.00, 70 kg of mince at 12.00 and 25 kg of sausage meat at 14.00: 200 kg of cuts, a <strong>66.67% yield</strong>, selling for 3,750. 50 kg of bone at 0.40 and 40 kg of fat at 0.25 bring in 30, and 10 kg, <strong>3.33%</strong>, is lost. The cuts carry 1,800, so by weight every kilo costs <strong>9.00</strong>: steaks make 31.00 a kg (77.50%) and mince 3.00 a kg (25%). By value each cut carries 48% of its price, so every cut makes 52%: steak costs 19.20 a kg and mince 5.76. Either way the carcass makes <strong>1,950 of gross profit</strong>, a <strong>52% margin</strong> on cuts. For a 50% margin, by weight, cuts would need to average <strong>18.00 a kg</strong>; they average 18.75 now.</p>
+<p class="meta">This is an estimate for planning, not financial advice. Yields vary with breed, fat cover and how the carcass is broken down, so use weights from your own cutting tests. Your figures stay in your browser: nothing is saved or sent anywhere.</p>
+<p>To record cutting tests, yields and cut prices carcass by carcass, read <a href="../posts/how-to-work-out-carcass-yield-price-meat-cuts-excel.html">how to work out carcass yield and price meat cuts in Excel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate carcass yield?</h3>
+<p>Divide the kilograms of saleable cuts by the carcass weight. 200 / 300 = 66.67%; bone and fat are 90 kg (30%) and the other 10 kg (3.33%) is cutting and moisture loss.</p>
+<h3>What is the true cost per kg of meat cuts?</h3>
+<p>Take the bone and fat sales off the carcass cost and share the rest over the cuts. (1,830 - 30) / 200 = 9.00 a kg by weight, against 6.10 a kg paid for the carcass.</p>
+<h3>What is the difference between costing cuts by weight and by value?</h3>
+<p>By weight every kilo costs 9.00, so steak at 40.00 shows 31.00 a kg and mince at 12.00 only 3.00. By value each cut carries 48% of its price: steak 19.20 and mince 5.76, all at 52%. Gross profit is 1,950 either way.</p>
+<h3>What price per kg gives a 50% margin on a cut?</h3>
+<p>Divide the true cost per kg by 1 - 0.50. By weight that is 9.00 / 0.5 = 18.00 a kg for every cut; by value steak needs 19.20 / 0.5 = 38.40 and mince 5.76 / 0.5 = 11.52.</p>
+<p>To record carcasses, cutting tests, yields and cut prices in one workbook, the <a href="https://jhlabs.gumroad.com/" data-product="butcher">Butcher Shop Carcass Yield, Cut Pricing &amp; Margin Tracker</a> (an Excel template) is available in the JH Labs store. The calculator above works with no purchase.</p>
+<aside class="note"><p>Related: <a href="../posts/how-to-work-out-carcass-yield-price-meat-cuts-excel.html">how to work out carcass yield and price meat cuts in Excel</a>, the <a href="livestock-cost-per-head-break-even-calculator.html">livestock cost per head and break-even calculator</a>, the <a href="food-cost-calculator.html">food cost calculator</a>, the <a href="markup-vs-margin-calculator.html">markup vs margin calculator</a>, the <a href="wholesale-price-margin-calculator.html">wholesale price and margin calculator</a>, <a href="./">all JH Labs free tools</a> and <a href="../posts/">tutorials</a>.</p></aside>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+<script src="butcher-calc.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C=ButcherCalc,D=C.DEFAULTS,IDS=["carcassKg", "costPerKg", "method", "targetPct", "c1Kg", "c1Price", "c2Kg", "c2Price", "c3Kg", "c3Price", "c4Kg", "c4Price", "c5Kg", "c5Price", "c6Kg", "c6Price", "boneKg", "bonePrice", "fatKg", "fatPrice"],NAMES=["Steaks", "Roasts", "Diced and stewing", "Mince", "Sausage meat and other", "Cut 6"],OUT=["oYield", "oLoss", "oCostKg", "oGP", "oMargin", "oTarget"];
+var LBL={"carcassKg": "the carcass weight (above 0)", "costPerKg": "the carcass cost per kg", "targetPct": "the target margin (0 to under 100%)", "boneKg": "the bone weight", "bonePrice": "the bone price", "fatKg": "the fat weight", "fatPrice": "the fat price", "cutsKg": "the cut weights (at least one cut, and cuts, bone and fat no more than the carcass)", "c1Kg": "the steaks weight", "c2Kg": "the roasts weight", "c3Kg": "the diced and stewing weight", "c4Kg": "the mince weight", "c5Kg": "the sausage meat and other weight", "c6Kg": "the cut 6 weight", "c1Price": "the steaks price", "c2Price": "the roasts price", "c3Price": "the diced and stewing price", "c4Price": "the mince price", "c5Price": "the sausage meat and other price", "c6Price": "the cut 6 price"};
+function m(n){return n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function q(n){return n==null?'-':n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function pc(n){return n==null?'-':n.toFixed(2)+'%'}
+function read(){var o={};IDS.forEach(function(k){o[k]=$(k).value});return o}
+function row(tb,a,bold){var t=document.createElement('tr');a.forEach(function(x){var td=document.createElement(bold?'th':'td');td.textContent=x;t.appendChild(td)});tb.appendChild(t)}
+function update(){var r=C.calculate(read()),tb=$('bctbl').tBodies[0],tf=$('bctbl').tFoot;tb.innerHTML='';tf.innerHTML='';
+if(!r.valid){$('msg').textContent='Check '+r.errors.map(function(e){return LBL[e]}).join(', ')+'.';OUT.forEach(function(i){$(i).textContent='-'});$('note').textContent='';return}
+$('msg').textContent='';var v=r.inputs;
+$('oYield').textContent=pc(r.yieldPct);$('lYield').textContent='Saleable yield ('+q(r.cutKg)+' kg of cuts from '+q(v.carcassKg)+' kg; bone and fat '+pc(r.boneFatPct)+')';
+$('oLoss').textContent=pc(r.lossPct);$('lLoss').textContent='Cutting and moisture loss ('+q(r.lossKg)+' kg not sold)';
+$('oCostKg').textContent=m(r.avgCostPerKg);$('lCostKg').textContent=r.method==='value'?'Average true cost per kg of cuts (by value: each cut carries '+pc(r.costShareOfValue)+' of its price)':'True cost per kg of every cut, by weight ('+m(r.costToShare)+' shared over '+q(r.cutKg)+' kg)';
+$('oGP').textContent=m(r.grossProfit);$('lGP').textContent=r.isLoss?'Gross profit per carcass: the carcass loses money':'Gross profit per carcass (cuts '+m(r.cutSales)+' + bone and fat '+m(r.byproductIncome)+' - carcass '+m(r.carcassCost)+')';
+$('oMargin').textContent=r.marginPct==null?'-':pc(r.marginPct);$('lMargin').textContent='Margin on cuts (average price '+m(r.avgPricePerKg)+' a kg)';
+$('oTarget').textContent=m(r.avgTargetPrice);$('lTarget').textContent='Average price per kg for a '+q(v.targetPct)+'% margin (per cut prices in the table)';
+r.cuts.forEach(function(x){row(tb,[NAMES[x.cut-1],q(x.kg)+' kg at '+m(x.pricePerKg)+'; true cost '+m(x.costPerKg)+' a kg, margin '+m(x.marginPerKg)+' a kg ('+(x.marginPct==null?'-':pc(x.marginPct))+'); '+q(v.targetPct)+'% needs '+m(x.targetPrice),m(x.margin)])});
+row(tf,['Gross profit per carcass','bone and fat sales of '+m(r.byproductIncome)+' reduce the cost the cuts carry',m(r.grossProfit)],true);
+$('note').textContent='These are estimates from the figures you entered; weigh cuts, bone and fat from a few carcasses to get your own yields. Labour, packaging and wastage after cutting are not included.';
+}
+function set(o){IDS.forEach(function(k){$(k).value=o[k]==null?'':o[k]});update()}
+$('reset').onclick=function(){set(D)};
+var t=document.querySelector('.tool');t.addEventListener('input',update);t.addEventListener('change',update);set(D);
+})();
+</script>
+</body>
+</html>
