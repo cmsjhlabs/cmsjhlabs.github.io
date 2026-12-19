@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Youth Sports Club Registrations and Fees in Excel</title>
+<meta name="description" content="Track a youth sports club in Excel: registrations, sibling discounts, hardship waivers, fixtures, kit and insurance give the surplus and break-even fee.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-youth-sports-club-registrations-season-fees-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Youth Sports Club Registrations and Fees in Excel | JH Labs">
+<meta property="og:description" content="Track a youth sports club in Excel: registrations, sibling discounts, hardship waivers, fixtures, kit and insurance give the surplus and break-even fee.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-youth-sports-club-registrations-season-fees-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Youth Sports Club Registrations and Fees in Excel",
+ "description": "Track a youth sports club in Excel: registrations, sibling discounts, hardship waivers, fixtures, kit and insurance give the surplus and break-even fee.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-youth-sports-club-registrations-season-fees-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I flag sibling discounts in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each family an ID and use =IF(COUNTIF(B$2:B2,B2)>1,\"Yes\",\"No\") so the second and later child in a family get the discount. In the example a fifth of the 114 paying players get 10% off, 342.00 in all."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the season fee needed to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=(Costs-Sponsorship-Surcharges)/((Players-Waivers)*(1-SibShare*SibDisc)). In the example, (14,360.00 - 2,000.00 - 410.40) / 111.72 = 106.96."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count kit sizes to order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=COUNTIFS(Reg[Kit size],\"M\",Reg[Team],\"U10 Blue\") counts one size for one team. A small grid of sizes by team is the kit order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I see which families still owe fees?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Due]-[@Paid] in the Registrations table, then filter for anything above 0. =SUMIFS(Reg[Owing],Reg[Team],TeamName) gives the amount owing for each team."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Youth Sports Club Registrations and Fees in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A youth sports club runs on volunteers: a registrar with a long list of names, a treasurer with the bank account, and a coach for every team asking whether the new shirts have arrived. The money is simple in principle and fiddly in practice. Fees come in at different rates because of sibling discounts, hardship waivers and families paying in instalments. Costs come in per fixture, per player and per kit order. At the end of the season the committee wants to know whether the fee was right. This tutorial builds an Excel workbook that answers that question and keeps registrations, teams and kit in one place.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/youth-sports-club-season-fee-break-even-calculator.html">Youth Sports Club Season Fee and Break-Even Calculator</a> works out the season surplus, cost per player, break-even fee and profit per team from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Players</td><td>120 in 8 teams; season fee 150.00</td></tr>
+<tr><td>Discounts</td><td>20% of players have a 10% sibling discount; 6 hardship waiver places</td></tr>
+<tr><td>Instalments</td><td>30% of paying players, with a 12.00 surcharge</td></tr>
+<tr><td>Fixtures</td><td>10 home fixtures per team; ground hire 60.00 and referee 40.00 each</td></tr>
+<tr><td>Kit</td><td>35.00 a player, included in the fee</td></tr>
+<tr><td>Insurance and affiliation</td><td>18.00 a player</td></tr>
+<tr><td>Sponsorship</td><td>2,000.00 a season</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Registrations table</h2>
+<p>Make a <a href="excel-tables-ctrl-t-structured-references.html">table</a> called Reg with one row per player: Name, Family ID, Date of birth, Age group, Team, Sibling, Hardship, Plan, Kit size, Due, Paid and Owing. Use a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> for Team, Plan (Full or Instalments), Hardship (Yes or No) and Kit size, so nobody types "Med" in one row and "M" in the next. Keep the fee, sibling discount and surcharge in named cells on a Settings sheet.</p>
+<p>The sibling flag works from the Family ID. Sort by family, or keep the rows in the order families registered, and mark the second and later child:</p>
+<pre><code>Sibling: =IF(COUNTIF(B$2:B2,B2)&gt;1,"Yes","No")
+Due:     =IF([@Hardship]="Yes",0,SeasonFee*IF([@Sibling]="Yes",1-SibDisc,1)+IF([@Plan]="Instalments",Surcharge,0))
+Owing:   =[@Due]-[@Paid]</code></pre>
+<p>A first child on the full plan owes 150.00, a second child 135.00, and a family on instalments 12.00 more. Hardship places owe nothing; record them with the same care as any other row so the club can show how many it supported.</p>
+
+<h2>Step 2: fee income for the season</h2>
+<pre><code>Paying:      =ROWS(Reg[Name])-COUNTIF(Reg[Hardship],"Yes")
+Gross fees:  =[Paying]*SeasonFee
+Sibling off: =[Gross fees]*SibShare*SibDisc
+Surcharges:  =[Paying]*InstShare*Surcharge
+Fees:        =[Gross fees]-[Sibling off]+[Surcharges]</code></pre>
+<p>120 players less 6 waivers leaves <strong>114 paying</strong>, so gross fees are 114 &times; 150.00 = 17,100.00. A fifth of them at 10% off takes away 342.00, and 30% paying by instalments adds 410.40, so the season's fees come to <strong>17,168.40</strong>. Once registrations close, <code>=SUM(Reg[Due])</code> gives the exact figure, and <code>=SUM(Reg[Paid])</code> shows what has actually come in.</p>
+
+<h2>Step 3: teams and fixtures</h2>
+<p>A Teams table holds Team, Age group, Coach, Players (<code>=COUNTIFS(Reg[Team],[@Team])</code>) and Home fixtures. A Fixtures table lists each home game with Date, Team, Ground, Ground hire and Referee fee, which is also the list you send to parents.</p>
+<pre><code>Fixtures:      =Teams*FixturesPerTeam
+Fixture costs: =[Fixtures]*(GroundHire+RefFee)
+By team:       =SUMIFS(Fixtures[Ground hire],Fixtures[Team],[@Team])</code></pre>
+<p>Eight teams with 10 home fixtures each play 80 home games. At 60.00 for the ground and 40.00 for the referee that is 100.00 a fixture, or <strong>8,000.00</strong> a season: 4,800.00 of ground hire and 3,200.00 of referee fees.</p>
+
+<h2>Step 4: kit and insurance</h2>
+<pre><code>Kit cost:  =IF(KitIncluded="Yes",Players*KitCost,0)
+Kit order: =COUNTIFS(Reg[Kit size],"M",Reg[Team],"U10 Blue")
+Insurance: =Players*InsurancePerPlayer</code></pre>
+<p>With kit included at 35.00 a player, 120 kits cost <strong>4,200.00</strong>. A grid with sizes across the top and teams down the side, filled with the COUNTIFS formula, is the kit order to send to the supplier. Insurance and affiliation at 18.00 a player add 2,160.00. If families buy their own kit, set KitIncluded to No and the cost drops out of the budget.</p>
+
+<h2>Step 5: surplus, cost per player and the break-even fee</h2>
+<pre><code>Costs:     =[Fixture costs]+[Kit cost]+[Insurance]
+Surplus:   =[Fees]+Sponsorship-[Costs]
+Per player: =[Costs]/Players
+Break-even fee: =([Costs]-Sponsorship-[Surcharges])/([Paying]*(1-SibShare*SibDisc))</code></pre>
+<p>Costs are 8,000.00 + 4,200.00 + 2,160.00 = 14,360.00, and income 17,168.40 + 2,000.00 = 19,168.40, an estimated <strong>surplus of 4,808.40</strong>. Each player costs the club 14,360.00 &divide; 120 = <strong>119.67</strong>. The fee that would just break even is (14,360.00 &minus; 2,000.00 &minus; 410.40) &divide; (114 &times; 0.98) = 11,949.60 &divide; 111.72 = <strong>106.96</strong>. The gap between 106.96 and 150.00 is what pays for equipment, coaching courses and a cushion if a sponsor pulls out.</p>
+
+<h2>Step 6: profit per team</h2>
+<p>Divide the surplus by the teams for a simple figure, <code>=Surplus/Teams</code>, which is 4,808.40 &divide; 8 = <strong>601.05</strong>. For a fairer view, work it out per team from that team's own rows: fees with <code>=SUMIFS(Reg[Due],Reg[Team],[@Team])</code>, less its fixtures, kit and insurance. Teams with more hardship places or more away games will show smaller figures, which is a reason to share costs across the club rather than a reason to cut those teams.</p>
+
+<h2>Step 7: a season summary for the committee</h2>
+<p>On a Summary sheet, show budget and actual side by side: fees, sponsorship, ground hire, referees, kit, insurance and the surplus or deficit, with a Difference column (<code>=[@Actual]-[@Budget]</code>). Add the count of players, hardship places, sibling discounts and families still owing. Keep last season's actuals in a third column so the committee can see the trend. When the next season's fee is set, change SeasonFee on the Settings sheet and read the new surplus straight away.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Budgeting every player at the full fee.</strong> Waivers and sibling discounts lower the real figure.</li>
+<li><strong>Forgetting kit for late registrations.</strong> Players who join mid-season still need a shirt.</li>
+<li><strong>Counting away fixtures.</strong> Usually only home games carry ground hire and referee fees; check your league's rules.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I flag sibling discounts in Excel?</h3>
+<p>Give each family an ID and use =IF(COUNTIF(B$2:B2,B2)&gt;1,&quot;Yes&quot;,&quot;No&quot;) so the second and later child in a family get the discount. In the example a fifth of the 114 paying players get 10% off, 342.00 in all.</p>
+<h3>How do I find the season fee needed to break even?</h3>
+<p>=(Costs-Sponsorship-Surcharges)/((Players-Waivers)*(1-SibShare*SibDisc)). In the example, (14,360.00 - 2,000.00 - 410.40) / 111.72 = 106.96.</p>
+<h3>How do I count kit sizes to order?</h3>
+<p>=COUNTIFS(Reg[Kit size],&quot;M&quot;,Reg[Team],&quot;U10 Blue&quot;) counts one size for one team. A small grid of sizes by team is the kit order.</p>
+<h3>How do I see which families still owe fees?</h3>
+<p>=[@Due]-[@Paid] in the Registrations table, then filter for anything above 0. =SUMIFS(Reg[Owing],Reg[Team],TeamName) gives the amount owing for each team.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/youth-sports-club-season-fee-break-even-calculator.html">Youth Sports Club Season Fee and Break-Even Calculator</a>. To track registrations, fees paid, teams, fixtures and kit sizes in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="youthsport">Youth Sports Club Registrations, Teams &amp; Kit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The fees, discounts and costs are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-sports-club-fees-fundraising-budget-excel.html">how to track sports club fees, fundraising and a budget in Excel</a>, <a href="how-to-track-club-membership-dues-excel.html">how to track club membership dues in Excel</a>, <a href="how-to-price-swim-lessons-track-pool-hire-profit-excel.html">how to price swim lessons and track pool hire in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

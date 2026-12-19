@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Community Garden Plots, Fees and a Waitlist in Excel</title>
+<meta name="description" content="Track a community garden in Excel: plots by size, fees and concessions, occupancy, water, insurance and a waitlist give the surplus and break-even fees.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-community-garden-plots-fees-waitlist-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Community Garden Plots, Fees and a Waitlist in Excel | JH Labs">
+<meta property="og:description" content="Track a community garden in Excel: plots by size, fees and concessions, occupancy, water, insurance and a waitlist give the surplus and break-even fees.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-community-garden-plots-fees-waitlist-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Community Garden Plots, Fees and a Waitlist in Excel",
+ "description": "Track a community garden in Excel: plots by size, fees and concessions, occupancy, water, insurance and a waitlist give the surplus and break-even fees.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-community-garden-plots-fees-waitlist-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I give each plot its fee in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=XLOOKUP([@Type],Rates[Type],Rates[Fee])*IF([@Concession]=\"Yes\",1-ConcDisc,1) in the Plots table. A full plot is 80.00, or 40.00 on a half-price concession."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the fees needed to break even?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=(Costs-Grants)/(Occupancy*(1-ConcShare*ConcDisc))/FullFees gives the share of today's fees needed. In the example 1,550.00 / 0.7875 / 2,520.00 = 78.1%, so a full plot could be 62.48."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I keep the waitlist in order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sort the Waitlist table by Date joined, and number it with =RANK.EQ([@Date joined],Waitlist[Date joined],1). Filter by the size wanted when a plot comes free."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show months of reserve?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=Reserve/(Costs/12). 1,000.00 / 170.83 is about 5.85 months."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Community Garden Plots, Fees and a Waitlist in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A community garden or allotment site is usually run by a small committee of plot holders. One of them keeps the plot list, one keeps the waitlist, and one is the treasurer who pays the water bill and the insurance. Income comes almost entirely from plot fees, some at a concession rate, with the odd grant or donation. The questions at the annual meeting are always the same: do the fees cover the costs, are the fees fair between big and small plots, who is next on the waitlist, and how much is in the bank? This tutorial builds an Excel workbook that answers all four.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/community-garden-plot-fee-break-even-calculator.html">Community Garden Plot Fee and Break-Even Calculator</a> works out the yearly surplus, fee per square metre, break-even fees and months of reserve from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Full plots</td><td>20, 125 square metres, 80.00 a year</td></tr>
+<tr><td>Half plots</td><td>16, 60 square metres, 45.00 a year</td></tr>
+<tr><td>Raised beds</td><td>10, 4 square metres, 20.00 a year</td></tr>
+<tr><td>Occupancy</td><td>90% of plots let</td></tr>
+<tr><td>Concessions</td><td>25% of plot holders, half price</td></tr>
+<tr><td>Costs</td><td>Water 900.00, insurance 450.00, tools and shed 300.00, seed and compost 400.00</td></tr>
+<tr><td>Grants and reserve</td><td>500.00 grant; 1,000.00 held; target 6 months</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Plots table and a Rates table</h2>
+<p>Make a Plots <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per plot: Plot number, Type (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Full, Half and Raised bed), Size, Holder, Concession (Yes or No), Start date, Fee due, Paid and Status (Let, Vacant, Being cleared). A small Rates table holds the fee for each type. Each plot looks up its fee:</p>
+<pre><code>Fee due: =XLOOKUP([@Type],Rates[Type],Rates[Fee])*IF([@Concession]="Yes",1-ConcDisc,1)
+Owing:   =[@Fee due]-[@Paid]
+Let:     =COUNTIFS(Plots[Status],"Let")</code></pre>
+<p>Vacant plots keep their row with no holder, so the occupancy figure is always <code>=[Let]/ROWS(Plots[Plot number])</code>.</p>
+
+<h2>Step 2: fee income for the year</h2>
+<pre><code>Full fees: =SUMPRODUCT(COUNTIFS(Plots[Type],Rates[Type]),Rates[Fee])
+Fees let:  =[Full fees]*Occupancy
+Concession off: =[Fees let]*ConcShare*ConcDisc
+Plot income: =[Fees let]-[Concession off]</code></pre>
+<p>If every plot were let, fees would be 20 &times; 80.00 + 16 &times; 45.00 + 10 &times; 20.00 = <strong>2,520.00</strong>. With 90% let that is 2,268.00, and a quarter of plot holders paying half price take off 283.50, so plot fees bring <strong>1,984.50</strong>. Once the year's fees are in, <code>=SUM(Plots[Fee due])</code> gives the exact figure.</p>
+
+<h2>Step 3: running costs and the surplus</h2>
+<p>A Costs table records each payment: Date, Supplier, Category (Water, Insurance, Tools, Shed, Seed, Compost, Other) and Amount.</p>
+<pre><code>Costs:   =SUM(Costs[Amount])
+Surplus: =[Plot income]+Grants-[Costs]</code></pre>
+<p>Water 900.00, insurance 450.00, tools and shed 300.00, and seed and compost 400.00 make 2,050.00. Income is 1,984.50 + 500.00 = 2,484.50, an estimated <strong>surplus of 434.50</strong>. Without the grant the garden would run a small deficit of 65.50, which is worth knowing before a grant is due for renewal.</p>
+
+<h2>Step 4: fees per square metre</h2>
+<pre><code>Area:        =SUMPRODUCT(COUNTIFS(Plots[Type],Rates[Type]),Rates[Size])
+Per m2:      =[Full fees]/[Area]
+Per m2 by type: =Rates[@Fee]/Rates[@Size]</code></pre>
+<p>The site covers 3,500 square metres, so fees average <strong>0.72 per square metre</strong>. By type, a full plot pays 0.64, a half plot 0.75 and a raised bed 5.00. Raised beds usually cost more per square metre because they need building and filling and are suited to people who cannot manage a full plot; showing the figures lets the committee decide whether the gap is fair rather than guessing.</p>
+
+<h2>Step 5: the fees needed to break even</h2>
+<pre><code>Scale:     =(Costs-Grants)/(Occupancy*(1-ConcShare*ConcDisc))/[Full fees]
+Full plot: =Rates[@Fee]*[Scale]</code></pre>
+<p>The fees must cover 2,050.00 &minus; 500.00 = 1,550.00. After 90% occupancy and the concessions (0.90 &times; 0.875 = 0.7875), the garden needs 1,968.25 in fees at full occupancy, <strong>78.1%</strong> of today's 2,520.00. Keeping the same relative prices, a full plot could be <strong>62.48</strong>, a half plot 35.15 and a raised bed 15.62. The current fees leave room to build the reserve and replace tools.</p>
+
+<h2>Step 6: the waitlist</h2>
+<p>A Waitlist table holds Name, Contact, Date joined, Size wanted and Status (Waiting, Offered, Accepted, Declined). Number it in order of joining and count who is waiting for each size:</p>
+<pre><code>Position: =RANK.EQ([@Date joined],Waitlist[Date joined],1)
+Waiting:  =COUNTIFS(Waitlist[Status],"Waiting",Waitlist[Size wanted],"Half")</code></pre>
+<p>When a plot comes free, filter by the size wanted and offer it to the lowest position. A long waitlist and plots standing vacant at the same time usually means plots are not being cleared and re-let quickly enough, which costs fee income.</p>
+
+<h2>Step 7: months of reserve and a summary</h2>
+<pre><code>Monthly costs: =Costs/12
+Reserve months: =Reserve/[Monthly costs]</code></pre>
+<p>2,050.00 a year is 170.83 a month, so a 1,000.00 reserve covers about <strong>5.85 months</strong>, 25.00 short of a 6-month target of 1,025.00. On a Summary sheet, show the budget and actual for fees, grants and each cost, the surplus or deficit, occupancy, the waitlist count and the reserve, with last year's figures alongside.</p>
+<p>Two extra rows help the committee plan. The first is the income lost to vacant plots, <code>=[Full fees]*(1-Occupancy)</code>, which is 252.00 in the example and makes the case for clearing overgrown plots quickly. The second is what a fee change would do: change the full plot fee in the Rates table and read the new surplus and fee per square metre straight away. Keeping the inputs in one place means the annual meeting can discuss the choices, such as a smaller rise for raised beds or a larger concession, instead of rebuilding the budget each year. Keep the formulas on the working sheets and only values on the summary, so it can be printed for the noticeboard in the shed.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Budgeting fees for every plot.</strong> Vacant and being-cleared plots pay nothing.</li>
+<li><strong>Forgetting the water bill rises in a dry summer.</strong> Use a few years' average.</li>
+<li><strong>Losing track of the waitlist.</strong> Record the date joined, not just the name.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I give each plot its fee in Excel?</h3>
+<p>=XLOOKUP([@Type],Rates[Type],Rates[Fee])*IF([@Concession]=&quot;Yes&quot;,1-ConcDisc,1) in the Plots table. A full plot is 80.00, or 40.00 on a half-price concession.</p>
+<h3>How do I find the fees needed to break even?</h3>
+<p>=(Costs-Grants)/(Occupancy*(1-ConcShare*ConcDisc))/FullFees gives the share of today&#x27;s fees needed. In the example 1,550.00 / 0.7875 / 2,520.00 = 78.1%, so a full plot could be 62.48.</p>
+<h3>How do I keep the waitlist in order?</h3>
+<p>Sort the Waitlist table by Date joined, and number it with =RANK.EQ([@Date joined],Waitlist[Date joined],1). Filter by the size wanted when a plot comes free.</p>
+<h3>How do I show months of reserve?</h3>
+<p>=Reserve/(Costs/12). 1,000.00 / 170.83 is about 5.85 months.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/community-garden-plot-fee-break-even-calculator.html">Community Garden Plot Fee and Break-Even Calculator</a>. To track plots, plot holders, fees paid, the waitlist and garden costs in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="garden">Community Garden &amp; Allotment Plots, Fees &amp; Waitlist Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The plots, fees and costs are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-plan-market-garden-track-harvests-sales-excel.html">how to plan a market garden and track harvests in Excel</a>, <a href="how-to-track-club-membership-dues-excel.html">how to track club membership dues in Excel</a>, <a href="how-to-track-choir-members-subs-concert-budget-excel.html">how to track choir members, subs and a concert budget in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

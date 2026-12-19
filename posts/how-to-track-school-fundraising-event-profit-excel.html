@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track School Fundraising Event Profit in Excel</title>
+<meta name="description" content="Track school fair and event fundraising in Excel: takings by stall, card fees, the float, costs and volunteer hours give net profit and break-even attendance.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-school-fundraising-event-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track School Fundraising Event Profit in Excel | JH Labs">
+<meta property="og:description" content="Track school fair and event fundraising in Excel: takings by stall, card fees, the float, costs and volunteer hours give net profit and break-even attendance.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-school-fundraising-event-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track School Fundraising Event Profit in Excel",
+ "description": "Track school fair and event fundraising in Excel: takings by stall, card fees, the float, costs and volunteer hours give net profit and break-even attendance.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-school-fundraising-event-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I total takings by stall in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=SUMIFS(Takings[Amount],Takings[Event],EventName,Takings[Stall type],\"Food\") adds one stall type for one event. In the example food brings 400 x 4.50 = 1,800.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out profit per volunteer hour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=NetProfit/SUM(Rota[Hours]). In the example 2,818.08 / 100 = 28.18 raised for every hour given."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the break-even attendance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDUP((Stock+Prizes+Hire)/(SpendPerHead*(1-CardShare*CardFee)),0). With 1,350.00 of costs and 10.50 a head that is 130 people."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I check the cash count against the float?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=SUM(Count[Counted])-Float gives the cash takings. Compare it with the stall sheets; a small difference is normal, a large one needs a second count."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track School Fundraising Event Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A school parent association raises money a few hundred at a time: a summer fair, a disco, a quiz night, a uniform sale. Each event has the same shape. Volunteers run stalls, families spend a few coins at each one, some pay by card, a float goes out in the morning and comes back in the evening, and the treasurer counts it all at the kitchen table. The committee then asks two questions: how much did it raise, and was it worth the effort? This tutorial builds an Excel workbook that answers both, event by event.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/school-fundraising-event-profit-calculator.html">School Fundraising Event Profit Calculator</a> works out net profit, profit per volunteer hour, break-even attendance and raffle tickets from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Expected attendance</td><td>400 people</td></tr>
+<tr><td>Spend per head</td><td>Food 4.50, games 2.00, raffle 1.50, sales stalls 2.50</td></tr>
+<tr><td>Card payments</td><td>40% of takings, 1.9% fee</td></tr>
+<tr><td>Cash float</td><td>200.00</td></tr>
+<tr><td>Costs</td><td>Stock 600.00, raffle prizes 300.00, hire 450.00</td></tr>
+<tr><td>Raffle tickets</td><td>2.00 each</td></tr>
+<tr><td>Volunteers</td><td>25, giving 4 hours each</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: an Events table and a Takings table</h2>
+<p>Make an Events <a href="excel-tables-ctrl-t-structured-references.html">table</a> with Event, Date, Type (Fair, Disco, Quiz, Sale), Expected attendance and Actual attendance. Then a Takings table with one row per stall per event: Event, Stall, Stall type (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Food, Games, Raffle and Sales), Cash, Card and Amount (<code>=[@Cash]+[@Card]</code>). Stall leaders fill in a paper slip on the day and the treasurer types it in afterwards.</p>
+<pre><code>By stall type: =SUMIFS(Takings[Amount],Takings[Event],EventName,Takings[Stall type],"Food")
+Event takings: =SUMIFS(Takings[Amount],Takings[Event],EventName)
+Per head:      =[Event takings]/[Actual attendance]</code></pre>
+
+<h2>Step 2: the budget before the event</h2>
+<p>Before the event, estimate takings from attendance and spend per head, using last year's per-head figures where you have them:</p>
+<pre><code>Spend per head: =Food+Games+Raffle+Sales
+Takings:        =Attendees*[Spend per head]</code></pre>
+<p>400 people at 4.50 + 2.00 + 1.50 + 2.50 = 10.50 a head bring <strong>4,200.00</strong>: 1,800.00 from food, 800.00 from games, 600.00 from the raffle and 1,000.00 from sales stalls. Food is usually the largest line and the one with the most stock to buy, so it is worth a closer look each year.</p>
+
+<h2>Step 3: card fees, cash and the float</h2>
+<pre><code>Card takings: =[Takings]*CardShare
+Card fees:    =[Card takings]*CardFee
+Cash in tins: =[Takings]-[Card takings]+Float
+Counted cash: =SUM(Count[Counted])-Float</code></pre>
+<p>If 40% of takings are by card, 1,680.00 goes through the card reader and a 1.9% fee costs <strong>31.92</strong>. The other 2,520.00 is cash, so with a 200.00 float the tins should hold about 2,720.00 at the end. The float is borrowed from the bank account and goes straight back, so it is never income or a cost. A Count table with one row per tin, counted by two people, gives a figure to compare with the stall slips.</p>
+
+<h2>Step 4: costs and net profit</h2>
+<p>A Costs table records each payment against the event: Event, Supplier, Category (Stock, Prizes, Hire, Fees, Other) and Amount, with the receipt number. Donated stock and prizes go in at zero, with a note so the thank-you letters are not forgotten.</p>
+<pre><code>Costs:      =SUMIFS(Costs[Amount],Costs[Event],EventName)+[Card fees]
+Net profit: =[Takings]-[Costs]
+Margin:     =[Net profit]/[Takings]</code></pre>
+<p>Stock 600.00, prizes 300.00, hire 450.00 and card fees 31.92 make 1,381.92 of costs, so the estimated <strong>net profit is 2,818.08</strong>, about 67% of takings and 7.05 per person who came.</p>
+
+<h2>Step 5: profit per volunteer hour</h2>
+<p>Keep a Rota table with Volunteer, Event, Role and Hours, including set-up and pack-down. Then:</p>
+<pre><code>Volunteer hours: =SUMIFS(Rota[Hours],Rota[Event],EventName)
+Per hour:        =[Net profit]/[Volunteer hours]</code></pre>
+<p>Twenty-five volunteers giving 4 hours each make 100 hours, so the fair raised <strong>28.18 per volunteer hour</strong>. Comparing this figure across events is the most useful thing in the workbook: a quiz night that raises 600.00 from 20 hours (30.00 an hour) is as good a use of time as a fair, and a sale that raises 150.00 from 40 hours might be dropped or redesigned.</p>
+
+<h2>Step 6: break-even attendance and the raffle</h2>
+<pre><code>Break-even: =ROUNDUP((Stock+Prizes+Hire)/([Spend per head]*(1-CardShare*CardFee)),0)
+Raffle tickets for prizes: =ROUNDUP(Prizes/TicketPrice,0)</code></pre>
+<p>After card fees each person brings in about 10.42, so 1,350.00 of up-front costs are covered at 1,350.00 &divide; 10.42 = <strong>130 people</strong>. That is the number to keep in mind if the weather forecast is poor. The raffle pays for its own prizes at 300.00 &divide; 2.00 = <strong>150 tickets</strong>; the example expects about 300 to sell, so the raffle alone nets about 300.00.</p>
+
+<h2>Step 7: a year summary for the committee</h2>
+<p>On a Summary sheet, list each event with takings, costs, net profit, volunteer hours and profit per hour, and total them for the school year. Add a column for the target and one for the difference (<code>=[@Actual]-[@Target]</code>). Keep the formulas on the working sheets and only values and short notes on the summary, so it can be shared with the school and with members at the annual meeting.</p>
+<p>Two extra rows help when planning next year's calendar. The first is takings per head for each event, <code>=[@Takings]/[@Attendance]</code>, which shows whether a fair with more stalls actually got people spending more. The second is the cost of the event as a share of takings, which flags events where hire or stock has crept up. Change one input on the budget sheet, such as attendance or the spend on food, and read the new profit straight away; it keeps the committee's discussion on choices, such as dropping a ride or adding a second raffle draw, rather than on the arithmetic.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Counting the float as takings.</strong> Take it off before you record the cash.</li>
+<li><strong>Forgetting card fees.</strong> They are small per event but add up over a year.</li>
+<li><strong>Leaving out set-up hours.</strong> Profit per volunteer hour looks better than it is.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I total takings by stall in Excel?</h3>
+<p>=SUMIFS(Takings[Amount],Takings[Event],EventName,Takings[Stall type],&quot;Food&quot;) adds one stall type for one event. In the example food brings 400 x 4.50 = 1,800.00.</p>
+<h3>How do I work out profit per volunteer hour?</h3>
+<p>=NetProfit/SUM(Rota[Hours]). In the example 2,818.08 / 100 = 28.18 raised for every hour given.</p>
+<h3>How do I find the break-even attendance?</h3>
+<p>=ROUNDUP((Stock+Prizes+Hire)/(SpendPerHead*(1-CardShare*CardFee)),0). With 1,350.00 of costs and 10.50 a head that is 130 people.</p>
+<h3>How do I check the cash count against the float?</h3>
+<p>=SUM(Count[Counted])-Float gives the cash takings. Compare it with the stall sheets; a small difference is normal, a large one needs a second count.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/school-fundraising-event-profit-calculator.html">School Fundraising Event Profit Calculator</a>. To track events, stall takings, volunteers, float counts and the treasurer's records in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="pta">School Parent Association Fundraising, Events &amp; Treasurer Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The attendance, spend and costs are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="event-budget-excel-break-even-attendees.html">how to build an event budget in Excel</a>, <a href="track-volunteer-hours-excel-totals-milestones-value.html">how to track volunteer hours in Excel</a>, <a href="how-to-track-event-ticket-sales-budget-excel.html">how to track event ticket sales and a budget in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
