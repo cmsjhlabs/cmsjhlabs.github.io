@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Animal Rescue Intake, Foster Costs and Fees in Excel</title>
+<meta name="description" content="Track an animal rescue in Excel: intake by type, vet and foster costs, adoptions, fees and donations give the cost per adoption and break-even fee.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-animal-rescue-intake-foster-costs-adoption-fees-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Animal Rescue Intake, Foster Costs and Fees in Excel | JH Labs">
+<meta property="og:description" content="Track an animal rescue in Excel: intake by type, vet and foster costs, adoptions, fees and donations give the cost per adoption and break-even fee.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-animal-rescue-intake-foster-costs-adoption-fees-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Animal Rescue Intake, Foster Costs and Fees in Excel",
+ "description": "Track an animal rescue in Excel: intake by type, vet and foster costs, adoptions, fees and donations give the cost per adoption and break-even fee.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-animal-rescue-intake-foster-costs-adoption-fees-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I give each animal its vet cost in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep a Vet table with one row per visit or treatment and total it per animal with =SUMIFS(Vet[Cost],Vet[Animal ID],[@Animal ID]). Average it by type with =AVERAGEIFS(Animals[Vet cost],Animals[Type],\"Dog\")."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count foster days?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=IF([@Out date]=\"\",TODAY(),[@Out date])-[@In date] gives the days so far for an animal still in care. Multiply by the supply cost per day for its foster cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the adoption fee that would cover costs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=MAX(0,(Costs-Donations)/Adoptions). In the example (6,620.00 - 2,000.00) / 17 = 271.76, 1.3588 times today's 200.00 average."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I show the donations needed each month?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=MAX(0,Costs-[Fee income]). 6,620.00 - 3,400.00 = 3,220.00."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Animal Rescue Intake, Foster Costs and Fees in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A small animal rescue runs on volunteers, foster carers and goodwill, but the bills are real: vaccines, desexing, treatment, food, litter, bedding and fuel to move animals between the vet, foster homes and adopters. Adoption fees rarely cover all of it, and the gap is made up by donations and grants. When the committee asks whether fees should go up, or how much the next appeal needs to raise, the answer depends on three figures: what each animal costs, how many are adopted, and what each adoption brings in. This tutorial builds an Excel workbook that tracks each animal from intake to adoption and answers those questions.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/animal-rescue-cost-per-animal-adoption-fee-calculator.html">Animal Rescue Cost per Animal and Adoption Fee Calculator</a> works out the cost per animal, the cost per adopted animal, the monthly surplus or deficit and the break-even adoption fee from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Intake</td><td>20 animals a month: 40% dogs, 50% cats, 10% other</td></tr>
+<tr><td>Vet cost per animal</td><td>Dog 250.00, cat 180.00, other 60.00</td></tr>
+<tr><td>Foster care</td><td>30 days on average at 4.00 a day</td></tr>
+<tr><td>Transport</td><td>15.00 per animal</td></tr>
+<tr><td>Adoptions</td><td>85% of intake</td></tr>
+<tr><td>Adoption fees</td><td>Dog 300.00, cat 150.00, other 50.00</td></tr>
+<tr><td>Donations and grants</td><td>2,000.00 a month</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: an Animals table</h2>
+<p>Make an Animals <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per animal: Animal ID, Name, Type (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Dog, Cat and Other), Intake date, Source, Foster carer, Out date, Outcome (Adopted, Returned to owner, Transferred, In care) and Fee paid. Each animal gets its own costs from the tables below:</p>
+<pre><code>Foster days: =IF([@Out date]="",TODAY(),[@Out date])-[@Intake date]
+Foster cost: =[@Foster days]*FosterRate
+Vet cost:    =SUMIFS(Vet[Cost],Vet[Animal ID],[@Animal ID])
+Total cost:  =[@Vet cost]+[@Foster cost]+Transport</code></pre>
+<p>A Vet table holds one row per visit: Date, Animal ID, Item (Vaccination, Desexing, Treatment, Microchip) and Cost. Keeping visits separate means an animal with a long treatment history shows up clearly instead of being hidden in an average.</p>
+
+<h2>Step 2: the cost per animal</h2>
+<pre><code>Avg vet (dogs): =AVERAGEIFS(Animals[Vet cost],Animals[Type],"Dog")
+Cost per animal: =AVERAGE(Animals[Total cost])</code></pre>
+<p>In the example, vet care averages 0.40 &times; 250.00 + 0.50 &times; 180.00 + 0.10 &times; 60.00 = <strong>196.00</strong>. Thirty days in foster at 4.00 a day is 120.00, and transport is 15.00, so each animal taken in costs about <strong>331.00</strong>. By type, a dog costs 385.00, a cat 315.00 and another animal 195.00. Twenty animals a month make 6,620.00 of costs: 3,920.00 vet care, 2,400.00 foster supplies and 300.00 transport.</p>
+
+<h2>Step 3: adoptions and fee income</h2>
+<pre><code>Adoptions:  =COUNTIFS(Animals[Outcome],"Adopted",Animals[Out date],"&gt;="&amp;Start,Animals[Out date],"&lt;="&amp;End)
+Fee income: =SUMIFS(Animals[Fee paid],Animals[Outcome],"Adopted")
+Avg fee:    =[Fee income]/[Adoptions]</code></pre>
+<p>With 85% of 20 adopted there are <strong>17 adoptions</strong>. Fees of 300.00, 150.00 and 50.00 in a 40/50/10 mix average 200.00, so adoptions bring in <strong>3,400.00</strong>, which covers 51.4% of costs.</p>
+
+<h2>Step 4: the cost per adopted animal and the gap</h2>
+<pre><code>Cost per adoption: =Costs/[Adoptions]
+Gap:               =[Cost per adoption]-[Avg fee]</code></pre>
+<p>Animals that are returned to their owners, transferred to another group or still in care at the end of the month cost money but bring no fee, so the cost per adoption is higher than the cost per animal: 6,620.00 / 17 = <strong>389.41</strong>. Against the 200.00 average fee that is a gap of <strong>189.41</strong> per adoption. This is the figure to quote in an appeal: every adoption needs about 189.41 of donations behind it.</p>
+
+<h2>Step 5: the monthly surplus or deficit</h2>
+<pre><code>Income:  =[Fee income]+Donations
+Surplus: =[Income]-Costs</code></pre>
+<p>Fees of 3,400.00 plus 2,000.00 of donations and grants make 5,400.00, against 6,620.00 of costs: an estimated <strong>deficit of 1,220.00</strong> a month. A Donations table (Date, Donor or source, Type such as one-off, regular or grant, Amount) totalled with <code>=SUMIFS(Donations[Amount],Donations[Date],"&gt;="&amp;Start)</code> gives the actual figure for the month.</p>
+
+<h2>Step 6: the fee and donations needed to break even</h2>
+<pre><code>Fee needed:       =MAX(0,(Costs-Donations)/[Adoptions])
+Scale:            =[Fee needed]/[Avg fee]
+Dog fee needed:   =DogFee*[Scale]
+Donations needed: =MAX(0,Costs-[Fee income])</code></pre>
+<p>To cover 6,620.00 &minus; 2,000.00 = 4,620.00 from 17 adoptions, fees would need to average <strong>271.76</strong>, 1.3588 times today's. Keeping the same relative prices, a dog could be 407.65, a cat 203.82 and another animal 67.94. The other route is donations: with today's fees the rescue needs <strong>3,220.00</strong> a month from donations and grants to break even. Most rescues use a mix of both, and seeing the two figures side by side helps the committee choose.</p>
+
+<h2>Step 7: a monthly summary</h2>
+<p>On a Summary sheet, show for each month the intake by type, adoptions, average days in foster, the cost per animal and per adoption, fee income, donations, the surplus or deficit and the number of animals still in care. Two extra rows help planning. The first is foster days, <code>=SUM(Animals[Foster days])</code>, because a few extra days per animal adds up quickly: five more days at 4.00 is 20.00 per animal, 400.00 a month. The second is a what-if cell for the adoption rate, so the committee can see that a fall from 85% to 70% means 14 adoptions and a cost per adoption of 472.86. Keep formulas on the working sheets and only values on the summary so it can be shared with donors.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Dividing costs by intake only.</strong> Fees come from adoptions, so compare them with the cost per adoption.</li>
+<li><strong>Leaving out foster supplies.</strong> Carers often pay for food and litter themselves; record it even if it is donated, so the true cost is visible.</li>
+<li><strong>Using one month's figures.</strong> Intake is seasonal; use a rolling twelve-month average.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I give each animal its vet cost in Excel?</h3>
+<p>Keep a Vet table with one row per visit or treatment and total it per animal with =SUMIFS(Vet[Cost],Vet[Animal ID],[@Animal ID]). Average it by type with =AVERAGEIFS(Animals[Vet cost],Animals[Type],&quot;Dog&quot;).</p>
+<h3>How do I count foster days?</h3>
+<p>=IF([@Out date]=&quot;&quot;,TODAY(),[@Out date])-[@In date] gives the days so far for an animal still in care. Multiply by the supply cost per day for its foster cost.</p>
+<h3>How do I find the adoption fee that would cover costs?</h3>
+<p>=MAX(0,(Costs-Donations)/Adoptions). In the example (6,620.00 - 2,000.00) / 17 = 271.76, 1.3588 times today&#x27;s 200.00 average.</p>
+<h3>How do I show the donations needed each month?</h3>
+<p>=MAX(0,Costs-[Fee income]). 6,620.00 - 3,400.00 = 3,220.00.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/animal-rescue-cost-per-animal-adoption-fee-calculator.html">Animal Rescue Cost per Animal and Adoption Fee Calculator</a>. To track intake, foster carers, vet costs, adoptions, fees and donations in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="rescue">Small Animal Rescue Intake, Foster Care &amp; Adoption Fee Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The animals, costs and fees are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial, tax or veterinary advice.</p>
+
+<aside class="note"><p>Related: <a href="how-much-does-a-dog-or-cat-cost-per-year-budget.html">how much a dog or cat costs per year</a>, <a href="how-to-track-grant-applications-deadlines-excel.html">how to track grant applications and deadlines in Excel</a>, <a href="track-volunteer-hours-excel-totals-milestones-value.html">how to track volunteer hours in Excel</a>, <a href="how-to-track-pet-boarding-kennel-bookings-occupancy-excel.html">how to track pet boarding bookings in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
