@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Gourmet Mushrooms per Kg and Track Yields in Excel</title>
+<meta name="description" content="Cost mushrooms in Excel: substrate, spawn, energy, labour and contamination give the cost per block and kg, biological efficiency and margin by channel.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-gourmet-mushrooms-per-kg-track-grow-batches-yields-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Gourmet Mushrooms per Kg and Track Yields in Excel | JH Labs">
+<meta property="og:description" content="Cost mushrooms in Excel: substrate, spawn, energy, labour and contamination give the cost per block and kg, biological efficiency and margin by channel.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-gourmet-mushrooms-per-kg-track-grow-batches-yields-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Gourmet Mushrooms per Kg and Track Yields in Excel",
+ "description": "Cost mushrooms in Excel: substrate, spawn, energy, labour and contamination give the cost per block and kg, biological efficiency and margin by channel.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-gourmet-mushrooms-per-kg-track-grow-batches-yields-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out biological efficiency in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Fresh kg]/[@Dry substrate kg]. Format it as a percentage. 1.4 kg of fresh mushrooms from 2 kg of dry substrate is 70%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include contaminated blocks in the cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cost of the blocks you started by the blocks that fruited: =[@Batch cost]/([@Blocks]-[@Contaminated]). 40 blocks at 6.30 with 4 lost is 252.00 / 36 = 7.00 a good block."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the break-even biological efficiency?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Cost per good block]/([@Dry kg per block]*Price). At 7.00 a block, 2 kg of substrate and 16.00 a kg it is 21.9%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this cover food safety or labelling?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It covers cost, yield, stock and sales. Growing, handling, storage and labelling follow the rules that apply where you grow and sell."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Gourmet Mushrooms per Kg and Track Yields in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Gourmet mushrooms can look very profitable: a block of sawdust or straw that costs little in materials turns into more than a kilo of mushrooms that restaurants will pay well for. The catch is that the real cost hides in places a simple materials list misses: the energy to sterilise or pasteurise each batch, the minutes of labour per block, the blocks that go green with contamination, and the yield itself, which can swing widely between batches and varieties. This tutorial builds an Excel workbook that costs each grow batch per fresh kg, tracks biological efficiency, and compares the margin from restaurants, markets and dried sales.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/mushroom-cost-per-kg-biological-efficiency-calculator.html">Mushroom Cost per Kg and Biological Efficiency Calculator</a> works out the cost per block and per fresh kg, the margin by channel and the break-even biological efficiency from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Block</td><td>2 kg dry substrate at 0.80 a kg; spawn at 10% of dry weight, 6.00 a kg; bag and filter 0.40</td></tr>
+<tr><td>Batch</td><td>40 blocks; 24.00 of energy to sterilise; 6 minutes of labour per block at 25.00 an hour</td></tr>
+<tr><td>Yield</td><td>10% of blocks contaminated; 70% biological efficiency over 3 flushes</td></tr>
+<tr><td>Prices</td><td>restaurants 16.00 a kg, market 20.00 a kg, dried 90.00 a dried kg at a 10 to 1 drying ratio</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the figures that change rarely on a Settings sheet and give each a name: SubstratePerKg, SpawnPerKg, BagCost, LabourRate, RestaurantPrice, MarketPrice, DriedPrice and DryRatio. Every formula below refers to those names, so when spawn goes up you change one cell, not every row.</p>
+
+<h2>Step 2: a Grow Batches table</h2>
+<p>Make a Batches <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per batch: Batch ID, Variety (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>), Inoculation date, Blocks, Dry kg per block, Spawn %, Energy, Labour minutes per block and Contaminated. The cost columns are:</p>
+<pre><code>Cost per block: =[@Dry kg]*SubstratePerKg+[@Dry kg]*[@Spawn %]*SpawnPerKg+BagCost+[@Energy]/[@Blocks]+[@Minutes]/60*LabourRate
+Batch cost:     =[@Cost per block]*[@Blocks]
+Good blocks:    =[@Blocks]-[@Contaminated]
+Per good block: =IF([@Good blocks]=0,"",[@Batch cost]/[@Good blocks])</code></pre>
+<p>In the example, substrate is 2 &times; 0.80 = 1.60, spawn is 2 &times; 10% &times; 6.00 = 1.20, the bag 0.40, energy 24.00 / 40 = 0.60 and labour 6 / 60 &times; 25.00 = 2.50. A block costs <strong>6.30</strong> and the batch 252.00. Four of the 40 blocks are lost to contamination, so the 36 good blocks carry the whole cost: 252.00 / 36 = <strong>7.00 a good block</strong>.</p>
+<p>Labour is the largest single cost here, ahead of substrate and spawn together. Timing a full batch once, from mixing to the last harvest, is worth more than shopping around for cheaper sawdust.</p>
+
+<h2>Step 3: a Harvests table and biological efficiency</h2>
+<p>Log every pick in a Harvests table: Date, Batch ID, Flush number and Fresh kg. Bring the total back to each batch with SUMIFS, then work out biological efficiency:</p>
+<pre><code>Fresh kg:   =SUMIFS(Harvests[Fresh kg],Harvests[Batch],[@Batch ID])
+Dry kg:     =[@Good blocks]*[@Dry kg per block]
+BE %:       =IF([@Dry kg]=0,"",[@Fresh kg]/[@Dry kg])
+Cost/kg:    =IF([@Fresh kg]=0,"",[@Per good block]*[@Good blocks]/[@Fresh kg])</code></pre>
+<p>Biological efficiency is the fresh weight from all flushes divided by the dry weight of substrate. The 36 good blocks hold 72 kg of dry substrate; at 70% they give 50.4 kg of mushrooms, <strong>1.4 kg a block</strong> and about 0.47 kg per flush. The cost per fresh kg is 7.00 / 1.4 = <strong>5.00</strong>.</p>
+<p>Track BE for every batch, not just an average. It is the number that moves cost the most: at 50% the same block gives 1.0 kg and the cost rises to 7.00 a kg; at 90% it gives 1.8 kg and falls to 3.89. Filtering the table by variety, substrate recipe or spawn supplier shows which combinations actually earn their place.</p>
+
+<h2>Step 4: margin by channel</h2>
+<p>Dried mushrooms are priced per dried kg, so convert them back to fresh weight with the drying ratio before comparing. With a 10 to 1 ratio, a dried kg costs 5.00 &times; 10 = 50.00 to produce.</p>
+<pre><code>Margin/kg:    =Price-[@Cost/kg]
+Dried margin: =DriedPrice-[@Cost/kg]*DryRatio
+Per block:    =[@Margin/kg]*[@Fresh kg per block]</code></pre>
+<table>
+<thead><tr><th>Channel</th><th>Price</th><th>Margin per kg</th><th>Margin per block</th></tr></thead>
+<tbody>
+<tr><td>Restaurant (fresh)</td><td>16.00</td><td>11.00 (68.8%)</td><td>15.40</td></tr>
+<tr><td>Market (fresh)</td><td>20.00</td><td>15.00 (75%)</td><td>21.00</td></tr>
+<tr><td>Dried</td><td>90.00 a dried kg</td><td>40.00 (44.4%)</td><td>5.60</td></tr>
+</tbody>
+</table>
+<p>The market earns the most per kg, but a market day also costs a stall fee and a day of selling, and fresh mushrooms that do not sell by the end of the day lose value fast. Restaurants pay less but order every week and take the whole harvest on the day it is picked. Drying earns only 4.00 per fresh kg, so it is best used for seconds and surplus that would otherwise be thrown away.</p>
+
+<h2>Step 5: the break-even biological efficiency</h2>
+<p>The most useful single number for a grower is the BE you need just to cover costs at a given price:</p>
+<pre><code>Break-even BE: =[@Per good block]/([@Dry kg per block]*Price)</code></pre>
+<p>At the restaurant price it is 7.00 / (2 &times; 16.00) = <strong>21.9%</strong>; at market 17.5%; for dried mushrooms, worth 90.00 / 10 = 9.00 per fresh kg, it is 38.9%. Add conditional formatting to the BE column so any batch below the break-even line turns red. A variety that regularly fruits below it is costing you money at that price, however good it looks on the shelf.</p>
+
+<h2>Step 6: an Orders sheet</h2>
+<p>Record each sale with Date, Customer, Channel (Restaurant, Market or Dried), Variety, Kg and Price per kg. The estimated margin per order is <code>=[@Kg]*([@Price]-XLOOKUP([@Variety],Costs[Variety],Costs[Cost/kg]))</code>, and a monthly summary uses <code>=SUMIFS(Orders[Kg],Orders[Channel],[@Channel],Orders[Month],[@Month])</code>. Comparing kg ordered with kg harvested each week shows whether you are growing too much for your restaurant list or too little.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Ignoring contaminated blocks.</strong> They cost as much as good ones; spread them over the blocks that fruit.</li>
+<li><strong>Using the first flush only.</strong> Biological efficiency counts all flushes; later flushes are smaller but nearly free.</li>
+<li><strong>Comparing dried and fresh prices directly.</strong> Divide the dried price by the drying ratio first.</li>
+<li><strong>Leaving out energy and labour.</strong> Sterilising and handling often cost more than the substrate.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out biological efficiency in Excel?</h3>
+<p>=[@Fresh kg]/[@Dry substrate kg]. Format it as a percentage. 1.4 kg of fresh mushrooms from 2 kg of dry substrate is 70%.</p>
+<h3>How do I include contaminated blocks in the cost?</h3>
+<p>Divide the cost of the blocks you started by the blocks that fruited: =[@Batch cost]/([@Blocks]-[@Contaminated]). 40 blocks at 6.30 with 4 lost is 252.00 / 36 = 7.00 a good block.</p>
+<h3>How do I find the break-even biological efficiency?</h3>
+<p>=[@Cost per good block]/([@Dry kg per block]*Price). At 7.00 a block, 2 kg of substrate and 16.00 a kg it is 21.9%.</p>
+<h3>Does this cover food safety or labelling?</h3>
+<p>No. It covers cost, yield, stock and sales. Growing, handling, storage and labelling follow the rules that apply where you grow and sell.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/mushroom-cost-per-kg-biological-efficiency-calculator.html">Mushroom Cost per Kg and Biological Efficiency Calculator</a>. To log batches, flushes, contamination, fresh and dried stock and restaurant orders in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="mushroom">Gourmet Mushroom Farm Grow Batches, Yields &amp; Restaurant Orders Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The batch, costs, yields and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or food-safety advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-plan-market-garden-track-harvests-sales-excel.html">how to plan a market garden and track harvests and sales in Excel</a>, <a href="how-to-track-csa-farm-share-produce-box-subscriptions-excel.html">how to track farm share and produce box subscriptions in Excel</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS examples</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

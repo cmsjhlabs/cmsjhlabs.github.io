@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Microgreens per Tray and Track Harvests in Excel</title>
+<meta name="description" content="Cost microgreens in Excel: seed, medium, energy, labour and failed trays give the cost per tray and 100 g, margin by channel and a weekly sowing plan.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-microgreens-per-tray-track-harvests-subscriptions-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Microgreens per Tray and Track Harvests in Excel | JH Labs">
+<meta property="og:description" content="Cost microgreens in Excel: seed, medium, energy, labour and failed trays give the cost per tray and 100 g, margin by channel and a weekly sowing plan.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-microgreens-per-tray-track-harvests-subscriptions-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Microgreens per Tray and Track Harvests in Excel",
+ "description": "Cost microgreens in Excel: seed, medium, energy, labour and failed trays give the cost per tray and 100 g, margin by channel and a weekly sowing plan.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-microgreens-per-tray-track-harvests-subscriptions-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out cost per tray in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Seed g]/1000*SeedPerKg+Medium+TrayCost+Energy+[@Minutes]/60*LabourRate. With 30 g of seed at 40.00 a kg, 0.80 medium, 0.20 tray, 0.30 energy and 5 minutes at 24.00, a tray costs 4.50 to sow."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I include failed trays?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide by the share that you harvest: =[@Cost sown]/(1-FailRate). At 10% failed, 4.50 becomes 5.00 a harvested tray."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I plan trays per week from standing orders?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDUP(SUMIFS(Orders[Grams],Orders[Crop],[@Crop])/[@Grams per tray]/(1-FailRate),0). 1,000 g of pea shoots a week at 250 g a tray and 10% failure is 4.44, so 5 trays."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this workbook cover food safety?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It covers cost, yield, seed stock, orders and sales. Washing, packing, storage and labelling follow the rules that apply where you grow and sell."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Microgreens per Tray and Track Harvests in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Microgreens are one of the quickest crops there is: seed to harvest in one to three weeks, grown on racks in a spare room or shed, and sold for a high price per gram. That speed hides how small the margins on each tray can be once seed, growing medium, lights, water, cleaning and minutes of labour are counted, and once the odd tray of mould or poor germination is written off. Selling the same tray as retail clamshells, to restaurants by weight or in weekly subscription boxes gives very different results. This tutorial builds an Excel workbook that costs every tray, tracks yield per tray and per gram of seed, and turns standing orders into a weekly sowing plan.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/microgreens-cost-per-tray-price-per-100g-calculator.html">Microgreens Cost per Tray and Price per 100 g Calculator</a> works out the cost per tray and per 100 g, the margin by channel and the trays to sow a week from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Tray</td><td>30 g seed at 40.00 a kg; medium 0.80; tray wear and cleaning 0.20; water and light 0.30</td></tr>
+<tr><td>Labour</td><td>5 minutes a tray at 24.00 an hour</td></tr>
+<tr><td>Yield</td><td>250 g a tray; 10% of trays fail</td></tr>
+<tr><td>Prices</td><td>retail 8.00 per 100 g in 50 g clamshells (0.35 each); restaurants 5.00 per 100 g loose; 125 g subscription box 9.00 with 0.50 packaging</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet and a Crops table</h2>
+<p>Put the shared figures on a Settings sheet and name them: Medium, TrayCost, Energy, LabourRate, FailRate, PackCost and BoxPack. Then make a Crops <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per crop: Crop, Seed g per tray, Seed cost per kg, Days to harvest and Expected grams per tray. Pea shoots, sunflower, radish and broccoli use very different seed rates and prices, so each needs its own row.</p>
+<p>Large-seeded crops such as peas and sunflower use far more seed per tray than small seeds such as radish or broccoli, but they also yield more weight, so the cost per 100 g can end up closer than the seed bill suggests. Keep the expected grams per tray up to date from your own harvests rather than a seed catalogue; it is the figure that turns orders into trays in Step 5, and an optimistic one leaves you short every week.</p>
+
+<h2>Step 2: a Tray Log</h2>
+<p>Log every tray you sow: Tray ID, Crop (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> from the Crops table), Sow date, Harvest date, Status (Harvested or Failed) and Grams. The cost columns pull the seed rate from the Crops table:</p>
+<pre><code>Seed g:     =XLOOKUP([@Crop],Crops[Crop],Crops[Seed g])
+Seed cost:  =[@Seed g]/1000*XLOOKUP([@Crop],Crops[Crop],Crops[Seed/kg])
+Cost sown:  =[@Seed cost]+Medium+TrayCost+Energy+[@Minutes]/60*LabourRate</code></pre>
+<p>In the example, seed costs 30 / 1,000 &times; 40.00 = 1.20 and labour 5 / 60 &times; 24.00 = 2.00, so a tray costs <strong>4.50</strong> to sow. Seed and labour together are over 70% of that, which is why seed density and a tidy harvesting routine matter more than the price of the growing medium.</p>
+
+<h2>Step 3: failed trays and cost per 100 g</h2>
+<p>Failed trays still used seed, medium, light and time. Rather than hide them, spread their cost over the trays you harvest:</p>
+<pre><code>Fail rate:     =COUNTIFS(Trays[Status],"Failed")/COUNTA(Trays[Tray ID])
+Cost per tray: =[@Cost sown]/(1-FailRate)
+Cost/100 g:    =IF([@Grams]=0,"",[@Cost per tray]/([@Grams]/100))
+Yield/seed g:  =[@Grams]/[@Seed g]</code></pre>
+<p>With 10% failing, each harvested tray carries 4.50 / 0.9 = <strong>5.00</strong>. A 250 g harvest makes that <strong>2.00 per 100 g</strong> before packaging, and 250 / 30 = 8.33 g of greens per gram of seed. Watch the yield per gram of seed by crop and by seed lot: a drop usually means old seed, uneven watering or harvesting too early, and it raises the cost per 100 g straight away.</p>
+
+<h2>Step 4: margin by channel</h2>
+<p>Packaging differs by channel, so add it per 100 g before comparing. A 50 g clamshell at 0.35 adds 0.70 per 100 g; a 125 g box with 0.50 of packaging adds 0.40; restaurant greens go out loose in a returnable tub.</p>
+<pre><code>Cost/100 g packed: =CostPer100+[@Pack cost]/([@Pack g]/100)
+Margin/100 g:      =[@Price/100 g]-[@Cost/100 g packed]
+Margin per tray:   =[@Margin/100 g]*[@Grams per tray]/100</code></pre>
+<table>
+<thead><tr><th>Channel</th><th>Price per 100 g</th><th>Margin per 100 g</th><th>Margin per tray</th></tr></thead>
+<tbody>
+<tr><td>Retail clamshell (50 g)</td><td>8.00</td><td>5.30 (66.3%)</td><td>13.25</td></tr>
+<tr><td>Restaurant (loose)</td><td>5.00</td><td>3.00 (60%)</td><td>7.50</td></tr>
+<tr><td>Subscription box (125 g at 9.00)</td><td>7.20</td><td>4.80 (66.7%)</td><td>12.00</td></tr>
+</tbody>
+</table>
+<p>Retail earns the most per tray, but each clamshell has to be packed, labelled and sold one at a time. Restaurants earn less per tray but order the same amount every week and take it in bulk. Subscriptions sit in between and, because customers pay ahead, they are the easiest to plan around.</p>
+
+<h2>Step 5: a weekly sowing plan</h2>
+<p>Keep an Orders table of standing weekly orders: Customer, Channel, Crop and Grams. The trays to sow for each crop each week are then:</p>
+<pre><code>Trays to sow: =ROUNDUP(SUMIFS(Orders[Grams],Orders[Crop],[@Crop])/[@Grams per tray]/(1-FailRate),0)</code></pre>
+<p>Rounding up with <a href="excel-rounding-round-roundup-mround-ceiling.html">ROUNDUP</a> means you always sow enough to cover failures. The same idea answers how much you need to grow for a target: for 300.00 of profit a week from restaurants, 300 / 7.50 = 40 harvested trays, and 40 / 0.9 = 44.4, so <strong>45 trays</strong>. From retail it is 26 trays and from subscriptions 28. Compare those numbers with your rack space before chasing a new channel.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out labour.</strong> A few minutes a tray is often the largest cost.</li>
+<li><strong>Forgetting failed trays.</strong> They are part of the cost of every tray you sell.</li>
+<li><strong>Comparing prices without packaging.</strong> A clamshell can add a third to the cost per 100 g.</li>
+<li><strong>Sowing to hope, not to orders.</strong> Unsold greens wilt in days; plan from standing orders.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out cost per tray in Excel?</h3>
+<p>=[@Seed g]/1000*SeedPerKg+Medium+TrayCost+Energy+[@Minutes]/60*LabourRate. With 30 g of seed at 40.00 a kg, 0.80 medium, 0.20 tray, 0.30 energy and 5 minutes at 24.00, a tray costs 4.50 to sow.</p>
+<h3>How do I include failed trays?</h3>
+<p>Divide by the share that you harvest: =[@Cost sown]/(1-FailRate). At 10% failed, 4.50 becomes 5.00 a harvested tray.</p>
+<h3>How do I plan trays per week from standing orders?</h3>
+<p>=ROUNDUP(SUMIFS(Orders[Grams],Orders[Crop],[@Crop])/[@Grams per tray]/(1-FailRate),0). 1,000 g of pea shoots a week at 250 g a tray and 10% failure is 4.44, so 5 trays.</p>
+<h3>Does this workbook cover food safety?</h3>
+<p>No. It covers cost, yield, seed stock, orders and sales. Washing, packing, storage and labelling follow the rules that apply where you grow and sell.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/microgreens-cost-per-tray-price-per-100g-calculator.html">Microgreens Cost per Tray and Price per 100 g Calculator</a>. To log trays, yields, seed stock, standing orders and subscriptions in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="microgreens">Microgreens Grower Trays, Harvest Yields &amp; Subscription Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The trays, costs, yields and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or food-safety advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-plan-market-garden-track-harvests-sales-excel.html">how to plan a market garden and track harvests and sales in Excel</a>, <a href="how-to-track-csa-farm-share-produce-box-subscriptions-excel.html">how to track farm share and produce box subscriptions in Excel</a>, <a href="xlookup-vs-vlookup-index-match.html">XLOOKUP vs VLOOKUP</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Cider and Mead per Bottle and Track Batches in Excel</title>
+<meta name="description" content="Cost cider and mead in Excel: fruit or honey, yeast, racking loss, packaging and your duty rate give the cost per litre and bottle and margin by channel.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-cider-and-mead-per-bottle-track-batches-ageing-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Cider and Mead per Bottle and Track Batches in Excel | JH Labs">
+<meta property="og:description" content="Cost cider and mead in Excel: fruit or honey, yeast, racking loss, packaging and your duty rate give the cost per litre and bottle and margin by channel.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-cider-and-mead-per-bottle-track-batches-ageing-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Cider and Mead per Bottle and Track Batches in Excel",
+ "description": "Cost cider and mead in Excel: fruit or honey, yeast, racking loss, packaging and your duty rate give the cost per litre and bottle and margin by channel.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-cider-and-mead-per-bottle-track-batches-ageing-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out duty per bottle in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Bottle ml]/1000*[@ABV]*DutyRate. A 500 ml bottle at 6% holds 0.03 litres of alcohol; at a rate of 20.00 that is 0.60. Use your own local rate and basis; this is not tax advice."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cost a mead batch instead of cider?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Replace the fruit with honey: =[@Litres]*[@Honey per litre]*[@Honey/kg]. 260 litres at 0.3 kg a litre and 8.00 a kg is 624.00 of honey, so with the same other costs a litre costs 2.90 and a bottle 2.90 including duty."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track ageing and racking losses?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Record the litres at each racking in a Rackings table, then =1-[@Litres bottled]/[@Litres start] gives the loss for the batch. 260 litres down to 234 is 10%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this workbook work out the tax I owe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It applies the rate you enter to estimate duty per bottle for costing. How duty is charged, reported and paid depends on where you make and sell, so check with the authority that sets it."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Cider and Mead per Bottle and Track Batches in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Cider and mead take months, not weeks, and much of the cost sits in places that are easy to forget by the time the bottles are labelled: the fruit or honey bought at harvest, the litres left behind as lees at each racking, the glass, caps, corks and labels, and the duty owed on every litre of alcohol. A bottle that seems to earn a healthy margin at the cellar door may earn very little at a wholesale price once duty is counted. This tutorial builds an Excel workbook that costs each batch per litre, adds packaging and duty to get a true cost per bottle, and compares the margin at the cellar door and wholesale.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/cider-mead-cost-per-bottle-duty-margin-calculator.html">Cider and Mead Cost per Bottle and Duty Calculator</a> works out the cost per litre and per bottle including duty, the margin by channel and the batch profit from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Batch</td><td>260 litres of cider; juice yield 0.65 litres per kg; apples 0.45 a kg</td></tr>
+<tr><td>Other costs</td><td>yeast and nutrients 24.00; labour, energy and cleaning 30.00</td></tr>
+<tr><td>Loss</td><td>10% to lees, racking and ageing</td></tr>
+<tr><td>Bottle</td><td>500 ml at 6% ABV; bottle 0.60, cap 0.10, label 0.15</td></tr>
+<tr><td>Duty and prices</td><td>20.00 per litre of alcohol (an illustrative rate); cellar door 8.00, wholesale 4.50; half sold each way</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Put the figures that apply to every batch on a Settings sheet and name them: DutyRate, BottleCost, ClosureCost, LabelCost, CellarPrice and WholesalePrice. Duty rates and how they are charged differ from place to place and change over time, so keeping the rate in one named cell means one edit when it changes. Enter the rate that applies to you; the workbook only applies it.</p>
+
+<h2>Step 2: a Batches table</h2>
+<p>Make a Batches <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per batch: Batch ID, Type (Cider or Mead, from a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>), Start date, Litres, Juice yield or Honey per litre, Cost per kg, Yeast, Other and Litres bottled. The cost columns are:</p>
+<pre><code>Kg:          =IF([@Type]="Mead",[@Litres]*[@Honey per litre],[@Litres]/[@Juice yield])
+Batch cost:  =[@Kg]*[@Cost/kg]+[@Yeast]+[@Other]
+Loss:        =1-[@Litres bottled]/[@Litres]
+Cost/litre:  =[@Batch cost]/[@Litres bottled]</code></pre>
+<p>In the example, 260 litres at 0.65 litres per kg needs 400 kg of apples, 180.00 at 0.45 a kg. Adding 24.00 of yeast and nutrients and 30.00 of other costs gives a batch cost of <strong>234.00</strong>. After 10% lost to lees and racking, 234 litres are bottled and cider costs <strong>1.00 a litre</strong>. If you buy pressed juice by the litre, set the yield to 1 and enter the price per litre as the cost per kg.</p>
+<p>Mead is a different shape of cost. At 0.3 kg of honey per litre and 8.00 a kg, the same 260 litres needs 78 kg of honey costing 624.00, and the litre costs 2.90. Honey is most of the cost, so the honey rate per litre is the number to watch.</p>
+
+<h2>Step 3: a Rackings table for ageing</h2>
+<p>Each racking leaves lees behind, and long ageing loses a little more. Log every racking: Date, Batch ID, Litres after racking and Gravity reading (as a plain number). The latest volume for each batch comes from <code>=MINIFS(Rackings[Litres],Rackings[Batch],[@Batch ID])</code>, and the months in ageing from <code>=DATEDIF([@Start date],TODAY(),"m")</code>. Comparing loss by batch shows whether a long-aged mead is losing more than the extra months are worth.</p>
+
+<h2>Step 4: cost per bottle including duty</h2>
+<p>Duty is usually charged on the litres of alcohol, not the litres of drink, so it rises with strength. Work it out per bottle, then add it to the liquid and packaging:</p>
+<pre><code>Alcohol litres: =[@Bottle ml]/1000*[@ABV]
+Duty:           =[@Alcohol litres]*DutyRate
+Bottle cost:    =[@Cost/litre]*[@Bottle ml]/1000+BottleCost+ClosureCost+LabelCost+[@Duty]</code></pre>
+<p>A 500 ml bottle at 6% holds 0.03 litres of alcohol, so at 20.00 duty is <strong>0.60</strong>. The cider in it costs 0.50 and the packaging 0.85, so the bottle costs <strong>1.95</strong>, or 3.90 a litre bottled. Here duty costs more than the cider itself. If your duty is charged per litre of drink instead, multiply the bottle litres by that rate and skip the ABV.</p>
+
+<h2>Step 5: margin by channel and batch profit</h2>
+<pre><code>Margin:       =Price-[@Bottle cost]
+Margin %:     =[@Margin]/Price
+Batch profit: =[@Cellar bottles]*(CellarPrice-[@Bottle cost])+[@Wholesale bottles]*(WholesalePrice-[@Bottle cost])</code></pre>
+<table>
+<thead><tr><th>Channel</th><th>Price</th><th>Margin per bottle</th><th>234 bottles</th></tr></thead>
+<tbody>
+<tr><td>Cellar door</td><td>8.00</td><td>6.05 (75.6%)</td><td>1,415.70</td></tr>
+<tr><td>Wholesale</td><td>4.50</td><td>2.55 (56.7%)</td><td>596.70</td></tr>
+</tbody>
+</table>
+<p>The batch fills 468 bottles. Half at the cellar door and half wholesale earns an estimated <strong>2,012.40</strong> before rent and equipment. Selling 70% at the cellar door would add 329.00 to that (94 more bottles at 3.50 more each), which shows why many small makers work hard on tastings, markets and a mailing list. A Sales table with Date, Channel, Product, Vintage and Bottles, summarised with <code>=SUMIFS(Sales[Bottles],Sales[Channel],[@Channel],Sales[Vintage],[@Vintage])</code>, tracks how the mix really turns out.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing on the fermenter volume.</strong> Divide by the litres actually bottled.</li>
+<li><strong>Leaving duty out of the bottle cost.</strong> It can be the largest single cost per bottle.</li>
+<li><strong>Using a rate from somewhere else.</strong> Duty rates and bases differ; use the one that applies to you.</li>
+<li><strong>Forgetting the months in ageing.</strong> Long-aged batches tie up stock and lose volume.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out duty per bottle in Excel?</h3>
+<p>=[@Bottle ml]/1000*[@ABV]*DutyRate. A 500 ml bottle at 6% holds 0.03 litres of alcohol; at a rate of 20.00 that is 0.60. Use your own local rate and basis; this is not tax advice.</p>
+<h3>How do I cost a mead batch instead of cider?</h3>
+<p>Replace the fruit with honey: =[@Litres]*[@Honey per litre]*[@Honey/kg]. 260 litres at 0.3 kg a litre and 8.00 a kg is 624.00 of honey, so with the same other costs a litre costs 2.90 and a bottle 2.90 including duty.</p>
+<h3>How do I track ageing and racking losses?</h3>
+<p>Record the litres at each racking in a Rackings table, then =1-[@Litres bottled]/[@Litres start] gives the loss for the batch. 260 litres down to 234 is 10%.</p>
+<h3>Does this workbook work out the tax I owe?</h3>
+<p>No. It applies the rate you enter to estimate duty per bottle for costing. How duty is charged, reported and paid depends on where you make and sell, so check with the authority that sets it.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/cider-mead-cost-per-bottle-duty-margin-calculator.html">Cider and Mead Cost per Bottle and Duty Calculator</a>. To log batches, gravity readings, racking and ageing, bottling runs, stock by vintage and sales in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="cider">Craft Cider &amp; Mead Maker Batches, Ageing &amp; Bottle Costs Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The batch, costs, duty rate and prices are an illustrative example; use your own records and your own local duty rate. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-cost-wine-per-bottle-track-cellar-door-wine-club-excel.html">how to cost wine per bottle and track cellar door sales in Excel</a>, <a href="how-to-cost-spirits-per-bottle-track-distillery-batches-excel.html">how to cost spirits per bottle and track distillery batches in Excel</a>, <a href="how-to-keep-homebrew-batch-log-recipe-cost-excel.html">how to keep a homebrew batch log in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
