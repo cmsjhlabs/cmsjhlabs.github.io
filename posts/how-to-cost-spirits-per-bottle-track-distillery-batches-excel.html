@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Spirits per Bottle and Track Batches in Excel</title>
+<meta name="description" content="Cost spirits in Excel: batch inputs, litres, ABV, LPA, packaging and your duty rate give the cost per bottle and cellar door and wholesale margins.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-spirits-per-bottle-track-distillery-batches-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Spirits per Bottle and Track Batches in Excel | JH Labs">
+<meta property="og:description" content="Cost spirits in Excel: batch inputs, litres, ABV, LPA, packaging and your duty rate give the cost per bottle and cellar door and wholesale margins.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-spirits-per-bottle-track-distillery-batches-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Spirits per Bottle and Track Batches in Excel",
+ "description": "Cost spirits in Excel: batch inputs, litres, ABV, LPA, packaging and your duty rate give the cost per bottle and cellar door and wholesale margins.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-spirits-per-bottle-track-distillery-batches-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out LPA in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Bottle ml]/1000*[@ABV]. With ABV entered as a percentage, a 700 ml bottle at 40% gives 0.28. For a batch use =[@Litres]*[@ABV]."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I count full bottles from a batch?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDDOWN([@Litres]*1000/[@Bottle ml],0). 350 litres in 700 ml bottles is 500 bottles; the remainder is =[@Litres]*1000-[@Bottles]*[@Bottle ml]."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the wholesale price for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Cost per bottle]/(1-WholesaleFees-TargetMargin). 35.30 / 0.60 = 58.83."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where should the duty rate come from?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep it as one named cell, DutyRate, and fill it from the current rate published by your tax authority. Rates and rules differ by country and change over time; the 100.00 used here is only an example, and this is not tax advice."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Spirits per Bottle and Track Batches in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>For a small distillery, the cost of a bottle is mostly not what goes into the still. Base spirit, botanicals and energy are spread across hundreds of bottles; glass, labels and closures add a few units each; and in many countries duty on the alcohol is the biggest single line. Then each sales channel takes its share: card fees at the cellar door, a distributor or retailer margin on wholesale. Knowing the cost of each bottle, and what is left in each channel, is what lets you set prices with confidence. This tutorial builds an Excel workbook that costs each batch, splits the cost per bottle into spirit, packaging and duty, and compares the cellar door with wholesale.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/distillery-cost-per-bottle-duty-margin-calculator.html">Distillery Cost per Bottle, Duty and Margin Calculator</a> works out the LPA per bottle, the cost per bottle, the margin in each channel and the wholesale price for your target margin from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Batch inputs</td><td>Base spirit 900.00, botanicals 150.00, yeast and other 50.00, energy 300.00</td></tr>
+<tr><td>Output</td><td>350 litres at 40% ABV, bottled in 700 ml</td></tr>
+<tr><td>Packaging</td><td>Bottle 2.50, label 0.60, closure 0.90, carton share 0.50</td></tr>
+<tr><td>Duty</td><td>100.00 per litre of pure alcohol (an example rate only)</td></tr>
+<tr><td>Cellar door</td><td>75.00 a bottle, 2% card and payment fees</td></tr>
+<tr><td>Wholesale</td><td>52.00 a bottle, 10% fees and allowances</td></tr>
+<tr><td>Target margin</td><td>30% of the price</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name the cells that apply to every batch: DutyRate, CellarFees, WholesaleFees and TargetMargin. Keep the duty rate in one place with a note of where it came from and the date you checked it. Rates and rules differ by country and change over time, so the workbook should never hide the rate inside a formula. The 100.00 here is only an example; enter the rate that applies to you, and this is not tax advice.</p>
+
+<h2>Step 2: a Batches table</h2>
+<p>Make a Batches <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per batch: Batch ID, Date, Product (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of your gin, vodka, whisky and liqueur lines), Base, Botanicals, Yeast, Energy, Litres at bottling strength, ABV and Bottle ml. The working columns follow:</p>
+<pre><code>Inputs:  =[@Base]+[@Botanicals]+[@Yeast]+[@Energy]
+Bottles: =ROUNDDOWN([@Litres]*1000/[@Bottle ml],0)
+LPA:     =[@Bottle ml]/1000*[@ABV]
+Batch LPA: =[@Bottles]*[@LPA]</code></pre>
+<p>In the example the inputs total <strong>1,400.00</strong>. 350 litres fill exactly <strong>500 bottles</strong> of 700 ml, and each bottle at 40% ABV holds 0.7 &times; 0.40 = <strong>0.28 LPA</strong>, 140 LPA for the batch. Record the litres at bottling strength, after any dilution, because that is what fills bottles; if you also log the spirit that came off the still, you can track the yield from each run as well.</p>
+
+<h2>Step 3: cost per bottle, split three ways</h2>
+<pre><code>Spirit:    =[@Inputs]/[@Bottles]
+Packaging: =Bottle+Label+Closure+Carton
+Duty:      =[@LPA]*DutyRate
+Cost:      =[@Spirit]+[@Packaging]+[@Duty]</code></pre>
+<p>The spirit costs 1,400.00 / 500 = <strong>2.80</strong> a bottle and the packaging 2.50 + 0.60 + 0.90 + 0.50 = <strong>4.50</strong>. Duty is 0.28 &times; 100.00 = <strong>28.00</strong>. Each bottle costs about <strong>35.30</strong>, and almost 80% of that is duty. This is why the ABV and bottle size matter so much: the same gin at 37.5% carries 0.2625 LPA and 26.25 of duty, 1.75 less per bottle. For a liqueur or a lower-strength product the balance between spirit, packaging and duty can look very different, which is why the split is worth keeping for each product line.</p>
+
+<h2>Step 4: margins by channel</h2>
+<pre><code>Cellar net:     =CellarPrice*(1-CellarFees)
+Cellar margin:  =[@Cellar net]-[@Cost]
+Wholesale net:  =WholesalePrice*(1-WholesaleFees)
+Whsl margin:    =[@Wholesale net]-[@Cost]
+Margin %:       =[@Cellar margin]/CellarPrice</code></pre>
+<p>At the cellar door, 75.00 less 2% fees is 73.50, an estimated margin of <strong>38.20</strong> a bottle (50.9%). Wholesale at 52.00 less 10% leaves 46.80 and a margin of <strong>11.50</strong> (22.1%). Each wholesale bottle earns less than a third of a cellar door bottle, but wholesale moves volume without staff time at the bar, so both figures belong in the plan. Tastings, free samples and breakage are real costs too; log them in a separate table so they are counted against the batch.</p>
+
+<h2>Step 5: the wholesale price for a target margin</h2>
+<pre><code>Wholesale needed: =[@Cost]/(1-WholesaleFees-TargetMargin)
+Cellar needed:    =[@Cost]/(1-CellarFees-TargetMargin)</code></pre>
+<p>For a 30% margin after 10% fees, the wholesale price needs to be 35.30 / 0.60 = <strong>58.83</strong>, 6.83 more than today. At the cellar door the same margin needs only 51.91, well under the 75.00 price. If the market will not take a higher wholesale price, the table shows what else can move: a lighter bottle, a cheaper closure or a larger batch to spread the fixed inputs.</p>
+
+<h2>Step 6: a sales and stock summary</h2>
+<p>Add a Sales table (Date, Batch ID, Channel, Bottles, Price) and work out the stock left in each batch with <code>=[@Bottles]-SUMIFS(Sales[Bottles],Sales[Batch ID],[@Batch ID])</code>. On a Summary sheet, show by month the bottles sold and the margin earned in each channel with <code>=SUMIFS(Sales[Margin],Sales[Channel],"Cellar door")</code>, the duty paid and the bottles still in stock. The mix between channels is what drives the overall margin.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving duty out of the cost per bottle.</strong> It is often the largest line.</li>
+<li><strong>Using the still output instead of bottled litres.</strong> Cost what actually reaches the bottle.</li>
+<li><strong>Hard-coding the duty rate.</strong> Keep it in one named cell and update it when the rate changes.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out LPA in Excel?</h3>
+<p>=[@Bottle ml]/1000*[@ABV]. With ABV entered as a percentage, a 700 ml bottle at 40% gives 0.28. For a batch use =[@Litres]*[@ABV].</p>
+<h3>How do I count full bottles from a batch?</h3>
+<p>=ROUNDDOWN([@Litres]*1000/[@Bottle ml],0). 350 litres in 700 ml bottles is 500 bottles; the remainder is =[@Litres]*1000-[@Bottles]*[@Bottle ml].</p>
+<h3>How do I find the wholesale price for a target margin?</h3>
+<p>=[@Cost per bottle]/(1-WholesaleFees-TargetMargin). 35.30 / 0.60 = 58.83.</p>
+<h3>Where should the duty rate come from?</h3>
+<p>Keep it as one named cell, DutyRate, and fill it from the current rate published by your tax authority. Rates and rules differ by country and change over time; the 100.00 used here is only an example, and this is not tax advice.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/distillery-cost-per-bottle-duty-margin-calculator.html">Distillery Cost per Bottle, Duty and Margin Calculator</a>. To track batches, bottling runs, duty, stock and cellar door sales in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="distill">Small Distillery Batches, Bottle Costs &amp; Cellar Door Sales Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The batch, costs, duty rate and prices are an illustrative example; use your own records and the current rate that applies to you. The figures are an estimate for planning and record-keeping, not financial, tax or legal advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-cost-wine-per-bottle-track-cellar-door-wine-club-excel.html">how to cost wine per bottle and track cellar door sales in Excel</a>, <a href="how-to-cost-brewery-batches-track-kegs-taproom-profit-excel.html">how to cost brewery batches in Excel</a>, <a href="how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Quote Mobile Bar Events and Track Profit in Excel</title>
+<meta name="description" content="Quote a mobile bar in Excel: package, cash or hybrid bar, drinks per guest, bartenders, glassware and travel give the profit per event and price per head.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-quote-mobile-bar-events-track-packages-profit-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Quote Mobile Bar Events and Track Profit in Excel | JH Labs">
+<meta property="og:description" content="Quote a mobile bar in Excel: package, cash or hybrid bar, drinks per guest, bartenders, glassware and travel give the profit per event and price per head.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-quote-mobile-bar-events-track-packages-profit-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Quote Mobile Bar Events and Track Profit in Excel",
+ "description": "Quote a mobile bar in Excel: package, cash or hybrid bar, drinks per guest, bartenders, glassware and travel give the profit per event and price per head.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-quote-mobile-bar-events-track-packages-profit-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I count bartenders in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDUP([@Guests]/GuestsPerBartender,0). With 100 guests at one bartender per 50 guests that is 2; with 120 guests it is 3."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I split a hybrid bar into package and cash drinks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Package drinks: =[@Guests]*MIN([@Package hours],[@Hours])*DrinksPerHour. Cash drinks: =[@Drinks]-[@Package drinks]. With a 3-hour package in a 5-hour event, 360 drinks are in the package and 240 are sold for cash."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the price per head for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=MAX(0,([@Cost]/(1-TargetMargin)-[@Setup fee]-[@Cash sales])/[@Guests]). In the example (1,774.00 / 0.65 - 250.00) / 100 = 24.79."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare events of different sizes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use profit per staff hour: =[@Profit]/[@Staff hours]. The 100-guest package earns 1,976.00 / 14 = 141.14 per staff hour."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Quote Mobile Bar Events and Track Profit in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A mobile bar quote looks simple: a price per head, a setup fee and maybe some travel. But the profit depends on how much guests drink, how many bartenders the event needs and for how long, what the glassware, ice and garnish cost, and how far the van has to go. A cash bar or a hybrid moves some of the risk from the client to the bar. This tutorial builds an Excel workbook that turns each enquiry into a quote, shows the cost and profit before you send it, and keeps a record of every event so you can see which packages pay best.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/mobile-bar-event-quote-profit-calculator.html">Mobile Bar Event Quote and Profit Calculator</a> works out the quote total, the profit per event, per guest and per staff hour, and the price per head for your target margin from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Event</td><td>Wedding, 100 guests, bar open 5 hours, per-head package</td></tr>
+<tr><td>Drinks</td><td>1.2 per guest per hour at 1.80 a serve</td></tr>
+<tr><td>Package price</td><td>35.00 per head, plus a 250.00 setup fee</td></tr>
+<tr><td>Bartenders</td><td>One per 50 guests at 35.00 an hour, plus 2 hours of setup and pack-down each</td></tr>
+<tr><td>Glassware, ice and garnish</td><td>1.50 per guest</td></tr>
+<tr><td>Travel</td><td>60 km return at 0.90 a km</td></tr>
+<tr><td>Target margin</td><td>35% of revenue</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet and an Events table</h2>
+<p>On a Settings sheet, name the cells that rarely change: DrinksPerHour, CostPerServe, GuestsPerBartender, BartenderPay, SetupHours, ConsumablesPerGuest, KmRate and TargetMargin. Then make an Events <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per enquiry: Date, Client, Venue, Type (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of Package, Cash and Hybrid), Guests, Hours, Package hours, Price per head, Cash price, Travel km, Setup fee and Status (Enquiry, Quoted, Booked, Done, Lost). Every formula below lives in that table, so a new enquiry is one new row.</p>
+
+<h2>Step 2: drinks and drinks cost</h2>
+<pre><code>Package hrs:   =IF([@Type]="Package",[@Hours],IF([@Type]="Cash",0,MIN([@Package hours],[@Hours])))
+Drinks:        =[@Guests]*[@Hours]*DrinksPerHour
+Pkg drinks:    =[@Guests]*[@Package hrs]*DrinksPerHour
+Cash drinks:   =[@Drinks]-[@Pkg drinks]
+Drinks cost:   =[@Drinks]*CostPerServe</code></pre>
+<p>In the example, 100 guests &times; 5 hours &times; 1.2 = <strong>600 drinks</strong>, and at 1.80 a serve the drinks cost <strong>1,080.00</strong>. The drinks rate is the figure most worth checking after each event: count what was poured (bottles and kegs opened, less what came back) and divide by guests and hours. A crowd that drinks 1.5 an hour instead of 1.2 adds 150 drinks and 270.00 of cost.</p>
+
+<h2>Step 3: staff hours and labour</h2>
+<pre><code>Bartenders:  =ROUNDUP([@Guests]/GuestsPerBartender,0)
+Staff hours: =[@Bartenders]*([@Hours]+SetupHours)
+Labour:      =[@Staff hours]*BartenderPay</code></pre>
+<p>At one bartender per 50 guests, 100 guests need <strong>2 bartenders</strong>. Each works the 5 open hours plus 2 hours to set up and pack down, so the event uses <strong>14 staff hours</strong> and 490.00 of wages. The setup hours are easy to forget in a quote, yet here they are 4 of the 14 hours. Rounding up matters too: 101 guests need a third bartender and 7 more staff hours.</p>
+
+<h2>Step 4: glassware, travel and the total cost</h2>
+<pre><code>Consumables: =[@Guests]*ConsumablesPerGuest
+Travel:      =[@Travel km]*KmRate
+Cost:        =[@Drinks cost]+[@Labour]+[@Consumables]+[@Travel]</code></pre>
+<p>Glassware hire or washing, ice, garnish, straws and napkins at 1.50 a guest add 150.00, and the 60 km round trip at 0.90 a km adds 54.00. The event costs about <strong>1,774.00</strong>, or 17.74 per guest.</p>
+
+<h2>Step 5: the quote, revenue and profit</h2>
+<pre><code>Quote:       =IF([@Type]="Cash",0,[@Guests]*[@Price per head])+[@Setup fee]
+Cash sales:  =[@Cash drinks]*[@Cash price]
+Revenue:     =[@Quote]+[@Cash sales]
+Profit:      =[@Revenue]-[@Cost]
+Per guest:   =[@Profit]/[@Guests]
+Per staff h: =[@Profit]/[@Staff hours]</code></pre>
+<p>The package quote is 100 &times; 35.00 + 250.00 = <strong>3,750.00</strong>. With no cash sales, the estimated profit is 3,750.00 &minus; 1,774.00 = <strong>1,976.00</strong>, which is 19.76 per guest, 141.14 per staff hour and a 52.7% margin. Profit per staff hour is the best figure for comparing a small birthday with a large corporate function, because staff time is what limits how many events you can take on.</p>
+
+<h2>Step 6: cash and hybrid bars</h2>
+<p>With a cash bar the client pays only the setup fee and guests buy their own drinks. If the same 600 drinks sell at 9.00, sales are 5,400.00 and revenue is 5,650.00, an estimated profit of 3,876.00. The catch is that guests usually drink less when they pay, and you carry that risk: at half the volume sales fall to 2,700.00. A hybrid splits the difference. With a 3-hour package at 20.00 a head, the quote is 2,250.00; the last 2 hours sell 240 cash drinks for 2,160.00, so revenue is 4,410.00 and the profit about 2,636.00. Keep the drinks rate for cash hours in its own column once you have real figures, because it is often well below the package rate.</p>
+
+<h2>Step 7: the price per head for a target margin</h2>
+<pre><code>Revenue needed: =[@Cost]/(1-TargetMargin)
+Price needed:   =MAX(0,([@Revenue needed]-[@Setup fee]-[@Cash sales])/[@Guests])</code></pre>
+<p>For a 35% margin, 1,774.00 / 0.65 = 2,729.23 of revenue is needed. Take off the 250.00 setup fee and divide by 100 guests: the package needs at least <strong>24.79 a head</strong>. At 35.00 there is room to discount for a large booking or to add a cocktail on arrival. For a cash bar, divide the same revenue less the setup fee by the cash drinks to get the average price per drink needed: 2,479.23 / 600 = 4.13.</p>
+
+<h2>Step 8: a summary by package</h2>
+<p>On a Summary sheet, use <code>=SUMIFS(Events[Profit],Events[Type],"Package",Events[Status],"Done")</code> and <code>=AVERAGEIFS(Events[Per staff h],Events[Type],"Hybrid")</code> to compare package types, and count enquiries against bookings with <code>=COUNTIFS(Events[Status],"Booked")/COUNTA(Events[Client])</code>. A month-by-month view shows the busy season, so you know when to raise prices and when to offer weekday deals.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Leaving out setup and pack-down hours.</strong> They are paid time even though the bar is closed.</li>
+<li><strong>Using the package drinks rate for a cash bar.</strong> Guests who pay drink less; track the two rates separately.</li>
+<li><strong>Quoting on margin without checking volume.</strong> A high margin on a small event can still be a poor use of a Saturday.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I count bartenders in Excel?</h3>
+<p>=ROUNDUP([@Guests]/GuestsPerBartender,0). With 100 guests at one bartender per 50 guests that is 2; with 120 guests it is 3.</p>
+<h3>How do I split a hybrid bar into package and cash drinks?</h3>
+<p>Package drinks: =[@Guests]*MIN([@Package hours],[@Hours])*DrinksPerHour. Cash drinks: =[@Drinks]-[@Package drinks]. With a 3-hour package in a 5-hour event, 360 drinks are in the package and 240 are sold for cash.</p>
+<h3>How do I find the price per head for a target margin?</h3>
+<p>=MAX(0,([@Cost]/(1-TargetMargin)-[@Setup fee]-[@Cash sales])/[@Guests]). In the example (1,774.00 / 0.65 - 250.00) / 100 = 24.79.</p>
+<h3>How do I compare events of different sizes?</h3>
+<p>Use profit per staff hour: =[@Profit]/[@Staff hours]. The 100-guest package earns 1,976.00 / 14 = 141.14 per staff hour.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/mobile-bar-event-quote-profit-calculator.html">Mobile Bar Event Quote and Profit Calculator</a>. To track enquiries, quotes, packages, staff and the profit on each event in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="mobilebar">Mobile Bar &amp; Cocktail Hire Events, Packages &amp; Profit Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The event, costs and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial, tax or legal advice. Liquor licensing and insurance rules depend on where you work.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-catering-quote-track-food-cost-excel.html">how to price a catering quote in Excel</a>, <a href="how-to-price-dj-gigs-track-entertainment-bookings-excel.html">how to price DJ gigs in Excel</a>, <a href="how-to-track-photo-booth-bookings-profit-per-event-excel.html">how to track photo booth bookings and profit per event in Excel</a>, <a href="event-budget-excel-break-even-attendees.html">an event budget in Excel with break-even attendees</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

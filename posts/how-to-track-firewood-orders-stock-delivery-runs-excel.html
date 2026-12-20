@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Firewood Orders, Stock and Delivery Runs in Excel</title>
+<meta name="description" content="Track firewood in Excel: wood cost, shrink, seasoning storage, orders, zone fees and delivery runs give the profit per load, per run and per cubic metre.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-firewood-orders-stock-delivery-runs-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Firewood Orders, Stock and Delivery Runs in Excel | JH Labs">
+<meta property="og:description" content="Track firewood in Excel: wood cost, shrink, seasoning storage, orders, zone fees and delivery runs give the profit per load, per run and per cubic metre.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-firewood-orders-stock-delivery-runs-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Firewood Orders, Stock and Delivery Runs in Excel",
+ "description": "Track firewood in Excel: wood cost, shrink, seasoning storage, orders, zone fees and delivery runs give the profit per load, per run and per cubic metre.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-firewood-orders-stock-delivery-runs-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I allow for shrink and waste in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide the cost per cubic metre bought by the share that is sold: =([@Cost per m3]+SeasonMonths*StoragePerMonth)/(1-ShrinkPct). (60.00 + 18.00) / 0.8 = 97.50."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I share a delivery run across its loads?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give each order a Run ID, then =[@Run cost]/COUNTIFS(Orders[Run ID],[@Run ID]). A 161.28 run with 3 loads puts 53.76 on each load."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the price for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Cost per load]/(1-TargetMargin)-[@Zone fee]. 248.76 / 0.70 - 20.00 = 335.37."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know how much seasoned stock is left?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=SUMIFS(Stacks[Sold m3],Stacks[Status],\"Ready\")-SUMIFS(Orders[m3],Orders[Status],\"Booked\") gives the seasoned wood not yet promised to a customer."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Firewood Orders, Stock and Delivery Runs in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Firewood looks like a simple trade: buy or cut wood, let it dry, sell it by the load. The money is in the details. Wood shrinks as it seasons and some of it ends up as offcuts and fines, storage costs build up month by month, and every delivery run burns fuel and driver time that has to be shared across the loads on the truck. A price that felt right in autumn can leave little profit once those costs are counted. This tutorial builds an Excel workbook that tracks stock from the stack to the customer and shows the real cost and profit per load, per run and per cubic metre.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/firewood-load-price-delivery-run-profit-calculator.html">Firewood Load Price and Delivery Run Profit Calculator</a> works out the cost and profit per load, per run and per cubic metre and the price for your target margin from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Wood</td><td>60.00 per cubic metre, bought green</td></tr>
+<tr><td>Seasoning</td><td>9 months at 2.00 per cubic metre per month of storage</td></tr>
+<tr><td>Shrink and waste</td><td>20% of the wood bought</td></tr>
+<tr><td>Load</td><td>2 cubic metres at 300.00, plus a 20.00 zone fee</td></tr>
+<tr><td>Delivery run</td><td>3 loads, 80 km, 14 litres per 100 km at 1.90 a litre</td></tr>
+<tr><td>Driver</td><td>4 hours at 35.00 for loading and delivery</td></tr>
+<tr><td>Target margin</td><td>30% of revenue</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Stacks table for stock</h2>
+<p>Make a Stacks <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per batch of wood: Stack ID, Date in, Species, Source (Bought or Cut), Cubic metres in, Cost, Ready date and Status (Seasoning, Ready, Sold out). Work out the ready date and the stock cost for each stack:</p>
+<pre><code>Ready date:  =EDATE([@Date in],SeasonMonths)
+Cost per m3: =[@Cost]/[@m3 in]
+Storage:     =SeasonMonths*StoragePerMonth
+Sold m3:     =[@m3 in]*(1-ShrinkPct)
+Cost sold:   =([@Cost per m3]+[@Storage])/(1-ShrinkPct)</code></pre>
+<p>In the example, wood at 60.00 a cubic metre plus 9 months at 2.00 is <strong>78.00</strong> for each cubic metre bought. A fifth of it is lost as the wood dries and is cut, split and screened, so each cubic metre sold costs 78.00 / 0.8 = <strong>97.50</strong>. That is the figure to price from, not the 60.00 on the invoice. If you cut your own wood, put the saw, fuel and labour time into the Cost column so the stack shows what it really cost.</p>
+
+<h2>Step 2: an Orders table</h2>
+<p>Each customer order is a row in an Orders table: Order date, Customer, Address, Zone (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>), Stack ID, Cubic metres, Price, Zone fee, Run ID and Status (Booked, Delivered, Paid). The zone fee can come from a small Zones table with <code>=XLOOKUP([@Zone],Zones[Zone],Zones[Fee])</code>, so the same rule applies to everyone in that area.</p>
+<pre><code>Wood cost: =[@m3]*XLOOKUP([@Stack ID],Stacks[Stack ID],Stacks[Cost sold])
+Revenue:   =[@Price]+[@Zone fee]</code></pre>
+<p>A 2 cubic metre load from the example stack carries 2 &times; 97.50 = <strong>195.00</strong> of wood, and brings in 300.00 + 20.00 = 320.00.</p>
+
+<h2>Step 3: a Runs table for delivery costs</h2>
+<pre><code>Litres:   =[@km]*FuelPer100/100
+Fuel:     =[@Litres]*FuelPrice
+Driver:   =[@Hours]*DriverRate
+Run cost: =[@Fuel]+[@Driver]
+Loads:    =COUNTIFS(Orders[Run ID],[@Run ID])</code></pre>
+<p>The example run covers 80 km. At 14 litres per 100 km that is 11.2 litres, 21.28 of fuel at 1.90 a litre. The driver spends 4 hours loading, driving and stacking at 35.00 an hour, 140.00. The run costs <strong>161.28</strong>, and shared across 3 loads that is <strong>53.76 a load</strong>. Back in the Orders table, bring the share in with <code>=XLOOKUP([@Run ID],Runs[Run ID],Runs[Run cost])/XLOOKUP([@Run ID],Runs[Run ID],Runs[Loads])</code>. Fuel is the smaller part; the driver's time is most of the cost, which is why a full truck matters.</p>
+
+<h2>Step 4: cost and profit per load</h2>
+<pre><code>Cost:      =[@Wood cost]+[@Delivery]
+Profit:    =[@Revenue]-[@Cost]
+Per m3:    =[@Profit]/[@m3]
+Margin:    =[@Profit]/[@Revenue]</code></pre>
+<p>Each load costs 195.00 + 53.76 = <strong>248.76</strong>. Against 320.00 of revenue the estimated profit is <strong>71.24</strong> a load, 35.62 per cubic metre and a margin of about 22.3%. The run of 3 loads makes 213.72. If the same run carried only 2 loads, the delivery share would rise to 80.64 and the profit per load would fall to 44.36, so grouping orders by zone onto full runs is one of the easiest ways to lift profit.</p>
+
+<h2>Step 5: the price for a target margin</h2>
+<pre><code>Price needed: =[@Cost]/(1-TargetMargin)-[@Zone fee]</code></pre>
+<p>For a 30% margin, 248.76 / 0.70 = 355.37 of revenue is needed per load, and after the 20.00 zone fee the load price would be <strong>335.37</strong>. The example price of 300.00 is 35.37 short. Before you raise the price, check the other levers: less waste from better stacking and covering, shorter storage by buying closer to the season, and fuller runs all lower the cost side instead.</p>
+
+<h2>Step 6: a seasonal summary</h2>
+<p>On a Summary sheet, show by month the cubic metres delivered with <code>=SUMIFS(Orders[m3],Orders[Status],"Delivered",Orders[Month],A2)</code>, revenue, cost, profit, the average loads per run and the seasoned stock still available. Demand peaks in the cold months, so the stock line tells you early whether you have enough ready wood or need to buy seasoned wood at a higher price. A forward view of booked orders against ready stacks shows the gap weeks ahead.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Pricing from the purchase cost.</strong> Shrink, waste and storage raise the cost per cubic metre sold well above the invoice price.</li>
+<li><strong>Forgetting the driver's loading time.</strong> Loading and stacking can take as long as the drive.</li>
+<li><strong>Half-empty runs.</strong> Track loads per run; it moves profit more than a small price change.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I allow for shrink and waste in Excel?</h3>
+<p>Divide the cost per cubic metre bought by the share that is sold: =([@Cost per m3]+SeasonMonths*StoragePerMonth)/(1-ShrinkPct). (60.00 + 18.00) / 0.8 = 97.50.</p>
+<h3>How do I share a delivery run across its loads?</h3>
+<p>Give each order a Run ID, then =[@Run cost]/COUNTIFS(Orders[Run ID],[@Run ID]). A 161.28 run with 3 loads puts 53.76 on each load.</p>
+<h3>How do I find the price for a target margin?</h3>
+<p>=[@Cost per load]/(1-TargetMargin)-[@Zone fee]. 248.76 / 0.70 - 20.00 = 335.37.</p>
+<h3>How do I know how much seasoned stock is left?</h3>
+<p>=SUMIFS(Stacks[Sold m3],Stacks[Status],&quot;Ready&quot;)-SUMIFS(Orders[m3],Orders[Status],&quot;Booked&quot;) gives the seasoned wood not yet promised to a customer.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/firewood-load-price-delivery-run-profit-calculator.html">Firewood Load Price and Delivery Run Profit Calculator</a>. To track stacks, seasoning dates, orders and delivery runs in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="firewood">Firewood Supply Orders, Stock &amp; Delivery Run Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The wood, costs and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or tax advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-quote-tree-service-jobs-track-crew-equipment-costs-excel.html">how to quote tree service jobs in Excel</a>, <a href="how-to-work-out-courier-cost-per-drop-track-delivery-profit-excel.html">how to work out courier cost per drop in Excel</a>, <a href="fuel-consumption-formula-l-100km-mpg.html">the fuel consumption formula</a>, <a href="simple-inventory-tracking-excel-reorder-points.html">simple inventory tracking in Excel</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
