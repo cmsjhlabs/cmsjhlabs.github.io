@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Roasted Coffee per Bag and Track Roasts in Excel</title>
+<meta name="description" content="Cost roasted coffee in Excel: green price, freight, roast loss, energy and labour give the cost per kg and bag, and margin retail, subscription and wholesale.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-roasted-coffee-per-bag-track-green-stock-roasts-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Roasted Coffee per Bag and Track Roasts in Excel | JH Labs">
+<meta property="og:description" content="Cost roasted coffee in Excel: green price, freight, roast loss, energy and labour give the cost per kg and bag, and margin retail, subscription and wholesale.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-roasted-coffee-per-bag-track-green-stock-roasts-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Roasted Coffee per Bag and Track Roasts in Excel",
+ "description": "Cost roasted coffee in Excel: green price, freight, roast loss, energy and labour give the cost per kg and bag, and margin retail, subscription and wholesale.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-roasted-coffee-per-bag-track-green-stock-roasts-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out roasted yield in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Green kg]*(1-[@Loss]). 10 kg green at 16% loss gives 8.4 kg roasted. Weigh the batch out of the roaster and use the real figure rather than a standard loss."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cost a bag of roasted coffee?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Cost per kg]*BagG/1000+BagCost+ValveCost+LabelCost. At 15.00 a kg a 250 g bag holds 3.75 of coffee and costs 4.65 with 0.90 of packaging."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I set a wholesale price for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=([@Cost per kg]+BulkBagKg)/(1-TargetMargin). (15.00 + 0.60) / 0.50 = 31.20 a kg for a 50% margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track green stock by lot?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log purchases and roasts against a lot ID, then =SUMIFS(Purchases[Kg],Purchases[Lot],[@Lot])-SUMIFS(Roasts[Green kg],Roasts[Lot],[@Lot]) gives the green kg left of each lot."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Roasted Coffee per Bag and Track Roasts in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Roasting changes the arithmetic of coffee. You buy green beans by the kg, pay freight to get them to you, then lose around a sixth of the weight in the roaster as moisture and chaff. Every roasted kg therefore costs more than the green kg it came from, before energy and labour. Then the coffee leaves in different ways: retail bags with a valve and label, subscription bags at a slightly lower price, and wholesale to cafes by the kg in bulk bags. This tutorial builds an Excel workbook that costs each roast per kg and per bag, tracks green stock by lot and shows the margin in each channel.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/coffee-roast-cost-per-bag-wholesale-margin-calculator.html">Coffee Roast Cost per Bag Calculator</a> works out the cost per roasted kg, the cost per bag, the margin by channel and the wholesale price per kg for your target margin from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Green beans</td><td>9.00 a kg plus 1.00 freight</td></tr>
+<tr><td>Roast batch</td><td>10 kg green; 16% weight loss; energy 5.00; labour 21.00</td></tr>
+<tr><td>Retail bag</td><td>250 g; bag 0.55, valve 0.15, label 0.20</td></tr>
+<tr><td>Prices</td><td>Retail 18.00 a bag; subscription 16.00; wholesale 34.00 a kg</td></tr>
+<tr><td>Wholesale packing</td><td>Bulk bags 0.60 a kg</td></tr>
+<tr><td>Target margin</td><td>50% at wholesale</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Green Stock sheet</h2>
+<p>Each purchase of green coffee is a lot: Lot ID, Origin, Supplier, Date, Kg, Price per kg and Freight. The landed cost per kg is <code>=[@Price per kg]+[@Freight]/[@Kg]</code> when freight is a single charge, or a simple sum when it is quoted per kg. In the example 9.00 plus 1.00 freight lands the beans at <strong>10.00</strong> a kg. Keep the landed cost on the lot, because two lots of the same origin can cost quite differently once shipping and import charges are added.</p>
+
+<h2>Step 2: a Roasts table</h2>
+<p>Make a Roasts <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per batch: Date, Lot (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> from Green Stock), Profile, Green kg, Roasted kg, Energy and Labour. The working columns are:</p>
+<pre><code>Landed/kg:   =XLOOKUP([@Lot],Green[Lot],Green[Landed])
+Loss:        =1-[@Roasted kg]/[@Green kg]
+Batch cost:  =[@Green kg]*[@Landed/kg]+[@Energy]+[@Labour]
+Cost/kg:     =[@Batch cost]/[@Roasted kg]</code></pre>
+<p>In the example the beans cost 10 &times; 10.00 = 100.00, and with 5.00 of energy and 21.00 of labour the batch costs <strong>126.00</strong>. The roaster yields 8.4 kg, a 16% loss, so roasted coffee costs 126.00 / 8.4 = <strong>15.00</strong> a kg. Of that, 11.90 is the beans: the weight loss alone turns 10.00 of green into 11.90 per roasted kg. Weigh every batch out of the roaster; darker roasts lose more weight, so they cost more per kg even from the same lot.</p>
+
+<h2>Step 3: cost per bag</h2>
+<pre><code>Coffee in bag: =[@Cost/kg]*BagG/1000
+Packaging:     =BagCost+ValveCost+LabelCost
+Cost per bag:  =[@Coffee in bag]+[@Packaging]
+Bags:          =ROUNDDOWN([@Roasted kg]*1000/BagG,0)</code></pre>
+<p>A 250 g bag holds 3.75 of coffee, and the bag, valve and label add 0.55 + 0.15 + 0.20 = 0.90, so each bag costs <strong>4.65</strong>. The batch fills <strong>33 bags</strong>, with 150 g left for cupping or the next blend. Packaging is nearly a fifth of the cost of a retail bag, which is why retail and wholesale prices per kg look so different.</p>
+
+<h2>Step 4: margins by channel</h2>
+<pre><code>Retail margin:    =RetailPrice-[@Cost per bag]
+Sub margin:       =SubPrice-[@Cost per bag]
+Wholesale cost:   =[@Cost/kg]+BulkBagKg
+Wholesale margin: =WholesaleKg-[@Wholesale cost]</code></pre>
+<p>Retail at 18.00 the estimated margin is <strong>13.35</strong> a bag (74.2%). On subscription at 16.00 it is <strong>11.35</strong> (70.9%), before any shipping you include in the price. Wholesale at 34.00 a kg, with bulk bags at 0.60 a kg, the cost is 15.60 and the margin is <strong>18.40</strong> a kg (54.1%). Per kg, retail earns far more: four bags make 53.40. But wholesale moves the whole batch in one delivery, and subscriptions give steady volume you can plan roasts around. Track all three.</p>
+
+<h2>Step 5: the wholesale price for a target margin</h2>
+<pre><code>Wholesale needed: =[@Wholesale cost]/(1-TargetMargin)</code></pre>
+<p>For a 50% margin the wholesale price needs to be 15.60 / 0.50 = <strong>31.20</strong> a kg, so 34.00 clears it. Now try a price rise: if green beans go up by 2.00 a kg, the roasted cost goes up by 2.00 / 0.84 = 2.38, and the price needed becomes about 35.96. The weight loss magnifies every change in the green price, so check wholesale prices each time you buy a new lot.</p>
+<p>Subscriptions deserve their own check too. If the 16.00 subscription price includes delivery, add a Shipping column to the cost: <code>=[@Cost per bag]+ShipPerBag</code>. At 4.00 of postage per bag the subscription margin drops from 11.35 to 7.35, and sending two bags in one parcel each month brings it back up. The same table shows which subscription sizes are worth offering.</p>
+
+<h2>Step 6: green stock left by lot</h2>
+<p>On the Green Stock sheet, add a column for kg left: <code>=[@Kg]-SUMIFS(Roasts[Green kg],Roasts[Lot],[@Lot])</code>. Conditional formatting can flag a lot below the kg you roast in two weeks, so you reorder before a cafe's favourite origin runs out. A Sales sheet with Date, Channel, Customer, Kg and Price completes the picture, and SUMIFS by month and channel gives kg sold and estimated margin.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing roasted coffee at the green price.</strong> Divide by the roasted kg.</li>
+<li><strong>Forgetting freight.</strong> Freight and import charges belong in the landed cost.</li>
+<li><strong>One margin for all channels.</strong> Retail bags carry packaging that wholesale does not.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out roasted yield in Excel?</h3>
+<p>=[@Green kg]*(1-[@Loss]). 10 kg green at 16% loss gives 8.4 kg roasted. Weigh the batch out of the roaster and use the real figure rather than a standard loss.</p>
+<h3>How do I cost a bag of roasted coffee?</h3>
+<p>=[@Cost per kg]*BagG/1000+BagCost+ValveCost+LabelCost. At 15.00 a kg a 250 g bag holds 3.75 of coffee and costs 4.65 with 0.90 of packaging.</p>
+<h3>How do I set a wholesale price for a target margin?</h3>
+<p>=([@Cost per kg]+BulkBagKg)/(1-TargetMargin). (15.00 + 0.60) / 0.50 = 31.20 a kg for a 50% margin.</p>
+<h3>How do I track green stock by lot?</h3>
+<p>Log purchases and roasts against a lot ID, then =SUMIFS(Purchases[Kg],Purchases[Lot],[@Lot])-SUMIFS(Roasts[Green kg],Roasts[Lot],[@Lot]) gives the green kg left of each lot.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/coffee-roast-cost-per-bag-wholesale-margin-calculator.html">Coffee Roast Cost per Bag Calculator</a>. To track green stock, roast batches, bag costs and wholesale accounts in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="roast">Small Coffee Roaster Green Bean Stock, Roast Batches &amp; Wholesale Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The lot, costs and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-cost-cup-of-coffee-track-coffee-van-profit-excel.html">how to cost a cup of coffee in Excel</a>, <a href="how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list in Excel</a>, <a href="reorder-point-safety-stock-formula.html">reorder point and safety stock</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

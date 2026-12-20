@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Kombucha per Litre and Track Kegs in Excel</title>
+<meta name="description" content="Cost kombucha in Excel: tea, sugar, culture, loss and packaging give the cost per litre, bottle and keg, the margin per litre and the deposits you hold.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-kombucha-per-litre-track-batches-kegs-stockists-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Kombucha per Litre and Track Kegs in Excel | JH Labs">
+<meta property="og:description" content="Cost kombucha in Excel: tea, sugar, culture, loss and packaging give the cost per litre, bottle and keg, the margin per litre and the deposits you hold.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-kombucha-per-litre-track-batches-kegs-stockists-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Kombucha per Litre and Track Kegs in Excel",
+ "description": "Cost kombucha in Excel: tea, sugar, culture, loss and packaging give the cost per litre, bottle and keg, the margin per litre and the deposits you hold.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-kombucha-per-litre-track-batches-kegs-stockists-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out cost per litre in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Batch cost]/([@Litres]*(1-[@Loss])). A 90.00 batch of 100 litres with 10% loss costs 1.00 a litre."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compare bottles and kegs per litre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=([@Price]-[@Cost])/[@Litres in unit]. A 5.50 bottle costing 1.18 earns 13.09 a litre; a 90.00 keg costing 26.00 earns 3.20 a litre."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I track keg deposits?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Log each keg out and back with its number. Deposits held =SUMIFS(Kegs[Deposit],Kegs[Status],\"Out\"). Keep that total out of sales; it is refunded when the keg returns."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this workbook cover brewing safety or alcohol testing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It covers cost, stock, kegs and sales. Brewing records, testing, labelling and any alcohol limits follow the rules that apply where you brew and sell."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Kombucha per Litre and Track Kegs in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Kombucha is cheap to brew and expensive to pack. Tea, sugar and a culture cost little per litre, but some of every batch stays behind as sediment and starter for the next brew, and each bottle needs glass or a can, a cap and a label. Kegs avoid most of that, but sell for much less per litre and come with cleaning, filling and deposits to track. A brewer selling bottles at markets, bottles to shops and kegs to cafes needs to know which of those earns what. This tutorial builds an Excel workbook that costs each batch per litre, per bottle and per keg, and compares the margin per litre across pack types and channels.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/kombucha-cost-per-litre-keg-vs-bottle-margin-calculator.html">Kombucha Cost per Litre and Keg vs Bottle Calculator</a> works out the cost per litre, per bottle and per keg and the margin per litre by channel from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Batch</td><td>100 litres; tea 6.00, sugar 9.00, culture 3.00, flavouring 12.00; labour 60.00</td></tr>
+<tr><td>Loss</td><td>10% to sediment, starter kept back and transfers</td></tr>
+<tr><td>Bottle</td><td>330 ml; bottle, cap and label 0.85; retail 5.50, wholesale 3.00</td></tr>
+<tr><td>Keg</td><td>20 litres; cleaning and fill 6.00; 90.00 to cafes plus a 50.00 deposit</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Batches table</h2>
+<p>Make a Batches <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per brew: Batch ID, Brew date, Flavour (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>), Tea, Sugar, Culture, Flavouring, Labour, Litres and Litres packed. The working columns follow:</p>
+<pre><code>Batch cost: =[@Tea]+[@Sugar]+[@Culture]+[@Flavouring]+[@Labour]
+Loss:       =1-[@Litres packed]/[@Litres]
+Cost/litre: =[@Batch cost]/[@Litres packed]</code></pre>
+<p>In the example the ingredients total 30.00 and labour 60.00, so the batch costs <strong>90.00</strong>. Of 100 litres, 10 stay behind as sediment and starter or are lost in transfers, so 90 litres are packed and kombucha costs <strong>1.00 a litre</strong>. Record the litres actually packed for each brew rather than the fermenter size; the starter you keep back is the next batch's culture, not a sale.</p>
+<p>Labour is two thirds of the batch cost here. Brewing twice the volume in the same session would roughly halve the labour per litre, which matters more than finding cheaper sugar.</p>
+
+<h2>Step 2: a Packs sheet</h2>
+<p>List each pack type with its litres and packaging cost: Bottle 330 ml at 0.85, Can 250 ml, Keg 20 litres at 6.00 for cleaning, sanitising and gas. Then the cost of each unit is:</p>
+<pre><code>Unit cost:      =[@Cost/litre]*[@Litres in unit]+[@Packaging]
+Cost per litre: =[@Unit cost]/[@Litres in unit]</code></pre>
+<p>A 330 ml bottle costs 0.33 + 0.85 = <strong>1.18</strong>, which is 3.58 a litre. A 20 litre keg costs 20.00 + 6.00 = <strong>26.00</strong>, only 1.30 a litre. Packaging makes a bottled litre nearly three times as expensive as a kegged one.</p>
+<p>Flavours change the cost too. If a ginger and lemon batch uses 30.00 of fresh fruit and root instead of 12.00 of flavouring, the batch costs 108.00 and a litre 1.20, so a bottle costs 1.25 and a keg 30.00. Give each flavour its own row in the Batches table rather than one average, and the margin per litre for each flavour shows which ones carry their weight. A flavour that is popular at markets but costly to make may be one to keep for retail bottles only, while a cheaper house flavour goes into kegs.</p>
+
+<h2>Step 3: margin per unit and per litre</h2>
+<pre><code>Margin:       =[@Price]-[@Unit cost]
+Margin/litre: =[@Margin]/[@Litres in unit]
+Margin %:     =[@Margin]/[@Price]</code></pre>
+<table>
+<thead><tr><th>Pack and channel</th><th>Price</th><th>Margin</th><th>Per litre</th></tr></thead>
+<tbody>
+<tr><td>Bottle, retail</td><td>5.50</td><td>4.32 (78.5%)</td><td>13.09</td></tr>
+<tr><td>Bottle, wholesale</td><td>3.00</td><td>1.82 (60.7%)</td><td>5.52</td></tr>
+<tr><td>Keg to cafes</td><td>90.00</td><td>64.00 (71.1%)</td><td>3.20</td></tr>
+</tbody>
+</table>
+<p>Per litre, retail bottles earn about four times what kegs earn. But per batch the picture changes with time: 90 litres make 272 bottles to fill, cap, label and sell one at a time, or 4 kegs and 10 litres to bottle. Add a Packing hours column for each pack type and divide the batch margin by it; kegs often win on margin per hour even when they lose on margin per litre.</p>
+
+<h2>Step 4: a Kegs register</h2>
+<p>Kegs are your property sitting in other people's cool rooms. Give each keg a number and log every movement: Keg, Date out, Cafe, Batch, Date back and Deposit. Two formulas keep track of them:</p>
+<pre><code>Kegs out:        =COUNTIFS(Kegs[Status],"Out")
+Deposits held:   =SUMIFS(Kegs[Deposit],Kegs[Status],"Out")
+Days out:        =IF([@Date back]="",TODAY()-[@Date out],"")</code></pre>
+<p>The cafe pays 90.00 for the kombucha and 50.00 deposit, 140.00 in all, but only 90.00 is a sale. The 50.00 is held and refunded when the empty keg comes back, so it belongs in a separate total, never in sales. With 4 kegs out, 200.00 of deposits is money you owe back. Flag kegs out for more than 30 days so they are chased before they go missing.</p>
+
+<h2>Step 5: a Stockists and Sales sheet</h2>
+<p>Record each sale with Date, Channel (Retail, Wholesale or Keg), Customer, Flavour, Units and Price. Monthly litres sold by channel come from <code>=SUMIFS(Sales[Litres],Sales[Channel],[@Channel],Sales[Month],[@Month])</code>, and multiplying by each channel's margin per litre gives the estimated margin. A quick chart of litres by channel shows whether growth is coming from the high-margin bottles or the high-volume kegs.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing on the fermenter size.</strong> Divide by the litres you actually packed.</li>
+<li><strong>Counting deposits as sales.</strong> They are refunded, so they are not margin.</li>
+<li><strong>Comparing per unit instead of per litre.</strong> A keg and a bottle are different sizes.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out cost per litre in Excel?</h3>
+<p>=[@Batch cost]/([@Litres]*(1-[@Loss])). A 90.00 batch of 100 litres with 10% loss costs 1.00 a litre.</p>
+<h3>How do I compare bottles and kegs per litre?</h3>
+<p>=([@Price]-[@Cost])/[@Litres in unit]. A 5.50 bottle costing 1.18 earns 13.09 a litre; a 90.00 keg costing 26.00 earns 3.20 a litre.</p>
+<h3>How do I track keg deposits?</h3>
+<p>Log each keg out and back with its number. Deposits held =SUMIFS(Kegs[Deposit],Kegs[Status],&quot;Out&quot;). Keep that total out of sales; it is refunded when the keg returns.</p>
+<h3>Does this workbook cover brewing safety or alcohol testing?</h3>
+<p>No. It covers cost, stock, kegs and sales. Brewing records, testing, labelling and any alcohol limits follow the rules that apply where you brew and sell.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/kombucha-cost-per-litre-keg-vs-bottle-margin-calculator.html">Kombucha Cost per Litre and Keg vs Bottle Calculator</a>. To track batches, bottle and keg costs, kegs out and stockist orders in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="kombucha">Kombucha &amp; Craft Soda Brewer Batches, Keg/Bottle Costs &amp; Stockist Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The batch, costs and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or food-safety advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-cost-brewery-batches-track-kegs-taproom-profit-excel.html">how to cost brewery batches and track kegs in Excel</a>, <a href="how-to-keep-homebrew-batch-log-recipe-cost-excel.html">how to keep a homebrew batch log in Excel</a>, <a href="how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Spice Blends per Jar and Track Sales in Excel</title>
+<meta name="description" content="Cost spice blends in Excel: spice shares, waste and labour give the cost per kg, then the cost and margin per jar, pouch and refill bag by channel.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-spice-blends-per-jar-track-recipes-sales-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Spice Blends per Jar and Track Sales in Excel | JH Labs">
+<meta property="og:description" content="Cost spice blends in Excel: spice shares, waste and labour give the cost per kg, then the cost and margin per jar, pouch and refill bag by channel.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-spice-blends-per-jar-track-recipes-sales-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Spice Blends per Jar and Track Sales in Excel",
+ "description": "Cost spice blends in Excel: spice shares, waste and labour give the cost per kg, then the cost and margin per jar, pouch and refill bag by channel.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-spice-blends-per-jar-track-recipes-sales-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I cost a blend per kg in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=SUMPRODUCT(Blend[Share],Blend[Cost per kg])/(1-Waste). Shares of 40%, 25%, 15%, 10% and 10% at 12.00, 16.00, 14.00, 20.00 and 18.00 give 14.70, and 2% waste makes it 15.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I check the percentages add up to 100?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=SUM(Blend[Share]) next to the recipe, with conditional formatting that turns red when =ROUND(SUM(Blend[Share]),4)<>1. A blend that adds up to 98% understates the cost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the retail price for a margin at wholesale?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Cost]/((1-WholesaleDiscount)*(1-TargetMargin)). A 2.25 jar with a 40% discount and a 50% target needs a retail price of at least 7.50."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this workbook cover food labelling?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It covers cost, stock and sales. Ingredient lists, allergen statements and other label rules follow the food requirements that apply where you make and sell blends."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Spice Blends per Jar and Track Sales in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A spice blend is a recipe of percentages, and that makes it easy to cost badly. The paprika you buy by the 5 kg sack and the dried oregano you buy by the kilo have very different prices, a few percent of every batch ends up on the bench or in the sieve, and the same blend goes into small glass jars, cheaper pouches and large refill bags that each have their own packaging and price. Shops buying wholesale want a discount off all of them. This tutorial builds an Excel workbook that costs each blend per kg and per pack, and shows the margin each pack size leaves at retail and at wholesale.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/spice-blend-cost-per-jar-pouch-margin-calculator.html">Spice Blend Cost per Jar Calculator</a> works out the blend cost per kg, the cost per jar, pouch and refill bag, the margin in each channel and the retail price for your target margin from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Blend</td><td>Paprika 40% at 12.00/kg, cumin 25% at 16.00, garlic 15% at 14.00, oregano 10% at 20.00, chilli 10% at 18.00</td></tr>
+<tr><td>Waste and labour</td><td>2% waste; 60 minutes per 5 kg batch at 30.00 an hour</td></tr>
+<tr><td>Jar</td><td>50 g; jar, lid and label 1.20; retail 9.00</td></tr>
+<tr><td>Pouch</td><td>100 g; pouch and label 0.40; retail 8.00</td></tr>
+<tr><td>Refill bag</td><td>500 g; bag and label 0.70; retail 28.00</td></tr>
+<tr><td>Wholesale and target</td><td>40% off retail; 50% target margin</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Spices sheet</h2>
+<p>List each spice with the pack size you buy, the price paid and the cost per kg: <code>=[@Price]/[@Pack kg]</code>. Add the supplier and the date of the last purchase so you can see when a price is out of date. Every recipe looks up its cost per kg from here with <code>=XLOOKUP([@Spice],Spices[Spice],Spices[Cost per kg])</code>, so one price change flows into every blend that uses it.</p>
+
+<h2>Step 2: a Recipes table</h2>
+<p>Give each blend its own small <a href="excel-tables-ctrl-t-structured-references.html">table</a> with Spice (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> from the Spices sheet), Share and Cost per kg. The cost of a kilo of finished blend is:</p>
+<pre><code>Raw cost/kg:   =SUMPRODUCT(Blend[Share],Blend[Cost per kg])
+Check:         =SUM(Blend[Share])
+Blend cost/kg: =[@Raw cost]/(1-Waste)</code></pre>
+<p>In the example the shares give 0.40 &times; 12.00 + 0.25 &times; 16.00 + 0.15 &times; 14.00 + 0.10 &times; 20.00 + 0.10 &times; 18.00 = 4.80 + 4.00 + 2.10 + 2.00 + 1.80 = <strong>14.70</strong> a kg. With 2% lost in sieving and spills, 14.70 / 0.98 = <strong>15.00</strong> a kg. Put the check cell beside every recipe: if the shares add up to 95%, the cost is understated by the missing 5%.</p>
+
+<h2>Step 3: labour per kg</h2>
+<p>Weighing, mixing, sieving and filling take time, and small batches take nearly as long as large ones. Record minutes and kg for each batch, then:</p>
+<pre><code>Labour/kg: =[@Minutes]/60*LabourRate/[@Batch kg]
+Cost/kg:   =[@Blend cost]+[@Labour/kg]</code></pre>
+<p>An hour at 30.00 for a 5 kg batch adds <strong>6.00</strong> a kg, so the blend costs <strong>21.00</strong> a kg ready to pack. A 10 kg batch in the same hour would add only 3.00. Labour is 29% of the cost per kg here, more than any single spice.</p>
+
+<h2>Step 4: cost per pack type</h2>
+<p>A Packs table lists each pack type with Grams, Packaging and Retail price. The cost per unit is:</p>
+<pre><code>Contents:  =CostPerKg*[@Grams]/1000
+Unit cost: =[@Contents]+[@Packaging]</code></pre>
+<p>A 50 g jar holds 21.00 &times; 0.05 = 1.05 of blend, and the jar, lid and label add 1.20: <strong>2.25</strong>. A 100 g pouch costs 2.10 + 0.40 = <strong>2.50</strong>, and a 500 g refill bag 10.50 + 0.70 = <strong>11.20</strong>. In the jar, the packaging costs more than the spices inside it, so the jar price carries the glass. In the refill bag the blend is almost all of the cost.</p>
+
+<h2>Step 5: margin at retail and at wholesale</h2>
+<pre><code>Retail margin:    =[@Retail]-[@Unit cost]
+Wholesale price:  =[@Retail]*(1-WholesaleDiscount)
+Wholesale margin: =[@Wholesale price]-[@Unit cost]
+Margin %:         =[@Wholesale margin]/[@Wholesale price]</code></pre>
+<table>
+<thead><tr><th>Pack</th><th>Cost</th><th>Retail margin</th><th>Wholesale margin</th></tr></thead>
+<tbody>
+<tr><td>Jar 50 g at 9.00</td><td>2.25</td><td>6.75 (75%)</td><td>3.15 at 5.40 (58.3%)</td></tr>
+<tr><td>Pouch 100 g at 8.00</td><td>2.50</td><td>5.50 (68.8%)</td><td>2.30 at 4.80 (47.9%)</td></tr>
+<tr><td>Refill 500 g at 28.00</td><td>11.20</td><td>16.80 (60%)</td><td>5.60 at 16.80 (33.3%)</td></tr>
+</tbody>
+</table>
+<p>The refill bag earns the most per unit but the least as a percentage, and at wholesale it leaves only 5.60 on 11.20 of cost. A shop selling refills for you ties up your money in blend for a thin margin, while the jar carries a healthy margin in both channels.</p>
+
+<h2>Step 6: the retail price for a target margin</h2>
+<pre><code>Retail for target:    =[@Unit cost]/(1-TargetMargin)
+Retail for wholesale: =[@Unit cost]/((1-WholesaleDiscount)*(1-TargetMargin))</code></pre>
+<p>For a 50% margin at wholesale with a 40% discount, the jar needs a retail price of at least 2.25 / (0.60 &times; 0.50) = <strong>7.50</strong>, so 9.00 clears it. The pouch needs 8.33 against its 8.00 price, and the refill bag 37.33 against 28.00. Either the refill price goes up, or refills stay a direct-only product.</p>
+
+<h2>Step 7: a Sales log</h2>
+<p>Record each sale or order with Date, Channel, Blend, Pack and Units. Monthly units by pack come from <code>=SUMIFS(Sales[Units],Sales[Pack],[@Pack],Sales[Month],[@Month])</code>, and multiplying by each pack's margin gives the estimated margin by channel. Deduct the kg sold from the Spices stock with the recipe shares to see when to reorder each spice.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Shares that do not add up to 100%.</strong> Always keep the check cell.</li>
+<li><strong>Pricing every size from the jar.</strong> Each pack has its own packaging cost.</li>
+<li><strong>Forgetting the wholesale discount.</strong> Check every pack at the wholesale price, not just retail.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I cost a blend per kg in Excel?</h3>
+<p>=SUMPRODUCT(Blend[Share],Blend[Cost per kg])/(1-Waste). Shares of 40%, 25%, 15%, 10% and 10% at 12.00, 16.00, 14.00, 20.00 and 18.00 give 14.70, and 2% waste makes it 15.00.</p>
+<h3>How do I check the percentages add up to 100?</h3>
+<p>=SUM(Blend[Share]) next to the recipe, with conditional formatting that turns red when =ROUND(SUM(Blend[Share]),4)&lt;&gt;1. A blend that adds up to 98% understates the cost.</p>
+<h3>How do I find the retail price for a margin at wholesale?</h3>
+<p>=[@Cost]/((1-WholesaleDiscount)*(1-TargetMargin)). A 2.25 jar with a 40% discount and a 50% target needs a retail price of at least 7.50.</p>
+<h3>Does this workbook cover food labelling?</h3>
+<p>No. It covers cost, stock and sales. Ingredient lists, allergen statements and other label rules follow the food requirements that apply where you make and sell blends.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/spice-blend-cost-per-jar-pouch-margin-calculator.html">Spice Blend Cost per Jar Calculator</a>. To track blend recipes, spice stock, jar costs and sales in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="spice">Spice Blend &amp; Seasoning Business Recipes, Jar Costs &amp; Sales Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The blend, costs and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-cost-hot-sauce-per-bottle-track-batches-stockists-excel.html">how to cost hot sauce per bottle in Excel</a>, <a href="recipe-costing-excel-food-cost-menu-pricing.html">recipe costing in Excel</a>, <a href="how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

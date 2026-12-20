@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Dog Treats per Pack and Track Market Sales in Excel</title>
+<meta name="description" content="Cost dog treats in Excel: ingredients, waste, oven energy, labour and packaging give the cost per pack and the margin at markets and with stockists.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-dog-treats-per-pack-track-bakery-batches-market-sales-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Dog Treats per Pack and Track Market Sales in Excel | JH Labs">
+<meta property="og:description" content="Cost dog treats in Excel: ingredients, waste, oven energy, labour and packaging give the cost per pack and the margin at markets and with stockists.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-dog-treats-per-pack-track-bakery-batches-market-sales-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Dog Treats per Pack and Track Market Sales in Excel",
+ "description": "Cost dog treats in Excel: ingredients, waste, oven energy, labour and packaging give the cost per pack and the margin at markets and with stockists.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-dog-treats-per-pack-track-bakery-batches-market-sales-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I count good treats from a batch in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDDOWN([@Treats]*(1-[@Waste]),0). A batch of 200 with 10% waste is 180 good treats, and =ROUNDDOWN([@Good]/PerPack,0) gives 18 packs of 10."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I add the oven or dehydrator energy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@kWh]*KwhPrice. A dehydrator run of 6 kWh at 0.30 adds 1.80 to the batch. Read the kWh from a plug-in meter once and reuse it for that recipe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out a market day in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Packs sold]*(MarketPrice-[@Cost per pack])-[@Stall fee]. 30 packs at 15.00 with a 7.00 cost and a 60.00 fee nets 180.00."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this workbook cover pet food rules or nutrition?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It covers cost, stock and sales. Recipes, ingredient choices, labelling and registration follow the pet food rules that apply where you make and sell treats; keep those records in the form they ask for."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Dog Treats per Pack and Track Market Sales in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Homemade dog treats look cheap to make: a bag of oat flour, some peanut butter, a few eggs. The real cost per pack only appears once you count everything else. Some treats break or overbake, a dehydrator can run for hours, the baking and packing take your time, and every pack needs a bag, a label and a seal. Then each channel pays differently. At a market you keep the whole price but pay a stall fee, while a pet shop or groomer buying at wholesale takes a cut. This tutorial builds an Excel workbook that costs each batch per treat and per pack and compares the margin at the market and with stockists.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/dog-treat-cost-per-pack-market-stockist-margin-calculator.html">Dog Treat Cost per Pack Calculator</a> works out the cost per treat, the cost per pack, the margin at the market and with stockists and the market day net from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Batch</td><td>Ingredients 56.20; 200 treats; 10% waste</td></tr>
+<tr><td>Energy and labour</td><td>6 kWh at 0.30; 2 hours at 25.00</td></tr>
+<tr><td>Pack</td><td>10 treats; bag 0.60, label 0.25, seal sticker 0.15</td></tr>
+<tr><td>Prices</td><td>Market 15.00 a pack; stockist wholesale 10.00</td></tr>
+<tr><td>Market day</td><td>Stall fee 60.00; 30 packs sold</td></tr>
+<tr><td>Target margin</td><td>50% of the price</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: an Ingredients sheet</h2>
+<p>List every ingredient with the pack size you buy and its price, and work out a cost per gram or per unit: <code>=[@Pack price]/[@Pack grams]</code>. A recipe sheet then multiplies the grams in each recipe by that cost, so the batch ingredient cost is <code>=SUMPRODUCT(Recipe[Grams],Recipe[Cost per g])</code>. When the price of flour or peanut butter goes up, you change one cell and every recipe updates. In the example the recipe comes to <strong>56.20</strong> a batch.</p>
+
+<h2>Step 2: a Settings sheet</h2>
+<p>Name the cells shared by every batch: KwhPrice, LabourRate, PerPack (treats per pack), Packaging (bag, label and sticker added up, or one cell each), MarketPrice, WholesalePrice and TargetMargin. Keep them on one sheet so a new bag supplier or a price change is a single edit.</p>
+
+<h2>Step 3: a Batches table</h2>
+<p>Make a Batches <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per bake: Batch ID, Date, Recipe (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>), Ingredients, Treats, Waste, kWh and Hours. The working columns follow:</p>
+<pre><code>Good treats: =ROUNDDOWN([@Treats]*(1-[@Waste]),0)
+Packs:       =ROUNDDOWN([@Good treats]/PerPack,0)
+Batch cost:  =[@Ingredients]+[@kWh]*KwhPrice+[@Hours]*LabourRate
+Per treat:   =[@Batch cost]/[@Good treats]</code></pre>
+<p>In the example 6 kWh at 0.30 adds 1.80 and 2 hours at 25.00 adds 50.00, so the batch costs <strong>108.00</strong>. Of 200 treats, 10% are broken, overbaked or eaten by the official taste tester, leaving <strong>180 good treats</strong> at <strong>0.60</strong> each, which fill <strong>18 packs</strong>. Count the good treats after each bake rather than assuming the recipe yield; a few batches will show which recipes crumble and which cut cleanly.</p>
+<p>Notice where the money goes: ingredients are 0.31 a treat, labour 0.28 and energy only 0.01. A dehydrator run is cheaper than it feels, while your time is close to half the cost. Cutting more treats per tray or baking two recipes in one session often lowers the cost per pack more than shopping around for flour.</p>
+
+<h2>Step 4: cost per pack</h2>
+<pre><code>Treats in pack: =[@Per treat]*PerPack
+Cost per pack:  =[@Treats in pack]+Packaging</code></pre>
+<p>Ten treats at 0.60 is 6.00, and the bag, label and sticker add 0.60 + 0.25 + 0.15 = 1.00, so a pack costs <strong>7.00</strong>. Packaging is one seventh of the cost here; with a printed tin or a larger gift box it can be much more, so give each pack format its own row in Settings.</p>
+
+<h2>Step 5: margins at the market and with stockists</h2>
+<pre><code>Stall share:     =[@Stall fee]/[@Packs sold]
+Market margin:   =MarketPrice-[@Cost per pack]-[@Stall share]
+Stockist margin: =WholesalePrice-[@Cost per pack]
+Market day net:  =[@Packs sold]*(MarketPrice-[@Cost per pack])-[@Stall fee]</code></pre>
+<p>A 60.00 stall fee over 30 packs is 2.00 a pack. At 15.00 the estimated market margin is 15.00 &minus; 7.00 &minus; 2.00 = <strong>6.00</strong> (40%), and the day nets 30 &times; 8.00 &minus; 60.00 = <strong>180.00</strong>. A stockist paying 10.00 leaves <strong>3.00</strong> a pack (30%). The market earns more per pack, but it costs a day of your time that the formula does not count; a stockist order of 40 packs is delivered in an hour. Put your market hours in a column and divide the day net by them to compare.</p>
+
+<h2>Step 6: prices for a target margin</h2>
+<pre><code>Market price needed:    =([@Cost per pack]+[@Stall share])/(1-TargetMargin)
+Wholesale price needed: =[@Cost per pack]/(1-TargetMargin)</code></pre>
+<p>For a 50% margin the market price needs to be (7.00 + 2.00) / 0.50 = <strong>18.00</strong>, and the wholesale price 7.00 / 0.50 = <strong>14.00</strong>. Both are above the current prices, which tells you the margin target is not met in either channel. The options are the usual ones: raise the price, sell more packs per stall day so the fee is spread thinner, bake larger batches, or put fewer treats in a smaller pack at a lower price.</p>
+
+<h2>Step 7: a Sales log</h2>
+<p>Record each sale day and each stockist order in a Sales table: Date, Channel (Market or Stockist), Customer or market, Recipe, Packs and Price. Monthly packs and margin by channel come from <code>=SUMIFS(Sales[Packs],Sales[Channel],"Market",Sales[Month],[@Month])</code>. Track stock as packs made from Batches minus packs sold, and note the best-before date of each batch so older stock goes out first.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing on the recipe yield.</strong> Divide by the good treats you packed.</li>
+<li><strong>Leaving out your time.</strong> Labour is often the biggest line.</li>
+<li><strong>Ignoring the stall fee.</strong> A quiet market day can turn a good pack margin into a loss.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I count good treats from a batch in Excel?</h3>
+<p>=ROUNDDOWN([@Treats]*(1-[@Waste]),0). A batch of 200 with 10% waste is 180 good treats, and =ROUNDDOWN([@Good]/PerPack,0) gives 18 packs of 10.</p>
+<h3>How do I add the oven or dehydrator energy?</h3>
+<p>=[@kWh]*KwhPrice. A dehydrator run of 6 kWh at 0.30 adds 1.80 to the batch. Read the kWh from a plug-in meter once and reuse it for that recipe.</p>
+<h3>How do I work out a market day in Excel?</h3>
+<p>=[@Packs sold]*(MarketPrice-[@Cost per pack])-[@Stall fee]. 30 packs at 15.00 with a 7.00 cost and a 60.00 fee nets 180.00.</p>
+<h3>Does this workbook cover pet food rules or nutrition?</h3>
+<p>No. It covers cost, stock and sales. Recipes, ingredient choices, labelling and registration follow the pet food rules that apply where you make and sell treats; keep those records in the form they ask for.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/dog-treat-cost-per-pack-market-stockist-margin-calculator.html">Dog Treat Cost per Pack Calculator</a>. To track batches, ingredient costs, stock and market and stockist sales in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="dogtreat">Dog Treat Bakery Batches, Ingredient Costs &amp; Market Sales Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The batch, costs and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or pet-nutrition advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-track-market-stall-craft-fair-sales-excel.html">how to track market stall sales in Excel</a>, <a href="how-to-price-cakes-bakes-recipe-costing-excel.html">how to price cakes and bakes with recipe costing in Excel</a>, <a href="how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
