@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Chocolate Boxes and Track Wholesale Orders in Excel</title>
+<meta name="description" content="Cost chocolates in Excel: couverture, fillings, waste, labour and box packaging give the cost per piece and box and the retail and wholesale margin.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-chocolate-boxes-track-batches-wholesale-orders-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Chocolate Boxes and Track Wholesale Orders in Excel | JH Labs">
+<meta property="og:description" content="Cost chocolates in Excel: couverture, fillings, waste, labour and box packaging give the cost per piece and box and the retail and wholesale margin.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-chocolate-boxes-track-batches-wholesale-orders-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Chocolate Boxes and Track Wholesale Orders in Excel",
+ "description": "Cost chocolates in Excel: couverture, fillings, waste, labour and box packaging give the cost per piece and box and the retail and wholesale margin.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-chocolate-boxes-track-batches-wholesale-orders-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I cost couverture per piece in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Grams]/1000*[@Couverture per kg]. 12 g at 20.00 a kg is 0.24. Keep the couverture price in a Settings cell so every recipe updates when it changes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I share labour across a batch?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Minutes]/60*LabourRate/[@Pieces]. 120 minutes at 30.00 over 100 pieces is 0.60 a piece."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the retail price for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=([@Box cost]+[@Stall share])/(1-TargetMargin). 16.64 / 0.50 = 33.28 for a 50% margin. For wholesale to reach it too: =[@Box cost]/((1-WholesaleDiscount)*(1-TargetMargin)), which is 48.80."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should seasonal boxes have their own rows?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Give each box build its own row in the Boxes table, with its own pieces, packaging and price, so a holiday box with a printed sleeve is costed separately from the everyday box."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Chocolate Boxes and Track Wholesale Orders in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A box of handmade chocolates looks expensive on the shelf, yet many small chocolatiers find there is less left over than they expected. The couverture is costly, tempering and moulding create seconds, every piece takes hands-on time, and the box, insert and ribbon can cost as much as several chocolates. Then wholesale buyers want a large discount and markets charge a stall fee. This tutorial builds an Excel workbook that costs each recipe per piece, builds up the cost of each box and compares the margin at retail and wholesale, with the price you would need for a target margin.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/chocolate-box-cost-price-wholesale-margin-calculator.html">Chocolate Box Cost and Price Calculator</a> works out the cost per piece, the cost per box, the retail and wholesale margin and the retail price for your target margin from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Couverture</td><td>20.00 a kg, 12 g per piece</td></tr>
+<tr><td>Filling</td><td>0.16 a piece</td></tr>
+<tr><td>Waste</td><td>5% extra for tempering, seconds and breakage</td></tr>
+<tr><td>Labour</td><td>120 minutes for a batch of 100 pieces, at 30.00 an hour</td></tr>
+<tr><td>Box</td><td>12 pieces; box 1.50, insert 0.30, ribbon 0.40, label 0.20</td></tr>
+<tr><td>Prices</td><td>Retail 32.00; wholesale 40% off retail</td></tr>
+<tr><td>Market</td><td>Stall fee 60.00 a day, about 30 boxes sold</td></tr>
+<tr><td>Target margin</td><td>50% of the price</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name the cells used everywhere: Couverture (cost per kg), LabourRate, WastePct, WholesaleDiscount and TargetMargin. If you use more than one couverture, such as dark, milk and white, make a small Couvertures table with a price per kg for each and look it up from the recipe rows instead of using one cell.</p>
+
+<h2>Step 2: a Recipes table, cost per piece</h2>
+<p>Make a Recipes <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per chocolate: Name, Couverture type (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a>), Grams, Filling cost, Minutes per batch and Pieces per batch. The working columns:</p>
+<pre><code>Couverture:  =[@Grams]/1000*Couverture
+Ingredients: =([@Couverture]+[@Filling])*(1+WastePct)
+Labour:      =[@Minutes]/60*LabourRate/[@Pieces]
+Cost/piece:  =[@Ingredients]+[@Labour]</code></pre>
+<p>In the example the couverture is 12 / 1,000 &times; 20.00 = <strong>0.24</strong>. With the 0.16 filling that is 0.40, and 5% waste makes it <strong>0.42</strong>. Labour is 120 / 60 &times; 30.00 / 100 = <strong>0.60</strong>, so each piece costs <strong>1.02</strong>. Labour is larger than the chocolate here, which is common for filled and decorated pieces. Time a few real batches, from tempering to cleaning down, rather than guessing.</p>
+<p>To work out the waste rate, compare the couverture bought in a month with what the recipes say you used. If the recipes account for 9.5 kg and you bought 10 kg, about 5% went to tempering, seconds and testing.</p>
+
+<h2>Step 3: a Boxes table, cost per box</h2>
+<p>Each box build gets a row: Box name, Pieces, Box, Insert, Ribbon, Label and Retail price. If a box mixes recipes, use the average cost per piece of that mix, or list the pieces in a small Contents table (Box name, Recipe, Pieces, Cost) and total them with <code>=SUMIFS(Contents[Cost],Contents[Box name],[@Box name])</code>.</p>
+<pre><code>Packaging:   =[@Box]+[@Insert]+[@Ribbon]+[@Label]
+Box cost:    =[@Pieces]*[@Avg piece cost]+[@Packaging]</code></pre>
+<p>Twelve pieces at 1.02 come to 12.24. The packaging adds 1.50 + 0.30 + 0.40 + 0.20 = <strong>2.40</strong>, so the box costs <strong>14.64</strong>. Packaging is about a sixth of the cost, which is why a cheaper insert or a plainer ribbon can matter as much as the recipe.</p>
+
+<h2>Step 4: retail and wholesale margins</h2>
+<pre><code>Stall share:     =StallFee/BoxesPerDay
+Retail margin:   =[@Retail]-[@Box cost]-[@Stall share]
+Wholesale price: =[@Retail]*(1-WholesaleDiscount)
+Whsl margin:     =[@Wholesale price]-[@Box cost]
+Margin %:        =[@Retail margin]/[@Retail]</code></pre>
+<p>The 60.00 stall fee over 30 boxes is 2.00 a box, so at 32.00 retail the estimated margin is <strong>15.36</strong>, 48% of the price. A shop buying at 40% off pays 19.20 and the margin is <strong>4.56</strong>, 23.8%. A wholesale box earns less than a third of a market box, but a single shop order of 40 boxes is a day of sales without a stall, so both columns belong in your plan.</p>
+
+<h2>Step 5: the retail price for a target margin</h2>
+<pre><code>Retail needed:    =([@Box cost]+[@Stall share])/(1-TargetMargin)
+Retail for whsl:  =[@Box cost]/((1-WholesaleDiscount)*(1-TargetMargin))</code></pre>
+<p>For a 50% margin at the market, retail needs to be 16.64 / 0.50 = <strong>33.28</strong>, a little above today's 32.00. For a 50% wholesale margin as well, retail would need to be 14.64 / (0.60 &times; 0.50) = <strong>48.80</strong>. If the market will not take that, you can lower the box cost, offer a smaller wholesale discount on larger orders, or accept a lower margin on wholesale and plan the volume around it.</p>
+
+<h2>Step 6: a Wholesale orders table</h2>
+<p>Track each shop order: Date, Customer, Box name, Boxes, Price each, Due date and Status (a drop-down of Quoted, Confirmed, Made, Delivered and Paid). Add <code>=[@Boxes]*([@Price each]-XLOOKUP([@Box name],Boxes[Box name],Boxes[Box cost]))</code> for the order margin, and on a Summary sheet total boxes and margin by month and by customer with SUMIFS. Orders due in the next two weeks give you a production plan: <code>=SUMIFS(Orders[Boxes],Orders[Due date],"<="&TODAY()+14,Orders[Status],"Confirmed")</code> is the number of confirmed boxes to make before then, and dividing it by the boxes per batch tells you how many batches to schedule.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing the chocolate but not the box.</strong> Packaging is part of every box sold.</li>
+<li><strong>Leaving out labour.</strong> Hand-finished pieces take time, and time has a cost.</li>
+<li><strong>Setting the wholesale discount after the price.</strong> Check the wholesale margin before you fix retail.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I cost couverture per piece in Excel?</h3>
+<p>=[@Grams]/1000*[@Couverture per kg]. 12 g at 20.00 a kg is 0.24. Keep the couverture price in a Settings cell so every recipe updates when it changes.</p>
+<h3>How do I share labour across a batch?</h3>
+<p>=[@Minutes]/60*LabourRate/[@Pieces]. 120 minutes at 30.00 over 100 pieces is 0.60 a piece.</p>
+<h3>How do I find the retail price for a target margin?</h3>
+<p>=([@Box cost]+[@Stall share])/(1-TargetMargin). 16.64 / 0.50 = 33.28 for a 50% margin. For wholesale to reach it too: =[@Box cost]/((1-WholesaleDiscount)*(1-TargetMargin)), which is 48.80.</p>
+<h3>Should seasonal boxes have their own rows?</h3>
+<p>Yes. Give each box build its own row in the Boxes table, with its own pieces, packaging and price, so a holiday box with a printed sleeve is costed separately from the everyday box.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/chocolate-box-cost-price-wholesale-margin-calculator.html">Chocolate Box Cost and Price Calculator</a>. To track batches, recipe costs, box builds and wholesale orders in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="choc">Small Chocolatier Batches, Recipe Costs &amp; Wholesale Orders Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The recipes, costs and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-price-cakes-bakes-recipe-costing-excel.html">how to price cakes and bakes with recipe costing in Excel</a>, <a href="how-to-track-market-stall-craft-fair-sales-excel.html">how to track market stall sales in Excel</a>, <a href="how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

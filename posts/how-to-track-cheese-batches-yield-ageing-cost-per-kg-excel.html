@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Track Cheese Batches, Yield and Cost per Kg in Excel</title>
+<meta name="description" content="Track cheese in Excel: milk, yield, ageing room, weight loss and packaging give the cost per kg sold and the margin direct, at markets and wholesale.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-track-cheese-batches-yield-ageing-cost-per-kg-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Track Cheese Batches, Yield and Cost per Kg in Excel | JH Labs">
+<meta property="og:description" content="Track cheese in Excel: milk, yield, ageing room, weight loss and packaging give the cost per kg sold and the margin direct, at markets and wholesale.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-track-cheese-batches-yield-ageing-cost-per-kg-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Track Cheese Batches, Yield and Cost per Kg in Excel",
+ "description": "Track cheese in Excel: milk, yield, ageing room, weight loss and packaging give the cost per kg sold and the margin direct, at markets and wholesale.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-track-cheese-batches-yield-ageing-cost-per-kg-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I work out cheese yield in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Kg made]/[@Milk litres]*100 gives the kg of green cheese per 100 litres. 50 kg from 500 litres is a 10% yield. Track it by milk source and month, because it moves with the season."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the kg left after ageing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Kg made]*(1-[@Loss %]), or better, weigh the wheels when they leave the room and record the actual weight. 50 kg with a 10% loss leaves 45 kg."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the price per kg for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Cost per kg]/(1-TargetMargin). 22.00 / 0.65 = 33.85 for a 35% margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this workbook cover food safety records?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. This tutorial is about cost and margin. Temperature, pH and hygiene records follow the food safety rules that apply where you make and sell cheese; keep them in the format your regulator or food safety plan asks for."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Track Cheese Batches, Yield and Cost per Kg in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>Cheese is one of the few products that gets lighter while you hold it. You pay for the milk up front, spend hours on the make, then give the cheese room, time and turning for weeks or months while it loses moisture. By the time a wheel is ready to sell, there is less of it than you made, and each kilogram has quietly absorbed the cost of the milk, the labour, the ageing room and the weight that went into the air. This tutorial builds an Excel workbook that follows each batch from milk to sale and shows the real cost per kg sold, so you can compare direct, market and wholesale prices with confidence.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/cheese-yield-cost-per-kg-ageing-margin-calculator.html">Cheese Yield and Cost per Kg Calculator</a> works out the kg to sell after ageing, the cost per kg, the margin in each channel and the price for your target margin from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Milk</td><td>500 litres at 0.80 a litre</td></tr>
+<tr><td>Yield</td><td>10 kg of green cheese per 100 litres</td></tr>
+<tr><td>Make</td><td>Culture, rennet and salt 56.00; 10 labour hours at 30.00</td></tr>
+<tr><td>Ageing</td><td>3 months, 1.20 per kg per month, 10% weight loss</td></tr>
+<tr><td>Packaging</td><td>1.20 per kg sold</td></tr>
+<tr><td>Prices per kg</td><td>Direct 40.00, market 36.00, wholesale 28.00</td></tr>
+<tr><td>Target margin</td><td>35% of the price</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name the cells that apply to every batch: LabourRate, RoomCost (per kg per month), PackPerKg and TargetMargin. To get a room cost per kg per month, add up what the room costs you in a month (cooling, humidity control, power, a share of rent and the shelving) and divide it by the kg it usually holds. If the room holds about 400 kg and costs 480.00 a month, the rate is 1.20.</p>
+
+<h2>Step 2: a Batches table</h2>
+<p>Make a Batches <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per make day: Batch ID, Date, Style (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of your cheeses), Milk litres, Milk cost per litre, Kg made, Culture, Hours and Months planned. The working columns follow:</p>
+<pre><code>Yield %:     =[@Kg made]/[@Milk litres]*100
+Milk:        =[@Milk litres]*[@Milk cost]
+Labour:      =[@Hours]*LabourRate
+Ready date:  =EDATE([@Date],[@Months])</code></pre>
+<p>In the example 500 litres make <strong>50 kg</strong>, a 10% yield. Milk costs <strong>400.00</strong> and labour <strong>300.00</strong>. Logging the yield on every batch is worth it: it is the first number to slip when milk quality, season or method changes, and a one-point drop in yield on 500 litres is 5 kg of cheese you paid for but cannot sell.</p>
+
+<h2>Step 3: the ageing room and weight loss</h2>
+<p>Add the weight when each batch comes out of the room, then work out the loss and the room cost:</p>
+<pre><code>Kg out:      (weighed; or =[@Kg made]*(1-[@Loss %]) to plan)
+Loss %:      =1-[@Kg out]/[@Kg made]
+Room:        =[@Kg made]*[@Months]*RoomCost</code></pre>
+<p>Charging the room on the weight that goes in keeps it simple and slightly cautious. Here 50 kg &times; 3 months &times; 1.20 = <strong>180.00</strong>. The cheese loses 10%, so <strong>45 kg</strong> leaves the room. Longer ageing raises both lines at once: more months in the room and more weight lost. The workbook makes that trade-off visible when you are deciding whether to sell a cheese young or hold it for a higher price.</p>
+
+<h2>Step 4: cost per kg sold</h2>
+<pre><code>Packaging:   =[@Kg out]*PackPerKg
+Batch cost:  =[@Milk]+[@Culture]+[@Labour]+[@Room]+[@Packaging]
+Cost per kg: =[@Batch cost]/[@Kg out]</code></pre>
+<p>Packaging adds 45 &times; 1.20 = 54.00, so the batch costs 400.00 + 56.00 + 300.00 + 180.00 + 54.00 = <strong>990.00</strong>. Spread over 45 kg, that is <strong>22.00 a kg sold</strong>. Divide by the 50 kg made instead and you would think it was 19.80; the 2.20 gap is the cost of the ageing loss. The milk is 8.89 of each kg sold, labour 6.67, the room 4.00, culture 1.24 and packaging 1.20.</p>
+
+<h2>Step 5: margins by channel</h2>
+<p>Add a Sales table (Date, Batch ID, Channel, Kg, Price per kg) and a margin column:</p>
+<pre><code>Cost per kg: =XLOOKUP([@Batch ID],Batches[Batch ID],Batches[Cost per kg])
+Margin:      =([@Price per kg]-[@Cost per kg])*[@Kg]
+Margin %:    =1-[@Cost per kg]/[@Price per kg]</code></pre>
+<p>Sold direct at 40.00 a kg, the estimated margin is <strong>18.00</strong> a kg (45%). At markets at 36.00 it is <strong>14.00</strong> (38.9%), before the stall fee, and wholesale at 28.00 leaves <strong>6.00</strong> (21.4%). If the whole batch went wholesale it would earn 270.00; sold direct it would earn 810.00. Wholesale still has a place, because it moves volume without your time at a stall, but the table shows how much of the batch it can take before the margin gets thin.</p>
+
+<h2>Step 6: the price per kg for a target margin</h2>
+<pre><code>Price needed: =[@Cost per kg]/(1-TargetMargin)</code></pre>
+<p>For a 35% margin the price needs to be 22.00 / 0.65 = <strong>33.85</strong> a kg. The direct and market prices clear it; wholesale at 28.00 does not. Before raising the wholesale price, look at what else moves the cost: a better yield, a shorter ageing time for that buyer, or a larger batch to spread the labour.</p>
+
+<h2>Step 7: a stock and summary sheet</h2>
+<p>Stock left in each batch is <code>=[@Kg out]-SUMIFS(Sales[Kg],Sales[Batch ID],[@Batch ID])</code>. On a Summary sheet, show by month the kg made, kg sold, average yield and margin by channel with <code>=SUMIFS(Sales[Margin],Sales[Channel],"Wholesale")</code>, and list batches due out of the room in the next 30 days with the ready date.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing per kg made.</strong> Divide by the kg you can sell, after ageing loss and trim.</li>
+<li><strong>Leaving out the ageing room.</strong> Time in the room is a real cost, and it grows with every month.</li>
+<li><strong>Using one yield for every cheese.</strong> Record it per batch and per style.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I work out cheese yield in Excel?</h3>
+<p>=[@Kg made]/[@Milk litres]*100 gives the kg of green cheese per 100 litres. 50 kg from 500 litres is a 10% yield. Track it by milk source and month, because it moves with the season.</p>
+<h3>How do I work out the kg left after ageing?</h3>
+<p>=[@Kg made]*(1-[@Loss %]), or better, weigh the wheels when they leave the room and record the actual weight. 50 kg with a 10% loss leaves 45 kg.</p>
+<h3>How do I find the price per kg for a target margin?</h3>
+<p>=[@Cost per kg]/(1-TargetMargin). 22.00 / 0.65 = 33.85 for a 35% margin.</p>
+<h3>Does this workbook cover food safety records?</h3>
+<p>No. This tutorial is about cost and margin. Temperature, pH and hygiene records follow the food safety rules that apply where you make and sell cheese; keep them in the format your regulator or food safety plan asks for.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/cheese-yield-cost-per-kg-ageing-margin-calculator.html">Cheese Yield and Cost per Kg Calculator</a>. To track make days, the ageing room, stock and sales by channel in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="cheese">Small Cheese Maker Batches, Ageing Room &amp; Sales Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The batch, costs and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or food-safety advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-cost-ice-cream-per-scoop-track-batches-excel.html">how to cost ice cream per scoop in Excel</a>, <a href="how-to-track-market-stall-craft-fair-sales-excel.html">how to track market stall sales in Excel</a>, <a href="how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

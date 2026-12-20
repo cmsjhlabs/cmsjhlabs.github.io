@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cost Hot Sauce per Bottle and Track Stockists in Excel</title>
+<meta name="description" content="Cost hot sauce in Excel: ingredients, fill loss, packaging, kitchen hire and labour give the cost per bottle and margin direct, wholesale and on consignment.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/how-to-cost-hot-sauce-per-bottle-track-batches-stockists-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="How to Cost Hot Sauce per Bottle and Track Stockists in Excel | JH Labs">
+<meta property="og:description" content="Cost hot sauce in Excel: ingredients, fill loss, packaging, kitchen hire and labour give the cost per bottle and margin direct, wholesale and on consignment.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/how-to-cost-hot-sauce-per-bottle-track-batches-stockists-excel.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to Cost Hot Sauce per Bottle and Track Stockists in Excel",
+ "description": "Cost hot sauce in Excel: ingredients, fill loss, packaging, kitchen hire and labour give the cost per bottle and margin direct, wholesale and on consignment.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/how-to-cost-hot-sauce-per-bottle-track-batches-stockists-excel.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I count bottles from a batch in Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=ROUNDDOWN([@Litres]*1000*(1-[@Fill loss])/[@Bottle ml],0). 40 litres with 10% loss in 150 ml bottles is 240 bottles."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out the margin on consignment?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Shelf price]*(1-[@Commission])-[@Cost]. At 12.00 with 30% commission you receive 8.40, and at a 3.25 cost the margin is 5.15."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the wholesale price for a target margin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "=[@Cost]/(1-TargetMargin). 3.25 / 0.50 = 6.50 for a 50% margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this workbook cover food safety and labelling?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It covers cost, stock and margin. Acidity testing, process records and label rules follow the food safety requirements that apply where you make and sell sauce; keep those records in the format your food safety plan asks for."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>How to Cost Hot Sauce per Bottle and Track Stockists in Excel</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-20">20 December 2026</time></p>
+<p>A bottle of hot sauce does not cost much in chillies. What turns a cheap batch into a real cost per bottle is everything around it: the sauce that never makes it into a bottle, the glass, cap, label and shrink band, the commercial kitchen you hire by the session and the hours spent prepping, cooking and filling. Then each place you sell takes a different cut. Direct sales keep the whole price, shops buy at wholesale and consignment stockists keep a commission on every bottle they sell. This tutorial builds an Excel workbook that costs each batch per bottle and compares the margin in all three channels.</p>
+
+<aside class="note"><p><strong>Want the numbers right now?</strong> The free <a href="../tools/hot-sauce-cost-per-bottle-channel-margin-calculator.html">Hot Sauce Cost per Bottle Calculator</a> works out the bottles per batch, the cost per bottle, the margin by channel and the wholesale price for your target margin from your own figures.</p></aside>
+
+<h2>The example</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Ingredients</td><td>Chillies 70.00, other produce 40.00, vinegar, salt and spices 20.00</td></tr>
+<tr><td>Batch</td><td>40 litres, 10% fill loss, 150 ml bottles</td></tr>
+<tr><td>Kitchen and labour</td><td>Kitchen hire 150.00 per session; 8 hours at 25.00</td></tr>
+<tr><td>Packaging</td><td>Bottle 0.80, cap 0.15, label 0.25, shrink band 0.05</td></tr>
+<tr><td>Prices</td><td>Retail 12.00; wholesale 7.00; consignment 30% commission</td></tr>
+<tr><td>Target margin</td><td>50% of the price received</td></tr>
+</tbody>
+</table>
+
+<h2>Step 1: a Settings sheet</h2>
+<p>Name the cells used by every batch: LabourRate, KitchenHire, Packaging (the bottle, cap, label and shrink band added together, or one cell each), Commission and TargetMargin. When a supplier changes the price of bottles, you change one cell and every batch and price check updates.</p>
+
+<h2>Step 2: a Batches table</h2>
+<p>Make a Batches <a href="excel-tables-ctrl-t-structured-references.html">table</a> with one row per cook: Batch ID, Date, Sauce (a <a href="excel-drop-down-list-data-validation.html">drop-down list</a> of your range), Chillies, Produce, Pantry, Litres, Fill loss, Bottle ml and Hours. The working columns follow:</p>
+<pre><code>Ingredients: =[@Chillies]+[@Produce]+[@Pantry]
+Bottles:     =ROUNDDOWN([@Litres]*1000*(1-[@Fill loss])/[@Bottle ml],0)
+Batch cost:  =[@Ingredients]+KitchenHire+[@Hours]*LabourRate
+Batch share: =[@Batch cost]/[@Bottles]</code></pre>
+<p>In the example the ingredients total <strong>130.00</strong>. 40 litres less 10% leaves 36 litres, which fill <strong>240 bottles</strong> of 150 ml. With 150.00 of kitchen hire and 200.00 of labour the batch costs <strong>480.00</strong>, or <strong>2.00</strong> a bottle. Count the bottles you actually filled when the cook is done and enter that number; over a few batches the real fill loss for each sauce becomes clear. Thick, fruit-based sauces often lose more in straining and in the pot than thin vinegar sauces.</p>
+
+<h2>Step 3: cost per bottle</h2>
+<pre><code>Packaging:   =Bottle+Cap+Label+Shrink
+Cost/bottle: =[@Batch share]+[@Packaging]</code></pre>
+<p>The packaging adds 0.80 + 0.15 + 0.25 + 0.05 = <strong>1.25</strong>, so each bottle costs <strong>3.25</strong>. Notice how the batch share breaks down: ingredients are only 0.54 a bottle, while kitchen hire is 0.63 and labour 0.83. Doubling the batch size in the same kitchen session would cut the kitchen share in half, which is often the quickest way to lower the cost per bottle.</p>
+
+<h2>Step 4: margins by channel</h2>
+<pre><code>Direct margin:   =RetailPrice-[@Cost]
+Whsl margin:     =WholesalePrice-[@Cost]
+Consign. margin: =RetailPrice*(1-Commission)-[@Cost]
+Margin %:        =[@Whsl margin]/WholesalePrice</code></pre>
+<p>Sold direct at 12.00, the estimated margin is <strong>8.75</strong> a bottle (72.9%). Wholesale at 7.00 it is <strong>3.75</strong> (53.6%). On consignment the shop keeps 30% of 12.00, so you receive 8.40 and the margin is <strong>5.15</strong> (61.3% of what you receive). Consignment looks better per bottle than wholesale, but you are paid only when bottles sell and you carry the unsold stock, so track sell-through as well as margin.</p>
+
+<h2>Step 5: the wholesale price for a target margin</h2>
+<pre><code>Wholesale needed: =[@Cost]/(1-TargetMargin)
+Shelf needed:     =[@Cost]/((1-Commission)*(1-TargetMargin))</code></pre>
+<p>For a 50% margin, the wholesale price needs to be 3.25 / 0.50 = <strong>6.50</strong>, so 7.00 clears it. On consignment the shelf price for the same margin is 3.25 / (0.70 &times; 0.50) = 9.29. If a new sauce costs more to make, for example with a costly fruit or a smaller bottle, these two cells tell you straight away whether your standard prices still work.</p>
+
+<h2>Step 6: a Stockists table</h2>
+<p>List each stockist with their channel (Wholesale or Consignment), then track deliveries and sales: Date, Stockist, Sauce, Bottles delivered, Bottles sold and Paid. Stock left with a consignment shop is <code>=SUMIFS(Moves[Delivered],Moves[Stockist],[@Stockist])-SUMIFS(Moves[Sold],Moves[Stockist],[@Stockist])</code>. On a Summary sheet, total bottles and margin by month and channel with SUMIFS, and flag consignment stock that has not moved in 60 days.</p>
+
+<h2>Step 7: check a new sauce before the first cook</h2>
+<p>Before you commit to a new flavour, add it to the Batches table as a planned row with estimated quantities. Suppose a mango and habanero sauce needs 90.00 of fruit and chillies, 25.00 of pantry items, the same 40 litre batch, kitchen session and 8 hours, but goes into 100 ml bottles. The table works out <code>=ROUNDDOWN(40*1000*0.9/100,0)</code> = 360 bottles, a batch cost of 465.00, or 1.29 a bottle, and with the same 1.25 of packaging a cost of 2.54. A smaller bottle spreads the batch over more units, but the packaging is now half the cost, so price the smaller bottle on its own rather than scaling down the 150 ml price.</p>
+<p>It also helps to keep a column for the batch's acidity reading or other process checks required where you sell, next to the cost columns, so one row tells the whole story of a cook. The workbook only records the numbers; the rules for what they must be come from your food safety plan.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Costing the batch on litres cooked.</strong> Divide by the bottles you filled.</li>
+<li><strong>Leaving out kitchen hire and labour.</strong> They are often more than the ingredients.</li>
+<li><strong>Treating consignment as sold.</strong> Count margin when the stockist sells and pays.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I count bottles from a batch in Excel?</h3>
+<p>=ROUNDDOWN([@Litres]*1000*(1-[@Fill loss])/[@Bottle ml],0). 40 litres with 10% loss in 150 ml bottles is 240 bottles.</p>
+<h3>How do I work out the margin on consignment?</h3>
+<p>=[@Shelf price]*(1-[@Commission])-[@Cost]. At 12.00 with 30% commission you receive 8.40, and at a 3.25 cost the margin is 5.15.</p>
+<h3>How do I find the wholesale price for a target margin?</h3>
+<p>=[@Cost]/(1-TargetMargin). 3.25 / 0.50 = 6.50 for a 50% margin.</p>
+<h3>Does this workbook cover food safety and labelling?</h3>
+<p>No. It covers cost, stock and margin. Acidity testing, process records and label rules follow the food safety requirements that apply where you make and sell sauce; keep those records in the format your food safety plan asks for.</p>
+
+<h2>Check your numbers in seconds</h2>
+<p>For a quick check, use the free <a href="../tools/hot-sauce-cost-per-bottle-channel-margin-calculator.html">Hot Sauce Cost per Bottle Calculator</a>. To track batches, bottle costs, stock and stockists in a workbook already set up, the <a href="https://jhlabs.gumroad.com/" data-product="hotsauce">Hot Sauce &amp; Condiment Maker Batches, Bottle Costs &amp; Stockist Tracker</a> (an Excel template) is available in the JH Labs store. Everything above works with no purchase.</p>
+<p class="meta">The batch, costs and prices are an illustrative example; use your own records. The figures are an estimate for planning and record-keeping, not financial or food-safety advice.</p>
+
+<aside class="note"><p>Related: <a href="how-to-cost-candle-soap-batches-track-sales-excel.html">how to cost candle and soap batches in Excel</a>, <a href="how-to-track-market-stall-craft-fair-sales-excel.html">how to track market stall sales in Excel</a>, <a href="how-to-make-wholesale-price-list-line-sheet-excel.html">how to make a wholesale price list in Excel</a>, <a href="markup-vs-margin-difference-formula.html">markup vs margin</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
