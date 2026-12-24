@@ -1,0 +1,571 @@
+/**
+ * Weekly Sales Report - Google Apps Script (V8), container-bound to a Google Sheet.
+ *
+ * What it does when buildWeeklyReport() runs:
+ *   1. Reads the raw "Data" sheet (Date, Region, Rep, Product, Units, Revenue, Status).
+ *   2. Validates every row. Problem rows go to "Issues" and are left out of the numbers.
+ *   3. Builds "Weekly Summary": last full week (Mon-Sun) vs the week before,
+ *      by region, by product, plus the top reps. Includes % change.
+ *   4. Saves a dated snapshot to "History" (re-running the same week replaces its rows).
+ *   5. Optionally emails a short summary (off by default; see the "Settings" sheet).
+ *
+ * All sample data used with this project is made up.
+ */
+
+// ---------------------------------------------------------------------------
+// CONFIG: everything you might want to change lives here.
+// ---------------------------------------------------------------------------
+const CONFIG = {
+  sheets: {
+    data: 'Data',
+    issues: 'Issues',
+    summary: 'Weekly Summary',
+    history: 'History',
+    settings: 'Settings'
+  },
+
+  // Logical field -> header text expected in row 1 of the Data sheet.
+  // Columns can be in any order; they are found by header name.
+  columns: {
+    date: 'Date',
+    region: 'Region',
+    rep: 'Rep',
+    product: 'Product',
+    units: 'Units',
+    revenue: 'Revenue',
+    status: 'Status'
+  },
+
+  // Rows with these statuses are valid but not counted (case-insensitive).
+  excludedStatuses: ['Cancelled'],
+
+  topReps: 5,
+
+  issuesHeaders: ['Data row', 'Problem', 'Date', 'Region', 'Rep', 'Product', 'Units', 'Revenue', 'Status'],
+  historyHeaders: ['Snapshot date', 'Week start', 'Week end', 'Dimension', 'Name', 'Units', 'Revenue'],
+
+  // Keys on the Settings sheet (column A). Values live in column B.
+  settingKeys: {
+    emailEnabled: 'Email summary enabled',
+    recipient: 'Email recipient',
+    asOf: 'Report date override'
+  },
+  settingsDefaults: [
+    ['Email summary enabled', 'FALSE', 'Set to TRUE to email the summary after each run.'],
+    ['Email recipient', '', 'Where the summary is sent. Required when email is enabled.'],
+    ['Report date override', '', 'Optional yyyy-mm-dd. Leave empty to use today. Handy for re-running past weeks.']
+  ],
+
+  trigger: { handler: 'buildWeeklyReport', weekDay: 'MONDAY', hour: 7 },
+
+  formats: {
+    units: '#,##0',
+    money: '$#,##0.00',
+    pct: '+0.0%;[Red]-0.0%;0.0%' // declines shown in red
+  },
+  colors: { header: '#1f3a5f', headerText: '#ffffff', section: '#dce6f2', total: '#f2f2f2', issue: '#fde9e7' }
+};
+
+const SUMMARY_WIDTH_ = 7;
+
+// ---------------------------------------------------------------------------
+// Menu and setup
+// ---------------------------------------------------------------------------
+
+/** Adds the "Reports" menu when the spreadsheet opens. */
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('Reports')
+    .addItem('Build weekly report now', 'buildWeeklyReport')
+    .addItem('Set up sheets (first time)', 'setup')
+    .addSeparator()
+    .addItem('Schedule: Mondays 7am', 'installTrigger')
+    .addItem('Remove schedule', 'removeTriggers')
+    .addToUi();
+}
+
+/** Creates any missing sheets with headers and default settings. Never overwrites existing data. */
+function setup() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const dataHeaders = Object.keys(CONFIG.columns).map(function (k) { return CONFIG.columns[k]; });
+
+  ensureHeaders_(getOrCreateSheet_(ss, CONFIG.sheets.data), dataHeaders);
+  ensureHeaders_(getOrCreateSheet_(ss, CONFIG.sheets.issues), CONFIG.issuesHeaders);
+  getOrCreateSheet_(ss, CONFIG.sheets.summary);
+  ensureHeaders_(getOrCreateSheet_(ss, CONFIG.sheets.history), CONFIG.historyHeaders);
+
+  const settings = getOrCreateSheet_(ss, CONFIG.sheets.settings);
+  ensureHeaders_(settings, ['Setting', 'Value', 'Notes']);
+  const existing = readSettingsSheet_(settings);
+  CONFIG.settingsDefaults.forEach(function (row) {
+    if (!(row[0] in existing)) {
+      settings.getRange(settings.getLastRow() + 1, 1, 1, 3).setValues([row]);
+    }
+  });
+  toast_(ss, 'Setup finished. Paste your data into the "Data" sheet, then use Reports > Build weekly report now.');
+}
+
+// ---------------------------------------------------------------------------
+// Main entry point
+// ---------------------------------------------------------------------------
+
+/**
+ * Builds the weekly report. Safe to run any number of times.
+ * @return {Object} the report model (also used by the local tests).
+ */
+function buildWeeklyReport() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  try {
+    const settings = readSettings_(ss);
+    const period = getPeriod_(settings);
+    const records = readData_(ss);
+    const checked = validateRows_(records);
+
+    const counted = checked.valid.filter(function (r) {
+      return CONFIG.excludedStatuses.map(lower_).indexOf(lower_(r.status)) === -1;
+    });
+    const thisWeek = counted.filter(function (r) {
+      return inRange_(r.date, period.thisStart, period.thisEnd);
+    });
+    const lastWeek = counted.filter(function (r) {
+      return inRange_(r.date, period.lastStart, period.lastEnd);
+    });
+
+    const report = {
+      period: period,
+      validRows: checked.valid.length,
+      issueCount: checked.issues.length,
+      countedThisWeek: thisWeek.length,
+      countedLastWeek: lastWeek.length,
+      regions: compare_(thisWeek, lastWeek, 'region'),
+      products: compare_(thisWeek, lastWeek, 'product'),
+      reps: compare_(thisWeek, lastWeek, 'rep', CONFIG.topReps, true),
+      total: compareTotals_(thisWeek, lastWeek)
+    };
+
+    writeIssues_(ss, checked.issues);
+    writeSummary_(ss, report);
+    writeHistory_(ss, report);
+    sendSummaryEmail_(settings, report);
+
+    toast_(ss, 'Weekly report built for ' + fmtDate_(period.thisStart) + ' to ' +
+      fmtDate_(period.thisEnd) + '. Issues found: ' + report.issueCount + '.');
+    return report;
+  } catch (err) {
+    Logger.log('buildWeeklyReport failed: ' + err.message);
+    try { SpreadsheetApp.getUi().alert('Weekly report failed: ' + err.message); } catch (ignored) { /* no UI when run by a trigger */ }
+    throw err; // let Apps Script record the failure (and email the owner for triggered runs)
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Triggers
+// ---------------------------------------------------------------------------
+
+/** Schedules buildWeeklyReport every Monday around 7am (script time zone). Replaces any older schedule. */
+function installTrigger() {
+  removeTriggers();
+  ScriptApp.newTrigger(CONFIG.trigger.handler)
+    .timeBased()
+    .onWeekDay(ScriptApp.WeekDay[CONFIG.trigger.weekDay])
+    .atHour(CONFIG.trigger.hour)
+    .create();
+  toast_(SpreadsheetApp.getActiveSpreadsheet(), 'Scheduled: every Monday around ' + CONFIG.trigger.hour + ':00.');
+}
+
+/** Removes this project's scheduled triggers (only the ones that run the report). */
+function removeTriggers() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === CONFIG.trigger.handler) ScriptApp.deleteTrigger(t);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Settings and reporting period
+// ---------------------------------------------------------------------------
+
+function readSettingsSheet_(sheet) {
+  const out = {};
+  const last = sheet.getLastRow();
+  if (last < 2) return out;
+  sheet.getRange(2, 1, last - 1, 2).getValues().forEach(function (row) {
+    const key = String(row[0]).trim();
+    if (key) out[key] = row[1];
+  });
+  return out;
+}
+
+/** Returns {emailEnabled, recipient, asOf}. A missing Settings sheet means defaults (no email). */
+function readSettings_(ss) {
+  const sheet = ss.getSheetByName(CONFIG.sheets.settings);
+  const raw = sheet ? readSettingsSheet_(sheet) : {};
+  const k = CONFIG.settingKeys;
+  const enabled = raw[k.emailEnabled];
+  return {
+    emailEnabled: enabled === true || ['TRUE', 'YES'].indexOf(String(enabled).trim().toUpperCase()) !== -1,
+    recipient: isBlank_(raw[k.recipient]) ? '' : String(raw[k.recipient]).trim(),
+    asOf: isBlank_(raw[k.asOf]) ? null : raw[k.asOf]
+  };
+}
+
+/**
+ * The report covers the last COMPLETE Monday-Sunday week before the report date,
+ * compared with the week before that. Running on any day of a week gives the same answer.
+ */
+function getPeriod_(settings) {
+  let reportDate;
+  if (settings.asOf !== null) {
+    reportDate = toDate_(settings.asOf);
+    if (!reportDate) throw new Error('"Report date override" must look like 2026-12-21 (or be empty).');
+  } else {
+    const now = new Date();
+    reportDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  const daysSinceMonday = (reportDate.getDay() + 6) % 7;
+  const thisStart = addDays_(reportDate, -daysSinceMonday - 7);
+  return {
+    reportDate: reportDate,
+    thisStart: thisStart,
+    thisEnd: addDays_(thisStart, 6),
+    lastStart: addDays_(thisStart, -7),
+    lastEnd: addDays_(thisStart, -1)
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Reading and validating data
+// ---------------------------------------------------------------------------
+
+/** Reads the Data sheet into [{rowNum, cells:{date, region, ...}}] using header names. */
+function readData_(ss) {
+  const sheet = ss.getSheetByName(CONFIG.sheets.data);
+  if (!sheet) throw new Error('Sheet "' + CONFIG.sheets.data + '" not found. Use Reports > Set up sheets first.');
+  const lastRow = sheet.getLastRow();
+  const lastCol = sheet.getLastColumn();
+  if (lastRow < 2 || lastCol < 1) return [];
+
+  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(function (h) { return lower_(h); });
+  const index = {};
+  const missing = [];
+  Object.keys(CONFIG.columns).forEach(function (field) {
+    const pos = headers.indexOf(lower_(CONFIG.columns[field]));
+    if (pos === -1) missing.push(CONFIG.columns[field]); else index[field] = pos;
+  });
+  if (missing.length) throw new Error('Data sheet is missing column(s): ' + missing.join(', ') + '.');
+
+  const values = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
+  return values.map(function (row, i) {
+    const cells = {};
+    Object.keys(index).forEach(function (field) { cells[field] = row[index[field]]; });
+    return { rowNum: i + 2, cells: cells };
+  });
+}
+
+/**
+ * Splits records into valid rows (typed and trimmed) and issues.
+ * Checks: missing fields, unreadable dates/numbers, negative values, exact duplicates.
+ * Completely empty rows are ignored.
+ */
+function validateRows_(records) {
+  const valid = [];
+  const issues = [];
+  const seen = {};
+  const fields = Object.keys(CONFIG.columns);
+
+  records.forEach(function (rec) {
+    const c = rec.cells;
+    if (fields.every(function (f) { return isBlank_(c[f]); })) return;
+
+    const problems = [];
+    const missing = fields.filter(function (f) { return isBlank_(c[f]); });
+    if (missing.length) {
+      problems.push('Missing ' + missing.map(function (f) { return CONFIG.columns[f]; }).join(', '));
+    }
+
+    let date = null;
+    if (!isBlank_(c.date)) {
+      date = toDate_(c.date);
+      if (!date) problems.push('Date not recognised');
+    }
+    const units = checkNumber_(c.units, 'Units', problems);
+    const revenue = checkNumber_(c.revenue, 'Revenue', problems);
+
+    const row = {
+      rowNum: rec.rowNum, date: date,
+      region: trim_(c.region), rep: trim_(c.rep), product: trim_(c.product), status: trim_(c.status),
+      units: units, revenue: revenue
+    };
+
+    if (!problems.length) {
+      const key = [fmtDate_(date), row.region, row.rep, row.product, units, revenue, row.status].join('|').toLowerCase();
+      if (seen[key]) problems.push('Duplicate of row ' + seen[key]); else seen[key] = rec.rowNum;
+    }
+
+    if (problems.length) {
+      issues.push([rec.rowNum, problems.join('; '), shown_(c.date), shown_(c.region), shown_(c.rep),
+        shown_(c.product), shown_(c.units), shown_(c.revenue), shown_(c.status)]);
+    } else {
+      valid.push(row);
+    }
+  });
+  return { valid: valid, issues: issues };
+}
+
+/** Returns the number, or NaN (and records a problem) when blank/unreadable/negative. Blank is reported elsewhere. */
+function checkNumber_(value, label, problems) {
+  if (isBlank_(value)) return NaN;
+  const n = toNumber_(value);
+  if (isNaN(n)) { problems.push(label + ' is not a number'); return NaN; }
+  if (n < 0) problems.push('Negative ' + label.toLowerCase());
+  return n;
+}
+
+// ---------------------------------------------------------------------------
+// Calculations
+// ---------------------------------------------------------------------------
+
+function sumBy_(rows, field) {
+  const map = new Map();
+  rows.forEach(function (r) {
+    const a = map.get(r[field]) || { units: 0, revenue: 0 };
+    a.units += r.units;
+    a.revenue = round2_(a.revenue + r.revenue);
+    map.set(r[field], a);
+  });
+  return map;
+}
+
+/** Compares this week to last week for each value of `field`, biggest revenue first. */
+function compare_(thisRows, lastRows, field, limit, onlyThisWeek) {
+  const cur = sumBy_(thisRows, field);
+  const prev = sumBy_(lastRows, field);
+  const names = Array.from(cur.keys());
+  if (!onlyThisWeek) prev.forEach(function (v, name) { if (!cur.has(name)) names.push(name); });
+
+  const zero = { units: 0, revenue: 0 };
+  const rows = names.map(function (name) {
+    return buildLine_(name, cur.get(name) || zero, prev.get(name) || zero);
+  });
+  rows.sort(function (a, b) { return b.revenue - a.revenue || (a.name < b.name ? -1 : 1); });
+  return limit ? rows.slice(0, limit) : rows;
+}
+
+function compareTotals_(thisRows, lastRows) {
+  const total = function (rows) {
+    return {
+      units: rows.reduce(function (s, r) { return s + r.units; }, 0),
+      revenue: round2_(rows.reduce(function (s, r) { return s + r.revenue; }, 0))
+    };
+  };
+  return buildLine_('Total', total(thisRows), total(lastRows));
+}
+
+function buildLine_(name, cur, prev) {
+  return {
+    name: name,
+    units: cur.units, prevUnits: prev.units, unitsChange: pctChange_(cur.units, prev.units),
+    revenue: cur.revenue, prevRevenue: prev.revenue, revenueChange: pctChange_(cur.revenue, prev.revenue)
+  };
+}
+
+/** Fractional change, or the text "new" when last week was zero and this week is not. */
+function pctChange_(cur, prev) {
+  if (prev === 0) return cur === 0 ? 0 : 'new';
+  return (cur - prev) / prev;
+}
+
+// ---------------------------------------------------------------------------
+// Writing sheets
+// ---------------------------------------------------------------------------
+
+function writeIssues_(ss, issues) {
+  const sheet = getOrCreateSheet_(ss, CONFIG.sheets.issues);
+  const width = CONFIG.issuesHeaders.length;
+  sheet.clear();
+  sheet.getRange(1, 1, 1, width).setValues([CONFIG.issuesHeaders]);
+  styleHeader_(sheet.getRange(1, 1, 1, width));
+  sheet.setFrozenRows(1);
+  const rows = issues.length ? issues : [['', 'No issues found', '', '', '', '', '', '', '']];
+  sheet.getRange(2, 1, rows.length, width).setValues(rows);
+  if (issues.length) sheet.getRange(2, 1, rows.length, width).setBackground(CONFIG.colors.issue);
+  [70, 300, 90, 80, 150, 120, 70, 90, 90].forEach(function (w, i) { sheet.setColumnWidth(i + 1, w); });
+}
+
+function writeSummary_(ss, report) {
+  const sheet = getOrCreateSheet_(ss, CONFIG.sheets.summary);
+  const p = report.period;
+  const out = [];
+  const marks = []; // [rowNumber, kind]
+  const add = function (cells, kind) {
+    const row = cells.slice();
+    while (row.length < SUMMARY_WIDTH_) row.push('');
+    out.push(row);
+    if (kind) marks.push([out.length, kind]);
+  };
+  const lineCells = function (l) {
+    return [l.name, l.units, l.prevUnits, l.unitsChange, l.revenue, l.prevRevenue, l.revenueChange];
+  };
+  const block = function (title, label, lines, total) {
+    add([title], 'section');
+    add([label, 'Units (this wk)', 'Units (last wk)', 'Units % chg', 'Revenue (this wk)', 'Revenue (last wk)', 'Revenue % chg'], 'header');
+    lines.forEach(function (l) { add(lineCells(l), 'data'); });
+    if (total) add(lineCells(total), 'total');
+    add([]);
+  };
+
+  add(['Weekly Sales Summary'], 'title');
+  add(['Week ' + fmtDate_(p.thisStart) + ' to ' + fmtDate_(p.thisEnd) + '  vs  ' + fmtDate_(p.lastStart) + ' to ' + fmtDate_(p.lastEnd)]);
+  add(['Report date ' + fmtDate_(p.reportDate) + '. Rows counted this week: ' + report.countedThisWeek +
+    '. Rows with issues (excluded): ' + report.issueCount + ' (see Issues sheet).']);
+  add([]);
+  block('By region', 'Region', report.regions, report.total);
+  block('By product', 'Product', report.products, report.total);
+  block('Top ' + CONFIG.topReps + ' reps by revenue', 'Rep', report.reps, null);
+
+  sheet.clear();
+  sheet.getRange(1, 1, out.length, SUMMARY_WIDTH_).setValues(out);
+
+  const f = CONFIG.formats;
+  const c = CONFIG.colors;
+  marks.forEach(function (m) {
+    const range = sheet.getRange(m[0], 1, 1, SUMMARY_WIDTH_);
+    if (m[1] === 'title') range.setFontWeight('bold').setFontSize(16);
+    if (m[1] === 'section') range.setFontWeight('bold').setBackground(c.section);
+    if (m[1] === 'header') range.setFontWeight('bold').setBackground(c.header).setFontColor(c.headerText).setHorizontalAlignment('center');
+    if (m[1] === 'total') range.setFontWeight('bold').setBackground(c.total);
+    if (m[1] === 'data' || m[1] === 'total') {
+      sheet.getRange(m[0], 2, 1, 2).setNumberFormat(f.units);
+      sheet.getRange(m[0], 4, 1, 1).setNumberFormat(f.pct).setHorizontalAlignment('right');
+      sheet.getRange(m[0], 5, 1, 2).setNumberFormat(f.money);
+      sheet.getRange(m[0], 7, 1, 1).setNumberFormat(f.pct).setHorizontalAlignment('right');
+    }
+  });
+  sheet.setColumnWidth(1, 170);
+  for (let col = 2; col <= SUMMARY_WIDTH_; col++) sheet.setColumnWidth(col, 125);
+}
+
+/** Appends one snapshot (total, each region, each product) for the reported week. Replaces the same week if re-run. */
+function writeHistory_(ss, report) {
+  const sheet = getOrCreateSheet_(ss, CONFIG.sheets.history);
+  ensureHeaders_(sheet, CONFIG.historyHeaders);
+  const width = CONFIG.historyHeaders.length;
+  const weekStart = fmtDate_(report.period.thisStart);
+
+  const last = sheet.getLastRow();
+  const existing = last > 1 ? sheet.getRange(2, 1, last - 1, width).getValues() : [];
+  const kept = existing.filter(function (row) {
+    const d = toDate_(row[1]);
+    return !(d && fmtDate_(d) === weekStart);
+  });
+
+  const snap = fmtDate_(report.period.reportDate);
+  const end = fmtDate_(report.period.thisEnd);
+  const fresh = [['Total', report.total]]
+    .concat(report.regions.map(function (l) { return ['Region', l]; }))
+    .concat(report.products.map(function (l) { return ['Product', l]; }))
+    .map(function (x) { return [snap, weekStart, end, x[0], x[1].name, x[1].units, x[1].revenue]; });
+
+  const all = kept.concat(fresh);
+  if (last > 1) sheet.getRange(2, 1, last - 1, width).clearContent();
+  sheet.getRange(2, 1, all.length, width).setValues(all);
+}
+
+// ---------------------------------------------------------------------------
+// Email (optional)
+// ---------------------------------------------------------------------------
+
+function sendSummaryEmail_(settings, report) {
+  if (!settings.emailEnabled) return false;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(settings.recipient)) {
+    Logger.log('Email is enabled but the recipient on the Settings sheet is not a valid address. Skipped.');
+    return false;
+  }
+  if (MailApp.getRemainingDailyQuota() < 1) {
+    Logger.log('No email quota left today. Skipped.');
+    return false;
+  }
+  const p = report.period;
+  const money = function (n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  const pct = function (x) { return x === 'new' ? 'new' : (x >= 0 ? '+' : '') + (x * 100).toFixed(1) + '%'; };
+  const line = function (l) { return l.name + ': ' + money(l.revenue) + ' (' + pct(l.revenueChange) + '), ' + l.units + ' units'; };
+
+  const lines = [
+    'Week ' + fmtDate_(p.thisStart) + ' to ' + fmtDate_(p.thisEnd),
+    '',
+    'Total: ' + line(report.total).replace('Total: ', ''),
+    '',
+    'By region'
+  ].concat(report.regions.map(line), ['', 'Top reps'], report.reps.map(line), [
+    '', 'Rows with data issues (excluded): ' + report.issueCount, 'Full detail is in the "Weekly Summary" sheet.'
+  ]);
+
+  MailApp.sendEmail({
+    to: settings.recipient,
+    subject: 'Weekly sales summary: ' + fmtDate_(p.thisStart) + ' to ' + fmtDate_(p.thisEnd),
+    body: lines.join('\n'),
+    htmlBody: '<pre style="font-family:Arial,sans-serif;font-size:14px">' + escapeHtml_(lines.join('\n')) + '</pre>'
+  });
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// Small helpers
+// ---------------------------------------------------------------------------
+
+function getOrCreateSheet_(ss, name) {
+  return ss.getSheetByName(name) || ss.insertSheet(name);
+}
+
+/** Writes and styles the header row when the sheet is empty or its first row is blank. */
+function ensureHeaders_(sheet, headers) {
+  const first = sheet.getLastRow() >= 1 ? sheet.getRange(1, 1, 1, headers.length).getValues()[0] : [];
+  if (first.some(function (v) { return !isBlank_(v); })) return;
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  styleHeader_(sheet.getRange(1, 1, 1, headers.length));
+  sheet.setFrozenRows(1);
+}
+
+function styleHeader_(range) {
+  range.setFontWeight('bold').setBackground(CONFIG.colors.header).setFontColor(CONFIG.colors.headerText);
+}
+
+function toast_(ss, message) {
+  try { ss.toast(message); } catch (ignored) { Logger.log(message); }
+}
+
+function isBlank_(v) { return v === '' || v === null || v === undefined || (typeof v === 'string' && v.trim() === ''); }
+function trim_(v) { return isBlank_(v) ? '' : String(v).trim(); }
+function lower_(v) { return trim_(v).toLowerCase(); }
+function shown_(v) { return isDate_(v) ? fmtDate_(v) : v; }
+function isDate_(v) { return Object.prototype.toString.call(v) === '[object Date]'; }
+function round2_(n) { return Math.round(n * 100) / 100; }
+
+/** Number from a cell value (accepts "1,200", "$45.50"); NaN if unreadable. */
+function toNumber_(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : NaN;
+  const cleaned = String(v).replace(/[$,\s]/g, '');
+  return cleaned === '' ? NaN : Number(cleaned);
+}
+
+/** Date at local midnight from a Date or a "yyyy-mm-dd" string; null if unreadable. */
+function toDate_(v) {
+  if (isDate_(v)) {
+    return isNaN(v.getTime()) ? null : new Date(v.getFullYear(), v.getMonth(), v.getDate());
+  }
+  const m = /^\s*(\d{4})-(\d{2})-(\d{2})/.exec(String(v));
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return d.getMonth() === Number(m[2]) - 1 ? d : null;
+}
+
+function addDays_(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function inRange_(d, start, end) { return d.getTime() >= start.getTime() && d.getTime() <= end.getTime(); }
+
+function fmtDate_(d) {
+  const pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+
+function escapeHtml_(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
