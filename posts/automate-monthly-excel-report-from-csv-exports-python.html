@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automate a Monthly Excel Report from Messy CSVs with Python</title>
+<meta name="description" content="Turn messy monthly CSV exports into one clean Excel report with Python: what gets cleaned, how totals are reconciled, and a before-and-after sample.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/automate-monthly-excel-report-from-csv-exports-python.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Automate a Monthly Excel Report from Messy CSVs with Python | JH Labs">
+<meta property="og:description" content="Turn messy monthly CSV exports into one clean Excel report with Python: what gets cleaned, how totals are reconciled, and a before-and-after sample.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/automate-monthly-excel-report-from-csv-exports-python.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Automating a Monthly Excel Report from Messy CSV Exports with Python",
+ "description": "Turn messy monthly CSV exports into one clean Excel report with Python: what gets cleaned, how totals are reconciled, and a before-and-after sample.",
+ "datePublished": "2026-12-25",
+ "dateModified": "2026-12-25",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/automate-monthly-excel-report-from-csv-exports-python.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do I need to know Python to use an automated report?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Once it is set up, running it is one command or a double-click, and the output is an ordinary Excel workbook. Column names and date formats are usually settings at the top of the script."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know the automated totals are right?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reconcile them. A check cell should compare the summary with the sum of all clean rows, each source system total should be compared with the report, and every row that was changed or dropped should be listed with a reason. If the numbers do not tie, the report should say so rather than hide it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why use Python instead of Power Query or macros?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Any of them can work. Python suits many differently shaped files, logging every change, automated tests and scheduled runs outside Excel. Power Query suits refreshing by hand inside Excel."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Automating a Monthly Excel Report from Messy CSV Exports with Python</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-25">25 December 2026</time></p>
+<p>Many monthly reports are built the same way: download an export from each system or branch, open them one at a time, fix what looks wrong, paste everything into a master workbook and refresh the totals. It takes hours, and the errors it allows are quiet ones. A TOTAL line gets counted as a sale, a file saved twice gets pasted twice, or 03/04 is read as March in one file and April in another. A short Python script can do it in seconds, the same way every month, with a record of every change.</p>
+
+<h2>Before: what the exports look like</h2>
+<p>The <a href="../services.html">services page</a> has a sample built on made-up sales data from three branches over twelve months. Each branch's system exports differently, which is normal:</p>
+<table>
+<thead><tr><th>Branch</th><th>Problems in the export</th></tr></thead>
+<tbody>
+<tr><td>North</td><td>An <code>Amt</code> column holding text like $1,234.50, day-first dates, blank rows at the end, and one month saved twice as a <code>(1).csv</code> copy</td></tr>
+<tr><td>South</td><td>Three banner lines above the header, refunds written as (45.00), and a TOTAL line at the bottom</td></tr>
+<tr><td>East</td><td>A <code>Sale Value</code> column holding AUD 1,234.50, two date styles mixed together, one month sent as .xlsx instead of CSV, and repeated rows</td></tr>
+</tbody>
+</table>
+<p>There are 37 files in all, and each of these problems is easy to miss by eye.</p>
+
+<h2>What the script cleans</h2>
+<ul>
+<li><strong>Finds the header row</strong> even when banner lines sit above it, and maps different names (<code>Amt</code>, <code>Amount</code>, <code>Sale Value</code>) to one set of columns.</li>
+<li><strong>Turns amounts into numbers:</strong> strips currency symbols, codes and thousands separators, and reads (45.00) as &minus;45.00.</li>
+<li><strong>Turns dates into real dates</strong> using a list of accepted formats, with day-first or month-first set in the configuration rather than guessed. A value such as TBC is rejected, not invented.</li>
+<li><strong>Drops lines that are not sales:</strong> blank rows, and TOTAL or summary lines.</li>
+<li><strong>Removes duplicates:</strong> an identical copy of a file is skipped, and a repeated row within a file is removed.</li>
+<li><strong>Records the source</strong> file and row number on every clean row.</li>
+</ul>
+<p>Every one of those actions is written to an Issues sheet with the file, the row, the reason and the raw value. In the sample run the script found 37 files, read 36 and skipped the duplicate copy, kept 1,155 rows, fixed 104 values, rejected 15 rows (12 TOTAL lines, 2 blank amounts and one TBC date) and removed 2 repeated rows. You do not have to trust the cleaning; you can read it.</p>
+
+<h2>After: what the report contains</h2>
+<ul>
+<li><strong>Summary:</strong> headline figures, revenue by month and branch, month-on-month change, and orders and refunds, all as live <code>SUMIFS</code> and <code>COUNTIFS</code> formulas over the Data sheet, plus a native Excel chart.</li>
+<li><strong>Data:</strong> one clean table with real dates and numbers, the branch, and the source file and row.</li>
+<li><strong>Issues:</strong> everything skipped, fixed, rejected or removed, and why.</li>
+<li>A one-page PDF summary and a run log.</li>
+</ul>
+<p>Because the Summary uses formulas, anyone can click a figure and see where it comes from:</p>
+<pre><code>North revenue for the month in A10:
+  =SUMIFS(Data!$H$2:$H$1156,Data!$B$2:$B$1156,$A10,Data!$C$2:$C$1156,"North")
+Check that the table total equals the Data sheet total:
+  =IF(ROUND(E20-SUM(Data!$H$2:$H$1156),2)=0,"OK","MISMATCH")</code></pre>
+
+<h2>How the totals are reconciled</h2>
+<p>An automated report is only worth having if you can show it is right. The sample is reconciled three ways:</p>
+<ol>
+<li><strong>Inside the workbook:</strong> a check cell compares the sum of the Summary grid with the sum of every row on the Data sheet. If anything falls outside the grid, such as a month or branch that was not expected, the check shows MISMATCH instead of OK.</li>
+<li><strong>Against known answers:</strong> the made-up inputs were generated with a record of the true total for every branch and month. A test confirms the report matches it to the cent, that the duplicate file and rows are gone, and that every bad row appears on the Issues sheet.</li>
+<li><strong>Formulas recalculated:</strong> the test opens the workbook in a spreadsheet program, recalculates the formulas and compares the results with the totals Python worked out, so the Excel formulas and the script agree.</li>
+</ol>
+<p>Real data has no answer key, so the second check uses the source systems' own monthly totals instead, and any difference is listed. The sample's twelve months come to 541,765.57, and a second run gives the same result.</p>
+
+<h2>Adapting it to your files</h2>
+<p>Most changes are settings rather than code: the file name patterns that identify each branch, store or entity, the header names your exports use, the date formats to accept, and the words that mark total lines. A new grouping, such as by product or sales rep, or an extra output sheet is a small change to the summary step. The same pattern suits bank exports, timesheets or stock counts. It can run with one command, on a schedule, or be handed over with notes so your team can run it.</p>
+
+<p>See the <a href="../samples/python-report-summary.png">Summary sheet</a> and <a href="../samples/python-report-issues.png">Issues sheet</a> screenshots, or <a href="../samples/python_monthly_report.xlsx">download the Excel report</a>.</p>
+
+<h2>Want your monthly report automated?</h2>
+<p>JH Labs is an AI-assisted studio that writes Python and spreadsheet automation to a fixed, written quote, tested against your own example files before delivery. The <a href="../services.html">services page</a> explains how to send a brief and has this sample alongside the others.</p>
+<p class="meta">The branches, customers and amounts in the sample are made up.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to know Python to use an automated report?</h3>
+<p>No. Once it is set up, running it is one command or a double-click, and the output is an ordinary Excel workbook. Column names and date formats are usually settings at the top of the script.</p>
+<h3>How do I know the automated totals are right?</h3>
+<p>Reconcile them. A check cell should compare the summary with the sum of all clean rows, each source system total should be compared with the report, and every row that was changed or dropped should be listed with a reason. If the numbers do not tie, the report should say so rather than hide it.</p>
+<h3>Why use Python instead of Power Query or macros?</h3>
+<p>Any of them can work. Python suits many differently shaped files, logging every change, automated tests and scheduled runs outside Excel. Power Query suits refreshing by hand inside Excel.</p>
+
+<aside class="note"><p>Related: <a href="merge-csv-files-different-columns.html">merging CSV files with different columns</a>, <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a>, <a href="remove-duplicate-rows-csv.html">removing duplicate rows from a CSV</a>, <a href="sumifs-countifs-multiple-criteria-examples.html">SUMIFS and COUNTIFS examples</a>, <a href="pdf-invoices-statements-to-excel-automation-accuracy-checks.html">converting PDF invoices to Excel</a>, <a href="../services.html">JH Labs services and samples</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

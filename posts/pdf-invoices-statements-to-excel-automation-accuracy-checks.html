@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Invoices and Statements to Excel: Automation and Checks</title>
+<meta name="description" content="What can be automated when turning PDF invoices and statements into Excel, the accuracy checks worth running, and what a good deliverable looks like.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/pdf-invoices-statements-to-excel-automation-accuracy-checks.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="PDF Invoices and Statements to Excel: Automation and Checks | JH Labs">
+<meta property="og:description" content="What can be automated when turning PDF invoices and statements into Excel, the accuracy checks worth running, and what a good deliverable looks like.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/pdf-invoices-statements-to-excel-automation-accuracy-checks.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Converting PDF Invoices and Statements to Excel: What to Automate and How to Check It",
+ "description": "What can be automated when turning PDF invoices and statements into Excel, the accuracy checks worth running, and what a good deliverable looks like.",
+ "datePublished": "2026-12-25",
+ "dateModified": "2026-12-25",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/pdf-invoices-statements-to-excel-automation-accuracy-checks.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can scanned PDF invoices be converted to Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, with OCR, but scanned pages are read from the shapes of the characters, so digits and decimal points can be misread. Expect more items on the exceptions list and check every figure against the printed totals."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I check that extracted invoice data is correct?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the figures printed on each document: line items should add to the subtotal, quantity times price should equal each line amount, subtotal times the tax rate should equal the tax, and subtotal plus tax should equal the total. Allow a cent or two for rounding and list anything else as an exception."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the same approach work for bank statements?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Each transaction becomes a row with date, description, debit, credit and balance, and the key check is that the opening balance plus credits minus debits equals the closing balance, and that the running balance agrees row by row. That catches lines lost at page breaks."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Converting PDF Invoices and Statements to Excel: What to Automate and How to Check It</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-25">25 December 2026</time></p>
+<p>Supplier invoices and bank statements still arrive as PDFs, and someone often retypes them into a spreadsheet every month. Retyping is slow, and the mistakes it brings in are hard to find later: a transposed digit, a credit note entered as a charge, the same invoice keyed twice because it was emailed twice. Much of this can be automated. The useful part is knowing what a script can do reliably, what it should only flag, and how to prove the spreadsheet matches the paper.</p>
+
+<h2>First question: is the PDF text or a picture?</h2>
+<p>Open the PDF and try to select a word. If you can, it is a text PDF, usually produced by accounting or banking software. Extraction then reads the real characters, so 1,234.50 comes out as exactly 1,234.50.</p>
+<p>If you cannot select anything, the page is an image: a scan, a fax or a phone photo. Those need OCR (optical character recognition), which reads the shapes of the characters and can mistake an 8 for a 3 or lose a decimal point. OCR is workable, but expect more items flagged for checking, and treat every figure as unconfirmed until it ties to a total.</p>
+
+<h2>What can be automated</h2>
+<ul>
+<li><strong>Header fields:</strong> supplier, supplier tax number, invoice number, invoice date, due date, subtotal, tax, total and currency.</li>
+<li><strong>Line items:</strong> description, quantity, unit price and amount, one row per line, each linked back to its invoice.</li>
+<li><strong>Statement transactions:</strong> date, description, debit, credit and running balance, including tables that continue over a page break.</li>
+<li><strong>Clean-up:</strong> dates turned into real Excel dates (with day-first or month-first agreed up front, never guessed), amounts turned into numbers, and credit notes or bracketed amounts such as (45.00) made negative.</li>
+<li><strong>Summaries:</strong> spend by supplier and month, built with formulas.</li>
+</ul>
+<p>Suppliers tend to keep the same layout from one month to the next, so a set of general rules handles most documents and a few lines of extra rules cover any supplier whose layout differs. Adding a new supplier later is a small change, tested against one of their real PDFs.</p>
+
+<h2>What should not be automated blindly</h2>
+<ul>
+<li><strong>Accounting decisions.</strong> Which account a cost belongs to, or how an unusual tax line should be treated, is for you or your accountant.</li>
+<li><strong>Currency conversion.</strong> Keep currencies in separate totals unless you supply the rates to use.</li>
+<li><strong>Anything uncertain.</strong> A field that could not be found, or a number that does not add up, should be listed for checking, not filled in with a best guess.</li>
+</ul>
+
+<h2>Accuracy checks that matter</h2>
+<p>Invoices and statements carry their own check figures. A good extraction uses them on every document:</p>
+<table>
+<thead><tr><th>Check</th><th>What it catches</th></tr></thead>
+<tbody>
+<tr><td>Line items add up to the subtotal</td><td>A line that was missed or misread</td></tr>
+<tr><td>Quantity &times; unit price = line amount</td><td>A misread quantity or price</td></tr>
+<tr><td>Subtotal &times; tax rate = tax</td><td>A wrong rate or a misread tax figure</td></tr>
+<tr><td>Subtotal + tax = total</td><td>A misread total</td></tr>
+<tr><td>Invoice number appears once</td><td>The same invoice saved or sent twice</td></tr>
+<tr><td>Required fields are present</td><td>A missing date, due date or supplier</td></tr>
+<tr><td>Opening balance + credits &minus; debits = closing balance</td><td>A statement line dropped at a page break</td></tr>
+</tbody>
+</table>
+<p>Allow a tolerance of a cent or two for rounding. Anything outside it goes on an exceptions list with the file name and a plain reason, so you can open the PDF and decide in a minute.</p>
+
+<h2>What a good deliverable looks like</h2>
+<ul>
+<li>An <strong>Invoices</strong> sheet with one row per document and the source file name on every row.</li>
+<li>A <strong>Lines</strong> sheet with one row per line item, linked by invoice number and file.</li>
+<li>An <strong>Exceptions</strong> sheet: the check that failed, the document, the detail and the file.</li>
+<li>A <strong>Summary</strong> sheet built from formulas, not pasted values.</li>
+<li>Real dates and numbers, frozen headers and filters, plus short notes on how to run it again.</li>
+</ul>
+<p>The file name on every row matters: when a total does not match, you can open the right PDF in seconds.</p>
+
+<h2>The PDF invoices sample</h2>
+<p>The <a href="../services.html">services page</a> has a sample built this way on made-up data. Twelve invoice and credit note PDFs go in. Out comes a workbook with Invoices (12 rows), Lines (129 line items), Exceptions, and a SUMIFS Summary by supplier and month where credit notes reduce spend and currencies stay separate. Problems were planted in the data, and the Exceptions sheet catches them: one invoice whose lines add to 4,659.71 against a printed subtotal of 4,709.71, one invoice with no due date, and one invoice number that appears in two files. You can <a href="../samples/invoices.xlsx">download the Excel output</a> or look at the <a href="../samples/invoices-sheet.png">Invoices sheet</a> and <a href="../samples/invoices-exceptions.png">Exceptions sheet</a> screenshots.</p>
+
+<h2>Want this done for your PDFs?</h2>
+<p>JH Labs is an AI-assisted studio that builds PDF-to-Excel extraction and other spreadsheet tools to a fixed, written quote, testing every file before delivery. The <a href="../services.html">services page</a> explains how to send a brief and has all the samples, each with screenshots and a file to download.</p>
+<p class="meta">The sample suppliers, invoice numbers and amounts are made up. Nothing here is accounting or tax advice.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can scanned PDF invoices be converted to Excel?</h3>
+<p>Yes, with OCR, but scanned pages are read from the shapes of the characters, so digits and decimal points can be misread. Expect more items on the exceptions list and check every figure against the printed totals.</p>
+<h3>How do I check that extracted invoice data is correct?</h3>
+<p>Use the figures printed on each document: line items should add to the subtotal, quantity times price should equal each line amount, subtotal times the tax rate should equal the tax, and subtotal plus tax should equal the total. Allow a cent or two for rounding and list anything else as an exception.</p>
+<h3>Does the same approach work for bank statements?</h3>
+<p>Yes. Each transaction becomes a row with date, description, debit, credit and balance, and the key check is that the opening balance plus credits minus debits equals the closing balance, and that the running balance agrees row by row. That catches lines lost at page breaks.</p>
+
+<aside class="note"><p>Related: <a href="automate-monthly-excel-report-from-csv-exports-python.html">automating a monthly Excel report from messy CSV exports with Python</a>, <a href="accounts-payable-tracker-excel-due-dates-aging-payment-schedule.html">an accounts payable tracker in Excel</a>, <a href="fix-mixed-date-formats-spreadsheet.html">fixing mixed date formats</a>, <a href="excel-remove-duplicates-highlight-count.html">finding duplicates in Excel</a>, <a href="../services.html">JH Labs services and samples</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>

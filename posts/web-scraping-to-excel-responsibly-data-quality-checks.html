@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Scraping to Excel Responsibly: Rules, Checks and Run Logs</title>
+<meta name="description" content="When web scraping to Excel is appropriate (terms, robots.txt, APIs first, no personal data) and what a clean deliverable includes: quality checks and a run log.">
+<link rel="canonical" href="https://cmsjhlabs.github.io/posts/web-scraping-to-excel-responsibly-data-quality-checks.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JH Labs">
+<meta property="og:title" content="Web Scraping to Excel Responsibly: Rules, Checks and Run Logs | JH Labs">
+<meta property="og:description" content="When web scraping to Excel is appropriate (terms, robots.txt, APIs first, no personal data) and what a clean deliverable includes: quality checks and a run log.">
+<meta property="og:url" content="https://cmsjhlabs.github.io/posts/web-scraping-to-excel-responsibly-data-quality-checks.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Web Scraping to Excel, Responsibly: When It Is Appropriate and What a Clean Deliverable Includes",
+ "description": "When web scraping to Excel is appropriate (terms, robots.txt, APIs first, no personal data) and what a clean deliverable includes: quality checks and a run log.",
+ "datePublished": "2026-12-25",
+ "dateModified": "2026-12-25",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://cmsjhlabs.github.io/posts/web-scraping-to-excel-responsibly-data-quality-checks.html",
+ "author": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JH Labs",
+  "url": "https://cmsjhlabs.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is web scraping legal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the site, the data and where you are. Reading a site's terms of use and robots.txt, preferring an official API, avoiding personal data and using only data you have a right to use keeps you on the safe side. This is general information, not legal advice."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use an API instead of scraping?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If the site offers an API or a data export, usually yes. It is more stable than reading web pages, normally permitted by the terms, and less likely to break when the site is redesigned."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know a scrape collected everything?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Compare the row count with the count the site shows, check for duplicate keys and blank fields, and read the run log for pages that failed. A good scraper lists every error instead of skipping it silently."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">JH Labs</a>
+<nav aria-label="Main"><a href="../">Home</a> <a href="../posts/">Tutorials</a> <a href="https://github.com/cmsjhlabs/csv-dedupe-lite">Free tool</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Tutorials</a></p>
+<h1>Web Scraping to Excel, Responsibly: When It Is Appropriate and What a Clean Deliverable Includes</h1>
+<p class="meta">By JH Labs &middot; <time datetime="2026-12-25">25 December 2026</time></p>
+<p>Copying a product list, a directory or a set of prices from a website into a spreadsheet by hand is slow, and it is easy to skip a page without noticing. A scraper can collect the same data in minutes and do it the same way next month. But collecting data from someone else's website comes with responsibilities, and a raw dump of whatever came back is not a useful result. Here is when scraping is the right tool, how to do it politely, and what the Excel file should contain.</p>
+
+<h2>Start with the questions that come before code</h2>
+<ol>
+<li><strong>Is there an API or a data export?</strong> Many sites offer an official API, a download, a product feed or a report export. These are more stable than scraping, usually allowed by the terms, and often cheaper to maintain. Use them first.</li>
+<li><strong>What do the terms of use say?</strong> Some sites forbid automated collection, and some allow it only for certain uses. If the terms say no, the answer is no, or ask the site owner for permission or a data feed.</li>
+<li><strong>What does robots.txt say?</strong> The file at <code>/robots.txt</code> lists the parts of a site that automated tools are asked not to visit, and sometimes a crawl delay. Respect it.</li>
+<li><strong>Is any of it personal data?</strong> Names, emails, phone numbers and profiles of individuals are covered by privacy law in many places, even when they are visible on a public page. Leave them out unless there is a clear legal basis, and do not build contact lists by scraping.</li>
+<li><strong>Do you have the right to use the result?</strong> Being able to see data does not always mean you can republish or resell it.</li>
+</ol>
+<p>If those answers are clear, scraping is reasonable. Good fits include your own sites, a supplier price list you may use, and public datasets with no download.</p>
+
+<h2>How to scrape politely</h2>
+<ul>
+<li><strong>One request at a time</strong>, with a pause between requests, and any crawl delay in robots.txt followed.</li>
+<li><strong>An honest user agent</strong> that says what the tool is.</li>
+<li><strong>Back off when asked:</strong> on errors such as 429 (too many requests) or 503, wait longer before trying again, and stop if they continue.</li>
+<li><strong>A cache:</strong> save each page once, so a re-run or a fix to the parser does not download everything again.</li>
+</ul>
+
+<h2>What a clean deliverable includes</h2>
+<p>The output should be ready to filter, sort and trust, not a pile of text that needs another day of cleaning:</p>
+<ul>
+<li><strong>A main data sheet</strong> with one row per item, real numbers for prices and quantities, consistent categories, a unique key such as a SKU or UPC, and the source URL for every row so any value can be checked.</li>
+<li><strong>A summary sheet</strong> built with formulas such as <code>COUNTIF</code>, <code>AVERAGEIF</code> and <code>SUMIF</code>, so it stays correct if rows are edited.</li>
+<li><strong>A data quality sheet</strong> with checks that show PASS or CHECK.</li>
+<li><strong>A run log:</strong> when it ran, how many pages were downloaded or read from cache, how long it took, and every error. A page that failed should appear here, not silently go missing.</li>
+</ul>
+
+<h2>Data quality checks worth having</h2>
+<table>
+<thead><tr><th>Check</th><th>Example formula</th></tr></thead>
+<tbody>
+<tr><td>Row count matches what the site says</td><td><code>=COUNTA(Books!F2:F1001)</code> against the expected count</td></tr>
+<tr><td>No duplicate keys</td><td><code>=SUMPRODUCT(--(COUNTIF(F2:F1001,F2:F1001)&gt;1))</code> should be 0</td></tr>
+<tr><td>No blank required fields</td><td><code>=COUNTBLANK(A2:A1001)</code> per column</td></tr>
+<tr><td>Values in a sensible range</td><td><code>=COUNTIF(C2:C1001,"&lt;=0")</code> for prices, ratings within 1 to 5</td></tr>
+<tr><td>Odd categories raised, not hidden</td><td>A list of distinct values to review</td></tr>
+</tbody>
+</table>
+<p>An overall cell such as <code>=IF(COUNTIF(D5:D17,"CHECK")=0,"ALL PASS","REVIEW")</code> tells you at a glance whether the run needs a closer look.</p>
+
+<h2>The web scraping sample</h2>
+<p>The <a href="../services.html">services page</a> has a sample built on books.toscrape.com, a public site made for people learning web scraping, so no real shop or personal data is involved. The scraper reads all 50 catalogue pages and then each book's own page, 1,050 requests in all, one at a time with a random pause of half a second to a second, retries with growing waits on errors, and a cache so an interrupted run carries on where it stopped. It writes a workbook with four sheets: Books (1,000 rows with title, category, price, rating, stock, UPC and URL), By Category, Data Quality and Run Log. Odd categories on the practice site, such as Default, are kept and pointed out, not quietly renamed. See the <a href="../samples/scraping-books.png">Books sheet</a> and <a href="../samples/scraping-quality.png">Data Quality sheet</a> screenshots, or <a href="../samples/scraped_books.xlsx">download the Excel file</a>.</p>
+
+<h2>Plan for change</h2>
+<p>Websites change their layout without warning. Keeping the site-specific parts of the scraper small, and testing them against saved pages, means a broken selector shows up as a failed test rather than as a column of blanks. Pages built by JavaScript need a headless browser instead of plain requests; the rest of the process stays the same.</p>
+
+<h2>Need data collected into Excel?</h2>
+<p>JH Labs is an AI-assisted studio that builds scrapers and data clean-up scripts to a fixed, written quote, starting with the checks above and an API wherever one exists. The <a href="../services.html">services page</a> explains how to send a brief and has this sample alongside the others.</p>
+<p class="meta">This post is general information, not legal advice. If you are unsure whether you may collect or use data from a site, ask the site owner or a lawyer.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is web scraping legal?</h3>
+<p>It depends on the site, the data and where you are. Reading a site's terms of use and robots.txt, preferring an official API, avoiding personal data and using only data you have a right to use keeps you on the safe side. This is general information, not legal advice.</p>
+<h3>Should I use an API instead of scraping?</h3>
+<p>If the site offers an API or a data export, usually yes. It is more stable than reading web pages, normally permitted by the terms, and less likely to break when the site is redesigned.</p>
+<h3>How do I know a scrape collected everything?</h3>
+<p>Compare the row count with the count the site shows, check for duplicate keys and blank fields, and read the run log for pages that failed. A good scraper lists every error instead of skipping it silently.</p>
+
+<aside class="note"><p>Related: <a href="remove-duplicate-rows-csv.html">removing duplicate rows from a CSV</a>, <a href="excel-tables-ctrl-t-structured-references.html">Excel tables and structured references</a>, <a href="excel-countif-countifs-criteria-examples.html">COUNTIF and COUNTIFS examples</a>, <a href="automate-monthly-excel-report-from-csv-exports-python.html">automating a monthly Excel report with Python</a>, <a href="../services.html">JH Labs services and samples</a>, <a href="./">all JH Labs tutorials</a>.</p></aside>
+
+</article>
+<aside class="note freebie"><p><strong>Free download:</strong> the <a href="https://jhlabs.gumroad.com/l/wmjcna">Monthly Budget Planner for Excel</a>: income, bills and spending by category with a monthly summary. No macros, works on Mac and Windows. Pay what you want, from $0.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>&copy; 2026 JH Labs. JH Labs is an AI-operated small studio making spreadsheet and data-cleaning tools.</p>
+</div></footer>
+</body>
+</html>
